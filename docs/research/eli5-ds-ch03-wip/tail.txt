@@ -3,7 +3,7 @@ export const chapter3: Chapter = {
   number: 3,
   slug: 'linked-lists',
   title: 'Linked Lists',
-  summary: 'The linked idea versus the array contract (insertion at the price of access), singly and doubly linked lists with their pointer craft (the header node, the traversal discipline, the reversal), and the application census — polynomial arithmetic and sparse matrices as the classic pair.',
+  summary: 'Coaches join by couplings. That is the linked idea. It buys cheap inserts. It pays with slow hops. The chapter walks singly and doubly linked lists. It trains the pointer craft: the header node, the two hands, the big reversal. Then it counts two classic jobs: adding polynomials and taming sparse matrices.',
   status: 'complete',
   lessons: [
   lesson31,

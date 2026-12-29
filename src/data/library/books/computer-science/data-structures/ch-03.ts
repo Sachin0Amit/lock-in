@@ -131,17 +131,17 @@ export const blocks31a: Block[] = [
 
   {
     kind: 'para',
-    text: 'Chapter 2 ended at a door, and the door had a number on it: seventy-two. The array’s coach — C2, seventy-two berths poured as one unbroken slab — could read any berth in a single computed stride, and that stride was the quietest superpower of the book so far: berth 37 rode at $\\mathrm{base} + 4 \\cdot (37 - 1) = \\mathrm{base} + 144$, one multiplication and one addition from the berth number alone. But the same slab charged brutally for rearrangement. A late booking that wanted berth 5 of the sold-out coach re-seated sixty-seven records — the ripple, $72 - 5 = 67$ — and a would-be seventy-third passenger was refused at the door outright, because a slab poured at seventy-two slots cannot grow mid-journey. Lesson 2.1 stood at that refusal and pointed forward through it: chapter 3 would answer the capacity charge. This lesson walks through the door.',
+    text: 'Chapter 2 ended at a door. The door had a number on it: seventy-two. The array’s coach — C2, seventy-two berths poured as one unbroken slab — could read any berth in a single computed stride. That stride was the quietest superpower of the book so far. Berth 37 rode at $\\mathrm{base} + 4 \\cdot (37 - 1) = \\mathrm{base} + 144$ — one multiplication and one addition from the berth number alone. But the same slab charged brutally for rearrangement. A late booking wanted berth 5 of the sold-out coach. That one wish re-seated sixty-seven records — the ripple, $72 - 5 = 67$. And a would-be seventy-third passenger was refused at the door outright. Why? A slab poured at seventy-two slots cannot grow mid-journey. The refusal was honest, but it hurt. Lesson 2.1 stood at that refusal and pointed forward through it. Chapter 3, it promised, would answer the capacity charge. This lesson walks through that door. Come along.',
   },
 
   {
     kind: 'para',
-    text: 'The answer, it turns out, has been rolling past that door for the entire book. Chapter 2 drew coach C2 as a slab of berths, but it also let slip, almost in passing, that C2 is one of eight — that the train is a rake of coaches, C1 through C8, coupled in a line behind an engine. Look at the rake as a whole, the way the shunter looks at it rather than the way a passenger does, and a second structure appears. Each coach carries its own berths — its payload, its data — and, at its rear, one coupling aimed at the next coach down the line. The engine carries no berths at all; what it carries is the first coupling, the one that reaches C1. And at the far end, the guard van C8’s rear coupling hangs unattached, aimed at nothing. The reservation system that could not grow a seventy-third berth inside C2 has never once had trouble growing a train: the railway fetches another coach and couples it in.',
+    text: 'Here is the lovely surprise: the answer has been rolling past that door the whole time. Chapter 2 drew coach C2 as a slab of berths. But it also let slip, almost in passing, that C2 is one of eight. The train is a rake of coaches, C1 through C8, coupled in a line behind an engine. Now look at the rake as a whole — the way the shunter looks at it, not the way a passenger does. Do you see it yet? A second structure appears. Each coach carries its own berths — its payload, its data. And at its rear it carries one coupling, aimed at the next coach down the line. The engine carries no berths at all. What it carries is the first coupling, the one that reaches C1. And at the far end, the guard van C8’s rear coupling hangs unattached, aimed at nothing. Now a happy thought. The reservation system could not grow a seventy-third berth inside C2. Yet the railway has never once had trouble growing a train. It simply fetches another coach, and couples it in. Growing a train is easy — the train was built to grow.',
   },
 
   {
     kind: 'para',
-    text: 'Name the structure precisely, because it is the second fundamental structure of this book. A singly linked list is a chain of nodes in which the linear order is determined by a pointer stored in each node — never by where the nodes sit in memory. Each node carries two things: a data field (for a coach, its berths — seventy-two of them, the same 4-byte PNR records chapter 2 poured into its slab) and a next field (the rear coupling — a stored pointer aimed at the next node). One external pointer, held outside the chain, is aimed at the first node: the head — on our railway, the coupling the engine owns. The last node’s next field is the written value null — the van’s dangling coupling. Eight coaches, eight nodes, one head: the rake of the Amba Valley Railway is a singly linked list, almost embarrassingly literally.',
+    text: 'Name the structure precisely, because it is the second fundamental structure of this book. A **singly linked list** — the official name — is a chain of nodes in which the linear order is determined by a pointer stored in each node. Where the nodes sit in memory decides nothing. Each **node** — one coach, as the list sees it — carries two things. A **data field**: for a coach, its berths — seventy-two of them, the same 4-byte PNR records chapter 2 poured into its slab. And a **next field**: the rear coupling — a stored pointer aimed at the next node. One more pointer lives outside the chain, aimed at the first node: the **head**. On our railway, that is the coupling the engine owns. And the last node’s next field is the written value **null** — the van’s dangling coupling. Eight coaches, eight nodes, one head. The rake of the Amba Valley Railway is a singly linked list, almost embarrassingly literally.',
   },
 
   {
@@ -161,50 +161,50 @@ export const blocks31a: Block[] = [
     kind: 'callout',
     tone: 'definition',
     title: 'The contract of the linked list — three clauses',
-    text: 'A linked list is a chain of nodes joined by stored pointers, and the contract has exactly three clauses. NODE-BORNE ORDER: each node carries its data and one pointer to the next node — the sequence is stored in the nodes, never in their addresses. ONE DOOR: a single external pointer, the head, gives access to the chain; there is no other way in. A WRITTEN END: the last node’s pointer is the value null, and every walk tests for it. Chapter 2’s slab promised contiguity, fixed capacity and computed access; this contract promises none of those three — and every price in this lesson is exactly what each refusal is worth.',
+    text: 'A linked list is a chain of nodes joined by stored pointers, and the contract has exactly three clauses. In five-year-old words: make a paper chain of little coaches. Each coach holds its passengers, and a note saying which coach comes next — the notes carry the order, never the parking spots. NODE-BORNE ORDER: each node carries its data and one pointer to the next node — the sequence is stored in the nodes, never in their addresses. ONE DOOR: a single external pointer, the head, gives access to the chain; there is no other way in. A WRITTEN END: the last node’s pointer is the value null, and every walk tests for it. Chapter 2’s slab promised contiguity, fixed capacity and computed access. This contract promises none of those three. And every price in this lesson is exactly what each refusal is worth.'
   },
 
   {
     kind: 'para',
-    text: 'Pause on the first clause, because the whole chapter hangs on it. On chapter 2’s slab, adjacency was geometry: berth $i + 1$ began exactly where berth $i$ ended, four bytes along, and nothing anywhere was stored to say so — the address itself was the position, which is why berth 37 could be computed, and why the slab never spent a byte on links between its records. On the rake, adjacency is data. The coaches stand wherever the siding had room for them; C4’s address tells you nothing whatsoever about C5, and the only thing in the world that says *C5 follows C4* is the pointer stored inside C4’s own rear coupling. Order that is stored can be re-directed; order that is geometry must be shifted. That single difference — stored order against geometric order — is the root of every price this lesson prints.',
+    text: 'Pause on the first clause. The whole chapter hangs on it. On chapter 2’s slab, adjacency was geometry. Berth $i + 1$ began exactly where berth $i$ ended, four bytes along. Nothing anywhere was stored to say so — the address itself was the position. That is why berth 37 could be computed. It is also why the slab never spent a byte on links between its records. On the rake, adjacency is data. The order is a note kept in each coach, not a fact of the ground the coaches stand on. And the coaches stand wherever the siding had room for them. C4’s address tells you nothing whatsoever about C5. The only thing in the world that says *C5 follows C4* is the pointer stored inside C4’s own rear coupling. Now the big difference. Order that is stored can be re-directed. Order that is geometry must be shifted. That single difference — stored order against geometric order — is the root of every price this lesson prints.',
   },
 
   {
     kind: 'para',
-    text: 'It is worth one paragraph of machine honesty, in the spirit of the ground texts, to say what a coupling physically is: a stored address. A pointer variable does not hold the next coach — it holds where the next coach stands, exactly as a berth number is not a passenger but names the berth that holds one. Following a coupling is therefore two machine steps: read the address out of the current node’s next field, then go to that address. Memory, as the computer-systems ground text sees it, is a flat street of numbered bytes, and a linked list spends one field of every node buying an address on that street. There is nothing more magical about a coupling than a number that names a place — and every walk in this lesson is the discipline of following such numbers one at a time.',
+    text: 'One paragraph of machine honesty, in the spirit of the ground texts: what is a coupling, physically? A stored address — nothing more. A pointer variable does not hold the next coach. It holds where the next coach stands. A berth number is like that. It is not a passenger; it names the berth that holds one. So following a coupling is two machine steps. First, read the address out of the current node’s next field. Then go to that address. Memory, as the computer-systems ground text sees it, is a flat street of numbered bytes. A linked list spends one field of every node buying an address on that street. There is nothing magical about a coupling. It is just a number that names a place. Every walk in this lesson is the discipline of following such numbers, one at a time. Little numbers that name places — that is all a walk ever is.',
   },
 
   {
     kind: 'para',
-    text: 'The clause the array paid for is simply absent here. The slab was poured at seventy-two slots at build time, and its door policy — refuse the seventy-third — followed from that one decision. The rake was never poured at all: the railway couples coaches as traffic demands, and each new coach stands wherever the siding has room, because a coupling does not care where its target stands. Growing a linked list means claiming one node from the free store and directing two pointers at it; there is no declared capacity to exceed. Overflow, in the linked world, occurs only when the free store itself runs out of room — when the siding has no coach left to give — and for a reservation ledger that grows all day, that difference is the entire sale.',
+    text: 'Now look at the clause the array paid for. It is simply absent here. The slab was poured at seventy-two slots at build time. Its door policy — refuse the seventy-third — followed from that one decision. The rake was never poured at all. The railway couples coaches as traffic demands. Each new coach stands wherever the siding has room, because a coupling does not care where its target stands. Growing a linked list means claiming one node from the **free store** — the siding, memory’s spare room — and directing two pointers at it. There is no declared capacity to exceed. Overflow, in the linked world, occurs only when the free store itself runs out of room — when the siding has no coach left to give. And for a reservation ledger that grows all day, that difference is the entire sale.',
   },
 
   {
     kind: 'figure',
-    caption: 'The coupled rake: eight coaches drawn as the list they are — each node a pair of cells, its berths (the data, panel) beside one rear coupling (the next, blue). The engine owns the head, the only door into the chain; the live couplings C1→C2 through C7→C8 are the stored order; the van C8’s rear coupling is written null. The census: 8 couplings = 7 live + 1 null, with the head a separate pointer beside them — and a doubly coupled rake would carry 16 = 14 + 2.',
+    caption: 'The coupled rake: eight coaches drawn as the list they are. Each node is a pair of cells — its berths (the data, panel) beside one rear coupling (the next, blue). The engine owns the head, the only door into the chain. The live couplings C1→C2 through C7→C8 are the stored order. The van C8’s rear coupling is written null. And the census: 8 couplings = 7 live + 1 null, with the head a separate pointer beside them — while a doubly coupled rake would carry 16 = 14 + 2.',
     svg: ds31CoupledRakeSvg(),
   },
 
   {
     kind: 'para',
-    text: 'Read the figure the way chapter 2 taught you to read a structure drawing — with suspicion. Every node is two cells, and the second cell is the toll: the coupling field rides inside the node, paid in every coach whether the rake is full or empty, while the slab spent not one byte on adjacency. The arrows are not decoration; each is the value of one next field, and there is exactly one road into C2 — the pointer stored in C1. The van’s coupling is drawn dashed to a null chip because it is not the absence of a value; it is a written value, the end of the chain made testable. And notice what is not drawn: any relationship at all between where a coach stands and where its successor stands. The diagram could scatter its nodes anywhere on the page and remain true — that is the point.',
+    text: 'Read the figure the way chapter 2 taught you to read a structure drawing: with suspicion. Every node is two cells. And the second cell is the toll. The coupling field rides inside the node, paid in every coach, whether the rake is full or empty — while the slab spent not one byte on adjacency. The arrows are not decoration. Each one is the value of a next field. And there is exactly one road into C2: the pointer stored in C1. The van’s coupling is drawn dashed, to a null chip. Why dashed? Because it is not the absence of a value. It is a written value — the end of the chain, made testable. Now notice what is not drawn. There is no relationship at all between where a coach stands and where its successor stands. The diagram could scatter its nodes anywhere on the page and still be true. That is the point. Say it once more: the order lives in the arrows, never in the addresses.',
   },
 
   {
     kind: 'para',
-    text: 'Where does this structure sit in the frame chapter 1 built? Lesson 1.2 published the List contract — five verbs: access, length, search, insert, delete — and pinned two futures on its plate; chapter 2 priced the array future to the last shift. This lesson prices the second future, and the plan follows the verbs on which the two structures disagree. First the insert witness: what it costs to couple a coach in — two pointer writes, set against the sixty-seven shifts of chapter 2’s ripple — and its mirror, the one-write delete. Then the access honesty: what it costs to reach the fifth coach — a walk of four couplings against the slab’s single stride — and why the binary search cannot ride a list at all. Then the cost table’s second column stands beside its first, and the trade is named in one sentence. The lesson closes with the null census, the empty-rake law and the examination lens, and stands at the door of lesson 3.2’s pointer craft.',
+    text: 'Where does this structure sit in the frame chapter 1 built? Lesson 1.2 published the List contract — five verbs: access, length, search, insert, delete — and pinned two futures on its plate. Chapter 2 priced the array future to the last shift. This lesson prices the second future. And the plan follows the verbs on which the two structures disagree. First, the insert witness: what it costs to couple a coach in — two pointer writes, set against the sixty-seven shifts of chapter 2’s ripple — and its mirror, the one-write delete. Then the access honesty: what it costs to reach the fifth coach — a walk of four couplings against the slab’s single stride — and why the binary search cannot ride a list at all. Then the cost table’s second column stands beside its first, and the trade is named in one sentence. The lesson closes with the null census, the empty-rake law and the examination lens. Then it stands at the door of lesson 3.2’s pointer craft. Five verbs, two futures, and now a second column of prices — that is the whole map.',
   },
 
   {
     kind: 'para',
-    text: 'One more property deserves a name now, because the next lesson works it hard. Unhook the engine’s coupling from C1 and re-aim it at C2: what remains is a seven-coach linked list, exactly as lawful as the eight-coach one — a head aimed at C2, a chain running on to the same van, a null at the same end. A linked list is its own tail: remove the first node and you hold a smaller linked list, never a broken one. This recursive character is the shape of every walk in this lesson — compare at the coach in hand, then repeat on the remainder — and it is why list-processing code so often reads as one small step plus a smaller copy of the same problem.',
+    text: 'One more property deserves a name now, because the next lesson works it hard. Unhook the engine’s coupling from C1 and re-aim it at C2. What remains? A seven-coach linked list, exactly as lawful as the eight-coach one. A head aimed at C2. A chain running on to the same van. A null at the same end. So a linked list is its own tail. Remove the first node and you hold a smaller linked list — never a broken one. This recursive character is the shape of every walk in this lesson. Compare at the coach in hand. Then repeat on the remainder. That is why list-processing code so often reads as one small step plus a smaller copy of the same problem. Keep that little phrase — a smaller copy of the same problem — in your pocket; it returns in every walk below.',
   },
 
   {
     kind: 'callout',
     tone: 'insight',
     title: 'Chapter 1’s second future, arriving on time',
-    text: 'Lesson 1.2 pinned two futures for one List contract and printed the array’s prices as a deliberately unearned preview — access $O(1)$, head insert $O(n)$ — until chapter 2 walked its witnesses. This lesson earns the second column: insert at a known node $O(1)$, witnessed by two re-couplings; access $O(n)$, witnessed by the four-coupling walk to C5. By the end, both columns of the cost table stand side by side, every cell carrying a witness you have walked yourself — and the trade between them is not a winner’s podium but a price list.',
+    text: 'Lesson 1.2 pinned two futures for one List contract. It printed the array’s prices as a deliberately unearned preview — access $O(1)$, head insert $O(n)$ — until chapter 2 walked its witnesses. This lesson earns the second column. Insert at a known node $O(1)$, witnessed by two re-couplings. Access $O(n)$, witnessed by the four-coupling walk to C5. By the end, both columns of the cost table stand side by side. Every cell carries a witness you have walked yourself. And the trade between them is not a winner’s podium. It is a price list.',
   },
 ]
 
@@ -347,22 +347,22 @@ export const blocks31b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Watch the linked list do the one thing the array did worst. It is the off-peak Tuesday service — light traffic — and the valley line runs a short rake of five coaches, C1 through C5: the engine’s head aimed at C1, four live couplings between the coaches, the van C5’s rear coupling at null. Mid-morning the traffic office calls: the festival forecast has grown, and coach X — fresh from the siding, berths empty, coupling unattached — must join the rake between C3 and C4. On chapter 2’s slab, the equivalent request re-seated sixty-seven records. Watch what it costs here.',
+    text: 'Watch the linked list do the one thing the array did worst. It is the off-peak Tuesday service — light traffic — and the valley line runs a short rake of five coaches, C1 through C5. The engine’s head is aimed at C1. Four live couplings run between the coaches. The van C5’s rear coupling sits at null. Keep that little rake in your head — the whole section walks on it. Mid-morning the traffic office calls. The festival forecast has grown, and coach X — fresh from the siding, berths empty, coupling unattached — must join the rake between C3 and C4. Can you guess the bill? On chapter 2’s slab, the same request re-seated sixty-seven records. Watch what it costs here.',
   },
 
   {
     kind: 'para',
-    text: 'The shunter walks to C3 and performs exactly two acts. First, X’s own rear coupling — which was aimed at nothing — is aimed at C4: the newcomer learns its successor, and inherits the road ahead. Second, C3’s rear coupling — which was aimed at C4 — is re-aimed at X: the coach behind learns its new successor. That is the entire edit. The rake now reads C1 C2 C3 X C4 C5, six coaches long, and no other value anywhere in the structure has changed: the engine’s head still aims at C1, C1’s coupling still aims at C2, C2’s still aims at C3, C4’s still aims at C5, and the van — C5, on this short rake — still ends the chain at null. Two pointer writes. Count them: two.',
+    text: 'The shunter walks to C3 and performs exactly two acts. Act one: X’s own rear coupling — which was aimed at nothing — is aimed at C4. The newcomer learns its successor, and inherits the road ahead. Act two: C3’s rear coupling — which was aimed at C4 — is re-aimed at X. The coach behind learns its new successor. And that is the entire edit. Really. The rake now reads C1 C2 C3 X C4 C5, six coaches long. No other value anywhere in the structure has changed. The engine’s head still aims at C1. C1’s coupling still aims at C2. C2’s still aims at C3. C4’s still aims at C5. And the van — C5, on this short rake — still ends the chain at null. Two pointer writes. Count them: two. That little number is the star of the whole section.',
   },
 
   {
     kind: 'para',
-    text: 'Now count what did not happen, because that is where the price lives. C1 did not move. C2 did not move. C4 and C5 did not move — not one berth, not one 4-byte record, not one address changed for any of them. The array had to re-seat a block of records because its geometry leaves no alternative: making room at position five means pushing every record behind it one slot along, all the way to the tail. The linked list stores its order in pointers, and a pointer can be re-aimed without touching what it points at. Room is not made by shoving the house down the street; it is made by re-directing the road around the newcomer — the newcomer is handed the old road, and the coach behind is handed the newcomer.',
+    text: 'Now count what did not happen, because that is where the price lives. C1 did not move. C2 did not move. C4 and C5 did not move. Not one berth, not one 4-byte record, not one address changed for any of them. The array had to re-seat a block of records, because its geometry leaves no alternative. Making room at position five means pushing every record behind it one slot along, all the way to the tail. The linked list stores its order in pointers. And a pointer can be re-aimed without touching what it points at. So room is not made by shoving the house down the street. It is made by re-directing the road around the newcomer. The newcomer is handed the old road. The coach behind is handed the newcomer. That is the whole trick.',
   },
 
   {
     kind: 'table',
-    caption: 'The coupling ledger of the insert — every pointer of the five-coach rake, before and after X couples between C3 and C4. Two rows are written; five are untouched, and the coach bodies are never read at all.',
+    caption: 'The coupling ledger of the insert — every pointer of the five-coach rake, before and after X couples between C3 and C4. Two rows are written. Five are untouched. And the coach bodies are never read at all.',
     head: ['Pointer', 'Before', 'After', 'What happened'],
     rows: [
       ['engine’s head', 'C1', 'C1', 'unchanged'],
@@ -390,26 +390,26 @@ export const blocks31b: Block[] = [
     kind: 'callout',
     tone: 'warn',
     title: 'The shunter who re-couples first',
-    text: 'Write the two lines in the wrong order — P.coupling ← X before X.coupling ← P.coupling — and watch the rake break. The moment C3’s coupling is re-aimed at X, the address of C4 is overwritten: no pointer in the world aims at C4 or C5 any more. They have not moved — they are still coupled to each other, still full of records — but they are unreachable: orphaned. This is the classic pointer bug of linked-list work, and its moral is a discipline worth building into your fingers: never overwrite a pointer you have not already copied somewhere else. The newcomer inherits the road first; the road is re-aimed second.',
+    text: 'Write the two lines in the wrong order — P.coupling ← X before X.coupling ← P.coupling — and watch the rake break. The moment C3’s coupling is re-aimed at X, the address of C4 is overwritten. No pointer in the world aims at C4 or C5 any more. They have not moved. They are still coupled to each other, still full of records. But they are unreachable: **orphaned** — still there, with no road left to them. This is the classic pointer bug of linked-list work. Its moral is a discipline worth building into your fingers: never overwrite a pointer you have not already copied somewhere else. The newcomer inherits the road first. The road is re-aimed second.',
   },
 
   {
     kind: 'figure',
-    caption: 'The insert witness: coach X (violet) couples between C3 and C4 of the five-coach rake — exactly two re-directed couplings, numbered 1 and 2 (amber), with the retired C3→C4 coupling ghosted out above; C1, C2, C4 and C5 never move. Beneath it, ghosted, chapter 2’s answer to the same request: the berth-5 ripple, 67 shifts (72 − 5) into berths 6..72 of the 72-berth slab. Two pointer writes against sixty-seven record re-seatings.',
+    caption: 'The insert witness: coach X (violet) couples between C3 and C4 of the five-coach rake — exactly two re-directed couplings, numbered 1 and 2 (amber), with the retired C3→C4 coupling ghosted out above. C1, C2, C4 and C5 never move. Beneath it, ghosted, sits chapter 2’s answer to the same request: the berth-5 ripple, 67 shifts (72 − 5) into berths 6..72 of the 72-berth slab. Two pointer writes, against sixty-seven record re-seatings.',
     svg: ds31InsertWitnessSvg(),
   },
 
   {
     kind: 'para',
-    text: 'Hold the two halves of the figure against each other, because this contrast is the heart of the chapter. Above: the rake’s answer — two amber arrows, two pointer writes, no payload touched, the retired coupling ghosted out above the newcomer. Below: the slab’s answer to the same request — the ripple chapter 2 walked in full, sixty-seven records shoved one berth along, sixty-seven reads and sixty-seven writes, and on a full coach a seventy-third booking refused outright. Same request, same position in the sequence, prices two worlds apart: $O(1)$ against $O(n)$. And note the honesty in the smaller print: the array can refuse for capacity — the slab cannot grow — while the linked list’s only refusal is the siding running out of coaches. The edit the array feared has become the edit the list cannot even feel.',
+    text: 'Hold the two halves of the figure against each other. This contrast is the heart of the chapter. Above: the rake’s answer. Two amber arrows, two pointer writes, no payload touched, the retired coupling ghosted out above the newcomer. Below: the slab’s answer to the same request. The ripple chapter 2 walked in full. Sixty-seven records shoved one berth along — sixty-seven reads and sixty-seven writes. And on a full coach, a seventy-third booking refused outright. Same request. Same position in the sequence. Prices two worlds apart: $O(1)$ against $O(n)$. And note the honesty in the smaller print. The array can refuse for capacity — the slab cannot grow. The linked list’s only refusal is the siding running out of coaches. The edit the array feared has become the edit the list cannot even feel. Keep that pair of prices in your mind — the table at the end of the lesson will ask for it.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 1. Walk the insert — coach X between C3 and C4',
     steps: [
-      'Take the off-peak rake as it rolls: five coaches, C1 C2 C3 C4 C5, the engine’s head at C1, every coupling aimed at the next coach, and the van C5’s coupling at null.',
-      'So, couple X in: X’s rear coupling is aimed at C4 — the newcomer inherits the road ahead — and C3’s coupling is re-aimed from C4 to X. Those are the only two writes.',
+      'Take the off-peak rake as it rolls: five coaches, C1 C2 C3 C4 C5. The engine’s head sits at C1. Every coupling is aimed at the next coach. The van C5’s coupling sits at null.',
+      'So, couple X in: X’s rear coupling is aimed at C4 — the newcomer inherits the road ahead. And C3’s coupling is re-aimed from C4 to X. Those are the only two writes.',
       'Now, read the rake front to back: the head boards C1, the couplings run C1 → C2 → C3 → X → C4 → C5, and the van still ends the chain at null — the after-state reads C1 C2 C3 X C4 C5.',
       'Check what never moved: C1, C2, C4 and C5 — not one berth, not one record, not one address changed for them; their couplings still aim exactly where they aimed before.',
       'Hence the census: two re-couplings, zero shifts, six coaches where five rolled — against the slab’s 67 shifts ($72 - 5$) for a berth-5 insert on the full coach; insert at a known node is $O(1)$.',
@@ -419,17 +419,17 @@ export const blocks31b: Block[] = [
 
   {
     kind: 'para',
-    text: 'An honest qualifier must be pinned to that price before it is printed anywhere: the $O(1)$ insert is an insert at a known node. The shunter was already standing at C3 — the pointer to the coach behind the gap was in hand. If the request had read merely *put X fourth in the rake*, and nobody held C3, the walk to C3 would be extra work, and that walk is the next section’s subject. The cost table’s row, when this lesson prints it, will say insert-at-known-node, and the qualifier is not decoration; it is the difference between a constant and a walk. What the structure guarantees is that once the position is in hand, the edit itself never grows with the rake.',
+    text: 'An honest qualifier must be pinned to that price before it is printed anywhere. The $O(1)$ insert is an **insert at a known node**. The shunter was already standing at C3. The pointer to the coach behind the gap was in hand. Suppose the request had read merely *put X fourth in the rake* — and nobody held C3. Then the walk to C3 would be extra work. That walk is the next section’s subject. The cost table’s row, when this lesson prints it, will say insert-at-known-node. The qualifier is not decoration. It is the difference between a constant and a walk. What the structure guarantees is this: once the position is in hand, the edit itself never grows with the rake. Keep the qualifier in your pocket — the examination will ask for it.',
   },
 
   {
     kind: 'para',
-    text: 'One insert needs no walk at all, and it is worth naming because the next lesson depends on it. Coupling a coach directly behind the engine — making it the new first coach — is the same two writes with P replaced by the head itself: X’s coupling is aimed at the old first coach, and the engine’s head is re-aimed at X. No traversal is ever needed, because the head is by definition always in hand. This is why a list that grows at the front — a stack of dirty plates, a feed of incoming bookings — is the linked list’s most natural customer, and it is why the ground texts splice their newcomer at the head: the front is the one position that never needs finding.',
+    text: 'One insert needs no walk at all. It is worth naming, because the next lesson depends on it. Couple a coach directly behind the engine — make it the new first coach. That is the same two writes, with P replaced by the head itself. X’s coupling is aimed at the old first coach. The engine’s head is re-aimed at X. No traversal is ever needed, because the head is, by definition, always in hand. That is why a list that grows at the front — a stack of dirty plates, a feed of incoming bookings — is the linked list’s most natural customer. A plate goes on the top; a booking joins the front — the same easy move. And it is why the ground texts splice their newcomer at the head: the front is the one position that never needs finding.',
   },
 
   {
     kind: 'para',
-    text: 'That evening the festival forecast shrinks again, and X is wanted elsewhere. Uncoupling it is the insert run backwards, minus a write: the shunter, standing at C3, re-aims C3’s coupling from X to C4 — one pointer write — and X rolls back to the siding. The rake reads C1 C2 C3 C4 C5 again, and nothing else changed. Chapter 2’s mirror is exact: deleting berth 5 of the full slab closed ranks behind it with the same sixty-seven shifts the insert had paid. One re-direction against sixty-seven — the delete witness, and the second half of the trade.',
+    text: 'That evening the festival forecast shrinks again, and X is wanted elsewhere. Uncoupling it is the insert run backwards, minus a write. The shunter, standing at C3, re-aims C3’s coupling from X to C4 — one pointer write — and X rolls back to the siding. The rake reads C1 C2 C3 C4 C5 again. Nothing else changed. Chapter 2’s mirror is exact. Deleting berth 5 of the full slab closed ranks behind it with the same sixty-seven shifts the insert had paid. One re-direction against sixty-seven. That is the delete witness — and the second half of the trade. Two writes in, one write out: the insert and the delete are twins.',
   },
 
   {
@@ -445,19 +445,19 @@ export const blocks31b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Two footnotes to the delete, both of them craft rather than cost. First, the predecessor: on a singly linked rake, deleting C4 itself is not one write, because the coupling that must turn is C3’s — the coach in front owns the pointer — so the walk must reach the coach behind the target; and a request to delete the first coach must instead turn the engine’s head, re-aiming it from C1 to C2, which is still one write, but a different pointer. Lesson 3.2’s header-node craft exists to make these cases uniform. Second, the siding: X does not vanish when it uncouples; the memory it occupies returns to the free store — in C, by an explicit release; in Java, when the collector sweeps. A coupling still aimed at a departed coach is a dangling pointer, and following it leads into whatever now stands on the siding — the classic silent corruption. The list’s craft is pointer hygiene.',
+    text: 'Two footnotes to the delete. Both are craft, not cost. First, the **predecessor** — the coach behind. On a singly linked rake, deleting C4 itself is not one write. The coupling that must turn is C3’s; the coach in front owns the pointer. So the walk must reach the coach behind the target. And a request to delete the first coach must instead turn the engine’s head, re-aiming it from C1 to C2. That is still one write, but a different pointer. Lesson 3.2’s header-node craft exists to make these cases uniform. Second, the siding. X does not vanish when it uncouples. The memory it occupies returns to the free store — in C, by an explicit release; in Java, when the collector sweeps. A coupling still aimed at a departed coach is a **dangling pointer**. Follow it, and you land in whatever now stands on the siding — the classic silent corruption. The list’s craft is pointer hygiene.',
   },
 
   {
     kind: 'para',
-    text: 'Notice, finally, what the two witnesses never touch: payload. No berth moved, no record was read or rewritten, and no coach body — seventy-two berths at four bytes, the same 288 bytes chapter 2 poured as a slab — went anywhere. The array’s edits move data because its geometry demands it; the list’s edits move addresses because its order is stored. The sale improves as payloads grow: re-aiming one pointer costs the same whether a coach carries seventy-two berths or a full pantry car, while the slab’s ripple re-seats every byte behind the gap. With small records the difference is a constant factor; with large ones it is the whole decision — the ground texts’ standing advice to move pointers rather than records, here in railway uniform.',
+    text: 'Notice, finally, what the two witnesses never touch: payload. No berth moved. No record was read or rewritten. No coach body — seventy-two berths at four bytes, the same 288 bytes chapter 2 poured as a slab — went anywhere. The array’s edits move data, because its geometry demands it. The list’s edits move addresses, because its order is stored. And the sale improves as payloads grow. Re-aiming one pointer costs the same whether a coach carries seventy-two berths or a full pantry car. The slab’s ripple re-seats every byte behind the gap. With small records, the difference is a constant factor. With large ones, it is the whole decision. Big payload, big saving — that is when the coupling really pays its rent. It is the ground texts’ standing advice — move pointers, not records — here in railway uniform.',
   },
 
   {
     kind: 'callout',
     tone: 'theorem',
     title: 'Two writes in, one write out',
-    text: 'The edit census of the singly linked list, priced on the rake: insert after a known coach — 2 pointer writes; delete a known coach with its predecessor in hand — 1 pointer write; both $O(1)$, both independent of the rake’s length. The array’s same-position edits: 67 shifts in ($72 - 5$) and 67 shifts out — $O(n)$, growing with the coach, 71 demanded at the head. The price did not vanish between the structures; it moved from the edit verbs to the read verbs — which is the next section, exactly.',
+    text: 'The edit census of the singly linked list, priced on the rake. Insert after a known coach: 2 pointer writes. Delete a known coach, with its predecessor in hand: 1 pointer write. Both $O(1)$. Both independent of the rake’s length. The array’s same-position edits: 67 shifts in ($72 - 5$) and 67 shifts out — $O(n)$, growing with the coach, 71 demanded at the head. The price did not vanish between the structures. It moved from the edit verbs to the read verbs. Which is the next section, exactly.',
   },
 
   {
@@ -668,20 +668,20 @@ export const blocks31c: Block[] = [
 
   {
     kind: 'para',
-    text: 'Ask the rake the question chapter 2’s slab answered in its sleep. A conductor with a manifest wants one thing: the fifth coach — C5, where the festival party rides. On the slab this request is arithmetic: berth 37’s record was one computed read, $\\mathrm{base} + 4 \\cdot (37 - 1) = \\mathrm{base} + 144$, one multiplication and one addition from the berth number alone. On the rake the request is a walk. The engine’s head points at C1 — following it boards the walk onto the first coach — and from C1 the only road is the couplings: C1’s coupling delivers C2, C2’s delivers C3, C3’s delivers C4, and C4’s at last delivers C5. Four couplings, four hops, one coach at a time. There is no stride anywhere on a rake.',
+    text: 'Ask the rake the question chapter 2’s slab answered in its sleep. A conductor with a manifest wants one thing: the fifth coach, C5, where the festival party rides. On the slab, this request is arithmetic. Berth 37’s record was one computed read, $\\mathrm{base} + 4 \\cdot (37 - 1) = \\mathrm{base} + 144$ — one multiplication and one addition from the berth number alone. On the rake, the request is a walk. The engine’s head points at C1; following it boards the walk onto the first coach. And from C1, the only road is the couplings. C1’s coupling delivers C2. C2’s delivers C3. C3’s delivers C4. And C4’s, at last, delivers C5. Four couplings, four hops, one coach at a time. There is no stride anywhere on a rake. Remember that number — four hops for the fifth coach; it returns in the cost table.',
   },
 
   {
     kind: 'para',
-    text: 'Why can no arithmetic shortcut the walk? Because the address no longer knows the position. On the slab, berth 37 rode at $\\mathrm{base} + 144$ precisely because it stood thirty-six record widths in — the address was the position, printed in bytes. On the rake, the coaches stand wherever the siding had room when they were coupled; C4’s address does not encode C5’s, and the only place C5’s address exists in the entire structure is inside C4’s next field. A machine could compute the middle of a slab because a slab is one object with a base and a width; a rake is eight objects joined by stored numbers, and the stored numbers must be read one at a time, in order, because each one is the only key to the next.',
+    text: 'Why can no arithmetic shortcut the walk? Because the address no longer knows the position. On the slab, berth 37 rode at $\\mathrm{base} + 144$ for a plain reason: it stood thirty-six record widths in. The address was the position, printed in bytes. On the rake, the coaches stand wherever the siding had room when they were coupled. C4’s address does not encode C5’s. The only place C5’s address exists in the entire structure is inside C4’s next field. A machine could compute the middle of a slab, because a slab is one object with a base and a width. A rake is eight objects joined by stored numbers. Those numbers must be read one at a time, in order — each one is the only key to the next. No address knows the position, so no address can skip ahead.',
   },
 
   {
     kind: 'list',
     items: [
-      'The coaches stand wherever the siding had room — an address on the rake carries no order, so no arithmetic can compute *the fifth* from *the first*.',
-      'The address of each coach exists in exactly one place — its predecessor’s next field — so there is no directory to consult, only the road itself.',
-      'Reaching a node therefore means reading the pointer that names it, and each such read hands you exactly one new node: the walks run one coupling at a time, in order, from the head.',
+      'The coaches stand wherever the siding had room. An address on the rake carries no order, so no arithmetic can compute *the fifth* from *the first*.',
+      'The address of each coach exists in exactly one place: its predecessor’s next field. So there is no directory to consult — only the road itself.',
+      'So reaching a node means reading the pointer that names it. Each such read hands you exactly one new node. The walks run one coupling at a time, in order, from the head.',
     ],
   },
 
@@ -715,34 +715,34 @@ export const blocks31c: Block[] = [
 
   {
     kind: 'para',
-    text: 'Price the walk as a class, because that is what the cost table will print. Reaching the k-th coach follows $k - 1$ couplings — four for C5 — and the worst request on the eight-coach rake is the van itself: C8, seven couplings away, the whole live road. On a rake of $n$ coaches the worst walk is $n - 1$ hops and the average is about half that, but the register does not grade on averages: access on a linked list is $O(n)$, against the slab’s $O(1)$. The quietest superpower of chapter 2 — the computed read — is precisely what the coupling cannot buy. That is the honesty this section owes: the structure that made insertion two writes made every positional read a walk.',
+    text: 'Price the walk as a class, because that is what the cost table will print. Reaching the k-th coach follows $k - 1$ couplings — four for C5. The worst request on the eight-coach rake is the van itself: C8, seven couplings away, the whole live road. On a rake of $n$ coaches the worst walk is $n - 1$ hops. The average is about half that — but the register does not grade on averages. Access on a linked list is $O(n)$, against the slab’s $O(1)$. The quietest superpower of chapter 2 — the computed read — is precisely what the coupling cannot buy. That is the honesty this section owes. The structure that made insertion two writes made every positional read a walk.',
   },
 
   {
     kind: 'para',
-    text: 'Searching generalises the walk, and chapter 1’s oldest census returns to be re-priced. The by-name scan of chapter 1 hunted Indrayani — ninth on the roster — through nine probes, one comparison per record until the match. On the rake the same hunt runs on couplings: the search starts at the head, boards C1, compares what it finds, and follows one coupling at a time until the target’s coach is reached or the van’s null ends the road. A search that finds its target on coach Ck has followed k couplings from the engine — the boarding read first, then the couplings of C1 through C$_{k-1}$ — with a comparison at every landing. A target on the van costs the whole road; an absent target costs the whole road plus the null. Searching is linear, $O(n)$, always: it is the access walk with its eyes open.',
+    text: 'Searching generalises the walk. Chapter 1’s oldest census returns to be re-priced. The by-name scan of chapter 1 hunted Indrayani — ninth on the roster — through nine probes, one comparison per record until the match. On the rake, the same hunt runs on couplings. The search starts at the head. It boards C1, compares what it finds, and follows one coupling at a time — until the target’s coach is reached, or the van’s null ends the road. A search that finds its target on coach Ck has followed k couplings from the engine. The boarding read comes first, then the couplings of C1 through C$_{k-1}$, with a comparison at every landing. A target on the van costs the whole road. An absent target costs the whole road plus the null. Searching is linear, $O(n)$, always. It is the access walk with its eyes open — eyes open, feet on the couplings, one coach at a time.',
   },
 
   {
     kind: 'para',
-    text: 'And the jewel of the sorted array is structurally unavailable here. Binary search worked because the middle of a sorted slab is an address: compute it, stride there, compare, halve. On a linked list the middle coach is not an address — it is a place four hops from the engine on the eight-coach rake, reachable only by walking. A binary search that must walk to its middle pays the whole access price at every halving: reach the middle in 4 hops, compare, reach the new quarter in more hops, and the logarithm drowns in the walking. Sortedness cannot buy the stride back, because sortedness is a property of the payloads, and the stride was a property of the slab. That is the honest cost of losing the arithmetic: the search census is linear, permanently.',
+    text: 'And the jewel of the sorted array is structurally unavailable here. **Binary search** — halve the range, compare, repeat — worked because the middle of a sorted slab is an address. Compute it. Stride there. Compare. Halve. On a linked list the middle coach is not an address. It is a place four hops from the engine on the eight-coach rake, reachable only by walking. A binary search that must walk to its middle pays the whole access price at every halving. Reach the middle in 4 hops. Compare. Reach the new quarter in more hops. The logarithm drowns in the walking. Sortedness cannot buy the stride back. Sortedness is a property of the payloads; the stride was a property of the slab. Halving a walk is still a walk. That is the honest cost of losing the arithmetic: the search census is linear, permanently.',
   },
 
   {
     kind: 'callout',
     tone: 'warn',
     title: 'Sorting the list does not unlock binary search',
-    text: 'The classic learner’s error: sort the linked list, then expect $O(\\log n)$ search. The sort is real — the payloads can ride in order, and lesson 3.3 will keep polynomial terms in exactly such an order — but binary search needs random access, and the list has none: every jump to the middle is a walk from the engine. Searching a sorted linked list still walks one coupling at a time; the order helps a scan stop early, nothing more. On the cost table the search row reads $O(n)$ for the linked list beside the array’s $O(n)$ linear scan — or $O(\\log n)$ when the sorted slab lends its arithmetic. Random access is the slab’s property, and no ordering of the payloads can rent it.',
+    text: 'The classic learner’s error: sort the linked list, then expect $O(\\log n)$ search. The sort is real. The payloads can ride in order, and lesson 3.3 will keep polynomial terms in exactly such an order. But binary search needs random access, and the list has none. Every jump to the middle is a walk from the engine. Searching a sorted linked list still walks one coupling at a time. The order helps a scan stop early — nothing more. On the cost table, the search row reads $O(n)$ for the linked list, beside the array’s $O(n)$ linear scan — or $O(\\log n)$ when the sorted slab lends its arithmetic. Random access is the slab’s property. No ordering of the payloads can rent it.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 2. Walk the access — the fifth coach from the engine',
     steps: [
-      'Take the request as the conductor makes it: coach C5, the fifth from the engine — no berth arithmetic exists anywhere on a rake, so the only road is the couplings.',
-      'So, board: the engine’s head is read, and it hands the walk C1 — the boarding read, one pointer followed before any coach-to-coach hop happens.',
-      'Now, hop: C1’s coupling delivers C2, C2’s delivers C3, C3’s delivers C4, and C4’s delivers C5 — four coupling hops, each a read of one stored address and a jump to where it aims.',
-      'Check the ledger: one boarding read plus four hops — five pointer reads and one payload read to stand at C5 — while the slab read berth 37 as $\\mathrm{base} + 4 \\cdot (37 - 1) = \\mathrm{base} + 144$ in one stride.',
+      'Take the request as the conductor makes it: coach C5, the fifth from the engine. No berth arithmetic exists anywhere on a rake. So the only road is the couplings.',
+      'So, board: the engine’s head is read, and it hands the walk C1. That is the boarding read — one pointer followed before any coach-to-coach hop happens.',
+      'Now, hop: C1’s coupling delivers C2. C2’s delivers C3. C3’s delivers C4. And C4’s delivers C5 — four coupling hops, each a read of one stored address and a jump to where it aims.',
+      'Check the ledger: one boarding read plus four hops. That is five pointer reads and one payload read to stand at C5 — while the slab read berth 37 as $\\mathrm{base} + 4 \\cdot (37 - 1) = \\mathrm{base} + 144$ in one stride.',
       'Hence the class: reaching Ck costs $k - 1$ coupling hops (four for C5, seven for the van C8), so access on an $n$-coach rake is $O(n)$ against the slab’s $O(1)$ — the trade’s other shoulder.',
     ],
     answer: 'The walk to C5: the boarding read plus four coupling hops — C1 → C2 → C3 → C4 → C5 — against the slab’s one stride to berth 37 (base + 144): access $O(n)$ versus $O(1)$.',
@@ -752,7 +752,7 @@ export const blocks31c: Block[] = [
 
   {
     kind: 'para',
-    text: 'Now both structures have earned their prices, and the table can carry both columns. Chapter 2 printed the array’s rows with witnesses: access $O(1)$ — berth 37 in one stride; insert $O(n)$ — the 67-shift ripple at berth 5 of the full coach, with the 73rd booking refused; delete $O(n)$ — the same ripple closing ranks, the tail delete a lone $O(1)$. This lesson adds the second column with its own witnesses: access $O(n)$ — four couplings to C5, seven to the van; insert-at-known-node $O(1)$ — the two re-couplings; delete-known-node $O(1)$ — the single re-direction. Read the rows as traded prices, not as verdicts: the two columns are mirror images, and the mirror is the point.',
+    text: 'Now both structures have earned their prices, and the table can carry both columns. Chapter 2 printed the array’s rows with witnesses. Access $O(1)$ — berth 37 in one stride. Insert $O(n)$ — the 67-shift ripple at berth 5 of the full coach, with the 73rd booking refused. Delete $O(n)$ — the same ripple closing ranks, the tail delete a lone $O(1)$. This lesson adds the second column with its own witnesses. Access $O(n)$ — four couplings to C5, seven to the van. Insert-at-known-node $O(1)$ — the two re-couplings. Delete-known-node $O(1)$ — the single re-direction. Read the rows as traded prices, not as verdicts. The two columns are mirror images, and the mirror is the point.',
   },
 
   {
@@ -769,53 +769,53 @@ export const blocks31c: Block[] = [
 
   {
     kind: 'para',
-    text: 'Say the trade in one sentence, because it is the heart of the chapter: the coupling buys the cheap insert and the cheap delete, and charges for them with the walk — every read by position pays what every edit stopped paying. Neither column wins; they price different verbs. A reservation ledger that grows all day and is only ever read front to back should ride a linked list; a festival roster, fixed at seventy-two berths and read by berth number all afternoon, belongs on the slab. The data structures course is not a catalogue of good and bad structures — it is a price list, and the engineer’s job is to match the bill to the verbs the workload actually performs.',
+    text: 'Say the trade in one sentence, because it is the heart of the chapter. The coupling buys the cheap insert and the cheap delete, and charges for them with the walk — every read by position pays what every edit stopped paying. Neither column wins. They price different verbs. A reservation ledger that grows all day, and is only ever read front to back, should ride a linked list. A festival roster, fixed at seventy-two berths and read by berth number all afternoon, belongs on the slab. The data structures course is not a catalogue of good and bad structures. It is a price list. The engineer’s job is to match the bill to the verbs the workload actually performs.',
   },
 
   {
     kind: 'para',
-    text: 'The table is honest about time; be honest about space too. The slab spent not one byte on order — contiguity made adjacency free, seventy-two berths at 4 bytes, 288 bytes of payload and nothing else. The rake spends one pointer field per node, always: 8 couplings on the eight-coach rake, 7 live and the van’s null, whether the rake carries a full festival or rolls empty-benched. The pointer is overhead — bytes spent on structure rather than payload — and it is the standing price of storing the order. A doubly coupled rake, counted below, spends two. The space column is the time column’s quiet twin: contiguous structures pack, linked structures pay per link.',
+    text: 'The table is honest about time. Be honest about space too. The slab spent not one byte on order. Contiguity made adjacency free: seventy-two berths at 4 bytes, 288 bytes of payload, and nothing else. The rake spends one pointer field per node — always. 8 couplings on the eight-coach rake, 7 live and the van’s null, whether the rake carries a full festival or rolls empty-benched. The pointer is overhead: bytes spent on structure rather than payload. It is the standing price of storing the order. One pointer per coach — that is the rent. A doubly coupled rake, counted below, spends two. The space column is the time column’s quiet twin. Contiguous structures pack. Linked structures pay per link.',
   },
 
   {
     kind: 'para',
-    text: 'And one machine honesty, named lightly as chapter 2 named it: locality. Walking a slab in order walks memory in order — the cache keeps a neighbourhood hot, and the walk rides it. Walking a rake follows addresses that were handed out wherever the siding had room: consecutive hops may land at opposite ends of memory, and every miss is paid in full. The computer-organisation texts own the cache’s whole hierarchy; this book only records the standing result — the slab is the best locality citizen there is, and the linked list is a citizen of nowhere in particular — and moves on. Locality is the third column nobody prints on the cost table, and the array wins it without entry.',
+    text: 'And one machine honesty, named lightly as chapter 2 named it: **locality** — whether neighbours in the list are neighbours in memory. Walking a slab in order walks memory in order. The cache keeps a neighbourhood hot, and the walk rides it. Walking a rake follows addresses handed out wherever the siding had room. Consecutive hops may land at opposite ends of memory, and every miss is paid in full. The computer-organisation texts own the cache’s whole hierarchy. This book only records the standing result — the slab is the best locality citizen there is, and the linked list is a citizen of nowhere in particular — and moves on. Locality is the third column nobody prints on the cost table. The array wins it without entry.',
   },
 
   {
     kind: 'callout',
     tone: 'theorem',
     title: 'The second column, priced and pinned',
-    text: 'Linked access $O(n)$ — four couplings to C5, seven to the van, $k - 1$ to the k-th coach. Insert at a known node $O(1)$ — two re-couplings. Delete a known node $O(1)$ — one re-direction. Beside them, the array’s column: access $O(1)$ — berth 37 in one stride; insert $O(n)$ — 67 shifts at berth 5; delete $O(n)$ — 67 closing. The trade named: the coupling buys the cheap edit and charges the walk; the geometry buys the computed read and charges the ripple.',
+    text: 'Linked access $O(n)$ — four couplings to C5, seven to the van, $k - 1$ to the k-th coach. Insert at a known node $O(1)$ — two re-couplings. Delete a known node $O(1)$ — one re-direction. Beside them, the array’s column: access $O(1)$ — berth 37 in one stride; insert $O(n)$ — 67 shifts at berth 5; delete $O(n)$ — 67 closing. And the trade, named: the coupling buys the cheap edit and charges the walk. The geometry buys the computed read and charges the ripple.',
   },
 
   { kind: 'heading', text: 'The null coupling and the empty rake — the census and the door ahead' },
 
   {
     kind: 'para',
-    text: 'Close the lesson with the census that makes the structure precise, because examinations and interviews both live on these counts. The eight-coach rake carries exactly eight couplings — one per coach, since the coupling is a field of the node: seven live, C1 through C7 each aiming at a successor, and the van C8’s aimed at null. The null is not the absence of a pointer; it is a written value, the end of the chain made testable, and every walk in this lesson has been testing for it in silence — *while curr ≠ null* is the loop that ends a rake. Beside the eight stands the engine’s head, a ninth pointer but not a coach coupling: the door, not a link. Count them on your fingers before any examination: 8 = 7 + 1.',
+    text: 'Close the lesson with the census that makes the structure precise. Examinations and interviews both live on these counts. The eight-coach rake carries exactly eight couplings — one per coach, since the coupling is a field of the node. Seven are live: C1 through C7, each aiming at a successor. And the van C8’s is aimed at null. The null is not the absence of a pointer. It is a written value — the end of the chain, made testable. Every walk in this lesson has been testing for it in silence. *while curr ≠ null* is the loop that ends a rake. Beside the eight stands the engine’s head — a ninth pointer, but not a coach coupling. It is the door, not a link. The census is small enough to hold in one hand. Count them on your fingers before any examination: 8 = 7 + 1.',
   },
 
   {
     kind: 'para',
-    text: 'The valley also runs doubly coupled rakes — each coach carries a front coupling beside its rear one — and the census doubles: 8 coaches × 2 = 16 couplings, of which 14 are live, and two hang null: the front coupling at the engine’s end of the first coach, and the van’s rear. The doubly linked craft is lesson 3.2’s subject — the backward walk, the $O(1)$ delete of a known coach without first hunting its predecessor — but its census belongs here, because the counting habit is the same: every pointer field is either an address or the written null, and the arithmetic of the structure is the arithmetic of those fields. Double the fields, double the census, and note what the doubling buys: a road that runs both ways.',
+    text: 'The valley also runs doubly coupled rakes. Each coach carries a front coupling beside its rear one — and the census doubles. 8 coaches × 2 = 16 couplings. Fourteen are live, and two hang null: the front coupling at the engine’s end of the first coach, and the van’s rear. The doubly linked craft is lesson 3.2’s subject — the backward walk, the $O(1)$ delete of a known coach without first hunting its predecessor. But its census belongs here, because the counting habit is the same. Every pointer field is either an address or the written null. The arithmetic of the structure is the arithmetic of those fields. Double the fields, double the census. And note what the doubling buys: a road that runs both ways. Both directions, one extra pointer per coach — a fair price, says lesson 3.2.',
   },
 
   {
     kind: 'para',
-    text: 'And the strangest census is the emptiest. An engine rolls out with no coaches coupled at all: what does the reservation system hold? Not nothing — one pointer. The head, aimed at null: the empty list is a pointer, not an absence. This deserves a moment of respect, because it is what makes the structure total. The empty rake can be tested — is the head null? It can be walked — the walk stops at once. And it can be inserted into, by the same two writes as any other insert: X’s coupling takes the head’s current target (null, so X becomes the van), and the head takes X. Uniformity is the deeper virtue: the empty case is not a special case, and code that handles the general insert handles the first coach for free.',
+    text: 'And the strangest census is the emptiest. An engine rolls out with no coaches coupled at all. What does the reservation system hold? Not nothing — one pointer. The head, aimed at null. The empty list is a pointer, not an absence. This deserves a moment of respect, because it is what makes the structure total. The empty rake can be tested — is the head null? It can be walked — the walk stops at once. And it can be inserted into, by the same two writes as any other insert. X’s coupling takes the head’s current target — null, so X becomes the van. And the head takes X. Uniformity is the deeper virtue. The empty case is not a special case. Code that handles the general insert handles the first coach for free. An empty list that still works — that is a well-made door.',
   },
 
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The GATE lens — pointer after-states',
-    text: 'GATE CSE Section 4, Programming and Data Structures, examines exactly this lesson’s furniture: the after-state of a re-coupling sequence (given three pointer writes, what does the list read?), the link counts of insert and delete (2 and 1 on a singly linked list — and which link changes: the predecessor’s), the $O(1)$ against $O(n)$ classification of access and edit, and the null-termination walks. When a question shows you pointer-assignment lines, redraw the rake and follow the arrows with a pencil — the examination loves the state after the writes, and the discipline is always the same two questions: which pointer was overwritten, and who still aims at the orphan.',
+    text: 'GATE CSE Section 4, Programming and Data Structures, examines exactly this lesson’s furniture. The after-state of a re-coupling sequence: given three pointer writes, what does the list read? The link counts of insert and delete: 2 and 1 on a singly linked list — and which link changes? The predecessor’s. The $O(1)$ against $O(n)$ classification of access and edit. And the null-termination walks. When a question shows you pointer-assignment lines, redraw the rake and follow the arrows with a pencil. The examination loves the state after the writes. The discipline is always the same two questions: which pointer was overwritten, and who still aims at the orphan.',
   },
 
   {
     kind: 'para',
-    text: 'The linked idea is now priced, but it is not yet crafted. Walking a real rake demands more discipline than this lesson needed: a header node that makes the head-insert uniform; the two-pointer walk, one hand on the coach behind and one on the coach at hand; the reversal that turns the maintenance rake M1 through M4 around, coupling by coupling, without losing the head; the sentinel; the doubly and circular variants the valley runs. That craft is lesson 3.2. Lesson 3.3 then spends the idea twice on real work — the fare polynomials and the off-season sparse booking grid — where the linked list sells sparseness at the price of the walk. And chapter 4 waits at the platform with the first structures that ride either rail: the stack and the queue, the plate dispenser and the tea-stall line, implemented on the slab and on the couplings both. The cost table now has two columns; the rest of this book fills in the rows.',
+    text: 'The linked idea is now priced, but it is not yet crafted. Walking a real rake demands more discipline than this lesson needed. A header node that makes the head-insert uniform. The two-pointer walk — one hand on the coach behind, one on the coach at hand. The reversal that turns the maintenance rake M1 through M4 around, coupling by coupling, without losing the head. The sentinel. The doubly and circular variants the valley runs. That craft is lesson 3.2. Lesson 3.3 then spends the idea twice on real work — the fare polynomials and the off-season sparse booking grid — where the linked list sells sparseness at the price of the walk. And chapter 4 waits at the platform with the first structures that ride either rail: the stack and the queue, the plate dispenser and the tea-stall line, implemented on the slab and on the couplings both. The cost table now has two columns. The rest of this book fills in the rows.',
   },
 
   {
@@ -823,7 +823,7 @@ export const blocks31c: Block[] = [
     title: 'Check yourself',
     items: [
       {
-        q: 'What makes the eight-coach rake a linked list — where does the order of the coaches live?',
+        q: 'What makes the eight-coach rake a linked list? Where does the order of the coaches live?',
         options: [
           'In stored pointers — each coach carries its berths and one rear coupling aimed at the next coach; the coaches’ addresses carry no order at all',
           'In the coaches’ addresses — the railway always parks C2 a fixed distance after C1, so position is computable',
@@ -833,7 +833,7 @@ export const blocks31c: Block[] = [
         ],
         answer: 0,
         explain:
-          'The order of a linked list lives in the nodes’ next fields: C4’s coupling is the only thing in the world that says C5 follows C4, and the coaches may stand anywhere in memory — option 0. Option 1 describes the array, where adjacency is geometry: on the slab berth $i + 1$ began exactly where berth $i$ ended, which is precisely what a list does not promise. Option 2 invents an index — a manifest of positions would be an array, a second structure the linked list does not have and does not need. Option 3 invents payload-borne order: the data fields hold records, and the structure never reads them to find the road — that is the difference between a traversal and a search. Option 4 half-agrees and then fails: the coupling carries the road onward, but the address carries nothing about distance or order — no arithmetic leads from C4’s address to C5’s, which is exactly the access honesty of section 3.',
+          'The order of a linked list lives in the nodes’ next fields. C4’s coupling is the only thing in the world that says C5 follows C4. The coaches may stand anywhere in memory — option 0. Option 1 describes the array, where adjacency is geometry: on the slab, berth $i + 1$ began exactly where berth $i$ ended. That is precisely what a list does not promise. Option 2 invents an index. A manifest of positions would be an array — a second structure the linked list does not have and does not need. Option 3 invents payload-borne order. The data fields hold records, and the structure never reads them to find the road. That is the difference between a traversal and a search. Option 4 half-agrees, then fails. The coupling carries the road onward, but the address carries nothing about distance or order. No arithmetic leads from C4’s address to C5’s — exactly the access honesty of section 3.',
       },
       {
         q: 'The maintainer couples coach X between C3 and C4 of the five-coach rake. Exactly which pointer values change?',
@@ -846,7 +846,7 @@ export const blocks31c: Block[] = [
         ],
         answer: 3,
         explain:
-          'The insert after a known coach is two writes: X.coupling ← C4 — the newcomer inherits the road ahead — and C3.coupling ← X — the coach behind re-aims; the after-state reads C1 C2 C3 X C4 C5 and nothing else changes — option 3. Option 0 forgets that X’s coupling is a pointer field that must be written: a coupling aimed at nothing would end the rake at X and orphan C4 and C5. Option 1 imports the array’s ripple — no coach re-seats, because order is re-directed, not shifted; C4 and C5 never move. Option 2 misstates which pointer turns: the head still aims at C1 — only an insert directly behind the engine re-aims the head. Option 4 invents writes: C1 and C2 sit upstream of the edit, and their couplings still aim exactly where they aimed before.',
+          'The insert after a known coach is two writes. X.coupling ← C4 — the newcomer inherits the road ahead. And C3.coupling ← X — the coach behind re-aims. The after-state reads C1 C2 C3 X C4 C5, and nothing else changes — option 3. Option 0 forgets that X’s coupling is a pointer field that must be written. A coupling aimed at nothing would end the rake at X, and orphan C4 and C5. Option 1 imports the array’s ripple. No coach re-seats, because order is re-directed, not shifted; C4 and C5 never move. Option 2 misstates which pointer turns. The head still aims at C1 — only an insert directly behind the engine re-aims the head. Option 4 invents writes. C1 and C2 sit upstream of the edit, and their couplings still aim exactly where they aimed before.',
       },
       {
         q: 'A conductor wants the fifth coach, C5. What does reaching it cost on the eight-coach rake?',
@@ -859,7 +859,7 @@ export const blocks31c: Block[] = [
         ],
         answer: 1,
         explain:
-          'Reaching C5 walks the couplings between C1 and C5: C1 → C2, C2 → C3, C3 → C4, C4 → C5 — four hops, one at a time, with the engine’s head as the boarding read that hands the walk C1 — option 1. Option 0 is the array’s price: berth 37 was one stride because the address was the position, and on a rake no arithmetic names the fifth coach. Option 2 counts coaches rather than couplings — five coaches stand on the road, but only four couplings lie between C1 and C5; the boarding read of the head is a pointer read, but it is not a coupling hop between coaches. Option 3 quotes the walk to the van: C8 is the worst case at seven hops, not C5. Option 4 imagines a random-access head — the head aims at exactly one coach, C1; it is a door, not a directory.',
+          'Reaching C5 walks the couplings between C1 and C5. C1 → C2, C2 → C3, C3 → C4, C4 → C5 — four hops, one at a time, with the engine’s head as the boarding read that hands the walk C1 — option 1. Option 0 is the array’s price. Berth 37 was one stride, because the address was the position; on a rake, no arithmetic names the fifth coach. Option 2 counts coaches rather than couplings. Five coaches stand on the road, but only four couplings lie between C1 and C5. The boarding read of the head is a pointer read, but it is not a coupling hop between coaches. Option 3 quotes the walk to the van: C8 is the worst case at seven hops, not C5. Option 4 imagines a random-access head. The head aims at exactly one coach, C1. It is a door, not a directory.',
       },
       {
         q: 'The payloads on a linked rake are sorted. Why does binary search still not ride the list?',
@@ -872,7 +872,7 @@ export const blocks31c: Block[] = [
         ],
         answer: 4,
         explain:
-          'Binary search needs random access: to compare against the middle, the structure must jump there by arithmetic. On a slab the middle is computed — the base plus half the width; on a rake the middle coach is four hops from the engine, and every halving step begins with a walk — option 4. Option 0 confuses the existence of a middle coach with the ability to jump to it: knowing that C4 is the middle does not put C4’s address in hand. Option 1 is false economy: following one coupling is constant work; the problem is that halving requires many follows, not that any follow is slow. Option 2 is simply confused — payloads order perfectly well on a list, and lesson 3.3 keeps polynomial terms in order; what is missing is positional arithmetic, not sortability. Option 3 misreads null: the van’s null ends a walk at the tail, not at the middle — the walk to the middle meets no null at all.',
+          'Binary search needs random access: to compare against the middle, the structure must jump there by arithmetic. On a slab the middle is computed — the base plus half the width. On a rake the middle coach is four hops from the engine, and every halving step begins with a walk — option 4. Option 0 confuses the existence of a middle coach with the ability to jump to it. Knowing that C4 is the middle does not put C4’s address in hand. Option 1 is false economy. Following one coupling is constant work; the problem is that halving requires many follows, not that any follow is slow. Option 2 is simply confused. Payloads order perfectly well on a list, and lesson 3.3 keeps polynomial terms in order; what is missing is positional arithmetic, not sortability. Option 3 misreads null. The van’s null ends a walk at the tail, not at the middle — the walk to the middle meets no null at all.',
       },
       {
         q: 'An engine rolls out with no coaches coupled at all. What does the reservation system’s list hold?',
@@ -885,7 +885,7 @@ export const blocks31c: Block[] = [
         ],
         answer: 3,
         explain:
-          'The empty-rake law: an empty list is one pointer, the head, written null — it exists, it is testable (is the head null?), and the first insertion is the same two writes as any insertion: X’s coupling takes the null (X becomes the van), then the head takes X — option 3. Option 0 denies the structure its identity: the pointer is the structure, and walking an empty list is the well-defined act of testing the head and stopping. Option 1 describes a header or sentinel node — a real and useful craft, but lesson 3.2’s, and not what an empty list is. Option 2 describes an array: capacity is declared at build time and exists empty — the list has no capacity at all, only nodes and pointers. Option 4 invents a self-loop: the engine is not a node, the head never aims at it, and a list whose head aimed at itself would walk forever.',
+          'The empty-rake law: an empty list is one pointer, the head, written null. It exists. It is testable — is the head null? And the first insertion is the same two writes as any insertion: X’s coupling takes the null (X becomes the van), then the head takes X — option 3. Option 0 denies the structure its identity. The pointer is the structure, and walking an empty list is the well-defined act of testing the head and stopping. Option 1 describes a header or sentinel node — a real and useful craft, but lesson 3.2’s, and not what an empty list is. Option 2 describes an array: capacity is declared at build time and exists empty. The list has no capacity at all — only nodes and pointers. Option 4 invents a self-loop. The engine is not a node; the head never aims at it; and a list whose head aimed at itself would walk forever.',
       },
     ],
   },
@@ -913,9 +913,9 @@ export const blocks31c: Block[] = [
             q: 'The insert walk. On the five-coach off-peak rake, X couples between C3 and C4. Write the after-state of the whole rake, name the two writes, and list every coach that did not move — then state the cost against the slab’s berth-5 insert.',
             solution: [
               'Take the rake before the edit: C1 C2 C3 C4 C5, the engine’s head at C1 and the van C5’s coupling at null.',
-              'So, write 1: X.coupling ← C4 — the newcomer inherits the road ahead; write 2: C3.coupling ← X — the coach behind re-aims.',
+              'So, write 1: X.coupling ← C4 — the newcomer inherits the road ahead. Write 2: C3.coupling ← X — the coach behind re-aims.',
               'Now, read the rake front to back: C1 C2 C3 X C4 C5 — six coaches, the head unchanged, the van still C5 with its null.',
-              'Check the unmoved: C1, C2, C4 and C5 — not one berth, not one record, not one address changed for them; only two pointer values in the whole structure were written.',
+              'Check the unmoved: C1, C2, C4 and C5. Not one berth, not one record, not one address changed for them. Only two pointer values in the whole structure were written.',
               'Hence the contrast: two re-couplings, $O(1)$, against the slab’s berth-5 insert on the full 72-berth coach — 67 shifts ($72 - 5$), $O(n)$, with the 73rd booking refused outright.',
             ],
             answer:
@@ -929,11 +929,11 @@ export const blocks31c: Block[] = [
           {
             q: 'The contrast, priced in writes. Chapter 2’s berth-5 insert on the full 72-berth coach re-seated 67 records. Price both structures’ inserts precisely — the count of writes, what each write moves, and the class — and name the one qualifier the linked price carries.',
             solution: [
-              'Take the array’s bill as chapter 2 pinned it: 67 records re-seated from berths 5..71 into 6..72 — $72 - 5 = 67$ — each shift a record read and a record write, plus the newcomer’s single write at the opened gap: $O(n)$.',
-              'So, the capacity clause: on the full slab the would-be 73rd booking was refused at the door outright — the slab cannot grow mid-journey, and that refusal is the array’s own honesty.',
+              'Take the array’s bill as chapter 2 pinned it: 67 records re-seated from berths 5..71 into 6..72 — $72 - 5 = 67$. Each shift is a record read and a record write. Plus the newcomer’s single write at the opened gap: $O(n)$.',
+              'So, the capacity clause: on the full slab the would-be 73rd booking was refused at the door outright. The slab cannot grow mid-journey — and that refusal is the array’s own honesty.',
               'Now, the linked bill: X.coupling ← C4 and C3.coupling ← X — two pointer writes, no record read, no record written, no coach moved: $O(1)$.',
-              'Check the growth: the array’s ripple widens with the coach — 71 shifts demanded at the head berth ($72 - 1$) — while the linked insert costs the same two writes on a rake of any length.',
-              'Hence the qualifier: the $O(1)$ is insert at a known node — the pointer to C3 must already be in hand; finding C3 is a walk, and that walk is the access census of the next exercise.',
+              'Check the growth: the array’s ripple widens with the coach — 71 shifts demanded at the head berth ($72 - 1$). The linked insert costs the same two writes on a rake of any length.',
+              'Hence the qualifier: the $O(1)$ is insert at a known node. The pointer to C3 must already be in hand. Finding C3 is a walk, and that walk is the access census of the next exercise.',
             ],
             answer:
               'Array: 67 shifts ($72 - 5$), each a read and a write, plus the newcomer’s write — $O(n)$; linked: two pointer writes, nothing moved — $O(1)$ at a known node, the walk to the node excepted.',
@@ -941,11 +941,11 @@ export const blocks31c: Block[] = [
           {
             q: 'The access ledger. The conductor wants coach C5 of the eight-coach rake. Walk the request hop by hop, give the general law for the k-th coach, and price the worst case — then recite what the slab charged for the same family of request.',
             solution: [
-              'Take the only road: the engine’s head is the boarding read — it hands the walk C1 — and from C1 each hop is one read of a stored address.',
+              'Take the only road: the engine’s head is the boarding read — it hands the walk C1. From C1, each hop is one read of a stored address.',
               'So, the hops to C5: C1 → C2, C2 → C3, C3 → C4, C4 → C5 — four coupling hops, one coach at a time, no stride anywhere on a rake.',
-              'Now, the general law: the k-th coach stands $k - 1$ couplings from C1 — C5 four, the van C8 seven — and on an $n$-coach rake the worst walk is $n - 1$ hops.',
+              'Now, the general law: the k-th coach stands $k - 1$ couplings from C1 — C5 four, the van C8 seven. On an $n$-coach rake the worst walk is $n - 1$ hops.',
               'Check the class: every hop is a read, so access is $O(n)$; the slab read berth 37 as $\\mathrm{base} + 4 \\cdot (37 - 1) = \\mathrm{base} + 144$ — one multiplication, one addition, one read, $O(1)$.',
-              'Hence the honest trade: the structure that made the insert two writes made the positional read a walk — the price moved from the edit verbs to the read verbs, and the cost table’s two columns are mirror images.',
+              'Hence the honest trade: the structure that made the insert two writes made the positional read a walk. The price moved from the edit verbs to the read verbs, and the cost table’s two columns are mirror images.',
             ],
             answer:
               'C5 costs the boarding read plus four coupling hops ($k - 1$ for the k-th coach; the van C8, seven); access is $O(n)$ against the slab’s one-stride $O(1)$ — base + 144 for berth 37.',
@@ -961,10 +961,10 @@ export const blocks31c: Block[] = [
             q: 'The delete witness and its precondition. X must leave the rake again. Say exactly which pointer changes and how many writes the delete costs; then explain why the singly linked walk needs the coach behind X in hand, and what changes when the departing coach is C1 itself.',
             solution: [
               'Take the after-state of the insert: C1 C2 C3 X C4 C5, with C3’s coupling aimed at X and X’s aimed at C4.',
-              'So, the delete: C3.coupling ← X.coupling — one re-direction, and C3 aims straight at C4; X rolls to the siding and the rake reads C1 C2 C3 C4 C5 again.',
-              'Now, the precondition: the coupling that must turn belongs to the coach behind, so the shunter must hold C3, not merely X — on a singly linked rake no pointer leads from X back to C3.',
+              'So, the delete: C3.coupling ← X.coupling — one re-direction, and C3 aims straight at C4. X rolls to the siding, and the rake reads C1 C2 C3 C4 C5 again.',
+              'Now, the precondition: the coupling that must turn belongs to the coach behind. So the shunter must hold C3, not merely X — on a singly linked rake, no pointer leads from X back to C3.',
               'Check the mirror: the slab’s berth-5 delete closed ranks with the same 67 shifts the insert had paid; the linked delete is one write, $O(1)$ — but only with the predecessor in hand.',
-              'Hence the boundary case: deleting C1 itself turns no coach coupling — the pointer that must change is the engine’s head, re-aimed from C1 to C2: still one write, but a different pointer, the special case lesson 3.2’s header-node craft exists to remove.',
+              'Hence the boundary case: deleting C1 itself turns no coach coupling. The pointer that must change is the engine’s head, re-aimed from C1 to C2. Still one write, but a different pointer — the special case lesson 3.2’s header-node craft exists to remove.',
             ],
             answer:
               'One re-direction — C3.coupling ← C4 — at $O(1)$ with the predecessor in hand; deleting C1 re-aims the head itself, still one write; the slab’s mirror delete shifted 67.',
@@ -979,9 +979,9 @@ export const blocks31c: Block[] = [
             solution: [
               'Take the slab’s column with its witnesses: access $O(1)$ — berth 37 at base + 144, one stride; insert $O(n)$ — 67 shifts at berth 5 ($72 - 5$), the 73rd refused on a full slab; delete $O(n)$ — the same 67 closing ranks.',
               'So, the rake’s column: access $O(n)$ — four couplings to C5, seven to the van; insert at a known node $O(1)$ — two re-couplings; delete a known node $O(1)$ — one re-direction.',
-              'Now, the trade in one sentence: the coupling buys the cheap edit and charges the walk; the geometry buys the computed read and charges the ripple — neither column wins, they price different verbs.',
-              'Check (a): the festival roster is read by berth number all day — the positional read is the workload, and the slab’s $O(1)$ stride is the whole decision; its fixed 72-berth size violates nothing.',
-              'Hence (b): the ledger grows with every booking — capacity is the slab’s fatal clause — and is only ever read front to back, a traversal both structures walk in $O(n)$; the rake’s two-write insert and honest walk fit the verbs exactly.',
+              'Now, the trade in one sentence: the coupling buys the cheap edit and charges the walk. The geometry buys the computed read and charges the ripple. Neither column wins — they price different verbs.',
+              'Check (a): the festival roster is read by berth number all day. The positional read is the workload, and the slab’s $O(1)$ stride is the whole decision. Its fixed 72-berth size violates nothing.',
+              'Hence (b): the ledger grows with every booking — capacity is the slab’s fatal clause. And it is only ever read front to back, a traversal both structures walk in $O(n)$. The rake’s two-write insert and honest walk fit the verbs exactly.',
             ],
             answer:
               'Array: access $O(1)$ (base + 144), insert $O(n)$ (67 shifts), delete $O(n)$ (67 closing); linked: access $O(n)$ (4 couplings to C5), insert $O(1)$ (two re-couplings), delete $O(1)$ (one re-direction) — the festival roster rides the slab, the growing ledger rides the rake.',
@@ -996,11 +996,11 @@ export const blocks31c: Block[] = [
           {
             q: 'The door question — capacity, null and the empty rake. Explain why the rake never refuses a ninth coach; count the pointer census of the loaded rake and of the doubly coupled rake; state what the empty rake holds and why the first insertion is not a special case; and name the one refusal the linked world still owns.',
             solution: [
-              'Take the capacity clause head on: the slab was poured at 72 slots and refused the 73rd booking; the rake was never poured at all — a 9th coach couples in with the same two writes as the 8th, wherever the siding has room for it.',
+              'Take the capacity clause head on: the slab was poured at 72 slots and refused the 73rd booking. The rake was never poured at all. A 9th coach couples in with the same two writes as the 8th, wherever the siding has room for it.',
               'So, the censuses: the loaded rake carries 8 couplings — 7 live (C1→C2 … C7→C8) and the van’s null — plus the engine’s head beside them; the doubly coupled rake carries 16 = 14 live + 2 nulls, the front at the engine’s end and the van’s back.',
-              'Now, the empty rake: the head, aimed at null — one pointer, not nothing; the empty list exists, is testable, and is walkable, the walk stopping at once.',
-              'Check the first insertion: X’s coupling takes the head’s current target — the null, so X becomes the van — and the head takes X: the same two writes as any insert, so the empty case costs no special code at all.',
-              'Hence the one refusal left: the siding itself — overflow occurs only when the free store runs out of room, when there is no coach left to couple; within memory the list grows without declared limit, and pays for the freedom in pointer fields and walked reads.',
+              'Now, the empty rake: the head, aimed at null — one pointer, not nothing. The empty list exists, is testable, and is walkable, the walk stopping at once.',
+              'Check the first insertion: X’s coupling takes the head’s current target — the null, so X becomes the van. And the head takes X. The same two writes as any insert — the empty case costs no special code at all.',
+              'Hence the one refusal left: the siding itself. Overflow occurs only when the free store runs out of room, when there is no coach left to couple. Within memory the list grows without declared limit — and pays for the freedom in pointer fields and walked reads.',
             ],
             answer:
               'No declared capacity — a 9th coach couples in with two writes wherever it stands; the census 8 = 7 + 1 (doubly 16 = 14 + 2); the empty rake is the head aimed at null, inserted into by the same two writes; the only refusal left is the free store running empty.',
@@ -1167,21 +1167,21 @@ function ds32ReversalWalkSvg(): string {
 }
 
 export const blocks32a: Block[] = [
-  { kind: 'heading', text: 'The craft the coupling demands' },
+  { kind: 'heading', text: 'The craft the coupling asks of you' },
 
   {
     kind: 'para',
-    text: 'Lesson 3.1 left the Amba Valley Railway with a new structure and a signed trade agreement. The coupled rake — eight coaches, C1 through C8, each carrying its berths and one coupling to the next — buys its insertions at two re-directions and pays for them with the walk: reaching coach C5 means reading four couplings from the engine, where the contiguous slab of chapter 2 reached berth 37 in a single stride. That agreement is signed, and this lesson will not re-negotiate it. What the agreement did not cover is the craft of operating on the rake — the discipline of hands and couplings that lets a yard guard edit a moving structure without wrecking it. This lesson is that craft, and it begins with an uncomfortable admission: the coupling is a jealous mechanism.',
+    text: 'Lesson 3.1 left the Amba Valley Railway with a new structure and a signed trade agreement. The deal was this. The coupled rake — eight coaches, C1 through C8, each carrying its berths and one coupling to the next — buys its insertions at two re-directions. In exchange, it pays with the walk. Reaching coach C5 means reading four couplings from the engine. And the contiguous slab of chapter 2 reached berth 37 in a single stride. That agreement is signed, and this lesson will not re-negotiate it. A deal is a deal, on the railway as anywhere. What the agreement did not cover is the craft of operating on the rake — the discipline of hands and couplings that lets a yard guard edit a moving structure without wrecking it. This lesson is that craft. It begins with an uncomfortable admission: the coupling is a jealous mechanism.',
   },
 
   {
     kind: 'para',
-    text: 'The array forgave a certain carelessness. A record misplaced in a slab was never lost, because the berth arithmetic found it again: any berth was one computed address away, and the slab’s geometry survived a clerk’s bad day. A linked rake forgives nothing. Each coach is reachable by exactly one road — the chain of couplings leading forward from the engine — and no arithmetic replaces that road. Drop the chain and the coach is gone from the system’s point of view, though its steel still stands in the siding with every berth intact. The whole craft of pointer work follows from this one fact, and it is worth saying as a law: the coupling is the only road back.',
+    text: 'The array forgave a certain carelessness. Suppose a clerk put a record in the wrong berth. No disaster — the berth arithmetic found it again. Any berth was one computed address away, and the slab’s geometry survived a clerk’s bad day. A linked rake forgives nothing. Each coach is reachable by exactly one road: the chain of couplings leading forward from the engine. No arithmetic replaces that road. Drop the chain, and the coach is gone from the system’s point of view. Its steel still stands in the siding. Every berth is still intact. Yet nobody can reach it. The whole craft of pointer work follows from this one fact, and it is worth saying as a law: the coupling is the only road back.',
   },
 
   {
     kind: 'para',
-    text: 'Fix the vocabulary precisely before the first edit. A pointer is a variable whose content is not data but the location of a node — a hand laid on one specific coach, able to pull the whole coach along. On our railway every coupling is a pointer: the engine’s head coupling points at C1, C3’s coupling points at C4, and the guard van’s back coupling points at null — the special location that means “nothing further, the rake ends here”. A traversal is the verb that uses them: a walk along the couplings, one node at a time, from a starting pointer toward a target or the end. And the tool that keeps a traversal honest is the cursor: a pointer variable whose only job is to hold the walk’s current position, deliberately distinct from the head pointer, so that the walk may move without the rake moving.',
+    text: 'Fix the vocabulary before the first edit. Think of a hand resting on one coach. A **pointer** is a variable whose content is not data but the location of a node — a hand laid on one specific coach, able to pull the whole coach along. On our railway every coupling is a pointer. The engine’s head coupling points at C1. C3’s coupling points at C4. And the guard van’s back coupling points at null — the special location that means “nothing further, the rake ends here”. Now meet the verb that uses them. A **traversal** is a walk along the couplings, one node at a time, from a starting pointer toward a target or the end. And the tool that keeps a traversal honest is the **cursor**: a pointer variable whose only job is to hold the walk’s current position. It is deliberately distinct from the **head pointer**, which names the rake’s first node, so that the walk may move without the rake moving. Hold onto these four words — the whole lesson leans on them.',
   },
 
   {
@@ -1196,46 +1196,46 @@ export const blocks32a: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'The only road back',
-    text: 'The slab keeps a map — every berth’s address is computed from its number, so a lost note costs one multiplication. The rake keeps a rope — the only way to a coach is to hold some coupling that leads to it, directly or through neighbours. Every rule in this lesson, from the header node to the two-pointer walk, is a protection for that rope, and every classic bug of pointer work — the orphaned rake, the lost tail, the self-pointing coach — is a violation of the two laws above wearing a different costume.',
+    text: 'The slab keeps a map — every berth’s address is computed from its number, so a lost note costs one multiplication. The rake keeps a rope — the only way to a coach is to hold some coupling that leads to it, directly or through neighbours. Can you see the difference? Every rule in this lesson, from the header node to the two-pointer walk, is a protection for that rope. And every classic bug of pointer work — the **orphaned rake**, the lost tail, the self-pointing coach — is a violation of the two laws above, wearing a different costume.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'pointer', def: 'A variable whose content is the location of a node rather than data — on the railway, a hand on a coach; every coupling is a pointer.' },
-      { term: 'head pointer', def: 'The pointer that names the rake’s first node — the engine’s record of where the chain begins; lose it and every coach becomes unreachable.' },
-      { term: 'traversal', def: 'A walk along the couplings from a starting pointer, one node per step — the linked list’s fundamental verb, and the subject of this lesson’s discipline.' },
-      { term: 'cursor', def: 'A pointer variable that carries a walk’s current position, deliberately separate from the head pointer — the walk moves, the head stays.' },
-      { term: 'orphaned rake', def: 'A chain of nodes still coupled and still in memory, with no live pointer leading to it — the fate every rule in this lesson exists to prevent.' },
+      { term: 'pointer', def: 'A variable whose content is the location of a node rather than data — on the railway, a hand resting on a coach; every coupling on the rake is a pointer.' },
+      { term: 'head pointer', def: 'The pointer that names the rake’s first node — the engine’s record of where the chain begins. Lose it, and every coach behind it becomes unreachable.' },
+      { term: 'traversal', def: 'A walk along the couplings from a starting pointer, one node per step — the linked list’s fundamental verb, and the very discipline this lesson teaches.' },
+      { term: 'cursor', def: 'A pointer variable that carries a walk’s current position, deliberately separate from the head pointer — the walk may move, while the head stays put.' },
+      { term: 'orphaned rake', def: 'A chain of nodes still coupled and still in memory, with no live pointer leading to it — the sad fate that every rule in this lesson exists to prevent.' },
     ],
   },
 
-  { kind: 'heading', text: 'The engine as header — uniformity at the front' },
+  { kind: 'heading', text: 'The engine as header — making the front ordinary' },
 
   {
     kind: 'para',
-    text: 'Begin with the boundary that causes the most trouble: the front of the rake. Suppose the clerk must couple a fresh coach X directly behind the engine, ahead of C1, and suppose — for one unhappy moment — that the rake has no header: the head pointer stands alone before C1, pointing at it. The front insert must then re-couple the head itself: head ← X, and X’s coupling ← C1. An interior insert never writes the head — lesson 3.1’s witness coupled X between C3 and C4 with two re-directions, C3 → X and X → C4, and left the head untouched. Two spellings for one verb. Worse, every routine that edits the front must branch first — “is the coach behind me nothing, or a node?” — and a branch that some code path forgets is a bug waiting for the morning it matters.',
+    text: 'Begin with the boundary that causes the most trouble: the front of the rake. The clerk must couple a fresh coach X directly behind the engine, ahead of C1. Now suppose — for one unhappy moment — that the rake has no header. The head pointer stands alone before C1, pointing at it. The front insert must then re-couple the head itself: head ← X, and X’s coupling ← C1. Compare that with an interior insert, which never writes the head. Lesson 3.1’s witness coupled X between C3 and C4 with two re-directions — C3 → X and X → C4 — and left the head untouched. Two spellings for one verb — and the yard has no patience for that. Worse, every routine that edits the front must branch first: “is the coach behind me nothing, or a node?” And a branch that some code path forgets is a bug, quietly waiting for the morning it matters.',
   },
 
   {
     kind: 'para',
-    text: 'The railway’s own furniture dissolves the special case. The engine already stands before C1; this chapter simply promotes it: let the engine be a node — the header node — that holds no berths and carries one real coupling, engine.next, which points at C1. A header node (a sentinel in the classical literature, a dummy node in the trade) is a node whose data means nothing and whose whole job is to stand permanently at the boundary: never deleted, never re-coupled from outside, always the coach behind the first coach. Now the front of the rake is a coupling like any other. Couple X at the front and the code is insert-after-the-engine: X’s coupling ← engine.next, which held C1, and then engine.next ← X. Two re-directions — the same two re-directions, in the same order, as inserting after C3. One verb, one spelling, and the branch has nowhere left to live.',
+    text: 'The railway’s own furniture dissolves the special case. The engine already stands before C1. This chapter simply gives it a promotion: let the engine be a node — the **header node** — that holds no berths and carries one real coupling, engine.next, which points at C1. A header node (a sentinel in the classical literature, a dummy node in the trade) is a node whose data means nothing. Its whole job is to stand permanently at the boundary: never deleted, never re-coupled from outside, always the coach behind the first coach. Now the front of the rake is a coupling like any other. Couple X at the front, and the code is simply insert-after-the-engine: X’s coupling ← engine.next, which held C1, and then engine.next ← X. Two re-directions — the same two re-directions, in the same order, as inserting after C3. One verb, one spelling — and the branch has nowhere left to live. The special case is simply gone.',
   },
 
   {
     kind: 'para',
-    text: 'The uniformity reaches all the way down to the empty rake, which is where boundary bugs love to hide. Lesson 3.1’s empty-rake law: the engine with no coaches is the head pointing at null — the empty list is one pointer, not nothing. With the header in place, even that case runs the ordinary spelling: engine.next holds null, so X’s coupling ← null and engine.next ← X are the same two writes, and the rake reads X — one coach, coupled to the engine ahead and to null behind. Front, middle, empty: three situations, one spelling. That is the header’s whole gift — it converts the question “am I at the boundary?” into the always-answerable “who is behind me?”, and behind every coach, worst case, stands the engine.',
+    text: 'The sameness reaches all the way down to the empty rake — the very place boundary bugs love to hide. Lesson 3.1’s empty-rake law: the engine with no coaches is the head pointing at null. The empty list is one pointer, not nothing. With the header in place, even that case runs the ordinary spelling. engine.next holds null, so X’s coupling ← null and engine.next ← X are the same two writes. And the rake reads X: one coach, coupled to the engine ahead and to null behind. Front, middle, empty — three situations, one spelling. Test it yourself on all three rows of the ledger below. That is the header’s whole gift. It converts the question “am I at the boundary?” into a question that can always be answered: “who is behind me?” And behind every coach, worst case, stands the engine.',
   },
 
   {
     kind: 'example',
-    title: 'Illustration 1. Walk the header — two front insertions, one spelling',
+    title: 'Illustration 1. Walk the header — two front insertions, one single spelling',
     steps: [
-      'Take the express as the yard opens: the engine in place as header, engine.next holding C1, and the fresh coach X waiting in the siding, coupled to nothing.',
-      'So, run the uniform insert: X.next ← engine.next — the newcomer anchors the old first coach before anything turns — and then engine.next ← X. Two re-directions; the head pointer, which names the engine, is never written.',
-      'Now, read the rake: X C1 C2 … C8 — X at the front, every original coach exactly where it stood, nothing re-spotted, nothing searched.',
-      'Now, take a second fresh coach Y and run the same spelling: Y.next ← engine.next, which now holds X, and then engine.next ← Y. The rake reads Y X C1 … C8.',
-      'Hence the census: two insertions, four re-directions, zero branches consulted — and had the rake been empty, the identical two writes would have coupled X alone, because engine.next holding null is just another value to anchor.',
+      'Take the express as the yard opens: the engine stands in place as the header, engine.next holds C1, and the fresh coach X waits in the siding, coupled to nothing.',
+      'So, run the uniform insert: X.next ← engine.next — the newcomer anchors the old first coach before anything turns — and then engine.next ← X. Two re-directions. And the head pointer, which names the engine, is never written.',
+      'Now, read the rake: X C1 C2 … C8 — X sits at the front, every original coach exactly where it stood, nothing re-spotted, nothing searched.',
+      'Now, take a second fresh coach Y and run the very same spelling: Y.next ← engine.next, which now holds X, and then engine.next ← Y. The rake reads Y X C1 … C8.',
+      'Hence the census: two insertions, four re-directions, zero branches consulted. And had the rake been empty? The identical two writes would have coupled X alone, because engine.next holding null is just another value to anchor.',
     ],
     answer: 'Every front insertion is insert-after-the-engine — two re-directions, one spelling — and the head pointer itself never changes.',
   },
@@ -1255,12 +1255,12 @@ export const blocks32a: Block[] = [
     kind: 'callout',
     tone: 'warn',
     title: 'The clerk who re-couples too soon',
-    text: 'Swap the two lines — node.next ← newCoach first — and the damage is instant and silent. The old value of node.next is overwritten before anyone saved it: the whole tail of the rake is still coupled to itself, but no pointer from the engine reaches it any more, and the second line, newCoach.next ← node.next, now copies the newcomer’s own position into itself. No error is raised; the ledger simply lies. This is the anchor law in miniature, and it is why every correct re-coupling in this lesson is written in the same order: the new coupling holds the old target before the old coupling turns.',
+    text: 'Swap the two lines — write node.next ← newCoach first — and the damage is instant and silent. The old value of node.next is overwritten before anyone saved it. The whole tail of the rake is still coupled to itself. But no pointer from the engine reaches it any more. And the second line, newCoach.next ← node.next, now copies the newcomer’s own position into itself. No error is raised. The ledger simply lies. This is the **anchor law** in miniature, and it is why every correct re-coupling in this lesson is written in the same order: the new coupling holds the old target before the old coupling turns.',
   },
 
   {
     kind: 'table',
-    caption: 'The header ledger — three situations at the front, one spelling',
+    caption: 'The header ledger — three different situations at the front, and one single spelling for all three',
     head: ['Situation', 'engine.next before', 'The two writes', 'The rake reads after'],
     rows: [
       ['Fresh X behind the engine', 'C1', 'X.next ← C1 · engine.next ← X', 'X C1 C2 … C8'],
@@ -1269,26 +1269,26 @@ export const blocks32a: Block[] = [
     ],
   },
 
-  { kind: 'heading', text: 'The traversal discipline — two hands on the rake' },
+  { kind: 'heading', text: 'The traversal craft — two hands on the rake' },
 
   {
     kind: 'para',
-    text: 'Now the walk itself, and a job that needs it. A coach must come out of the middle of a rake — a brake test failed, a berth board must be swapped — and the yard guard cannot “just pull it”. A singly linked coach knows exactly one neighbour: the coach its own coupling points at. It does not know who points at it. To unhook C4 you must write the coupling of C3 — the coach behind — and to write C3’s coupling you must first reach C3, which means walking from the engine. Lesson 3.1’s access honesty now carries a working purpose: the walk is not a cost to grumble at, it is how the predecessor is found at all.',
+    text: 'Now the walk itself — and a job that needs it. A coach must come out of the middle of a rake. A brake test failed. A berth board must be swapped. But the yard guard cannot “just pull it”. Why not? A singly linked coach knows exactly one neighbour: the coach its own coupling points at. It does not know who points at it. To unhook C4 you must write the coupling of C3, the coach behind. And to write C3’s coupling you must first reach C3 — which means walking from the engine. Lesson 3.1’s access honesty now carries a working purpose. The walk is not a cost to grumble at. It is how the predecessor is found at all.',
   },
 
   {
     kind: 'para',
-    text: 'The discipline that does this safely uses two pointers, never one, and the pins name it the two-pointer discipline. prev is the hand on the coach behind; curr is the hand on the coach at hand. The pair advances one coach at a time: curr steps onto the next coach, and prev follows onto the coach curr just left. Because the engine stands permanently at the front, prev starts at the engine — never at null — so even the first coach of the rake has a “coach behind it”. That is the header’s gift to the walk as much as to the insert: the pair starts at (engine, C1), and the boundary case is gone before the first step is taken.',
+    text: 'The discipline that does this safely uses two pointers, never one — the pins name it the **two-pointer discipline**. prev is the hand on the coach behind. curr is the hand on the coach at hand. The pair advances one coach at a time: curr steps onto the next coach, and prev follows onto the coach curr just left. Because the engine stands permanently at the front, prev starts at the engine — never at null. So even the first coach of the rake has a “coach behind it”. That is the header’s gift to the walk, just as much as to the insert. The pair starts at (engine, C1), and the boundary case is gone before the first step is taken.',
   },
 
   {
     kind: 'para',
-    text: 'Why two hands rather than one? Because the edit is written in prev’s coupling while curr is being examined. A one-handed walk arrives at the doomed coach holding only curr — and the predecessor is already behind it, one coupling back, with no hand on it. The walker must either start over and walk again, or guess. Two hands make the walk single-pass: prev is already standing where the write will happen, curr is already what the write will bypass, and the re-direction is one line. This is the shape of every careful list edit in this book — walk to the pair, write one coupling — and the deletion re-direction walked below is spelled with exactly these two hands.',
+    text: 'Why two hands rather than one? Because the edit is written in prev’s coupling while curr is being examined. Picture a one-handed walk. It arrives at the doomed coach holding only curr. The predecessor is already behind it, one coupling back — with no hand on it. The walker must either start over and walk again, or guess. Neither is good. Two hands make the walk single-pass: prev is already standing where the write will happen, curr is already what the write will bypass, and the re-direction is one line. Two hands, one pass — that is the whole trick. This is the shape of every careful list edit in this book — walk to the pair, then write one coupling. And the deletion re-direction walked below is spelled with exactly these two hands.',
   },
 
   {
     kind: 'para',
-    text: 'The discipline’s other half protects the walk’s start, and the pins name it the sentinel discipline: never lose the head. The guard always returns to the engine — the engine is the fixed home the rake is reached through, and no walk may write it. The classic bug is a count-walk that uses the head pointer itself as its cursor: each step overwrites the only record of where the rake begins. The walk ends with the head pointer holding null — the engine still stands in the yard, the coaches are still coupled, but no pointer reaches either — and the rake is orphaned. The fix is the vocabulary of this section: the head is read into a cursor, and the cursor — prev and curr — does the moving.',
+    text: 'The discipline’s other half protects the walk’s start, and the pins name it the **sentinel discipline**: never lose the head. The guard always returns to the engine. The engine is the fixed home the rake is reached through, and no walk may write it. Now for the classic bug. A count-walk uses the head pointer itself as its cursor, and each step overwrites the only record of where the rake begins. The walk ends with the head pointer holding null. The engine still stands in the yard. The coaches are still coupled. But no pointer reaches either — and the rake is orphaned. The fix is the vocabulary of this section: the head is read into a cursor, and the cursor — prev and curr — does the moving.',
   },
 
   {
@@ -1306,12 +1306,12 @@ export const blocks32a: Block[] = [
     kind: 'callout',
     tone: 'warn',
     title: 'The orphaned rake',
-    text: 'The orphan does not crash anything — that is what makes it the classic bug. The coaches stand in the siding, coupled exactly as before; a program that happened to keep another pointer into the middle of the rake would still find its coach. What is lost is the entrance: the head was the only pointer into the chain, and it now holds null. In languages with manual memory management, the orphaned nodes are also unfreed — memory booked forever for a rake nobody can reach. The sentinel discipline is the standing rule: the head is read, never written; every walk moves a cursor, and the guard always returns to the engine.',
+    text: 'The orphan does not crash anything — and that is exactly what makes it the classic bug. The coaches stand in the siding, coupled exactly as before. A program that happened to keep another pointer into the middle of the rake would still find its coach. What is lost is the entrance. The head was the only pointer into the chain, and it now holds null. In languages with manual memory management, the orphaned nodes are also unfreed: memory booked forever for a rake nobody can reach. The sentinel discipline is the standing rule. The head is read, never written. Every walk moves a cursor, and the guard always returns to the engine.',
   },
 
   {
     kind: 'para',
-    text: 'With both hands and the head law in place, the deletion re-direction is one line of craft. The short six-coach turn of the express — C1 through C6, with C7 and C8 laid up in the siding — rolls into the yard, and C4 has failed its brake test. The hands start at (engine, C1) and advance by couplings — (C1, C2), (C2, C3) — until curr rests on the doomed coach: prev = C3, curr = C4. The unhooking is a single write, the deletion re-direction: prev.next ← curr.next. C3’s coupling, which pointed at C4, now points at C5; C4 walks away to the siding, coupled to nothing that reaches it; and the turn reads C1 C2 C3 C5 C6. One link written, no coach moved — against the chapter 2 delete at berth 5, which pulled 67 records one berth toward the head.',
+    text: 'With both hands and the head law in place, the deletion re-direction is one line of craft. Watch a real job. The short six-coach turn of the express — C1 through C6, with C7 and C8 laid up in the siding — rolls into the yard, and C4 has failed its brake test. The hands start at (engine, C1) and advance by couplings — (C1, C2), then (C2, C3) — until curr rests on the doomed coach: prev = C3, curr = C4. Can you see the two hands doing all the work? The unhooking is a single write, the deletion re-direction: prev.next ← curr.next. C3’s coupling, which pointed at C4, now points at C5. C4 walks away to the siding, coupled to nothing that reaches it. And the turn reads C1 C2 C3 C5 C6. One link written, no coach moved — against the chapter 2 delete at berth 5, which pulled 67 records one berth toward the head.',
   },
 
   {
@@ -1328,7 +1328,7 @@ export const blocks32a: Block[] = [
 
   {
     kind: 'table',
-    caption: 'The unhooking on the short turn — before and after, one link written',
+    caption: 'The unhooking on the short turn — before and after, with one link written',
     head: ['State', 'The turn reads', 'The coupling that changed'],
     rows: [
       ['Before the brake test fails', 'engine · C1 C2 C3 C4 C5 C6', 'C3.next → C4, and C4.next → C5'],
@@ -1339,19 +1339,19 @@ export const blocks32a: Block[] = [
 
   {
     kind: 'para',
-    text: 'The two hands have now done the yard’s quiet daily work — find a predecessor, write one coupling. Their masterpiece is louder. In the maintenance siding at dusk stands the four-coach rake M1-M2-M3-M4, and the far depot’s inspection line will only take it from the far end first — the rake must present M4 where it now presents M1. The yard could drag four coaches around the siding. The craft does something quieter and stranger: it leaves every coach exactly where it stands, and turns every coupling around.',
+    text: 'The two hands have now done the yard’s quiet daily work: find a predecessor, write one coupling. Their masterpiece is louder. It is dusk in the maintenance siding, and the four-coach rake M1-M2-M3-M4 stands there. The far depot’s inspection line will only take it from the far end first — the rake must present M4 where it now presents M1. The yard could drag four coaches around the siding, of course. But the craft does something quieter, and stranger. It leaves every coach exactly where it stands. And it turns every coupling around.',
   },
 
-  { kind: 'heading', text: 'The reversal — turning every coupling around' },
+  { kind: 'heading', text: 'THE REVERSAL — turning every coupling around' },
 
   {
     kind: 'para',
-    text: 'A reversal re-orients a linked list in place: same coaches, same sidings, every coupling turned to point where it was pointed from, so that the rake reads backwards without a single coach moving. The maintenance siding keeps no spare engine — its head pointer names M1 directly — so this is the one walk of the lesson where prev genuinely starts at null. Watch how the craft absorbs that boundary: not with a branch before the loop, but as the loop’s own first turn. And the walk needs a third hand beyond prev and curr — the anchor next, saved before any coupling turns — because the moment M1’s coupling is re-directed, the forward road to M2 is gone, and the walk must already be holding M2 somewhere. Three hands, then: prev behind, curr at hand, next ahead — the anchor law of this lesson’s opening, now drawn with three fingers. The figure below walks all four hops; the next section names every hand at every hop.',
+    text: 'A **reversal** re-orients a linked list in place: same coaches, same sidings, every coupling turned to point where it was pointed from — so that the rake reads backwards without a single coach moving. The maintenance siding keeps no spare engine. Its head pointer names M1 directly. So this is the one walk of the lesson where prev genuinely starts at null. Watch how the craft absorbs that boundary. Not with a branch before the loop — but as the loop’s own first turn. And the walk needs a third hand beyond prev and curr: the anchor next, saved before any coupling turns. Why? Because the moment M1’s coupling is re-directed, the forward road to M2 is gone. The walk must already be holding M2 somewhere. Three hands, then: prev behind, curr at hand, next ahead — the anchor law of this lesson’s opening, now drawn with three fingers. The figure below walks all four hops. The next section names every hand at every hop.',
   },
 
   {
     kind: 'figure',
-    caption: 'The reversal walk: the maintenance rake M1-M2-M3-M4 at the four visit moments — prev and curr named at every hop (at M1, prev is null), each visit turning one coupling around (emerald arcs), until one head re-assignment leaves the rake reading M4-M3-M2-M1. Four coaches, four coupling re-directions, one head re-assignment — no coach moved in the siding.',
+    caption: 'The reversal walk: the maintenance rake M1-M2-M3-M4 drawn at its four visit moments — prev and curr named at every hop (at M1, prev is null), each visit turning one coupling around (emerald arcs), until one head re-assignment leaves the rake reading M4-M3-M2-M1. Four coaches, four coupling re-directions, one head re-assignment — and no coach moved in the siding.',
     svg: ds32ReversalWalkSvg(),
   },
 ]
@@ -1492,17 +1492,17 @@ function ds32TwoPointerSvg(): string {
 export const blocks32b: Block[] = [
   {
     kind: 'para',
-    text: 'Walk it slowly, the way the yard master teaches it, naming every hand at every hop. Hop 1, standing at M1: prev = null, curr = M1. The anchor goes first — next ← curr.next, so M2 is held before anything turns. Then the turn: curr.next ← prev, which writes M1.next ← null. In one line the old head has become the new tail: M1 is still the first coach in the siding, but nothing points to it from behind any more, and the reversed portion of the rake — read from M1 forward — is already finished, a prefix of length one. The hands advance: prev ← curr, which is M1, and curr ← next, which is M2, and the walk steps on.',
+    text: 'Walk it slowly now, the way the yard master teaches it — naming every hand at every hop. Slow is smooth, the yard master says. Hop 1, standing at M1: prev = null, curr = M1. The anchor goes first — next ← curr.next, so M2 is held before anything turns. Then the turn: curr.next ← prev, which writes M1.next ← null. In one line the old head has become the new tail. M1 is still the first coach in the siding. But nothing points to it from behind any more. And the reversed portion of the rake — read from M1 forward — is already finished: a prefix of length one. The hands advance: prev ← curr, which is M1, and curr ← next, which is M2. The walk steps on.',
   },
 
   {
     kind: 'para',
-    text: 'Hop 2, standing at M2 with prev = M1: the anchor next ← M3, the turn M2.next ← M1, and the reversed prefix reads M2-M1 — two coaches long. Hop 3, standing at M3 with prev = M2: anchor M4, turn M3.next ← M2, prefix M3-M2-M1. Notice what has not happened: no coach has moved, no coupling has been written twice, and the untouched part of the rake — M3 to M4 at hop 3, then only M4 — still points forward, an ordinary rake attached to a backwards one. The walk is a moving boundary: everything behind the boundary is reversed, everything ahead of it is untouched, and the boundary itself is the pair of hands.',
+    text: 'Hop 2, standing at M2 with prev = M1: the anchor next ← M3, the turn M2.next ← M1 — and the reversed prefix reads M2-M1, two coaches long. Hop 3, standing at M3 with prev = M2: anchor M4, turn M3.next ← M2, prefix M3-M2-M1. Now notice what has not happened. No coach has moved. No coupling has been written twice. And the untouched part of the rake — M3 to M4 at hop 3, then only M4 — still points forward: an ordinary rake attached to a backwards one. The walk is a moving boundary. Everything behind the boundary is reversed. Everything ahead of it is untouched. And the boundary itself is the pair of hands. Keep that picture, and the walk reads itself.',
   },
 
   {
     kind: 'para',
-    text: 'Hop 4, standing at M4 with prev = M3: the anchor next ← curr.next reads null — M4 is the van of this little rake — and the turn M4.next ← M3 completes the reversed prefix: M4-M3-M2-M1. The hands advance: prev ← M4, curr ← null, and the loop condition fails — the walk is over. One act remains, and the census insists on counting it separately: the head re-assignment, head ← prev. The head pointer, which has named M1 since the siding was made up, now names M4 — one write, the only write the whole walk makes outside the loop. The rake reads M4-M3-M2-M1, and M1’s coupling, turned at hop 1, holds the null that ends it.',
+    text: 'Hop 4, standing at M4 with prev = M3: the anchor next ← curr.next reads null — M4 is the van of this little rake. And the turn M4.next ← M3 completes the reversed prefix: M4-M3-M2-M1. The hands advance: prev ← M4, curr ← null — and the loop condition fails. The walk is over. One act remains, and the census insists on counting it separately: the head re-assignment, head ← prev. The head pointer, which has named M1 since the siding was made up, now names M4. One write — the only write the whole walk makes outside the loop. The rake reads M4-M3-M2-M1. And M1’s coupling, turned at hop 1, holds the null that ends it.',
   },
 
   {
@@ -1537,13 +1537,13 @@ export const blocks32b: Block[] = [
 
   {
     kind: 'example',
-    title: 'Illustration 2. Walk the reversal — the maintenance rake by dusk',
+    title: 'Illustration 2. Walk the reversal — the maintenance rake at dusk',
     steps: [
-      'Take the siding as it stands: the head naming M1, the couplings running M1 → M2 → M3 → M4 → null, and the inspection line waiting for M4 first.',
-      'So, run the four hops with every hand named: at M1 (prev = null) turn M1.next ← null; at M2 (prev = M1) turn M2.next ← M1; at M3 (prev = M2) turn M3.next ← M2; at M4 (prev = M3) turn M4.next ← M3 — each turn preceded by the anchor save, each turn writing exactly one coupling.',
-      'Now, end the walk: curr ← null fails the loop, prev rests on M4, and the single head re-assignment head ← prev names M4.',
-      'Check the reading from the new head: M4-M3-M2-M1 — every coupling now points where it was pointed from, and M1’s null ends the rake where M4’s null used to.',
-      'Hence the census, exactly as the pins record it: four coaches, four coupling re-directions, one head re-assignment — and no coach re-spotted in the siding; the steel never moved, only the couplings turned.',
+      'Take the siding as it stands: the head names M1, the couplings run M1 → M2 → M3 → M4 → null, and the inspection line waits for M4 first.',
+      'So, run the four hops with every hand named: at M1 (prev = null) turn M1.next ← null; at M2 (prev = M1) turn M2.next ← M1; at M3 (prev = M2) turn M3.next ← M2; at M4 (prev = M3) turn M4.next ← M3 — the anchor save comes before every turn, and every turn writes exactly one coupling.',
+      'Now, end the walk: curr ← null fails the loop, prev rests on M4, and the single head re-assignment, head ← prev, names M4.',
+      'Check the reading from the new head: M4-M3-M2-M1 — every coupling now points where it was pointed from, and M1’s null ends the rake exactly where M4’s null used to.',
+      'Hence the census, exactly as the pins record it: four coaches, four coupling re-directions, one head re-assignment — and no coach re-spotted in the siding. The steel never moved. Only the couplings turned.',
     ],
     answer: 'The rake reads M4-M3-M2-M1 after four re-directions (M1.next ← null, M2.next ← M1, M3.next ← M2, M4.next ← M3) and one head re-assignment (head ← M4); no coach moved.',
   },
@@ -1552,40 +1552,40 @@ export const blocks32b: Block[] = [
     kind: 'callout',
     tone: 'theorem',
     title: 'The reversal census',
-    text: 'Four coaches, four coupling re-directions, ONE head re-assignment — and nothing else. The count generalizes honestly: a rake of $n$ coaches reverses with $n$ coupling writes and one head write, which is $O(n)$ — the same class as the traversal it rides on, and the cheapest possible full reversal, since every coupling must be written at least once and the head must move at least once. What the census forbids is just as instructive: no coach moves, no coupling is written twice, and no new memory is spent — the reversal is in place, and only the links learn a new direction.',
+    text: 'Four coaches, four coupling re-directions, ONE head re-assignment — and nothing else. The count generalizes honestly. A rake of $n$ coaches reverses with $n$ coupling writes and one head write, which is $O(n)$ — the same class as the traversal it rides on. And it is the cheapest possible full reversal, since every coupling must be written at least once, and the head must move at least once. What the census forbids is just as instructive. No coach moves. No coupling is written twice. No new memory is spent. The reversal is **in place** — only the links learn a new direction.',
   },
 
   {
     kind: 'para',
-    text: 'The reversal shows the two hands at full stretch — three, counting the anchor. Before the craft moves on to rakes with more couplings than directions, it is worth one long look at the quieter job the same hands do every morning, because the deletion re-direction walked earlier in this lesson is the operation the next structure will be judged against. The plate below gathers the whole discipline on the six-coach short turn: the walk from the engine, the stop at the doomed coach, and the single re-direction that unhooks it — with the chapter 2 ghost standing in the second panel for the contrast.',
+    text: 'The reversal shows the two hands at full stretch — three hands, counting the anchor. Before the craft moves on to rakes with more couplings than directions, it is worth one long look at the quieter job these same hands do every morning. Why does it matter? Because the deletion re-direction walked earlier in this lesson is the operation the next structure will be judged against. The plate below gathers the whole discipline on the six-coach short turn: the walk from the engine, the stop at the doomed coach, and the single re-direction that unhooks it. And in the second panel, for the contrast, stands the chapter 2 ghost.',
   },
 
   {
     kind: 'figure',
-    caption: 'The two-pointer discipline on the short turn: prev and curr advanced from (engine, C1) through (C1, C2) and (C2, C3) to (C3, C4), and the deletion re-direction prev.next ← curr.next — C3’s coupling re-directed past the doomed C4 straight to C5 (emerald), C4’s own coupling dying with it (dashed) as the coach walks away. One link written, against the slab’s 67-record ripple — and the engine never moved.',
+    caption: 'The two-pointer discipline on the short turn: prev and curr marched from (engine, C1) through (C1, C2) and (C2, C3) all the way to (C3, C4), and the deletion re-direction prev.next ← curr.next — C3’s coupling re-directed past the doomed C4 straight to C5 (emerald), C4’s own coupling dying with it (dashed) as the coach walks away. One link written, against the slab’s 67-record ripple — and the engine never moved.',
     svg: ds32TwoPointerSvg(),
   },
 
   {
     kind: 'para',
-    text: 'Read the plate in the order the yard works it. The hands start at the engine — the header again, converting the boundary into just another starting position — and advance by couplings until curr rests on the failed coach. The re-direction is the one emerald write: prev.next ← curr.next, C3’s coupling now reaching past C4 to C5. The array chapter’s ghost stands in the second panel: the same “remove the fourth item” on the contiguous slab of berths is a 67-record ripple, one berth at a time. The coupled rake pays one re-direction — but notice what it paid earlier, in time the plate does not show: the walk that found the pair, reading couplings from the engine, is the hidden invoice. That invoice is what the next structure cancels.',
+    text: 'Read the plate in the order the yard works it. The hands start at the engine — the header again, turning the boundary into just another starting position — and advance by couplings until curr rests on the failed coach. The re-direction is the one emerald write: prev.next ← curr.next, C3’s coupling now reaching past C4 to C5. The array chapter’s ghost stands in the second panel. The same “remove the fourth item” on the contiguous slab of berths is a 67-record ripple, one berth at a time. The coupled rake pays one re-direction. But notice what it paid earlier, in a time the plate does not show: the walk that found the pair, reading couplings from the engine — that is the hidden invoice. And that invoice is exactly what the next structure cancels.',
   },
 
-  { kind: 'heading', text: 'The doubly linked craft — a coupling for each direction' },
+  { kind: 'heading', text: 'The doubly linked craft — one coupling for each direction' },
 
   {
     kind: 'para',
-    text: 'The unhooking’s honest price was never the re-direction — that was one write. The price was the walk: to unhook C4, the guard had to reach C3 first, because a singly linked coach does not know its own predecessor. The fix is to give every coach a second coupling. A doubly linked list is a list in which each node carries two pointers — a front coupling to its predecessor and a back coupling to its successor — so every coach knows both its neighbours at once. The express, re-coupled this way, carries two couplings per coach, and the chapter’s census counts the difference: 16 links on the eight-coach doubly rake — 14 live, each adjacent pair coupled in both directions, plus two nulls. The nulls sit at the bookends: C1’s front coupling, hanging where the engine’s side begins, and the van C8’s back coupling, hanging where the rake ends.',
-  },
-
-  {
-    kind: 'para',
-    text: 'The first dividend is the backward walk. On the singly rake the guard van was a dead end — its coupling was null, and the rake could only be read forward. On the doubly rake the van turns around and walks home: C8 → C7 → C6 → …, riding the front couplings, seven hops from the van to C1. The traversal verb now takes a direction, and the census walk can start from either end. Lesson 3.1’s access honesty is unchanged — reaching C5 still costs the forward walk — but the rake has grown a second face, and the yard master who needs to check the tail no longer pays the full walk to reach it.',
+    text: 'What was the honest price of the unhooking? Never the re-direction — that was one write. The price was the walk. To unhook C4, the guard had to reach C3 first, because a singly linked coach does not know its own predecessor. The fix is easy to say: give every coach a second coupling. A **doubly linked list** is a list in which each node carries two pointers — a **front coupling** to its predecessor and a **back coupling** to its successor — so every coach knows both its neighbours at once. Two hands per coach, if you like: one for each neighbour. The express, re-coupled this way, carries two couplings per coach. And the chapter’s census counts the difference: 16 links on the eight-coach doubly rake — 14 live, each adjacent pair coupled in both directions, plus two nulls. The nulls sit at the bookends. C1’s front coupling hangs where the engine’s side begins. And the van C8’s back coupling hangs where the rake ends.',
   },
 
   {
     kind: 'para',
-    text: 'The second dividend is the one the plate was building to. Deleting a known coach — a direct hand already on the node, say C4 itself — costs no walk at all, because C4’s own two couplings hand over both neighbours at once: the front coupling gives C3, the back coupling gives C5. The splice is two re-directions, and the pins’ phrasing is exact: the neighbours are re-coupled to each other — C3’s back coupling now points at C5, and C5’s front coupling now points at C3, so the rake closes over the gap from both sides. That is $O(1)$: constant work, independent of the rake’s length. The honest caveat travels with it — the $O(1)$ buys the re-wiring of a node already in hand. Finding C4 by number from the engine is still the forward walk; the doubly craft cheapens the edit, not the search.',
+    text: 'The first dividend is the **backward walk**. On the singly rake the guard van was a dead end. Its coupling was null, and the rake could only be read forward. On the doubly rake the van turns around and walks home: C8 → C7 → C6 → …, riding the front couplings — seven hops from the van to C1. Try it in your head: C8, then C7, then C6, and so on all the way home. The traversal verb now takes a direction, and the census walk can start from either end. Lesson 3.1’s access honesty is unchanged: reaching C5 still costs the forward walk. But the rake has grown a second face. The yard master who needs to check the tail no longer pays the full walk to reach it.',
+  },
+
+  {
+    kind: 'para',
+    text: 'The second dividend is the one the plate was building to: **known-node deletion** — deleting a node already in hand. A direct hand on the node, say C4 itself, costs no walk at all. Why? Because C4’s own two couplings hand over both neighbours at once: the front coupling gives C3, the back coupling gives C5. The splice is two re-directions, and the pins’ phrasing is exact: the neighbours are re-coupled to each other. C3’s back coupling now points at C5. C5’s front coupling now points at C3. The rake closes over the gap from both sides. Two writes, and the coach is gone. That is $O(1)$: constant work, independent of the rake’s length. One honest caveat travels with it. The $O(1)$ buys the re-wiring of a node already in hand. Finding C4 by number from the engine is still the forward walk. The doubly craft cheapens the edit — not the search.',
   },
 
   {
@@ -1602,12 +1602,12 @@ export const blocks32b: Block[] = [
 
   {
     kind: 'para',
-    text: 'The second coupling is not free, and the honest ledger records both columns. Every coach now spends a field on its front coupling — the rake’s link census doubles, from 8 coupling fields to 16 — and every insertion inherits double duty: a coach coupled between C3 and C4 must be stitched with its own two couplings while each neighbour’s matching coupling is re-directed, where the singly insert re-directed two links in total. The trade is the chapter’s whole story at a new octave: the doubly rake buys $O(1)$ deletion at a known node and a walkable tail, and pays in link fields and in re-direction discipline. Every edit now maintains two invariants instead of one, and the classic doubly bug — one side re-directed, the other forgotten — tears the rake on the next backward walk.',
+    text: 'The second coupling is not free, and the honest ledger records both columns. Every coach now spends a field on its front coupling. The rake’s link census doubles, from 8 coupling fields to 16. And every insertion inherits double duty: a coach coupled between C3 and C4 must be stitched with its own two couplings, while each neighbour’s matching coupling is re-directed — where the singly insert re-directed two links in total. The trade is the chapter’s whole story at a new octave. The doubly rake buys $O(1)$ deletion at a known node, and a walkable tail. It pays in link fields and in re-direction discipline. Every edit now maintains two invariants instead of one. And the classic doubly bug — one side re-directed, the other forgotten — tears the rake on the next backward walk.',
   },
 
   {
     kind: 'para',
-    text: 'The railway has one more variant in service, and it changes the craft’s last rule. The valley’s loop service closes the ring: the van’s coupling, null on the ordinary rake, is hooked back to the engine, so the rake has no end at all — walk forward from any coach and you come home. This is the circular variant, and the craft change is exactly the termination discipline. The ordinary walk stops at null, and on a ring there is no null to meet; a census walk must therefore remember where it started. The discipline is stop-at-the-head: begin at the engine’s first coupling, touch each coach once, and stop the moment the cursor is back at the engine. The pins pair the two traps deliberately — the line’s classic bug loses the head and orphans the rake; the ring’s classic bug never checks the start and walks forever. The cure is the same both times: the engine is the fixed point — never overwritten on the line, never passed unmarked on the ring.',
+    text: 'The railway has one more variant in service, and it changes the craft’s last rule. The valley’s loop service closes the ring: the van’s coupling, null on the ordinary rake, is hooked back to the engine. So the rake has no end at all — walk forward from any coach, and you come home. This is the **circular list**, and the craft change is exactly the termination discipline. One rule changes; everything else you know still holds. The ordinary walk stops at null. On a ring there is no null to meet — so the walk needs a landmark. A census walk must remember where it started. The discipline is **stop-at-the-head**: begin at the engine’s first coupling, touch each coach once, and stop the moment the cursor is back at the engine. The pins pair the two traps deliberately. The line’s classic bug loses the head and orphans the rake. The ring’s classic bug never checks the start and walks forever. The cure is the same both times: the engine is the fixed point — never overwritten on the line, never passed unmarked on the ring.',
   },
 
   {
@@ -1626,11 +1626,11 @@ export const blocks32b: Block[] = [
   {
     kind: 'terms',
     items: [
-      { term: 'doubly linked list', def: 'A list in which every node carries two pointers — a front coupling to its predecessor and a back coupling to its successor; the 8-coach express carries 16 links: 14 live plus two nulls.' },
-      { term: 'front coupling', def: 'The pointer to the node behind — C1’s front coupling is the engine-side null of the doubly rake.' },
+      { term: 'doubly linked list', def: 'A list in which every node carries two pointers — a front coupling to its predecessor and a back coupling to its successor. The 8-coach express carries 16 links this way: 14 live plus two nulls.' },
+      { term: 'front coupling', def: 'The pointer to the node behind — on the express, C1’s front coupling is the engine-side null of the doubly rake.' },
       { term: 'back coupling', def: 'The pointer to the node ahead — the ordinary coupling of the singly rake, now one of a pair.' },
-      { term: 'backward walk', def: 'A traversal ridden on the front couplings — from the van C8 home to C1 in 7 hops.' },
-      { term: 'circular list', def: 'A list whose last node is coupled back to the first — the loop service: the van’s coupling returns to the engine, no null anywhere, and walks stop at the head, not at null.' },
+      { term: 'backward walk', def: 'A traversal ridden on the front couplings — from the van C8 all the way home to C1 in 7 hops.' },
+      { term: 'circular list', def: 'A list whose last node is coupled back to the first — the loop service: the van’s coupling returns to the engine, there is no null anywhere, and walks stop at the head, not at null.' },
       { term: 'known-node deletion', def: 'Deleting a node already in hand — the doubly splice of two re-directions, $O(1)$, against the singly walk that must first find the predecessor.' },
     ],
   },
@@ -1834,47 +1834,47 @@ function ds32CircularPlateSvg(): string {
 }
 
 export const blocks32c: Block[] = [
-  { kind: 'heading', text: 'The census, the lens, and the door ahead' },
+  { kind: 'heading', text: 'The census, the exam lens, and the door ahead' },
 
   {
     kind: 'para',
-    text: 'Close the lesson with the count that owns it all. The traversal census: walking the whole 8-coach rake touches every coupling once — the seven live couplings, read one after another, and the van’s null that ends the walk. That is $O(n)$ work, and the class is no accident: it is the access honesty of lesson 3.1 grown to full size. Reaching C5 was four coupling hops — a traversal stopped early; searching for a coach is a traversal with a verdict at every stop; the reversal is a traversal that writes as it walks. One verb, one price: on a linked structure, any job that must see an arbitrary portion of the rake pays linearly, and the craft of this lesson — two hands, anchored turns, a header — is what lets that linear walk be done safely rather than not at all.',
+    text: 'Close the lesson with the count that owns it all — the **traversal census**. Walking the whole 8-coach rake touches every coupling once: the seven live couplings, read one after another, and the van’s null that ends the walk. That is $O(n)$ work, and the class is no accident. It is the access honesty of lesson 3.1, grown to full size. Reaching C5 was four coupling hops — a traversal stopped early. Searching for a coach is a traversal with a verdict at every stop. The reversal is a traversal that writes as it walks. One verb, one price: on a linked structure, any job that must see an arbitrary portion of the rake pays linearly. And the craft of this lesson — two hands, anchored turns, a header — is what lets that linear walk be done safely, rather than not at all.',
   },
 
   {
     kind: 'para',
-    text: 'The search census of the pins deserves its last hearing, because it decides what a linked structure can never do. Searching for a coach means walking to it — and the binary search of chapter 1 cannot ride here: jumping to the middle of a linked rake is impossible, because there is no middle to jump to — the couplings name no arithmetic, so no probe can skip a coach. The linked search is honest linear work, every time, and the structure’s answer to “search faster” is to change structures, not to strain this one. That honesty is the border of this chapter: the slab and the rake split the workload between them, and chapter 4 will build its stacks and queues on both sides of that border.',
+    text: 'The search census of the pins deserves its last hearing, because it decides what a linked structure can never do. Searching for a coach means walking to it. And the binary search of chapter 1 cannot ride here. Why? Jumping to the middle of a linked rake is impossible, because there is no middle to jump to. The couplings name no arithmetic, so no probe can skip a coach. The linked search is honest linear work, every time. The structure’s answer to “search faster” is to change structures, not to strain this one. That honesty is the border of this chapter. The slab and the rake split the workload between them. And chapter 4 will build its stacks and queues on both sides of that border.',
   },
 
   {
     kind: 'para',
-    text: 'Stand the two columns side by side one last time, now with the craft complete. The array: access $O(1)$ — one computed read for any berth — and insert $O(n)$, the 67-shift ripple on a full coach. The coupled rake: access $O(n)$ — the walk — and insert at a known node $O(1)$, two re-directions; deletion at a known node $O(1)$ on the doubly rake, two re-directions and no walk at all. Neither column wins; they price different work. When the day’s job is reach-into-the-middle-and-read, the slab is the honest tool; when it is couple and uncouple at points already in hand, the rake is. Chapter 1’s promised cost table has been telling the truth all along, and the lesson of this chapter is simply: know which job the day is doing before choosing the structure.',
+    text: 'Stand the two columns side by side one last time, now with the craft complete. The array: access $O(1)$ — one computed read for any berth — and insert $O(n)$, the 67-shift ripple on a full coach. The coupled rake: access $O(n)$ — the walk — and insert at a known node $O(1)$, two re-directions. Deletion at a known node is $O(1)$ on the doubly rake: two re-directions and no walk at all. Neither column wins. They price different work. When the day’s job is reach-into-the-middle-and-read, the slab is the honest tool. When it is couple and uncouple at points already in hand, the rake is. Chapter 1’s promised cost table has been telling the truth all along. And the lesson of this chapter is simply this: know which job the day is doing, before choosing the structure.',
   },
 
   {
     kind: 'para',
-    text: 'One cost the table does not show, because it lives below the structure: locality. The slab’s records sit side by side — walking it, the machine strides contiguous memory, and modern hardware rewards the stride. The coupled rake’s coaches sit wherever the yard work put them: each coupling is a jump to a fresh address, and nothing about a link promises that the next coach stands near the last. This is the honest price under the price — named lightly here, owned fully by the machine-level view on the systems shelf — and it is why a linked structure that merely imitates an array’s job list pays for nothing. The coupling earns its keep where the day’s verbs are inserts, deletions and walks, and the language-level list libraries of the C Programming and Java books are built on exactly that earning.',
+    text: 'One cost the table does not show, because it lives below the structure: locality. The slab’s records sit side by side. Walking it, the machine strides contiguous memory, and modern hardware rewards the stride. The coupled rake’s coaches sit wherever the yard work put them. Each coupling is a jump to a fresh address, and nothing about a link promises that the next coach stands near the last. This is the honest price under the price. It is named lightly here, and owned fully by the machine-level view on the systems shelf. And it is why a linked structure that merely imitates an array’s job list pays for nothing. The coupling earns its keep where the day’s verbs are inserts, deletions and walks. The language-level list libraries of the C Programming and Java books are built on exactly that earning.',
   },
 
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The GATE lens — the after-state is the question',
-    text: 'The GATE CSE Section 4 families for this material are the reversal trace and the pointer-rewiring MCQ: given a sequence of coupling assignments, what does the rake read afterwards? The discipline is the one this lesson drilled — track prev and curr on paper, hop by hop, and distrust any answer reached by staring at the code. The standing traps are all in this lesson: the swapped-order insert that orphans the tail (the anchor law), the head-as-cursor walk that ends at null, the reversal option that forgets the head re-assignment or M1’s turn to null, and the doubly deletion that re-directs one side only. In every family the options are after-states — draw the couplings, not the code, and the wrong options eliminate themselves.',
+    text: 'The GATE CSE Section 4 families for this material are the reversal trace and the pointer-rewiring MCQ: given a sequence of coupling assignments, what does the rake read afterwards? The discipline is the one this lesson drilled. Track prev and curr on paper, hop by hop. Distrust any answer reached by staring at the code. The standing traps are all in this lesson: the swapped-order insert that orphans the tail (the anchor law), the head-as-cursor walk that ends at null, the reversal option that forgets the head re-assignment or M1’s turn to null, and the doubly deletion that re-directs one side only. In every family the options are **after-states** — the couplings as they stand when the dust settles. Draw the couplings, not the code, and the wrong options eliminate themselves.',
   },
 
   {
     kind: 'para',
-    text: 'The craft is complete. The header made the front uniform; the two hands made the walk safe; the reversal turned the whole rake in place — four coaches, four re-directions, one head write; the second coupling made deletion constant; and the ring made null optional. What the railway now owns is a structure that edits cheaply anywhere a hand already rests, and the obvious next question is what the world does with such a structure. The applications seat (3.3) answers with the classic pair: fare polynomials stored as coupled coefficient lists, and the off-season booking grid stored sparse — both sparse in the index, both selling the trade this chapter priced; the off-season grid holds only 26 bookings in its 576 cells. And the doorstep beyond is chapter 4, where the plate dispenser and the tea-stall line return as the stack and the queue — implemented now on both structures, slab and couplings, so that the two columns of the cost table can be compared on real work.',
+    text: 'The craft is complete. The header made the front uniform. The two hands made the walk safe. The reversal turned the whole rake in place — four coaches, four re-directions, one head write. The second coupling made deletion constant. And the ring made null optional. That is the whole craft, start to finish. What the railway now owns is a structure that edits cheaply anywhere a hand already rests. So the obvious next question is: what does the world do with such a structure? The applications seat (3.3) answers with the classic pair. Fare polynomials, stored as coupled coefficient lists. And the off-season booking grid, stored sparse — both sparse in the index, both selling the trade this chapter priced. The off-season grid holds only 26 bookings in its 576 cells. And the doorstep beyond is chapter 4, where the plate dispenser and the tea-stall line return as the stack and the queue — implemented now on both structures, slab and couplings, so that the two columns of the cost table can be compared on real work.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'traversal census', def: 'Walking the whole rake — every coupling touched once: the list’s $O(n)$ honesty, the class that access, search and reversal all share.' },
-      { term: 'reversal', def: 'Re-orienting a linked list in place — every coupling turned ($n$ writes) and the head re-assigned once; no node moves.' },
-      { term: 'in place', def: 'Without new memory and without moving the records — only the couplings are re-directed; the census of an in-place operation is couplings written, plus one head write if the structure has a head.' },
-      { term: 'after-state', def: 'The configuration of couplings after a re-wiring sequence — the thing examination questions and production bug reports both ask about.' },
+      { term: 'traversal census', def: 'Walking the whole rake, every coupling touched once — the list’s $O(n)$ honesty, the very class that access, search and reversal all share.' },
+      { term: 'reversal', def: 'Re-orienting a linked list in place — every coupling turned ($n$ writes) and the head re-assigned once. No node moves.' },
+      { term: 'in place', def: 'Without new memory and without moving the records — only the couplings are re-directed. The census of an in-place operation is couplings written, plus one head write if the structure has a head.' },
+      { term: 'after-state', def: 'The configuration of couplings after a re-wiring sequence — the very thing examination questions and production bug reports both ask about.' },
     ],
   },
 
@@ -1883,7 +1883,7 @@ export const blocks32c: Block[] = [
     title: 'Check yourself',
     items: [
       {
-        q: 'The yard clerk must couple a fresh coach X at the very front of the rake — directly behind the engine, ahead of C1. With the engine as a header node, how is the insertion priced, and what does the code branch on?',
+        q: 'The yard clerk must couple a fresh coach X at the very front of the rake — directly behind the engine, ahead of C1. With the engine as a header node, how is the insertion priced? And what does the code branch on?',
         options: [
           'Two re-directions — engine → X and X → C1 — and the head pointer itself must be re-coupled to X',
           'One re-direction — X → C1 — because the engine’s coupling is already correct',
@@ -1893,10 +1893,10 @@ export const blocks32c: Block[] = [
         ],
         answer: 4,
         explain:
-          'The header’s whole gift is uniformity: the engine is a real node standing permanently before C1, so the front insert is insert-after-the-engine — X.next ← engine.next, then engine.next ← X — the same two writes, in the same order, as inserting X after C3. Option 0 re-couples the head pointer, which is precisely what the header makes unnecessary: the head names the engine and never changes. Option 1 undercounts — a front insert always writes two couplings, the newcomer’s and the anchor node’s. Option 2 invents a branch that does not exist: the empty rake runs the identical two writes with engine.next holding null, which is why the empty-rake law — the head pointing at null, one pointer, not nothing — costs no special case. Option 3 doubles the count with no mechanism behind it — no insert anywhere re-directs a coupling twice.',
+          'The header’s whole gift is uniformity. The engine is a real node, standing permanently before C1, so the front insert is insert-after-the-engine — X.next ← engine.next, then engine.next ← X — the same two writes, in the same order, as inserting X after C3. Option 0 re-couples the head pointer, and that is precisely what the header makes unnecessary: the head names the engine and never changes. Option 1 undercounts — a front insert always writes two couplings, the newcomer’s and the anchor node’s. Option 2 invents a branch that does not exist. The empty rake runs the identical two writes with engine.next holding null, and that is why the empty-rake law — the head pointing at null, one pointer, not nothing — costs no special case. Option 3 doubles the count with no mechanism behind it: no insert anywhere re-directs a coupling twice.',
       },
       {
-        q: 'A careless count-walk runs on the 8-coach express: while head ≠ null: head ← head.next. What does the head pointer hold when the walk ends, and what has become of the rake?',
+        q: 'A careless count-walk runs on the 8-coach express: while head ≠ null: head ← head.next. What does the head pointer hold when the walk ends? And what has become of the rake?',
         options: [
           'C8, the last coach visited — the count simply stands there',
           'null — the eight coaches are still coupled to one another, but no pointer reaches them: the rake is orphaned',
@@ -1906,10 +1906,10 @@ export const blocks32c: Block[] = [
         ],
         answer: 1,
         explain:
-          'The walk uses the head pointer itself as the cursor, and each step overwrites it: after arriving at C8 the loop runs once more, that final step reads the van’s null coupling, the loop condition fails, and the head pointer ends holding null. The coaches are still coupled to one another in the siding, but the head was the only road in — the rake is orphaned, the classic bug this lesson names. Option 0 stops the trace one step early: the step that departs from C8 writes the van’s null into the head, so the walk never ends holding C8. Option 2 describes the circular loop service, where a coupling does return home — this rake is the ordinary singly one, and the van’s coupling is null. Option 3 confuses a pointer with a counter: nothing in the loop counts anything. Option 4 names the fix, not the bug: a correct walk copies the head into a separate cursor and never writes head.',
+          'The walk uses the head pointer itself as the cursor, and each step overwrites it. After arriving at C8 the loop runs once more. That final step reads the van’s null coupling. The loop condition fails, and the head pointer ends holding null. The coaches are still coupled to one another in the siding — but the head was the only road in. The rake is orphaned, the classic bug this lesson names. Option 0 stops the trace one step early: the step that departs from C8 writes the van’s null into the head, so the walk never ends holding C8. Option 2 describes the circular loop service, where a coupling does return home — but this rake is the ordinary singly one, and the van’s coupling is null. Option 3 confuses a pointer with a counter: nothing in the loop counts anything. Option 4 names the fix, not the bug: a correct walk copies the head into a separate cursor and never writes head.',
       },
       {
-        q: 'The maintenance rake M1-M2-M3-M4 is reversed in place, coupling by coupling. Give the census: re-directions, head re-assignments, coaches re-spotted in the siding.',
+        q: 'The maintenance rake M1-M2-M3-M4 is reversed in place, coupling by coupling. Give the census: re-directions, head re-assignments, and coaches re-spotted in the siding.',
         options: [
           'Four coupling re-directions, one head re-assignment (head ← M4), zero coaches moved',
           'Three coupling re-directions — only the interior couplings turn — and one head re-assignment',
@@ -1919,10 +1919,10 @@ export const blocks32c: Block[] = [
         ],
         answer: 0,
         explain:
-          'The loop body runs once per coach and turns exactly one coupling per run: M1.next ← null, M2.next ← M1, M3.next ← M2, M4.next ← M3 — four re-directions — then one head write lands the head on M4, and the rake reads M4-M3-M2-M1. Option 1 forgets the first turn: M1’s coupling to null is a genuine re-direction — it terminates the new tail, and without it a walk off the reversed rake would never find its end. Option 2 imports the array’s habit — reversal by moving records; on a coupled rake the coaches never move, only the couplings turn. Option 3 doubles the count: the walk turns each coupling exactly once, never back. Option 4 keeps the head at M1, which leaves the entrance coupled to what is now the tail — the walk’s final act is precisely the one head re-assignment to M4.',
+          'The loop body runs once per coach, and it turns exactly one coupling per run: M1.next ← null, M2.next ← M1, M3.next ← M2, M4.next ← M3 — four re-directions. Then one head write lands the head on M4, and the rake reads M4-M3-M2-M1. Option 1 forgets the first turn: M1’s coupling to null is a genuine re-direction — it terminates the new tail, and without it a walk off the reversed rake would never find its end. Option 2 imports the array’s habit — reversal by moving records. On a coupled rake the coaches never move; only the couplings turn. Option 3 doubles the count: the walk turns each coupling exactly once, never back. Option 4 keeps the head at M1, which leaves the entrance coupled to what is now the tail — the walk’s final act is precisely the one head re-assignment to M4.',
       },
       {
-        q: 'On the 8-coach doubly linked rake, the guard already holds coach C4 itself — a direct hand on the node — and must delete it. What does the deletion cost?',
+        q: 'On the 8-coach doubly linked rake, the guard already holds coach C4 itself — a direct hand on the node — and must delete it. So what does the deletion cost?',
         options: [
           '$O(n)$ — the guard must still walk from C1 until a hand rests on C3',
           '$O(n)$ — the deletion re-directs a coupling for every coach behind C4',
@@ -1932,10 +1932,10 @@ export const blocks32c: Block[] = [
         ],
         answer: 3,
         explain:
-          'C4’s own two couplings hand over both neighbours at once — the front coupling gives C3, the back coupling gives C5 — so the splice is two writes: C3’s back coupling re-directed to C5, and C5’s front coupling re-directed to C3; the neighbours are re-coupled to each other and C4 walks away, all constant work. Option 0 is the singly price — the two-pointer walk to find the predecessor is exactly what the second coupling buys away. Option 1 invents a ripple — nothing behind C4 moves; that habit belongs to the contiguous slab, where a delete at berth 5 shifted 67 records. Option 2 re-directs one side only and leaves C5’s front coupling pointing at the departed coach — the rake tears on the next backward walk. Option 4 forgets the neighbours — a coach that simply leaves would leave two dangling couplings behind, and the two re-directions are the deletion.',
+          'C4’s own two couplings hand over both neighbours at once — the front coupling gives C3, the back coupling gives C5. So the splice is two writes: C3’s back coupling re-directed to C5, and C5’s front coupling re-directed to C3. The neighbours are re-coupled to each other, C4 walks away, and all of it is constant work. Option 0 is the singly price — the two-pointer walk to find the predecessor is exactly what the second coupling buys away. Option 1 invents a ripple: nothing behind C4 moves. That habit belongs to the contiguous slab, where a delete at berth 5 shifted 67 records. Option 2 re-directs one side only, and leaves C5’s front coupling pointing at the departed coach — the rake tears on the next backward walk. Option 4 forgets the neighbours: a coach that simply leaves would leave two dangling couplings behind, and the two re-directions are the deletion.',
       },
       {
-        q: 'The valley’s loop service couples the van’s coupling back to the engine, closing the rake into a ring. How does a walk of the whole ring terminate?',
+        q: 'The valley’s loop service couples the van’s coupling back to the engine, closing the rake into a ring. How does a walk of the whole ring know when to stop?',
         options: [
           'At null, as before — the van still ends the rake somewhere',
           'By counting: eight coaches, so the walk stops after exactly eight recorded steps',
@@ -1945,7 +1945,7 @@ export const blocks32c: Block[] = [
         ],
         answer: 3,
         explain:
-          'On a ring there is no null to meet, so the walk marks where it began — the engine — and stops when the cursor returns to it: start at engine.next, end when curr = engine, having touched every coach once. Option 0 searches for a null that no longer exists — the van’s coupling is now the live closing link home. Option 1 substitutes a count for a discipline: hop-counting is brittle, because a walk that starts mid-ring, or a service that adds a coach, silently overruns — while stop-at-the-head is structural. Option 2 overstates the trap: the endless walk is real (a walk that checks nothing runs forever), but it is the mirror of the orphan bug, not a verdict on rings. Option 4 re-names a null in coach form — the van no longer ends anything; its coupling is the road home.',
+          'On a ring there is no null to meet. So the walk marks where it began — the engine — and stops when the cursor returns to it: start at engine.next, end when curr = engine, having touched every coach once. Option 0 searches for a null that no longer exists — the van’s coupling is now the live closing link home. Option 1 substitutes a count for a discipline. Hop-counting is brittle, because a walk that starts mid-ring, or a service that adds a coach, silently overruns — while stop-at-the-head is structural. Option 2 overstates the trap: the endless walk is real (a walk that checks nothing runs forever), but it is the mirror of the orphan bug, not a verdict on rings. Option 4 re-names a null in coach form — the van no longer ends anything; its coupling is the road home.',
       },
     ],
   },
@@ -1958,24 +1958,24 @@ export const blocks32c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'The header ledger on the express. The rake stands engine-coupled to C1 through C8. Couple a fresh coach X at the very front, then a fresh coach Y again at the very front. State the re-directions for each insertion in order, what the rake reads after each, and what the empty rake would have run instead.',
+            q: 'The header ledger on the express. The rake stands engine-coupled to C1 through C8. Couple a fresh coach X at the very front. Then couple a fresh coach Y at the very front again. State the re-directions for each insertion in order, what the rake reads after each, and what the empty rake would have run instead.',
             solution: [
-              'Take the uniform spelling: an insert after any node runs newCoach.next ← node.next first, then node.next ← newCoach — anchor before turn.',
-              'So, for X: X.next ← engine.next, which holds C1, and then engine.next ← X — two re-directions, and the rake reads X C1 C2 … C8, every original coach unmoved.',
-              'Now, for Y: Y.next ← engine.next, which now holds X, and then engine.next ← Y — the same two writes, and the rake reads Y X C1 … C8.',
-              'Check the head: no step ever wrote the head pointer — it named the engine before X arrived and names the engine still; only engine.next turned, twice.',
-              'Hence the empty rake runs the identical code — engine.next holds null, so X.next ← null and engine.next ← X — three situations, one spelling, and the branch the bare head needed never existed.',
+              'Take the uniform spelling: an insert after any node runs newCoach.next ← node.next first, then node.next ← newCoach — always anchor before turn.',
+              'So, for X: X.next ← engine.next, which holds C1, and then engine.next ← X — two re-directions. The rake reads X C1 C2 … C8, every original coach unmoved.',
+              'Now, for Y: Y.next ← engine.next, which now holds X, and then engine.next ← Y — the very same two writes, and the rake reads Y X C1 … C8.',
+              'Check the head: no step ever wrote the head pointer. It named the engine before X arrived, and it names the engine still — only engine.next turned, twice.',
+              'Hence the empty rake runs the identical code — engine.next holds null, so X.next ← null and engine.next ← X. Three situations, one spelling — and the branch the bare head needed never existed.',
             ],
             answer: 'X: X.next ← C1, engine.next ← X (reads X C1 … C8); Y: Y.next ← X, engine.next ← Y (reads Y X C1 … C8); the empty rake runs the same two writes — no branch anywhere.',
           },
           {
-            q: 'The reversal ledger on the maintenance rake. Walk the reversal of M1-M2-M3-M4 hop by hop: at each hop name prev and curr, the coupling turned, and the reversed prefix; finish with the census.',
+            q: 'The reversal ledger on the maintenance rake. Walk the reversal of M1-M2-M3-M4 hop by hop. At each hop, name prev and curr, the coupling turned, and the reversed prefix. Finish with the census.',
             solution: [
-              'Take the walk as pinned: prev starts at null, curr at M1, and a third hand — the anchor next — saves the coach ahead before anything turns.',
-              'So, hop 1 at M1: save next ← M2, turn M1.next ← null — M1 becomes the new tail — then advance: prev ← M1, curr ← M2; the reversed prefix is M1.',
-              'Now, hop 2 at M2 with prev = M1: save M3, turn M2.next ← M1, advance to prev = M2, curr = M3 — the prefix reads M2-M1. Hop 3 at M3 with prev = M2: turn M3.next ← M2 — prefix M3-M2-M1 — leaving prev = M3, curr = M4.',
-              'Check hop 4 at M4 with prev = M3: the save reads null, the turn M4.next ← M3 completes the prefix M4-M3-M2-M1, and curr becomes null — the loop ends.',
-              'Hence the census: four coaches, four coupling re-directions, one head re-assignment (head ← prev = M4), and no coach re-spotted in the siding — the rake reads M4-M3-M2-M1.',
+              'Take the walk as pinned: prev starts at null, curr starts at M1, and a third hand — the anchor next — saves the coach ahead before anything turns.',
+              'So, hop 1 at M1: save next ← M2, turn M1.next ← null — M1 becomes the new tail — then advance: prev ← M1, curr ← M2. The reversed prefix is M1.',
+              'Now, hop 2 at M2 with prev = M1: save M3, turn M2.next ← M1, advance to prev = M2, curr = M3 — and the prefix reads M2-M1. Hop 3 at M3 with prev = M2: turn M3.next ← M2 — prefix M3-M2-M1 — leaving prev = M3, curr = M4.',
+              'Check hop 4 at M4 with prev = M3: the save reads null, the turn M4.next ← M3 completes the prefix M4-M3-M2-M1, and curr becomes null — so the loop ends.',
+              'Hence the census: four coaches, four coupling re-directions, one head re-assignment (head ← prev = M4), and no coach re-spotted in the siding. The rake reads M4-M3-M2-M1.',
             ],
             answer: 'Hops at M1 (prev null), M2 (prev M1), M3 (prev M2), M4 (prev M3); turns M1.next ← null, M2.next ← M1, M3.next ← M2, M4.next ← M3; head ← M4; census: 4 coaches, 4 re-directions, 1 head write, 0 coaches moved.',
           },
@@ -1985,24 +1985,24 @@ export const blocks32c: Block[] = [
         level: 'L2',
         questions: [
           {
-            q: 'The unhooking on the six-coach short turn. The short turn rolls C1 through C6, and C4 fails its brake test. Walk the two-pointer discipline: where the hands start, each advance, where they stop, the single re-direction, and the after-state — then say what changes if C1 itself is the coach that fails.',
+            q: 'The unhooking on the six-coach short turn. The short turn rolls C1 through C6, and C4 fails its brake test. Walk the two-pointer discipline: where the hands start, each advance, where they stop, the single re-direction, and the after-state. Then say what changes if C1 itself is the coach that fails.',
             solution: [
-              'Take the discipline: prev and curr start as the pair (engine, C1) — the header guarantees a node, the engine, behind every position, so prev is never null at the start.',
-              'So, the pair advances by couplings: (engine, C1) → (C1, C2) → (C2, C3) → (C3, C4) — the hands stop the moment curr is the doomed coach.',
-              'Now, the re-direction: prev.next ← curr.next writes C3’s coupling to C5 — one link — and C4, coupled to nothing that reaches it, walks away; the turn reads C1 C2 C3 C5 C6.',
-              'Check the contrast: the same removal on the contiguous slab — a delete at berth 5 — pulled 67 records one berth toward the head; here one coupling turns and no coach moves.',
-              'Hence the C1 case: if the first coach fails, prev simply stands at the engine, and prev.next ← curr.next re-directs the engine’s own coupling to C2 — the header absorbs the boundary; the bare head would have needed a branch, and the short turn has none.',
+              'Take the discipline: prev and curr start as the pair (engine, C1). The header guarantees a node — the engine — behind every position, so prev is never null at the start.',
+              'So, the pair advances by couplings: (engine, C1) → (C1, C2) → (C2, C3) → (C3, C4) — and the hands stop the moment curr is the doomed coach.',
+              'Now, the re-direction: prev.next ← curr.next writes C3’s coupling to C5 — one link. C4, coupled to nothing that reaches it, walks away; and the turn reads C1 C2 C3 C5 C6.',
+              'Check the contrast: the same removal on the contiguous slab — a delete at berth 5 — pulled 67 records one berth toward the head. Here, one coupling turns, and no coach moves.',
+              'Hence the C1 case: if the first coach fails, prev simply stands at the engine, and prev.next ← curr.next re-directs the engine’s own coupling to C2 — the header absorbs the boundary. The bare head would have needed a branch here; the short turn has none.',
             ],
             answer: 'The hands start at (engine, C1) and stop at (C3, C4); one re-direction, C3.next ← C5; the turn reads C1 C2 C3 C5 C6; with C1 failing, prev = the engine — the same spelling, no special case.',
           },
           {
-            q: 'The orphan trace. A clerk counts the 8-coach express with the walk while head ≠ null: head ← head.next. Trace the head value through the coaches, state what it holds at the end, why the rake is unreachable although its steel stands, and state the one-line fix.',
+            q: 'The orphan trace. A clerk counts the 8-coach express with the walk while head ≠ null: head ← head.next. Trace the head value through the coaches. State what it holds at the end. Say why the rake is unreachable although its steel stands. And state the one-line fix.',
             solution: [
-              'Take the rake as it stands: the head names the engine, the engine’s coupling leads to C1, and the chain runs C1, C2, …, C8, with the van’s back coupling null.',
-              'So, the walk’s steps: head ← C1, head ← C2, head ← C3, and so on — each iteration overwrites the only record of where the rake begins.',
-              'Now, the last steps: head ← C8 leaves the van in hand, and one more read of C8’s null coupling writes head ← null — the loop condition fails and the walk ends.',
-              'Check the aftermath: the eight coaches are still coupled — C1 to C2, …, C7 to C8 — but the only pointer into the chain was the head, and it holds null: the rake is orphaned.',
-              'Hence the fix: walk with a separate cursor — curr ← head, then curr ← curr.next — so the head is read, never written, and the guard always returns to the engine.',
+              'Take the rake as it stands: the head names the engine, the engine’s coupling leads to C1, and the chain runs C1, C2, …, C8, with the van’s back coupling at null.',
+              'So, the walk’s steps: head ← C1, head ← C2, head ← C3, and so on. Each iteration overwrites the only record of where the rake begins.',
+              'Now, the last steps: head ← C8 leaves the van in hand, and one more read of C8’s null coupling writes head ← null — the loop condition fails, and the walk ends.',
+              'Check the aftermath: the eight coaches are still coupled — C1 to C2, …, C7 to C8 — but the only pointer into the chain was the head, and it holds null. The rake is orphaned.',
+              'Hence the fix: walk with a separate cursor — curr ← head, then curr ← curr.next. The head is read, never written, and the guard always returns to the engine.',
             ],
             answer: 'head walks C1, C2, …, C8, then null; the head pointer ends at null; the coupled chain is unreachable — orphaned; the fix: a separate curr cursor, with the head never written.',
           },
@@ -2012,46 +2012,46 @@ export const blocks32c: Block[] = [
         level: 'L3',
         questions: [
           {
-            q: 'The fresh reversal drill. A five-coach rake N1-N2-N3-N4-N5 must read N5-N4-N3-N2-N1 by dusk. Walk the full reversal and give the census.',
+            q: 'The fresh reversal drill. A five-coach rake N1-N2-N3-N4-N5 must read N5-N4-N3-N2-N1 by dusk. Walk the full reversal, and give the census.',
             solution: [
-              'Take the same three hands: prev ← null, curr ← N1, and the anchor next saved before every turn.',
+              'Take the same three hands: prev ← null, curr ← N1, and the anchor next saved before every single turn.',
               'So, the hops: at N1 (prev = null) turn N1.next ← null; at N2 (prev = N1) turn N2.next ← N1; at N3 (prev = N2) turn N3.next ← N2.',
-              'Now, the last two: at N4 (prev = N3) turn N4.next ← N3; at N5 (prev = N4) the save reads null and the turn N5.next ← N4 ends the loop with curr = null.',
-              'Check the head: one re-assignment — head ← prev = N5 — and the rake reads N5-N4-N3-N2-N1, every coupling now pointing the other way.',
-              'Hence the census: five coaches, five coupling re-directions, one head re-assignment, no coach re-spotted — the same law the four-coach maintenance rake walked: $n$ coaches, $n$ re-directions, one head write.',
+              'Now, the last two: at N4 (prev = N3) turn N4.next ← N3; at N5 (prev = N4) the save reads null, and the turn N5.next ← N4 ends the loop with curr = null.',
+              'Check the head: one re-assignment — head ← prev = N5 — and the rake reads N5-N4-N3-N2-N1, with every coupling now pointing the other way.',
+              'Hence the census: five coaches, five coupling re-directions, one head re-assignment, no coach re-spotted. It is the same law the four-coach maintenance rake walked: $n$ coaches, $n$ re-directions, one head write.',
             ],
             answer: 'Turns N1.next ← null, N2.next ← N1, N3.next ← N2, N4.next ← N3, N5.next ← N4; head ← N5; the rake reads N5-N4-N3-N2-N1 — five re-directions, one head write, zero coaches moved.',
           },
           {
-            q: 'The doubly census on the express. (a) Count the couplings of the 8-coach doubly linked rake and name the two nulls. (b) Price the backward walk from the van to C1. (c) The guard holds C4 itself: give the two re-directions that delete it, and the class.',
+            q: 'The doubly census on the express. (a) Count the couplings of the 8-coach doubly linked rake, and name the two nulls. (b) Price the backward walk from the van to C1. (c) The guard holds C4 itself: give the two re-directions that delete it, and the class.',
             solution: [
-              'Take the doubly plan: two couplings per coach — a front coupling to the predecessor and a back coupling to the successor.',
-              'So, (a): eight coaches with two couplings each carry 16 links — 14 live, each adjacent pair coupled in both directions, plus two nulls: C1’s front coupling on the engine’s side, and the van C8’s back coupling.',
+              'Take the doubly plan: two couplings per coach — a front coupling to the predecessor, and a back coupling to the successor.',
+              'So, (a): eight coaches with two couplings each carry 16 links — 14 live, with each adjacent pair coupled in both directions, plus two nulls: C1’s front coupling on the engine’s side, and the van C8’s back coupling.',
               'Now, (b): the backward walk rides the front couplings: C8 → C7 → C6 → … → C1, one hop per coupling — seven hops from the van to the first coach.',
-              'Check (c): holding C4 itself, its front coupling hands you C3 and its back coupling C5 — so two re-directions splice it out: C3’s back coupling ← C5, and C5’s front coupling ← C3; the neighbours are re-coupled to each other and C4 walks away.',
-              'Hence the class: no walk precedes the splice — the deletion of a known coach is $O(1)$, against the singly unhooking’s walk to find prev and the slab’s 67-record ripple.',
+              'Check (c): holding C4 itself, its front coupling hands you C3, and its back coupling hands you C5 — so two re-directions splice it out: C3’s back coupling ← C5, and C5’s front coupling ← C3. The neighbours are re-coupled to each other, and C4 walks away.',
+              'Hence the class: no walk comes before the splice — the deletion of a known coach is $O(1)$, against the singly unhooking’s walk to find prev, and the slab’s 67-record ripple.',
             ],
             answer: '(a) 16 links = 14 live + 2 nulls (C1’s front, the van’s back); (b) 7 hops; (c) C3 → C5 and C5 → C3 — two re-directions, the neighbours re-coupled, $O(1)$.',
             figures: [
               {
-                caption: 'The doubly linked plate: five coaches of the express, each with a front and a back coupling — the forward couplings above each gap, the backward below, the two nulls at the bookends — and the backward walk drawn beneath; on the full 8-coach rake it runs C8 → C1 in 7 hops.',
+                caption: 'The doubly linked plate: five coaches of the express, each carrying a front and a back coupling — the forward couplings drawn above each gap, the backward below, the two nulls at the bookends — and the backward walk drawn beneath; on the full 8-coach rake it runs C8 → C1 in 7 hops.',
                 svg: ds32DoublyPlateSvg(),
               },
             ],
           },
           {
-            q: 'The loop service. The valley’s circular rake couples the van’s back to the engine, closing the ring. (a) State what became of the van’s null and what a full census walk must do to terminate. (b) Walk the census: where it starts, what it touches, where it ends. (c) A known coach is deleted on the ring — how many re-directions, and what discipline keeps the walk honest?',
+            q: 'The loop service. The valley’s circular rake couples the van’s back to the engine, closing the ring. (a) State what became of the van’s null, and what a full census walk must do to terminate. (b) Walk the census: where it starts, what it touches, where it ends. (c) A known coach is deleted on the ring — how many re-directions, and what discipline keeps the walk honest?',
             solution: [
-              'Take the ring as coupled: the van’s back coupling — null on the ordinary rake — is now a live link home to the engine; no null remains anywhere on the service.',
-              'So, (a): a walk can no longer stop at null — the termination discipline changes to stop-at-the-head: remember the engine, and end when the cursor returns to it.',
-              'Now, (b): the census starts at the engine’s first coupling — curr ← engine.next, C1 — touches every coach once around the ring, and stops the moment curr = engine again: eight coaches, every live coupling read, never a null met.',
+              'Take the ring as coupled: the van’s back coupling — null on the ordinary rake — is now a live link home to the engine. No null remains anywhere on the service.',
+              'So, (a): a walk can no longer stop at null. The termination discipline changes to stop-at-the-head: remember the engine, and end when the cursor returns to it.',
+              'Now, (b): the census starts at the engine’s first coupling — curr ← engine.next, C1 — touches every coach once around the ring, and stops the moment curr = engine again: eight coaches, every live coupling read, and never a null met.',
               'Check (c): deleting a known coach on the ring still costs its two re-directions — the neighbours re-coupled to each other — and the ring simply closes over the gap.',
-              'Hence the discipline: mark the engine before stepping aboard — a walk that checks nothing runs forever, exactly as the orphan walk lost everything; the ring’s trap is the endless walk, the line’s trap is the orphaned head.',
+              'Hence the discipline: mark the engine before stepping aboard. A walk that checks nothing runs forever, exactly as the orphan walk lost everything. The ring’s trap is the endless walk; the line’s trap is the orphaned head.',
             ],
             answer: '(a) The van’s null became the live closing link; walks stop at the engine, never at null. (b) Starts at engine.next, touches all 8 coaches once, ends at the engine. (c) Two re-directions, neighbours re-coupled — and stop-at-the-head keeps the census finite.',
             figures: [
               {
-                caption: 'The loop service: the eight coaches and the engine closed into a ring — the van’s coupling (emerald) returning to the engine; the census walk starts at the engine’s first coupling and stops when back at the engine, never at null.',
+                caption: 'The loop service: the eight coaches and the engine closed into a ring — the van’s coupling (emerald) returning to the engine. The census walk starts at the engine’s first coupling, and stops when it is back at the engine — never at null.',
                 svg: ds32CircularPlateSvg(),
               },
             ],
@@ -2075,11 +2075,11 @@ const lesson32: Lesson = {
           'The circular variant: the loop service couples the van back to the engine',
   ],
   objectives: [
-          'Insert after the engine uniformly and never re-couple the head pointer',
-          'Walk the maintenance rake reversal M1-M2-M3-M4 to M4-M3-M2-M1 hop by hop',
-          'Delete with the prev.next = curr.next re-direction on the two-pointer walk',
-          'Walk the doubly linked rake backward: seven hops from C8 to C1',
-          'Name the circular variant with the stop-at-head termination discipline',
+          'Insert after the engine with one uniform spelling, and never re-couple the head pointer',
+          'Walk the maintenance rake reversal from M1-M2-M3-M4 to M4-M3-M2-M1, hop by hop',
+          'Delete a coach with the prev.next = curr.next re-direction on the two-pointer walk',
+          'Walk the doubly linked rake backward: seven hops from C8 home to C1',
+          'Name the circular variant, with its stop-at-head termination discipline',
   ],
   prerequisites: ['ds-the-linked-idea'],
   sources: ['cs-ds-clrs3e', 'cs-ds-skiena3e', 'cs-ds-gate-s4'],
@@ -2217,33 +2217,33 @@ function ds33SumWalkSvg(): string {
 }
 
 export const blocks33a: Block[] = [
-  { kind: 'heading', text: 'Why this pair: sparse in the index' },
+  { kind: 'heading', text: 'Why this pair: the index is mostly empty' },
 
   {
     kind: 'para',
-    text: 'Chapter 3 has built its machine in two movements. Lesson 3.1 gave the idea: a coach carries its berths — the data — and one coupling to the next coach, and the eight-coach rake is a singly linked list, the engine owning the head while the guard van’s back coupling ends in null. Lesson 3.2 gave the craft: the header node that makes head insertions uniform, the two-pointer discipline of prev and curr, the reversal that turned four couplings and moved no coach. The cost table’s second column stands priced — insert $O(1)$ at a known node, access $O(n)$ along the couplings. What the machine still lacks is work: jobs that justify the couplings. This lesson runs the census that supplies them — the two applications that made the linked list a classic in the first place.',
+    text: 'Chapter 3 has built its machine in two steps. Lesson 3.1 gave the idea. A coach carries its berths — the data — and one coupling to the next coach. The eight-coach rake is a singly linked list. The engine owns the head. The guard van’s back coupling ends in null. Lesson 3.2 gave the craft: the header node that makes head insertions uniform, the two-pointer discipline of prev and curr, and the reversal that turned four couplings and moved no coach. So the cost table’s second column now stands priced. Insert costs $O(1)$ at a known node. Access costs $O(n)$ along the couplings. But a machine needs work. It needs jobs that justify the couplings. This lesson runs the **application census** — the closing survey that supplies those jobs. It prices the two applications that made the linked list a classic in the first place. By the end, you will have walked both jobs yourself.',
   },
 
   {
     kind: 'para',
-    text: 'The two applications are polynomial arithmetic and sparse matrices, and at first glance they have nothing to do with each other. One does algebra: it adds and multiplies rules about fares. The other stores bookings: it keeps a reservation grid in memory. The classic register that carried them — the one this census continues — always presented them as a pair anyway, and the pairing is honest, because the two share the one property that decides their storage. A polynomial touches only the exponents where it actually has terms; most exponents are absent. A reservation grid in the off-season holds bookings in only a few of its cells; most cells sit empty. In both, the index — the exponent, the cell — is mostly vacancy.',
+    text: 'The two applications are **polynomial arithmetic** and **sparse matrices**. At first glance they look unrelated. One does algebra: it adds and multiplies rules about fares. The other stores bookings: it keeps a reservation grid in memory. Can you guess what they share? The classic register that carried them — the one this census continues — always presented them as a pair anyway. That pairing is honest, because the two share the one property that decides their storage. A polynomial touches only the exponents where it actually has terms. Most exponents are absent. A reservation grid in the off-season holds bookings in only a few of its cells. Most cells sit empty. That is a lot of paying for nothing. Look at the two together. In both, the index — the exponent, the cell — is mostly vacancy.',
   },
 
   {
     kind: 'para',
-    text: 'That property needs a name, because the whole lesson turns on it. A structure’s data is *sparse in the index* when the set of positions that carry data is small beside the set of positions the structure could address. For a polynomial, the addressable positions are the exponents from zero up to the degree, and the carrying positions are the nonzero terms. For a grid, the addressable positions are the cells, and the carrying positions are the bookings. Sparseness is a fact about the data, not about the structure — but it is the fact that makes one structure the economical choice and the other a bill for vacancy. The linked list sells sparseness: one node per term that exists, one node per booking that was made, and nothing at all paid for the absent.',
+    text: 'That property needs a name, because the whole lesson turns on it. A structure’s data is **sparse in the index** when the set of positions that carry data is small beside the set of positions the structure could address. Picture a thali plate with many little bowls. Food sits in only a few of them. The rest stay empty. That is sparseness. For a polynomial, the addressable positions are the exponents from zero up to the degree, and the carrying positions are the nonzero terms. For a grid, the addressable positions are the cells, and the carrying positions are the bookings. Sparseness is a fact about the data, not about the structure. But it is the fact that makes one structure the economical choice and the other a bill for vacancy. The linked list sells sparseness. One node per term that exists. One node per booking that was made. Nothing at all is paid for the absent.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'application census', def: 'The closing survey of chapter 3 — the two classic jobs (polynomial arithmetic and sparse matrices) on which the linked list’s trade is priced.' },
-      { term: 'sparse in the index', def: 'Carrying data in only a small fraction of the addressable positions — most exponents absent, most cells empty.' },
-      { term: 'polynomial', def: 'A sum of terms $c \\cdot x^e$ — a coefficient times a power of the variable $x$; the fare rules of this lesson are polynomials in the zone count.' },
+      { term: 'application census', def: 'The closing survey of chapter 3 — the two classic jobs (polynomial arithmetic and sparse matrices) on which the linked list’s trade is priced. Think of it as the last station stop, where the machine is finally handed real work.' },
+      { term: 'sparse in the index', def: 'Carrying data in only a small fraction of the addressable positions — most exponents absent, most cells empty. The thali plate with food in only a few of its bowls.' },
+      { term: 'polynomial', def: 'A sum of terms $c \\cdot x^e$ — a coefficient times a power of the variable $x$; the fare rules of this lesson are polynomials in the zone count. In plain words: a rule built by adding pieces, each piece sized by a power of $x$.' },
       { term: 'coefficient', def: 'The multiplier of a term — the 4 in $4x^0$, the 5 in $5x^2$.' },
       { term: 'exponent', def: 'The power of $x$ a term carries — the term’s address, and the sort key of the coefficient list.' },
       { term: 'degree', def: 'The highest exponent with a nonzero coefficient — both fare rules are degree 2.' },
-      { term: 'term node', def: 'A list node whose data fields are the coefficient and the exponent, plus the coupling to the next term.' },
+      { term: 'term node', def: 'A list node whose data fields are the coefficient and the exponent, plus the coupling to the next term. Two name tags — how much, which power — and one coupling.' },
     ],
   },
 
@@ -2251,36 +2251,36 @@ export const blocks33a: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'The classic pair — why these two travel together',
-    text: 'Polynomial arithmetic and sparse matrices ride together in every register of this subject because both are sparse in the index. The array must pay for every position up to its highest address — zeros and empty berths cost exactly what terms and bookings cost. The linked list pays only for nodes that exist. That is the sale. The price is the one lesson 3.1 priced honestly: on couplings there is no arithmetic — no computed address, no binary search — so every question becomes a walk. Sparseness is what the linked list sells; the walk is what it charges. The rest of this lesson is that invoice, itemised on the valley’s own algebra and the valley’s own grid.',
+    text: 'Polynomial arithmetic and sparse matrices ride together in every register of this subject. Why? Both are sparse in the index. The array must pay for every position up to its highest address. Zeros and empty berths cost exactly what terms and bookings cost. The linked list pays only for nodes that exist. That is the sale. The price is the one lesson 3.1 priced honestly: on couplings there is no arithmetic — no computed address, no binary search — so every question becomes a walk. Sparseness is what the linked list sells. The walk is what it charges. The rest of this lesson is that invoice. It is itemised on the valley’s own algebra and the valley’s own grid, and every line of it you can check by hand.',
   },
 
   {
     kind: 'para',
-    text: 'The census runs three witnesses, all on the Amba Valley Railway the chapter has ridden from the start. First, the fare polynomials: two degree-2 rules stored as linked coefficient lists, added by a merge walk and multiplied by a cross-census. Second, the off-season reservation grid — the 8 × 72 grid chapter 2 poured as a dense two-dimensional array, now nearly empty: 576 cells, 26 bookings. Third, the winter timetable, a 7 days × 6 slots matrix of 42 cells holding 9 services. Behind all three stands the same question chapter 2 asked of the berth slab: which structure does this job deserve, and at what price? By the end of the lesson both columns of the cost table will have worked a full shift in algebraic dress.',
+    text: 'The census runs three witnesses, all on the Amba Valley Railway the chapter has ridden from the start. First, the fare polynomials: two degree-2 rules stored as linked coefficient lists, added by a merge walk and multiplied by a cross-census. Second, the off-season reservation grid — the 8 × 72 grid chapter 2 poured as a dense two-dimensional array, now nearly empty. Count it: 576 cells, 26 bookings. Third, the winter timetable, a 7 days × 6 slots matrix of 42 cells holding 9 services. Behind all three stands the same question chapter 2 asked of the berth slab. Which structure does this job deserve, and at what price? By the end of the lesson both columns of the cost table will have worked a full shift in algebraic dress.',
   },
 
-  { kind: 'heading', text: 'The fare polynomials as coefficient lists' },
+  { kind: 'heading', text: 'The fare rules as coefficient lists' },
 
   {
     kind: 'para',
-    text: 'The valley’s fare desk prices its season rules as polynomials. The variable $x$ counts zones — the distance bands a journey crosses — and a rule’s coefficients say what each band contributes to the fare. The standard rule reads $A(x) = 4 + 3x + x^2$: four units of base fare, three per zone, and a quadratic premium that grows with the square of the zone count. The monsoon express carries a surcharge rule, $B(x) = 2 + 0x + 5x^2$: a two-unit base, no per-zone component at all — the desk writes the term honestly as $0x$ rather than hiding it — and five units per zone squared. Both rules are degree 2, and both are small enough that every arithmetic step of this lesson stays visible by hand.',
+    text: 'The valley’s fare desk prices its season rules as polynomials. The variable $x$ counts zones — the distance bands a journey crosses. A rule’s coefficients say what each band contributes to the fare. The standard rule reads $A(x) = 4 + 3x + x^2$. In words: four units of base fare, three per zone, and a quadratic premium that grows with the square of the zone count. The monsoon express carries a surcharge rule, $B(x) = 2 + 0x + 5x^2$. That is a two-unit base, and no per-zone component at all — the desk writes the term honestly as $0x$ rather than hiding it — plus five units per zone squared. Both rules are degree 2. Both are small enough that every arithmetic step of this lesson stays visible by hand.',
   },
 
   {
     kind: 'para',
-    text: 'Stored as a linked list, a polynomial becomes a *coefficient list*: one node per term, in ascending powers. The node carries two data fields — the coefficient and the exponent — and one coupling to the next term. A’s list walks $(4, x^0) \\to (3, x^1) \\to (1, x^2) \\to \\text{null}$; B’s walks $(2, x^0) \\to (0, x^1) \\to (5, x^2) \\to \\text{null}$. The ascending order is not decoration; it is the discipline that makes the arithmetic possible. A coefficient list in ascending powers is a sorted list — its exponents are its sort keys — and two sorted lists can be walked in parallel, smaller key against smaller key, until both are exhausted. The merge walk below is exactly that walk, and it is the same interleaving craft the register has always reached for.',
+    text: 'Stored as a linked list, a polynomial becomes a **coefficient list**: one node per term, in ascending powers. Each node carries two data fields — the coefficient and the exponent — and one coupling to the next term. A’s list walks $(4, x^0) \\to (3, x^1) \\to (1, x^2) \\to \\text{null}$. B’s walks $(2, x^0) \\to (0, x^1) \\to (5, x^2) \\to \\text{null}$. The ascending order is not decoration. It is the discipline that makes the arithmetic possible. A coefficient list in ascending powers is a sorted list — its exponents are its sort keys. Two sorted lists can be walked in parallel, smaller key against smaller key, until both are exhausted. The merge walk below is exactly that walk. It is the same interleaving craft the register has always reached for.',
   },
 
   {
     kind: 'callout',
     tone: 'definition',
     title: 'The term node',
-    text: 'A polynomial’s list node carries two data fields and one coupling: the coefficient (the multiplier — 4, 3, 1 down A’s list), the exponent (the power of $x$ — 0, 1, 2 in ascending order), and next, the coupling to the term with the next-higher exponent. The exponent is the node’s sort key, and the ascending order makes the whole list a sorted list. This is the coach of lessons 3.1 and 3.2 with different cargo — the coupling discipline does not change because the cargo did.',
+    text: 'A polynomial’s list node carries two data fields and one coupling: the coefficient (the multiplier — 4, 3, 1 down A’s list), the exponent (the power of $x$ — 0, 1, 2 in ascending order), and next, the coupling to the term with the next-higher exponent. The exponent is the node’s sort key, and the ascending order makes the whole list a sorted list. In five-year-old words: it is the same little coach from lessons 3.1 and 3.2, pulling new cargo. The two data fields are two name tags — how much, and which power. The coupling still just points at the next coach. The coupling discipline does not change because the cargo did.',
   },
 
   {
     kind: 'para',
-    text: 'The alternative representation is the array list of chapter 2, and for polynomials it has an elegant name: *exponent as index*. Declare an array of coefficients and cell $k$ holds the coefficient of $x^k$ — the exponent names the address, exactly as the berth number named the berth. A’s coefficients ride $[4, 3, 1]$; B’s ride $[2, 0, 5]$. The read is the computed stride of chapter 2 — one multiplication, one addition, one read, $O(1)$ — and B’s zero term pays for its cell like any other term. The array’s honesty is the same as it was on the berth slab: every position up to the degree is paid for, carrying or not, so the price of a degree-$d$ rule is $d + 1$ cells whether it has many terms or few.',
+    text: 'There is an alternative representation: the array list of chapter 2. For polynomials it has an elegant name — **exponent as index**. Declare an array of coefficients. Cell $k$ holds the coefficient of $x^k$. The exponent names the address, exactly as the berth number named the berth. A’s coefficients ride $[4, 3, 1]$. B’s ride $[2, 0, 5]$. The read is the computed stride of chapter 2 — one multiplication, one addition, one read, $O(1)$. And B’s zero term pays for its cell like any other term. The array’s honesty is the same as it was on the berth slab. Every position up to the degree is paid for, carrying or not. So the price of a degree-$d$ rule is $d + 1$ cells, whether it has many terms or few.',
   },
 
   {
@@ -2296,14 +2296,14 @@ export const blocks33a: Block[] = [
 
   {
     kind: 'para',
-    text: 'For degree-2 rules the array is three cells — nothing to rescue. The linked representation earns its keep in the classic case the register always reaches for: a rule whose exponents are far apart, a handful of nonzero terms scattered up a high degree. An array list pays for every exponent from zero to the degree — the gaps are billed like the terms. A coefficient list pays one node per term the rule actually has; the gaps ride free. That asymmetry is the census’s first verdict, and it is worth fixing now because it is not a verdict against arrays. The applications are about matching the structure to the shape of the data: sparse in the index buys the list, dense in the index keeps the array, and a degree-2 rule with no gaps has bought nothing by going linked except the walk.',
+    text: 'For degree-2 rules the array is three cells — nothing to rescue there. The linked representation earns its keep in the classic case the register always reaches for: a rule whose exponents are far apart. A handful of nonzero terms, scattered up a high degree. Picture the gaps between them. An array list pays for every exponent from zero to the degree. The gaps are billed like the terms. A coefficient list pays one node per term the rule actually has. The gaps ride free. That asymmetry is the census’s first verdict. It is worth fixing now, because it is not a verdict against arrays. The applications are about matching the structure to the shape of the data. Sparse in the index buys the list. Dense in the index keeps the array. And a degree-2 rule with no gaps has bought nothing by going linked — except the walk.',
   },
 
-  { kind: 'heading', text: 'The walks: sum by merge, product by cross-census' },
+  { kind: 'heading', text: 'The two walks: add by merge, multiply by cross-census' },
 
   {
     kind: 'para',
-    text: 'Addition is the gentler of the two walks, so it goes first. To add two polynomials is to match equal exponents and add their coefficients — every other term crosses unchanged. With both lists stored in ascending powers, that matching is a merge: two sorted lists walked in parallel, each exactly once. Two cursors — currA and currB, the two-pointer discipline of lesson 3.2 in algebraic dress — stand at the two heads and compare exponents. Equal exponents emit a summed node and advance both cursors; the smaller exponent emits its term alone and advances only its own cursor. When one list runs out, the survivor’s remaining terms cross whole, already sorted, already ascending.',
+    text: 'Addition is the gentler of the two walks, so it goes first. To add two polynomials is to match equal exponents and add their coefficients. Every other term crosses unchanged. With both lists stored in ascending powers, that matching is a merge: two sorted lists walked in parallel, each exactly once. Think of two tea-stall queues side by side. Each steps forward in turn. Two cursors stand at the two heads — currA and currB, the two-pointer discipline of lesson 3.2 in algebraic dress. They compare exponents. Equal exponents emit a summed node and advance both cursors. The smaller exponent emits its term alone and advances only its own cursor. When one list runs out, the survivor’s remaining terms cross whole — already sorted, already ascending. That is the whole trick. Really.',
   },
 
   {
@@ -2314,22 +2314,22 @@ export const blocks33a: Block[] = [
       {
         label: 'The constants meet',
         formula: '4 + 2 = 6 \\;\\text{at}\\; x^0',
-        explanation: 'Both cursors open at the exponent 0; equal exponents add their coefficients, and the merged list’s first node carries 6 at x⁰.',
+        explanation: 'Both cursors open at the exponent 0. Equal exponents add their coefficients. The merged list’s first node carries 6 at x⁰.',
       },
       {
         label: 'The x terms meet',
         formula: '3 + 0 = 3 \\;\\text{at}\\; x^1',
-        explanation: 'The cursors advance to the exponent 1: A carries 3, B carries its honest zero. The zero rides — the merged node carries 3 at x¹, and the walk skips no node.',
+        explanation: 'The cursors advance to the exponent 1. A carries 3. B carries its honest zero. The zero rides: the merged node carries 3 at x¹, and the walk skips no node.',
       },
       {
         label: 'The x² terms meet',
         formula: '1 + 5 = 6 \\;\\text{at}\\; x^2',
-        explanation: 'At the exponent 2 the two tail nodes meet: 1 + 5 = 6, the merged list’s own tail node, born at x².',
+        explanation: 'At the exponent 2 the two tail nodes meet. 1 + 5 = 6. That is the merged list’s own tail node, born at x².',
       },
       {
         label: 'Both lists exhausted',
         formula: 'S = 6 + 3x + 6x^2',
-        explanation: 'Both cursors reach null together — there is no survivor list to splice, because the two rules share the same degree — and the merged list is complete: three nodes, one pass.',
+        explanation: 'Both cursors reach null together. There is no survivor list to splice, because the two rules share the same degree. The merged list is complete: three nodes, one pass.',
       },
     ],
     result: 'A(x) + B(x) = 6 + 3x + 6x² — the sum walk emits one node per exponent, the zero coefficient riding honestly in the middle.',
@@ -2345,11 +2345,11 @@ export const blocks33a: Block[] = [
     kind: 'example',
     title: 'Illustration 1. Walk the sum on the fare rules',
     steps: [
-      'Take both lists at their heads, with currA on A’s node $(4, x^0)$ and currB on B’s node $(2, x^0)$ — the exponents are equal, so the merge opens by adding: $4 + 2 = 6$, the first node of the sum.',
-      'So, both cursors advance: currA reaches $(3, x^1)$ and currB reaches $(0, x^1)$ — equal exponents again, and the addition is $3 + 0 = 3$: B’s zero contributes nothing, but its node is still met, and the sum’s x-node carries 3.',
-      'Now, the last hop: currA stands on $(1, x^2)$, currB on $(5, x^2)$, and $1 + 5 = 6$ — the tail node of the sum, born at the same step.',
-      'Check the termination: both cursors stand at null after the third emission — there is no survivor to splice, because both rules are degree 2.',
-      'Hence the merged list reads $(6, x^0) \\to (3, x^1) \\to (6, x^2) \\to \\text{null}$ — the sum $6 + 3x + 6x^2$, built in one pass, three node births, and never a shift.',
+      'Take both lists at their heads. currA stands on A’s node $(4, x^0)$; currB stands on B’s node $(2, x^0)$. The exponents are equal, so the merge opens by adding: $4 + 2 = 6$, the first node of the sum.',
+      'So, both cursors advance. currA reaches $(3, x^1)$; currB reaches $(0, x^1)$. Equal exponents again, and the addition is $3 + 0 = 3$: B’s zero contributes nothing, but its node is still met, and the sum’s x-node carries 3.',
+      'Now, the last hop. currA stands on $(1, x^2)$; currB stands on $(5, x^2)$. And $1 + 5 = 6$ — the tail node of the sum, born at the same step.',
+      'Check the termination. Both cursors stand at null after the third emission. There is no survivor to splice, because both rules are degree 2.',
+      'Hence the merged list reads $(6, x^0) \\to (3, x^1) \\to (6, x^2) \\to \\text{null}$ — the sum $6 + 3x + 6x^2$, built in one pass: three node births, and never a shift.',
     ],
     answer: 'A(x) + B(x) = 6 + 3x + 6x² — the merged coefficient list [6, 3, 6].',
   },
@@ -2362,7 +2362,7 @@ export const blocks33a: Block[] = [
 
   {
     kind: 'para',
-    text: 'One line of the walk deserves a second look, because it is the line examinations love. When the cursors met at the exponent 1, B’s node carried 0 — a term that contributes nothing to any sum, any pile, any value the rule ever takes. The walk did not skip it. The merged node carries $3 + 0 = 3$: the zero rode honestly through the merge, one more coefficient to add, and the sum’s x-node was born exactly as its neighbours were. This is a design decision wearing arithmetic’s clothes. The walk could drop zero-coefficient nodes as it emits them, or the stored list could refuse to hold them at all — both designs are honest, and they land the same answers. The lesson returns to that census when the timetable witness opens; for now the law is simply: the merge adds whatever it meets.',
+    text: 'One line of the walk deserves a second look, because it is the line examinations love. When the cursors met at the exponent 1, B’s node carried 0. That is a term that contributes nothing — to any sum, any pile, any value the rule ever takes. The walk did not skip it. The merged node carries $3 + 0 = 3$. The zero rode honestly through the merge, one more coefficient to add, and the sum’s x-node was born exactly as its neighbours were. This is a design decision wearing arithmetic’s clothes. The walk could drop zero-coefficient nodes as it emits them. Or the stored list could refuse to hold them at all. Both designs are honest, and both land the same answers. The lesson returns to that census when the timetable witness opens. For now the law is simply: the merge adds whatever it meets.',
   },
 
   {
@@ -2394,12 +2394,12 @@ export const blocks33a: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the walk as the craft of lesson 3.2 doing algebra, because that is all it is. The header node keeps the appends uniform — a new node is always coupled after the tail, never into the head pointer, so no special first case exists anywhere in the loop. The append itself is the insert witness of lesson 3.1: one re-coupling at a known node, $O(1)$, against the 67 shifts a berth-slab insert would have paid for the same structural change. The comparison of exponents is the two-pointer discipline — the guard’s hand on the coach behind and the coach at hand, reborn as currA and currB comparing sort keys. Nothing new is being invented in this section; the census’s first witness is simply the chapter’s existing machine, handed cargo that fits it.',
+    text: 'Read the walk as the craft of lesson 3.2 doing algebra — because that is all it is. The header node keeps the appends uniform. A new node is always coupled after the tail, never into the head pointer. So no special first case exists anywhere in the loop. The append itself is the insert witness of lesson 3.1. It is one re-coupling at a known node, $O(1)$ — against the 67 shifts a berth-slab insert would have paid for the same structural change. The comparison of exponents is the two-pointer discipline: the guard’s hand on the coach behind and the coach at hand, reborn as currA and currB comparing sort keys. Nothing new is being invented in this section. The census’s first witness is simply the chapter’s existing machine, handed cargo that fits it. Do you see the old craft inside it? Every piece is a lesson you already own.',
   },
 
   {
     kind: 'para',
-    text: 'The cost is the traversal honesty of lesson 3.2 in a new uniform. The merge walks each list exactly once — A’s three nodes, then B’s three — so the sum of two rules with $n$ and $m$ terms costs $O(n + m)$: linear in the terms that exist, never in the exponents that do not. That last clause is the sparse sale again, now on the write side. An array-list addition, by contrast, must touch every cell up to the higher degree — the zeros are added like anyone else, at the array’s own price, and a rule with far-flung exponents pays for its gaps on every single addition. The walk is the linked list’s bill; the vacancy is its discount.',
+    text: 'The cost is the traversal honesty of lesson 3.2 in a new uniform. The merge walks each list exactly once — A’s three nodes, then B’s three. So the sum of two rules with $n$ and $m$ terms costs $O(n + m)$: linear in the terms that exist, never in the exponents that do not. That last clause is the sparse sale again, now on the write side. An array-list addition, by contrast, must touch every cell up to the higher degree. The zeros are added like anyone else, at the array’s own price. A rule with far-flung exponents pays for its gaps on every single addition. The walk is the linked list’s bill. The vacancy is its discount.',
   },
 ]
 
@@ -2496,12 +2496,12 @@ function ds33SparseGridSvg(): string {
 export const blocks33b: Block[] = [
   {
     kind: 'para',
-    text: 'Multiplication refuses the merge’s discipline, and the refusal is instructive. When two rules multiply, every term of A meets every term of B — there is no matching of equal exponents, because the product’s exponents are not known until the arithmetic makes them. Hence the *cross-census*: for each term node of A, walk the whole of B’s list, and at each meeting multiply the coefficients and add the exponents. A’s 3 nodes against B’s 3 nodes give $3 \\times 3 = 9$ term-products. Each product lands on the exponent $a + b$, where $a$ and $b$ were the meeting exponents — and since different meetings can land on the same exponent, the walk’s second half is collection: the pile.',
+    text: 'Multiplication refuses the merge’s discipline, and the refusal is instructive. When two rules multiply, every term of A meets every term of B. There is no matching of equal exponents. Why not? Because the product’s exponents are not known until the arithmetic makes them. Hence the **cross-census**: for each term node of A, walk the whole of B’s list. At each meeting, multiply the coefficients and add the exponents. A’s 3 nodes against B’s 3 nodes give $3 \\times 3 = 9$ term-products. Each product lands on the exponent $a + b$, where $a$ and $b$ were the meeting exponents. And different meetings can land on the same exponent. So the walk’s second half is collection: the pile. Keep that word — the pile. The rest of this section is its story.',
   },
 
   {
     kind: 'para',
-    text: 'Walk it on the fare rules, term by term. A’s constant 4 pairs with each of B’s terms: $4 \\times 2 = 8$ at $x^0$, $4 \\times 0 = 0$ at $x^1$, and $4 \\times 5 = 20$ at $x^2$. A’s 3 pairs next: $3 \\times 2 = 6$ at $x^1$, $3 \\times 0 = 0$ at $x^2$, and $3 \\times 5 = 15$ at $x^3$. A’s 1 completes the cross: $1 \\times 2 = 2$ at $x^2$, $1 \\times 0 = 0$ at $x^3$, and $1 \\times 5 = 5$ at $x^4$. Nine term-products, and the pile is already visible in the prose: the exponent 2 was reached three separate times — by 20, by 0 and by 2 — and only the honest addition $20 + 2 = 22$ makes the product a product.',
+    text: 'Walk it on the fare rules, term by term. A’s constant 4 pairs with each of B’s terms: $4 \\times 2 = 8$ at $x^0$, $4 \\times 0 = 0$ at $x^1$, and $4 \\times 5 = 20$ at $x^2$. A’s 3 pairs next: $3 \\times 2 = 6$ at $x^1$, $3 \\times 0 = 0$ at $x^2$, and $3 \\times 5 = 15$ at $x^3$. A’s 1 completes the cross: $1 \\times 2 = 2$ at $x^2$, $1 \\times 0 = 0$ at $x^3$, and $1 \\times 5 = 5$ at $x^4$. Count them: nine term-products. And the pile is already visible — the exponent 2 was reached three separate times, by 20, by 0 and by 2. Only the honest addition $20 + 2 = 22$ makes the product a product.',
   },
 
   {
@@ -2512,27 +2512,27 @@ export const blocks33b: Block[] = [
       {
         label: 'Pair the constants',
         formula: '4 \\times 2 = 8 \\;\\text{at}\\; x^0',
-        explanation: 'The outer term (4, x⁰) meets B’s (2, x⁰): coefficients multiply, exponents add. This is the product’s only landing on x⁰, so it stands alone.',
+        explanation: 'The outer term (4, x⁰) meets B’s (2, x⁰). Coefficients multiply; exponents add. This is the product’s only landing on x⁰, so it stands alone.',
       },
       {
         label: 'The x pile',
         formula: '6 + 0 = 6 \\;\\text{at}\\; x^1',
-        explanation: 'The exponent 1 is reached twice: 4 × 0 from the constants-x meeting and 3 × 2 from the x-constants meeting. The zero contributes nothing; the pile keeps 6.',
+        explanation: 'The exponent 1 is reached twice: 4 × 0 from the constants-x meeting, and 3 × 2 from the x-constants meeting. The zero contributes nothing. The pile keeps 6.',
       },
       {
         label: 'The x² pile',
         formula: '20 + 2 = 22 \\;\\text{at}\\; x^2',
-        explanation: 'Three landings: 4 × 5 = 20, 3 × 0 = 0 and 1 × 2 = 2. The pile collects the nonzeros — 20 + 2 = 22 — the whole walk’s lesson in one line.',
+        explanation: 'Three landings: 4 × 5 = 20, 3 × 0 = 0 and 1 × 2 = 2. The pile collects the nonzeros — 20 + 2 = 22. That is the whole walk’s lesson in one line.',
       },
       {
         label: 'The x³ pile',
         formula: '15 + 0 = 15 \\;\\text{at}\\; x^3',
-        explanation: '3 × 5 = 15 and 1 × 0 = 0: another zero to absorb, another single nonzero standing after the collection.',
+        explanation: '3 × 5 = 15 and 1 × 0 = 0. Another zero to absorb, another single nonzero standing after the collection.',
       },
       {
         label: 'The x⁴ term',
         formula: '1 \\times 5 = 5 \\;\\text{at}\\; x^4',
-        explanation: 'The two tail terms meet, and the highest exponents add to 4 — the product’s degree is the sum of the rules’ degrees, a degree-4 rule.',
+        explanation: 'The two tail terms meet, and the highest exponents add to 4. The product’s degree is the sum of the rules’ degrees — a degree-4 rule.',
       },
     ],
     result: 'A(x) × B(x) = 8 + 6x + 22x² + 15x³ + 5x⁴ — nine term-products, three of the five exponents fed by piles, the x² pile the walk’s named witness.',
@@ -2571,47 +2571,47 @@ export const blocks33b: Block[] = [
 
   {
     kind: 'para',
-    text: 'The pile is the point of the product walk, and it deserves a paragraph of its own. A walk that merely concatenated its nine term-products would not have multiplied the rules — it would have mislaid the algebra, because two of the landings on the exponent 2 carry real weight and must meet. The collecting step — insert the product at its exponent’s place, or add into the node already standing there — is the *insert-in-order* walk: the new term walks the list until its exponent’s place is found, then splices with two re-couplings. This is where the linked list’s $O(1)$ insert earns algebraic rent: a landing on an existing pile re-couples one node and shifts nothing, while the array’s version of the same collection ripples — every cell behind the index steps aside, chapter 2’s 67-shift lesson in a new uniform. Accumulation, not concatenation, is what makes the cross-walk a multiplication.',
+    text: 'The pile is the point of the product walk, and it deserves a paragraph of its own. Picture nine paper slips, each landing in a bowl marked with its exponent. A walk that merely concatenated its nine term-products would not have multiplied the rules. It would have mislaid the algebra, because two of the landings on the exponent 2 carry real weight and must meet. The collecting step is the **insert-in-order** walk: insert the product at its exponent’s place, or add into the node already standing there. The new term walks the list until its exponent’s place is found. Then it splices with two re-couplings. This is where the linked list’s $O(1)$ insert earns algebraic rent. A landing on an existing pile re-couples one node and shifts nothing. The array’s version of the same collection ripples — every cell behind the index steps aside, chapter 2’s 67-shift lesson in a new uniform. Accumulation, not concatenation, is what makes the cross-walk a multiplication.',
   },
 
   {
     kind: 'para',
-    text: 'The cost census of the cross-walk: the inner list is walked once per outer node. For the fare rules that is $3 \\times 3 = 9$ pairings; for rules with $n$ and $m$ terms it is $n \\times m$ — the product census is $O(n \\cdot m)$, the one quadratic bill this chapter has priced, and it is named honestly rather than hidden. But notice what the bill is quadratic *in*: terms, not exponents. Two sparse rules of high degree but few terms multiply in a handful of pairings — the gaps between exponents are never visited, because no node lives there. The sparse sale has now appeared on both sides of the ledger: the sum walk billed the terms that exist, and the product walk multiplies them.',
+    text: 'The cost census of the cross-walk: the inner list is walked once per outer node. For the fare rules that is $3 \\times 3 = 9$ pairings. For rules with $n$ and $m$ terms it is $n \\times m$ — the product census is $O(n \\cdot m)$, the one quadratic bill this chapter has priced, and it is named honestly rather than hidden. But notice what the bill is quadratic *in*: terms, not exponents. Two sparse rules of high degree but few terms multiply in a handful of pairings. The gaps between exponents are never visited, because no node lives there. The sparse sale has now appeared on both sides of the ledger. The sum walk billed the terms that exist. The product walk multiplies them.',
   },
 
   {
     kind: 'para',
-    text: 'One more census before the algebra closes: the degree. The highest exponents add — degree 2 times degree 2 is degree $2 + 2 = 4$ — so the product’s list carries 5 nodes for the fare rules, and its array twin would pay 5 cells, one per exponent from 0 through 4. The pattern holds generally: degree $d_1$ times degree $d_2$ is degree $d_1 + d_2$, so the array bill grows with the degrees even when the term counts stay small. Two rules of a handful of terms each can force an array to pay for every vacated exponent between the real ones, while the coefficient list pays for the real terms alone. That is the census’s arithmetic in miniature — and it is exactly the shape of the next witness, where the vacancy stops being a metaphor.',
+    text: 'One more census before the algebra closes: the degree. The highest exponents add. Degree 2 times degree 2 is degree $2 + 2 = 4$. So the product’s list carries 5 nodes for the fare rules, and its array twin would pay 5 cells — one per exponent from 0 through 4. The pattern holds generally: degree $d_1$ times degree $d_2$ is degree $d_1 + d_2$. The array bill grows with the degrees even when the term counts stay small. Two rules of a handful of terms each can force an array to pay for every vacated exponent between the real ones. The coefficient list pays for the real terms alone. That is the census’s arithmetic in miniature. And it is exactly the shape of the next witness, where the vacancy stops being a metaphor.',
   },
 
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The pile is the point',
-    text: 'A product walk that merely concatenated its term-products would mislay the algebra: two of the landings on the exponent 2 carry real weight — 20 from 4 × 5 and 2 from 1 × 2 — and the rules are only multiplied when they meet and add, 20 + 2 = 22. The census names this the accumulation step, and it is where the linked list’s O(1) insert pays algebraic rent: a landing on an existing pile is one splice and two re-couplings, and nothing shifts. Three of the nine pairings land on B’s 0x column and contribute nothing — the zeros are absorbed for free, and a stored list may refuse them nodes entirely.',
+    text: 'A product walk that merely concatenated its term-products would mislay the algebra. Two of the landings on the exponent 2 carry real weight — 20 from 4 × 5 and 2 from 1 × 2. The rules are only multiplied when they meet and add, 20 + 2 = 22. The census names this the accumulation step. It is where the linked list’s O(1) insert pays algebraic rent: a landing on an existing pile is one splice and two re-couplings, and nothing shifts. Three of the nine pairings land on B’s 0x column and contribute nothing. The zeros are absorbed for free, and a stored list may refuse them nodes entirely.',
   },
 
   { kind: 'heading', text: 'The sparse witness: the off-season grid' },
 
   {
     kind: 'para',
-    text: 'The monsoon has emptied the valley’s trains, and the reservation system shows it. The system still holds the whole rake in its grid: 8 coaches, 72 berths each, $8 \\times 72 = 576$ cells — the same grid chapter 2 poured as a dense two-dimensional array and walked with its address arithmetic. The off-season census: the entire rake holds 26 bookings. Five hundred seventy-six cells; twenty-six of them carrying a passenger. The index is better than 95 percent vacancy — 26 bookings in 576 cells is about 4.5 percent density — and that is the classic pair’s second half arriving on the same platform: sparse in the index, this time with a reservation ledger to prove it.',
+    text: 'The monsoon has emptied the valley’s trains, and the reservation system shows it. Picture the platform after the rain: coaches, berths, and almost nobody aboard. The system still holds the whole rake in its grid: 8 coaches, 72 berths each, $8 \\times 72 = 576$ cells. It is the same grid chapter 2 poured as a dense two-dimensional array and walked with its address arithmetic. Now the off-season census: the entire rake holds 26 bookings. Five hundred seventy-six cells; twenty-six of them carrying a passenger. The index is better than 95 percent vacancy — 26 bookings in 576 cells is about 4.5 percent density. And that is the classic pair’s second half arriving on the same platform: sparse in the index, this time with a reservation ledger to prove it.',
   },
 
   {
     kind: 'para',
-    text: 'Price the two storages. *Dense storage* is the 2-D array: all 576 cells are paid for, every berth a cell whether booked or empty, and chapter 2’s row-major arithmetic reaches any cell in one stride — $O(1)$ access, the array’s standing sale. *Sparse storage* refuses to pay for vacancy: a list of booking records, one node per booking actually made. Each node is a triple — (coach, berth, PNR) — the coach and the berth naming where the booking lives, the PNR — the Passenger Name Record reference, the booking’s identity since chapter 1 — naming who. Twenty-six bookings at 3 cells each: $26 \\times 3 = 78$ cells. Against the dense grid’s 576, the sparse list saves $576 - 78 = 498$ cells — the census’s headline number, and the reason the sparse matrix is an application of the linked list at all.',
+    text: 'Price the two storages. **Dense storage** is the 2-D array. All 576 cells are paid for. Every berth is a cell, whether booked or empty. Chapter 2’s row-major arithmetic reaches any cell in one stride — $O(1)$ access, the array’s standing sale. **Sparse storage** refuses to pay for vacancy. It keeps a list of booking records, one node per booking actually made. Each node is a **triple** — (coach, berth, PNR). The coach and the berth name where the booking lives. The PNR — the Passenger Name Record reference, the booking’s identity since chapter 1 — names who. Three little labels, one booking. Twenty-six bookings at 3 cells each: $26 \\times 3 = 78$ cells. Against the dense grid’s 576, the sparse list saves $576 - 78 = 498$ cells. That is the census’s headline number. It is the reason the sparse matrix is an application of the linked list at all.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'dense storage', def: 'A two-dimensional array holding every cell — booked or empty; 576 cells for the valley grid, any cell reached by one computed stride.' },
-      { term: 'sparse matrix', def: 'A matrix whose entries are mostly zero — stored as a list of records holding only the nonzero entries; the off-season grid is the valley’s witness.' },
-      { term: 'triple', def: 'The sparse record — (coach, berth, PNR): where the booking lives and who holds it; 3 cells each in the census.' },
+      { term: 'dense storage', def: 'A two-dimensional array holding every cell — booked or empty; 576 cells for the valley grid, any cell reached by one computed stride. Every berth is paid for, filled or not.' },
+      { term: 'sparse matrix', def: 'A matrix whose entries are mostly zero — stored as a list of records holding only the nonzero entries; the off-season grid is the valley’s witness. Mostly zeros, so only the real entries need storing.' },
+      { term: 'triple', def: 'The sparse record — (coach, berth, PNR): where the booking lives and who holds it; 3 cells each in the census. Three little labels: which coach, which berth, whose ticket.' },
       { term: 'PNR', def: 'The Passenger Name Record reference — the booking’s identity, the third field of the valley’s triple.' },
-      { term: 'density', def: 'The fraction of cells carrying data — 26 bookings in 576 cells is about 4.5 percent for the off-season grid.' },
-      { term: 'break-even line', def: 'The entry count at which sparse storage’s bill ties the dense grid’s — 192 bookings for the 576-cell grid, one third of the cells.' },
+      { term: 'density', def: 'The fraction of cells carrying data — 26 bookings in 576 cells is about 4.5 percent for the off-season grid. How full the index is.' },
+      { term: 'break-even line', def: 'The entry count at which sparse storage’s bill ties the dense grid’s — 192 bookings for the 576-cell grid, one third of the cells. Cross it, and the full grid becomes the cheaper store.' },
       { term: 'cross-walk', def: 'The product walk’s pairing of every term of A with every term of B — 3 × 3 = 9 term-products for the fare rules.' },
     ],
   },
@@ -2620,11 +2620,11 @@ export const blocks33b: Block[] = [
     kind: 'example',
     title: 'Illustration 2. Walk the sparse census',
     steps: [
-      'Take the grid exactly as poured: $8 \\times 72 = 576$ cells, one cell per berth — and take the season’s ledger: 26 bookings, scattered across the rake.',
-      'So, the dense bill is fixed before the season even opens: the 2-D array pays 576 cells, and the 550 empty berths cost exactly what the 26 booked ones cost — vacancy is billed like cargo.',
-      'Now, the sparse bill: each booking becomes one triple (coach, berth, PNR) — 3 cells of record — so the whole season costs $26 \\times 3 = 78$ cells, and no cell is paid for a berth nobody booked.',
-      'Check the saving and the density together: $576 - 78 = 498$ cells saved, at a density of $26/576 \\approx 4.5$ percent of the cells carrying data.',
-      'Hence the census verdict: at 4.5 percent density the sparse list pays 78 against the grid’s 576 — the second witness of the classic pair priced, and the discount is enormous precisely because the vacancy is.',
+      'Take the grid exactly as poured: $8 \\times 72 = 576$ cells, one cell per berth. And take the season’s ledger: 26 bookings, scattered across the rake.',
+      'So, the dense bill is fixed before the season even opens. The 2-D array pays 576 cells. The 550 empty berths cost exactly what the 26 booked ones cost — vacancy is billed like cargo.',
+      'Now, the sparse bill. Each booking becomes one triple (coach, berth, PNR) — 3 cells of record. So the whole season costs $26 \\times 3 = 78$ cells, and no cell is paid for a berth nobody booked.',
+      'Check the saving and the density together. $576 - 78 = 498$ cells saved, at a density of $26/576 \\approx 4.5$ percent of the cells carrying data.',
+      'Hence the census verdict: at 4.5 percent density the sparse list pays 78 against the grid’s 576. The second witness of the classic pair is priced, and the discount is enormous precisely because the vacancy is.',
     ],
     answer: 'Dense 576 cells; sparse 26 × 3 = 78 cells; the saving 576 − 78 = 498, at 4.5 percent density.',
   },
@@ -2648,7 +2648,7 @@ export const blocks33b: Block[] = [
 
   {
     kind: 'para',
-    text: 'What the triple buys, and what it charges. The dense grid answers “who holds berth 37 of coach C4?” in one stride — the address arithmetic of chapter 2, $O(1)$, the array’s sale, and no list can match it. The triple list answers the reverse question better: “which berths does this PNR hold?” is one walk down the booking list, meeting every matching record on the way, whereas the grid would sweep all 576 cells hunting the name. The seasonal question — “how many bookings this week?” — is the stored list’s length, one number the grid cannot quote without a full census of its own cells. Each structure answers its own questions cheaply; the census’s job is to know which questions the season will actually ask.',
+    text: 'What does the triple buy, and what does it charge? The dense grid answers “who holds berth 37 of coach C4?” in one stride. That is the address arithmetic of chapter 2, $O(1)$ — the array’s sale, and no list can match it. The triple list answers the reverse question better. “Which berths does this PNR hold?” is one walk down the booking list, meeting every matching record on the way. The grid would sweep all 576 cells hunting the name. And the seasonal question — “how many bookings this week?” — is the stored list’s length. One number, ready at once. The grid cannot quote it without a full census of its own cells. Each structure answers its own questions cheaply. The census’s job is to know which questions the season will actually ask.',
   },
 
   {
@@ -2659,22 +2659,22 @@ export const blocks33b: Block[] = [
       {
         label: 'The sparse bill',
         formula: '3t \\;\\text{cells for } t \\;\\text{bookings}',
-        explanation: 'Each booking pays one triple — 3 cells — so $t$ bookings pay $3t$ cells: a bill that grows with the season, one cell of it per field.',
+        explanation: 'Each booking pays one triple — 3 cells. So $t$ bookings pay $3t$ cells. The bill grows with the season, one cell of it per field.',
       },
       {
         label: 'The dense bill',
         formula: '576 \\;\\text{cells, always}',
-        explanation: 'The grid’s price is fixed at $8 \\times 72 = 576$ whether the season is empty or sold out — the array’s standing honesty, capacity paid in advance.',
+        explanation: 'The grid’s price is fixed at $8 \\times 72 = 576$, whether the season is empty or sold out. That is the array’s standing honesty: capacity paid in advance.',
       },
       {
         label: 'The tie',
         formula: '3t = 576',
-        explanation: 'The sparse list is cheaper while $3t < 576$; the two bills tie exactly when $3t = 576$, and every booking beyond the tie makes the grid the cheaper store.',
+        explanation: 'The sparse list is cheaper while $3t < 576$. The two bills tie exactly when $3t = 576$. Every booking beyond the tie makes the grid the cheaper store.',
       },
       {
         label: 'The line',
         formula: 't = 576/3 = 192',
-        explanation: 'One third of the cells: at 192 bookings the triples pay 576 cells and the discount is gone — the census’s one-third line, named honestly.',
+        explanation: 'One third of the cells. At 192 bookings the triples pay 576 cells and the discount is gone — the census’s one-third line, named honestly.',
       },
     ],
     result: 'The break-even sits at 192 bookings — one third of the 576 cells; the off-season’s 26 sits at about 4.5 percent, far under the line.',
@@ -2684,19 +2684,19 @@ export const blocks33b: Block[] = [
     kind: 'callout',
     tone: 'theorem',
     title: 'The density law',
-    text: 'Sparse storage wins while the entries stay under one third of the cells. The law is not folklore — it is the triple’s own price: each entry costs 3 cells, so $t$ entries cost $3t$, and the dense array’s $r \\times c$ cells are tied when $t = rc/3$. For the valley grid, $576/3 = 192$. At 26 bookings the season runs at about 4.5 percent density — deep in the sparse list’s country. The fine print, named honestly: the census prices the three data fields; the coupling of a linked sparse list rides besides, one cell more per record, which pulls the real tie slightly earlier than the printed line. An array-of-triples storage pays no coupling at all — the census’s numbers price the records either way.',
+    text: 'Sparse storage wins while the entries stay under one third of the cells. The law is not folklore — it is the triple’s own price. Each entry costs 3 cells, so $t$ entries cost $3t$, and the dense array’s $r \\times c$ cells are tied when $t = rc/3$. For the valley grid, $576/3 = 192$. At 26 bookings the season runs at about 4.5 percent density — deep in the sparse list’s country. Now the fine print, named honestly. The census prices the three data fields. The coupling of a linked sparse list rides besides, one cell more per record, which pulls the real tie slightly earlier than the printed line. An array-of-triples storage pays no coupling at all. The census’s numbers price the records either way.',
   },
 
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The one-third trap',
-    text: 'Two misreadings of the break-even line are standing examination fodder. The first reads the line at one half — the instinct that two structures should tie halfway — but the tie comes from the record’s price: 3 cells per entry, not 2, so the line is $576/3 = 192$, not 288. The second reads the line at the full grid — 576 — as though sparse storage only lost when every cell filled; by then the triples would pay $3 \\times 576 = 1{,}728$ cells, three times the grid’s own price. Read the law from the record’s width, always: an entry costs as many cells as its record has fields, and the tie is the cell count divided by that width.',
+    text: 'Two misreadings of the break-even line are standing examination fodder. The first reads the line at one half. That is the instinct that two structures should tie halfway. But the tie comes from the record’s price: 3 cells per entry, not 2. So the line is $576/3 = 192$, not 288. The second reads the line at the full grid — 576 — as though sparse storage only lost when every cell filled. By then the triples would pay $3 \\times 576 = 1{,}728$ cells, three times the grid’s own price. Read the law from the record’s width, always. An entry costs as many cells as its record has fields, and the tie is the cell count divided by that width.',
   },
 
   {
     kind: 'para',
-    text: 'The sparse list is not a new machine — that is the census’s quiet point. The booking node is the term node with different cargo: data fields (coach, berth, PNR) instead of (coefficient, exponent), and the same single coupling. Sorted by coach and then berth, the booking list is again a sorted list, and the chapter’s whole craft carries over untouched — the insert-in-order walk for a new booking, the merge for two seasons’ ledgers, the two-pointer deletion for a cancellation, the header node keeping the head uniform. The fare rules and the reservation grid share the census’s one law: store what exists, walk to find it, and never pay for what is absent. The applications were never appendices to the linked list; they are its reason.',
+    text: 'The sparse list is not a new machine — that is the census’s quiet point. The booking node is the term node with different cargo. Its data fields are (coach, berth, PNR) instead of (coefficient, exponent). The single coupling is the same. Sorted by coach and then berth, the booking list is again a sorted list. So the chapter’s whole craft carries over untouched. The insert-in-order walk for a new booking. The merge for two seasons’ ledgers. The two-pointer deletion for a cancellation. The header node keeping the head uniform. The fare rules and the reservation grid share the census’s one law: store what exists, walk to find it, and never pay for what is absent. The applications were never appendices to the linked list. They are its reason.',
   },
 ]
 
@@ -2869,17 +2869,17 @@ export const blocks33c: Block[] = [
 
   {
     kind: 'para',
-    text: 'Winter cuts the valley’s schedule to the bone, and the timetable board shows it. The winter matrix is 7 days by 6 departure slots — $7 \\times 6 = 42$ cells — and the season’s plate holds 9 services: nine lit cells scattered across the week, thirty-three of the cells empty. Price the two storages exactly as the grid was priced. The dense matrix pays all 42 cells. The sparse list pays one (day, slot, service number) triple per service — $9 \\times 3 = 27$ cells — and the saving is $42 - 27 = 15$ cells. The sparse list still wins, but the margin has thinned dramatically: 15 cells saved against the reservation grid’s 498, because the winter density is that much higher.',
+    text: 'Winter cuts the valley’s schedule to the bone, and the timetable board shows it. The winter matrix is 7 days by 6 departure slots — $7 \\times 6 = 42$ cells. The season’s plate holds 9 services: nine lit cells scattered across the week, thirty-three of the cells empty. Price the two storages exactly as the grid was priced. The dense matrix pays all 42 cells. The sparse list pays one (day, slot, service number) triple per service — $9 \\times 3 = 27$ cells. So the saving is $42 - 27 = 15$ cells. The sparse list still wins. But the margin has thinned dramatically: 15 cells saved, against the reservation grid’s 498, because the winter density is that much higher.',
   },
 
   {
     kind: 'para',
-    text: 'Check the winter board against the density law before trusting that win. The one-third line for this matrix sits at $42/3 = 14$ services, and the winter’s 9 sits under it — roughly 21 percent of the cells filled, against the line’s third. The law holds: under the line the triples win, over it the matrix wins. But notice how much of the win the law has eaten. The off-season grid’s discount ran 498 cells deep; the winter board’s runs 15. Between the two witnesses lies the whole career of the sparse-storage decision — the same two structures, priced again and again as the data’s density moves. The census’s lesson is not “sparse lists win”; it is “sparse lists win while the index stays vacant, and the win drains cell by cell as the index fills.”',
+    text: 'Check the winter board against the density law before trusting that win. The one-third line for this matrix sits at $42/3 = 14$ services, and the winter’s 9 sits under it. Roughly 21 percent of the cells are filled, against the line’s third. The law holds: under the line the triples win; over it the matrix wins. But notice how much of the win the law has eaten. The off-season grid’s discount ran 498 cells deep. The winter board’s runs 15. Between the two witnesses lies the whole career of the sparse-storage decision — the same two structures, priced again and again as the data’s density moves. The census’s lesson is not “sparse lists win.” It is: sparse lists win while the index stays vacant, and the win drains cell by cell as the index fills.',
   },
 
   {
     kind: 'para',
-    text: 'The timetable also opens the census’s last arithmetic question: what does the sparse principle do to the fare rules themselves? The winter plate stores a triple only where a service exists — no cell is paid for the empty slots. The same discipline, applied to a coefficient list, drops the zero terms. A term with coefficient 0 contributes nothing to any sum, any pile, or any value the polynomial ever takes, so the stored list may simply refuse it a node. The *zero-term census* for the fare rules: $B(x) = 2 + 0x + 5x^2$, stored sparsely, is two nodes — the coefficient census $[2, 5]$ at the exponents 0 and 2 — and the polynomial means exactly what it meant before. A’s list is untouched: $[4, 3, 1]$ has no zero to drop.',
+    text: 'The timetable also opens the census’s last arithmetic question. What does the sparse principle do to the fare rules themselves? The winter plate stores a triple only where a service exists. No cell is paid for the empty slots. The same discipline, applied to a coefficient list, drops the zero terms. A term with coefficient 0 contributes nothing — to any sum, any pile, or any value the polynomial ever takes. So the stored list may simply refuse it a node. The **zero-term census** for the fare rules: $B(x) = 2 + 0x + 5x^2$, stored sparsely, is two nodes. The coefficient census is $[2, 5]$, at the exponents 0 and 2. And the polynomial means exactly what it meant before. A’s list is untouched: $[4, 3, 1]$ has no zero to drop.',
   },
 
   {
@@ -2898,18 +2898,18 @@ export const blocks33c: Block[] = [
 
   {
     kind: 'para',
-    text: 'Follow the stored B through the sum walk and check that nothing breaks. The cursors open at the exponents 0 and 0: $4 + 2 = 6$, as before. At the exponent 1, currA stands on $(3, x^1)$ — and currB stands on $(5, x^2)$, because B’s stored list has no $x^1$ node at all. The unequal-exponent branch fires: A’s smaller term emits alone and advances A only, and the sum’s x-node carries 3, born of A’s coefficient by itself. Then the tails meet: $1 + 5 = 6$. The merged list still reads $6 + 3x + 6x^2$ — the same sum, from one node fewer of storage. The zero never rode because there was nothing to ride: this is the design census in a single walk, both storages honest, the answers identical.',
+    text: 'Follow the stored B through the sum walk and check that nothing breaks. The cursors open at the exponents 0 and 0: $4 + 2 = 6$, as before. At the exponent 1, currA stands on $(3, x^1)$ — and currB stands on $(5, x^2)$, because B’s stored list has no $x^1$ node at all. The unequal-exponent branch fires. A’s smaller term emits alone and advances A only. The sum’s x-node carries 3, born of A’s coefficient by itself. Then the tails meet: $1 + 5 = 6$. The merged list still reads $6 + 3x + 6x^2$ — the same sum, from one node fewer of storage. The zero never rode because there was nothing to ride. This is the design census in a single walk: both storages honest, the answers identical.',
   },
 
   {
     kind: 'para',
-    text: 'The stored product walks the same way, and its census is worth writing out. With B stored as $[2, 5]$, the cross-walk pairs A’s 3 nodes with B’s 2: $3 \\times 2 = 6$ term-products, not 9 — B’s zero column never meets anyone, so its three zero-landings never happen. The piles are unchanged: the exponent 2 still collects $20 + 2 = 22$, because the pairings that exist are the pairings that count, and the product still lands $8 + 6x + 22x^2 + 15x^3 + 5x^4$. Dropping zeros is free arithmetic and cheaper storage at once. The only price is that inserts must walk — a term’s exponent no longer implies its position, the way an array index did — and that price is the chapter’s oldest trade.',
+    text: 'The stored product walks the same way, and its census is worth writing out. With B stored as $[2, 5]$, the cross-walk pairs A’s 3 nodes with B’s 2. That is $3 \\times 2 = 6$ term-products, not 9 — B’s zero column never meets anyone, so its three zero-landings never happen. The piles are unchanged. The exponent 2 still collects $20 + 2 = 22$, because the pairings that exist are the pairings that count. And the product still lands $8 + 6x + 22x^2 + 15x^3 + 5x^4$. Dropping zeros is free arithmetic and cheaper storage at once. The only price is that inserts must walk — a term’s exponent no longer implies its position, the way an array index did. And that price is the chapter’s oldest trade. Nothing broke, and the pairing bill got smaller.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'zero-term census', def: 'The stored-list discipline of dropping zero-coefficient terms — B’s full list [2, 0, 5] stores as the 2-node list [2, 5], and the polynomial means the same thing.' },
+      { term: 'zero-term census', def: 'The stored-list discipline of dropping zero-coefficient terms — B’s full list [2, 0, 5] stores as the 2-node list [2, 5], and the polynomial means the same thing. A zero adds nothing, so it may ride no node at all.' },
       { term: 'insert-in-order', def: 'The stored list’s insert: a new term walks from the head until its exponent’s place is found, then splices — the sorted insert, the merge’s quieter sibling.' },
       { term: 'exponent as index', def: 'The array list’s law — cell $k$ holds the coefficient of $x^k$, so every read is a computed stride, $O(1)$.' },
     ],
@@ -2919,7 +2919,7 @@ export const blocks33c: Block[] = [
 
   {
     kind: 'para',
-    text: 'The census closes where chapter 2 opened: the cost table, now with both columns standing and algebra seated at the counter. The array list sells the computed stride — exponent as index, the coefficient of $x^k$ read at cell $k$ in $O(1)$ — and charges the ripple for every structural change. The linked coefficient list sells the splice — a term inserted at its exponent’s place by two re-couplings, $O(1)$ at a known node — and charges the walk for every read. Between the fare desk’s own requests the verdict splits cleanly: a desk that reads coefficients by exponent wants the array; a desk that composes rules — summing, multiplying, receiving new terms in sorted order — wants the list. Neither column wins. The job chooses.',
+    text: 'The census closes where chapter 2 opened: the cost table, now with both columns standing and algebra seated at the counter. The array list sells the computed stride — exponent as index, the coefficient of $x^k$ read at cell $k$ in $O(1)$. It charges the ripple for every structural change. The linked coefficient list sells the splice — a term inserted at its exponent’s place by two re-couplings, $O(1)$ at a known node. It charges the walk for every read. Between the fare desk’s own requests the verdict splits cleanly. A desk that reads coefficients by exponent wants the array. A desk that composes rules — summing, multiplying, receiving new terms in sorted order — wants the list. Neither column wins. The job chooses. Really.',
   },
 
   {
@@ -2940,31 +2940,31 @@ export const blocks33c: Block[] = [
     kind: 'formula',
     name: 'The exponent-as-index law',
     latex: '\\mathrm{coef}(x^k) = a[k]',
-    note: 'The array list’s read: the coefficient of $x^k$ rides in cell $k$ — chapter 2’s berth arithmetic applied to algebra, one stride, $O(1)$.',
+    note: 'The array list’s read: the coefficient of $x^k$ rides in cell $k$ — chapter 2’s berth arithmetic applied to algebra, one stride, $O(1)$. No walking, no hunting: the exponent itself is the address.',
   },
 
   {
     kind: 'para',
-    text: 'The GATE lens. Under the CSE Section 4 line — Programming and Data Structures — two families of multiple-choice question stand on exactly this census’s ground. The polynomial-addition walk asks for the after-state of a merge: which nodes the merged list holds, what a zero coefficient does at a meeting, which term crosses alone when one stored list has no partner exponent. The sparse-cell count asks for the census itself: given an $r \\times c$ grid holding $t$ nonzero entries, the dense bill is $rc$, the sparse bill is $3t$, and the break-even sits at $rc/3$ — the numbers change from paper to paper, the law never does. Both families reward the one habit this chapter has drilled into the reader: walk it, count it, and price it — never recite a structure’s reputation.',
+    text: 'The GATE lens. Under the CSE Section 4 line — Programming and Data Structures — two families of multiple-choice question stand on exactly this census’s ground. The polynomial-addition walk asks for the after-state of a merge. Which nodes does the merged list hold? What does a zero coefficient do at a meeting? Which term crosses alone when one stored list has no partner exponent? The sparse-cell count asks for the census itself. Given an $r \\times c$ grid holding $t$ nonzero entries: the dense bill is $rc$, the sparse bill is $3t$, and the break-even sits at $rc/3$. The numbers change from paper to paper. The law never does. Both families reward the one habit this chapter has drilled into the reader: walk it, count it, and price it — never recite a structure’s reputation.',
   },
 
   {
     kind: 'callout',
     tone: 'exam',
     title: 'Examination style — the two standing families',
-    text: 'Family one, the merge trace: given the coefficient lists [4, 3, 1] and [2, 0, 5] in ascending powers, the merged x-node is asked for — it carries 3 + 0 = 3, the zero riding; a stored-B variant drops the zero first, and A’s 3 crosses alone — the answer is 3 either way, and knowing which design you are walking is the point. Family two, the census count: given the 576-cell grid and its 26 bookings, the bills are 576 against 26 × 3 = 78, and the tie sits at 576/3 = 192 — change the grid and the numbers, never the law: entries times three against cells, the line at a third.',
+    text: 'Family one, the merge trace. Given the coefficient lists [4, 3, 1] and [2, 0, 5] in ascending powers, the merged x-node is asked for. It carries 3 + 0 = 3, the zero riding. A stored-B variant drops the zero first, and A’s 3 crosses alone — the answer is 3 either way, and knowing which design you are walking is the point. Family two, the census count. Given the 576-cell grid and its 26 bookings, the bills are 576 against 26 × 3 = 78, and the tie sits at 576/3 = 192. Change the grid and the numbers, never the law: entries times three against cells, the line at a third.',
   },
 
   {
     kind: 'para',
-    text: 'And so the census closes, and with it the chapter’s third station. Lesson 3.1 gave the coupling; lesson 3.2 gave the craft; this lesson gave the work — algebra on the coefficient lists, bookings on the triple list, the same machine earning its keep in two uniforms. The concept map reads: the coupling (the node and its next) → the craft (the header, the two-pointer walk, the reversal) → the census (the polynomials, the sparse grid) — three stations, three named edges. The next lesson is the unit review, which re-runs every witness on one plate. Beyond it waits chapter 4’s doorstep: the stacks and queues — the plate dispenser and the tea-stall line — returning to be implemented on both structures, the array ring and the linked couplings, the two columns of the cost table finally working the same shift.',
+    text: 'And so the census closes, and with it the chapter’s third station. Lesson 3.1 gave the coupling. Lesson 3.2 gave the craft. This lesson gave the work: algebra on the coefficient lists, bookings on the triple list — the same machine earning its keep in two uniforms. The concept map reads: the coupling (the node and its next) → the craft (the header, the two-pointer walk, the reversal) → the census (the polynomials, the sparse grid). Three stations, three named edges. The next lesson is the unit review, which re-runs every witness on one plate. Beyond it waits chapter 4’s doorstep: the stacks and queues — the plate dispenser and the tea-stall line. They return to be implemented on both structures, the array ring and the linked couplings. The two columns of the cost table finally work the same shift.',
   },
 
   {
     kind: 'callout',
     tone: 'insight',
     title: 'Sparseness is the sale; the walk is the price',
-    text: 'That sentence is the whole census, and it is the same sentence chapter 2 wrote about the array with its terms reversed — there the stride was the sale and the ripple the price. No structure wins; every structure signs. The applications made the trade visible because their data is mostly vacancy: exponents that do not exist, berths that no one booked, timetable slots that no service fills. When your data looks like that — when the index is sparse — reach for the list, pay the walk, and bank the discount. When your data is dense, or your questions are computed reads, keep the array and its arithmetic. The census is a habit, not a verdict.',
+    text: 'That sentence is the whole census, and it is the same sentence chapter 2 wrote about the array with its terms reversed. There the stride was the sale and the ripple the price. No structure wins; every structure signs. The applications made the trade visible because their data is mostly vacancy. Exponents that do not exist. Berths that no one booked. Timetable slots that no service fills. When your data looks like that — when the index is sparse — reach for the list, pay the walk, and bank the discount. When your data is dense, or your questions are computed reads, keep the array and its arithmetic. The census is a habit, not a verdict.',
   },
 
   {
@@ -2972,7 +2972,7 @@ export const blocks33c: Block[] = [
     title: 'Check yourself',
     items: [
       {
-        q: 'The fare desk runs the sum walk on A(x) = 4 + 3x + x² and B(x) = 2 + 0x + 5x², both stored as linked coefficient lists in ascending powers. What does the merged list emit at the x² exponent?',
+        q: 'The fare desk runs the sum walk on A(x) = 4 + 3x + x² and B(x) = 2 + 0x + 5x². Both rules are stored as linked coefficient lists in ascending powers. What does the merged list emit at the x² exponent?',
         options: [
           '5 — B’s x² coefficient passes through unchanged, because A’s list has already ended by then',
           '1 — A’s x² coefficient stands alone, because the merge never reaches B’s x² node',
@@ -2982,7 +2982,7 @@ export const blocks33c: Block[] = [
         ],
         answer: 2,
         explain:
-          'The merge walks both lists once in lockstep, and at the exponent 2 the two cursors meet A’s 1 and B’s 5 — equal exponents add, $1 + 5 = 6$, and the merged list’s tail node carries 6, so the sum reads $6 + 3x + 6x^2$. Option 0 describes a splice, not a sum: B’s x² node is met and added, never passed through alone. Option 1 reverses the failure — A’s list has not ended, and the merge reaches both x² nodes; no term is left unmet. Option 3 quotes the product walk’s x² pile, 20 + 2 = 22 — that is the cross-census’s arithmetic, not the merge’s. Option 4 invents a cancellation law: equal exponents add their coefficients; only equal-and-opposite coefficients would cancel, and $1 + 5 = 6$.',
+          'The merge walks both lists once, in lockstep. At the exponent 2 the two cursors meet A’s 1 and B’s 5. Equal exponents add: $1 + 5 = 6$. The merged list’s tail node carries 6, so the sum reads $6 + 3x + 6x^2$. Option 0 describes a splice, not a sum: B’s x² node is met and added, never passed through alone. Option 1 reverses the failure — A’s list has not ended, and the merge reaches both x² nodes; no term is left unmet. Option 3 quotes the product walk’s x² pile, 20 + 2 = 22 — that is the cross-census’s arithmetic, not the merge’s. Option 4 invents a cancellation law: equal exponents add their coefficients. Only equal-and-opposite coefficients would cancel, and $1 + 5 = 6$.',
       },
       {
         q: 'At the x¹ exponent, the sum walk meets A’s coefficient 3 and B’s coefficient 0. What does the merged list emit, and what happens to B’s zero node?',
@@ -2995,7 +2995,7 @@ export const blocks33c: Block[] = [
         ],
         answer: 0,
         explain:
-          'The merge adds whatever it meets: $3 + 0 = 3$, so the sum’s x-node carries 3, the zero contributing nothing while its node is still visited — no node is skipped unless the stored list itself omits zeros, a design choice the census names the zero-term census. Option 1 confuses the two designs: even a zero-dropping stored list still yields a 3x node here (A’s 3 emits alone through the unequal-exponent branch), so the sum never jumps from the constant to the x² term. Option 2 reverses the addition — the merged coefficient is $3 + 0 = 3$, not 0. Option 3 invents a termination rule: zeros never halt a merge; the walk ends only when both cursors reach null. Option 4 misreads the walk — equal exponents add into one node; concatenation is what the product walk refuses, not what the merge does.',
+          'The merge adds whatever it meets: $3 + 0 = 3$. So the sum’s x-node carries 3. The zero contributes nothing, while its node is still visited. No node is skipped unless the stored list itself omits zeros — a design choice the census names the zero-term census. Option 1 confuses the two designs: even a zero-dropping stored list still yields a 3x node here (A’s 3 emits alone through the unequal-exponent branch), so the sum never jumps from the constant to the x² term. Option 2 reverses the addition — the merged coefficient is $3 + 0 = 3$, not 0. Option 3 invents a termination rule: zeros never halt a merge; the walk ends only when both cursors reach null. Option 4 misreads the walk — equal exponents add into one node; concatenation is what the product walk refuses, not what the merge does.',
       },
       {
         q: 'The off-season reservation grid covers 8 coaches × 72 berths = 576 cells and holds 26 bookings. What does the sparse (coach, berth, PNR) triple list pay, and how many cells does it save against the dense grid?',
@@ -3008,7 +3008,7 @@ export const blocks33c: Block[] = [
         ],
         answer: 4,
         explain:
-          'Each booking is a record of three fields — coach, berth, PNR — so 26 bookings pay $26 \\times 3 = 78$ cells against the dense array’s fixed 576, saving $576 - 78 = 498$: the census’s headline. Option 0 drops the PNR, but a booking without its identity cannot be looked up — the third field is the record’s whole point, and the census prices all three. Option 1 imagines one cell per booking — a single cell cannot hold a three-field record, and the census counts fields, not bookings. Option 2 invents a six-cell PNR no pinned ledger prices; the record is a triple, three cells, not six. Option 3 recites the dense array’s own bill — the grid is indeed paid whether or not it is filled, which is precisely the charge the sparse list exists to refuse.',
+          'Each booking is a record of three fields — coach, berth, PNR. So 26 bookings pay $26 \\times 3 = 78$ cells, against the dense array’s fixed 576. The saving is $576 - 78 = 498$ — the census’s headline. Option 0 drops the PNR, but a booking without its identity cannot be looked up. The third field is the record’s whole point, and the census prices all three. Option 1 imagines one cell per booking — a single cell cannot hold a three-field record, and the census counts fields, not bookings. Option 2 invents a six-cell PNR no pinned ledger prices; the record is a triple, three cells, not six. Option 3 recites the dense array’s own bill — the grid is indeed paid whether or not it is filled, which is precisely the charge the sparse list exists to refuse.',
       },
       {
         q: 'The density law for the 576-cell grid: at how many bookings does the sparse triple list stop being the cheaper storage?',
@@ -3021,7 +3021,7 @@ export const blocks33c: Block[] = [
         ],
         answer: 1,
         explain:
-          'Each entry pays 3 cells — its triple — so $t$ bookings pay $3t$ against the dense grid’s fixed 576; the tie is $3t = 576$, that is $t = 576/3 = 192$, one third of the cells. The off-season’s 26 bookings sit at about 4.5 percent, far under the line. Option 0 mistakes the observed census for the break-even — 26 is where the valley happens to run, not where the bills tie. Option 2 follows the halfway instinct, which silently prices an entry at 2 cells; a triple is 3. Option 3 waits for a full grid — by then the triples would pay $3 \\times 576 = 1{,}728$ cells, three times the grid’s price, so the loss arrives long before the last cell fills. Option 4 mixes units: 78 is the sparse price in cells at 26 bookings, not a count of bookings — the census’s standing trap.',
+          'Each entry pays 3 cells — its triple. So $t$ bookings pay $3t$, against the dense grid’s fixed 576. The tie is $3t = 576$: that is $t = 576/3 = 192$, one third of the cells. The off-season’s 26 bookings sit at about 4.5 percent, far under the line. Option 0 mistakes the observed census for the break-even — 26 is where the valley happens to run, not where the bills tie. Option 2 follows the halfway instinct, which silently prices an entry at 2 cells; a triple is 3. Option 3 waits for a full grid — by then the triples would pay $3 \\times 576 = 1{,}728$ cells, three times the grid’s price, so the loss arrives long before the last cell fills. Option 4 mixes units: 78 is the sparse price in cells at 26 bookings, not a count of bookings — the census’s standing trap.',
       },
       {
         q: 'The fare desk wants a store where the request “give me the coefficient of x²” is answered without walking. Which representation wins, and at what price elsewhere?',
@@ -3034,7 +3034,7 @@ export const blocks33c: Block[] = [
         ],
         answer: 0,
         explain:
-          'On the array list the exponent is the index: cell $k$ holds the coefficient of $x^k$, so the read is one computed stride — chapter 2’s berth arithmetic applied to algebra, $O(1)$. The price elsewhere is structural: inserting a term at its exponent’s place ripples every cell behind the index, $O(n)$. Option 1 names the linked list’s sale falsely — no coupling hop is computed; the walk steps node by node from the head, $O(n)$ in the worst case, and even binary search cannot ride a linked list (lesson 3.1’s honesty: there is no mid to jump to). Option 2 misplaces the cargo — ascending powers put the low exponents first, so x² rides at the tail, not the head. Option 3 invents an expiry: the computed read is $O(1)$ for any declared capacity; the degree only sets how many cells the slab pays for. Option 4 denies the array’s one gift — the array never searches, and that is exactly what the stride replaces.',
+          'On the array list the exponent is the index: cell $k$ holds the coefficient of $x^k$. So the read is one computed stride — chapter 2’s berth arithmetic applied to algebra, $O(1)$. The price elsewhere is structural: inserting a term at its exponent’s place ripples every cell behind the index, $O(n)$. Option 1 names the linked list’s sale falsely — no coupling hop is computed; the walk steps node by node from the head, $O(n)$ in the worst case. Even binary search cannot ride a linked list (lesson 3.1’s honesty: there is no mid to jump to). Option 2 misplaces the cargo — ascending powers put the low exponents first, so x² rides at the tail, not the head. Option 3 invents an expiry: the computed read is $O(1)$ for any declared capacity; the degree only sets how many cells the slab pays for. Option 4 denies the array’s one gift — the array never searches, and that is exactly what the stride replaces.',
       },
     ],
   },
@@ -3047,9 +3047,9 @@ export const blocks33c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'Walk the sum. Add A(x) = 4 + 3x + x² and B(x) = 2 + 0x + 5x² term by term, showing the merged coefficient at each exponent, and write the sum in ascending powers.',
+            q: 'Walk the sum. Add A(x) = 4 + 3x + x² and B(x) = 2 + 0x + 5x² term by term. Show the merged coefficient at each exponent, and write the sum in ascending powers.',
             solution: [
-              'Take both lists at their heads, in ascending powers: A’s nodes carry 4, 3 and 1 at the exponents 0, 1 and 2; B’s carry 2, 0 and 5 at the same three exponents.',
+              'Take both lists at their heads, in ascending powers. A’s nodes carry 4, 3 and 1 at the exponents 0, 1 and 2; B’s carry 2, 0 and 5 at the same three exponents.',
               'So, at the exponent 0 the cursors meet 4 and 2 — equal exponents add — and the merged node carries $4 + 2 = 6$.',
               'Now, at the exponent 1 they meet 3 and 0 — the zero rides honestly — and the merged node carries $3 + 0 = 3$.',
               'Check the exponent 2: the tail nodes meet, $1 + 5 = 6$, and the merged list’s own tail is born.',
@@ -3058,7 +3058,7 @@ export const blocks33c: Block[] = [
             answer: 'A(x) + B(x) = 6 + 3x + 6x² — the merged coefficient list [6, 3, 6].',
           },
           {
-            q: 'The zero-term census. B(x) = 2 + 0x + 5x² is stored the sparse way — only the nonzero terms keep nodes. State the stored list’s coefficient census and node count, explain why dropping the 0x term changes nothing the polynomial means, and say what the sum walk of A and the stored B now does at the x¹ exponent.',
+            q: 'The zero-term census. B(x) = 2 + 0x + 5x² is stored the sparse way — only the nonzero terms keep nodes. State the stored list’s coefficient census and node count. Explain why dropping the 0x term changes nothing the polynomial means. Then say what the sum walk of A and the stored B now does at the x¹ exponent.',
             solution: [
               'Take the zero-term census first: the stored list keeps the nonzeros only — the coefficient census $[2, 5]$ — two nodes, at the exponents 0 and 2.',
               'So, the dropped $0x$ term contributes nothing: it adds nothing in any sum, multiplies into zero in any pile, and leaves every value the rule takes exactly where it was — $B(x)$ still means $2 + 5x^2$.',
@@ -3242,51 +3242,51 @@ function ds3RConceptMapSvg(): string {
 }
 
 export const blocks3Ra: Block[] = [
-  { kind: 'heading', text: 'A unit recited, a ledger closed' },
+  { kind: 'heading', text: 'A unit said out loud, a ledger closed' },
 
   {
     kind: 'para',
-    text: 'A unit of a data-structures book closes the way a guard closes a folder at the end of a line: every sheet back in its slot, every count re-checked, and one last walk down the platform to be sure nothing was left behind. Unit 3 held three content lessons — 3.1 The Linked Idea, 3.2 The Pointer Craft and 3.3 The Application Census — and this completion review is the fourth: 3 content seats + 1 review = 4 lessons, the unit census pinned at this lesson’s head. The first seat declared the coupling: a coach as the list sees it is the pair (data · next), its berths and one coupling, and the 8-coach rake C1-C8 is a singly linked list with the engine owning the first coupling — the head — and the guard van’s back coupling reading null. The second seat drilled the craft the coupling demands: the header node, the two-pointer walk with prev and curr, and the reversal that turned the maintenance rake M1-M2-M3-M4 into M4-M3-M2-M1 without moving one coach. The third seat ran the application census: the fare polynomials that ride linked coefficient lists, and the off-season booking grid where sparseness makes the linked list pay rent.',
+    text: 'Picture a guard at the end of a long day. She closes her folder. Every sheet goes back in its slot. Every count is checked once more. Then she takes one last walk down the platform, so nothing is left behind. A unit of a data-structures book closes the same careful way. Unit 3 held three content lessons — 3.1 The Linked Idea, 3.2 The Pointer Craft and 3.3 The Application Census — and this completion review is the fourth. So the unit census reads 3 content seats + 1 review = 4 lessons, pinned at this lesson’s head. The first seat declared **the coupling** — the one link a coach holds. A coach, as the list sees it, is the pair (data · next): its own berths and one coupling to the next coach. On that reading the 8-coach rake C1-C8 is a **singly linked list** — a chain joined in one direction only. The engine owns the first coupling, the **head** — the one pointer the whole rake hangs from. The guard van’s back coupling reads **null** — it points at nothing. The second seat drilled the craft the coupling demands: the **header node** — an engine fitted out as a node that owns the first coupling — the two-pointer walk with **prev · curr**, one hand on the coach behind and one hand on the coach at hand, and the **reversal** that turned the maintenance rake M1-M2-M3-M4 into M4-M3-M2-M1 without moving one coach. The third seat ran the application census: the fare polynomials that ride linked coefficient lists, and the off-season booking grid where sparseness makes the linked list pay rent. That is the whole unit, said back in one breath.',
   },
 
   {
     kind: 'para',
-    text: 'The world that carried the unit deserves its own recitation, because every witness in this review lives inside it. The Amba Valley Railway gave the unit its 8-coach coupled rake C1-C8 — the running picture for every singly linked walk — and the 4-coach maintenance rake M1-M4 for the reversal’s siding. It gave the fare polynomials A(x) = 4 + 3x + x² and B(x) = 2 + 0x + 5x², whose coefficient lists merge into a sum and cross-walk into a product. And it gave the off-season reservation grid — 8 coaches by 72 berths, 576 cells holding only 26 bookings — the sparse witness that closed the seat. Chapter 2 left this book standing at a fixed-capacity door; the coupling opened it, and the unit is the account of everything that walked through.',
+    text: 'The world that carried the unit gets its own turn now, because every **witness** in this review lives inside it — and a witness, in this book, is a number pinned to an event. The Amba Valley Railway gave the unit its 8-coach coupled rake C1-C8 — the running picture for every singly linked walk. It gave the 4-coach maintenance rake M1-M4 for the reversal’s siding. It gave the fare polynomials A(x) = 4 + 3x + x² and B(x) = 2 + 0x + 5x², whose coefficient lists merge into a sum and cross-walk into a product. And it gave the off-season reservation grid — 8 coaches by 72 berths, 576 cells holding only 26 bookings — the sparse witness that closed the seat. Chapter 2 left this book standing at a fixed-capacity door. The coupling opened it. The unit is the account of everything that walked through.',
   },
 
   {
     kind: 'para',
-    text: 'The seats chained, and the chain is worth reciting because examinations often test the links rather than the links’ endpoints. Lesson 3.1 took the array contract as its prerequisite and returned the coupling as its answer; lesson 3.2 took the coupling and returned the craft; lesson 3.3 took the craft and returned the census of applications that justify both. Each seat’s pinned witnesses are therefore not independent facts but a pipeline: the node and the next make the walk possible, the walk makes the reversal possible, and the walk-and-rewire discipline makes the polynomial merge and the sparse triple list possible. When a register question names any one witness, the safest first move is to place it on this line — everything downstream of it explains it.',
+    text: 'The seats chained together, and the chain is worth saying back. Why? Because examinations often test the links rather than the links’ endpoints. Lesson 3.1 took the array contract as its prerequisite and returned the coupling as its answer. Lesson 3.2 took the coupling and returned the craft. Lesson 3.3 took the craft and returned the census of applications that justify both. So the pinned witnesses are not lonely facts. They are a pipeline. The node and the next make the walk possible. The walk makes the reversal possible. And the walk-and-rewire discipline makes the polynomial merge and the sparse triple list possible. When a register question names any one witness, make this your first move: place it on this line. Everything downstream of it explains it.',
   },
 
   {
     kind: 'para',
-    text: 'A completion review is not new material, and it does not pretend to be. Its first job is recitation: to re-run every pinned witness exactly — the two re-couplings against the 67 shifts, the 4-hop walk to C5, the reversal with its single head re-assignment, the sum and the product, the 576-versus-78 census — so that the numbers land a second time and stay landed. Its second job is synthesis: to lay the unit out as one map, three stations joined by three named edges, so the shape of the argument is visible at a glance rather than assembled from three separate lessons. Its third job is orientation: to drill the exam register the GATE S4 syllabus actually tests, to set a week plan for consolidation, and to name the doorstep into chapter 4 so the road onward is signed. Read this lesson with a pencil; every number in it was walked at least once before, and the review is where the second walking happens.',
+    text: 'A completion review is not new material, and it does not pretend to be. Its first job is recitation: re-run every pinned witness exactly — the two re-couplings against the 67 shifts, the 4-hop walk to C5, the reversal with its single head re-assignment, the sum and the product, the 576-versus-78 census — so the numbers land a second time and stay landed. Can you say each one before you read it? Try, then check yourself as you go. Its second job is synthesis: lay the unit out as one map, three stations joined by three named edges, so the shape of the argument is visible at a glance instead of assembled from three separate lessons. Its third job is orientation: drill the exam register the GATE S4 syllabus actually tests, set a week plan for consolidation, and name the doorstep into chapter 4 so the road onward is signed. Read this lesson with a pencil. Every number in it was walked at least once before. The review is where the second walking happens.',
   },
 
   {
     kind: 'para',
-    text: 'Two standing references ride underneath everything this review recites, and naming them once more is part of the recitation. Chapter 1 priced the probe and wrote the ADT contract — the verbs the List promises — and its berth arithmetic WAS the $O(1)$ witness that chapter 2 cashed; chapter 2 priced the contiguous coach and left the unit standing at the fixed-capacity door, with the insert at berth 5 of the full 72-berth coach costing 67 shifts. Beyond this shelf, the Mathematics book’s Discrete Mathematics volume owns the matrix theory the sparse census borrows — cross-referenced here, never duplicated — while the C Programming and Java volumes own the language-level list libraries, and the Algorithms book owns the sorting families that ride arrays. Forward, the doorstep is already signed: chapter 4’s stacks and queues, which this review names properly at its close. A unit review that does not know its neighbours is only a summary; this one is a map with its borders drawn.',
+    text: 'Two standing references ride underneath everything this review recites, and naming them once more is part of the recitation. Chapter 1 priced the probe and wrote the ADT contract — the verbs the List promises. Its berth arithmetic WAS the $O(1)$ witness that chapter 2 cashed. Chapter 2 priced the contiguous coach and left the unit standing at the fixed-capacity door, with the insert at berth 5 of the full 72-berth coach costing 67 shifts. Now look past this shelf, at the neighbours. The Mathematics book’s Discrete Mathematics volume owns the matrix theory the sparse census borrows — cross-referenced here, never duplicated. The C Programming and Java volumes own the language-level list libraries. The Algorithms book owns the sorting families that ride arrays. Forward, the doorstep is already signed: chapter 4’s stacks and queues, which this review names properly at its close. A unit review that does not know its neighbours is only a summary. This one is a map with its borders drawn.',
   },
 
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The unit in one sentence',
-    text: 'The coupling trades the walk for the cheap edit — access $O(n)$, insert $O(1)$ at a known node, the exact mirror of chapter 2’s array column — and the applications that pay rent on that trade are the ones sparse in the index: polynomials with most exponents absent, grids with most cells empty. Hold that sentence, and every witness in this review is a clause of it.',
+    text: 'Here is the unit in one line. The coupling trades the walk for the cheap edit — access $O(n)$, insert $O(1)$ at a known node, the exact mirror of chapter 2’s array column. And the applications that pay rent on that trade are the ones **sparse in the index** — mostly empty inside: polynomials with most exponents absent, grids with most cells empty. Hold that sentence tight. Every witness in this review is a clause of it.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'the coupling', def: 'The one pointer every node of a singly linked list carries beside its data: the coach’s berths and its coupling to next. The whole structure is this pair repeated, coach after coach.' },
-      { term: 'head', def: 'The engine’s first coupling — the one pointer from which the whole rake hangs. Lose it and the rake is orphaned; that is the sentinel discipline’s whole charge.' },
-      { term: 'header node', def: 'The engine fitted as a node that holds no berths but owns the first coupling, so insertions at the front become uniform: insert after the engine, never re-couple the head pointer itself.' },
-      { term: 'prev · curr', def: 'The two-pointer discipline of every safe walk: a hand on the coach behind and the coach at hand, so a deletion costs one re-direction, prev.next = curr.next.' },
-      { term: 'reversal', def: 'Turning every coupling around, one node at a time, with prev marching: the maintenance rake reads M4-M3-M2-M1 afterwards — four re-directions, one head re-assignment, no coach moved.' },
-      { term: 'sparseness in the index', def: 'The property both classic applications share: most exponents absent from a polynomial, most cells empty in a grid. The linked list sells sparseness at the price of the walk.' },
-      { term: 'the one-third line', def: 'The break-even of the sparse census: sparse storage wins while entries stay under one third of the cells — 192 = 576 ÷ 3 for the off-season grid.' },
-      { term: 'witness', def: 'A number this book pins and re-runs: an event counted in the structure’s own units — couplings re-directed, cells saved, hops walked — used until it is part of the reader’s furniture.' },
+      { term: 'the coupling', def: 'The one pointer every node of a singly linked list carries beside its data — the coach’s berths plus its coupling to the next coach. The whole structure is just this pair, repeated coach after coach.' },
+      { term: 'head', def: 'The engine’s first coupling — the one pointer the whole rake hangs from. Lose it, and the rake is orphaned. Guarding it is the sentinel discipline’s whole charge.' },
+      { term: 'header node', def: 'The engine fitted out as a node: it holds no berths, but it owns the first coupling. So a front insert is always the same easy move — insert after the engine — and the head pointer itself never needs re-coupling.' },
+      { term: 'prev · curr', def: 'The two-pointer discipline of every safe walk: one hand on the coach behind, one hand on the coach at hand. A deletion then costs one re-direction — prev.next = curr.next.' },
+      { term: 'reversal', def: 'Turning every coupling around, one node at a time, while prev marches on. Afterwards the maintenance rake reads M4-M3-M2-M1 — four re-directions, one head re-assignment, and no coach moved.' },
+      { term: 'sparseness in the index', def: 'The property both classic applications share: most exponents absent from a polynomial, most cells empty in a grid. The linked list sells sparseness, and the price it asks is the walk.' },
+      { term: 'the one-third line', def: 'The break-even of the sparse census: sparse storage wins while entries stay under one third of the cells. For the off-season grid, that line sits at 192 = 576 ÷ 3.' },
+      { term: 'witness', def: 'A number this book pins and re-runs: an event counted in the structure’s own units — couplings re-directed, cells saved, hops walked. You meet it again and again, until it is part of your furniture.' },
     ],
   },
 
@@ -3294,43 +3294,43 @@ export const blocks3Ra: Block[] = [
 
   {
     kind: 'para',
-    text: 'A unit of three seats plus a review is small enough to memorise and large enough to misremember, which is exactly the condition a concept map is for. This unit’s map has three stations — the coupling, the craft and the census — one per content seat, laid left to right in the order the unit walked them, and a fourth smaller plate standing before the first: chapter 2’s array contract, the door the unit walked through, priced honestly on both faces — access $O(1)$, one stride to berth 37, and insertion at 67 shifts on the full 72-berth coach. The three edges that join the plates are named, and each carries the question its seat asked, because a map that carries no questions is decoration. Drawn so, the unit is not a pile of three lessons but one argument with a beginning, a middle and a census.',
+    text: 'Three seats plus a review. It is small enough to memorise, and big enough to misremember — and that is exactly the trouble a **concept map** fixes. A concept map is a one-page picture of how the ideas join up. This unit’s map has three stations — the coupling, the craft and the census — one per content seat, laid left to right in the order the unit walked them. A fourth, smaller plate stands before the first: chapter 2’s array contract, the door the unit walked through, priced honestly on both faces — access $O(1)$, one stride to berth 37, and insertion at 67 shifts on the full 72-berth coach. The three edges that join the plates are named, and each edge carries the question its seat asked. Why must the questions ride along? Because a map that carries no questions is only decoration. Drawn this way, the unit is not a pile of three lessons. It is one argument, with a beginning, a middle and a census.',
   },
 
   {
     kind: 'para',
-    text: 'Station by station, the map carries this. THE COUPLING, lesson 3.1, holds the node as (data · next), the 8-coach rake as a singly linked list, the insert witness of two re-couplings against the array’s 67 shifts, the 4-hop access to C5, and the null census 8 = 7 + 1. THE CRAFT, lesson 3.2, holds the header node, the prev · curr discipline, the reversal M4-M3-M2-M1 with its single head re-assignment, the doubly linked census of 16 links and the 7-hop backward walk. THE CENSUS, lesson 3.3, holds the fare polynomials with their sum 6 + 3x + 6x² and product 8 + 6x + 22x² + 15x³ + 5x⁴, the sparse ledger of 576 against 78 with its 498-cell saving, and the timetable’s 42 against 27. The figure below draws the whole line on one plate — questions on the edges, witnesses in the chips, the world in the strip at the bottom.',
+    text: 'Walk the map station by station, and here is what each one holds. THE COUPLING, lesson 3.1, holds the node as (data · next), the 8-coach rake as a singly linked list, the insert witness of two re-couplings against the array’s 67 shifts, the 4-hop access to C5, and the null census 8 = 7 + 1. THE CRAFT, lesson 3.2, holds the header node, the prev · curr discipline, the reversal M4-M3-M2-M1 with its single head re-assignment, the doubly linked census of 16 links, and the 7-hop backward walk. THE CENSUS, lesson 3.3, holds the fare polynomials with their sum 6 + 3x + 6x² and product 8 + 6x + 22x² + 15x³ + 5x⁴, the sparse ledger of 576 against 78 with its 498-cell saving, and the timetable’s 42 against 27. The figure below draws the whole line on one plate. The questions ride the edges. The witnesses sit in the chips. And the world waits in the strip at the bottom.',
   },
 
   {
     kind: 'figure',
-    caption: 'The concept map of unit 3. Chapter 2’s array contract stands at the left as the door — access O(1) at berth 37, insertion priced at 67 shifts on the full 72-berth coach — and the three stations that follow are the unit’s seats: the coupling (3.1), the craft (3.2) and the census (3.3), joined by three named edges, each carrying its question. The strip at the bottom recites the unit census — 3 content seats + this review = 4 lessons — and the world that carried them.',
+    caption: 'The concept map of unit 3. At the left stands chapter 2’s array contract, drawn as the door — access O(1) at berth 37, insertion priced at 67 shifts on the full 72-berth coach. Then come the three stations, one per seat: the coupling (3.1), the craft (3.2) and the census (3.3). Three named edges join them, and each edge carries its question. The strip at the bottom recites the unit census — 3 content seats + this review = 4 lessons — and the world that carried them.',
     svg: ds3RConceptMapSvg(),
   },
 
   {
     kind: 'para',
-    text: 'Read the map left to right, the way the unit was written, and each edge is a question with a priced answer. The first edge, the fixed-capacity door, asks whether growth can be made cheap without giving up the structure: chapter 2’s coach could not grow mid-journey, and its insert paid a 67-shift ripple for one new berth. The second edge, the discipline the coupling demands, asks how a walk, an insert, a delete and a reversal are executed without orphaning the rake — because the coupling’s cheapness holds only in disciplined hands. The third edge, sparseness in the index, asks where the cheap edit and the honest walk actually earn their keep in real ledger work. Three questions, three answers, and the whole unit standing between them.',
+    text: 'Read the map left to right, the way the unit was written. Each edge is a question with a priced answer. The first edge, the fixed-capacity door, asks: can growth be made cheap without giving up the structure? Chapter 2’s coach could not grow mid-journey, and its insert paid a 67-shift ripple for one new berth. The second edge, the discipline the coupling demands, asks how a walk, an insert, a delete and a reversal are executed without orphaning the rake — because the coupling’s cheapness holds only in disciplined hands. The third edge, sparseness in the index, asks where the cheap edit and the honest walk truly earn their keep in real ledger work. Three questions. Three answers. And the whole unit standing between them.',
   },
 
   {
     kind: 'para',
-    text: 'A map earns its keep in revision by being self-testable. Cover the plate and recite the stations: the coupling, the craft, the census — then uncover and check. Cover the edges and recite the questions: the fixed-capacity door, the discipline the coupling demands, sparseness in the index. Cover the chips and recite the witnesses: two re-couplings against 67 shifts, 4 hops to C5, M4-M3-M2-M1 with one head re-assignment, the sum and the product, 576 against 78. The unit fits on a page this way, and the page fits in a pocket — which is the point of drawing it at all.',
+    text: 'A map earns its keep in revision by being self-testable. Try it now. Cover the plate and recite the stations: the coupling, the craft, the census — then uncover and check. Cover the edges and recite the questions: the fixed-capacity door, the discipline the coupling demands, sparseness in the index. Cover the chips and recite the witnesses: two re-couplings against 67 shifts, 4 hops to C5, M4-M3-M2-M1 with one head re-assignment, the sum and the product, 576 against 78. The unit fits on a page this way. And the page fits in a pocket — which is the whole point of drawing it.',
   },
 
   {
     kind: 'para',
-    text: 'This review then proceeds in three movements that mirror the map. First it walks the map edge by edge, reciting each question and the answer the unit banked, with the witnesses pinned to them. Second it re-runs the witnesses themselves — every number the unit counted, re-walked exactly as it first appeared — and closes the movement with the unit’s cost table on one plate, the two columns finally standing side by side. Third comes the craft census: the exam register drilled on the unit’s own witnesses, the week plan for consolidation set out day by day, and the doorstep into chapter 4 named and signed.',
+    text: 'This review then moves in three steps, and the steps mirror the map. First, it walks the map edge by edge. Each question is recited, and the answer the unit banked comes with it, witnesses pinned to it. Second, it re-runs the witnesses themselves — every number the unit counted, re-walked exactly as it first appeared — and closes the step with the unit’s cost table on one plate, the two columns finally standing side by side. Third comes the craft census: the exam register drilled on the unit’s own witnesses, the week plan for consolidation set out day by day, and the doorstep into chapter 4 named and signed.',
   },
 
   {
     kind: 'example',
-    title: 'Illustration 1. Re-walk the unit whole',
+    title: 'Illustration 1. Say the unit back, whole',
     steps: [
-      'Take the unit as four lessons — 3.1 The Linked Idea, 3.2 The Pointer Craft, 3.3 The Application Census, and this review — the census 3 + 1 = 4.',
-      'So, re-walk 3.1: the coach as (data · next), the rake C1-C8 singly linked, the engine owning the head and the van’s back coupling null; inserting X between C3 and C4 costs two re-couplings, C3 → X and X → C4, against the array’s 67 shifts.',
-      'Now, re-walk 3.2: the header that makes head-inserts uniform, the prev · curr discipline, and the reversal that visits M1 (prev = null), M2 (prev = M1), M3 (prev = M2), M4 (prev = M3) and leaves the rake reading M4-M3-M2-M1 with one head re-assignment.',
-      'Check 3.3: the polynomials sum to 6 + 3x + 6x² and multiply to 8 + 6x + 22x² + 15x³ + 5x⁴, and the grid census runs 576 dense against 78 sparse — 498 cells saved.',
+      'Take the unit as four lessons — 3.1 The Linked Idea, 3.2 The Pointer Craft, 3.3 The Application Census, and this review. The census reads 3 + 1 = 4.',
+      'So, re-walk 3.1: the coach as (data · next), the rake C1-C8 singly linked, the engine owning the head and the van’s back coupling null. Inserting X between C3 and C4 costs two re-couplings, C3 → X and X → C4, against the array’s 67 shifts.',
+      'Now, re-walk 3.2: the header that makes head-inserts uniform, the prev · curr discipline, and the reversal. The reversal visits M1 (prev = null), M2 (prev = M1), M3 (prev = M2), M4 (prev = M3) and leaves the rake reading M4-M3-M2-M1 with one head re-assignment.',
+      'Check 3.3: the polynomials sum to 6 + 3x + 6x² and multiply to 8 + 6x + 22x² + 15x³ + 5x⁴. The grid census runs 576 dense against 78 sparse — 498 cells saved.',
       'Hence the unit in one line: the coupling buys the cheap edit and charges the walk, and sparseness in the index is where the purchase pays.',
     ],
     answer: 'The unit re-walked: the coupling declared, the craft drilled, the census run — 3 content seats + this review = 4 lessons.',
@@ -3338,7 +3338,7 @@ export const blocks3Ra: Block[] = [
 
   {
     kind: 'para',
-    text: 'The next section takes the first movement and walks the map’s edges one at a time, each with its question recited in full. The witnesses named here in passing are re-run properly in the section after, exactly as the unit first counted them. Nothing new is introduced anywhere in the process; the review trusts the unit’s own material, and its only added value is order.',
+    text: 'The next section takes the first step and walks the map’s edges one at a time. Each edge comes with its question, recited in full. The witnesses named here in passing are re-run properly in the section after — exactly as the unit first counted them. Nothing new is introduced anywhere in the process. The review trusts the unit’s own material, and its only added value is order.',
   },
 ]
 
@@ -3401,17 +3401,17 @@ export const blocks3Rb: Block[] = [
 
   {
     kind: 'para',
-    text: 'Edge one runs from chapter 2’s array contract to the coupling, and its name is the fixed-capacity door. The question it carries: insertion is priced at a 67-shift ripple on the full 72-berth coach — can growth be made cheap without giving up the structure? Lesson 3.1 answered by changing what a coach is: not seventy-two berths in a contiguous slab, but the pair (data · next) — its own berths and one coupling to the next coach. On that reading the 8-coach rake C1-C8 is a singly linked list; the engine owns the first coupling, the head, and the guard van’s back coupling reads null. And the answer priced itself at once: coupling a new coach X between C3 and C4 costs exactly two re-directions, C3 → X and X → C4 — no berth moves, no ripple, $O(1)$ at a known node against the array’s $O(n)$.',
+    text: 'Edge one runs from chapter 2’s array contract to the coupling, and its name is the fixed-capacity door. Here is the question it carries. Insertion is priced at a 67-shift ripple on the full 72-berth coach — so can growth be made cheap without giving up the structure? Lesson 3.1 answered by changing what a coach is. Not seventy-two berths in a contiguous slab. Instead: the pair (data · next) — its own berths and one coupling to the next coach. On that reading the 8-coach rake C1-C8 is a singly linked list. The engine owns the first coupling, the head. The guard van’s back coupling reads null. And the answer priced itself at once. Coupling a new coach X between C3 and C4 costs exactly two re-directions, C3 → X and X → C4. No berth moves. No ripple. That is $O(1)$ at a known node against the array’s $O(n)$.',
   },
 
   {
     kind: 'para',
-    text: 'Edge two runs from the coupling to the craft, and its name is the discipline the coupling demands. The question: the linked column charges a walk for every access — reaching C5 from the engine crosses 4 couplings — so how are the edits executed safely, at speed, without orphaning the rake? Lesson 3.2 answered with discipline rather than machinery: the header node, which makes head-inserts uniform because everything is inserted after the engine; the two-pointer walk with prev and curr, a hand on the coach behind and the coach at hand; the sentinel rule that a walk overwriting the head pointer orphans the whole rake; and the reversal — the unit’s showpiece — which turns the maintenance rake M1-M2-M3-M4 into M4-M3-M2-M1 with four coupling re-directions and one head re-assignment, no coach moving in the siding. The craft is not decoration on the coupling; it is the rent the coupling charges for its cheapness.',
+    text: 'Edge two runs from the coupling to the craft, and its name is the discipline the coupling demands. The question: the linked column charges a walk for every access — reaching C5 from the engine crosses 4 couplings — so how are the edits executed safely, at speed, without orphaning the rake? Lesson 3.2 answered with discipline, not machinery. The header node makes head-inserts uniform, because everything is inserted after the engine. The two-pointer walk with prev and curr keeps a hand on the coach behind and the coach at hand. The **sentinel rule** says: a walk that overwrites the head pointer orphans the whole rake. And the reversal — the unit’s showpiece — turns the maintenance rake M1-M2-M3-M4 into M4-M3-M2-M1 with four coupling re-directions and one head re-assignment, and no coach moving in the siding. The craft is not decoration on the coupling. It is the rent the coupling charges for its cheapness.',
   },
 
   {
     kind: 'para',
-    text: 'Edge three runs from the craft to the census, and its name is sparseness in the index. The question: a structure that charges a walk per access must earn its keep somewhere — where? Lesson 3.3 answered with the classic pair and named their common property: both are sparse in the index. A fare polynomial carries a node per term and most exponents are absent — A(x) = 4 + 3x + x² keeps three nodes, and B(x) = 2 + 0x + 5x² either carries its zero honestly or drops to the two nodes [2, 5] by the design census. An off-season grid holds 576 cells and only 26 bookings; a sparse list of (coach, berth, PNR) triples pays 78 cells and saves 498. Where the index is mostly empty, the linked list sells exactly what the data has and charges only for what is there — that is the whole of the third answer.',
+    text: 'Edge three runs from the craft to the census, and its name is sparseness in the index. The question: a structure that charges a walk per access must earn its keep somewhere — where? Lesson 3.3 answered with the classic pair, and named the property they share: both are sparse in the index. A fare polynomial carries a node per term, and most exponents are absent — A(x) = 4 + 3x + x² keeps three nodes, and B(x) = 2 + 0x + 5x² either carries its zero honestly or drops to the two nodes [2, 5] by the design census. An off-season grid holds 576 cells and only 26 bookings. A sparse list of (coach, berth, PNR) triples pays 78 cells and saves 498. Where the index is mostly empty, the linked list sells exactly what the data has, and charges only for what is there. That is the whole of the third answer.',
   },
 
   {
@@ -3427,19 +3427,19 @@ export const blocks3Rb: Block[] = [
     kind: 'callout',
     tone: 'definition',
     title: 'Sparseness in the index',
-    text: 'A structure is sparse in the index when most of the positions its dense form would store are empty: most exponents absent from a polynomial, most cells empty in a booking grid. Sparse-in-the-index data is where the linked list’s trade pays — the list stores only what exists, and walks only what it stores.',
+    text: 'A structure is said to be **sparse in the index** if most of the positions its dense form would store are empty: most exponents absent from a polynomial, most cells empty in a booking grid. In five-year-old words: picture a huge egg tray with only a few eggs in it — the linked list writes down only the eggs, and skips the empty holes. Sparse-in-the-index data is where the linked list’s trade pays — the list stores only what exists, and walks only what it stores.',
   },
 
-  { kind: 'heading', text: 'The witnesses re-run' },
+  { kind: 'heading', text: 'The witnesses re-run — every number walked again' },
 
   {
     kind: 'para',
-    text: 'A witness, in this book’s sense, is a number pinned to an event: the count of couplings re-directed, cells saved or hops walked, always in the structure’s own units. The unit banked a dozen of them, and a review earns its keep by re-running each exactly — not approximately, not from a memory of the idea, but the number itself, in the order the seats pinned them. Walk them seat by seat, and let each landing be checked against the concept map’s chips: the map names the witness, this section re-walks it.',
+    text: 'What is a witness, in this book’s sense? A number pinned to an event: the count of couplings re-directed, cells saved or hops walked, always in the structure’s own units. The unit banked a dozen of them. A review earns its keep by re-running each one exactly. Not approximately. Not from a memory of the idea. The number itself, in the order the seats pinned them. Do not worry if one has slipped your mind — that is exactly what this section is for. Walk them seat by seat, and check each landing against the concept map’s chips. The map names the witness. This section re-walks it.',
   },
 
   {
     kind: 'para',
-    text: 'The insert witness. On the 5-coach rake, inserting X at position 3 gives C1 C2 C3 X C4 C5 — and the walk’s honesty is what the other coaches do: nothing. Two re-directions are paid, C3 → X and X → C4, and every other coach’s data cells are untouched; the array’s insert at berth 5 of the full 72-berth coach paid 67 shifts, every berth behind the gap moving one place. The delete witness is the same honesty in reverse: uncoupling X re-directs one link, C3 → C4, and X walks away — while the array’s delete at berth 5 shifted 67. Insert costs two couplings, delete costs one, and both are $O(1)$ at a known node; the array pays $O(n)$ for both edits. That asymmetry — two versus sixty-seven, one versus sixty-seven — is the number the whole unit was built to make believable.',
+    text: 'The insert witness. On the 5-coach rake, inserting X at position 3 gives C1 C2 C3 X C4 C5 — and the walk’s honesty is what the other coaches do: nothing. Two re-directions are paid, C3 → X and X → C4, and every other coach’s data cells are untouched. The array’s insert at berth 5 of the full 72-berth coach paid 67 shifts, with every berth behind the gap moving one place. The delete witness is the same honesty in reverse. Uncoupling X re-directs one link, C3 → C4, and X walks away — while the array’s delete at berth 5 shifted 67. So insert costs two couplings, delete costs one, and both are $O(1)$ at a known node. The array pays $O(n)$ for both edits. That asymmetry — two versus sixty-seven, one versus sixty-seven — is the number the whole unit was built to make believable.',
   },
 
   {
@@ -3463,17 +3463,17 @@ export const blocks3Rb: Block[] = [
 
   {
     kind: 'para',
-    text: 'The access honesty. Reaching coach C5 from the engine walks the couplings C1 → C2 → C3 → C4 → C5 — 4 hops, one per coupling crossed — while chapter 2’s array reached berth 37 in a single stride, the address arithmetic chapter 1 priced as the $O(1)$ witness. Access on the coupled rake is therefore $O(n)$ against the array’s $O(1)$, and the search census generalises it: searching for coach Ck from the engine walks k couplings, and the binary search cannot ride a linked list at all — there is no mid to jump to, no arithmetic on the couplings. That is the honest cost of losing the arithmetic, and the unit never pretended otherwise: the PNR search of chapter 1, re-priced on couplings, walks.',
+    text: 'The access honesty. Reaching coach C5 from the engine walks the couplings C1 → C2 → C3 → C4 → C5 — 4 hops, one per coupling crossed. Chapter 2’s array reached berth 37 in a single stride, the address arithmetic chapter 1 priced as the $O(1)$ witness. So access on the coupled rake is $O(n)$ against the array’s $O(1)$. The search census generalises it: searching for coach Ck from the engine walks k couplings. And the binary search cannot ride a linked list at all — there is no mid to jump to, no arithmetic on the couplings. That is the honest cost of losing the arithmetic, and the unit never pretended otherwise. The PNR search of chapter 1, re-priced on couplings, walks.',
   },
 
   {
     kind: 'para',
-    text: 'The null census. An 8-coach singly linked rake carries 8 couplings: 7 live, between the neighbours, and the guard van’s back coupling reading null — 8 = 7 + 1. Fitted doubly, the same rake carries 16: two couplings per coach, 14 live, and two nulls at the ends, the engine’s front and the van’s back — 16 = 14 + 2. And the empty rake is the head pointing at null: the empty list is one pointer, not nothing — the law that makes every insertion uniform and every walk’s termination test meaningful. The census looks like bookkeeping until a walk halts on it; then it is the only line that matters.',
+    text: 'The null census. An 8-coach singly linked rake carries 8 couplings: 7 live, between the neighbours, and the guard van’s back coupling reading null — 8 = 7 + 1. Fitted doubly, the same rake carries 16: two couplings per coach, 14 live, and two nulls at the ends — the engine’s front and the van’s back — 16 = 14 + 2. And the empty rake is the head pointing at null. The empty list is one pointer, not nothing. That is the law that makes every insertion uniform and every walk’s termination test meaningful. The census looks like bookkeeping until a walk halts on it. Then it is the only line that matters.',
   },
 
   {
     kind: 'para',
-    text: 'The reversal witness. The maintenance rake M1-M2-M3-M4 stands in the siding, head at M1. The walk runs with prev and curr: it visits M1 (prev = null), M2 (prev = M1), M3 (prev = M2) and M4 (prev = M3), turning each coupling around as it goes, and when curr runs off the end the head is re-assigned to prev — M4. The rake now reads M4-M3-M2-M1. The census: four coaches, four coupling re-directions, one head re-assignment, and not one coach moved in the siding — only the couplings turned. The same walk on the fresh 5-coach drill N1-N5 turns five couplings and leaves N5-N4-N3-N2-N1; the pattern scales by one re-direction per coach, and the head re-assignment is always exactly one.',
+    text: 'The reversal witness. The maintenance rake M1-M2-M3-M4 stands in the siding, head at M1. The walk runs with prev and curr. It visits M1 (prev = null), M2 (prev = M1), M3 (prev = M2) and M4 (prev = M3), turning each coupling around as it goes. When curr runs off the end, the head is re-assigned to prev — M4. The rake now reads M4-M3-M2-M1. The census: four coaches, four coupling re-directions, one head re-assignment, and not one coach moved in the siding — only the couplings turned. Now run the same walk on the fresh 5-coach drill N1-N5. It turns five couplings and leaves N5-N4-N3-N2-N1. The pattern scales by one re-direction per coach, and the head re-assignment is always exactly one.',
   },
 
   {
@@ -3495,17 +3495,17 @@ export const blocks3Rb: Block[] = [
     kind: 'callout',
     tone: 'warn',
     title: 'Never lose the head',
-    text: 'The sentinel discipline: a walk that overwrites the head pointer orphans the whole rake — every coach behind the overwrite is unreachable, still coupled, gone. The guard always returns to the engine: keep the head in a safe variable, walk with prev and curr, and let the header node absorb the head-adjacent cases so no special case ever re-couples the head itself.',
+    text: 'The sentinel discipline: a walk that overwrites the head pointer orphans the whole rake. Every coach behind the overwrite is unreachable — still coupled, but gone. So the guard always returns to the engine. Keep the head in a safe variable. Walk with prev and curr. And let the header node absorb the head-adjacent cases, so no special case ever re-couples the head itself.',
   },
 
   {
     kind: 'para',
-    text: 'The doubly craft, recited. Two couplings per coach, front and back, give the rake its 16 links — and with them the backward walk: from C8 to C1 the guard crosses 7 hops, the mirror of the forward seven. Deleting a known coach now costs $O(1)$ outright: two links re-directed, the neighbours re-coupled to each other, no walk from the engine needed at all. The circular variant — the valley’s loop service, the van coupled back to the engine — never meets null; its termination discipline changes from stop at null to stop at the head, the one honesty a loop demands. Every variant keeps the same ledger: count the links, count the turns, name the head.',
+    text: 'The doubly craft, recited. Two couplings per coach, front and back, give the rake its 16 links — and with them the backward walk. From C8 to C1 the guard crosses 7 hops, the mirror of the forward seven. Two couplings per coach means two ways to walk — forward and back. Deleting a known coach now costs $O(1)$ outright: two links re-directed, the neighbours re-coupled to each other, and no walk from the engine needed at all. The circular variant — the valley’s loop service, the van coupled back to the engine — never meets null. Its termination discipline changes from stop at null to stop at the head, the one honesty a loop demands. Every variant keeps the same ledger: count the links, count the turns, name the head.',
   },
 
   {
     kind: 'para',
-    text: 'The fare polynomials, declared once more: A(x) = 4 + 3x + x² and B(x) = 2 + 0x + 5x², each a linked coefficient list with one node per term, powers ascending. The sum walk merges the two lists in one pass, term by term: 4 + 2 = 6 at the constant, 3 + 0 = 3 at the x-term — B’s zero riding honestly, no node skipped unless the stored list omits zeros — and 1 + 5 = 6 at the x²-term. The sum reads 6 + 3x + 6x², and the merge has touched each list exactly once: the two-pointer discipline of lesson 3.2, applied to algebra.',
+    text: 'The fare polynomials, declared once more: A(x) = 4 + 3x + x² and B(x) = 2 + 0x + 5x². Each is a linked coefficient list, one node per term, powers ascending. The sum walk merges the two lists in one pass, term by term. At the constant: 4 + 2 = 6. At the x-term: 3 + 0 = 3 — B’s zero riding honestly, no node skipped unless the stored list omits zeros. At the x²-term: 1 + 5 = 6. The sum reads 6 + 3x + 6x², and the merge has touched each list exactly once. That is the two-pointer discipline of lesson 3.2, applied to algebra.',
   },
 
   {
@@ -3516,7 +3516,7 @@ export const blocks3Rb: Block[] = [
 
   {
     kind: 'para',
-    text: 'The product walk is the cross-walk: every term of A pairs with every term of B — 3 × 3 = 9 term-products — and the pairings collect by exponent. The constants give 4 · 2 = 8; the x-term gives 4 · 0 + 3 · 2 = 6; the x² pile collects 20 + 2, that is 4 · 5 = 20 from A’s constant against B’s x² plus 1 · 2 = 2 from A’s x² against B’s constant; the x³-term gives 3 · 5 = 15; and the x⁴-term gives 1 · 5 = 5. The product reads 8 + 6x + 22x² + 15x³ + 5x⁴ — five terms assembled from nine pairings, each pile walked once. The sum is the merge; the product is the census of pairings; both are the coupled rake’s arithmetic on riders instead of berths.',
+    text: 'The product walk is the cross-walk. Every term of A pairs with every term of B — 3 × 3 = 9 term-products — and the pairings collect by exponent. The constants give 4 · 2 = 8. The x-term gives 4 · 0 + 3 · 2 = 6. The x² pile collects 20 + 2: that is 4 · 5 = 20 from A’s constant against B’s x², plus 1 · 2 = 2 from A’s x² against B’s constant. The x³-term gives 3 · 5 = 15. And the x⁴-term gives 1 · 5 = 5. The product reads 8 + 6x + 22x² + 15x³ + 5x⁴ — five terms assembled from nine pairings, each pile walked once. So the sum is the merge, and the product is the census of pairings. Both are the coupled rake’s arithmetic on riders instead of berths.',
   },
 
   {
@@ -3527,26 +3527,26 @@ export const blocks3Rb: Block[] = [
 
   {
     kind: 'para',
-    text: 'The zero-term census closes the polynomial seat. Stored as a list of nonzeros only, B(x) = 2 + 0x + 5x² drops its 0x term and keeps two nodes — the list [2, 5] — a design census, a storage choice rather than an arithmetic one. A new term then obeys the insert-in-order discipline: it walks to its exponent’s place and couples in there, keeping the list sorted by exponent; and two sorted lists merge by interleaving, which is exactly what the sum walk did. The choice table priced both storages: the array list gives $O(1)$ coefficient access with exponent as index; the linked list gives $O(1)$ term insertion inside a sorted merge — the same two columns as chapter 2, applied to algebra.',
+    text: 'The zero-term census closes the polynomial seat. Stored as a list of nonzeros only, B(x) = 2 + 0x + 5x² drops its 0x term and keeps two nodes — the list [2, 5]. That is a design census: a storage choice, not an arithmetic one. A new term then obeys the **insert-in-order discipline** — walk to your exponent’s place, then couple in there — keeping the list sorted by exponent. And two sorted lists merge by interleaving, which is exactly what the sum walk did. The choice table priced both storages. The array list gives $O(1)$ coefficient access, with exponent as index. The linked list gives $O(1)$ term insertion inside a sorted merge. The same two columns as chapter 2, applied to algebra.',
   },
 
   {
     kind: 'para',
-    text: 'The sparse witness. The off-season reservation grid spans 8 coaches × 72 berths = 576 cells and holds 26 bookings. Dense storage pays for the whole board, 576 cells; a sparse list of (coach, berth, PNR) triples pays 26 × 3 = 78 — the 498-cell saving priced. The density law reads the margin: sparse wins while entries stay under one third of the cells, and the off-season grid sits at 26/576 = 4.5 percent, far under the one-third line at 192 = 576 ÷ 3. The timetable witness runs the same census on a smaller board: 7 days × 6 slots = 42 cells holding 9 services — dense 42 against sparse 9 × 3 = 27, the 15-cell saving. Two boards, one law, and the law is worth reciting as a formula.',
+    text: 'The sparse witness. The off-season reservation grid spans 8 coaches × 72 berths = 576 cells and holds 26 bookings. Dense storage pays for the whole board: 576 cells. A sparse list of (coach, berth, PNR) triples pays 26 × 3 = 78 — the 498-cell saving priced. The density law reads the margin: sparse wins while entries stay under one third of the cells. The off-season grid sits at 26/576 = 4.5 percent, far under the one-third line at 192 = 576 ÷ 3. The timetable witness runs the same census on a smaller board: 7 days × 6 slots = 42 cells holding 9 services — dense 42 against sparse 9 × 3 = 27, the 15-cell saving. Two boards, one law. Can you say why each booking costs three cells? One cell for the coach, one for the berth, one for the PNR. And the law is worth reciting as a formula.',
   },
 
   {
     kind: 'formula',
     name: 'The sparse break-even',
     latex: '\\text{sparse wins while } e < \\frac{c}{3}',
-    note: 'Entries e against cells c: the off-season grid sits at 26 against its line 192 = 576 ÷ 3; the winter timetable at 9 against 14 = 42 ÷ 3; the fresh 6 × 8 board at 5 against 16 = 48 ÷ 3.',
+    note: 'Entries e against cells c — keep e under one cell in three. The off-season grid sits at 26 against its line 192 = 576 ÷ 3; the winter timetable at 9 against 14 = 42 ÷ 3; the fresh 6 × 8 board at 5 against 16 = 48 ÷ 3.',
   },
 
   {
     kind: 'callout',
     tone: 'theorem',
     title: 'The density law',
-    text: 'Sparse storage wins while entries stay under one third of the cells — the break-even of three cells per triple against one cell per dense slot. At 26 of 576 the off-season grid is nowhere near its line of 192; at 9 of 42 the timetable is still under its line of 14; and the census must be re-run whenever the bookings thicken, because past the line the dense board wins.',
+    text: 'Sparse storage wins while entries stay under one third of the cells — the break-even of three cells per triple against one cell per dense slot. At 26 of 576, the off-season grid is nowhere near its line of 192. At 9 of 42, the timetable is still under its line of 14. And the census must be re-run whenever the bookings thicken, because past the line the dense board wins.',
   },
 
   {
@@ -3570,13 +3570,13 @@ export const blocks3Rb: Block[] = [
 
   {
     kind: 'figure',
-    caption: 'The unit’s cost table on one plate. Four questions — reach, insert, delete, search — each priced on both columns: the emerald bars are the O(1) answers, the warning bars the O(n) answers, and beneath each bar sits its unit witness — berth 37 in one stride, the 67 shifts at berth 5 of 72, the two re-couplings C3 → X and X → C4, the 4-hop walk to C5, the one re-direction C3 → C4, and the k-coupling search.',
+    caption: 'The unit’s cost table on one plate. Four questions — reach, insert, delete, search — each priced on both columns. The emerald bars are the O(1) answers; the warning bars are the O(n) answers. Beneath each bar sits its unit witness: berth 37 in one stride, the 67 shifts at berth 5 of 72, the two re-couplings C3 → X and X → C4, the 4-hop walk to C5, the one re-direction C3 → C4, and the k-coupling search.',
     svg: ds3RCostColumnsSvg(),
   },
 
   {
     kind: 'para',
-    text: 'And so the two columns stand side by side, as the chapter promised at its opening. The array column: access $O(1)$, insert $O(n)$, delete $O(n)$. The linked column: access $O(n)$, insert $O(1)$ at a known node, delete $O(1)$ at a known node. Neither column wins both questions, and the unit’s honesty is that no structure in this book ever will — the trade is named, priced, and now recited on one plate. What remains is the craft census: how the examination actually tests this unit, and how a week of consolidation should be spent before the next door opens.',
+    text: 'And so the two columns stand side by side, as the chapter promised at its opening. The array column: access $O(1)$, insert $O(n)$, delete $O(n)$. The linked column: access $O(n)$, insert $O(1)$ at a known node, delete $O(1)$ at a known node. Neither column wins both questions. And the unit’s honesty is that no structure in this book ever will — the trade is named, priced, and now recited on one plate. What remains is the craft census: how the examination actually tests this unit, and how a week of consolidation should be spent before the next door opens.',
   },
 ]
 
@@ -3709,12 +3709,12 @@ export const blocks3Rc: Block[] = [
 
   {
     kind: 'para',
-    text: 'The GATE CSE Section 4 syllabus — Programming and Data Structures — tests this unit through standing families, and the review’s last craft job is to name them plainly. Reversal after-state traces: given a list and a sequence of re-couplings, the examination asks what the list reads afterwards — the after-state, not the mechanism. Pointer-rewiring multiple-choice questions: which two assignments insert a node, which single assignment deletes one, what a botched walk orphans. Sparse-cell counting: given a grid and a booking census, price dense against sparse and name the saving. And polynomial addition walks: merge two coefficient lists term by term and read the sum. Every family is answered by a witness this unit already re-ran; the register drills recognition, not new material.',
+    text: 'The GATE CSE Section 4 syllabus — Programming and Data Structures — tests this unit through standing families. The review’s last craft job is to name them plainly. Reversal after-state traces: given a list and a sequence of re-couplings, the examination asks what the list reads afterwards — the **after-state**, what the list reads when the dust settles, not the mechanism. Pointer-rewiring multiple-choice questions: which two assignments insert a node, which single assignment deletes one, and what a botched walk orphans. Sparse-cell counting: given a grid and a booking census, price dense against sparse and name the saving. And polynomial addition walks: merge two coefficient lists term by term and read the sum. Every family is answered by a witness this unit already re-ran. The register drills recognition, not new material.',
   },
 
   {
     kind: 'para',
-    text: 'An after-state trace is answered with a table in the head, three columns wide: curr, prev, and the coupling turned. Take the composite the register loves: the rake C1 C2 C3 C4 C5 takes X between C3 and C4, and then C4 is uncoupled. The insert re-directs two links — C3 → X and X → C4 — leaving C1 C2 C3 X C4 C5; the delete then re-directs one link, X → C5, and C4 walks away. The final rake reads C1 C2 C3 X C5, and the census runs two re-directions plus one — three link writes in all, no coach moved at any point. The discipline is the unit’s whole craft in miniature: name prev and curr, count the re-directions, recite the after-state.',
+    text: 'An after-state trace is answered with a table in the head, three columns wide: curr, prev, and the coupling turned. Take the composite the register loves. The rake C1 C2 C3 C4 C5 takes X between C3 and C4 — and then C4 is uncoupled. The insert re-directs two links, C3 → X and X → C4, leaving C1 C2 C3 X C4 C5. The delete then re-directs one link, X → C5, and C4 walks away. The final rake reads C1 C2 C3 X C5, and the census runs two re-directions plus one — three link writes in all, with no coach moved at any point. That discipline is the unit’s whole craft in miniature: name prev and curr, count the re-directions, recite the after-state.',
   },
 
   {
@@ -3731,12 +3731,12 @@ export const blocks3Rc: Block[] = [
     kind: 'callout',
     tone: 'exam',
     title: 'The register, drilled',
-    text: 'Four families, one drill set. Reversal traces — re-run M1-M4 and the fresh N1-N5 until the after-state is a reflex. Pointer rewiring — the two-line insert, the one-line delete, the seven-line reversal. Sparse counting — 576 vs 78, 42 vs 27, and the fresh 48 vs 15. Polynomial walks — the merge to 6 + 3x + 6x² and the cross-walk to 8 + 6x + 22x² + 15x³ + 5x⁴. The examination recycles witnesses, not surprises.',
+    text: 'Four families, one drill set. Reversal traces — re-run M1-M4 and the fresh N1-N5 until the after-state is a reflex. Pointer rewiring — the two-line insert, the one-line delete, the seven-line reversal. Sparse counting — 576 vs 78, 42 vs 27, and the fresh 48 vs 15. Polynomial walks — the merge to 6 + 3x + 6x² and the cross-walk to 8 + 6x + 22x² + 15x³ + 5x⁴. And remember: the examination recycles witnesses, not surprises.',
   },
 
   {
     kind: 'para',
-    text: 'The cost table is the unit’s final recitation, both columns at once, because the examination prices structures exactly this way. Reach the k-th berth or coach: the array answers in one stride — berth 37 — while the linked rake walks, 4 hops to C5. Insert at a known place: the array ripples 67 shifts at berth 5 of 72; the coupling pays two re-directions. Delete a known node: the array ripples again, the coupling re-directs one link, C3 → C4. Search an unsorted key: linear on both — the roll call on the ledger, k couplings to Ck on the rake — and the binary search rides neither the couplings nor an unsorted column. Two columns, four questions, no column winning both: that is the recitation.',
+    text: 'The cost table is the unit’s final recitation — both columns at once — because the examination prices structures exactly this way. Reach the k-th berth or coach: the array answers in one stride, berth 37, while the linked rake walks — 4 hops to C5. Insert at a known place: the array ripples 67 shifts at berth 5 of 72; the coupling pays two re-directions. Delete a known node: the array ripples again; the coupling re-directs one link, C3 → C4. Search an unsorted key: linear on both — the roll call on the ledger, k couplings to Ck on the rake — and the binary search rides neither the couplings nor an unsorted column. Two columns, four questions, no column winning both. That is the recitation.',
   },
 
   {
@@ -3753,7 +3753,7 @@ export const blocks3Rc: Block[] = [
 
   {
     kind: 'para',
-    text: 'A unit closes better on a schedule than on a mood, so the review sets one: a consolidation week, one sitting per day, every day re-running witnesses rather than re-reading prose. The plan assumes the hour a day this book has asked for throughout; halve everything before you skip a day, because spacing beats cramming on every census of learning this author trusts. Each day names its seat, its witnesses, and its drill — and the last day is this review itself.',
+    text: 'A unit closes better on a schedule than on a mood, so the review sets one: a consolidation week, one sitting per day. Every day re-runs witnesses rather than re-reading prose. The plan assumes the hour a day this book has asked for throughout. If you must skip a day, halve everything first — because spacing beats cramming on every census of learning this author trusts. Each day names its seat, its witnesses, and its drill. And the last day is this review itself.',
   },
 
   {
@@ -3774,24 +3774,24 @@ export const blocks3Rc: Block[] = [
 
   {
     kind: 'para',
-    text: 'Every unit of this book ends at a signed door, and unit 3’s reads: chapter 4, Stacks and Queues. The two shapes return from chapter 1’s ADT contract as old friends — the plate dispenser at the wayside canteen, where the last plate stacked is the first plate served, and the tea-stall line, where the first passenger in line is the first passenger served. What changes at this doorstep is implementation: chapter 1 named the contracts, and chapter 4 builds each on BOTH structures this book now owns. The stack rides an array ring — a fixed plate column with the top pointer marching — and equally a linked chain of coaches, each new plate coupled at the head in $O(1)$, the coupling’s cheap insert doing exactly the work it was bought for.',
+    text: 'Every unit of this book ends at a signed door, and unit 3’s reads: chapter 4, Stacks and Queues. The two shapes return from chapter 1’s ADT contract as old friends. The plate dispenser at the wayside canteen: the last plate stacked is the first plate served. The tea-stall line: the first passenger in line is the first passenger served. You have stood in a line like that yourself. What changes at this doorstep is implementation. Chapter 1 named the contracts. Chapter 4 builds each on BOTH structures this book now owns. The stack rides an array ring — a fixed plate column with the top pointer marching. And equally, it rides a linked chain of coaches: each new plate couples at the head in $O(1)$, the coupling’s cheap insert doing exactly the work it was bought for.',
   },
 
   {
     kind: 'para',
-    text: 'The unit’s trade, in other words, does not close at this door; it becomes the choosing. An array-backed queue on a ring gives $O(1)$ service at both ends but pays the fixed capacity chapter 2 priced — the honesty the coupling answered. A linked queue grows coach by coach with no 67-shift fear, and pays the walk wherever a mid-list edit is asked for. Stacks and queues only ever touch the ends — which is precisely why both structures serve them so well — and chapter 4’s first job is to price that service on both columns, the same two columns this unit just recited. The coupling answers the fixed-capacity honesty: that sentence, walked for a whole unit, is the doorstep’s inscription.',
+    text: 'The unit’s trade, in other words, does not close at this door. It becomes the choosing. An array-backed queue on a ring gives $O(1)$ service at both ends — but it pays the fixed capacity chapter 2 priced, the honesty the coupling answered. A linked queue grows coach by coach with no 67-shift fear, and pays the walk wherever a mid-list edit is asked for. Stacks and queues only ever touch the ends — which is exactly why both structures serve them so well. Chapter 4’s first job is to price that service on both columns, the same two columns this unit just recited. The coupling answers the fixed-capacity honesty. That sentence, walked for a whole unit, is the doorstep’s inscription.',
   },
 
   {
     kind: 'para',
-    text: 'The unit closes as it opened, on a count. Four lessons: the linked idea that declared the coupling, the pointer craft that disciplined it, the application census that found the work it pays for, and this review that recited all three. The GATE S4 lens, recited whole: reversal traces, pointer rewiring, sparse-cell counting and polynomial walks are the standing families, and every one of them is answered by a number this unit pinned. The railway rests — the rake couples at C8’s null, the maintenance rake stands reversed in its siding, the polynomials are filed, the off-season grid is priced. Chapter 4 boards: the plate dispenser and the tea-stall line wait at the platform, and both structures this book owns are about to serve them.',
+    text: 'The unit closes as it opened, on a count. Four lessons: the linked idea that declared the coupling, the pointer craft that disciplined it, the application census that found the work it pays for, and this review that recited all three. The GATE S4 lens, recited whole: reversal traces, pointer rewiring, sparse-cell counting and polynomial walks are the standing families — and every one of them is answered by a number this unit pinned. Now the railway rests. The rake couples at C8’s null. The maintenance rake stands reversed in its siding. The polynomials are filed. The off-season grid is priced. Chapter 4 boards: the plate dispenser and the tea-stall line wait at the platform, and both structures this book owns are about to serve them.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 2. Walk the fresh reversal drill',
     steps: [
-      'Take the fresh 5-coach rake N1-N2-N3-N4-N5 in the siding, the head at N1, and the guard starting with prev = null and curr = N1.',
+      'Take the fresh 5-coach rake N1-N2-N3-N4-N5 in the siding, the head at N1. The guard starts with prev = null and curr = N1.',
       'So, the walk visits N1 (prev = null), N2 (prev = N1), N3 (prev = N2), N4 (prev = N3) and N5 (prev = N4), turning each coupling to face the coach behind it.',
       'Now, count the turns: N1’s coupling to null, N2’s to N1, N3’s to N2, N4’s to N3, N5’s to N4 — five coupling re-directions, exactly one per visit.',
       'Check the halt: curr runs past N5 to null, and the head is re-assigned to prev — the drill’s one head re-assignment, head ← N5.',
@@ -3804,7 +3804,7 @@ export const blocks3Rc: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'Why this unit mattered',
-    text: 'Chapter 1 priced the probe, chapter 2 priced the stride — and chapter 3 priced the coupling. Together the three prices are the whole subject in miniature: every structure to come — stacks, queues, trees, tables, graphs — is a standing answer to the question this unit learned to ask: what does one edit cost, and what does one access cost?',
+    text: 'Chapter 1 priced the probe. Chapter 2 priced the stride. And chapter 3 priced the coupling. Together, the three prices are the whole subject in miniature: every structure to come — stacks, queues, trees, tables, graphs — is a standing answer to the question this unit learned to ask. What does one edit cost? And what does one access cost?',
   },
 
   {
@@ -3812,7 +3812,7 @@ export const blocks3Rc: Block[] = [
     title: 'Check yourself',
     items: [
       {
-        q: 'A new coach X must ride between C3 and C4 on the coupled rake. What does the insert cost, and what does chapter 2’s array pay for the comparable edit?',
+        q: 'A new coach X must ride between C3 and C4 on the coupled rake. What does the insert cost? And what did chapter 2’s array pay for the comparable edit?',
         options: [
           'One re-direction — C3 → C4 — because a link is a link, insert or delete alike.',
           'Two re-directions and 67 shifts — the coupling and the array pay the same for their edits.',
@@ -3821,10 +3821,10 @@ export const blocks3Rc: Block[] = [
           'Seventy-two re-directions — every berth of the full coach moves one place.',
         ],
         answer: 3,
-        explain: 'The insert witness pins it: coupling X between C3 and C4 re-directs exactly two links, C3 → X and X → C4, and the other coaches never move — their data cells are untouched, which is why the walk on the 5-coach rake reads C1 C2 C3 X C4 C5. Option 0 quotes the delete witness: uncoupling X re-directs one link, C3 → C4, but that is the price of removal, not of insertion. Option 1 splices the array’s price onto the linked edit — the 67 shifts belong to the contiguous column alone, and the contrast between two links and 67 shifts is the whole point the unit pinned. Option 2 double-counts and invents re-directions: the neighbours’ own couplings are never touched, and C4 → C3 would turn a coupling backwards. Option 4 counts berths, not links — the full 72-berth coach moves its berths only in the array’s ripple, never on the coupled rake.',
+        explain: 'The insert witness pins it. Coupling X between C3 and C4 re-directs exactly two links, C3 → X and X → C4, and the other coaches never move — their data cells are untouched. That is why the walk on the 5-coach rake reads C1 C2 C3 X C4 C5. Option 0 quotes the delete witness: uncoupling X re-directs one link, C3 → C4, but that is the price of removal, not of insertion. Option 1 splices the array’s price onto the linked edit — the 67 shifts belong to the contiguous column alone, and the contrast between two links and 67 shifts is the whole point the unit pinned. Option 2 double-counts and invents re-directions: the neighbours’ own couplings are never touched, and C4 → C3 would turn a coupling backwards. Option 4 counts berths, not links — the full 72-berth coach moves its berths only in the array’s ripple, never on the coupled rake.',
       },
       {
-        q: 'The maintenance rake M1-M2-M3-M4 is reversed in the siding. What does the walk cost, and what does the rake read afterwards?',
+        q: 'The maintenance rake M1-M2-M3-M4 is reversed in the siding. What does the walk cost? And what does the rake read afterwards?',
         options: [
           'Four coaches each move one place; the rake still reads M1-M2-M3-M4 with the head at M1.',
           'The rake reads M4-M3-M2-M1 after the four coaches are physically re-arranged — the only way to reverse a list.',
@@ -3833,10 +3833,10 @@ export const blocks3Rc: Block[] = [
           'Eight re-directions — every coupling of the rake turns twice, once on the way out and once on the way back.',
         ],
         answer: 2,
-        explain: 'The reversal walk visits M1 (prev = null), M2 (prev = M1), M3 (prev = M2) and M4 (prev = M3), turning each coupling around as it goes — four re-directions — and when curr runs off the end, the head is re-assigned to prev, M4: the rake reads M4-M3-M2-M1. Option 0 keeps the forward order and moves coaches, when the census’s whole point is that no coach moves — only the couplings turn. Option 1 reaches the right after-state by the wrong mechanism: physical re-arrangement is exactly what the reversal never needs, and the siding never touches a wheel. Option 3 forgets that each coupling must actually be turned — a head re-assignment alone leaves M4’s coupling pointing at null, so the walk from M4 would orphan the other three coaches. Option 4 doubles the count: each coupling turns exactly once, one re-direction per visited coach, and the head re-assignment is the single extra write.',
+        explain: 'The reversal walk visits M1 (prev = null), M2 (prev = M1), M3 (prev = M2) and M4 (prev = M3), turning each coupling around as it goes — four re-directions. When curr runs off the end, the head is re-assigned to prev, M4: the rake reads M4-M3-M2-M1. Option 0 keeps the forward order and moves coaches, when the census’s whole point is that no coach moves — only the couplings turn. Option 1 reaches the right after-state by the wrong mechanism: physical re-arrangement is exactly what the reversal never needs, and the siding never touches a wheel. Option 3 forgets that each coupling must actually be turned — a head re-assignment alone leaves M4’s coupling pointing at null, so the walk from M4 would orphan the other three coaches. Option 4 doubles the count: each coupling turns exactly once, one re-direction per visited coach, and the head re-assignment is the single extra write.',
       },
       {
-        q: 'Recite the coupling census: an 8-coach singly linked rake, and the same rake fitted doubly.',
+        q: 'Recite the coupling census for the 8-coach rake — first singly linked, then the same rake fitted doubly.',
         options: [
           'Singly 8 couplings, all live; doubly 16, all live — the nulls are bookkeeping, not links.',
           'Singly 8 = 7 live + the van’s null; doubly 16 = 14 live + 2 nulls — the engine’s front and the van’s back.',
@@ -3848,7 +3848,7 @@ export const blocks3Rc: Block[] = [
         explain: 'Each of the 8 coaches carries exactly one coupling in the singly case: the 7 between neighbours run live, and the guard van’s back coupling reads null — the census 8 = 7 + 1. Fitted doubly, each coach carries two couplings, front and back: 14 live links and 2 nulls — the engine’s front and the van’s back — for 16 = 14 + 2. Option 0 denies the very nulls the walk terminates on; the van’s null coupling is a real link field, the thing the while-loop tests. Option 2 drops it from the count for the same bad reason — the null is the eighth coupling, present and decisive. Option 3 forgets the engine’s front null on the doubly rake: both ends must terminate. Option 4 describes a complete graph, not a list — a doubly linked coach couples to its two neighbours, never to every coach on the rake, so 64 pairings do not exist.',
       },
       {
-        q: 'The fare polynomials A(x) = 4 + 3x + x² and B(x) = 2 + 0x + 5x² walk their sum as linked coefficient lists. What does the merge produce, and how does B’s zero x-coefficient ride?',
+        q: 'The fare polynomials A(x) = 4 + 3x + x² and B(x) = 2 + 0x + 5x² walk their sum as linked coefficient lists. What does the merge produce? And how does B’s zero x-coefficient ride?',
         options: [
           '6 + 3x + 6x² — the merge walks both lists once, term by term, and the zero rides honestly.',
           '8 + 6x + 22x² + 15x³ + 5x⁴ — every term of A pairs with every term of B in a cross-walk.',
@@ -3857,7 +3857,7 @@ export const blocks3Rc: Block[] = [
           '2 + 3x + 6x² — the merge keeps B’s constant as its own and appends A’s coefficients.',
         ],
         answer: 0,
-        explain: 'Aligned by exponent, the merge adds 4 + 2 = 6 at the constant, 3 + 0 = 3 at the x-term and 1 + 5 = 6 at the x²-term — the sum reads 6 + 3x + 6x² in one pass over both lists, with B’s zero x-coefficient riding honestly. Option 1 quotes the product walk: 3 × 3 = 9 term-products is the cross-walk’s arithmetic, not the merge’s — a sum never pairs term against term across exponents. Option 2 invents a skip-and-revisit: when the stored list carries the zero, the merge simply adds it where it stands; dropping zeros is the storage census (the list [2, 5], two nodes), a design choice and never a merge step. Option 3 adds exponents — coefficient walks add coefficients while the exponents stay aligned, or the alignment is lost. Option 4 keeps B’s constant 2 instead of summing 4 + 2, a merge that read only one of its two lists.',
+        explain: 'Aligned by exponent, the merge adds 4 + 2 = 6 at the constant, 3 + 0 = 3 at the x-term and 1 + 5 = 6 at the x²-term. So the sum reads 6 + 3x + 6x² in one pass over both lists, with B’s zero x-coefficient riding honestly. Option 1 quotes the product walk: 3 × 3 = 9 term-products is the cross-walk’s arithmetic, not the merge’s — a sum never pairs term against term across exponents. Option 2 invents a skip-and-revisit: when the stored list carries the zero, the merge simply adds it where it stands; dropping zeros is the storage census (the list [2, 5], two nodes), a design choice and never a merge step. Option 3 adds exponents — coefficient walks add coefficients while the exponents stay aligned, or the alignment is lost. Option 4 keeps B’s constant 2 instead of summing 4 + 2, a merge that read only one of its two lists.',
       },
       {
         q: 'The off-season reservation grid spans 8 coaches × 72 berths = 576 cells and holds 26 bookings. Price dense against sparse, and name the break-even line.',
@@ -3869,7 +3869,7 @@ export const blocks3Rc: Block[] = [
           'Dense 576 against sparse 78, with a saving of 488 cells.',
         ],
         answer: 1,
-        explain: 'A sparse list pays one (coach, berth, PNR) triple per booking — 26 × 3 = 78 cells against the board’s 576 — so the saving is 576 − 78 = 498 cells; the density law keeps sparse the winner while entries stay under one third of the cells, and 576 ÷ 3 = 192 names that line, with the grid sitting at 26/576 = 4.5 percent, far under. Option 0 forgets the triple — each booking costs three cells, not one, which is the whole arithmetic of the census. Option 2 mistakes the current count for the break-even: 192 is the line, 26 the census, and conflating them loses the margin the law needs. Option 3 quotes the timetable witness — 7 × 6 = 42 cells, 9 services, 27 sparse, 15 saved — a different board carried across by mistake. Option 4 slips the subtraction: 576 − 78 = 498, not 488.',
+        explain: 'A sparse list pays one (coach, berth, PNR) triple per booking — 26 × 3 = 78 cells against the board’s 576. So the saving is 576 − 78 = 498 cells. The density law keeps sparse the winner while entries stay under one third of the cells, and 576 ÷ 3 = 192 names that line, with the grid sitting at 26/576 = 4.5 percent, far under. Option 0 forgets the triple — each booking costs three cells, not one, which is the whole arithmetic of the census. Option 2 mistakes the current count for the break-even: 192 is the line, 26 the census, and conflating them loses the margin the law needs. Option 3 quotes the timetable witness — 7 × 6 = 42 cells, 9 services, 27 sparse, 15 saved — a different board carried across by mistake. Option 4 slips the subtraction: 576 − 78 = 498, not 488.',
       },
     ],
   },
@@ -3882,7 +3882,7 @@ export const blocks3Rc: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'Recite the insert witness on the coupled rake: a new coach X must ride between C3 and C4. Count the re-directions, name them, walk the 5-coach rake afterwards, and contrast chapter 2’s array price.',
+            q: 'Recite the insert witness on the coupled rake. A new coach X must ride between C3 and C4. Count the re-directions and name them. Then walk the 5-coach rake afterwards, and contrast chapter 2’s array price.',
             solution: [
               'Take the rake as coupled — each coach carrying its berths and one coupling — and the task: X rides between C3 and C4.',
               'So, the guard re-couples C3’s link from C4 to X, and couples X’s fresh link to C4: exactly two re-directions, C3 → X and X → C4.',
@@ -3953,7 +3953,7 @@ export const blocks3Rc: Block[] = [
             answer: 'Five coupling re-directions and one head re-assignment; the after-state reads N5-N4-N3-N2-N1 with the head at N5.',
             figures: [
               {
-                caption: 'The fresh reversal drill drawn whole: the rake N1-N5 before the walk with the head at N1, the five-hop ledger with prev named at every visit and one coupling turned per visit, and the after-state N5-N4-N3-N2-N1 with the head re-assigned to N5 and the new null behind N1.',
+                caption: 'The fresh reversal drill drawn whole. Before the walk: the rake N1-N5 with the head at N1. Then the five-hop ledger, with prev named at every visit and one coupling turned per visit. After the walk: the after-state N5-N4-N3-N2-N1, with the head re-assigned to N5 and the new null behind N1.',
                 svg: ds3RReversalDrillSvg(),
               },
             ],
@@ -4008,7 +4008,7 @@ export const blocks3Rc: Block[] = [
             answer: 'Dense 48 against sparse 5 × 3 = 15 — the 33-cell saving — with the board’s one-third line at 48 ÷ 3 = 16 bookings.',
             figures: [
               {
-                caption: 'The fresh sparse drill: the 6 × 8 = 48-cell off-season board with five bookings lit, and the census panel beside it — the dense 48-cell bar against the 15-cell sparse bar of five triples, the 33-cell saving, and this board’s one-third line at 48 ÷ 3 = 16.',
+                caption: 'The fresh sparse drill. The 6 × 8 = 48-cell off-season board with five bookings lit, and the census panel beside it: the dense 48-cell bar against the 15-cell sparse bar of five triples, the 33-cell saving, and this board’s one-third line at 48 ÷ 3 = 16.',
                 svg: ds3RSparseDrillSvg(),
               },
             ],
@@ -4073,7 +4073,7 @@ export const chapter3: Chapter = {
   number: 3,
   slug: 'linked-lists',
   title: 'Linked Lists',
-  summary: 'The linked idea versus the array contract (insertion at the price of access), singly and doubly linked lists with their pointer craft (the header node, the traversal discipline, the reversal), and the application census — polynomial arithmetic and sparse matrices as the classic pair.',
+  summary: 'Coaches join by couplings. That is the linked idea. It buys cheap inserts. It pays with slow hops. The chapter walks singly and doubly linked lists. It trains the pointer craft: the header node, the two hands, the big reversal. Then it counts two classic jobs: adding polynomials and taming sparse matrices.',
   status: 'complete',
   lessons: [
   lesson31,

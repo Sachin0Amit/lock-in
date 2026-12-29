@@ -127,33 +127,33 @@ function ds33SumWalkSvg(): string {
 }
 
 export const blocks33a: Block[] = [
-  { kind: 'heading', text: 'Why this pair: sparse in the index' },
+  { kind: 'heading', text: 'Why this pair: the index is mostly empty' },
 
   {
     kind: 'para',
-    text: 'Chapter 3 has built its machine in two movements. Lesson 3.1 gave the idea: a coach carries its berths — the data — and one coupling to the next coach, and the eight-coach rake is a singly linked list, the engine owning the head while the guard van’s back coupling ends in null. Lesson 3.2 gave the craft: the header node that makes head insertions uniform, the two-pointer discipline of prev and curr, the reversal that turned four couplings and moved no coach. The cost table’s second column stands priced — insert $O(1)$ at a known node, access $O(n)$ along the couplings. What the machine still lacks is work: jobs that justify the couplings. This lesson runs the census that supplies them — the two applications that made the linked list a classic in the first place.',
+    text: 'Chapter 3 has built its machine in two steps. Lesson 3.1 gave the idea. A coach carries its berths — the data — and one coupling to the next coach. The eight-coach rake is a singly linked list. The engine owns the head. The guard van’s back coupling ends in null. Lesson 3.2 gave the craft: the header node that makes head insertions uniform, the two-pointer discipline of prev and curr, and the reversal that turned four couplings and moved no coach. So the cost table’s second column now stands priced. Insert costs $O(1)$ at a known node. Access costs $O(n)$ along the couplings. But a machine needs work. It needs jobs that justify the couplings. This lesson runs the **application census** — the closing survey that supplies those jobs. It prices the two applications that made the linked list a classic in the first place. By the end, you will have walked both jobs yourself.',
   },
 
   {
     kind: 'para',
-    text: 'The two applications are polynomial arithmetic and sparse matrices, and at first glance they have nothing to do with each other. One does algebra: it adds and multiplies rules about fares. The other stores bookings: it keeps a reservation grid in memory. The classic register that carried them — the one this census continues — always presented them as a pair anyway, and the pairing is honest, because the two share the one property that decides their storage. A polynomial touches only the exponents where it actually has terms; most exponents are absent. A reservation grid in the off-season holds bookings in only a few of its cells; most cells sit empty. In both, the index — the exponent, the cell — is mostly vacancy.',
+    text: 'The two applications are **polynomial arithmetic** and **sparse matrices**. At first glance they look unrelated. One does algebra: it adds and multiplies rules about fares. The other stores bookings: it keeps a reservation grid in memory. Can you guess what they share? The classic register that carried them — the one this census continues — always presented them as a pair anyway. That pairing is honest, because the two share the one property that decides their storage. A polynomial touches only the exponents where it actually has terms. Most exponents are absent. A reservation grid in the off-season holds bookings in only a few of its cells. Most cells sit empty. That is a lot of paying for nothing. Look at the two together. In both, the index — the exponent, the cell — is mostly vacancy.',
   },
 
   {
     kind: 'para',
-    text: 'That property needs a name, because the whole lesson turns on it. A structure’s data is *sparse in the index* when the set of positions that carry data is small beside the set of positions the structure could address. For a polynomial, the addressable positions are the exponents from zero up to the degree, and the carrying positions are the nonzero terms. For a grid, the addressable positions are the cells, and the carrying positions are the bookings. Sparseness is a fact about the data, not about the structure — but it is the fact that makes one structure the economical choice and the other a bill for vacancy. The linked list sells sparseness: one node per term that exists, one node per booking that was made, and nothing at all paid for the absent.',
+    text: 'That property needs a name, because the whole lesson turns on it. A structure’s data is **sparse in the index** when the set of positions that carry data is small beside the set of positions the structure could address. Picture a thali plate with many little bowls. Food sits in only a few of them. The rest stay empty. That is sparseness. For a polynomial, the addressable positions are the exponents from zero up to the degree, and the carrying positions are the nonzero terms. For a grid, the addressable positions are the cells, and the carrying positions are the bookings. Sparseness is a fact about the data, not about the structure. But it is the fact that makes one structure the economical choice and the other a bill for vacancy. The linked list sells sparseness. One node per term that exists. One node per booking that was made. Nothing at all is paid for the absent.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'application census', def: 'The closing survey of chapter 3 — the two classic jobs (polynomial arithmetic and sparse matrices) on which the linked list’s trade is priced.' },
-      { term: 'sparse in the index', def: 'Carrying data in only a small fraction of the addressable positions — most exponents absent, most cells empty.' },
-      { term: 'polynomial', def: 'A sum of terms $c \\cdot x^e$ — a coefficient times a power of the variable $x$; the fare rules of this lesson are polynomials in the zone count.' },
+      { term: 'application census', def: 'The closing survey of chapter 3 — the two classic jobs (polynomial arithmetic and sparse matrices) on which the linked list’s trade is priced. Think of it as the last station stop, where the machine is finally handed real work.' },
+      { term: 'sparse in the index', def: 'Carrying data in only a small fraction of the addressable positions — most exponents absent, most cells empty. The thali plate with food in only a few of its bowls.' },
+      { term: 'polynomial', def: 'A sum of terms $c \\cdot x^e$ — a coefficient times a power of the variable $x$; the fare rules of this lesson are polynomials in the zone count. In plain words: a rule built by adding pieces, each piece sized by a power of $x$.' },
       { term: 'coefficient', def: 'The multiplier of a term — the 4 in $4x^0$, the 5 in $5x^2$.' },
       { term: 'exponent', def: 'The power of $x$ a term carries — the term’s address, and the sort key of the coefficient list.' },
       { term: 'degree', def: 'The highest exponent with a nonzero coefficient — both fare rules are degree 2.' },
-      { term: 'term node', def: 'A list node whose data fields are the coefficient and the exponent, plus the coupling to the next term.' },
+      { term: 'term node', def: 'A list node whose data fields are the coefficient and the exponent, plus the coupling to the next term. Two name tags — how much, which power — and one coupling.' },
     ],
   },
 
@@ -161,36 +161,36 @@ export const blocks33a: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'The classic pair — why these two travel together',
-    text: 'Polynomial arithmetic and sparse matrices ride together in every register of this subject because both are sparse in the index. The array must pay for every position up to its highest address — zeros and empty berths cost exactly what terms and bookings cost. The linked list pays only for nodes that exist. That is the sale. The price is the one lesson 3.1 priced honestly: on couplings there is no arithmetic — no computed address, no binary search — so every question becomes a walk. Sparseness is what the linked list sells; the walk is what it charges. The rest of this lesson is that invoice, itemised on the valley’s own algebra and the valley’s own grid.',
+    text: 'Polynomial arithmetic and sparse matrices ride together in every register of this subject. Why? Both are sparse in the index. The array must pay for every position up to its highest address. Zeros and empty berths cost exactly what terms and bookings cost. The linked list pays only for nodes that exist. That is the sale. The price is the one lesson 3.1 priced honestly: on couplings there is no arithmetic — no computed address, no binary search — so every question becomes a walk. Sparseness is what the linked list sells. The walk is what it charges. The rest of this lesson is that invoice. It is itemised on the valley’s own algebra and the valley’s own grid, and every line of it you can check by hand.',
   },
 
   {
     kind: 'para',
-    text: 'The census runs three witnesses, all on the Amba Valley Railway the chapter has ridden from the start. First, the fare polynomials: two degree-2 rules stored as linked coefficient lists, added by a merge walk and multiplied by a cross-census. Second, the off-season reservation grid — the 8 × 72 grid chapter 2 poured as a dense two-dimensional array, now nearly empty: 576 cells, 26 bookings. Third, the winter timetable, a 7 days × 6 slots matrix of 42 cells holding 9 services. Behind all three stands the same question chapter 2 asked of the berth slab: which structure does this job deserve, and at what price? By the end of the lesson both columns of the cost table will have worked a full shift in algebraic dress.',
+    text: 'The census runs three witnesses, all on the Amba Valley Railway the chapter has ridden from the start. First, the fare polynomials: two degree-2 rules stored as linked coefficient lists, added by a merge walk and multiplied by a cross-census. Second, the off-season reservation grid — the 8 × 72 grid chapter 2 poured as a dense two-dimensional array, now nearly empty. Count it: 576 cells, 26 bookings. Third, the winter timetable, a 7 days × 6 slots matrix of 42 cells holding 9 services. Behind all three stands the same question chapter 2 asked of the berth slab. Which structure does this job deserve, and at what price? By the end of the lesson both columns of the cost table will have worked a full shift in algebraic dress.',
   },
 
-  { kind: 'heading', text: 'The fare polynomials as coefficient lists' },
+  { kind: 'heading', text: 'The fare rules as coefficient lists' },
 
   {
     kind: 'para',
-    text: 'The valley’s fare desk prices its season rules as polynomials. The variable $x$ counts zones — the distance bands a journey crosses — and a rule’s coefficients say what each band contributes to the fare. The standard rule reads $A(x) = 4 + 3x + x^2$: four units of base fare, three per zone, and a quadratic premium that grows with the square of the zone count. The monsoon express carries a surcharge rule, $B(x) = 2 + 0x + 5x^2$: a two-unit base, no per-zone component at all — the desk writes the term honestly as $0x$ rather than hiding it — and five units per zone squared. Both rules are degree 2, and both are small enough that every arithmetic step of this lesson stays visible by hand.',
+    text: 'The valley’s fare desk prices its season rules as polynomials. The variable $x$ counts zones — the distance bands a journey crosses. A rule’s coefficients say what each band contributes to the fare. The standard rule reads $A(x) = 4 + 3x + x^2$. In words: four units of base fare, three per zone, and a quadratic premium that grows with the square of the zone count. The monsoon express carries a surcharge rule, $B(x) = 2 + 0x + 5x^2$. That is a two-unit base, and no per-zone component at all — the desk writes the term honestly as $0x$ rather than hiding it — plus five units per zone squared. Both rules are degree 2. Both are small enough that every arithmetic step of this lesson stays visible by hand.',
   },
 
   {
     kind: 'para',
-    text: 'Stored as a linked list, a polynomial becomes a *coefficient list*: one node per term, in ascending powers. The node carries two data fields — the coefficient and the exponent — and one coupling to the next term. A’s list walks $(4, x^0) \\to (3, x^1) \\to (1, x^2) \\to \\text{null}$; B’s walks $(2, x^0) \\to (0, x^1) \\to (5, x^2) \\to \\text{null}$. The ascending order is not decoration; it is the discipline that makes the arithmetic possible. A coefficient list in ascending powers is a sorted list — its exponents are its sort keys — and two sorted lists can be walked in parallel, smaller key against smaller key, until both are exhausted. The merge walk below is exactly that walk, and it is the same interleaving craft the register has always reached for.',
+    text: 'Stored as a linked list, a polynomial becomes a **coefficient list**: one node per term, in ascending powers. Each node carries two data fields — the coefficient and the exponent — and one coupling to the next term. A’s list walks $(4, x^0) \\to (3, x^1) \\to (1, x^2) \\to \\text{null}$. B’s walks $(2, x^0) \\to (0, x^1) \\to (5, x^2) \\to \\text{null}$. The ascending order is not decoration. It is the discipline that makes the arithmetic possible. A coefficient list in ascending powers is a sorted list — its exponents are its sort keys. Two sorted lists can be walked in parallel, smaller key against smaller key, until both are exhausted. The merge walk below is exactly that walk. It is the same interleaving craft the register has always reached for.',
   },
 
   {
     kind: 'callout',
     tone: 'definition',
     title: 'The term node',
-    text: 'A polynomial’s list node carries two data fields and one coupling: the coefficient (the multiplier — 4, 3, 1 down A’s list), the exponent (the power of $x$ — 0, 1, 2 in ascending order), and next, the coupling to the term with the next-higher exponent. The exponent is the node’s sort key, and the ascending order makes the whole list a sorted list. This is the coach of lessons 3.1 and 3.2 with different cargo — the coupling discipline does not change because the cargo did.',
+    text: 'A polynomial’s list node carries two data fields and one coupling: the coefficient (the multiplier — 4, 3, 1 down A’s list), the exponent (the power of $x$ — 0, 1, 2 in ascending order), and next, the coupling to the term with the next-higher exponent. The exponent is the node’s sort key, and the ascending order makes the whole list a sorted list. In five-year-old words: it is the same little coach from lessons 3.1 and 3.2, pulling new cargo. The two data fields are two name tags — how much, and which power. The coupling still just points at the next coach. The coupling discipline does not change because the cargo did.',
   },
 
   {
     kind: 'para',
-    text: 'The alternative representation is the array list of chapter 2, and for polynomials it has an elegant name: *exponent as index*. Declare an array of coefficients and cell $k$ holds the coefficient of $x^k$ — the exponent names the address, exactly as the berth number named the berth. A’s coefficients ride $[4, 3, 1]$; B’s ride $[2, 0, 5]$. The read is the computed stride of chapter 2 — one multiplication, one addition, one read, $O(1)$ — and B’s zero term pays for its cell like any other term. The array’s honesty is the same as it was on the berth slab: every position up to the degree is paid for, carrying or not, so the price of a degree-$d$ rule is $d + 1$ cells whether it has many terms or few.',
+    text: 'There is an alternative representation: the array list of chapter 2. For polynomials it has an elegant name — **exponent as index**. Declare an array of coefficients. Cell $k$ holds the coefficient of $x^k$. The exponent names the address, exactly as the berth number named the berth. A’s coefficients ride $[4, 3, 1]$. B’s ride $[2, 0, 5]$. The read is the computed stride of chapter 2 — one multiplication, one addition, one read, $O(1)$. And B’s zero term pays for its cell like any other term. The array’s honesty is the same as it was on the berth slab. Every position up to the degree is paid for, carrying or not. So the price of a degree-$d$ rule is $d + 1$ cells, whether it has many terms or few.',
   },
 
   {
@@ -206,14 +206,14 @@ export const blocks33a: Block[] = [
 
   {
     kind: 'para',
-    text: 'For degree-2 rules the array is three cells — nothing to rescue. The linked representation earns its keep in the classic case the register always reaches for: a rule whose exponents are far apart, a handful of nonzero terms scattered up a high degree. An array list pays for every exponent from zero to the degree — the gaps are billed like the terms. A coefficient list pays one node per term the rule actually has; the gaps ride free. That asymmetry is the census’s first verdict, and it is worth fixing now because it is not a verdict against arrays. The applications are about matching the structure to the shape of the data: sparse in the index buys the list, dense in the index keeps the array, and a degree-2 rule with no gaps has bought nothing by going linked except the walk.',
+    text: 'For degree-2 rules the array is three cells — nothing to rescue there. The linked representation earns its keep in the classic case the register always reaches for: a rule whose exponents are far apart. A handful of nonzero terms, scattered up a high degree. Picture the gaps between them. An array list pays for every exponent from zero to the degree. The gaps are billed like the terms. A coefficient list pays one node per term the rule actually has. The gaps ride free. That asymmetry is the census’s first verdict. It is worth fixing now, because it is not a verdict against arrays. The applications are about matching the structure to the shape of the data. Sparse in the index buys the list. Dense in the index keeps the array. And a degree-2 rule with no gaps has bought nothing by going linked — except the walk.',
   },
 
-  { kind: 'heading', text: 'The walks: sum by merge, product by cross-census' },
+  { kind: 'heading', text: 'The two walks: add by merge, multiply by cross-census' },
 
   {
     kind: 'para',
-    text: 'Addition is the gentler of the two walks, so it goes first. To add two polynomials is to match equal exponents and add their coefficients — every other term crosses unchanged. With both lists stored in ascending powers, that matching is a merge: two sorted lists walked in parallel, each exactly once. Two cursors — currA and currB, the two-pointer discipline of lesson 3.2 in algebraic dress — stand at the two heads and compare exponents. Equal exponents emit a summed node and advance both cursors; the smaller exponent emits its term alone and advances only its own cursor. When one list runs out, the survivor’s remaining terms cross whole, already sorted, already ascending.',
+    text: 'Addition is the gentler of the two walks, so it goes first. To add two polynomials is to match equal exponents and add their coefficients. Every other term crosses unchanged. With both lists stored in ascending powers, that matching is a merge: two sorted lists walked in parallel, each exactly once. Think of two tea-stall queues side by side. Each steps forward in turn. Two cursors stand at the two heads — currA and currB, the two-pointer discipline of lesson 3.2 in algebraic dress. They compare exponents. Equal exponents emit a summed node and advance both cursors. The smaller exponent emits its term alone and advances only its own cursor. When one list runs out, the survivor’s remaining terms cross whole — already sorted, already ascending. That is the whole trick. Really.',
   },
 
   {
@@ -224,22 +224,22 @@ export const blocks33a: Block[] = [
       {
         label: 'The constants meet',
         formula: '4 + 2 = 6 \\;\\text{at}\\; x^0',
-        explanation: 'Both cursors open at the exponent 0; equal exponents add their coefficients, and the merged list’s first node carries 6 at x⁰.',
+        explanation: 'Both cursors open at the exponent 0. Equal exponents add their coefficients. The merged list’s first node carries 6 at x⁰.',
       },
       {
         label: 'The x terms meet',
         formula: '3 + 0 = 3 \\;\\text{at}\\; x^1',
-        explanation: 'The cursors advance to the exponent 1: A carries 3, B carries its honest zero. The zero rides — the merged node carries 3 at x¹, and the walk skips no node.',
+        explanation: 'The cursors advance to the exponent 1. A carries 3. B carries its honest zero. The zero rides: the merged node carries 3 at x¹, and the walk skips no node.',
       },
       {
         label: 'The x² terms meet',
         formula: '1 + 5 = 6 \\;\\text{at}\\; x^2',
-        explanation: 'At the exponent 2 the two tail nodes meet: 1 + 5 = 6, the merged list’s own tail node, born at x².',
+        explanation: 'At the exponent 2 the two tail nodes meet. 1 + 5 = 6. That is the merged list’s own tail node, born at x².',
       },
       {
         label: 'Both lists exhausted',
         formula: 'S = 6 + 3x + 6x^2',
-        explanation: 'Both cursors reach null together — there is no survivor list to splice, because the two rules share the same degree — and the merged list is complete: three nodes, one pass.',
+        explanation: 'Both cursors reach null together. There is no survivor list to splice, because the two rules share the same degree. The merged list is complete: three nodes, one pass.',
       },
     ],
     result: 'A(x) + B(x) = 6 + 3x + 6x² — the sum walk emits one node per exponent, the zero coefficient riding honestly in the middle.',
@@ -255,11 +255,11 @@ export const blocks33a: Block[] = [
     kind: 'example',
     title: 'Illustration 1. Walk the sum on the fare rules',
     steps: [
-      'Take both lists at their heads, with currA on A’s node $(4, x^0)$ and currB on B’s node $(2, x^0)$ — the exponents are equal, so the merge opens by adding: $4 + 2 = 6$, the first node of the sum.',
-      'So, both cursors advance: currA reaches $(3, x^1)$ and currB reaches $(0, x^1)$ — equal exponents again, and the addition is $3 + 0 = 3$: B’s zero contributes nothing, but its node is still met, and the sum’s x-node carries 3.',
-      'Now, the last hop: currA stands on $(1, x^2)$, currB on $(5, x^2)$, and $1 + 5 = 6$ — the tail node of the sum, born at the same step.',
-      'Check the termination: both cursors stand at null after the third emission — there is no survivor to splice, because both rules are degree 2.',
-      'Hence the merged list reads $(6, x^0) \\to (3, x^1) \\to (6, x^2) \\to \\text{null}$ — the sum $6 + 3x + 6x^2$, built in one pass, three node births, and never a shift.',
+      'Take both lists at their heads. currA stands on A’s node $(4, x^0)$; currB stands on B’s node $(2, x^0)$. The exponents are equal, so the merge opens by adding: $4 + 2 = 6$, the first node of the sum.',
+      'So, both cursors advance. currA reaches $(3, x^1)$; currB reaches $(0, x^1)$. Equal exponents again, and the addition is $3 + 0 = 3$: B’s zero contributes nothing, but its node is still met, and the sum’s x-node carries 3.',
+      'Now, the last hop. currA stands on $(1, x^2)$; currB stands on $(5, x^2)$. And $1 + 5 = 6$ — the tail node of the sum, born at the same step.',
+      'Check the termination. Both cursors stand at null after the third emission. There is no survivor to splice, because both rules are degree 2.',
+      'Hence the merged list reads $(6, x^0) \\to (3, x^1) \\to (6, x^2) \\to \\text{null}$ — the sum $6 + 3x + 6x^2$, built in one pass: three node births, and never a shift.',
     ],
     answer: 'A(x) + B(x) = 6 + 3x + 6x² — the merged coefficient list [6, 3, 6].',
   },
@@ -272,7 +272,7 @@ export const blocks33a: Block[] = [
 
   {
     kind: 'para',
-    text: 'One line of the walk deserves a second look, because it is the line examinations love. When the cursors met at the exponent 1, B’s node carried 0 — a term that contributes nothing to any sum, any pile, any value the rule ever takes. The walk did not skip it. The merged node carries $3 + 0 = 3$: the zero rode honestly through the merge, one more coefficient to add, and the sum’s x-node was born exactly as its neighbours were. This is a design decision wearing arithmetic’s clothes. The walk could drop zero-coefficient nodes as it emits them, or the stored list could refuse to hold them at all — both designs are honest, and they land the same answers. The lesson returns to that census when the timetable witness opens; for now the law is simply: the merge adds whatever it meets.',
+    text: 'One line of the walk deserves a second look, because it is the line examinations love. When the cursors met at the exponent 1, B’s node carried 0. That is a term that contributes nothing — to any sum, any pile, any value the rule ever takes. The walk did not skip it. The merged node carries $3 + 0 = 3$. The zero rode honestly through the merge, one more coefficient to add, and the sum’s x-node was born exactly as its neighbours were. This is a design decision wearing arithmetic’s clothes. The walk could drop zero-coefficient nodes as it emits them. Or the stored list could refuse to hold them at all. Both designs are honest, and both land the same answers. The lesson returns to that census when the timetable witness opens. For now the law is simply: the merge adds whatever it meets.',
   },
 
   {
@@ -304,12 +304,12 @@ export const blocks33a: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the walk as the craft of lesson 3.2 doing algebra, because that is all it is. The header node keeps the appends uniform — a new node is always coupled after the tail, never into the head pointer, so no special first case exists anywhere in the loop. The append itself is the insert witness of lesson 3.1: one re-coupling at a known node, $O(1)$, against the 67 shifts a berth-slab insert would have paid for the same structural change. The comparison of exponents is the two-pointer discipline — the guard’s hand on the coach behind and the coach at hand, reborn as currA and currB comparing sort keys. Nothing new is being invented in this section; the census’s first witness is simply the chapter’s existing machine, handed cargo that fits it.',
+    text: 'Read the walk as the craft of lesson 3.2 doing algebra — because that is all it is. The header node keeps the appends uniform. A new node is always coupled after the tail, never into the head pointer. So no special first case exists anywhere in the loop. The append itself is the insert witness of lesson 3.1. It is one re-coupling at a known node, $O(1)$ — against the 67 shifts a berth-slab insert would have paid for the same structural change. The comparison of exponents is the two-pointer discipline: the guard’s hand on the coach behind and the coach at hand, reborn as currA and currB comparing sort keys. Nothing new is being invented in this section. The census’s first witness is simply the chapter’s existing machine, handed cargo that fits it. Do you see the old craft inside it? Every piece is a lesson you already own.',
   },
 
   {
     kind: 'para',
-    text: 'The cost is the traversal honesty of lesson 3.2 in a new uniform. The merge walks each list exactly once — A’s three nodes, then B’s three — so the sum of two rules with $n$ and $m$ terms costs $O(n + m)$: linear in the terms that exist, never in the exponents that do not. That last clause is the sparse sale again, now on the write side. An array-list addition, by contrast, must touch every cell up to the higher degree — the zeros are added like anyone else, at the array’s own price, and a rule with far-flung exponents pays for its gaps on every single addition. The walk is the linked list’s bill; the vacancy is its discount.',
+    text: 'The cost is the traversal honesty of lesson 3.2 in a new uniform. The merge walks each list exactly once — A’s three nodes, then B’s three. So the sum of two rules with $n$ and $m$ terms costs $O(n + m)$: linear in the terms that exist, never in the exponents that do not. That last clause is the sparse sale again, now on the write side. An array-list addition, by contrast, must touch every cell up to the higher degree. The zeros are added like anyone else, at the array’s own price. A rule with far-flung exponents pays for its gaps on every single addition. The walk is the linked list’s bill. The vacancy is its discount.',
   },
 ]
 
@@ -406,12 +406,12 @@ function ds33SparseGridSvg(): string {
 export const blocks33b: Block[] = [
   {
     kind: 'para',
-    text: 'Multiplication refuses the merge’s discipline, and the refusal is instructive. When two rules multiply, every term of A meets every term of B — there is no matching of equal exponents, because the product’s exponents are not known until the arithmetic makes them. Hence the *cross-census*: for each term node of A, walk the whole of B’s list, and at each meeting multiply the coefficients and add the exponents. A’s 3 nodes against B’s 3 nodes give $3 \\times 3 = 9$ term-products. Each product lands on the exponent $a + b$, where $a$ and $b$ were the meeting exponents — and since different meetings can land on the same exponent, the walk’s second half is collection: the pile.',
+    text: 'Multiplication refuses the merge’s discipline, and the refusal is instructive. When two rules multiply, every term of A meets every term of B. There is no matching of equal exponents. Why not? Because the product’s exponents are not known until the arithmetic makes them. Hence the **cross-census**: for each term node of A, walk the whole of B’s list. At each meeting, multiply the coefficients and add the exponents. A’s 3 nodes against B’s 3 nodes give $3 \\times 3 = 9$ term-products. Each product lands on the exponent $a + b$, where $a$ and $b$ were the meeting exponents. And different meetings can land on the same exponent. So the walk’s second half is collection: the pile. Keep that word — the pile. The rest of this section is its story.',
   },
 
   {
     kind: 'para',
-    text: 'Walk it on the fare rules, term by term. A’s constant 4 pairs with each of B’s terms: $4 \\times 2 = 8$ at $x^0$, $4 \\times 0 = 0$ at $x^1$, and $4 \\times 5 = 20$ at $x^2$. A’s 3 pairs next: $3 \\times 2 = 6$ at $x^1$, $3 \\times 0 = 0$ at $x^2$, and $3 \\times 5 = 15$ at $x^3$. A’s 1 completes the cross: $1 \\times 2 = 2$ at $x^2$, $1 \\times 0 = 0$ at $x^3$, and $1 \\times 5 = 5$ at $x^4$. Nine term-products, and the pile is already visible in the prose: the exponent 2 was reached three separate times — by 20, by 0 and by 2 — and only the honest addition $20 + 2 = 22$ makes the product a product.',
+    text: 'Walk it on the fare rules, term by term. A’s constant 4 pairs with each of B’s terms: $4 \\times 2 = 8$ at $x^0$, $4 \\times 0 = 0$ at $x^1$, and $4 \\times 5 = 20$ at $x^2$. A’s 3 pairs next: $3 \\times 2 = 6$ at $x^1$, $3 \\times 0 = 0$ at $x^2$, and $3 \\times 5 = 15$ at $x^3$. A’s 1 completes the cross: $1 \\times 2 = 2$ at $x^2$, $1 \\times 0 = 0$ at $x^3$, and $1 \\times 5 = 5$ at $x^4$. Count them: nine term-products. And the pile is already visible — the exponent 2 was reached three separate times, by 20, by 0 and by 2. Only the honest addition $20 + 2 = 22$ makes the product a product.',
   },
 
   {
@@ -422,27 +422,27 @@ export const blocks33b: Block[] = [
       {
         label: 'Pair the constants',
         formula: '4 \\times 2 = 8 \\;\\text{at}\\; x^0',
-        explanation: 'The outer term (4, x⁰) meets B’s (2, x⁰): coefficients multiply, exponents add. This is the product’s only landing on x⁰, so it stands alone.',
+        explanation: 'The outer term (4, x⁰) meets B’s (2, x⁰). Coefficients multiply; exponents add. This is the product’s only landing on x⁰, so it stands alone.',
       },
       {
         label: 'The x pile',
         formula: '6 + 0 = 6 \\;\\text{at}\\; x^1',
-        explanation: 'The exponent 1 is reached twice: 4 × 0 from the constants-x meeting and 3 × 2 from the x-constants meeting. The zero contributes nothing; the pile keeps 6.',
+        explanation: 'The exponent 1 is reached twice: 4 × 0 from the constants-x meeting, and 3 × 2 from the x-constants meeting. The zero contributes nothing. The pile keeps 6.',
       },
       {
         label: 'The x² pile',
         formula: '20 + 2 = 22 \\;\\text{at}\\; x^2',
-        explanation: 'Three landings: 4 × 5 = 20, 3 × 0 = 0 and 1 × 2 = 2. The pile collects the nonzeros — 20 + 2 = 22 — the whole walk’s lesson in one line.',
+        explanation: 'Three landings: 4 × 5 = 20, 3 × 0 = 0 and 1 × 2 = 2. The pile collects the nonzeros — 20 + 2 = 22. That is the whole walk’s lesson in one line.',
       },
       {
         label: 'The x³ pile',
         formula: '15 + 0 = 15 \\;\\text{at}\\; x^3',
-        explanation: '3 × 5 = 15 and 1 × 0 = 0: another zero to absorb, another single nonzero standing after the collection.',
+        explanation: '3 × 5 = 15 and 1 × 0 = 0. Another zero to absorb, another single nonzero standing after the collection.',
       },
       {
         label: 'The x⁴ term',
         formula: '1 \\times 5 = 5 \\;\\text{at}\\; x^4',
-        explanation: 'The two tail terms meet, and the highest exponents add to 4 — the product’s degree is the sum of the rules’ degrees, a degree-4 rule.',
+        explanation: 'The two tail terms meet, and the highest exponents add to 4. The product’s degree is the sum of the rules’ degrees — a degree-4 rule.',
       },
     ],
     result: 'A(x) × B(x) = 8 + 6x + 22x² + 15x³ + 5x⁴ — nine term-products, three of the five exponents fed by piles, the x² pile the walk’s named witness.',
@@ -481,47 +481,47 @@ export const blocks33b: Block[] = [
 
   {
     kind: 'para',
-    text: 'The pile is the point of the product walk, and it deserves a paragraph of its own. A walk that merely concatenated its nine term-products would not have multiplied the rules — it would have mislaid the algebra, because two of the landings on the exponent 2 carry real weight and must meet. The collecting step — insert the product at its exponent’s place, or add into the node already standing there — is the *insert-in-order* walk: the new term walks the list until its exponent’s place is found, then splices with two re-couplings. This is where the linked list’s $O(1)$ insert earns algebraic rent: a landing on an existing pile re-couples one node and shifts nothing, while the array’s version of the same collection ripples — every cell behind the index steps aside, chapter 2’s 67-shift lesson in a new uniform. Accumulation, not concatenation, is what makes the cross-walk a multiplication.',
+    text: 'The pile is the point of the product walk, and it deserves a paragraph of its own. Picture nine paper slips, each landing in a bowl marked with its exponent. A walk that merely concatenated its nine term-products would not have multiplied the rules. It would have mislaid the algebra, because two of the landings on the exponent 2 carry real weight and must meet. The collecting step is the **insert-in-order** walk: insert the product at its exponent’s place, or add into the node already standing there. The new term walks the list until its exponent’s place is found. Then it splices with two re-couplings. This is where the linked list’s $O(1)$ insert earns algebraic rent. A landing on an existing pile re-couples one node and shifts nothing. The array’s version of the same collection ripples — every cell behind the index steps aside, chapter 2’s 67-shift lesson in a new uniform. Accumulation, not concatenation, is what makes the cross-walk a multiplication.',
   },
 
   {
     kind: 'para',
-    text: 'The cost census of the cross-walk: the inner list is walked once per outer node. For the fare rules that is $3 \\times 3 = 9$ pairings; for rules with $n$ and $m$ terms it is $n \\times m$ — the product census is $O(n \\cdot m)$, the one quadratic bill this chapter has priced, and it is named honestly rather than hidden. But notice what the bill is quadratic *in*: terms, not exponents. Two sparse rules of high degree but few terms multiply in a handful of pairings — the gaps between exponents are never visited, because no node lives there. The sparse sale has now appeared on both sides of the ledger: the sum walk billed the terms that exist, and the product walk multiplies them.',
+    text: 'The cost census of the cross-walk: the inner list is walked once per outer node. For the fare rules that is $3 \\times 3 = 9$ pairings. For rules with $n$ and $m$ terms it is $n \\times m$ — the product census is $O(n \\cdot m)$, the one quadratic bill this chapter has priced, and it is named honestly rather than hidden. But notice what the bill is quadratic *in*: terms, not exponents. Two sparse rules of high degree but few terms multiply in a handful of pairings. The gaps between exponents are never visited, because no node lives there. The sparse sale has now appeared on both sides of the ledger. The sum walk billed the terms that exist. The product walk multiplies them.',
   },
 
   {
     kind: 'para',
-    text: 'One more census before the algebra closes: the degree. The highest exponents add — degree 2 times degree 2 is degree $2 + 2 = 4$ — so the product’s list carries 5 nodes for the fare rules, and its array twin would pay 5 cells, one per exponent from 0 through 4. The pattern holds generally: degree $d_1$ times degree $d_2$ is degree $d_1 + d_2$, so the array bill grows with the degrees even when the term counts stay small. Two rules of a handful of terms each can force an array to pay for every vacated exponent between the real ones, while the coefficient list pays for the real terms alone. That is the census’s arithmetic in miniature — and it is exactly the shape of the next witness, where the vacancy stops being a metaphor.',
+    text: 'One more census before the algebra closes: the degree. The highest exponents add. Degree 2 times degree 2 is degree $2 + 2 = 4$. So the product’s list carries 5 nodes for the fare rules, and its array twin would pay 5 cells — one per exponent from 0 through 4. The pattern holds generally: degree $d_1$ times degree $d_2$ is degree $d_1 + d_2$. The array bill grows with the degrees even when the term counts stay small. Two rules of a handful of terms each can force an array to pay for every vacated exponent between the real ones. The coefficient list pays for the real terms alone. That is the census’s arithmetic in miniature. And it is exactly the shape of the next witness, where the vacancy stops being a metaphor.',
   },
 
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The pile is the point',
-    text: 'A product walk that merely concatenated its term-products would mislay the algebra: two of the landings on the exponent 2 carry real weight — 20 from 4 × 5 and 2 from 1 × 2 — and the rules are only multiplied when they meet and add, 20 + 2 = 22. The census names this the accumulation step, and it is where the linked list’s O(1) insert pays algebraic rent: a landing on an existing pile is one splice and two re-couplings, and nothing shifts. Three of the nine pairings land on B’s 0x column and contribute nothing — the zeros are absorbed for free, and a stored list may refuse them nodes entirely.',
+    text: 'A product walk that merely concatenated its term-products would mislay the algebra. Two of the landings on the exponent 2 carry real weight — 20 from 4 × 5 and 2 from 1 × 2. The rules are only multiplied when they meet and add, 20 + 2 = 22. The census names this the accumulation step. It is where the linked list’s O(1) insert pays algebraic rent: a landing on an existing pile is one splice and two re-couplings, and nothing shifts. Three of the nine pairings land on B’s 0x column and contribute nothing. The zeros are absorbed for free, and a stored list may refuse them nodes entirely.',
   },
 
   { kind: 'heading', text: 'The sparse witness: the off-season grid' },
 
   {
     kind: 'para',
-    text: 'The monsoon has emptied the valley’s trains, and the reservation system shows it. The system still holds the whole rake in its grid: 8 coaches, 72 berths each, $8 \\times 72 = 576$ cells — the same grid chapter 2 poured as a dense two-dimensional array and walked with its address arithmetic. The off-season census: the entire rake holds 26 bookings. Five hundred seventy-six cells; twenty-six of them carrying a passenger. The index is better than 95 percent vacancy — 26 bookings in 576 cells is about 4.5 percent density — and that is the classic pair’s second half arriving on the same platform: sparse in the index, this time with a reservation ledger to prove it.',
+    text: 'The monsoon has emptied the valley’s trains, and the reservation system shows it. Picture the platform after the rain: coaches, berths, and almost nobody aboard. The system still holds the whole rake in its grid: 8 coaches, 72 berths each, $8 \\times 72 = 576$ cells. It is the same grid chapter 2 poured as a dense two-dimensional array and walked with its address arithmetic. Now the off-season census: the entire rake holds 26 bookings. Five hundred seventy-six cells; twenty-six of them carrying a passenger. The index is better than 95 percent vacancy — 26 bookings in 576 cells is about 4.5 percent density. And that is the classic pair’s second half arriving on the same platform: sparse in the index, this time with a reservation ledger to prove it.',
   },
 
   {
     kind: 'para',
-    text: 'Price the two storages. *Dense storage* is the 2-D array: all 576 cells are paid for, every berth a cell whether booked or empty, and chapter 2’s row-major arithmetic reaches any cell in one stride — $O(1)$ access, the array’s standing sale. *Sparse storage* refuses to pay for vacancy: a list of booking records, one node per booking actually made. Each node is a triple — (coach, berth, PNR) — the coach and the berth naming where the booking lives, the PNR — the Passenger Name Record reference, the booking’s identity since chapter 1 — naming who. Twenty-six bookings at 3 cells each: $26 \\times 3 = 78$ cells. Against the dense grid’s 576, the sparse list saves $576 - 78 = 498$ cells — the census’s headline number, and the reason the sparse matrix is an application of the linked list at all.',
+    text: 'Price the two storages. **Dense storage** is the 2-D array. All 576 cells are paid for. Every berth is a cell, whether booked or empty. Chapter 2’s row-major arithmetic reaches any cell in one stride — $O(1)$ access, the array’s standing sale. **Sparse storage** refuses to pay for vacancy. It keeps a list of booking records, one node per booking actually made. Each node is a **triple** — (coach, berth, PNR). The coach and the berth name where the booking lives. The PNR — the Passenger Name Record reference, the booking’s identity since chapter 1 — names who. Three little labels, one booking. Twenty-six bookings at 3 cells each: $26 \\times 3 = 78$ cells. Against the dense grid’s 576, the sparse list saves $576 - 78 = 498$ cells. That is the census’s headline number. It is the reason the sparse matrix is an application of the linked list at all.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'dense storage', def: 'A two-dimensional array holding every cell — booked or empty; 576 cells for the valley grid, any cell reached by one computed stride.' },
-      { term: 'sparse matrix', def: 'A matrix whose entries are mostly zero — stored as a list of records holding only the nonzero entries; the off-season grid is the valley’s witness.' },
-      { term: 'triple', def: 'The sparse record — (coach, berth, PNR): where the booking lives and who holds it; 3 cells each in the census.' },
+      { term: 'dense storage', def: 'A two-dimensional array holding every cell — booked or empty; 576 cells for the valley grid, any cell reached by one computed stride. Every berth is paid for, filled or not.' },
+      { term: 'sparse matrix', def: 'A matrix whose entries are mostly zero — stored as a list of records holding only the nonzero entries; the off-season grid is the valley’s witness. Mostly zeros, so only the real entries need storing.' },
+      { term: 'triple', def: 'The sparse record — (coach, berth, PNR): where the booking lives and who holds it; 3 cells each in the census. Three little labels: which coach, which berth, whose ticket.' },
       { term: 'PNR', def: 'The Passenger Name Record reference — the booking’s identity, the third field of the valley’s triple.' },
-      { term: 'density', def: 'The fraction of cells carrying data — 26 bookings in 576 cells is about 4.5 percent for the off-season grid.' },
-      { term: 'break-even line', def: 'The entry count at which sparse storage’s bill ties the dense grid’s — 192 bookings for the 576-cell grid, one third of the cells.' },
+      { term: 'density', def: 'The fraction of cells carrying data — 26 bookings in 576 cells is about 4.5 percent for the off-season grid. How full the index is.' },
+      { term: 'break-even line', def: 'The entry count at which sparse storage’s bill ties the dense grid’s — 192 bookings for the 576-cell grid, one third of the cells. Cross it, and the full grid becomes the cheaper store.' },
       { term: 'cross-walk', def: 'The product walk’s pairing of every term of A with every term of B — 3 × 3 = 9 term-products for the fare rules.' },
     ],
   },
@@ -530,11 +530,11 @@ export const blocks33b: Block[] = [
     kind: 'example',
     title: 'Illustration 2. Walk the sparse census',
     steps: [
-      'Take the grid exactly as poured: $8 \\times 72 = 576$ cells, one cell per berth — and take the season’s ledger: 26 bookings, scattered across the rake.',
-      'So, the dense bill is fixed before the season even opens: the 2-D array pays 576 cells, and the 550 empty berths cost exactly what the 26 booked ones cost — vacancy is billed like cargo.',
-      'Now, the sparse bill: each booking becomes one triple (coach, berth, PNR) — 3 cells of record — so the whole season costs $26 \\times 3 = 78$ cells, and no cell is paid for a berth nobody booked.',
-      'Check the saving and the density together: $576 - 78 = 498$ cells saved, at a density of $26/576 \\approx 4.5$ percent of the cells carrying data.',
-      'Hence the census verdict: at 4.5 percent density the sparse list pays 78 against the grid’s 576 — the second witness of the classic pair priced, and the discount is enormous precisely because the vacancy is.',
+      'Take the grid exactly as poured: $8 \\times 72 = 576$ cells, one cell per berth. And take the season’s ledger: 26 bookings, scattered across the rake.',
+      'So, the dense bill is fixed before the season even opens. The 2-D array pays 576 cells. The 550 empty berths cost exactly what the 26 booked ones cost — vacancy is billed like cargo.',
+      'Now, the sparse bill. Each booking becomes one triple (coach, berth, PNR) — 3 cells of record. So the whole season costs $26 \\times 3 = 78$ cells, and no cell is paid for a berth nobody booked.',
+      'Check the saving and the density together. $576 - 78 = 498$ cells saved, at a density of $26/576 \\approx 4.5$ percent of the cells carrying data.',
+      'Hence the census verdict: at 4.5 percent density the sparse list pays 78 against the grid’s 576. The second witness of the classic pair is priced, and the discount is enormous precisely because the vacancy is.',
     ],
     answer: 'Dense 576 cells; sparse 26 × 3 = 78 cells; the saving 576 − 78 = 498, at 4.5 percent density.',
   },
@@ -558,7 +558,7 @@ export const blocks33b: Block[] = [
 
   {
     kind: 'para',
-    text: 'What the triple buys, and what it charges. The dense grid answers “who holds berth 37 of coach C4?” in one stride — the address arithmetic of chapter 2, $O(1)$, the array’s sale, and no list can match it. The triple list answers the reverse question better: “which berths does this PNR hold?” is one walk down the booking list, meeting every matching record on the way, whereas the grid would sweep all 576 cells hunting the name. The seasonal question — “how many bookings this week?” — is the stored list’s length, one number the grid cannot quote without a full census of its own cells. Each structure answers its own questions cheaply; the census’s job is to know which questions the season will actually ask.',
+    text: 'What does the triple buy, and what does it charge? The dense grid answers “who holds berth 37 of coach C4?” in one stride. That is the address arithmetic of chapter 2, $O(1)$ — the array’s sale, and no list can match it. The triple list answers the reverse question better. “Which berths does this PNR hold?” is one walk down the booking list, meeting every matching record on the way. The grid would sweep all 576 cells hunting the name. And the seasonal question — “how many bookings this week?” — is the stored list’s length. One number, ready at once. The grid cannot quote it without a full census of its own cells. Each structure answers its own questions cheaply. The census’s job is to know which questions the season will actually ask.',
   },
 
   {
@@ -569,22 +569,22 @@ export const blocks33b: Block[] = [
       {
         label: 'The sparse bill',
         formula: '3t \\;\\text{cells for } t \\;\\text{bookings}',
-        explanation: 'Each booking pays one triple — 3 cells — so $t$ bookings pay $3t$ cells: a bill that grows with the season, one cell of it per field.',
+        explanation: 'Each booking pays one triple — 3 cells. So $t$ bookings pay $3t$ cells. The bill grows with the season, one cell of it per field.',
       },
       {
         label: 'The dense bill',
         formula: '576 \\;\\text{cells, always}',
-        explanation: 'The grid’s price is fixed at $8 \\times 72 = 576$ whether the season is empty or sold out — the array’s standing honesty, capacity paid in advance.',
+        explanation: 'The grid’s price is fixed at $8 \\times 72 = 576$, whether the season is empty or sold out. That is the array’s standing honesty: capacity paid in advance.',
       },
       {
         label: 'The tie',
         formula: '3t = 576',
-        explanation: 'The sparse list is cheaper while $3t < 576$; the two bills tie exactly when $3t = 576$, and every booking beyond the tie makes the grid the cheaper store.',
+        explanation: 'The sparse list is cheaper while $3t < 576$. The two bills tie exactly when $3t = 576$. Every booking beyond the tie makes the grid the cheaper store.',
       },
       {
         label: 'The line',
         formula: 't = 576/3 = 192',
-        explanation: 'One third of the cells: at 192 bookings the triples pay 576 cells and the discount is gone — the census’s one-third line, named honestly.',
+        explanation: 'One third of the cells. At 192 bookings the triples pay 576 cells and the discount is gone — the census’s one-third line, named honestly.',
       },
     ],
     result: 'The break-even sits at 192 bookings — one third of the 576 cells; the off-season’s 26 sits at about 4.5 percent, far under the line.',
@@ -594,19 +594,19 @@ export const blocks33b: Block[] = [
     kind: 'callout',
     tone: 'theorem',
     title: 'The density law',
-    text: 'Sparse storage wins while the entries stay under one third of the cells. The law is not folklore — it is the triple’s own price: each entry costs 3 cells, so $t$ entries cost $3t$, and the dense array’s $r \\times c$ cells are tied when $t = rc/3$. For the valley grid, $576/3 = 192$. At 26 bookings the season runs at about 4.5 percent density — deep in the sparse list’s country. The fine print, named honestly: the census prices the three data fields; the coupling of a linked sparse list rides besides, one cell more per record, which pulls the real tie slightly earlier than the printed line. An array-of-triples storage pays no coupling at all — the census’s numbers price the records either way.',
+    text: 'Sparse storage wins while the entries stay under one third of the cells. The law is not folklore — it is the triple’s own price. Each entry costs 3 cells, so $t$ entries cost $3t$, and the dense array’s $r \\times c$ cells are tied when $t = rc/3$. For the valley grid, $576/3 = 192$. At 26 bookings the season runs at about 4.5 percent density — deep in the sparse list’s country. Now the fine print, named honestly. The census prices the three data fields. The coupling of a linked sparse list rides besides, one cell more per record, which pulls the real tie slightly earlier than the printed line. An array-of-triples storage pays no coupling at all. The census’s numbers price the records either way.',
   },
 
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The one-third trap',
-    text: 'Two misreadings of the break-even line are standing examination fodder. The first reads the line at one half — the instinct that two structures should tie halfway — but the tie comes from the record’s price: 3 cells per entry, not 2, so the line is $576/3 = 192$, not 288. The second reads the line at the full grid — 576 — as though sparse storage only lost when every cell filled; by then the triples would pay $3 \\times 576 = 1{,}728$ cells, three times the grid’s own price. Read the law from the record’s width, always: an entry costs as many cells as its record has fields, and the tie is the cell count divided by that width.',
+    text: 'Two misreadings of the break-even line are standing examination fodder. The first reads the line at one half. That is the instinct that two structures should tie halfway. But the tie comes from the record’s price: 3 cells per entry, not 2. So the line is $576/3 = 192$, not 288. The second reads the line at the full grid — 576 — as though sparse storage only lost when every cell filled. By then the triples would pay $3 \\times 576 = 1{,}728$ cells, three times the grid’s own price. Read the law from the record’s width, always. An entry costs as many cells as its record has fields, and the tie is the cell count divided by that width.',
   },
 
   {
     kind: 'para',
-    text: 'The sparse list is not a new machine — that is the census’s quiet point. The booking node is the term node with different cargo: data fields (coach, berth, PNR) instead of (coefficient, exponent), and the same single coupling. Sorted by coach and then berth, the booking list is again a sorted list, and the chapter’s whole craft carries over untouched — the insert-in-order walk for a new booking, the merge for two seasons’ ledgers, the two-pointer deletion for a cancellation, the header node keeping the head uniform. The fare rules and the reservation grid share the census’s one law: store what exists, walk to find it, and never pay for what is absent. The applications were never appendices to the linked list; they are its reason.',
+    text: 'The sparse list is not a new machine — that is the census’s quiet point. The booking node is the term node with different cargo. Its data fields are (coach, berth, PNR) instead of (coefficient, exponent). The single coupling is the same. Sorted by coach and then berth, the booking list is again a sorted list. So the chapter’s whole craft carries over untouched. The insert-in-order walk for a new booking. The merge for two seasons’ ledgers. The two-pointer deletion for a cancellation. The header node keeping the head uniform. The fare rules and the reservation grid share the census’s one law: store what exists, walk to find it, and never pay for what is absent. The applications were never appendices to the linked list. They are its reason.',
   },
 ]
 
@@ -779,17 +779,17 @@ export const blocks33c: Block[] = [
 
   {
     kind: 'para',
-    text: 'Winter cuts the valley’s schedule to the bone, and the timetable board shows it. The winter matrix is 7 days by 6 departure slots — $7 \\times 6 = 42$ cells — and the season’s plate holds 9 services: nine lit cells scattered across the week, thirty-three of the cells empty. Price the two storages exactly as the grid was priced. The dense matrix pays all 42 cells. The sparse list pays one (day, slot, service number) triple per service — $9 \\times 3 = 27$ cells — and the saving is $42 - 27 = 15$ cells. The sparse list still wins, but the margin has thinned dramatically: 15 cells saved against the reservation grid’s 498, because the winter density is that much higher.',
+    text: 'Winter cuts the valley’s schedule to the bone, and the timetable board shows it. The winter matrix is 7 days by 6 departure slots — $7 \\times 6 = 42$ cells. The season’s plate holds 9 services: nine lit cells scattered across the week, thirty-three of the cells empty. Price the two storages exactly as the grid was priced. The dense matrix pays all 42 cells. The sparse list pays one (day, slot, service number) triple per service — $9 \\times 3 = 27$ cells. So the saving is $42 - 27 = 15$ cells. The sparse list still wins. But the margin has thinned dramatically: 15 cells saved, against the reservation grid’s 498, because the winter density is that much higher.',
   },
 
   {
     kind: 'para',
-    text: 'Check the winter board against the density law before trusting that win. The one-third line for this matrix sits at $42/3 = 14$ services, and the winter’s 9 sits under it — roughly 21 percent of the cells filled, against the line’s third. The law holds: under the line the triples win, over it the matrix wins. But notice how much of the win the law has eaten. The off-season grid’s discount ran 498 cells deep; the winter board’s runs 15. Between the two witnesses lies the whole career of the sparse-storage decision — the same two structures, priced again and again as the data’s density moves. The census’s lesson is not “sparse lists win”; it is “sparse lists win while the index stays vacant, and the win drains cell by cell as the index fills.”',
+    text: 'Check the winter board against the density law before trusting that win. The one-third line for this matrix sits at $42/3 = 14$ services, and the winter’s 9 sits under it. Roughly 21 percent of the cells are filled, against the line’s third. The law holds: under the line the triples win; over it the matrix wins. But notice how much of the win the law has eaten. The off-season grid’s discount ran 498 cells deep. The winter board’s runs 15. Between the two witnesses lies the whole career of the sparse-storage decision — the same two structures, priced again and again as the data’s density moves. The census’s lesson is not “sparse lists win.” It is: sparse lists win while the index stays vacant, and the win drains cell by cell as the index fills.',
   },
 
   {
     kind: 'para',
-    text: 'The timetable also opens the census’s last arithmetic question: what does the sparse principle do to the fare rules themselves? The winter plate stores a triple only where a service exists — no cell is paid for the empty slots. The same discipline, applied to a coefficient list, drops the zero terms. A term with coefficient 0 contributes nothing to any sum, any pile, or any value the polynomial ever takes, so the stored list may simply refuse it a node. The *zero-term census* for the fare rules: $B(x) = 2 + 0x + 5x^2$, stored sparsely, is two nodes — the coefficient census $[2, 5]$ at the exponents 0 and 2 — and the polynomial means exactly what it meant before. A’s list is untouched: $[4, 3, 1]$ has no zero to drop.',
+    text: 'The timetable also opens the census’s last arithmetic question. What does the sparse principle do to the fare rules themselves? The winter plate stores a triple only where a service exists. No cell is paid for the empty slots. The same discipline, applied to a coefficient list, drops the zero terms. A term with coefficient 0 contributes nothing — to any sum, any pile, or any value the polynomial ever takes. So the stored list may simply refuse it a node. The **zero-term census** for the fare rules: $B(x) = 2 + 0x + 5x^2$, stored sparsely, is two nodes. The coefficient census is $[2, 5]$, at the exponents 0 and 2. And the polynomial means exactly what it meant before. A’s list is untouched: $[4, 3, 1]$ has no zero to drop.',
   },
 
   {
@@ -808,18 +808,18 @@ export const blocks33c: Block[] = [
 
   {
     kind: 'para',
-    text: 'Follow the stored B through the sum walk and check that nothing breaks. The cursors open at the exponents 0 and 0: $4 + 2 = 6$, as before. At the exponent 1, currA stands on $(3, x^1)$ — and currB stands on $(5, x^2)$, because B’s stored list has no $x^1$ node at all. The unequal-exponent branch fires: A’s smaller term emits alone and advances A only, and the sum’s x-node carries 3, born of A’s coefficient by itself. Then the tails meet: $1 + 5 = 6$. The merged list still reads $6 + 3x + 6x^2$ — the same sum, from one node fewer of storage. The zero never rode because there was nothing to ride: this is the design census in a single walk, both storages honest, the answers identical.',
+    text: 'Follow the stored B through the sum walk and check that nothing breaks. The cursors open at the exponents 0 and 0: $4 + 2 = 6$, as before. At the exponent 1, currA stands on $(3, x^1)$ — and currB stands on $(5, x^2)$, because B’s stored list has no $x^1$ node at all. The unequal-exponent branch fires. A’s smaller term emits alone and advances A only. The sum’s x-node carries 3, born of A’s coefficient by itself. Then the tails meet: $1 + 5 = 6$. The merged list still reads $6 + 3x + 6x^2$ — the same sum, from one node fewer of storage. The zero never rode because there was nothing to ride. This is the design census in a single walk: both storages honest, the answers identical.',
   },
 
   {
     kind: 'para',
-    text: 'The stored product walks the same way, and its census is worth writing out. With B stored as $[2, 5]$, the cross-walk pairs A’s 3 nodes with B’s 2: $3 \\times 2 = 6$ term-products, not 9 — B’s zero column never meets anyone, so its three zero-landings never happen. The piles are unchanged: the exponent 2 still collects $20 + 2 = 22$, because the pairings that exist are the pairings that count, and the product still lands $8 + 6x + 22x^2 + 15x^3 + 5x^4$. Dropping zeros is free arithmetic and cheaper storage at once. The only price is that inserts must walk — a term’s exponent no longer implies its position, the way an array index did — and that price is the chapter’s oldest trade.',
+    text: 'The stored product walks the same way, and its census is worth writing out. With B stored as $[2, 5]$, the cross-walk pairs A’s 3 nodes with B’s 2. That is $3 \\times 2 = 6$ term-products, not 9 — B’s zero column never meets anyone, so its three zero-landings never happen. The piles are unchanged. The exponent 2 still collects $20 + 2 = 22$, because the pairings that exist are the pairings that count. And the product still lands $8 + 6x + 22x^2 + 15x^3 + 5x^4$. Dropping zeros is free arithmetic and cheaper storage at once. The only price is that inserts must walk — a term’s exponent no longer implies its position, the way an array index did. And that price is the chapter’s oldest trade. Nothing broke, and the pairing bill got smaller.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'zero-term census', def: 'The stored-list discipline of dropping zero-coefficient terms — B’s full list [2, 0, 5] stores as the 2-node list [2, 5], and the polynomial means the same thing.' },
+      { term: 'zero-term census', def: 'The stored-list discipline of dropping zero-coefficient terms — B’s full list [2, 0, 5] stores as the 2-node list [2, 5], and the polynomial means the same thing. A zero adds nothing, so it may ride no node at all.' },
       { term: 'insert-in-order', def: 'The stored list’s insert: a new term walks from the head until its exponent’s place is found, then splices — the sorted insert, the merge’s quieter sibling.' },
       { term: 'exponent as index', def: 'The array list’s law — cell $k$ holds the coefficient of $x^k$, so every read is a computed stride, $O(1)$.' },
     ],
@@ -829,7 +829,7 @@ export const blocks33c: Block[] = [
 
   {
     kind: 'para',
-    text: 'The census closes where chapter 2 opened: the cost table, now with both columns standing and algebra seated at the counter. The array list sells the computed stride — exponent as index, the coefficient of $x^k$ read at cell $k$ in $O(1)$ — and charges the ripple for every structural change. The linked coefficient list sells the splice — a term inserted at its exponent’s place by two re-couplings, $O(1)$ at a known node — and charges the walk for every read. Between the fare desk’s own requests the verdict splits cleanly: a desk that reads coefficients by exponent wants the array; a desk that composes rules — summing, multiplying, receiving new terms in sorted order — wants the list. Neither column wins. The job chooses.',
+    text: 'The census closes where chapter 2 opened: the cost table, now with both columns standing and algebra seated at the counter. The array list sells the computed stride — exponent as index, the coefficient of $x^k$ read at cell $k$ in $O(1)$. It charges the ripple for every structural change. The linked coefficient list sells the splice — a term inserted at its exponent’s place by two re-couplings, $O(1)$ at a known node. It charges the walk for every read. Between the fare desk’s own requests the verdict splits cleanly. A desk that reads coefficients by exponent wants the array. A desk that composes rules — summing, multiplying, receiving new terms in sorted order — wants the list. Neither column wins. The job chooses. Really.',
   },
 
   {
@@ -850,31 +850,31 @@ export const blocks33c: Block[] = [
     kind: 'formula',
     name: 'The exponent-as-index law',
     latex: '\\mathrm{coef}(x^k) = a[k]',
-    note: 'The array list’s read: the coefficient of $x^k$ rides in cell $k$ — chapter 2’s berth arithmetic applied to algebra, one stride, $O(1)$.',
+    note: 'The array list’s read: the coefficient of $x^k$ rides in cell $k$ — chapter 2’s berth arithmetic applied to algebra, one stride, $O(1)$. No walking, no hunting: the exponent itself is the address.',
   },
 
   {
     kind: 'para',
-    text: 'The GATE lens. Under the CSE Section 4 line — Programming and Data Structures — two families of multiple-choice question stand on exactly this census’s ground. The polynomial-addition walk asks for the after-state of a merge: which nodes the merged list holds, what a zero coefficient does at a meeting, which term crosses alone when one stored list has no partner exponent. The sparse-cell count asks for the census itself: given an $r \\times c$ grid holding $t$ nonzero entries, the dense bill is $rc$, the sparse bill is $3t$, and the break-even sits at $rc/3$ — the numbers change from paper to paper, the law never does. Both families reward the one habit this chapter has drilled into the reader: walk it, count it, and price it — never recite a structure’s reputation.',
+    text: 'The GATE lens. Under the CSE Section 4 line — Programming and Data Structures — two families of multiple-choice question stand on exactly this census’s ground. The polynomial-addition walk asks for the after-state of a merge. Which nodes does the merged list hold? What does a zero coefficient do at a meeting? Which term crosses alone when one stored list has no partner exponent? The sparse-cell count asks for the census itself. Given an $r \\times c$ grid holding $t$ nonzero entries: the dense bill is $rc$, the sparse bill is $3t$, and the break-even sits at $rc/3$. The numbers change from paper to paper. The law never does. Both families reward the one habit this chapter has drilled into the reader: walk it, count it, and price it — never recite a structure’s reputation.',
   },
 
   {
     kind: 'callout',
     tone: 'exam',
     title: 'Examination style — the two standing families',
-    text: 'Family one, the merge trace: given the coefficient lists [4, 3, 1] and [2, 0, 5] in ascending powers, the merged x-node is asked for — it carries 3 + 0 = 3, the zero riding; a stored-B variant drops the zero first, and A’s 3 crosses alone — the answer is 3 either way, and knowing which design you are walking is the point. Family two, the census count: given the 576-cell grid and its 26 bookings, the bills are 576 against 26 × 3 = 78, and the tie sits at 576/3 = 192 — change the grid and the numbers, never the law: entries times three against cells, the line at a third.',
+    text: 'Family one, the merge trace. Given the coefficient lists [4, 3, 1] and [2, 0, 5] in ascending powers, the merged x-node is asked for. It carries 3 + 0 = 3, the zero riding. A stored-B variant drops the zero first, and A’s 3 crosses alone — the answer is 3 either way, and knowing which design you are walking is the point. Family two, the census count. Given the 576-cell grid and its 26 bookings, the bills are 576 against 26 × 3 = 78, and the tie sits at 576/3 = 192. Change the grid and the numbers, never the law: entries times three against cells, the line at a third.',
   },
 
   {
     kind: 'para',
-    text: 'And so the census closes, and with it the chapter’s third station. Lesson 3.1 gave the coupling; lesson 3.2 gave the craft; this lesson gave the work — algebra on the coefficient lists, bookings on the triple list, the same machine earning its keep in two uniforms. The concept map reads: the coupling (the node and its next) → the craft (the header, the two-pointer walk, the reversal) → the census (the polynomials, the sparse grid) — three stations, three named edges. The next lesson is the unit review, which re-runs every witness on one plate. Beyond it waits chapter 4’s doorstep: the stacks and queues — the plate dispenser and the tea-stall line — returning to be implemented on both structures, the array ring and the linked couplings, the two columns of the cost table finally working the same shift.',
+    text: 'And so the census closes, and with it the chapter’s third station. Lesson 3.1 gave the coupling. Lesson 3.2 gave the craft. This lesson gave the work: algebra on the coefficient lists, bookings on the triple list — the same machine earning its keep in two uniforms. The concept map reads: the coupling (the node and its next) → the craft (the header, the two-pointer walk, the reversal) → the census (the polynomials, the sparse grid). Three stations, three named edges. The next lesson is the unit review, which re-runs every witness on one plate. Beyond it waits chapter 4’s doorstep: the stacks and queues — the plate dispenser and the tea-stall line. They return to be implemented on both structures, the array ring and the linked couplings. The two columns of the cost table finally work the same shift.',
   },
 
   {
     kind: 'callout',
     tone: 'insight',
     title: 'Sparseness is the sale; the walk is the price',
-    text: 'That sentence is the whole census, and it is the same sentence chapter 2 wrote about the array with its terms reversed — there the stride was the sale and the ripple the price. No structure wins; every structure signs. The applications made the trade visible because their data is mostly vacancy: exponents that do not exist, berths that no one booked, timetable slots that no service fills. When your data looks like that — when the index is sparse — reach for the list, pay the walk, and bank the discount. When your data is dense, or your questions are computed reads, keep the array and its arithmetic. The census is a habit, not a verdict.',
+    text: 'That sentence is the whole census, and it is the same sentence chapter 2 wrote about the array with its terms reversed. There the stride was the sale and the ripple the price. No structure wins; every structure signs. The applications made the trade visible because their data is mostly vacancy. Exponents that do not exist. Berths that no one booked. Timetable slots that no service fills. When your data looks like that — when the index is sparse — reach for the list, pay the walk, and bank the discount. When your data is dense, or your questions are computed reads, keep the array and its arithmetic. The census is a habit, not a verdict.',
   },
 
   {
@@ -882,7 +882,7 @@ export const blocks33c: Block[] = [
     title: 'Check yourself',
     items: [
       {
-        q: 'The fare desk runs the sum walk on A(x) = 4 + 3x + x² and B(x) = 2 + 0x + 5x², both stored as linked coefficient lists in ascending powers. What does the merged list emit at the x² exponent?',
+        q: 'The fare desk runs the sum walk on A(x) = 4 + 3x + x² and B(x) = 2 + 0x + 5x². Both rules are stored as linked coefficient lists in ascending powers. What does the merged list emit at the x² exponent?',
         options: [
           '5 — B’s x² coefficient passes through unchanged, because A’s list has already ended by then',
           '1 — A’s x² coefficient stands alone, because the merge never reaches B’s x² node',
@@ -892,7 +892,7 @@ export const blocks33c: Block[] = [
         ],
         answer: 2,
         explain:
-          'The merge walks both lists once in lockstep, and at the exponent 2 the two cursors meet A’s 1 and B’s 5 — equal exponents add, $1 + 5 = 6$, and the merged list’s tail node carries 6, so the sum reads $6 + 3x + 6x^2$. Option 0 describes a splice, not a sum: B’s x² node is met and added, never passed through alone. Option 1 reverses the failure — A’s list has not ended, and the merge reaches both x² nodes; no term is left unmet. Option 3 quotes the product walk’s x² pile, 20 + 2 = 22 — that is the cross-census’s arithmetic, not the merge’s. Option 4 invents a cancellation law: equal exponents add their coefficients; only equal-and-opposite coefficients would cancel, and $1 + 5 = 6$.',
+          'The merge walks both lists once, in lockstep. At the exponent 2 the two cursors meet A’s 1 and B’s 5. Equal exponents add: $1 + 5 = 6$. The merged list’s tail node carries 6, so the sum reads $6 + 3x + 6x^2$. Option 0 describes a splice, not a sum: B’s x² node is met and added, never passed through alone. Option 1 reverses the failure — A’s list has not ended, and the merge reaches both x² nodes; no term is left unmet. Option 3 quotes the product walk’s x² pile, 20 + 2 = 22 — that is the cross-census’s arithmetic, not the merge’s. Option 4 invents a cancellation law: equal exponents add their coefficients. Only equal-and-opposite coefficients would cancel, and $1 + 5 = 6$.',
       },
       {
         q: 'At the x¹ exponent, the sum walk meets A’s coefficient 3 and B’s coefficient 0. What does the merged list emit, and what happens to B’s zero node?',
@@ -905,7 +905,7 @@ export const blocks33c: Block[] = [
         ],
         answer: 0,
         explain:
-          'The merge adds whatever it meets: $3 + 0 = 3$, so the sum’s x-node carries 3, the zero contributing nothing while its node is still visited — no node is skipped unless the stored list itself omits zeros, a design choice the census names the zero-term census. Option 1 confuses the two designs: even a zero-dropping stored list still yields a 3x node here (A’s 3 emits alone through the unequal-exponent branch), so the sum never jumps from the constant to the x² term. Option 2 reverses the addition — the merged coefficient is $3 + 0 = 3$, not 0. Option 3 invents a termination rule: zeros never halt a merge; the walk ends only when both cursors reach null. Option 4 misreads the walk — equal exponents add into one node; concatenation is what the product walk refuses, not what the merge does.',
+          'The merge adds whatever it meets: $3 + 0 = 3$. So the sum’s x-node carries 3. The zero contributes nothing, while its node is still visited. No node is skipped unless the stored list itself omits zeros — a design choice the census names the zero-term census. Option 1 confuses the two designs: even a zero-dropping stored list still yields a 3x node here (A’s 3 emits alone through the unequal-exponent branch), so the sum never jumps from the constant to the x² term. Option 2 reverses the addition — the merged coefficient is $3 + 0 = 3$, not 0. Option 3 invents a termination rule: zeros never halt a merge; the walk ends only when both cursors reach null. Option 4 misreads the walk — equal exponents add into one node; concatenation is what the product walk refuses, not what the merge does.',
       },
       {
         q: 'The off-season reservation grid covers 8 coaches × 72 berths = 576 cells and holds 26 bookings. What does the sparse (coach, berth, PNR) triple list pay, and how many cells does it save against the dense grid?',
@@ -918,7 +918,7 @@ export const blocks33c: Block[] = [
         ],
         answer: 4,
         explain:
-          'Each booking is a record of three fields — coach, berth, PNR — so 26 bookings pay $26 \\times 3 = 78$ cells against the dense array’s fixed 576, saving $576 - 78 = 498$: the census’s headline. Option 0 drops the PNR, but a booking without its identity cannot be looked up — the third field is the record’s whole point, and the census prices all three. Option 1 imagines one cell per booking — a single cell cannot hold a three-field record, and the census counts fields, not bookings. Option 2 invents a six-cell PNR no pinned ledger prices; the record is a triple, three cells, not six. Option 3 recites the dense array’s own bill — the grid is indeed paid whether or not it is filled, which is precisely the charge the sparse list exists to refuse.',
+          'Each booking is a record of three fields — coach, berth, PNR. So 26 bookings pay $26 \\times 3 = 78$ cells, against the dense array’s fixed 576. The saving is $576 - 78 = 498$ — the census’s headline. Option 0 drops the PNR, but a booking without its identity cannot be looked up. The third field is the record’s whole point, and the census prices all three. Option 1 imagines one cell per booking — a single cell cannot hold a three-field record, and the census counts fields, not bookings. Option 2 invents a six-cell PNR no pinned ledger prices; the record is a triple, three cells, not six. Option 3 recites the dense array’s own bill — the grid is indeed paid whether or not it is filled, which is precisely the charge the sparse list exists to refuse.',
       },
       {
         q: 'The density law for the 576-cell grid: at how many bookings does the sparse triple list stop being the cheaper storage?',
@@ -931,7 +931,7 @@ export const blocks33c: Block[] = [
         ],
         answer: 1,
         explain:
-          'Each entry pays 3 cells — its triple — so $t$ bookings pay $3t$ against the dense grid’s fixed 576; the tie is $3t = 576$, that is $t = 576/3 = 192$, one third of the cells. The off-season’s 26 bookings sit at about 4.5 percent, far under the line. Option 0 mistakes the observed census for the break-even — 26 is where the valley happens to run, not where the bills tie. Option 2 follows the halfway instinct, which silently prices an entry at 2 cells; a triple is 3. Option 3 waits for a full grid — by then the triples would pay $3 \\times 576 = 1{,}728$ cells, three times the grid’s price, so the loss arrives long before the last cell fills. Option 4 mixes units: 78 is the sparse price in cells at 26 bookings, not a count of bookings — the census’s standing trap.',
+          'Each entry pays 3 cells — its triple. So $t$ bookings pay $3t$, against the dense grid’s fixed 576. The tie is $3t = 576$: that is $t = 576/3 = 192$, one third of the cells. The off-season’s 26 bookings sit at about 4.5 percent, far under the line. Option 0 mistakes the observed census for the break-even — 26 is where the valley happens to run, not where the bills tie. Option 2 follows the halfway instinct, which silently prices an entry at 2 cells; a triple is 3. Option 3 waits for a full grid — by then the triples would pay $3 \\times 576 = 1{,}728$ cells, three times the grid’s price, so the loss arrives long before the last cell fills. Option 4 mixes units: 78 is the sparse price in cells at 26 bookings, not a count of bookings — the census’s standing trap.',
       },
       {
         q: 'The fare desk wants a store where the request “give me the coefficient of x²” is answered without walking. Which representation wins, and at what price elsewhere?',
@@ -944,7 +944,7 @@ export const blocks33c: Block[] = [
         ],
         answer: 0,
         explain:
-          'On the array list the exponent is the index: cell $k$ holds the coefficient of $x^k$, so the read is one computed stride — chapter 2’s berth arithmetic applied to algebra, $O(1)$. The price elsewhere is structural: inserting a term at its exponent’s place ripples every cell behind the index, $O(n)$. Option 1 names the linked list’s sale falsely — no coupling hop is computed; the walk steps node by node from the head, $O(n)$ in the worst case, and even binary search cannot ride a linked list (lesson 3.1’s honesty: there is no mid to jump to). Option 2 misplaces the cargo — ascending powers put the low exponents first, so x² rides at the tail, not the head. Option 3 invents an expiry: the computed read is $O(1)$ for any declared capacity; the degree only sets how many cells the slab pays for. Option 4 denies the array’s one gift — the array never searches, and that is exactly what the stride replaces.',
+          'On the array list the exponent is the index: cell $k$ holds the coefficient of $x^k$. So the read is one computed stride — chapter 2’s berth arithmetic applied to algebra, $O(1)$. The price elsewhere is structural: inserting a term at its exponent’s place ripples every cell behind the index, $O(n)$. Option 1 names the linked list’s sale falsely — no coupling hop is computed; the walk steps node by node from the head, $O(n)$ in the worst case. Even binary search cannot ride a linked list (lesson 3.1’s honesty: there is no mid to jump to). Option 2 misplaces the cargo — ascending powers put the low exponents first, so x² rides at the tail, not the head. Option 3 invents an expiry: the computed read is $O(1)$ for any declared capacity; the degree only sets how many cells the slab pays for. Option 4 denies the array’s one gift — the array never searches, and that is exactly what the stride replaces.',
       },
     ],
   },
@@ -957,9 +957,9 @@ export const blocks33c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'Walk the sum. Add A(x) = 4 + 3x + x² and B(x) = 2 + 0x + 5x² term by term, showing the merged coefficient at each exponent, and write the sum in ascending powers.',
+            q: 'Walk the sum. Add A(x) = 4 + 3x + x² and B(x) = 2 + 0x + 5x² term by term. Show the merged coefficient at each exponent, and write the sum in ascending powers.',
             solution: [
-              'Take both lists at their heads, in ascending powers: A’s nodes carry 4, 3 and 1 at the exponents 0, 1 and 2; B’s carry 2, 0 and 5 at the same three exponents.',
+              'Take both lists at their heads, in ascending powers. A’s nodes carry 4, 3 and 1 at the exponents 0, 1 and 2; B’s carry 2, 0 and 5 at the same three exponents.',
               'So, at the exponent 0 the cursors meet 4 and 2 — equal exponents add — and the merged node carries $4 + 2 = 6$.',
               'Now, at the exponent 1 they meet 3 and 0 — the zero rides honestly — and the merged node carries $3 + 0 = 3$.',
               'Check the exponent 2: the tail nodes meet, $1 + 5 = 6$, and the merged list’s own tail is born.',
@@ -968,7 +968,7 @@ export const blocks33c: Block[] = [
             answer: 'A(x) + B(x) = 6 + 3x + 6x² — the merged coefficient list [6, 3, 6].',
           },
           {
-            q: 'The zero-term census. B(x) = 2 + 0x + 5x² is stored the sparse way — only the nonzero terms keep nodes. State the stored list’s coefficient census and node count, explain why dropping the 0x term changes nothing the polynomial means, and say what the sum walk of A and the stored B now does at the x¹ exponent.',
+            q: 'The zero-term census. B(x) = 2 + 0x + 5x² is stored the sparse way — only the nonzero terms keep nodes. State the stored list’s coefficient census and node count. Explain why dropping the 0x term changes nothing the polynomial means. Then say what the sum walk of A and the stored B now does at the x¹ exponent.',
             solution: [
               'Take the zero-term census first: the stored list keeps the nonzeros only — the coefficient census $[2, 5]$ — two nodes, at the exponents 0 and 2.',
               'So, the dropped $0x$ term contributes nothing: it adds nothing in any sum, multiplies into zero in any pile, and leaves every value the rule takes exactly where it was — $B(x)$ still means $2 + 5x^2$.',
