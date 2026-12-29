@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-29 11:10:51 (Asia/Kolkata)",
+  "generated": "2026-12-30 02:44:53 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -43927,8 +43927,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8580,
-                "readMins": 43,
+                "words": 9240,
+                "readMins": 46,
                 "concepts": [
                   "the charter census: the Sahyadri Trek Club — 5 members, 3 trails (Kalsubai 1,646 m, Harishchandragad 1,422 m, Rajgad 1,318 m), founded 2016, the club year 2026, 12 trips with the honest even mean 4 per trail",
                   "the compile-run walk: WelcomeStc.java → javac → WelcomeStc.class → java → the 40-char banner — 1 source, 1 class file, 1 output line",
@@ -43938,10 +43938,10 @@
                   "the contract’s two sides: the compiler promises only bytecode; the JVM promises to run any valid class file, the verifier checking it BEFORE the first instruction executes"
                 ],
                 "objectives": [
-                  "walk the banner’s compile-run pipeline and name every artifact it produces",
+                  "walk the banner’s compile–run pipeline and name every artifact it leaves behind",
                   "read the class file’s opening bytes and say what the magic number certifies",
-                  "tell javac and java apart by what each one does to the same file",
-                  "recite the five runtime services and name the OS theory behind each",
+                  "tell javac and java apart by what each one does with the same file",
+                  "recite the five runtime services and name the OS-book theory behind each",
                   "price write-once-run-anywhere on the three-machine census"
                 ],
                 "prerequisites": [],
@@ -43985,8 +43985,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8053,
-                "readMins": 40,
+                "words": 8313,
+                "readMins": 42,
                 "concepts": [
                   "every language is a ledger of bets: the 1995 Sun white paper’s 11 buzzwords (Simple, Object-Oriented, Distributed, Robust, Secure, Architecture-Neutral, Portable, Interpreted, High-Performance, Multithreaded, Dynamic) as the design-goal census",
                   "the removal ledger — 6 bets against C++: no pointer arithmetic, no operator overloading (the + on String the one sanctioned exception), no unsigned types, no goto, no header files, no manual memory management",
@@ -43996,11 +43996,11 @@
                   "the release ledger: Oak 1991 → Java 1995, the six-month cadence since 2018, the LTS line 8, 11, 17, 21, 25 — every third release, Java 25 (September 2025) the current LTS in the club year 2026"
                 ],
                 "objectives": [
-                  "recite the 11-buzzword census in the white paper’s order",
+                  "recite the 11-buzzword census in the white paper’s order, Simple first to Dynamic last",
                   "price each removal on its two-column ledger: the problem solved and the price charged",
-                  "walk the GC ledger and say what the collector reclaims and at what cost",
-                  "draw the diamond of state both ways and say why Java’s answer forbids it",
-                  "read the release timeline: the cadence, the LTS line, the current LTS"
+                  "walk the club’s 12-record GC ledger and say what the collector reclaims and at what cost",
+                  "draw the diamond of state both ways and say why Java’s one-superclass answer forbids it",
+                  "read the release timeline: the six-month cadence, the LTS line, the current LTS"
                 ],
                 "prerequisites": [
                   "jav-the-jvm-contract"
@@ -44044,8 +44044,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8969,
-                "readMins": 45,
+                "words": 9300,
+                "readMins": 47,
                 "concepts": [
                   "the smallest honest Java program: 1 class, 1 method, 1 statement — the 40-char banner on the screen",
                   "the main signature priced keyword by keyword: public (the JVM calls from outside), static (no object first), void (nothing returns), main (the agreed name), String[] args (the command line: args[0] is \"kalsubai\", args.length 1)",
@@ -44104,8 +44104,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8523,
-                "readMins": 43,
+                "words": 8777,
+                "readMins": 44,
                 "concepts": [
                   "the unit census: the contract (1 source → 1 class → 1 banner; 3 machines one banner; 0xCAFEBABE 4 bytes; 3 JIT tiers; 5 services), the bets (11 buzzwords, 6 removals + 3 additions), the first program (the signature priced, 6 tools, the honest diagnostics)",
                   "the concept map walked edge by edge (8 edges: javac, .class, the verifier, the class loader, the JIT, the GC, main, println) — the banner’s journey told as pipeline then as bets",
@@ -44114,11 +44114,11 @@
                   "the doorstep: chapter 2 The Fundamental Structures — types (the primitives/references two worlds), operators, selection and iteration, strings’ immutability, arrays incl. the AP-style 2D craft, and the algorithmic spine (searching, sorting, recursion)"
                 ],
                 "objectives": [
-                  "recite the unit census seat by seat with every pinned number",
-                  "walk the 8-edge concept map and name each edge’s promise and service",
-                  "solve the three exam question shapes cold (role, signature, diagnostic)",
-                  "state the two-column honesty for every design bet recited",
-                  "say what chapter 2 gives the club and why it starts with the two worlds"
+                  "recite the unit census seat by seat, with every pinned number still attached",
+                  "walk the 8-edge concept map and name each edge’s promise and its service",
+                  "solve the three exam question shapes cold — role, signature, diagnostic",
+                  "state the two-column honesty — problem solved, price charged — for every bet recited",
+                  "say what chapter 2 gives the club, and why it starts with the two worlds"
                 ],
                 "prerequisites": [
                   "jav-the-jvm-contract",
@@ -44157,7 +44157,7 @@
                 "termsDefined": 9
               }
             ],
-            "words": 34125
+            "words": 35630
           },
           {
             "number": 2,
@@ -44175,8 +44175,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9776,
-                "readMins": 49,
+                "words": 10197,
+                "readMins": 51,
                 "concepts": [
                   "the 8 primitive types with their widths (byte 8, short 16, int 32, long 64, float 32, double 64, char 16 Unicode, boolean) — the value world",
                   "int range −2,147,483,648 to 2,147,483,647 and the 32-bit wrap: max + 1 lands at the min; the cast law: (byte) 200 = −56, (int) 3.99 = 3",
@@ -44186,11 +44186,11 @@
                   "var since Java 10: local type inference — the type is still there, the compiler writes it"
                 ],
                 "objectives": [
-                  "recite the 8 primitive types with their widths",
+                  "recite the 8 primitive types and say how wide each one is",
                   "predict the wrap: what (byte) 200 and int max + 1 print",
                   "explain why 0.1 + 0.2 fails the == test and what to use instead",
                   "tell the two worlds apart on the roster table: which columns hold values, which hold references",
-                  "trace assignment between two reference variables and say what each one holds afterwards"
+                  "trace assignment between two reference variables and say what each holds afterwards"
                 ],
                 "prerequisites": [],
                 "sources": [
@@ -44232,8 +44232,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 11844,
-                "readMins": 59,
+                "words": 12192,
+                "readMins": 61,
                 "concepts": [
                   "the selection census: if, if/else, the else-if ladder, switch (statement + arrow form), the ternary — the threshold walk age >= 30 giving Asha, Chetan, Esha (3 of 5)",
                   "the boolean craft: && and || short-circuit (tier G && km > 350 → Asha only, Esha’s 301 fails the second test), ! negation, boolean variables carrying conditions honestly",
@@ -44243,11 +44243,11 @@
                   "the switch fall-through trap in the old form and the default as the honest else"
                 ],
                 "objectives": [
-                  "walk the roster through the age-30 branch and name both arms",
-                  "trace a fee-sum loop in a variable table, iteration by iteration",
-                  "predict when the right side of && never runs",
-                  "choose the loop shape for the trek-before-weather check and the gate-checked climb",
-                  "read a nested loop and count its printed lines before running it"
+                  "you can walk the roster through the age-30 branch and name both arms",
+                  "you can trace a fee-sum loop in a variable table, one pass at a time",
+                  "you can predict when the right side of && never runs",
+                  "you can choose the loop shape for the trek-before-weather check and the gate-checked climb",
+                  "you can read a nested loop and count its printed lines before running it"
                 ],
                 "prerequisites": [
                   "jav-primitives-versus-references"
@@ -44289,8 +44289,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7952,
-                "readMins": 40,
+                "words": 8187,
+                "readMins": 41,
                 "concepts": [
                   "the immutability contract: every String method RETURNS a new string, the original untouched — \"Rajgad\".toUpperCase() → \"RAJGAD\", the original stays",
                   "the design bet and its price: the pool can exist, sharing is safe, hash codes cache — but a loop of + manufactures discarded temporaries",
@@ -44300,11 +44300,11 @@
                   "StringBuilder: 5 trail appends on ONE builder (34 chars joined) against 5 discarded temporaries — when the builder wins (loops) and when + is fine (one expression)"
                 ],
                 "objectives": [
-                  "state the immutability contract and prove it with toUpperCase on a trail name",
+                  "say the immutability contract in your own words and prove it with toUpperCase on a trail name",
                   "predict == vs equals on literals, new String, and the pool",
                   "read the substring window law on the indexed line [0, 10)",
-                  "walk parseInt and its failure mode",
-                  "choose between + and StringBuilder for a given concatenation shape"
+                  "walk parseInt and name its failure mode",
+                  "choose between + and StringBuilder by looking at the concatenation shape"
                 ],
                 "prerequisites": [
                   "jav-primitives-versus-references",
@@ -44351,8 +44351,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8971,
-                "readMins": 45,
+                "words": 9251,
+                "readMins": 46,
                 "concepts": [
                   "the 1D walk: int[] km = {412, 265, 388, 154, 301} — fixed size at creation (the honest size law), 0-based indexing, km[5] → ArrayIndexOutOfBoundsException (the fence)",
                   "the aggregate walk: sum 1,520, mean 304.0, max 412 (Asha), min 154 (Divya); the enhanced for-each; Arrays.toString and Arrays.sort (the utility bench)",
@@ -44362,11 +44362,11 @@
                   "the IO census: Scanner on System.in (nextInt, nextLine, the newline trap), println, printf with %d %s %.2f"
                 ],
                 "objectives": [
-                  "declare, fill, and read the km array without touching the fence",
-                  "trace the aggregate census: sum, mean, max, min",
-                  "read the trips grid both ways — row sums, then column sums, then the grand total",
-                  "predict the Scanner newline trap and its fix",
-                  "walk a 2D grid with nested loops and count the visits"
+                  "declare, fill, and read the km array without ever touching the fence",
+                  "trace the aggregate census by hand: the sum, mean, max and min",
+                  "read the trips grid both ways: row sums first, then column sums, then the grand total",
+                  "predict the Scanner newline trap and name its one-line fix",
+                  "walk a 2D grid with nested loops and count every visit"
                 ],
                 "prerequisites": [
                   "jav-primitives-versus-references",
@@ -44413,8 +44413,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9185,
-                "readMins": 46,
+                "words": 9850,
+                "readMins": 49,
                 "concepts": [
                   "the standing division of labor: the Algorithms shelf owns the theory (the O proofs, the merge proof); this seat owns the JAVA of the loops on the km array",
                   "linear search: 388 found at index 2 after 3 comparisons; 154 at index 3 after 4; 412 the best case at 1; O(n)",
@@ -44424,11 +44424,11 @@
                   "the base-case law: without a floor, StackOverflowError; the Fibonacci caution (the naive tree recomputes fib(2) three times — the exponential honesty)"
                 ],
                 "objectives": [
-                  "trace a linear and a binary search probe by probe and count the comparisons",
-                  "walk selection sort pass by pass and count the swaps",
-                  "draw the recursion stack for the array sum and unwind it",
-                  "state the sorted precondition and the base-case law and say what breaks without each",
-                  "say where the O proofs live and what this chapter owns instead"
+                  "trace a linear and a binary search probe by probe, and count the comparisons honestly",
+                  "walk selection sort pass by pass, and count the real swaps",
+                  "draw the recursion stack for the array sum, then unwind it frame by frame",
+                  "state the sorted precondition and the base-case law, and say what breaks when each is missing",
+                  "say where the O proofs live, and what this chapter owns instead"
                 ],
                 "prerequisites": [
                   "jav-arrays-io-census"
@@ -44472,8 +44472,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9028,
-                "readMins": 45,
+                "words": 9321,
+                "readMins": 47,
                 "concepts": [
                   "the unit census: six lessons, one vocabulary — types (8 primitives, the wrap, the casts, the pool), control flow (5 + 4 forms, the short-circuit), strings (immutability, == vs equals, the builder), arrays (the fence, the grid, the IO census), the algorithmic spine (probes, passes, the recursion stack)",
                   "every number recited from the pins: int max 2,147,483,647; 0.1 + 0.2 = 0.30000000000000004; the fee sum 10,400; the km census 1,520/304.0/412/154; the trips grid 12 + 11 = 23; the 1-probe binary hit; the 3-swap selection walk; the 5-call recursive sum; 5! = 120",
@@ -44483,11 +44483,11 @@
                   "the doorstep: chapter 3 Objects and Classes — the constructor census, equals and hashCode PROVED inseparable, records, packages and JARs; the roster becomes objects"
                 ],
                 "objectives": [
-                  "recite the unit census seat by seat with every pinned number",
-                  "walk the concept map and name each edge’s law",
+                  "recite the unit census seat by seat, with every pinned number still in place",
+                  "walk the concept map and name the law on every edge",
                   "solve the three exam question shapes cold (predict, find-the-bug, count-the-work)",
-                  "state the two-worlds discipline and where every later surprise traces from",
-                  "say what chapter 3 gives the club and why the roster becomes objects"
+                  "state the two-worlds discipline and say where every later surprise traces from",
+                  "say what chapter 3 gives the club, and why the roster becomes objects"
                 ],
                 "prerequisites": [
                   "jav-primitives-versus-references",
@@ -44529,7 +44529,7 @@
                 "termsDefined": 11
               }
             ],
-            "words": 56756
+            "words": 58998
           },
           {
             "number": 3,
@@ -53820,9 +53820,9 @@
         "discipline": "engineering",
         "level": "Second-year theory of machines and vibrations → machine design readiness",
         "description": "The dynamics of engineered links: kinematic pairs, chains and inversions with degrees of freedom; velocity analysis by the instantaneous-centre and relative-velocity methods; acceleration analysis including the Coriolis engine; cams and followers designed against displacement diagrams; toothed gearing from the law of gearing to tooth interference; gear trains — simple, compound and the epicyclic craft; flywheels against turning-moment diagrams and the governor family; balancing of rotating and reciprocating masses; the gyroscopic couple priced on vehicles; and the vibrations arc — free and forced vibration of single-degree-of-freedom systems, damping and resonance, vibration isolation, whirling and critical speeds of shafts. Cross-references Engineering Mechanics (the kinetics engine), Machine Design (gears and brakes at design level) and hands off to Machine Design and Robotics and Automation.",
-        "status": "in-progress",
-        "chaptersPlanned": 11,
-        "chaptersWritten": 9,
+        "status": "complete",
+        "chaptersPlanned": 10,
+        "chaptersWritten": 10,
         "chapters": [
           {
             "number": 1,
@@ -55631,35 +55631,255 @@
             "words": 18295
           },
           {
-            "number": 9,
-            "slug": "gyroscopic-couple",
-            "title": "The Gyroscopic Couple",
-            "summary": "Angular momentum of a spinning body; the gyroscopic couple and precessional motion derived; priced on ships (pitching and rolling), aircraft (turning) and motorcycles and cars in a turn — the effects students meet in GATE numericals; and the stability of four-wheel versus two-wheel vehicles under gyroscopic action.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Couple Derived",
-              "Ships, Aircraft and Turning Vehicles",
-              "Gyroscopic Stability Priced"
-            ],
-            "lessons": [],
-            "words": 0
-          },
-          {
             "number": 10,
             "slug": "vibrations",
             "title": "Vibrations",
             "summary": "Free vibration of the single-degree-of-freedom system (natural frequency by three engines: stiffness, energy, Rayleigh); damped free vibration with the damping factor and the three regimes; forced vibration under harmonic excitation with the dynamic magnifier; resonance and transmissibility — vibration isolation as the honest engineering answer; whirling and critical speed of shafts; and the multi-degree glimpse named for later books.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Natural Frequency by Three Engines",
-              "Damping: the Three Regimes",
-              "Isolation and Transmissibility",
-              "Critical Speed and Whirling of Shafts"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "tom-natural-frequency-three-engines",
+                "number": "10.1",
+                "title": "Natural Frequency by Three Engines",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6246,
+                "readMins": 31,
+                "concepts": [
+                  "the single-degree-of-freedom system",
+                  "the stiffness engine",
+                  "the energy engine",
+                  "the Rayleigh static-deflection engine",
+                  "the natural frequency",
+                  "the natural period",
+                  "the energy swap ledger",
+                  "the stiffness-family laws"
+                ],
+                "objectives": [
+                  "Write the equation of motion of a spring-mass system and read ωₙ = √(k/m) off it so you can price any one-coordinate system.",
+                  "Run the energy swap ledger to land v_max = A·ωₙ and the 1 J closing so you can prove the pace without the stiffness route.",
+                  "Use the Rayleigh ruler ωₙ = √(g/δ_st) from one static-sag measurement so you can price real hardware with a tape measure.",
+                  "Apply the family laws (4× mass halves, 4× k doubles, the √ handshake) so you can design a pace, not just compute one."
+                ],
+                "prerequisites": [
+                  "tom-gyroscopic-stability-priced"
+                ],
+                "sources": [
+                  "eng-tm-ch10-feynman-oscillator",
+                  "eng-tm-ch10-univphys-periodic",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "para": 16,
+                  "figure": 6,
+                  "heading": 6,
+                  "callout": 3,
+                  "example": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 7
+              },
+              {
+                "id": "tom-damping-three-regimes",
+                "number": "10.2",
+                "title": "Damping: the Three Regimes",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6305,
+                "readMins": 32,
+                "concepts": [
+                  "the dashpot",
+                  "the damping coefficient c",
+                  "the damping ratio ζ",
+                  "critical damping c_c",
+                  "the underdamped regime",
+                  "the critically damped regime",
+                  "the overdamped regime",
+                  "the logarithmic decrement"
+                ],
+                "objectives": [
+                  "Write the damped equation of motion and land the critical damping c_c = 2m·ωₙ so you can measure any drag against its own critical value.",
+                  "Read the underdamped decay (ω_d, the envelope, the log decrement) so you can price a real swing from two peaks.",
+                  "Explain why ζ = 1 glides home fastest while ζ = 2 crawls so you can pick the right regime for doors, needles and mounts.",
+                  "Convert between the three decay rulers (ζ, δ, Q) so you can answer whichever form the examiner or the data hands you."
+                ],
+                "prerequisites": [
+                  "tom-natural-frequency-three-engines"
+                ],
+                "sources": [
+                  "eng-tm-ch10-feynman-oscillator",
+                  "eng-tm-ch10-univphys-periodic",
+                  "eng-tm-ch10-feynman-transients",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "para": 15,
+                  "figure": 6,
+                  "heading": 6,
+                  "callout": 3,
+                  "example": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 7
+              },
+              {
+                "id": "tom-isolation-transmissibility",
+                "number": "10.3",
+                "title": "Isolation and Transmissibility",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6112,
+                "readMins": 31,
+                "concepts": [
+                  "the forced oscillator",
+                  "the dynamic magnifier",
+                  "resonance",
+                  "the frequency ratio r",
+                  "the transmissibility T",
+                  "the corner law at r = √2",
+                  "the vibration-isolation mounts",
+                  "the damping penalty at high r"
+                ],
+                "objectives": [
+                  "Write the steady-state response of the forced oscillator and price it with the magnifier M(r) so you can predict any amplitude bill.",
+                  "Explain resonance via the magnifier peak (5.025189 at r = 0.989949 for the mounts) so you can argue why machines must pass it briskly.",
+                  "Apply the transmissibility curve and its corner law (T = 1 EXACT at r = √2 for every ζ) so you can place a machine deep in the isolation valley.",
+                  "Design mounts by the static sag (ωₙ = √(g/δ_st)) so you can buy isolation with squash and price the damping tax honestly."
+                ],
+                "prerequisites": [
+                  "tom-damping-three-regimes"
+                ],
+                "sources": [
+                  "eng-tm-ch10-feynman-resonance",
+                  "eng-tm-ch10-univphys-periodic",
+                  "eng-tm-ch10-isolation-web",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "para": 14,
+                  "figure": 6,
+                  "heading": 6,
+                  "callout": 2,
+                  "example": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 7
+              },
+              {
+                "id": "tom-critical-speed-whirling",
+                "number": "10.4",
+                "title": "Critical Speed and Whirling of Shafts",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6047,
+                "readMins": 30,
+                "concepts": [
+                  "the light shaft and the eccentric disc",
+                  "whirl deflection y",
+                  "the eccentricity e",
+                  "the critical speed ω_c",
+                  "the sign flip at resonance",
+                  "self-centering",
+                  "the Rayleigh static-deflection law",
+                  "the 75% design rule"
+                ],
+                "objectives": [
+                  "Set up the whirl ledger (centrifugal pull vs shaft stiffness) and land y = e·r²/(1−r²) so you can predict the bow at any speed.",
+                  "Price the critical speed both ways — ω_c = √(k/m) and √(g/δ_st) — so you can read a shaft's danger line off one sag measurement.",
+                  "Explain the sign flip and self-centering so you can argue why turbomachines run supercritical on purpose.",
+                  "Apply the 75% rule and the stiffness/mass laws so you can design a shaft's safe band, not just measure it."
+                ],
+                "prerequisites": [
+                  "tom-isolation-transmissibility"
+                ],
+                "sources": [
+                  "eng-tm-ch10-whirling-hannah",
+                  "eng-tm-ch10-critical-speed-web",
+                  "eng-tm-ch10-univphys-periodic",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "para": 14,
+                  "figure": 6,
+                  "heading": 6,
+                  "callout": 2,
+                  "example": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 7
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 24710
           }
         ]
       },
@@ -113763,14 +113983,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 744,
-      "totalLines": 928561,
+      "srcFilesTracked": 745,
+      "totalLines": 930934,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 883666,
+        "src/data/library (content model + books)": 886039,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -114006,12 +114226,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -223090,33 +223672,1253 @@
           "del": 378
         }
       ]
+    },
+    {
+      "sha": "c2a04c9162a0c7dc7b9b420f42ee4aa0f4787765",
+      "short": "c2a04c91",
+      "date": "2026-12-29 05:40",
+      "message": "eli5 retrofit lane: RUN 8 BOOK CLOSE + LEDGERS — data-structures DONE WHOLE (the campaign's second whole-book fire, all 9 chapters ELI5, 40 lessons, +12,785 words total through ch.2-9 + book close): the description + subtitle re-voiced ('How data takes its seat — the structures algorithms ride'), book route 200 + fresh-content proof, tsc 0 + eslint 0 + lib:pack v15 + lib:check PASS; the pointer marks the book DONE [1..9] and sets RUN 9 = DEBT-FIRST (the honest e2e/VLM/route debts: 5.R/6.3/6.R/7.2/7.3/7.R/8.2-8.R quiz-play + ch.6/7/8/9 VLM + ch.9 route smokes) THEN java-programming (9 chapters); PROGRESS eli5Run8 + WORKLOG + DETAILED_LOG + WORK_INVENTORY regenerated; every chapter was pushed at its own gate this fire per amendment 20; no token",
+      "filesChanged": 6,
+      "insertions": 802,
+      "deletions": 614,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 96,
+          "del": 86
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ELI5_RETROFIT_POINTER.json",
+          "add": 15,
+          "del": 6
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 677,
+          "del": 520
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/book.ts",
+          "add": 2,
+          "del": 2
+        }
+      ]
+    },
+    {
+      "sha": "bc134a7f83734372ada2d744d03411b497968ce8",
+      "short": "bc134a7f",
+      "date": "2026-12-29 08:30",
+      "message": "eng lane: RUN 53 BANK-FIRST — theory-of-machines ch.10 'Vibrations' verify-first ground banked before any prose: pin_check_tm10.py 172/172 ALL GREEN (22 hand-constant slips caught pre-prose: the T_d 0.324462/log-decrement 1.622311 family, the N_c 301.975273 family, the safe omega 23.717082, the whirl-peak r_peak 1.002509 leaning SUPERcritical vs the magnifier's subcritical 0.989949); registers R10a (omega_n = 20 EXACT by all three engines: stiffness sqrt(400), energy swap 1 J EXACT = 1 J, Rayleigh sqrt(g/0.024525)), R10b (c_c 80 EXACT, zeta 0.25/1/2 witnesses 0.197442 per-cycle / 4.27e-8 m / 0.003695 m at 0.5 s), R10c (compressor r = 7.592182, T = 0.032088 = 96.791% isolated, corner law T = 1 EXACT at r = sqrt(2) for every zeta, damping hurts at high r 12.835 vs 7.062 N), R10d (shaft omega_c = 31.622777 = sqrt(1000) EXACT-family, y = e r^2/(1-r^2) sign flip, self-centering |y| -> e, 75% rule 226.481454 rpm); 4 keys seated FREE vs the fresh 1182-lesson LIVE census (tom1001 [1,2,1,3,4] / tom1002 [2,0,0,4,3] / tom1003 [1,2,4,4,3] / tom1004 [2,1,3,2,4], pairwise >= 3, disjoint from live + tm banks + chs 1-9 seated keys); TM_CH10_MASTER_PLAN.md + 4 born-ELI5 specs (spec-tom1001..1004.md); reference ground: Feynman Vol I ch.21/23/24 + University Physics 15e ch.14 (REAL BOOKS, Drive) + Hannah & Stephens whirling ch.15 + Wikipedia Rayleigh + transmissibility web ground; no token",
+      "filesChanged": 14,
+      "insertions": 8423,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/tm-ch10-wip/TM_CH10_MASTER_PLAN.md",
+          "add": 159,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch10-wip/feynman-ch21-oscillator.txt",
+          "add": 1246,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch10-wip/feynman-ch23-resonance.txt",
+          "add": 897,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch10-wip/feynman-ch24-transients.txt",
+          "add": 843,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch10-wip/quiz_census.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch10-wip/seated_keys.json",
+          "add": 35,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch10-wip/spec-tom1001.md",
+          "add": 145,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch10-wip/spec-tom1002.md",
+          "add": 151,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch10-wip/spec-tom1003.md",
+          "add": 159,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch10-wip/spec-tom1004.md",
+          "add": 161,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch10-wip/univphys-ch14-periodic.txt",
+          "add": 4095,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch10-wip/whirling.txt",
+          "add": 129,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_tm10.py",
+          "add": 326,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe_tm10_keys.py",
+          "add": 76,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "beb476089c8faa835e698b1e215927a3e5e9588b",
+      "short": "beb47608",
+      "date": "2026-12-29 13:14",
+      "message": "eli5 retrofit lane: RUN 9 DEBT-CLEAR + JAVA GROUNDS BANKED — the RUN-8 debts cleared FIRST on the fresh box: ch.9's four route smokes 4/4 PASS (200 + h1 fresh-content proof, dev-server curl lane), the 10 deferred quiz batteries 20/20 PASS on the seated keys (5.R/6.3/6.R/7.2/7.3/7.R/8.2/8.3/8.4/8.R — per-lesson standalone boots at the 1600-heap window, quiz 5/5 x10, KaTeX 13-74, overflowX 0 at 1280+390, console 0), the deferred VLMs ch.6/7/8/9 8 shots light+dark ALL CLEAN (6 first-look PASS + 2 viewport-fold flags disproven by the tall-capture probe, the RUN-8 adjudication law); the java-programming campaign GROUNDS BANKED whole: the java splitter twin eli5_jav.py proven byte-exact 9/9 roundtrips (the blocks-array layout: parts carry blocks spans + the marker-split lesson const), census-before + pins + 38 seat specs across 9 wip dirs, SPEC-CORE the seat contract (the Sahyadri Trek Club world kept), floors 7838-11844 words; no token",
+      "filesChanged": 159,
+      "insertions": 45473,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/eli5-jav-ch01-wip/SPEC-CORE.md",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch01-wip/census-before.json",
+          "add": 342,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch01-wip/header.txt",
+          "add": 89,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch01-wip/manifest.txt",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch01-wip/part-eli5-jav11.ts",
+          "add": 843,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch01-wip/part-eli5-jav12.ts",
+          "add": 1079,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch01-wip/part-eli5-jav13.ts",
+          "add": 918,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch01-wip/part-eli5-jav1R.ts",
+          "add": 781,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch01-wip/pins-jav11.txt",
+          "add": 81,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch01-wip/pins-jav12.txt",
+          "add": 76,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch01-wip/pins-jav13.txt",
+          "add": 95,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch01-wip/pins-jav1R.txt",
+          "add": 83,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch01-wip/spec-seat-jav11.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch01-wip/spec-seat-jav12.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch01-wip/spec-seat-jav13.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch01-wip/spec-seat-jav1R.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch01-wip/tail.txt",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch02-wip/SPEC-CORE.md",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch02-wip/census-before.json",
+          "add": 609,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch02-wip/header.txt",
+          "add": 84,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch02-wip/manifest.txt",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch02-wip/part-eli5-jav21.ts",
+          "add": 878,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch02-wip/part-eli5-jav22.ts",
+          "add": 1225,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch02-wip/part-eli5-jav23.ts",
+          "add": 997,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch02-wip/part-eli5-jav24.ts",
+          "add": 985,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch02-wip/part-eli5-jav25.ts",
+          "add": 920,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch02-wip/part-eli5-jav2R.ts",
+          "add": 756,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch02-wip/pins-jav21.txt",
+          "add": 93,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch02-wip/pins-jav22.txt",
+          "add": 121,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch02-wip/pins-jav23.txt",
+          "add": 115,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch02-wip/pins-jav24.txt",
+          "add": 93,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch02-wip/pins-jav25.txt",
+          "add": 94,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch02-wip/pins-jav2R.txt",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch02-wip/spec-seat-jav21.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch02-wip/spec-seat-jav22.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch02-wip/spec-seat-jav23.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch02-wip/spec-seat-jav24.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch02-wip/spec-seat-jav25.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch02-wip/spec-seat-jav2R.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch02-wip/tail.txt",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch03-wip/SPEC-CORE.md",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch03-wip/census-before.json",
+          "add": 375,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch03-wip/header.txt",
+          "add": 87,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch03-wip/manifest.txt",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch03-wip/part-eli5-jav31.ts",
+          "add": 914,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch03-wip/part-eli5-jav32.ts",
+          "add": 934,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch03-wip/part-eli5-jav33.ts",
+          "add": 937,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch03-wip/part-eli5-jav3R.ts",
+          "add": 702,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch03-wip/pins-jav31.txt",
+          "add": 98,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch03-wip/pins-jav32.txt",
+          "add": 91,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch03-wip/pins-jav33.txt",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch03-wip/pins-jav3R.txt",
+          "add": 87,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch03-wip/spec-seat-jav31.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch03-wip/spec-seat-jav32.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch03-wip/spec-seat-jav33.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch03-wip/spec-seat-jav3R.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch03-wip/tail.txt",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch04-wip/SPEC-CORE.md",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch04-wip/census-before.json",
+          "add": 382,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch04-wip/header.txt",
+          "add": 96,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch04-wip/manifest.txt",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch04-wip/part-eli5-jav41.ts",
+          "add": 1001,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch04-wip/part-eli5-jav42.ts",
+          "add": 848,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch04-wip/part-eli5-jav43.ts",
+          "add": 980,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch04-wip/part-eli5-jav4R.ts",
+          "add": 814,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch04-wip/pins-jav41.txt",
+          "add": 96,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch04-wip/pins-jav42.txt",
+          "add": 80,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch04-wip/pins-jav43.txt",
+          "add": 97,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch04-wip/pins-jav4R.txt",
+          "add": 102,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch04-wip/spec-seat-jav41.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch04-wip/spec-seat-jav42.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch04-wip/spec-seat-jav43.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch04-wip/spec-seat-jav4R.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch04-wip/tail.txt",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch05-wip/SPEC-CORE.md",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch05-wip/census-before.json",
+          "add": 387,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch05-wip/header.txt",
+          "add": 111,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch05-wip/manifest.txt",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch05-wip/part-eli5-jav51.ts",
+          "add": 967,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch05-wip/part-eli5-jav52.ts",
+          "add": 892,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch05-wip/part-eli5-jav53.ts",
+          "add": 940,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch05-wip/part-eli5-jav5R.ts",
+          "add": 812,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch05-wip/pins-jav51.txt",
+          "add": 100,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch05-wip/pins-jav52.txt",
+          "add": 89,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch05-wip/pins-jav53.txt",
+          "add": 100,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch05-wip/pins-jav5R.txt",
+          "add": 91,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch05-wip/spec-seat-jav51.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch05-wip/spec-seat-jav52.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch05-wip/spec-seat-jav53.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch05-wip/spec-seat-jav5R.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch05-wip/tail.txt",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch06-wip/SPEC-CORE.md",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch06-wip/census-before.json",
+          "add": 390,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch06-wip/header.txt",
+          "add": 120,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch06-wip/manifest.txt",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch06-wip/part-eli5-jav61.ts",
+          "add": 1088,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch06-wip/part-eli5-jav62.ts",
+          "add": 979,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch06-wip/part-eli5-jav63.ts",
+          "add": 1002,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch06-wip/part-eli5-jav6R.ts",
+          "add": 759,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch06-wip/pins-jav61.txt",
+          "add": 103,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch06-wip/pins-jav62.txt",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch06-wip/pins-jav63.txt",
+          "add": 89,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch06-wip/pins-jav6R.txt",
+          "add": 99,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch06-wip/spec-seat-jav61.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch06-wip/spec-seat-jav62.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch06-wip/spec-seat-jav63.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch06-wip/spec-seat-jav6R.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch06-wip/tail.txt",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch07-wip/SPEC-CORE.md",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch07-wip/census-before.json",
+          "add": 464,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch07-wip/header.txt",
+          "add": 82,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch07-wip/manifest.txt",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch07-wip/part-eli5-jav71.ts",
+          "add": 941,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch07-wip/part-eli5-jav72.ts",
+          "add": 1004,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch07-wip/part-eli5-jav73.ts",
+          "add": 955,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch07-wip/part-eli5-jav74.ts",
+          "add": 898,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch07-wip/part-eli5-jav7R.ts",
+          "add": 780,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch07-wip/pins-jav71.txt",
+          "add": 93,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch07-wip/pins-jav72.txt",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch07-wip/pins-jav73.txt",
+          "add": 85,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch07-wip/pins-jav74.txt",
+          "add": 90,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch07-wip/pins-jav7R.txt",
+          "add": 98,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch07-wip/spec-seat-jav71.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch07-wip/spec-seat-jav72.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch07-wip/spec-seat-jav73.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch07-wip/spec-seat-jav74.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch07-wip/spec-seat-jav7R.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch07-wip/tail.txt",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch08-wip/SPEC-CORE.md",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch08-wip/census-before.json",
+          "add": 367,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch08-wip/header.txt",
+          "add": 107,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch08-wip/manifest.txt",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch08-wip/part-eli5-jav81.ts",
+          "add": 985,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch08-wip/part-eli5-jav82.ts",
+          "add": 846,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch08-wip/part-eli5-jav83.ts",
+          "add": 1075,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch08-wip/part-eli5-jav8R.ts",
+          "add": 886,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch08-wip/pins-jav81.txt",
+          "add": 83,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch08-wip/pins-jav82.txt",
+          "add": 89,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch08-wip/pins-jav83.txt",
+          "add": 94,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch08-wip/pins-jav8R.txt",
+          "add": 94,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch08-wip/spec-seat-jav81.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch08-wip/spec-seat-jav82.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch08-wip/spec-seat-jav83.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch08-wip/spec-seat-jav8R.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch08-wip/tail.txt",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch09-wip/SPEC-CORE.md",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch09-wip/census-before.json",
+          "add": 303,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch09-wip/header.txt",
+          "add": 91,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch09-wip/manifest.txt",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch09-wip/part-eli5-jav91.ts",
+          "add": 922,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch09-wip/part-eli5-jav92.ts",
+          "add": 1105,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch09-wip/part-eli5-jav9R.ts",
+          "add": 864,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch09-wip/pins-jav91.txt",
+          "add": 98,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch09-wip/pins-jav92.txt",
+          "add": 109,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch09-wip/pins-jav9R.txt",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch09-wip/spec-seat-jav91.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch09-wip/spec-seat-jav92.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch09-wip/spec-seat-jav9R.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch09-wip/tail.txt",
+          "add": 17,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "7694a944b5545bf41b977d0204e3f358a0039b78",
+      "short": "7694a944",
+      "date": "2026-12-29 13:14",
+      "message": "eli5 retrofit lane: RUN 9 instruments — the RUN-8 debt-clear batteries + the java twin instruments un-ignored and committed (eli5_jav.py the blocks-array splitter proven byte-exact 9/9, eli5_jav_check_seat.py the seat gate, the grounds banker + spec generator, the ch.9 smoke lane, the 10-lesson debt battery, the VLM adjudicator); no token",
+      "filesChanged": 8,
+      "insertions": 510,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "scripts/bank_jav_grounds.py",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-eli5-ds-debt-run9.sh",
+          "add": 81,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-eli5-ds9-smokes.sh",
+          "add": 29,
+          "del": 0
+        },
+        {
+          "path": "scripts/eli5_jav.py",
+          "add": 176,
+          "del": 0
+        },
+        {
+          "path": "scripts/eli5_jav_check_seat.py",
+          "add": 86,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_jav_seat_specs.py",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "scripts/vlm-review-debt-run9.sh",
+          "add": 27,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "1beaba5b944e0a8451352f76d15810f61fc12bcd",
+      "short": "1beaba5b",
+      "date": "2026-12-29 13:44",
+      "message": "eli5 retrofit lane: RUN 9 ch.1 'The Java Idea' CLOSED COMPLETE 4/4 — jav11/jav12/jav13/jav1R ALL agents first-try 4-for-4 (+660/+260/+331/+254); seat checkers (the STITCHED variant born: the java parts share SVG builders across seat spans, so the gate stitches header+parts+tail into the exact assembly and censuses that — it also catches cross-part breakage) ALL CHECKS PASS x4; chapter census ZERO DRIFT +1,505 words (9240/8313/9300/8777, every lesson grew); scoped tsc 0 (tsconfig.jav-ch01.json) + eslint 0; lib:pack v2 9,059,984 words (+1,505 exact) + lib:check PASS; the ch.1 battery scripts/e2e-eli5-jav-perlesson.sh (the per-chapter reusable java battery): 3 lessons first pass + jav1R ridden down on a focused retry after one 4GB boot abort (quiz 5/5 on the seated keys [3,4,0,2,1]/[3,4,1,2,0]/[4,2,0,3,2]/[2,0,4,3,2] x4, overflowX 0 at 1280+390, console 0, ELI5 markers present); VLM 1.1 light+dark PASS; pushed at the chapter checkpoint per amendment 20; no token",
+      "filesChanged": 8,
+      "insertions": 1047,
+      "deletions": 894,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-jav-ch01-wip/part-eli5-jav11.ts",
+          "add": 101,
+          "del": 101
+        },
+        {
+          "path": "docs/research/eli5-jav-ch01-wip/part-eli5-jav12.ts",
+          "add": 64,
+          "del": 64
+        },
+        {
+          "path": "docs/research/eli5-jav-ch01-wip/part-eli5-jav13.ts",
+          "add": 79,
+          "del": 195
+        },
+        {
+          "path": "docs/research/eli5-jav-ch01-wip/part-eli5-jav1R.ts",
+          "add": 249,
+          "del": 133
+        },
+        {
+          "path": "scripts/e2e-eli5-jav-perlesson.sh",
+          "add": 98,
+          "del": 0
+        },
+        {
+          "path": "scripts/eli5_jav_check_seat.py",
+          "add": 78,
+          "del": 24
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/ch-01.ts",
+          "add": 377,
+          "del": 377
+        }
+      ]
+    },
+    {
+      "sha": "d50184ef0ef29dbce8747d490cb3610b7811bcee",
+      "short": "d50184ef",
+      "date": "2026-12-29 14:09",
+      "message": "eli5 retrofit lane: RUN 9 ch.2 'The Fundamental Structures' CLOSED COMPLETE 6/6 — jav21/jav22/jav23/jav24/jav25/jav2R ALL agents first-try 6-for-6 (+421/+348/+235/+280/+665/+293); the stitched seat checkers ALL CHECKS PASS x6 (the cross-part SVG-builder boundary law: every seat's wordcheck crash on the previous span's builder is expected, the stitched assembly is authoritative); chapter census ZERO DRIFT +2,242 words (10197/12192/8187/9251/9850/9321, every lesson grew); scoped tsc 0 (tsconfig.jav-ch02.json) + eslint 0; lib:pack + lib:check PASS; the ch.2 battery 6/6 (2.1/2.2/2.3/2.R first pass, 2.4/2.5 ridden down on focused retries after 4GB boot walls — quiz 5/5 on the seated keys [0,3,0,4,4]/[0,1,4,2,4]/[1,3,3,0,3]/[2,0,3,3,2]/[4,4,0,3,1]/[1,4,2,0,2] x6, overflowX 0 at 1280+390, console 0, ELI5 markers present); VLM 2.5 light+dark PASS; pushed at the chapter checkpoint per amendment 20; no token",
+      "filesChanged": 7,
+      "insertions": 1224,
+      "deletions": 1224,
+      "files": [
+        {
+          "path": "docs/research/eli5-jav-ch02-wip/part-eli5-jav21.ts",
+          "add": 111,
+          "del": 111
+        },
+        {
+          "path": "docs/research/eli5-jav-ch02-wip/part-eli5-jav22.ts",
+          "add": 117,
+          "del": 117
+        },
+        {
+          "path": "docs/research/eli5-jav-ch02-wip/part-eli5-jav23.ts",
+          "add": 80,
+          "del": 80
+        },
+        {
+          "path": "docs/research/eli5-jav-ch02-wip/part-eli5-jav24.ts",
+          "add": 54,
+          "del": 54
+        },
+        {
+          "path": "docs/research/eli5-jav-ch02-wip/part-eli5-jav25.ts",
+          "add": 130,
+          "del": 130
+        },
+        {
+          "path": "docs/research/eli5-jav-ch02-wip/part-eli5-jav2R.ts",
+          "add": 120,
+          "del": 120
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/ch-02.ts",
+          "add": 612,
+          "del": 612
+        }
+      ]
+    },
+    {
+      "sha": "243373dd1bab6cf8fa809d9ed0e1ab0436e7ed94",
+      "short": "243373dd",
+      "date": "2026-12-29 20:47",
+      "message": "eng lane: RUN 53 — theory-of-machines ch.10 'Vibrations' CLOSED COMPLETE 4 of 4 — THE BOOK'S LAST CHAPTER — tom1001 'Natural Frequency by Three Engines' / tom1002 'Damping: the Three Regimes' / tom1003 'Isolation and Transmissibility' / tom1004 'Critical Speed and Whirling of Shafts' ALL FOUR orchestrator direct-write on the banked specs (spec-tom1001..1004.md) after the wave died empty four-for-four AND the solo relaunch died empty too (the degraded-gateway law, seventh cycle); all BORN ELI5 (amendment 17), 6246/6305/6112/6047 counted words (floors 6000); keys re-seated to the probed contracts by pure option swaps with two index-referencing explains re-anchored (the RUN 160 precedent): [1,2,1,3,4]/[2,0,0,4,3]/[1,2,4,4,3]/[2,1,3,2,4]; the ch.10 gates: pin engine 172/172, verify-tm-ch10.ts 70/70 (word floors, seated keys live, quiz 5x5 explains >= 60, census 3/3/3/3/2/1 x4, figure floors 6+2 x4 = 34 svgs all aria-parity, caret law 0, raw-dollar law, pinned witnesses, prereq chain 9.3->10.1->10.2->10.3->10.4, closed-state integration + the duplicate planned ch.9 stub RUN 52 left behind REPAIRED OUT of book.ts); scoped tsc 0 (tsconfig.tm-ch10.json); eslint 0 on ch-10.ts + book.ts + verifier; lib:pack v165 1186 written lessons (+4 exactly) + lib:check PASS; exp() notation carried per amendment 15 (54 e^( conversions, caret law 0); chapter PUSHED at the gate per the RUN 52 amendment-20 precedent; no token",
+      "filesChanged": 9,
+      "insertions": 5010,
+      "deletions": 32,
+      "files": [
+        {
+          "path": "docs/research/tm-ch10-wip/part-tom1001.ts",
+          "add": 572,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch10-wip/part-tom1002.ts",
+          "add": 586,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch10-wip/part-tom1003.ts",
+          "add": 599,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch10-wip/part-tom1004.ts",
+          "add": 571,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_tm10.py",
+          "add": 167,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-tm-ch10.ts",
+          "add": 102,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/theory-of-machines/book.ts",
+          "add": 6,
+          "del": 32
+        },
+        {
+          "path": "src/data/library/books/engineering/theory-of-machines/ch-10.ts",
+          "add": 2396,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.tm-ch10.json",
+          "add": 11,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "a79646361e7e9307c9464b97ca661ceb913fc567",
+      "short": "a7964636",
+      "date": "2026-12-29 21:07",
+      "message": "maths RUN 161: DEBT-FIRST riders — ch.5 expanded SVG audit closes at 0 on seat 5.1 (all 10 SVGs clean) — the connector-chord + branch-overflow law fixed at source in cg501/cg502/cg503Parab (ymax clamp + lower branch as own subpath), Regions plates->halos, FourForms divider lowered, Bisected re-centred, Shifted clamped; 5.2 svg0/svg1 + 5.3 svg9 residuals recorded; the PACK-BUILD-SERVE law banked (reader serves packed payloads: edit -> lib:pack -> build -> serve -> audit); step-0 pull fast-forwarded 718 commits f20a498a -> d50184ef with the stale CS-RUN-78 strays stashed per FIRST-SHIPPED-STANDS (RUN 78 already shipped on remote 8f5ac33a); ledgers + pointer -> RUN 162 (residuals, ch.4/ch.3 audits, ch.1 VLM remainder, ch.6 The Ellipse whole-chapter DEBT-FIRST) — no token",
+      "filesChanged": 4,
+      "insertions": 134,
+      "deletions": 110,
+      "files": [
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 102,
+          "del": 86
+        },
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/coordinate-geometry/ch-05.ts",
+          "add": 27,
+          "del": 21
+        }
+      ]
+    },
+    {
+      "sha": "a46cd86642f536a6594af7c798769a3da9d3b18d",
+      "short": "a46cd866",
+      "date": "2026-12-29 21:07",
+      "message": "maths RUN 161 push record — attempt 1 rejected by the eng RUN 53 landing -> FIRST-SHIPPED-STANDS rebase clean (zero conflicts) -> attempt 2 synced 243373dd..a7964636, ls-remote == HEAD == a79646361e7e — no token",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "1af65d9638102b3c711a7d6848fded28a637e8e6",
+      "short": "1af65d96",
+      "date": "2026-12-29 21:12",
+      "message": "eng lane: RUN 53 figure gates — the amendment-16 SVG audit ridden to 0 issues x4 (the reader-serves-packed-payloads law re-learned: every fix rode assemble->pack->build->e2e; three OOM SIGKILLs on lib:pack ridden by killing the next-server fleet first): round 1 fixed 46 flags at source (the P/P+K/K badges and row-badge circles removed where text met circle edges, the baby chip to 11.5, the magnifier scale 46->22, the T-curve axis extended to r=8 so the run point lands inside, the whirl curve's right branch started at 1.25 with the left capped at 5.0, the asymptote scale 220->90 with the loop from 1.35, the design-map labels pulled inside the viewBox, the regime-map register dots moved below the bands); round 2 fixed the magnifier's off-chart run dot (x=2008), the T=1 label to the open top-left, the F3 pole annotation dropped, the e-ring label below the dashed line; round 3 moved the T=1 label clear of the resonance dot; e2e-tm10.sh battery 4/4 LESSON OK (desktop 1280 + mobile 390 + dark, quiz 5/5 LIVE on the seated keys x4, KaTeX 0, console 0, overflow 0 both widths, raw-dollar 0, caret 0, svg-hygiene); audit 0 issues x4; VLM dark renders CLEAN x4; pack + build re-run per the packed-payload law; no token",
+      "filesChanged": 6,
+      "insertions": 176,
+      "deletions": 82,
+      "files": [
+        {
+          "path": "docs/research/tm-ch10-wip/part-tom1001.ts",
+          "add": 3,
+          "del": 4
+        },
+        {
+          "path": "docs/research/tm-ch10-wip/part-tom1002.ts",
+          "add": 6,
+          "del": 7
+        },
+        {
+          "path": "docs/research/tm-ch10-wip/part-tom1003.ts",
+          "add": 13,
+          "del": 15
+        },
+        {
+          "path": "docs/research/tm-ch10-wip/part-tom1004.ts",
+          "add": 13,
+          "del": 15
+        },
+        {
+          "path": "scripts/e2e-tm10.sh",
+          "add": 106,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/theory-of-machines/ch-10.ts",
+          "add": 35,
+          "del": 41
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 265,
+    "chaptersWritten": 266,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1182,
-    "wordsAuthored": 9058479,
-    "termsDefined": 10478,
-    "quizItems": 5910,
-    "exerciseQuestions": 13704,
+    "lessonsWritten": 1186,
+    "wordsAuthored": 9086936,
+    "termsDefined": 10506,
+    "quizItems": 5930,
+    "exerciseQuestions": 13764,
     "blockTotals": {
-      "para": 27502,
-      "callout": 7307,
-      "heading": 7849,
+      "para": 27561,
+      "callout": 7317,
+      "heading": 7873,
       "list": 1015,
-      "terms": 1501,
+      "terms": 1505,
       "image": 157,
       "equation": 1337,
-      "figure": 4488,
+      "figure": 4512,
       "derivation": 1833,
       "table": 2389,
-      "example": 3954,
-      "quiz": 1182,
-      "exercises": 1186,
+      "example": 3958,
+      "quiz": 1186,
+      "exercises": 1190,
       "formula": 3279,
       "algorithm": 587,
       "definition": 3,

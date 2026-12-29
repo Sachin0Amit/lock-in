@@ -6374,5 +6374,71 @@
    "ch.1 VLM remainder",
    "ch.6 The Ellipse whole-chapter open (4 seats)"
   ]
+ },
+ "engRun53": {
+  "run": 53,
+  "date": "2026-12-30",
+  "fire": "01:35 IST, job 551676, trace cron-agent-loop-202612300405",
+  "chapter": "theory-of-machines ch.10 'Vibrations'",
+  "cadence": "WHOLE CHAPTER CLOSED COMPLETE 4 of 4 — the book (10 of 10) and the shelf's third book finished",
+  "seats": {
+   "tom1001": {
+    "title": "Natural Frequency by Three Engines",
+    "words": 6246,
+    "key": [
+     1,
+     2,
+     1,
+     3,
+     4
+    ]
+   },
+   "tom1002": {
+    "title": "Damping: the Three Regimes",
+    "words": 6305,
+    "key": [
+     2,
+     0,
+     0,
+     4,
+     3
+    ]
+   },
+   "tom1003": {
+    "title": "Isolation and Transmissibility",
+    "words": 6112,
+    "key": [
+     1,
+     2,
+     4,
+     4,
+     3
+    ]
+   },
+   "tom1004": {
+    "title": "Critical Speed and Whirling of Shafts",
+    "words": 6054,
+    "key": [
+     2,
+     1,
+     3,
+     2,
+     4
+    ]
+   }
+  },
+  "born_eli5": true,
+  "gates": {
+   "pin_engine": "172/172",
+   "verifier": "70/70",
+   "scoped_tsc": 0,
+   "eslint": 0,
+   "lib_pack": "v165 1186 (+4 exactly) + lib:check PASS",
+   "build": 0,
+   "e2e": "4/4 LESSON OK (desktop+mobile+dark, quiz 5/5 live x4)",
+   "svg_audit": "0 issues x4 after three at-source rounds",
+   "vlm": "dark CLEAN x4"
+  },
+  "notes": "the wave died empty 4-for-4 + the solo relaunch died empty (degraded-gateway law, 7th cycle) — all four seats orchestrator direct-write on the banked specs; the duplicate planned ch.9 stub RUN 52 left behind repaired out of book.ts; the book status flipped to complete"
  }
 }

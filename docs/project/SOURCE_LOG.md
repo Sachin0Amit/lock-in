@@ -29,3 +29,13 @@ ENG RUN 51 authored on the ch.8 reference ground BANKED at the RUN 50 pre-prose 
 
 ## eng-tm-ch09-vehicle-register (ENG RUN 52, 2026-12-29)
 - Coventry University Arncademy "Gyroscopic Effects" page (arn.coventry.domains, live 2026-12-29) — C_g = IωΩ_p, the ship pitching/rolling register, the aircraft register, the four-wheel/two-wheel vehicle treatments and worked numerical ARCHETYPES. All numbers re-created from OUR registers (R9c/R9d/R9e/R9f) — no Coventry example or number appears in the chapter.
+## eng-tm-ch10-ground (ENG RUN 53, theory-of-machines ch.10 'Vibrations', 2026-12-29/30)
+
+- `eng-tm-ch10-feynman-oscillator` — Feynman Lectures on Physics Vol. I (REAL BOOK; Drive id 162OIm2HjP-w2jOnC_PexuiwsiaqKBqbk, downloaded + pdftotext-extracted; ch.21 'The Harmonic Oscillator', ch.23 'Resonance', ch.24 'Transients' banked at docs/research/tm-ch10-wip/feynman-ch21-oscillator.txt / feynman-ch23-resonance.txt / feynman-ch24-transients.txt): the m·ẍ = −k·x ubiquity register, the general A·cos + B·sin solution, the energy swap, the damped envelope and Q, the forced steady-state + transient split, the resonance curve width ∝ 1/Q. Study-never-reproduce: structures and registers re-created OURS.
+- `eng-tm-ch10-univphys-periodic` — University Physics with Modern Physics 15e (REAL BOOK; Drive id 19uektj81YE8KvZlVSqUuRofH3agplBH6; ch.14 'Periodic Motion' extracted to docs/research/tm-ch10-wip/univphys-ch14-periodic.txt): SHM from the spring force, energy in SHM, T = 2π√(m/k), damped oscillations with the regime structure, forced oscillations and resonance with the amplitude-vs-drive curves.
+- `eng-tm-ch10-whirling-hannah` — Hannah & Stephens, Mechanics of Machines ch.15 'Whirling of Shafts' (REAL BOOK page scans; files.engineering.com download; banked at docs/research/tm-ch10-wip/whirling.txt): the eccentric disc on the light shaft, the centrifugal-pull vs stiffness balance, y·e same sign below ω_c and opposite above (G between O and S), |y| → e.
+- `eng-tm-ch10-critical-speed-web` — Wikipedia 'Critical speed' (live 2026-12-29): the Rayleigh-Ritz ω₁ ≈ g·Σwᵢyᵢ/Σwᵢyᵢ² formula, the n=1 simplification √(g/y_max), the 75%-of-critical design practice, the accelerate-through rule.
+- `eng-tm-ch10-isolation-web` — the transmissibility ground (Vibromera + Parker NHV isolation theory + NovaSolver/handcalcs formula pages, live 2026-12-29): T = √(1+(2ζr)²)/√((1−r²)²+(2ζr)²), isolation begins at r > √2, T = 1 at r = √2 for every ζ.
+
+STUDY-NEVER-REPRODUCE absolute: every register, construction, figure and exercise is OUR OWN from scripts/pin_check_tm10.py's engine-computed registers (R10a/S10b/S10c/R10b/R10c/R10d); no book figure, example or number appears in the shipped lessons.
+

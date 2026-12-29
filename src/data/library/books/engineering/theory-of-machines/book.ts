@@ -13,7 +13,9 @@ import { chapter10 } from './ch-10'
 /**
  * Theory of Machines — the third book of the Engineering shelf (Mechanical branch).
  *
- * STATUS: IN PROGRESS (ENG RUN 53, 2026-12-30) — ch.1 'Mechanisms and Inversion'
+ * STATUS: COMPLETE (ENG RUN 53, 2026-12-30 — all ten chapters closed,
+ * engineering-mechanics → strength-of-materials → theory-of-machines: the
+ * shelf's first three books whole; the registry advances to machine-design) — ch.1 'Mechanisms and Inversion'
  * COMPLETE (4 of 4), ch.2 'Velocity Analysis' COMPLETE (3 of 3) and ch.3 'Acceleration Analysis' COMPLETE (4 of 4) and
  * ch.4 'Cams and Followers' COMPLETE (3 of 3) and
  * ch.5 'Toothed Gearing' COMPLETE (3 of 3) and
@@ -66,7 +68,7 @@ export const theoryOfMachines: Book = {
   discipline: 'engineering',
   level: 'Second-year theory of machines and vibrations → machine design readiness',
   description: 'The dynamics of engineered links: kinematic pairs, chains and inversions with degrees of freedom; velocity analysis by the instantaneous-centre and relative-velocity methods; acceleration analysis including the Coriolis engine; cams and followers designed against displacement diagrams; toothed gearing from the law of gearing to tooth interference; gear trains — simple, compound and the epicyclic craft; flywheels against turning-moment diagrams and the governor family; balancing of rotating and reciprocating masses; the gyroscopic couple priced on vehicles; and the vibrations arc — free and forced vibration of single-degree-of-freedom systems, damping and resonance, vibration isolation, whirling and critical speeds of shafts. Cross-references Engineering Mechanics (the kinetics engine), Machine Design (gears and brakes at design level) and hands off to Machine Design and Robotics and Automation.',
-  status: 'in-progress',
+  status: 'complete',
   accent: ['#d97706', '#92400e'],
   chapters,
 }
