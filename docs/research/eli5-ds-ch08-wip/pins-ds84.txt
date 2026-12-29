@@ -1,0 +1,83 @@
+lesson_8.4
+{
+ "number": "8.4",
+ "title": "Disjoint Sets: Union-Find",
+ "id": "ds-disjoint-sets-union-find",
+ "prereq": [
+  "ds-traversals-structure-discipline"
+ ],
+ "sources": [
+  "cs-ds-clrs3e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "THE FLOOD: 4 cross-zone tracks severed, 7 survive — the connectivity question named",
+  "THE UNION-FIND: FIND and UNION — each station starts its own component",
+  "THE CONNECTIVITY WITNESS: 6 merging unions and 1 REFUSED — the ring’s closing track",
+  "THE COMPONENT CENSUS: the East pair isolated, the six-station West+North one",
+  "The craft: path compression and union by rank — the inverse-Ackermann bound named honestly; the Kruskal doorstep"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "para>para>para>heading>para>figure>para>para>table>example>para>callout>heading>para>terms>algorithm>algorithm>para>callout>para>heading>para>table>para>figure>para>example>callout>derivation>para>heading>para>table>example>para>callout>para>para>heading>para>table>para>para>algorithm>para>algorithm>example>para>formula>callout>callout>para>para>callout>quiz>exercises",
+ "blockCounts": {
+  "para": 25,
+  "heading": 5,
+  "figure": 2,
+  "table": 4,
+  "example": 4,
+  "callout": 7,
+  "terms": 1,
+  "algorithm": 4,
+  "derivation": 1,
+  "formula": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "55443d24de2ebb98",
+  "eda4ea2c265c6e98"
+ ],
+ "quizKeys": [
+  3,
+  0,
+  2,
+  0,
+  4
+ ],
+ "exerciseAnswers": [
+  "Survivors: the ring of five + Ambavane–Bhorgiri + Dhamane–Ekveera; after-degrees 3, 1, 2, 1, 1, 2, 2, 2 summing to 14 = 2 × 7; the degree-1 stations are Bhorgiri, Dhamane and Ekveera.",
+  "FIND(origin) = FIND(Ambavane) = Fagane for Bhorgiri, Cheladi, Fagane, Ghodegoan, Hadshi — through; Dhamane and Ekveera return Dhamane — cut off; one reopened cross-zone track of the four restores the single component.",
+  "Six merges and one refusal; roots Fagane (the six, with Ambavane’s subtree beneath her) and Dhamane (the pair); the deepest FIND is two hops — Bhorgiri’s and Cheladi’s after step 6.",
+  "Roots in order: Bhorgiri, Cheladi, Hadshi, Ghodegoan, Fagane — a five-hop chain; the refusal pays FIND(Ambavane) at five hops; compression re-points all five visited stations at Fagane, and the second find costs one hop.",
+  "8.1’s refusals: Dhamane–Ekveera, Cheladi–Hadshi, Ambavane–Fagane, Dhamane–Ghodegoan; the flood severs Dhamane–Ghodegoan among them, re-prices Dhamane–Ekveera and Cheladi–Hadshi into merges, and keeps Ambavane–Fagane refused; 7 + 4 before, 6 + 1 after — the forest count holds on both sides.",
+  "Rank ledger: three climbs to 1 at steps 1, 3 and 4, one climb to 2 at step 6 — final ranks Fagane 2 and Dhamane 1; ceiling 3 because a rank-r tree holds at least $2^{r}$ stations and $2^{3} = 8$; total cost $\\Theta(m \\cdot \\alpha(n))$ amortized, $\\alpha$ at most 4 for any addressable n; Kruskal cross-referenced — our walk is its inner loop."
+ ],
+ "termNames": [
+  "disjoint-set structure",
+  "root",
+  "FIND",
+  "UNION",
+  "refused union",
+  "rank",
+  "path compression"
+ ],
+ "tableShapes": [
+  [
+   4,
+   8
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   6,
+   3
+  ],
+  [
+   5,
+   4
+  ]
+ ],
+ "words": 10909
+}

@@ -1,0 +1,80 @@
+lesson_7.3
+{
+ "number": "7.3",
+ "title": "The Load-Factor Arithmetic and Rehashing",
+ "id": "ds-load-factor-arithmetic-rehashing",
+ "prereq": [
+  "ds-collision-resolution-chaining-probing"
+ ],
+ "sources": [
+  "cs-ds-clrs3e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "THE LOAD FACTOR α = n/m — 15/31 ≈ 0.48, the honest half-full register",
+  "THE PROBE-COST FORMULA 1/(1 − α) ≈ 1.94 — the witnesses ride the bound",
+  "The chaining bill 1 + α — 3.14 over-full, 1.48 grown",
+  "REHASHING 7 → 31 — every key re-seated once, the honest slot-25 census",
+  "The growth law: the amortized honesty keeps every insert O(1) on average"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "para>para>para>heading>para>formula>para>callout>figure>para>terms>example>callout>callout>para>heading>para>equation>derivation>para>table>example>callout>para>heading>para>equation>para>para>table>callout>para>heading>para>algorithm>para>table>figure>para>callout>example>para>heading>para>para>callout>example>para>callout>quiz>exercises",
+ "blockCounts": {
+  "para": 21,
+  "heading": 5,
+  "formula": 1,
+  "callout": 8,
+  "figure": 2,
+  "terms": 1,
+  "example": 4,
+  "equation": 2,
+  "derivation": 1,
+  "table": 3,
+  "algorithm": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "1fe46258eecfff6f",
+  "d586e0f8b2b6fb31"
+ ],
+ "quizKeys": [
+  2,
+  0,
+  3,
+  0,
+  4
+ ],
+ "exerciseAnswers": [
+  "α = 15/7 ≈ 2.14 (chaining only — over-full) and α = 15/31 ≈ 0.48 (both disciplines); the desk skips the exact half of 15/30 = 0.5 because 30 is a power-of-two neighbour, and 31 is the honest prime.",
+  "31/16 = 1.9375 ≈ 1.94 at α = 0.48; 2 at α = 0.5; 10 at α = 0.9 — the geometric wall, and the reason the desk rehashes early.",
+  "1 + 2.14 ≈ 3.14 on the seven-slot register; 1 + 0.48 ≈ 1.48 on the grown one; the worst case walks the chain of 3 — Kiran, third at slot 0 — and the average never promised otherwise.",
+  "Anaya → 8, Farid → 25 (first of three), Omkar → 27; the census: 10 used, 6 lone, 4 colliding, longest chain still 3 at slot 25; α falls 2.14 → 0.48.",
+  "At most 31/16 = 1.9375 ≈ 1.94 (unsuccessful, uniform hashing); linear 2.0 rides just over — clustering breaks the assumption; double 1.53 rides under; chaining 1.48 by its own 1 + α; and the assumption is uniform hashing, named as one.",
+  "Growth inserts 2, 3, 5, 9 and 17 with bills 2, 3, 5, 9 and 17; re-seating work 1 + 2 + 4 + 8 + 16 = 31; total 32 + 31 = 63 writes — under two an insert; the law: O(1) amortized under any constant-factor growth, and the witnessed rung 7 → 31 costs fifteen re-seats, once."
+ ],
+ "termNames": [
+  "load factor",
+  "over-full register",
+  "the half-full register",
+  "the uniform-hashing ideal",
+  "the refusal",
+  "rehash",
+  "the amortized reading"
+ ],
+ "tableShapes": [
+  [
+   4,
+   4
+  ],
+  [
+   5,
+   2
+  ],
+  [
+   5,
+   15
+  ]
+ ],
+ "words": 10997
+}

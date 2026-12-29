@@ -1,0 +1,101 @@
+lesson_4.1
+{
+ "number": "4.1",
+ "title": "The Stack: LIFO, PUSH and POP",
+ "id": "ds-the-stack-lifo-push-pop",
+ "prereq": [
+  "ds-the-linked-idea",
+  "ds-unit-3-completion-review"
+ ],
+ "sources": [
+  "cs-ds-clrs3e",
+  "cs-ds-skiena3e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "The one-open-end discipline: LIFO, last in first out",
+  "The four verbs: push, pop, peek, isEmpty — all O(1)",
+  "The top-index arithmetic: one index is the whole array state",
+  "The overflow and underflow refusals priced honestly",
+  "The application census: the reversal, the call stack, the bracket gate"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>terms>callout>para>example>figure>para>table>para>para>heading>para>algorithm>para>para>para>para>para>table>para>para>callout>terms>heading>para>para>algorithm>para>callout>table>para>para>heading>para>example>figure>para>table>para>para>heading>para>para>para>terms>para>algorithm>table>para>para>heading>para>callout>table>para>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 33,
+  "terms": 3,
+  "callout": 4,
+  "example": 2,
+  "figure": 2,
+  "table": 6,
+  "algorithm": 3,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "20c7ac41d4b8a4f8",
+  "f25db8c484ffd8f8"
+ ],
+ "quizKeys": [
+  2,
+  4,
+  0,
+  3,
+  2
+ ],
+ "exerciseAnswers": [
+  "After the drill the dispenser holds t1 t2 t5 bottom to top, top = 3, length 3 — a further pop serves t5; the pops so far served t4, then t3.",
+  "The peeks report thali-4, then thali-3; the pops serve t4, then t3, then t2 — the lengths run 4, 4, 3, 3, 2, 1, and the column ends holding t1 alone.",
+  "top after the four stages: 6, then 6 (the seventh refused — overflow), then 5 (the pop accepted), then 6 (the re-push accepted); the guards are top = capacity before a push and top = 0 before a pop or peek.",
+  "No stack verb shifts because an open end never makes room; push and pop are $O(1)$ on both doors — index move plus write against two pointer writes, one re-aim — and the linked door wins when growth is unbounded.",
+  "T1 accepted — the gate ends empty; T2 refused at ) — the popped [ does not pair with it; T3 refused at the end — one ( is left over on the gate.",
+  "8 moves — 4 pushes + 4 pops — and 2n in general; the pointer reversal paid 4 re-directions + 1 head write with no siding: the siding spends moves and storage, the craft spends care, and both release M4 M3 M2 M1.",
+  "The states run c1, then c1 c2, then c1 c2 c3 (top = 3); the depot closes c3, then c2, then c1 — 6 moves in all; the structure is the machine’s call stack, forced on it by nesting itself."
+ ],
+ "termNames": [
+  "stack",
+  "top",
+  "push(x)",
+  "pop()",
+  "peek()",
+  "isEmpty()",
+  "LIFO (last in, first out)",
+  "capacity",
+  "overflow",
+  "underflow",
+  "the array door",
+  "the linked door",
+  "call stack",
+  "frame",
+  "unwind",
+  "bracket matching"
+ ],
+ "tableShapes": [
+  [
+   5,
+   10
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   4,
+   8
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   5,
+   7
+  ]
+ ],
+ "words": 10963
+}

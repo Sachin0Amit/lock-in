@@ -1,0 +1,379 @@
+{
+ "chapter": {
+  "number": 2,
+  "slug": "arrays-and-strings",
+  "title": "Arrays and Strings",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_2.1": {
+  "number": "2.1",
+  "title": "Arrays: the Contiguous Contract",
+  "id": "ds-arrays-contiguous-contract",
+  "prereq": [
+   "ds-why-organisation-beats-brute-force",
+   "ds-abstract-data-type-idea"
+  ],
+  "sources": [
+   "cs-ds-skiena3e",
+   "cs-ds-csapp3e",
+   "cs-ds-gate-s4"
+  ],
+  "concepts": [
+   "The contiguous contract: berth i+1 immediately after berth i",
+   "The fixed capacity: 72 declared at build time, no growth mid-journey",
+   "The O(1) access: berth i computed as base + 4·(i−1), never searched",
+   "The insert trap: 67 shifts for one berth, the 73rd passenger refused",
+   "The trade named: contiguity buys the arithmetic and charges the shifting"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>terms>callout>para>para>para>para>para>table>para>para>figure>para>para>para>callout>para>heading>para>formula>derivation>para>table>example>algorithm>para>para>callout>para>heading>para>para>para>callout>figure>example>algorithm>heading>para>para>terms>heading>para>table>para>para>callout>para>heading>para>para>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 31,
+   "terms": 2,
+   "callout": 6,
+   "table": 3,
+   "figure": 2,
+   "formula": 1,
+   "derivation": 1,
+   "example": 2,
+   "algorithm": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "8d3cf2e623ea79a4",
+   "98d6dbe4ced92b2b"
+  ],
+  "quizKeys": [
+   3,
+   0,
+   1,
+   4,
+   3
+  ],
+  "exerciseAnswers": [
+   "Berths 1, 9, 37, 40, 72 ride at base + 0, base + 32, base + 144, base + 156, base + 284; berth 9 is Indrayani’s, chapter 1’s walk priced as memory.",
+   "Berth 37 → berth 60: 23 berths, 92 bytes forward; berth 37 → berth 1: 36 berths, 144 bytes back — both one subtraction.",
+   "(a) 11 shifts — records 5..15 move to 6..16, berth 16 was free, the booking succeeds. (b) Refused at zero shifts — the check comes first; the ripple would have demanded 67 shifts (72 − 5) plus a berth 73 that cannot exist.",
+   "Berth 1 demands 71 shifts (72 − 1) against berth 5’s 67 (72 − 5); both grow linearly with the coach — the same cost-table row, $O(n)$, with the head as the worst case.",
+   "(i) In-place overwrite at base + 32 — zero shifts, $O(1)$. (ii) Six shifts (records 10..15 to 11..16), the newcomer at berth 10 — $O(n)$ in general.",
+   "Access $O(1)$ (base + 144 at berth 37), update $O(1)$ (berth 40 overwritten in place), insert $O(n)$ (67 shifts demanded at berth 5, 71 at the head), tail delete $O(1)$ (berth 72 cleared, zero shifts) — contiguity buys the arithmetic and charges the shifting.",
+   "The 73rd record cannot ride — 67 shifts re-seat berths 5..71 into 6..72 and berth 73 was never built; the naive clerk loses the tail record off the slab’s end, the honest clerk refuses the booking after one capacity check at zero shifts, and chapter 3’s linked list buys the cheap insert by selling the computed read."
+  ],
+  "termNames": [
+   "array",
+   "element (record)",
+   "index",
+   "base address",
+   "capacity",
+   "contiguous",
+   "byte offset",
+   "ripple",
+   "in-place update",
+   "capacity check"
+  ],
+  "tableShapes": [
+   [
+    2,
+    15
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    3,
+    4
+   ]
+  ]
+ },
+ "lesson_2.2": {
+  "number": "2.2",
+  "title": "The Address Arithmetic",
+  "id": "ds-address-arithmetic",
+  "prereq": [
+   "ds-arrays-contiguous-contract"
+  ],
+  "sources": [
+   "cs-ds-csapp3e",
+   "cs-ds-webref",
+   "cs-ds-gate-s4"
+  ],
+  "concepts": [
+   "Memory as a numbered byte street: base, offset, element width w",
+   "The 1D law: LOC(A[i]) = base + w·(i−1)",
+   "Row-major and column-major: the two flattening dialects",
+   "The 0-based and 1-based formula families",
+   "The w-trap and the 3D extension"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>callout>para>terms>equation>para>formula>derivation>para>callout>para>table>heading>para>callout>para>table>para>para>figure>para>para>heading>para>formula>para>derivation>para>example>table>para>para>formula>para>example>table>para>equation>callout>para>table>para>figure>para>para>callout>para>heading>para>para>formula>derivation>para>callout>table>para>heading>para>table>para>para>callout>formula>derivation>para>callout>heading>para>para>para>list>para>callout>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 36,
+   "callout": 9,
+   "terms": 1,
+   "equation": 2,
+   "formula": 5,
+   "derivation": 4,
+   "table": 7,
+   "figure": 2,
+   "example": 2,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "a7e1c84eb28d2bb2",
+   "c51782779c99f504"
+  ],
+  "quizKeys": [
+   2,
+   4,
+   2,
+   0,
+   3
+  ],
+  "exerciseAnswers": [
+   "base + 0 · base + 32 · base + 56 — and the $-1$ because offsets count predecessors, not positions.",
+   "576 cells; 2,304 bytes; 288 bytes per coach; $(1,1)$ at base and $(8,72)$ at element offset 575 (byte 2,300) in both dialects.",
+   "row-major 327 → 1,308 bytes; column-major 316 → 1,264 bytes; the disagreement 11 elements · 44 bytes.",
+   "both families land at element 168 · byte 672; the mixed-base trap lands at element 95 · byte 380 — 292 bytes early, silently.",
+   "grid 4,608 bytes; berth (3, 25) at 1,344 bytes row-major and 1,552 column-major; disagreement 208 bytes; cells and element offsets unchanged — only byte prices scaled.",
+   "1,728 cells; level 2 of (3, 25) at element offset 744 · byte 2,976; the whole stack 6,912 bytes."
+  ],
+  "termNames": [
+   "address",
+   "base address",
+   "offset",
+   "element width (w)",
+   "LOC",
+   "reservation grid"
+  ],
+  "tableShapes": [
+   [
+    4,
+    3
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    3,
+    5
+   ]
+  ]
+ },
+ "lesson_2.3": {
+  "number": "2.3",
+  "title": "Strings as Structures",
+  "id": "ds-strings-as-structures",
+  "prereq": [
+   "ds-address-arithmetic"
+  ],
+  "sources": [
+   "cs-ds-webref",
+   "cs-ds-clrs3e",
+   "cs-ds-gate-s4"
+  ],
+  "concepts": [
+   "The length question: where does a string end?",
+   "The NUL sentinel: len + 1 bytes, the O(n) walk",
+   "The length prefix: the O(1) read at the same byte price",
+   "The sentinel trap: an embedded NUL truncates silently",
+   "The two verdicts: O(1) length against a byte per string"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>para>callout>terms>para>table>para>para>para>callout>para>figure>para>list>example>para>para>para>heading>para>formula>para>table>para>algorithm>derivation>para>para>callout>para>heading>para>para>para>para>figure>example>callout>para>para>heading>para>para>table>para>algorithm>para>para>para>table>para>para>para>callout>heading>para>para>table>para>para>callout>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 38,
+   "callout": 6,
+   "terms": 1,
+   "table": 5,
+   "figure": 2,
+   "list": 1,
+   "example": 2,
+   "formula": 1,
+   "algorithm": 2,
+   "derivation": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "31118a40b6898eb9",
+   "5aaabb484e8e39cb"
+  ],
+  "quizKeys": [
+   4,
+   2,
+   0,
+   1,
+   2
+  ],
+  "exerciseAnswers": [
+   "Ambavane 8 characters → 9 cells; Ekveera 7 → 8; Hadshi 6 → 7 — the law: cells = len + 1.",
+   "Cell 1 holds the count 6; the board occupies 7 cells; the length read costs one cell — $O(1)$ — against the sentinel twin’s six-probe walk.",
+   "Nine probes — cells 1 through 9 — then the NUL at cell 10 halts the walk: return 9, class $O(n)$; the prefix board pays one read, $O(1)$.",
+   "12 characters, 13 cells: both payloads in order, both source NULs skipped, one fresh NUL at cell 13.",
+   "The walk stops at the eighth byte — i against o — after seven agreeing pairs; the identical-name case reads all 8 characters plus both NULs; a prefix pair checks counts first.",
+   "The demand is 20 slots by the board census, 19 cells after the honest trim; the 16-cell plate refuses both — budget before writing.",
+   "Abandon the sentinel: it cannot hold a NUL in the payload; the counted boards carry the zeros and keep the length honest, at their byte-per-string price."
+  ],
+  "termNames": [
+   "string",
+   "character",
+   "byte",
+   "payload",
+   "housekeeping cell",
+   "NUL (the sentinel byte)",
+   "length prefix"
+  ],
+  "tableShapes": [
+   [
+    3,
+    8
+   ],
+   [
+    4,
+    8
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    8
+   ],
+   [
+    3,
+    5
+   ]
+  ]
+ },
+ "lesson_2.R": {
+  "number": "2.R",
+  "title": "Unit 2 Completion Review",
+  "id": "ds-unit-2-completion-review",
+  "prereq": [
+   "ds-arrays-contiguous-contract",
+   "ds-address-arithmetic",
+   "ds-strings-as-structures"
+  ],
+  "sources": [
+   "cs-ds-skiena3e",
+   "cs-ds-csapp3e",
+   "cs-ds-webref",
+   "cs-ds-gate-s4"
+  ],
+  "concepts": [
+   "The unit recited: the contract, the arithmetic, the bytes",
+   "The concept map: three stations, three named edges",
+   "The witnesses re-run: every pinned number walked again",
+   "The craft census: the address-arithmetic GATE register",
+   "The ch.3 doorstep: the coupling answers the fixed capacity"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>para>callout>para>heading>para>para>para>table>para>example>para>figure>para>heading>para>table>para>para>para>formula>formula>formula>formula>heading>para>para>table>para>derivation>para>para>derivation>derivation>para>table>para>para>table>para>derivation>para>para>figure>terms>para>heading>para>callout>para>example>para>para>para>list>para>heading>para>para>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 36,
+   "callout": 3,
+   "table": 5,
+   "example": 2,
+   "figure": 2,
+   "formula": 4,
+   "derivation": 4,
+   "terms": 1,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "02098393a3ac5c64",
+   "51c130a236187868"
+  ],
+  "quizKeys": [
+   1,
+   4,
+   2,
+   3,
+   1
+  ],
+  "exerciseAnswers": [
+   "Berth 37 at base + 144; berth 1 at base + 0 and berth 72 at base + 284, each one probe.",
+   "Indrayani at base + 32; the last record at base + 56; the street is 60 bytes whole.",
+   "Characters 8/8/7/7/7/6/9/6; bytes null-terminated 9/9/8/8/8/7/10/7 — Ghodegoan longest at 9 characters, 10 bytes.",
+   "Access $O(1)$, update $O(1)$, head insert $O(n)$ with the 67-shift witness, tail delete $O(1)$ — the cost census recited.",
+   "23 berths (92 bytes) forward to berth 60; 36 berths (144 bytes) back to berth 1 — symmetric subtraction.",
+   "Element offset 168, byte offset 672; the corners: (1,1) at base in both dialects, (8,72) at element offset 575 row-major.",
+   "Both name the same berth at byte offset 672; the mixed feed lands at element offset 95 — a different cell.",
+   "(a) 12 characters, 13 bytes null-terminated; (b) 10 + 10 = 20 slots demanded against 16 — the overflow.",
+   "The board reads Amba — 4 characters, 5 bytes by the terminated read, though 9 cells are occupied.",
+   "Row-major 327 elements = 1,308 bytes; column-major 316 elements = 1,264 bytes — 11 elements, 44 bytes apart.",
+   "(a) 1,728 cells; level 2 of coach 3 berth 25 at element offset 744; (b) 576 × 8 = 4,608 bytes — the w-trap.",
+   "Indrayani at base + 32; berth 37 at base + 144; the streets read 60 and 288 bytes whole — one law.",
+   "Prefix: $O(1)$ length, up-front concat accounting, no forbidden byte — pays a byte per string; sentinel: space ties on this board (len + 1 both ways), $O(n)$ length walk, embedded NUL forbidden."
+  ],
+  "termNames": [
+   "contiguity",
+   "fixed capacity",
+   "address arithmetic",
+   "row-major",
+   "column-major",
+   "the w-trap",
+   "sentinel",
+   "length prefix",
+   "the insert trap",
+   "the cost table"
+  ],
+  "tableShapes": [
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    3,
+    8
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "2.1": 9147,
+  "2.2": 10068,
+  "2.3": 10530,
+  "2.R": 10713
+ }
+}

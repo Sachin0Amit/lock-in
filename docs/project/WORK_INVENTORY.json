@@ -2,7 +2,11 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
+<<<<<<< HEAD
   "generated": "2026-12-29 07:09:35 (Asia/Kolkata)",
+=======
+  "generated": "2026-12-29 07:09:17 (Asia/Kolkata)",
+>>>>>>> 7c31960e (eli5 retrofit lane: RUN 7 — data-structures ch.1 'The Organisation of Data' CLOSED COMPLETE 4/4 — ds11 agent first-try (+236), ds12/ds13/ds1R orchestrator direct-write on 7 empty launches (the degraded-gateway law); the seat-checker instruments born (eli5_ds_check_seat.py + eli5_ds_seat_census.ts, live-census vs banked pins) ALL PASS x4; chapter census ZERO DRIFT +427 words (33,430->33,857, every lesson grew); scoped tsc 0 + eslint 0; lib:pack v5 9,002,196 words (+427 exact) + lib:check PASS; routes 200 x3 fresh-content proof; the per-lesson-boot battery scripts/e2e-eli5-ds1-perlesson.sh 8/8 PASS (quiz 5/5 on the seated keys x4, KaTeX 26-164, overflow 0 at 1280+390, console 0) + VLM 1.1 light+dark PASS; the banked grounds for ALL 9 ds chapters staged (census/pins/specs/splits per chapter, eli5_ds.py splitter verified byte-exact 9/9); STEP-0 stale-head pull lossless (HEAD 741 behind, blob-classified, ds ground tar-banked + restored, hard-sync fe9bdaf7); ledgers + pointer -> ch.2-9 DEBT-FIRST (the gateway wall held all fire; RUN 8 finishes the book))
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -32704,7 +32708,7 @@
             "number": 1,
             "slug": "the-organisation-of-data",
             "title": "The Organisation of Data",
-            "summary": "Why organisation beats brute force priced on a search’s cost, the abstract data type as the honest contract (what a structure promises, never how), and the complexity vocabulary borrowed briefly from Algorithms — the book’s own spine for every later claim.",
+            "summary": "Organisation beats brute force, and the price is a search’s cost. The abstract data type is the honest contract: a structure promises what it does, never how it is kept. And the complexity vocabulary — borrowed briefly from Algorithms — prices every promise. It is the book’s own spine for every later claim.",
             "status": "complete",
             "lessonsWritten": 4,
             "plannedLessons": [],
@@ -32716,8 +32720,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7872,
-                "readMins": 39,
+                "words": 8108,
+                "readMins": 41,
                 "concepts": [
                   "The linear scan: one probe per passenger, the line walked honestly",
                   "The sort-honesty: a PNR-sorted manifest buys PNR search only",
@@ -32776,8 +32780,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8009,
-                "readMins": 40,
+                "words": 8117,
+                "readMins": 41,
                 "concepts": [
                   "The ADT contract: operations named, representation hidden",
                   "The stack: push, pop, peek, isEmpty — LIFO priced on the plate dispenser",
@@ -32834,8 +32838,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8879,
-                "readMins": 44,
+                "words": 8901,
+                "readMins": 45,
                 "concepts": [
                   "The probe unit: one array read plus one comparison",
                   "The constant class: berth i at base + i, computed not searched",
@@ -32896,8 +32900,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8670,
-                "readMins": 43,
+                "words": 8731,
+                "readMins": 44,
                 "concepts": [
                   "The unit recited: three seats plus the review on one valley line",
                   "The concept map: brute force, organisation, contract, price",
@@ -32952,7 +32956,7 @@
                 "termsDefined": 10
               }
             ],
-            "words": 33430
+            "words": 33857
           },
           {
             "number": 2,
@@ -220982,6 +220986,7 @@
           "del": 427
         }
       ]
+<<<<<<< HEAD
     },
     {
       "sha": "926834e55ee45482dbf199f71904ae2e73111e22",
@@ -221128,6 +221133,8 @@
           "del": 0
         }
       ]
+=======
+>>>>>>> 7c31960e (eli5 retrofit lane: RUN 7 — data-structures ch.1 'The Organisation of Data' CLOSED COMPLETE 4/4 — ds11 agent first-try (+236), ds12/ds13/ds1R orchestrator direct-write on 7 empty launches (the degraded-gateway law); the seat-checker instruments born (eli5_ds_check_seat.py + eli5_ds_seat_census.ts, live-census vs banked pins) ALL PASS x4; chapter census ZERO DRIFT +427 words (33,430->33,857, every lesson grew); scoped tsc 0 + eslint 0; lib:pack v5 9,002,196 words (+427 exact) + lib:check PASS; routes 200 x3 fresh-content proof; the per-lesson-boot battery scripts/e2e-eli5-ds1-perlesson.sh 8/8 PASS (quiz 5/5 on the seated keys x4, KaTeX 26-164, overflow 0 at 1280+390, console 0) + VLM 1.1 light+dark PASS; the banked grounds for ALL 9 ds chapters staged (census/pins/specs/splits per chapter, eli5_ds.py splitter verified byte-exact 9/9); STEP-0 stale-head pull lossless (HEAD 741 behind, blob-classified, ds ground tar-banked + restored, hard-sync fe9bdaf7); ledgers + pointer -> ch.2-9 DEBT-FIRST (the gateway wall held all fire; RUN 8 finishes the book))
     }
   ],
   "totals": {
@@ -221136,11 +221143,19 @@
     "booksLive": 269,
     "chaptersWritten": 264,
     "chaptersInProgress": 0,
+<<<<<<< HEAD
     "lessonsWritten": 1179,
     "wordsAuthored": 9027399,
     "termsDefined": 10457,
     "quizItems": 5895,
     "exerciseQuestions": 13659,
+=======
+    "lessonsWritten": 1175,
+    "wordsAuthored": 9002196,
+    "termsDefined": 10421,
+    "quizItems": 5875,
+    "exerciseQuestions": 13599,
+>>>>>>> 7c31960e (eli5 retrofit lane: RUN 7 — data-structures ch.1 'The Organisation of Data' CLOSED COMPLETE 4/4 — ds11 agent first-try (+236), ds12/ds13/ds1R orchestrator direct-write on 7 empty launches (the degraded-gateway law); the seat-checker instruments born (eli5_ds_check_seat.py + eli5_ds_seat_census.ts, live-census vs banked pins) ALL PASS x4; chapter census ZERO DRIFT +427 words (33,430->33,857, every lesson grew); scoped tsc 0 + eslint 0; lib:pack v5 9,002,196 words (+427 exact) + lib:check PASS; routes 200 x3 fresh-content proof; the per-lesson-boot battery scripts/e2e-eli5-ds1-perlesson.sh 8/8 PASS (quiz 5/5 on the seated keys x4, KaTeX 26-164, overflow 0 at 1280+390, console 0) + VLM 1.1 light+dark PASS; the banked grounds for ALL 9 ds chapters staged (census/pins/specs/splits per chapter, eli5_ds.py splitter verified byte-exact 9/9); STEP-0 stale-head pull lossless (HEAD 741 behind, blob-classified, ds ground tar-banked + restored, hard-sync fe9bdaf7); ledgers + pointer -> ch.2-9 DEBT-FIRST (the gateway wall held all fire; RUN 8 finishes the book))
     "blockTotals": {
       "para": 27454,
       "callout": 7303,

@@ -1,0 +1,76 @@
+lesson_9.2
+{
+ "number": "9.2",
+ "title": "The Craft Census",
+ "id": "ds-craft-census",
+ "prereq": [
+  "ds-structure-map-costs"
+ ],
+ "sources": [
+  "cs-ds-clrs3e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "THE TRACE FAMILIES re-censed by family with their chapter of origin",
+  "THE FRESH DRILLS LAW: the census names the family, the exercises drilled it",
+  "THE WEEK PLAN: the four-week revision ladder",
+  "The university-implementation register named alongside the GATE traces",
+  "The two registers as one census: the multiple-choice face and the laboratory face"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>callout>terms>para>para>figure>heading>para>table>para>derivation>para>para>example>para>para>para>callout>heading>para>table>para>para>callout>example>para>equation>para>para>formula>example>para>para>heading>para>callout>para>callout>heading>para>list>algorithm>para>figure>para>heading>para>para>para>callout>example>para>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 29,
+  "callout": 6,
+  "terms": 1,
+  "figure": 2,
+  "table": 2,
+  "derivation": 1,
+  "example": 4,
+  "equation": 1,
+  "formula": 1,
+  "list": 1,
+  "algorithm": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "84286abca59fa810",
+  "39cdd04e3d599188"
+ ],
+ "quizKeys": [
+  1,
+  0,
+  3,
+  2,
+  0
+ ],
+ "exerciseAnswers": [
+  "Chapters 1, 2, 3, 4 and 4; the witnesses as pinned above; the ring arithmetic and the expression conversions share chapter 4, and chapters 1 and 5 share Indrayani 45905 and Jayant 46546 — the gap’s two ends and the tree’s parting pair.",
+  "Week 1 chapters 2 to 4 opened by chapter 1’s walk; week 2 chapters 5 and 6; week 3 chapters 7 and 8; week 4 chapter 9. The trees hold a week for their four-family depth, and week 4 alone owns the whole map at once.",
+  "The twelve rows as pinned; the law as stated, with week 4 re-censused rather than re-walked; and 47187 riding the halving walk, the BST walk and the division hash — three rows, one booking.",
+  "30 / 15 = 2.0 with Omkar paying 5; 23 / 15 ≈ 1.53 with no bill over three; the second hash’s stride breaks the cluster; the retired waste is the 49,752-slot register, and the growth is the rehash 7 → 31.",
+  "The GATE face: name the one-turn repair of the RR chain (41207-43952-46546, BF −2 to every BF 0, O(1) pointer work); the laboratory face: implement and regression-test the four cases; each face assumes what the other supplies — recognition against construction — and one census holds both.",
+  "(i) the expression conversions, ch. 4; (ii) the ring arithmetic, ch. 4; (iii) the binary search walk’s absence proof, ch. 1, and the BST walk’s delete, ch. 5; (iv) the BFS order, ch. 8; (v) the union ledger, ch. 8; and 45905 — with 46546 — counts twice: the manifest’s gap and the tree’s parting and successor."
+ ],
+ "termNames": [
+  "Trace family",
+  "Craft census",
+  "Flagship witness",
+  "Chapter of origin",
+  "Fresh drill",
+  "Register"
+ ],
+ "tableShapes": [
+  [
+   4,
+   5
+  ],
+  [
+   4,
+   7
+  ]
+ ],
+ "words": 10553
+}

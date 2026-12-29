@@ -1,0 +1,96 @@
+lesson_2.2
+{
+ "number": "2.2",
+ "title": "The Address Arithmetic",
+ "id": "ds-address-arithmetic",
+ "prereq": [
+  "ds-arrays-contiguous-contract"
+ ],
+ "sources": [
+  "cs-ds-csapp3e",
+  "cs-ds-webref",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "Memory as a numbered byte street: base, offset, element width w",
+  "The 1D law: LOC(A[i]) = base + w·(i−1)",
+  "Row-major and column-major: the two flattening dialects",
+  "The 0-based and 1-based formula families",
+  "The w-trap and the 3D extension"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>callout>para>terms>equation>para>formula>derivation>para>callout>para>table>heading>para>callout>para>table>para>para>figure>para>para>heading>para>formula>para>derivation>para>example>table>para>para>formula>para>example>table>para>equation>callout>para>table>para>figure>para>para>callout>para>heading>para>para>formula>derivation>para>callout>table>para>heading>para>table>para>para>callout>formula>derivation>para>callout>heading>para>para>para>list>para>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 36,
+  "callout": 9,
+  "terms": 1,
+  "equation": 2,
+  "formula": 5,
+  "derivation": 4,
+  "table": 7,
+  "figure": 2,
+  "example": 2,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "a7e1c84eb28d2bb2",
+  "c51782779c99f504"
+ ],
+ "quizKeys": [
+  2,
+  4,
+  2,
+  0,
+  3
+ ],
+ "exerciseAnswers": [
+  "base + 0 · base + 32 · base + 56 — and the $-1$ because offsets count predecessors, not positions.",
+  "576 cells; 2,304 bytes; 288 bytes per coach; $(1,1)$ at base and $(8,72)$ at element offset 575 (byte 2,300) in both dialects.",
+  "row-major 327 → 1,308 bytes; column-major 316 → 1,264 bytes; the disagreement 11 elements · 44 bytes.",
+  "both families land at element 168 · byte 672; the mixed-base trap lands at element 95 · byte 380 — 292 bytes early, silently.",
+  "grid 4,608 bytes; berth (3, 25) at 1,344 bytes row-major and 1,552 column-major; disagreement 208 bytes; cells and element offsets unchanged — only byte prices scaled.",
+  "1,728 cells; level 2 of (3, 25) at element offset 744 · byte 2,976; the whole stack 6,912 bytes."
+ ],
+ "termNames": [
+  "address",
+  "base address",
+  "offset",
+  "element width (w)",
+  "LOC",
+  "reservation grid"
+ ],
+ "tableShapes": [
+  [
+   4,
+   3
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   3,
+   5
+  ]
+ ],
+ "words": 9919
+}

@@ -1,0 +1,92 @@
+lesson_1.1
+{
+ "number": "1.1",
+ "title": "Why Organisation Beats Brute Force",
+ "id": "ds-why-organisation-beats-brute-force",
+ "prereq": [],
+ "sources": [
+  "cs-ds-clrs3e",
+  "cs-ds-skiena3e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "The linear scan: one probe per passenger, the line walked honestly",
+  "The sort-honesty: a PNR-sorted manifest buys PNR search only",
+  "The binary walk: halve the ledger, probe the mid, verdict every step",
+  "The worst-case law: the 15-roster answered in 4 probes",
+  "The scale honesty: twenty times the passengers for 5 extra probes"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>callout>terms>table>para>para>heading>para>para>para>algorithm>para>example>table>figure>para>para>derivation>callout>para>heading>para>para>list>para>algorithm>para>example>table>figure>para>para>para>table>para>derivation>callout>terms>para>para>heading>para>para>para>table>para>equation>formula>formula>para>callout>callout>heading>para>para>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 30,
+  "callout": 5,
+  "terms": 2,
+  "table": 5,
+  "algorithm": 2,
+  "example": 2,
+  "figure": 2,
+  "derivation": 2,
+  "list": 1,
+  "equation": 1,
+  "formula": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "9f336268ced543de",
+  "ad696870fc519720"
+ ],
+ "quizKeys": [
+  2,
+  0,
+  3,
+  1,
+  0
+ ],
+ "exerciseAnswers": [
+  "Omkar is found at position 15 on the 15th probe; an absent name also exhausts all 15 probes — the worst case either way.",
+  "Average successful walk: 30.5 probes; worst case: 60 probes.",
+  "Probes at 8, 12, 10, 11 — Kiran found at position 11 on the 4th probe.",
+  "Absent — probes 8, 12, 10, 9 (4 probes); the insertion point lies between PNR 45905 and PNR 46546.",
+  "⌈log₂ 60⌉ = 6 (32 < 60 ≤ 64); ⌈log₂ 1200⌉ = 11 (1024 < 1200 ≤ 2048); twenty times the passengers for five more probes.",
+  "Unsound — searching Pratik by name discards his own position 5 at the first probe; repair by sorting once on the name key, or by querying the sorted PNR column instead."
+ ],
+ "termNames": [
+  "manifest",
+  "PNR (Passenger Name Record)",
+  "roster",
+  "probe",
+  "brute force",
+  "organisation",
+  "candidate window",
+  "low / high",
+  "mid",
+  "insertion point",
+  "ceiling ⌈ ⌉"
+ ],
+ "tableShapes": [
+  [
+   3,
+   15
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   6,
+   4
+  ],
+  [
+   6,
+   4
+  ],
+  [
+   5,
+   3
+  ]
+ ],
+ "words": 7872
+}

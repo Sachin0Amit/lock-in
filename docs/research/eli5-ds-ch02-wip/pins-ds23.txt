@@ -1,0 +1,90 @@
+lesson_2.3
+{
+ "number": "2.3",
+ "title": "Strings as Structures",
+ "id": "ds-strings-as-structures",
+ "prereq": [
+  "ds-address-arithmetic"
+ ],
+ "sources": [
+  "cs-ds-webref",
+  "cs-ds-clrs3e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "The length question: where does a string end?",
+  "The NUL sentinel: len + 1 bytes, the O(n) walk",
+  "The length prefix: the O(1) read at the same byte price",
+  "The sentinel trap: an embedded NUL truncates silently",
+  "The two verdicts: O(1) length against a byte per string"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>para>callout>terms>para>table>para>para>para>callout>para>figure>para>list>example>para>para>para>heading>para>formula>para>table>para>algorithm>derivation>para>para>callout>para>heading>para>para>para>para>figure>example>callout>para>para>heading>para>para>table>para>algorithm>para>para>para>table>para>para>para>callout>heading>para>para>table>para>para>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 38,
+  "callout": 6,
+  "terms": 1,
+  "table": 5,
+  "figure": 2,
+  "list": 1,
+  "example": 2,
+  "formula": 1,
+  "algorithm": 2,
+  "derivation": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "31118a40b6898eb9",
+  "5aaabb484e8e39cb"
+ ],
+ "quizKeys": [
+  4,
+  2,
+  0,
+  1,
+  2
+ ],
+ "exerciseAnswers": [
+  "Ambavane 8 characters → 9 cells; Ekveera 7 → 8; Hadshi 6 → 7 — the law: cells = len + 1.",
+  "Cell 1 holds the count 6; the board occupies 7 cells; the length read costs one cell — $O(1)$ — against the sentinel twin’s six-probe walk.",
+  "Nine probes — cells 1 through 9 — then the NUL at cell 10 halts the walk: return 9, class $O(n)$; the prefix board pays one read, $O(1)$.",
+  "12 characters, 13 cells: both payloads in order, both source NULs skipped, one fresh NUL at cell 13.",
+  "The walk stops at the eighth byte — i against o — after seven agreeing pairs; the identical-name case reads all 8 characters plus both NULs; a prefix pair checks counts first.",
+  "The demand is 20 slots by the board census, 19 cells after the honest trim; the 16-cell plate refuses both — budget before writing.",
+  "Abandon the sentinel: it cannot hold a NUL in the payload; the counted boards carry the zeros and keep the length honest, at their byte-per-string price."
+ ],
+ "termNames": [
+  "string",
+  "character",
+  "byte",
+  "payload",
+  "housekeeping cell",
+  "NUL (the sentinel byte)",
+  "length prefix"
+ ],
+ "tableShapes": [
+  [
+   3,
+   8
+  ],
+  [
+   4,
+   8
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   4,
+   8
+  ],
+  [
+   3,
+   5
+  ]
+ ],
+ "words": 10244
+}

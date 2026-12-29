@@ -1,0 +1,30 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/** Data Structures - chapter 8 "Graphs and Sets" (the connectivity chapter:
+ * the network as a structure; whole-chapter 5-of-5: CS RUN 63, 2026-12-12,
+ * under the owner directive 'pause dbms and start authoring data structure
+ * book and finish it completely'). The bank-first swarm: pins-ds8.txt 42
+ * witnesses ALL GREEN before any prose — OUR OWN monsoon maintenance map
+ * (the 8 stations, the 11 tracks); five seats authored against COMMON_SPEC
+ * + seat specs on the SAME railway world — flown through FOUR sandbox
+ * recycles (the eleventh destroyed the first swarm's untracked parts; the
+ * seats were re-flown and shelter-committed one by one, seat 81's last
+ * third orchestrator-written). Seat 8.1 walks the idea (the vocabulary
+ * census, THE HANDSHAKE 22 = 2E, the ring of five with the cycle rank 4,
+ * the one-component ledger 7 merges + 4 refused); 8.2 the representations
+ * (the matrix 64/22/42 against the list's 22 entries; the space price;
+ * the queries priced; the choice table); 8.3 the traversals (THE BFS
+ * order and frontier levels, THE DFS order, both O(V + E)); 8.4 the
+ * union-find (THE FLOOD's 4 severed tracks, the 6+1 union ledger with the
+ * refused ring track, the 2-component after-state, path compression and
+ * union by rank, the inverse-Ackermann bound, the Kruskal doorstep); 8.R
+ * the unit review. Quiz keys pairwise distinct, banked-disjoint
+ * near-permutations against the 226-tuple ledger. The palette is the DLD
+ * slate scheme — the library-wide standard.
+ *
+ * PROVENANCE: ground = cs-ds-clrs3e (ch.22.1-22.3 'Elementary Graph
+ * Algorithms', the banked extract) + cs-ds-sedgewick4e (ch.1.5 union-find,
+ * the banked extract) + cs-ds-gate-s4 — absorbed, never reproduced. OUR
+ * OWN Amba Valley Railway world (the monsoon maintenance map) replaces
+ * the books' examples throughout.
+ */

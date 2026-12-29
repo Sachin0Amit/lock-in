@@ -1,0 +1,16 @@
+
+export const chapter8: Chapter = {
+  number: 8,
+  slug: 'graphs-and-sets',
+  title: 'Graphs and Sets',
+  summary: 'The graph idea with its vocabulary (cross-referenced to Discrete Mathematics’ theory), the representation census (adjacency matrix versus list priced on space and degree queries), depth-first and breadth-first traversals as structure discipline, and the disjoint-set/union-find structure with its near-constant craft.',
+  status: 'complete',
+  lessons: [
+  lesson81,
+  lesson82,
+  lesson83,
+  lesson84,
+  lesson8R
+  ],
+  plannedLessons: [],
+}

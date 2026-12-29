@@ -1,0 +1,92 @@
+lesson_5.6
+{
+ "number": "5.6",
+ "title": "External Balance: B, B+ and B* Trees",
+ "id": "ds-external-balance-b-trees",
+ "prereq": [
+  "ds-threaded-binary-tree"
+ ],
+ "sources": [
+  "cs-ds-clrs3e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "The disk demand: disk reads blocks, the tree must fan out (the 3-probe archive)",
+  "The B-tree census: degree t, t−1..2t−1 keys, t..2t children per node",
+  "The height law: height at most ⌈logₜ((n+1)/2)⌉",
+  "The B+ variant: all data in the linked leaves, pure-index internals",
+  "The B* variant: nodes at least 2/3 full — shallower trees",
+  "The DBMS hand-off: B+ trees as indexes are the DBMS book’s subject"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>para>para>terms>figure>callout>example>heading>para>para>para>figure>terms>callout>example>table>para>heading>para>algorithm>para>callout>derivation>formula>formula>example>para>heading>para>para>terms>para>algorithm>para>table>callout>example>para>heading>para>para>callout>terms>table>heading>para>list>callout>para>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 22,
+  "terms": 4,
+  "figure": 2,
+  "callout": 7,
+  "example": 4,
+  "table": 3,
+  "algorithm": 2,
+  "derivation": 1,
+  "formula": 2,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "9657f4082420461b",
+  "74cdc37a07a43a7b"
+ ],
+ "quizKeys": [
+  4,
+  2,
+  3,
+  1,
+  1
+ ],
+ "exerciseAnswers": [
+  "t = 2: 1 … 3 keys, 2 … 4 children — the 2-3-4 census. t = 100: 99 … 199 keys, 100 … 200 children. Keys = children − 1 at every edge of both bands.",
+  "Binary spine: ⌈log₂ 1,000,001⌉ = 20 levels, one read per level — 20 probes. The 100-way archive: 100³ = 1,000,000 booking slots, one read per rung — 3 probes.",
+  "h ≤ ⌈log₁₀₀ 500,000.5⌉ = 3, for 100² = 10,000 falls short of 500,000.5 and 100³ = 1,000,000 covers it. The sparsest 3-read tree holds at least 19,999 keys — a million fits; the sparsest 4-read tree needs 1,999,999 — never forceable. The archive stands three reads tall.",
+  "The B+ walk: 3 + 3 = 6 probes. The plain B-tree: 4 × 3 = 12. General census: 3 + (m − 1) against 3m for m in-range leaves — the chain wins, and the margin grows a leaf at a time.",
+  "B floor: t of 2t = 1/2. B* floor at t = 2: 2/3 × 3 = 2 keys of a 3-key capacity, against the B floor of 1. The 2-into-3 split: 3 + 3 + the arriving key = 4t − 1 = 7 keys spread 2, 2, 3 — every node past the floor — and fuller nodes mean fewer blocks and a shallower tree.",
+  "Order 4 is t = 2 — the 2-3-4 census: 1 … 3 keys, 2 … 4 children per non-root node. The bound holds: ⌈log₂ 500,000.5⌉ = 19, for 2¹⁸ = 262,144 falls short and 2¹⁹ = 524,288 covers it. The 19 against the spine’s 20: the census floor forbids the single-child lean, so the sparsest legal shape doubles every rung — 2ʰ − 1 keys at h reads. The disk-scale running belongs to Database Management Systems."
+ ],
+ "termNames": [
+  "external memory",
+  "block (page)",
+  "disk probe",
+  "buffer",
+  "fan-out",
+  "multiway node",
+  "B-tree",
+  "minimum degree",
+  "2-3-4 tree",
+  "root exemption",
+  "split",
+  "B+ tree",
+  "pure index",
+  "leaf chain",
+  "sequential set",
+  "B* tree",
+  "occupancy (fill factor)",
+  "index"
+ ],
+ "tableShapes": [
+  [
+   6,
+   3
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   4,
+   5
+  ]
+ ],
+ "words": 10420
+}

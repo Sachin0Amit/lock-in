@@ -1,0 +1,96 @@
+lesson_5.R
+{
+ "number": "5.R",
+ "title": "Unit 5 Completion Review",
+ "id": "ds-unit-5-completion-review",
+ "prereq": [
+  "ds-tree-idea-traversal-census",
+  "ds-binary-trees-properties",
+  "ds-bst-search-as-structure",
+  "ds-avl-balance-problem",
+  "ds-threaded-binary-tree",
+  "ds-external-balance-b-trees"
+ ],
+ "sources": [
+  "cs-ds-clrs3e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "The unit recited: six content seats + the review, the book’s biggest chapter",
+  "The concept map: idea → binary census → BST → AVL → threads → disk",
+  "The witnesses re-run: every engine-pinned number walked again",
+  "The craft census: traversal traces, BST walks, rotation identification, B-tree arithmetic",
+  "The cost table: every structure priced so far"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>para>table>para>callout>example>heading>para>para>figure>para>callout>table>example>heading>para>para>para>algorithm>example>table>para>para>equation>formula>table>callout>para>para>example>table>callout>para>para>example>table>para>derivation>para>para>formula>example>callout>heading>para>list>para>figure>para>para>list>callout>heading>para>para>formula>example>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 26,
+  "table": 6,
+  "callout": 6,
+  "example": 7,
+  "figure": 2,
+  "algorithm": 1,
+  "equation": 1,
+  "formula": 3,
+  "derivation": 1,
+  "list": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "7bc3d1ad117c9147",
+  "51f42b32b2c56d53"
+ ],
+ "quizKeys": [
+  4,
+  4,
+  1,
+  0,
+  3
+ ],
+ "exerciseAnswers": [
+  "Preorder HQ, West, Ambavane, Bhorgiri, Cheladi, East, Dhamane, Ekveera, North, Fagane, Ghodegoan, Hadshi; postorder Ambavane, Bhorgiri, Cheladi, West, Dhamane, Ekveera, East, Fagane, Ghodegoan, Hadshi, North, HQ; level order HQ, West, East, North, then the eight stations. Endpoints: preorder HQ … Hadshi, postorder Ambavane … HQ, level order HQ … Hadshi. Every walk: 12 visits, exactly once each.",
+  "Levels: 1, 2, 4, 8 seats, filled exactly — 1 + 2 + 4 + 8 = 15 = 2⁴ − 1. The fifteen force height ⌈log₂ 16⌉ − 1 = 3; the eight stations force ⌈log₂ 9⌉ − 1 = 3 — the same minimum, because 8 opens level 3 and 15 fills it.",
+  "On the spine: found at the eleventh probe, having read ranks 1 through 11 in order. On the balanced tree: found at the fourth probe along 45264 → 47828 → 46546 → 47187, the candidates halving 15 → 7 → 3 → 1. The height sets the price: 14 against 3.",
+  "2 × 15 = 30 links bought, 14 spent on edges, 16 = 15 + 1 null links — the census n + 1. The threads convert them: right nulls to inorder successors, left nulls to predecessors, and the inorder walk needs no stack and no recursion.",
+  "45264 depth 0; 42640 and 47828 depth 1; 41538, 43952, 46546 and 49110 depth 2; 41207, 45905 and 47187 depth 3. The tree’s height is 3; 46546’s subtree has height 1. The eight leaves of level 3 — and only they — have depth equal to the height.",
+  "Balanced tree: not found in 4 probes, ending at 45905’s null right link — the gap between 45905 and 46546, exactly where an insert of 46000 grafts. Spine: refused at the tenth probe, at 46546’s null left link.",
+  "(a) BF −2 at 46546, the steps RIGHT then RIGHT — RR; one left rotation at 46546. (b) BF +2 at 47828, the steps LEFT then RIGHT — LR; left rotation at the child 46546, then right rotation at 47828. Both end: 47187 root, 46546 left, 47828 right, height 1, every BF 0.",
+  "Height 3 is exact: 100² = 10,000 < 1,000,000 = 100³. The binary archive pays ≈ 20 reads (2²⁰ = 1,048,576 first passes a million). The nodes hold 49 to 99 keys over 50 to 100 children — t = 50.",
+  "Fourteen: 7 < 14 ≤ 15 forces height 3. Thirty-one: ⌈log₂ 32⌉ − 1 = 4 — the perfect tree 2⁵ − 1 = 31 achieves it. Thirty-two: ⌈log₂ 33⌉ − 1 = 5 — the thirty-second booking opens level 5, as the sixteenth opened level 4 and the eighth level 3.",
+  "(a) Height 14, Kiran at 11 probes — the arrival order rules. (b) Height 3, Kiran at 4 probes — the builder’s one-time care. (c) Height 4, Kiran at at most 5 hops — the law at every graft, O(1) a repair.",
+  "45905: right thread → 46546, left thread → 45264. 47187: right thread → 47828 (left thread → 46546). 41207, the leftmost node: his left thread aims nowhere — no predecessor exists; the walk starts there. The threaded inorder walk needs no stack and no recursion.",
+  "Node 9 → parent ⌊9/2⌋ = 4. Node 7 → children 14 and 15. Node 8 → none (16 and 17 lie beyond n = 15). Height 3 — the perfect tree 1 + 2 + 4 + 8 = 15. The serve reads cell 1 and sifts at most 3 edges — O(log n) against the O(n) scan.",
+  "Minimum height 3: 100² = 10,000 < 1,000,000 = 100³, achieved exactly. The fourth level opens at the million-and-first booking — 1,000,001 — with a ceiling of 100⁴ = 100,000,000; the binary parallel opens level 4 at its own sixteenth node."
+ ],
+ "termNames": [],
+ "tableShapes": [
+  [
+   4,
+   6
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   5,
+   3
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   5,
+   3
+  ],
+  [
+   4,
+   3
+  ]
+ ],
+ "words": 14393
+}

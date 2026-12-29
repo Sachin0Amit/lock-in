@@ -1,0 +1,29 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/** Data Structures - chapter 4 "Stacks and Queues"
+ * (whole-chapter 4-of-4: CS RUN 59, 2026-12-11 — the discipline chapter,
+ * under the owner directive 'pause dbms and start authoring data structure
+ * book and finish it completely'). The bank-first swarm: pins-ds4.txt 46
+ * witnesses ALL GREEN before any prose; four seats authored against
+ * COMMON_SPEC + seat specs on the SAME railway world (the plate dispenser,
+ * the platform bench ring, the waitlist, the fare expressions). Seat 4.1
+ * walks the stack (the plate walk t4-first, the peek law, the top-index
+ * arithmetic, the overflow/underflow refusals, the siding reversal M4-M3-
+ * M2-M1 in 8 moves, the call-stack clipboard, the bracket gate); 4.2
+ * walks the queue family (the tea-stall line, THE RING with the wrap
+ * arithmetic (7+1) mod 8 = 0 and the false-full trap front=2 rear=1 with
+ * both dialects, the deque's four verbs, the priority waitlist with the
+ * O(n) scan against ch.6's O(log n) promise); 4.3 works the expressions
+ * (the fares 104 and 64, the postfix forms 40 12 + 2 x and 40 12 2 x +,
+ * the shunting-yard conversion, the evaluation traces 52→104 and 24→64,
+ * the single-scan census); 4.R recites the unit (the concept map, every
+ * witness re-run, the fresh drills (24+18)×3 = 126 and the 6-slot ring,
+ * the ch.5 doorstep). Quiz keys pairwise distinct, banked-disjoint
+ * near-permutations against the 207-tuple ledger. The palette is the DLD
+ * slate scheme — the library-wide standard.
+ *
+ * PROVENANCE: ground = cs-ds-clrs3e (ch.10.1 stacks and queues, the banked
+ * extract) + cs-ds-skiena3e (ch.3 the containers, the banked extract) +
+ * cs-ds-gate-s4 — absorbed, never reproduced. OUR OWN Amba Valley Railway
+ * world replaces the books' examples throughout.
+ */

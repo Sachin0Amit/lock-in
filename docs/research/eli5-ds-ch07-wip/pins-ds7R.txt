@@ -1,0 +1,108 @@
+lesson_7.R
+{
+ "number": "7.R",
+ "title": "Unit 7 Completion Review",
+ "id": "ds-unit-7-completion-review",
+ "prereq": [
+  "ds-hash-functions-direct-address",
+  "ds-collision-resolution-chaining-probing",
+  "ds-load-factor-arithmetic-rehashing"
+ ],
+ "sources": [
+  "cs-ds-clrs3e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "The unit recited: 3 content seats + the review — the O(1)-honest unit",
+  "The concept map: the promise → the hash function → the collision discipline → the load-factor law → the growth",
+  "The witnesses re-run: every engine-pinned number walked again",
+  "The craft census: hash-function identification, probe traces, the α arithmetic",
+  "The cost table updated: ten structures priced, array through hash"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>terms>table>para>callout>example>heading>para>para>figure>para>callout>table>example>heading>para>para>para>example>para>formula>table>example>callout>para>formula>example>para>algorithm>example>para>algorithm>table>example>para>para>table>para>formula>formula>derivation>example>para>algorithm>table>example>para>heading>para>list>callout>para>figure>para>para>list>heading>para>para>formula>para>example>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 27,
+  "terms": 1,
+  "table": 6,
+  "callout": 4,
+  "example": 10,
+  "figure": 2,
+  "formula": 5,
+  "algorithm": 3,
+  "derivation": 1,
+  "list": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "6c40ba0c1585195d",
+  "1717dfd678662d87"
+ ],
+ "quizKeys": [
+  3,
+  1,
+  4,
+  0,
+  0
+ ],
+ "exerciseAnswers": [
+  "Chains of three at 0 (Bhaskar, Chinmay, Kiran), 2 (Esha, Harsh, Omkar) and 6 (Farid, Gauri, Indrayani); pairs at 3 (Divya, Jayant) and 5 (Anaya, Niraja); lone keys at 1 (Mandar) and 4 (Lalita) — 5 of 7 slots collide. Kiran 47187 = 7 × 6741, slot 0, third in the chain: the worst-case walk of three.",
+  "α = 15/7 ≈ 2.14; the chaining price 1 + α ≈ 3.14; the worst walk 3 (Kiran, slot 0). Chaining tolerates α > 1 because chains grow past their slots; open addressing demands α < 1 — a free cell per arrival — and refuses 15 keys into 7.",
+  "α = 15/31 ≈ 0.48; the bound 31/16 = 1.9375 ≈ 1.94. Linear 2.0 rides the bound; double 1.53 stays under it; chaining on the same ledger reads 1 + 0.48 ≈ 1.48.",
+  "Bills: Anaya 1, Bhaskar 1, Chinmay 2, Divya 1, Esha 1, Farid 1, Gauri 2, Harsh 2, Indrayani 3, Jayant 2, Kiran 2, Lalita 3, Mandar 2, Niraja 2, Omkar 5 — total 30, average 2.0. Dearest: Omkar 5, Indrayani 3, Lalita 3. The primary cluster of 6 priced Omkar’s walk: home and three neighbours taken, landing at probe 5.",
+  "Direct addressing: one read, worst case — at 49,752 slots for 15 passengers, 49,737 of them empty. The hash function compresses to 7 slots at the price of the collision: 5 of 7 slots colliding, chains of three — the promise kept, the bill restructured.",
+  "P(shared birthday among 23) = 1 − ∏(1 − i/365) = 1 − 0.4927 = 0.5073 — 50.7%, at 23 people on 365 days. The moral: the hash table collides early by arithmetic, not by bad luck — the policy must exist from the first insert.",
+  "Fills at the seventh insert; the eighth key probes h(k), h(k)+1 … h(k)+6, wraps, and cycles forever — the law is α < 1, refused by 15 > 7. Chaining prices the same census: α = 15/7 ≈ 2.14, average 1 + α ≈ 3.14, worst chain 3.",
+  "Double census: 23 probes, average ≈ 1.53 (linear: 30, 2.0). Chinmay pays 3 against linear’s 2 — the average is bought, not every bill; Omkar falls 5 → 1, the key-hashed step moving his walk off the crowded lane. Chaining 3.14 · linear 2.0 · double 1.53 — the comparison census.",
+  "Slot 0: Bhaskar, Chinmay, Kiran 47187 (Kiran third). Chains of three also at 2 (Esha, Harsh, Omkar) and 6 (Farid, Gauri, Indrayani); pairs at 3 (Divya, Jayant) and 5 (Anaya, Niraja); lone keys at 1 (Mandar) and 4 (Lalita). 5 of 7 collide; α = 15/7 ≈ 2.14; worst walk 3; 1 + α ≈ 3.14.",
+  "Fifteen re-seats by k mod 31, once — O(n). Census: 10 of 31 used, 6 lone keys, 4 colliding slots, longest chain still 3 at slot 25; α falls 2.14 → 0.48, the chaining price 3.14 → 1.48. Amortized across the inserts that filled the table, every insert stays O(1) on average.",
+  "(a) α ≈ 2.14: chaining 3.14; the bound refused — 1 − α is negative, the over-full table’s signature. (b) α ≈ 0.48: the bound 31/16 ≈ 1.94, chaining 1.48. The bound exists exactly while α < 1; the refusal line sorts the disciplines before any price is quoted.",
+  "(a) 47187 = 7 × 6741, so slot 0 — Kiran third in the chain. (b) Division, k mod m (witnesses 7 and 31); multiplication, the fractional multiply with A ≈ 0.618. (c) A prime not close to a power of two — a power-of-two modulus keeps only the low bits, and the PNRs’ leading digits would vanish.",
+  "Hash: membership in one probe; no edges, no connection answers. Matrix: V² cells, the edge test one read; list: V + E cells, the traversal O(V+E) — DFS and BFS both. Union-find: near-constant amortized components. The hash’s O(1) against the graph’s O(V+E): the shelf’s next standing comparison."
+ ],
+ "termNames": [
+  "hash table",
+  "direct addressing",
+  "hash function",
+  "division method",
+  "multiplication method",
+  "collision",
+  "separate chaining",
+  "open addressing",
+  "linear probing",
+  "primary cluster",
+  "double hashing",
+  "load factor",
+  "rehashing",
+  "amortized honesty"
+ ],
+ "tableShapes": [
+  [
+   4,
+   4
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   15
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   3,
+   5
+  ]
+ ],
+ "words": 15158
+}

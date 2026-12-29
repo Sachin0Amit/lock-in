@@ -1,0 +1,73 @@
+lesson_9.3
+{
+ "number": "9.3",
+ "title": "The Doorstep: Algorithms Rides the Structures",
+ "id": "ds-the-doorstep-algorithms",
+ "prereq": [
+  "ds-craft-census"
+ ],
+ "sources": [
+  "cs-ds-clrs3e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "THE DOORSTEP NAMED: heapsort, the array sorts, Dijkstra’s frontier, Kruskal’s refusal, the red-black cousin — cross-referenced, never duplicated",
+  "The cross-shelf hand-offs re-cited: Discrete Mathematics, DBMS, Operating Systems, CS:APP",
+  "THE ENGINEERING CENSUS: the nine-chapter arc recited as one sentence",
+  "The quietest exam family: which structure does algorithm X ride?",
+  "The book’s close: the doorstep stands open — Algorithms rides these structures"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "para>para>para>heading>para>para>callout>para>heading>para>figure>algorithm>para>para>para>terms>table>example>heading>para>para>para>para>para>figure>callout>example>heading>para>para>callout>para>table>example>heading>para>para>para>example>callout>heading>para>para>para>callout>quiz>exercises",
+ "blockCounts": {
+  "para": 24,
+  "heading": 6,
+  "callout": 5,
+  "figure": 2,
+  "algorithm": 1,
+  "terms": 1,
+  "table": 2,
+  "example": 4,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "fd8f04b92de74bc7",
+  "7e6d1f144dcaf8a2"
+ ],
+ "quizKeys": [
+  2,
+  0,
+  0,
+  1,
+  4
+ ],
+ "exerciseAnswers": [
+  "heapsort → the max-form heap (ch. 6): build once, serve n − 1 times · the array sorts → the slab (ch. 2): in-place reads, writes, shifts · Dijkstra → the min-form priority queue (ch. 6): extract-min + decrease-key · Kruskal → the union-find (ch. 8): unions on sorted tracks, refusals dodge cycles · the red-black → the balanced craft (ch. 5): logarithmic verbs, whatever arrives.",
+  "The build: 7 swaps. The serves: at most 3 + 3 + 2 + 2 + 2 + 2 + 1 + 1 + 0 = 16 sift swaps; total at most 23. The landing register: 8, 19, 26, 31, 42, 53, 65, 74, 87, 96 — ascending, in place, on the heap’s own array.",
+  "Discrete Mathematics: the graph theory (22 = 2E) and the log algebra (⌈log₂ 15⌉ = 4). DBMS: the B+ on disk (1,000,000 bookings, height 3 against ≈ 20). Operating Systems: the scheduler on the min-form priority queue (the root’s one read, the 2-swap sift). CS:APP: the machine’s memory view (base + 144, the slab, the couplings as pointers). All five doors share the no-duplication contract.",
+  "(a) The min-heap priority queue — extract-min and decrease-key both priced at the heap’s height. (b) Kruskal rides the union-find (sorted tracks, refusals dodging cycles); Prim rides the min priority queue (a frontier grown nearest-first) — the pair shares a goal and splits its machinery. (c) The inverse family asks which algorithms ride a given structure, and its trap is the dialect: min form for Dijkstra, Prim and the scheduler; max form for heapsort and the waitlist.",
+  "(a) The arc: organisation beats brute force · the contract names the verbs · the array and the list trade their prices · the disciplines fence the ends · the tree branches and balances · the heap serves the urgent · the hash finds in one probe · the graph carries the relationships — and the doorstep hands each to its rider. (b) The parcels’ evening: a relational reachability ask → the graph with the union-find (five origins through, two cut off, roots Fagane and Dhamane) → inherited by Kruskal. (c) Backward, the sentence is the engineer’s decision ladder — the workload names the verbs, the verbs name the prices, the prices name the structure, the doorstep names the rider.",
+  "(a) The 4 probes → binary insertion and every halving rider · the 67 shifts → the array sorts (insertion sort IS the ripple) · the wrap → the OS buffers · the RR rotation → the red-black · Harsh’s promotion → Dijkstra’s decrease-key and the scheduler’s priority change · the 7-swap build and 2-swap serve → heapsort, whole · the flood’s 6 + 1 → Kruskal. (b) Heapsort adds the serve loop; Dijkstra adds relaxation; Kruskal adds the weight sort. (c) The no-duplication contract — the machinery stays here, the ride’s analysis lives at its door, and both sides hold the same list of prerequisites."
+ ],
+ "termNames": [
+  "riding",
+  "heapsort",
+  "Dijkstra’s shortest path",
+  "Kruskal’s minimum spanning tree",
+  "the red-black tree",
+  "the no-duplication contract",
+  "the door-step family"
+ ],
+ "tableShapes": [
+  [
+   5,
+   5
+  ],
+  [
+   4,
+   8
+  ]
+ ],
+ "words": 11256
+}

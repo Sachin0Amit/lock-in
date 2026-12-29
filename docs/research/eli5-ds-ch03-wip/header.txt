@@ -1,0 +1,28 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/** Data Structures - chapter 3 "Linked Lists"
+ * (whole-chapter 4-of-4: CS RUN 58, 2026-12-11 — the coupling answers the
+ * fixed-capacity honesty, under the owner directive 'pause dbms and start
+ * authoring data structure book and finish it completely'). The bank-first
+ * swarm: pins-ds3.txt 44 witnesses ALL GREEN before any prose; four seats
+ * authored against COMMON_SPEC + seat specs on the SAME railway world
+ * (the coupled 8-coach rake, the maintenance rake, the fare polynomials,
+ * the off-season grid). Seat 3.1 prices the linked idea (two re-couplings
+ * against the 67-shift array, the 4-hop access honesty, the null census
+ * 8=7+1 and doubly 16=14+2); 3.2 walks the pointer craft (the engine
+ * header, the two-pointer discipline, THE REVERSAL M4-M3-M2-M1 with one
+ * head re-assignment, the doubly backward walk, the circular loop
+ * service); 3.3 censuses the applications (the sum walk 6+3x+6x², the
+ * product walk 8+6x+22x²+15x³+5x⁴ with nine term-products, the sparse
+ * witness 576 vs 78 — 498 saved — with the one-third line 192, the
+ * timetable 42 vs 27); 3.R recites the unit (the concept map, every
+ * witness re-run, the fresh drills N1-N5 reversed and the 48-cell board
+ * at 15, the ch.4 doorstep). Quiz keys pairwise distinct, banked-disjoint
+ * near-permutations against the 203-tuple ledger. The palette is the DLD
+ * slate scheme — the library-wide standard.
+ *
+ * PROVENANCE: ground = cs-ds-clrs3e (ch.10.2 linked lists, the banked
+ * extract) + cs-ds-skiena3e (ch.3 the contiguous-vs-linked comparison,
+ * the banked extract) + cs-ds-gate-s4 — absorbed, never reproduced. OUR
+ * OWN Amba Valley Railway world replaces the books' examples throughout.
+ */

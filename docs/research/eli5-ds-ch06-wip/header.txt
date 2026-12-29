@@ -1,0 +1,29 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/** Data Structures - chapter 6 "Heaps and Priority Queues" (the debt-paying
+ * chapter: ch.4's O(n) waitlist promise kept; whole-chapter 4-of-4: CS RUN
+ * 61, 2026-12-12, under the owner directive 'pause dbms and start authoring
+ * data structure book and finish it completely'). The bank-first swarm:
+ * pins-ds6.txt 40 witnesses ALL GREEN before any prose — OUR OWN heap
+ * simulator on the monsoon waitlist; four seats authored against
+ * COMMON_SPEC + seat specs on the SAME railway world. Seat 6.1 walks the
+ * heap property and the array encoding (the 10-passenger arrival census;
+ * the parent/children arithmetic kept from ch.5's B07; the leaf band; the
+ * height law); 6.2 the sift discipline (THE SIFT-UP: Kiran 91's 2 swaps;
+ * THE EXTRACT-MAX: Indrayani 96 served, Jayant 26 to the root, Kiran
+ * landing at the root; THE BUILD-HEAP: 7 swaps bottom-up against the naive
+ * 8 — the honest O(n) bound; the heapsort hand-off to Algorithms); 6.3
+ * the priority queue in practice (the ADT census with change-priority;
+ * the scan-10-against-2-swaps improvement census; Harsh 31-to-92's 2-swap
+ * promotion; the OS ready-queue and Dijkstra cross-references; the
+ * after-state register); 6.R the unit review. Quiz keys pairwise distinct,
+ * banked-disjoint near-permutations against the 218-tuple ledger — the
+ * first chapter to need one-repeat keys (no free full permutations
+ * remain in the banked set). The palette is the DLD slate scheme — the
+ * library-wide standard.
+ *
+ * PROVENANCE: ground = cs-ds-clrs3e (ch.6 'Heapsort' 6.1-6.5, the banked
+ * extract) + cs-ds-gate-s4 — absorbed, never reproduced. OUR OWN Amba
+ * Valley Railway world (the monsoon waitlist) replaces the books'
+ * examples throughout.
+ */

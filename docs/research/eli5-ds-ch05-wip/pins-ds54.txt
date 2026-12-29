@@ -1,0 +1,85 @@
+lesson_5.4
+{
+ "number": "5.4",
+ "title": "The Balance Problem: AVL",
+ "id": "ds-avl-balance-problem",
+ "prereq": [
+  "ds-bst-search-as-structure"
+ ],
+ "sources": [
+  "cs-ds-clrs3e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "The balance problem: the degenerate spine is the linked list",
+  "The balance factor census: height(left) − height(right), legal −1/0/+1",
+  "The rotation witness: 41207 → 43952 → 46546 and the RR left rotation",
+  "The four cases: LL, RR, LR, RL — read from the two steps of imbalance",
+  "The AVL law: |BF| ≤ 1 at every node, height within 1.44·log₂(n+2)",
+  "The red-black hand-off: the exam’s other balanced tree lives in Algorithms"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>terms>callout>para>table>callout>para>heading>example>figure>para>para>callout>para>algorithm>table>para>heading>para>para>figure>para>example>para>table>callout>algorithm>para>heading>para>callout>equation>formula>formula>derivation>para>heading>para>para>example>table>callout>para>heading>para>callout>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 21,
+  "terms": 1,
+  "callout": 8,
+  "table": 4,
+  "example": 3,
+  "figure": 2,
+  "algorithm": 2,
+  "equation": 1,
+  "formula": 2,
+  "derivation": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "9248727e74e7c328",
+  "9a26d0abacd8d11c"
+ ],
+ "quizKeys": [
+  2,
+  3,
+  0,
+  0,
+  1
+ ],
+ "exerciseAnswers": [
+  "The spine reads BF −2 at 41207, −1 at 43952, 0 at 46546 — the violation at the root; after the left rotation every node reads 0 and the height falls from 2 to 1.",
+  "(a) LL — one right rotation at 46546; (b) RL — right rotation at the child 46546, then left rotation at 41207; both end 43952 root, 41207 left, 46546 right, every BF 0.",
+  "LR — a left rotation at the child 41207, then a right rotation at 46546; the after-state is 43952 root, 41207 left, 46546 right, every BF 0. The single right rotation at 46546 instead leaves BF(41207) = −2 at the new root — the imbalance relocated, not repaired.",
+  "46000 and 47187 are absorbed with no rotation (the BFs stay inside the band); 47828 tips the root to BF −2 — the RR case — and one left rotation at 43952 delivers 46546 as the root at height 2, every balance factor legal.",
+  "RR (41207 → 43952 → 46546), LL (46546 → 43952 → 41207), LR (46546 → 41207 → 43952) and RL (41207 → 46546 → 43952) trip the law; the two orders starting 43952 never trip it — the root ends with two leaf children, BF 0; every road ends 43952 root, 41207 left, 46546 right.",
+  "Heights: spine 14, AVL 4, minimum 3, bound 5.75 — so no AVL build of the fifteen can exceed height 5. Kiran’s search: 11 hops on the spine, at most 5 on the AVL build, 4 on the median-first tree. The bound promises the logarithmic band, never the perfect minimum."
+ ],
+ "termNames": [
+  "balance factor (BF)",
+  "AVL tree",
+  "height of a subtree",
+  "rotation",
+  "tipping node",
+  "self-balancing tree",
+  "the AVL violation"
+ ],
+ "tableShapes": [
+  [
+   5,
+   3
+  ],
+  [
+   6,
+   4
+  ],
+  [
+   5,
+   4
+  ],
+  [
+   4,
+   3
+  ]
+ ],
+ "words": 9737
+}

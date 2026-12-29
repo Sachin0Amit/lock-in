@@ -1,0 +1,104 @@
+lesson_9.R
+{
+ "number": "9.R",
+ "title": "Unit 9 Completion Review",
+ "id": "ds-unit-9-completion-review",
+ "prereq": [
+  "ds-structure-map-costs",
+  "ds-craft-census",
+  "ds-the-doorstep-algorithms"
+ ],
+ "sources": [
+  "cs-ds-clrs3e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "The unit recited: 3 + 1 = 4 — the book’s closing chapter",
+  "THE CONCEPT MAP OF THE WHOLE BOOK: nine stations, eight named edges",
+  "THE BOOK CENSUS re-run: every flagship witness from the 9-probe walk to the union ledger",
+  "THE CRAFT CENSUS at book scale and THE CLOSE: the status flips to complete",
+  "The final review census: twelve families, the whole arc, the doorstep handed over"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>terms>table>para>callout>example>heading>para>para>figure>para>callout>table>example>heading>para>para>para>para>para>para>para>figure>para>para>example>table>example>formula>formula>callout>heading>para>list>para>table>callout>algorithm>heading>para>para>derivation>example>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 21,
+  "terms": 1,
+  "table": 4,
+  "callout": 5,
+  "example": 5,
+  "figure": 2,
+  "formula": 2,
+  "list": 1,
+  "algorithm": 1,
+  "derivation": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "3fac4546cf90e173",
+  "764bd0dc38cd02d2"
+ ],
+ "quizKeys": [
+  4,
+  0,
+  0,
+  1,
+  3
+ ],
+ "exerciseAnswers": [
+  "Nine stations — brute force, organisation, the contract, the array/list trade, the disciplines, the trees, the heap, the hash, the graph — joined by: the sort paid once (9 vs 4, 360 probe-units), the verbs named (the five verbs), the verbs embodied (base + 144 vs the 67 shifts; one redirect vs the 4-hop walk), the ends fenced ((7 + 1) mod 8 = 0; the fares 104 and 64), the order branched (14 vs 3; height 4), the extreme served (one read + 2 swaps vs 10 reads), the address compressed (one probe vs 49,752 slots), the relation carried (22 = 2E; V + E; 6 + 1).",
+  "Indrayani 9 by name, Omkar 15, absent 15; Kiran 4 by PNR (8, 12, 10, 11), the absent 46000 4 in the gap 45905–46546; ⌈log₂ 15⌉ = 4. The scale: 60 / 30.5 / 6 on the Diwali, 1,200 / 11 on the Mela — the ladder 60 → 6 … 1,920 → 11, the sort at 360 probe-units.",
+  "The array: read O(1) at base + 144 (dialects 168 vs 194); insert 67 shifts at berth 5, 71 at the head. The list: head insert one redirect, two writes; insert at a known node two re-couplings; access 4 hops to C5; the reversal M4-M3-M2-M1 in four turns.",
+  "The stack: top = 4, two pops to top = 2. The fares: 104 against 64, the postfix forms 40 12 + 2 × and 40 12 2 × +. The ring: (7 + 1) mod 8 = 0; the false-full trap — 7 riders, one free slot, front 2, rear 1.",
+  "The census 3 · 2 · 3 · 3 · 3 · 3 · 3 · 2 = 22 = 2E; the matrix 64 / 22 / 42 with an empty diagonal against the list’s 22 entries; the flood severs 4, leaving 7; the ledger: 6 merges (8 → 2) + 1 refused (Ambavane–Fagane); the after-state — the East pair isolated, the West+North six one component, at α(n).",
+  "The spine 14 (Kiran 11, the absent 10) against the median-first 3 (Kiran 4: 45264 → 47828 → 46546 → 47187); the AVL height 4 under ≈ 5.75, the RR rotation 41207-43952-46546 in 3 writes; the successor swap 45905; the 16 nulls recycled; the B-family’s 3 reads at a million (100³).",
+  "The build: 7 swaps landing [96, 87, 74, 65, 26, 53, 19, 31, 42, 8]. The serve: Indrayani 96 in one read, Jayant 26 re-seated in 2 swaps. The insert: Kiran 91 riding 11 → 5 → 2 in two swaps. The comparison: 2 swaps against the waitlist’s 10 reads a serve.",
+  "m = 7 with chains of three at α ≈ 2.14; the 49,752-slot direct-address waste (49,737 empty) refused; the ledgers 2.0 (the 6-cluster, Omkar’s 5) against 1.53; the rehash 7 → 31, α to 15/31 ≈ 0.48 under 1/(1 − α) ≈ 1.94.",
+  "The hot-read desk: the array (base + 144, the ripple 67). The head arrivals: the list (one redirect, the 4-hop price). The urgent serve: the heap (one read + 2 swaps against 10 reads); adversarial arrival: the AVL (height 4 under ≈ 5.75). The by-key lookup: the hash (one probe, the rehash 7 → 31). The relationship question: the graph (V + E = 19; the edge test O(1) on the square; components at α(n)).",
+  "The twelve: the binary search walk (1), the address arithmetic (2), the pointer walks (3), the ring arithmetic (4), the expression conversions (4), the traversal censuses (5), the BST walks (5), the rotations (5), the heapify traces (6), the hash censuses (7), the BFS/DFS orders (8), the union ledger (8) — flagship witnesses from Kiran’s 4 probes to the 6 merges + 1 refused.",
+  "Constants: base + 144, top = 4, (7 + 1) mod 8 = 0, the one-read serve, the one probe. Logarithms: 4 probes (⌈log₂ 15⌉ = 4), height 4 under ≈ 5.75, the 2-swap sift, the rehash 7 → 31. Linears: 67 shifts, 4 hops, 10 reads, V + E = 19 — plus the one quadratic, V² = 64. The ladder: 60 → 6 … 1,920 → 11.",
+  "Heapsort on the heap; Dijkstra on the priority queue (the heap’s min form); Kruskal on the union-find (the refused ring track); the red-black as the AVL’s cousin; the array sorts on the array’s trade. The doors: Discrete Mathematics (graphs, logarithms), DBMS (the B+ on disk), Operating Systems (the scheduler), CS:APP (the machine’s memory). The family: “which structure does algorithm X ride?”",
+  "The arc: organisation beats brute force · the contract names the verbs · the array and the list trade · the disciplines fence · the tree branches and balances · the heap serves · the hash finds · the graph carries — the doorstep hands each to its rider. The fold: 9 chapters, 40 lessons (36 + 4), ~460,000 words — the status flips to complete."
+ ],
+ "termNames": [
+  "the synthesis law",
+  "the census fold",
+  "the cost plate",
+  "the choice table",
+  "the growth census",
+  "the two prices",
+  "the trace family",
+  "the fresh drills law",
+  "the week plan",
+  "the two registers",
+  "the doorstep",
+  "the no-duplication contract",
+  "the engineering census",
+  "the flagship witness",
+  "the concept map",
+  "the census re-run",
+  "the doubling ladder",
+  "the price census"
+ ],
+ "tableShapes": [
+  [
+   4,
+   4
+  ],
+  [
+   4,
+   9
+  ],
+  [
+   3,
+   9
+  ],
+  [
+   4,
+   4
+  ]
+ ],
+ "words": 15995
+}

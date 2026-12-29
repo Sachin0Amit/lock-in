@@ -1,0 +1,81 @@
+lesson_1.3
+{
+ "number": "1.3",
+ "title": "The Complexity Contract, Borrowed",
+ "id": "ds-complexity-contract-borrowed",
+ "prereq": [
+  "ds-abstract-data-type-idea"
+ ],
+ "sources": [
+  "cs-ds-clrs3e",
+  "cs-ds-sedgewick4e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "The probe unit: one array read plus one comparison",
+  "The constant class: berth i at base + i, computed not searched",
+  "The doubling ladder: every doubling adds exactly one probe",
+  "The borrowed boundary: Algorithms owns the craft, this book owns the tables",
+  "The cost-table discipline: operations priced on one honest table"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>callout>equation>para>terms>table>figure>para>heading>para>para>callout>para>algorithm>para>callout>example>heading>para>para>para>derivation>figure>example>para>algorithm>para>para>para>derivation>algorithm>para>table>para>formula>formula>heading>para>para>para>callout>table>para>heading>para>list>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 24,
+  "callout": 5,
+  "equation": 1,
+  "terms": 1,
+  "table": 3,
+  "figure": 2,
+  "algorithm": 3,
+  "example": 2,
+  "derivation": 2,
+  "formula": 2,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "60cc8be85d35a105",
+  "b3f8a7cb8b73ea62"
+ ],
+ "quizKeys": [
+  4,
+  1,
+  3,
+  0,
+  4
+ ],
+ "exerciseAnswers": [
+  "$O(1)$ at 1 read (unchanged on doubling); $O(\\log n)$ at 6 probes (+1 per doubling); $O(n)$ at 60 probes (×2); $O(n \\log n)$ at 360 probe-units (a little more than ×2); $O(n^2)$ at 1,770 greetings (nearly ×4).",
+  "One probe = one array read plus one comparison; berth $i$: one computed read, $O(1)$; binary worst on 60: 6 probes; roll call: 60 probes; the nine-probe name walk is the same unit doing linear work.",
+  "1,200 sits between 960 and 1,920 and pays their rung’s price: $\\lceil \\log_2 1{,}200 \\rceil = 11$ probes — twenty times the roster, five extra probes.",
+  "ch.2 arrays and strings (access already $O(1)$); ch.3 linked lists (the two-prices preview pinned); ch.4 stacks and queues; ch.5 trees; ch.6 heaps; ch.7 hash tables; ch.8 graphs — one honest table per chapter, worst case, unit named.",
+  "Mela sort: 13,200 probe-units, about 36.7 times the festival’s 360; mela handshake: 719,400 greetings, about 406 times the festival’s 1,770 against the quadratic law’s 400 — while the binary search moved only 6 → 11.",
+  "Algorithms owns the recurrences, the master method, the lower bounds and the red-black tree; the five-class register is the borrowed item; this book owns the probe unit, the cost table and the exactness; the B+ tree is the DBMS book’s, cross-referenced at ch.5; the return means every class backed by a priced structure by chapter 9."
+ ],
+ "termNames": [
+  "probe",
+  "complexity contract",
+  "worst case",
+  "growth register",
+  "doubling habit",
+  "borrowed boundary"
+ ],
+ "tableShapes": [
+  [
+   4,
+   5
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   3,
+   9
+  ]
+ ],
+ "words": 8879
+}

@@ -1,0 +1,86 @@
+lesson_1.2
+{
+ "number": "1.2",
+ "title": "The Abstract Data Type Idea",
+ "id": "ds-abstract-data-type-idea",
+ "prereq": [
+  "ds-why-organisation-beats-brute-force"
+ ],
+ "sources": [
+  "cs-ds-sedgewick4e",
+  "cs-ds-skiena3e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "The ADT contract: operations named, representation hidden",
+  "The stack: push, pop, peek, isEmpty — LIFO priced on the plate dispenser",
+  "The queue: enqueue, dequeue, front, isEmpty — FIFO priced on the tea stall",
+  "The List: access, insert, delete, search, length — the manifest’s five verbs",
+  "One contract, two prices: the array door and the linked door"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>callout>para>para>para>para>terms>para>callout>para>table>para>callout>para>figure>para>callout>para>heading>para>heading>para>para>example>para>para>heading>para>para>example>table>para>para>terms>figure>para>heading>para>para>para>callout>para>heading>para>para>para>table>para>example>callout>para>callout>heading>para>table>para>callout>para>heading>para>para>para>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 8,
+  "para": 38,
+  "callout": 8,
+  "terms": 2,
+  "table": 4,
+  "figure": 2,
+  "example": 3,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "679944d1aa99e644",
+  "413c8536a148aebf"
+ ],
+ "quizKeys": [
+  1,
+  3,
+  0,
+  4,
+  3
+ ],
+ "exerciseAnswers": [
+  "List 5 — access(i), insert(i, x), delete(i), search(x), length(); Stack 4 — push(x), pop(), peek(), isEmpty(); Queue 4 — enqueue(x), dequeue(), front(), isEmpty().",
+  "The third pop hands out thali-2; peek then reads thali-1; after the fourth pop isEmpty reports true.",
+  "Served: Anaya then Bhaskar. At the front: Chinmay, so front reports Chinmay. Remaining in line: 2 travellers, Chinmay and Divya.",
+  "insert(1, x): 15 shifts, $O(n)$, under the array future; 2 links re-coupled, $O(1)$, under the linked future. access(9): base + 9, $O(1)$, array; 9 couplings walked, $O(n)$, linked.",
+  "Nothing changes for the client: the call is untouched and the answer is still Indrayani. Only the price moves — access(9) shifts from $O(1)$ under the array future to $O(n)$ under the linked future.",
+  "arrays — indexing — chapter 2; linked lists — coupling — chapter 3; stacks — LIFO — chapter 4; queues — FIFO — chapter 4; trees — hierarchy — chapter 5; BSTs — the tree’s ordered-search door — chapter 5; heaps — priority — chapter 6."
+ ],
+ "termNames": [
+  "abstract data type (ADT)",
+  "operation",
+  "representation",
+  "client",
+  "implementation",
+  "contract",
+  "stack",
+  "LIFO",
+  "queue",
+  "FIFO",
+  "peek",
+  "front"
+ ],
+ "tableShapes": [
+  [
+   3,
+   5
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   3,
+   9
+  ]
+ ],
+ "words": 8009
+}

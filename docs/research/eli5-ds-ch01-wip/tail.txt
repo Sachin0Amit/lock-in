@@ -1,0 +1,15 @@
+
+export const chapter1: Chapter = {
+  number: 1,
+  slug: 'the-organisation-of-data',
+  title: 'The Organisation of Data',
+  summary: 'Organisation beats brute force, and the price is a search\u2019s cost. The abstract data type is the honest contract: a structure promises what it does, never how it is kept. And the complexity vocabulary — borrowed briefly from Algorithms — prices every promise. It is the book\u2019s own spine for every later claim.',
+  status: 'complete',
+  lessons: [
+  lesson11,
+  lesson12,
+  lesson13,
+  lesson1R
+  ],
+  plannedLessons: [],
+}

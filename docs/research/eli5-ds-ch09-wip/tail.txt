@@ -1,0 +1,15 @@
+
+export const chapter9: Chapter = {
+  number: 9,
+  slug: 'the-synthesis-and-the-doorstep',
+  title: 'The Synthesis and the Doorstep',
+  summary: 'The structure map (one page from array to union-find with the costs beside), the craft census (tracing questions at gate-exam level — infix-to-postfix conversions, rotations, probing, searching and sorting traced on the structures), and the doorstep — Algorithms rides these structures into its families, and Database Management Systems grows them onto disk.',
+  status: 'complete',
+  lessons: [
+  lesson91,
+  lesson92,
+  lesson93,
+  lesson9R
+  ],
+  plannedLessons: [],
+}

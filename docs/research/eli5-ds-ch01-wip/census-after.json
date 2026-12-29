@@ -1,0 +1,376 @@
+{
+ "chapter": {
+  "number": 1,
+  "slug": "the-organisation-of-data",
+  "title": "The Organisation of Data",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_1.1": {
+  "number": "1.1",
+  "title": "Why Organisation Beats Brute Force",
+  "id": "ds-why-organisation-beats-brute-force",
+  "prereq": [],
+  "sources": [
+   "cs-ds-clrs3e",
+   "cs-ds-skiena3e",
+   "cs-ds-gate-s4"
+  ],
+  "concepts": [
+   "The linear scan: one probe per passenger, the line walked honestly",
+   "The sort-honesty: a PNR-sorted manifest buys PNR search only",
+   "The binary walk: halve the ledger, probe the mid, verdict every step",
+   "The worst-case law: the 15-roster answered in 4 probes",
+   "The scale honesty: twenty times the passengers for 5 extra probes"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>callout>terms>table>para>para>heading>para>para>para>algorithm>para>example>table>figure>para>para>derivation>callout>para>heading>para>para>list>para>algorithm>para>example>table>figure>para>para>para>table>para>derivation>callout>terms>para>para>heading>para>para>para>table>para>equation>formula>formula>para>callout>callout>heading>para>para>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 30,
+   "callout": 5,
+   "terms": 2,
+   "table": 5,
+   "algorithm": 2,
+   "example": 2,
+   "figure": 2,
+   "derivation": 2,
+   "list": 1,
+   "equation": 1,
+   "formula": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "9f336268ced543de",
+   "ad696870fc519720"
+  ],
+  "quizKeys": [
+   2,
+   0,
+   3,
+   1,
+   0
+  ],
+  "exerciseAnswers": [
+   "Omkar is found at position 15 on the 15th probe; an absent name also exhausts all 15 probes — the worst case either way.",
+   "Average successful walk: 30.5 probes; worst case: 60 probes.",
+   "Probes at 8, 12, 10, 11 — Kiran found at position 11 on the 4th probe.",
+   "Absent — probes 8, 12, 10, 9 (4 probes); the insertion point lies between PNR 45905 and PNR 46546.",
+   "⌈log₂ 60⌉ = 6 (32 < 60 ≤ 64); ⌈log₂ 1200⌉ = 11 (1024 < 1200 ≤ 2048); twenty times the passengers for five more probes.",
+   "Unsound — searching Pratik by name discards his own position 5 at the first probe; repair by sorting once on the name key, or by querying the sorted PNR column instead."
+  ],
+  "termNames": [
+   "manifest",
+   "PNR (Passenger Name Record)",
+   "roster",
+   "probe",
+   "brute force",
+   "organisation",
+   "candidate window",
+   "low / high",
+   "mid",
+   "insertion point",
+   "ceiling ⌈ ⌉"
+  ],
+  "tableShapes": [
+   [
+    3,
+    15
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    5,
+    3
+   ]
+  ]
+ },
+ "lesson_1.2": {
+  "number": "1.2",
+  "title": "The Abstract Data Type Idea",
+  "id": "ds-abstract-data-type-idea",
+  "prereq": [
+   "ds-why-organisation-beats-brute-force"
+  ],
+  "sources": [
+   "cs-ds-sedgewick4e",
+   "cs-ds-skiena3e",
+   "cs-ds-gate-s4"
+  ],
+  "concepts": [
+   "The ADT contract: operations named, representation hidden",
+   "The stack: push, pop, peek, isEmpty — LIFO priced on the plate dispenser",
+   "The queue: enqueue, dequeue, front, isEmpty — FIFO priced on the tea stall",
+   "The List: access, insert, delete, search, length — the manifest’s five verbs",
+   "One contract, two prices: the array door and the linked door"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>callout>para>para>para>para>terms>para>callout>para>table>para>callout>para>figure>para>callout>para>heading>para>heading>para>para>example>para>para>heading>para>para>example>table>para>para>terms>figure>para>heading>para>para>para>callout>para>heading>para>para>para>table>para>example>callout>para>callout>heading>para>table>para>callout>para>heading>para>para>para>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 8,
+   "para": 38,
+   "callout": 8,
+   "terms": 2,
+   "table": 4,
+   "figure": 2,
+   "example": 3,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "679944d1aa99e644",
+   "413c8536a148aebf"
+  ],
+  "quizKeys": [
+   1,
+   3,
+   0,
+   4,
+   3
+  ],
+  "exerciseAnswers": [
+   "List 5 — access(i), insert(i, x), delete(i), search(x), length(); Stack 4 — push(x), pop(), peek(), isEmpty(); Queue 4 — enqueue(x), dequeue(), front(), isEmpty().",
+   "The third pop hands out thali-2; peek then reads thali-1; after the fourth pop isEmpty reports true.",
+   "Served: Anaya then Bhaskar. At the front: Chinmay, so front reports Chinmay. Remaining in line: 2 travellers, Chinmay and Divya.",
+   "insert(1, x): 15 shifts, $O(n)$, under the array future; 2 links re-coupled, $O(1)$, under the linked future. access(9): base + 9, $O(1)$, array; 9 couplings walked, $O(n)$, linked.",
+   "Nothing changes for the client: the call is untouched and the answer is still Indrayani. Only the price moves — access(9) shifts from $O(1)$ under the array future to $O(n)$ under the linked future.",
+   "arrays — indexing — chapter 2; linked lists — coupling — chapter 3; stacks — LIFO — chapter 4; queues — FIFO — chapter 4; trees — hierarchy — chapter 5; BSTs — the tree’s ordered-search door — chapter 5; heaps — priority — chapter 6."
+  ],
+  "termNames": [
+   "abstract data type (ADT)",
+   "operation",
+   "representation",
+   "client",
+   "implementation",
+   "contract",
+   "stack",
+   "LIFO",
+   "queue",
+   "FIFO",
+   "peek",
+   "front"
+  ],
+  "tableShapes": [
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    3,
+    9
+   ]
+  ]
+ },
+ "lesson_1.3": {
+  "number": "1.3",
+  "title": "The Complexity Contract, Borrowed",
+  "id": "ds-complexity-contract-borrowed",
+  "prereq": [
+   "ds-abstract-data-type-idea"
+  ],
+  "sources": [
+   "cs-ds-clrs3e",
+   "cs-ds-sedgewick4e",
+   "cs-ds-gate-s4"
+  ],
+  "concepts": [
+   "The probe unit: one array read plus one comparison",
+   "The constant class: berth i at base + i, computed not searched",
+   "The doubling ladder: every doubling adds exactly one probe",
+   "The borrowed boundary: Algorithms owns the craft, this book owns the tables",
+   "The cost-table discipline: operations priced on one honest table"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>callout>equation>para>terms>table>figure>para>heading>para>para>callout>para>algorithm>para>callout>example>heading>para>para>para>derivation>figure>example>para>algorithm>para>para>para>derivation>algorithm>para>table>para>formula>formula>heading>para>para>para>callout>table>para>heading>para>list>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 24,
+   "callout": 5,
+   "equation": 1,
+   "terms": 1,
+   "table": 3,
+   "figure": 2,
+   "algorithm": 3,
+   "example": 2,
+   "derivation": 2,
+   "formula": 2,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "60cc8be85d35a105",
+   "b3f8a7cb8b73ea62"
+  ],
+  "quizKeys": [
+   4,
+   1,
+   3,
+   0,
+   4
+  ],
+  "exerciseAnswers": [
+   "$O(1)$ at 1 read (unchanged on doubling); $O(\\log n)$ at 6 probes (+1 per doubling); $O(n)$ at 60 probes (×2); $O(n \\log n)$ at 360 probe-units (a little more than ×2); $O(n^2)$ at 1,770 greetings (nearly ×4).",
+   "One probe = one array read plus one comparison; berth $i$: one computed read, $O(1)$; binary worst on 60: 6 probes; roll call: 60 probes; the nine-probe name walk is the same unit doing linear work.",
+   "1,200 sits between 960 and 1,920 and pays their rung’s price: $\\lceil \\log_2 1{,}200 \\rceil = 11$ probes — twenty times the roster, five extra probes.",
+   "ch.2 arrays and strings (access already $O(1)$); ch.3 linked lists (the two-prices preview pinned); ch.4 stacks and queues; ch.5 trees; ch.6 heaps; ch.7 hash tables; ch.8 graphs — one honest table per chapter, worst case, unit named.",
+   "Mela sort: 13,200 probe-units, about 36.7 times the festival’s 360; mela handshake: 719,400 greetings, about 406 times the festival’s 1,770 against the quadratic law’s 400 — while the binary search moved only 6 → 11.",
+   "Algorithms owns the recurrences, the master method, the lower bounds and the red-black tree; the five-class register is the borrowed item; this book owns the probe unit, the cost table and the exactness; the B+ tree is the DBMS book’s, cross-referenced at ch.5; the return means every class backed by a priced structure by chapter 9."
+  ],
+  "termNames": [
+   "probe",
+   "complexity contract",
+   "worst case",
+   "growth register",
+   "doubling habit",
+   "borrowed boundary"
+  ],
+  "tableShapes": [
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    3,
+    9
+   ]
+  ]
+ },
+ "lesson_1.R": {
+  "number": "1.R",
+  "title": "Unit 1 Completion Review",
+  "id": "ds-unit-1-completion-review",
+  "prereq": [
+   "ds-why-organisation-beats-brute-force",
+   "ds-abstract-data-type-idea",
+   "ds-complexity-contract-borrowed"
+  ],
+  "sources": [
+   "cs-ds-clrs3e",
+   "cs-ds-skiena3e",
+   "cs-ds-sedgewick4e",
+   "cs-ds-gate-s4"
+  ],
+  "concepts": [
+   "The unit recited: three seats plus the review on one valley line",
+   "The concept map: brute force, organisation, contract, price",
+   "The witnesses re-run: every pinned number walked again",
+   "The craft census: the GATE S4 register drilled",
+   "The ch.2 doorstep: the contiguous contract of arrays"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>para>para>callout>para>heading>para>para>para>table>example>para>figure>para>heading>para>table>para>para>para>para>heading>para>para>para>table>para>table>callout>para>algorithm>para>para>callout>table>table>para>table>table>para>figure>terms>para>heading>para>callout>para>example>para>para>para>list>para>heading>para>para>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 35,
+   "callout": 5,
+   "table": 8,
+   "example": 2,
+   "figure": 2,
+   "algorithm": 1,
+   "terms": 1,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "c2d2bf35b7ee387d",
+   "898955d2a82c21d6"
+  ],
+  "quizKeys": [
+   0,
+   2,
+   4,
+   1,
+   2
+  ],
+  "exerciseAnswers": [
+   "Omkar by name: 15 probes; an absent name: 15 probes — the linear worst case is n.",
+   "Probes 8, 12, 10, 11 — found at the fourth; the law ⌈log₂ 15⌉ = 4.",
+   "List 5 (access, insert, delete, search, length); Stack 4 (push, pop, peek, isEmpty); Queue 4 (enqueue, dequeue, front, isEmpty).",
+   "(a) t4, t3, t2, t1; (b) Anaya served, Bhaskar at front, length 3.",
+   "Probes 8, 12, 10, 9 — exhausted at four; 46000 lands between 45905 and 46546.",
+   "60 × 59 / 2 = 1,770 (the $O(n^2)$ handshake); the Mela’s 11 sits on the ladder between the 960 → 10 and 1,920 → 11 rungs.",
+   "The calls survive; the prices swap — array: access $O(1)$, head-insert $O(n)$; linked: access $O(n)$, head-insert $O(1)$.",
+   "⌈log₂ 60⌉ = 6 (32 < 60 ≤ 64); ⌈log₂ 1200⌉ = 11 (1024 < 1200 ≤ 2048); 20× the passengers for 5 extra probes.",
+   "Probes 8, 4, 6, 7 — exhausted at four, absent between Gauri 44603 and Harsh 45264; the linear scan would pay 15.",
+   "Array: access $O(1)$, head-insert $O(n)$; linked: access $O(n)$, head-insert $O(1)$ — contiguity versus coupling.",
+   "Binary worst 8 (the 240 rung, between 120 → 7 and 480 → 9); linear worst 240 — $O(\\log n)$ against $O(n)$."
+  ],
+  "termNames": [
+   "probe",
+   "linear scan",
+   "binary search",
+   "sorted ledger",
+   "abstract data type",
+   "LIFO",
+   "FIFO",
+   "complexity class",
+   "cost table",
+   "insertion point"
+  ],
+  "tableShapes": [
+   [
+    3,
+    15
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    2,
+    6
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "1.1": 8110,
+  "1.2": 8243,
+  "1.3": 9148,
+  "1.R": 8991
+ }
+}

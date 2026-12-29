@@ -1,0 +1,94 @@
+lesson_7.2
+{
+ "number": "7.2",
+ "title": "Collision Resolution: Chaining versus Probing",
+ "id": "ds-collision-resolution-chaining-probing",
+ "prereq": [
+  "ds-hash-functions-direct-address"
+ ],
+ "sources": [
+  "cs-ds-clrs3e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "SEPARATE CHAINING on the seven-slot table — the worst walk 3, the average 1 + α",
+  "THE OPEN-ADDRESSING REFUSAL: the eighth key probes forever — the α < 1 law witnessed",
+  "LINEAR PROBING on m = 31 — the probe census averaging 2.0 with Omkar’s 5-probe bill",
+  "THE PRIMARY CLUSTER of 6 — the clustering disease named; quadratic probing named honestly",
+  "DOUBLE HASHING on the same table — the census averaging 1.53"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>terms>callout>heading>para>para>figure>table>para>algorithm>derivation>formula>example>callout>heading>para>para>table>example>callout>algorithm>para>heading>para>para>table>figure>para>formula>algorithm>example>para>table>para>callout>para>para>equation>list>heading>para>para>table>para>formula>example>para>para>heading>para>table>para>para>example>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 25,
+  "terms": 1,
+  "callout": 5,
+  "figure": 2,
+  "table": 6,
+  "algorithm": 3,
+  "derivation": 1,
+  "formula": 3,
+  "example": 5,
+  "equation": 1,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "d1c2b5598e9ffab1",
+  "da3af6ce5faadb8d"
+ ],
+ "quizKeys": [
+  1,
+  2,
+  0,
+  4,
+  0
+ ],
+ "exerciseAnswers": [
+  "Kiran hashes to slot 0 and walks three nodes — Bhaskar, then Chinmay, then Kiran — the roster’s worst chained walk; the table’s average bill is 1 + α ≈ 3.14 at α = 15/7 ≈ 2.14.",
+  "Gauri’s six-probe walk — 6 → 0 → 1 → 2 → 3 → 4 — fills the last cell at the seventh insert; Harsh, the eighth, walks 2 → 3 → 4 → 5 → 6 → 0 → 1 and then repeats the lap forever: open addressing demands α < 1.",
+  "Omkar hashes to 27 and walks 27 → 28 → 29 → 30 → 0 — five probes, the wrap arithmetic (27 + 4) mod 31 = 0 — against the census average of 2.0: the 6-cluster’s bill.",
+  "Gauri strides 24: 25 → 18 → 11, three probes; Indrayani strides 6: 25 → 0, two probes — the home-25 trio scatters to 25, 11 and 0, and the cluster never forms.",
+  "The runs are 1, 5, 3 and 6 — the longest at slots 25 – 30, Farid through Chinmay — and Omkar’s five-probe walk is its bill; runs grow because an empty cell preceded by i occupied cells receives the next landing with probability (i + 1)/m.",
+  "Chaining: 1 + α ≈ 3.14 on the over-full seven-slot table and ≈ 1.48 on the grown table; linear probing: 2.0 with the 6-cluster; double hashing: ≈ 1.53 — the last three share α = 0.48, while the 3.14 prices the over-full state only chaining tolerates."
+ ],
+ "termNames": [
+  "separate chaining",
+  "open addressing",
+  "probe",
+  "probe sequence",
+  "home slot",
+  "primary clustering",
+  "secondary clustering",
+  "double hashing"
+ ],
+ "tableShapes": [
+  [
+   4,
+   7
+  ],
+  [
+   5,
+   8
+  ],
+  [
+   6,
+   15
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   7,
+   15
+  ],
+  [
+   5,
+   4
+  ]
+ ],
+ "words": 10919
+}

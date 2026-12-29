@@ -1,0 +1,86 @@
+lesson_8.2
+{
+ "number": "8.2",
+ "title": "Representations: Matrix versus List",
+ "id": "ds-representations-matrix-list",
+ "prereq": [
+  "ds-graph-idea-vocabulary"
+ ],
+ "sources": [
+  "cs-ds-clrs3e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "THE MATRIX: the 8 × 8 adjacency matrix — 64 cells, 22 non-zero, 42 zero, the diagonal empty",
+  "THE LIST: the adjacency list — 22 entries, the eight pinned chains, ch.3’s pointer craft riding",
+  "THE SPACE PRICE: the dense V² = 64 against the sparse V + 2E = 30 — the list wins on the sparse map",
+  "THE QUERIES PRICED: the edge query one cell read against the degree walk; the degree query the list’s length",
+  "The choice table: the two storages priced on space and both queries"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>list>terms>callout>heading>para>para>figure>table>para>algorithm>example>derivation>callout>example>para>heading>para>para>figure>table>para>algorithm>example>para>callout>heading>para>formula>derivation>table>para>callout>para>heading>para>para>example>example>algorithm>para>example>table>para>callout>heading>para>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 20,
+  "list": 1,
+  "terms": 1,
+  "callout": 5,
+  "figure": 2,
+  "table": 4,
+  "algorithm": 3,
+  "example": 6,
+  "derivation": 2,
+  "formula": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "4e8c8b29f9dfa4d7",
+  "f253eca6a6802d59"
+ ],
+ "quizKeys": [
+  1,
+  3,
+  0,
+  4,
+  0
+ ],
+ "exerciseAnswers": [
+  "Row A is 0 1 1 0 0 1 0 0 and Adj[A] is Bhorgiri → Cheladi → Fagane; the degree is 3 either way — but the square pays an 8-cell row walk, O(V), against the list’s single length read, O(1).",
+  "22 non-zero (2 × 11), 42 zero (8 diagonal + 2 × 17 trackless), 17 trackless pairs of the 28 possible — and 22 + 42 = 64 closes the audit.",
+  "The square pays one read — cell (E, G) = 0 — and the list pays its full degree: Cheladi, Dhamane and Fagane all read before the null tail can say no. Failures are failure-proof only on the square; on the list, a failure always costs deg(u).",
+  "The after-square holds 14 non-zero cells and 50 zeros; the after-lists hold 14 entries with lengths 3, 1, 2, 1, 1, 2, 2, 2; and Ambavane alone is unchanged — all three of its tracks survived the flood.",
+  "The maintenance map: 64 cells against 30 heads-and-entries, 22 in entries alone; the dense map: 64 against 64 — the tie; the map sits at 11 of 28 possible pairs, 22 of the 56 full-register entries — the sparse regime, and the list’s win is its census.",
+  "Edge query: 1 read on the square against 3 on the list — and the failure prices 1 against the full degree 3; degree query: 1 read on the list against 8 on the square; enumeration: 3 reads on the list against 8 on the square. The square owns membership; the list owns the neighbourhood — and the traversals of 8.3 follow the enumeration to the list.",
+  "11 tracks, 17 trackless pairs (34 off-diagonal zeros plus the 8 diagonal = 42 zeros; 22 + 42 = 64); the row sums verify 22 = 2 × 11; the dense completion adds 34 non-zero cells for 56, and the list reads 8 + 56 = 64 — the tie."
+ ],
+ "termNames": [
+  "adjacency matrix",
+  "adjacency list",
+  "symmetric matrix",
+  "the diagonal",
+  "sparse graph",
+  "dense graph",
+  "edge query",
+  "degree query"
+ ],
+ "tableShapes": [
+  [
+   3,
+   8
+  ],
+  [
+   3,
+   8
+  ],
+  [
+   4,
+   2
+  ],
+  [
+   3,
+   5
+  ]
+ ],
+ "words": 10944
+}

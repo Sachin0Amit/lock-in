@@ -1,0 +1,29 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/** Data Structures - chapter 9 "The Synthesis and the Doorstep" (the book's
+ * closing chapter; whole-chapter 4-of-4: CS RUN 64, 2026-12-12, under the
+ * owner directive 'pause dbms and start authoring data structure book and
+ * finish it completely' — THE BOOK CLOSES). The bank-first swarm:
+ * pins-ds9.txt 28 witnesses ALL GREEN before any prose — the synthesis
+ * law: every number this chapter prints is a number an earlier chapter
+ * already pinned. Seat 9.1 walks the structure map (THE COST PLATE with
+ * every shipped witness re-priced — the array's base + 144 and the 67
+ * shifts, the list's 4-hop walk, the ring's (7+1) mod 8 = 0, the fares
+ * 104/64, the spine 14 against the median-first 3 with Kiran 11-vs-4, the
+ * AVL height-4 build under the 1.44 bound, the heap's 2-swap serve, the
+ * 49,752-slot waste, the ledgers 2.0/1.53, the handshake 22 = 2E; THE TWO
+ * PRICES; THE CHOICE TABLE; the growth census); 9.2 the craft census (the
+ * twelve trace families re-censed with their chapter origins, the fresh
+ * drills law, the four-week plan, the two registers); 9.3 the doorstep
+ * (heapsort, Dijkstra's frontier, Kruskal's refusal, the red-black cousin
+ * — cross-referenced, never duplicated; the four cross-shelf doors; the
+ * engineering census as the one-sentence arc); 9.R the unit review — THE
+ * BOOK'S FINAL LESSON (the whole-book concept map, every flagship witness
+ * re-run, THE CLOSE). Quiz keys pairwise distinct, banked-disjoint
+ * near-permutations against the 231-tuple ledger. The palette is the DLD
+ * slate scheme — the library-wide standard.
+ *
+ * PROVENANCE: ground = cs-ds-clrs3e + cs-ds-gate-s4 — absorbed, never
+ * reproduced; every number a shipped chapter's own pinned witness. OUR OWN
+ * Amba Valley Railway world rides the census one last time.
+ */

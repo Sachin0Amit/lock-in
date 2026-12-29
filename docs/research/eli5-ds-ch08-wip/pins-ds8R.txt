@@ -1,0 +1,116 @@
+lesson_8.R
+{
+ "number": "8.R",
+ "title": "Unit 8 Completion Review",
+ "id": "ds-unit-8-completion-review",
+ "prereq": [
+  "ds-graph-idea-vocabulary",
+  "ds-representations-matrix-list",
+  "ds-traversals-structure-discipline",
+  "ds-disjoint-sets-union-find"
+ ],
+ "sources": [
+  "cs-ds-clrs3e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "The unit recited: 4 content seats + the review — the connectivity unit",
+  "The concept map: the idea → the representation → the walk → the connectivity question",
+  "The witnesses re-run: every engine-pinned number walked again",
+  "The craft census: order censuses, representation arithmetic, after-state unions",
+  "The cost table updated: eleven structures priced, array through graph"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>terms>table>para>callout>example>heading>para>para>figure>para>callout>table>example>heading>para>para>para>table>formula>example>para>example>para>example>para>table>example>para>table>callout>para>table>algorithm>example>para>algorithm>example>callout>para>table>example>para>example>callout>heading>para>list>callout>para>figure>para>para>list>heading>para>para>para>para>example>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 27,
+  "terms": 1,
+  "table": 7,
+  "callout": 6,
+  "example": 11,
+  "figure": 2,
+  "formula": 1,
+  "algorithm": 2,
+  "list": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "b6aedf218c45db5a",
+  "723b94cfcc77100f"
+ ],
+ "quizKeys": [
+  4,
+  3,
+  0,
+  1,
+  0
+ ],
+ "exerciseAnswers": [
+  "Ambavane 3, Bhorgiri 2, Cheladi 3, Dhamane 3, Ekveera 3, Fagane 3, Ghodegoan 3, Hadshi 2 — sum 22 = 2 × 11. The degree-2 stations: Bhorgiri (to Ambavane and Dhamane) and Hadshi (to Cheladi and Ghodegoan). Six odd-degree stations — an even count, as the handshake demands.",
+  "64 cells; 22 non-zero (2 × 11 symmetric pairs); 42 zero; the diagonal empty — no self-tracks. The non-zero count doubles the tracks because an undirected edge writes both (u, v) and (v, u).",
+  "BFS from Ambavane: Ambavane, Bhorgiri, Cheladi, Fagane, Dhamane, Ekveera, Hadshi, Ghodegoan. Levels: 0 — Ambavane; 1 — Bhorgiri, Cheladi, Fagane; 2 — Dhamane, Ekveera, Ghodegoan, Hadshi. The frontier census 1 / 3 / 4; the whole network within two hops.",
+  "Severed: Bhorgiri–Dhamane, Cheladi–Ekveera, Ekveera–Fagane, Dhamane–Ghodegoan — all four cross-zone. Survivors: 7 — the ring’s five tracks plus Ambavane–Bhorgiri (West+North) and Dhamane–Ekveera (East). The forced question: is Dhamane still connected to Ambavane?",
+  "The ring: Ambavane → Cheladi → Hadshi → Ghodegoan → Fagane → Ambavane — five tracks closing the loop. The tree law would allow n − 1 = 7 edges on 8 stations; the map carries 11 — four extra, closing cycles: the ring of five is the standing witness of the freedom.",
+  "The lists total 22 entries = 2E. Space: the list V + 2E = 8 + 22 = 30 against the matrix’s 64 — the list wins the sparse census. Dense case: 28 tracks would fill 56 of 64 cells honestly and the list’s 56 entries would close the gap. The map is sparse: the list.",
+  "DFS from Ambavane: Ambavane, Bhorgiri, Dhamane, Ekveera, Cheladi, Hadshi, Ghodegoan, Fagane — one dive through all eight stations to depth 8, then seven back-outs. The stack’s discipline, ch.5’s recursion; the cost O(V + E).",
+  "8 → 7 → 6 → 5 → 4 over the ring’s four tracks; 4 → 3 at Ambavane–Bhorgiri; 3 → 2 at Dhamane–Ekveera; Fagane–Ambavane REFUSED — same root, the ring’s closing track redundant. Six merges, one refusal, two components.",
+  "Edge test: matrix O(1) — one cell read; list O(deg) — 3 entries for Ambavane. Degree: matrix O(V) — the 8-cell row walk with 3 hits; list O(1) — the length. The matrix wins membership; the list wins the census.",
+  "7 merging unions (8 → 1) and 4 refused — every refusal a cycle closing. The count lands at one component: the whole network is connected, and the 4 refusals are the graph’s freedom over the tree law n − 1 = 7.",
+  "BFS: Ambavane, Bhorgiri, Cheladi, Fagane, Dhamane, Ekveera, Hadshi, Ghodegoan (Ekveera sixth — she enqueues when Cheladi dequeues, behind Dhamane). DFS: Ambavane, Bhorgiri, Dhamane, Ekveera, Cheladi, Hadshi, Ghodegoan, Fagane (Ekveera fourth — the dive follows the first offer: Bhorgiri, then Dhamane, then Ekveera). Both reach all 8 — one component, two disciplines, both O(V + E).",
+  "Two components: the West+North six [Ambavane, Bhorgiri, Cheladi, Fagane, Ghodegoan, Hadshi] and the East pair [Dhamane, Ekveera]. Parcels reach Ambavane from the West+North, not from the East. The craft: path compression with union by rank, the amortized bound α(n) — effectively constant for any addressable n.",
+  "The graph: V + E (19 on the map) against the earlier structures’ n — two dials against one. Eleven structures priced: array, list, stack, queue, BST, AVL, threaded, B-family, heap, hash, graph — with the union-find at α(n). Forward: the sorting families, Dijkstra on the priority queue, Kruskal on the union-find, the red-black tree past the AVL."
+ ],
+ "termNames": [
+  "graph",
+  "vertex",
+  "edge",
+  "degree",
+  "adjacency",
+  "path",
+  "cycle",
+  "connected",
+  "component",
+  "adjacency matrix",
+  "adjacency list",
+  "breadth-first search",
+  "depth-first search",
+  "disjoint set (union-find)",
+  "path compression",
+  "union by rank",
+  "inverse Ackermann α(n)",
+  "handshake law"
+ ],
+ "tableShapes": [
+  [
+   4,
+   5
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   3,
+   9
+  ],
+  [
+   3,
+   9
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   4,
+   9
+  ],
+  [
+   3,
+   11
+  ]
+ ],
+ "words": 15278
+}

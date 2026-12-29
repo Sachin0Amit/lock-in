@@ -1,0 +1,82 @@
+lesson_5.1
+{
+ "number": "5.1",
+ "title": "The Tree Idea and the Traversal Census",
+ "id": "ds-tree-idea-traversal-census",
+ "prereq": [
+  "ds-unit-4-completion-review"
+ ],
+ "sources": [
+  "cs-ds-clrs3e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "The branching idea: a node may own many children — the hierarchy arrives",
+  "The tree law: n nodes carry exactly n − 1 edges (one parent each, no cycles)",
+  "The vocabulary census: root, parent, child, leaf, sibling, depth, height",
+  "The three general-tree traversals: preorder, postorder, level order",
+  "The recursive census: a tree is a node and zero or more subtrees",
+  "The inorder honesty: the inorder walk is a binary-tree census (5.2’s arrival)"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>terms>callout>para>para>figure>callout>derivation>formula>example>para>para>callout>table>para>heading>para>para>callout>example>para>heading>para>para>para>figure>para>para>example>para>algorithm>para>table>para>callout>list>heading>para>para>algorithm>para>example>para>heading>para>para>callout>para>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 27,
+  "terms": 1,
+  "callout": 7,
+  "figure": 2,
+  "derivation": 1,
+  "formula": 1,
+  "example": 4,
+  "table": 2,
+  "algorithm": 2,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "b3576cafebf2c598",
+  "6a649c30452fdec0"
+ ],
+ "quizKeys": [
+  0,
+  0,
+  2,
+  4,
+  3
+ ],
+ "exerciseAnswers": [
+  "12 nodes — 1 root, 3 zones, 8 stations — and 11 edges; HQ depth 0, zones depth 1, stations depth 2; the tree’s height 2, each zone’s subtree height 1, each station’s height 0.",
+  "North: preorder North, Fagane, Ghodegoan, Hadshi; postorder Fagane, Ghodegoan, Hadshi, North. East: preorder East, Dhamane, Ekveera; postorder Dhamane, Ekveera, East. Each block appears unbroken — at the tail of the whole-tree censuses, before the root closes the postorder.",
+  "After serves 1-4 the ring holds: West · East · North; then East · North · Ambavane · Bhorgiri · Cheladi; then North · Ambavane · Bhorgiri · Cheladi · Dhamane · Ekveera; then all eight stations — the peak, 8 residents. The census: HQ, West, East, North, Ambavane, Bhorgiri, Cheladi, Dhamane, Ekveera, Fagane, Ghodegoan, Hadshi.",
+  "13 nodes, 12 edges, the sub-depot at depth 3, the height 3. In the censuses: preorder — immediately after Hadshi; postorder — immediately before Hadshi; level order — last of all.",
+  "The inorder demands a left and a right child at each node — the zone tree’s three-child HQ cannot supply them. Preorder, postorder and level order survive on the general tree; the inorder arrives with lesson 5.2’s binary trees.",
+  "Frames alive at Ambavane: PREORDER on the whole tree → PREORDER on West’s subtree → PREORDER on Ambavane’s subtree — spelling HQ → West → Ambavane. The print is the preorder HQ, West, Ambavane, Bhorgiri, Cheladi, East, Dhamane, Ekveera, North, Fagane, Ghodegoan, Hadshi; the stack peaks at 3 frames.",
+  "Preorder: HQ … Hadshi — the root first, the last-child road last. Postorder: Ambavane … HQ — the first child-order leaf first, the root last. Level order: HQ … Hadshi — the ring’s first resident first, the deepest level’s last node last. Preorder and level order must open at the root; the postorder alone must close there."
+ ],
+ "termNames": [
+  "tree",
+  "root",
+  "parent",
+  "child",
+  "edge",
+  "leaf",
+  "internal node",
+  "sibling",
+  "subtree",
+  "depth",
+  "height"
+ ],
+ "tableShapes": [
+  [
+   5,
+   12
+  ],
+  [
+   4,
+   13
+  ]
+ ],
+ "words": 10553
+}

@@ -1,0 +1,88 @@
+lesson_3.2
+{
+ "number": "3.2",
+ "title": "The Pointer Craft: Headers, Traversals, Reversal",
+ "id": "ds-pointer-craft",
+ "prereq": [
+  "ds-the-linked-idea"
+ ],
+ "sources": [
+  "cs-ds-clrs3e",
+  "cs-ds-skiena3e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "The header node: the engine owns the first coupling, head inserts uniform",
+  "The two-pointer discipline: prev and curr, never lose the head",
+  "THE REVERSAL: four couplings turned around, one head re-assignment",
+  "The doubly linked craft: two couplings per coach, the backward walk",
+  "The circular variant: the loop service couples the van back to the engine"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>list>callout>terms>heading>para>para>para>example>algorithm>callout>table>heading>para>para>para>para>algorithm>callout>para>algorithm>table>para>heading>para>figure>para>para>para>algorithm>table>example>callout>para>figure>para>heading>para>para>para>algorithm>para>para>algorithm>terms>heading>para>para>para>para>callout>para>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 28,
+  "list": 1,
+  "callout": 5,
+  "terms": 3,
+  "example": 2,
+  "algorithm": 6,
+  "table": 3,
+  "figure": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "c1cab056193a1184",
+  "dbb0e2afcc46905d"
+ ],
+ "quizKeys": [
+  4,
+  1,
+  0,
+  3,
+  3
+ ],
+ "exerciseAnswers": [
+  "X: X.next ← C1, engine.next ← X (reads X C1 … C8); Y: Y.next ← X, engine.next ← Y (reads Y X C1 … C8); the empty rake runs the same two writes — no branch anywhere.",
+  "Hops at M1 (prev null), M2 (prev M1), M3 (prev M2), M4 (prev M3); turns M1.next ← null, M2.next ← M1, M3.next ← M2, M4.next ← M3; head ← M4; census: 4 coaches, 4 re-directions, 1 head write, 0 coaches moved.",
+  "The hands start at (engine, C1) and stop at (C3, C4); one re-direction, C3.next ← C5; the turn reads C1 C2 C3 C5 C6; with C1 failing, prev = the engine — the same spelling, no special case.",
+  "head walks C1, C2, …, C8, then null; the head pointer ends at null; the coupled chain is unreachable — orphaned; the fix: a separate curr cursor, with the head never written.",
+  "Turns N1.next ← null, N2.next ← N1, N3.next ← N2, N4.next ← N3, N5.next ← N4; head ← N5; the rake reads N5-N4-N3-N2-N1 — five re-directions, one head write, zero coaches moved.",
+  "(a) 16 links = 14 live + 2 nulls (C1’s front, the van’s back); (b) 7 hops; (c) C3 → C5 and C5 → C3 — two re-directions, the neighbours re-coupled, $O(1)$.",
+  "(a) The van’s null became the live closing link; walks stop at the engine, never at null. (b) Starts at engine.next, touches all 8 coaches once, ends at the engine. (c) Two re-directions, neighbours re-coupled — and stop-at-the-head keeps the census finite."
+ ],
+ "termNames": [
+  "pointer",
+  "head pointer",
+  "traversal",
+  "cursor",
+  "orphaned rake",
+  "doubly linked list",
+  "front coupling",
+  "back coupling",
+  "backward walk",
+  "circular list",
+  "known-node deletion",
+  "traversal census",
+  "reversal",
+  "in place",
+  "after-state"
+ ],
+ "tableShapes": [
+  [
+   4,
+   3
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   5,
+   5
+  ]
+ ],
+ "words": 9266
+}

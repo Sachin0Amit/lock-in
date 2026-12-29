@@ -1,0 +1,81 @@
+lesson_8.3
+{
+ "number": "8.3",
+ "title": "Traversals as Structure Discipline",
+ "id": "ds-traversals-structure-discipline",
+ "prereq": [
+  "ds-representations-matrix-list"
+ ],
+ "sources": [
+  "cs-ds-clrs3e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "THE BFS: the queue’s discipline — from Ambavane the pinned order with the frontier levels 1/3/4",
+  "THE DFS: the stack’s discipline — from Ambavane the pinned deepest-first order",
+  "The order honesty: both walks visit all 8 — the same reachability, two disciplines",
+  "Both O(V + E): every station and every track touched once",
+  "The traversals as structure discipline: BFS’s frontier IS the level census, DFS’s walk IS the recursion"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "para>para>para>heading>para>para>callout>terms>heading>para>para>algorithm>table>para>figure>para>callout>equation>example>callout>para>heading>para>para>algorithm>para>table>figure>para>para>example>callout>heading>para>para>derivation>formula>table>callout>para>heading>para>para>para>callout>example>para>callout>quiz>exercises",
+ "blockCounts": {
+  "para": 22,
+  "heading": 5,
+  "callout": 7,
+  "terms": 1,
+  "algorithm": 2,
+  "table": 3,
+  "figure": 2,
+  "equation": 1,
+  "example": 3,
+  "derivation": 1,
+  "formula": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "0d5374d96b5df5bc",
+  "c4b0751d69480047"
+ ],
+ "quizKeys": [
+  2,
+  1,
+  0,
+  0,
+  3
+ ],
+ "exerciseAnswers": [
+  "The order: Ambavane, Bhorgiri, Cheladi, Fagane, Dhamane, Ekveera, Hadshi, Ghodegoan; the levels: 1 — Ambavane · 3 — Bhorgiri, Cheladi, Fagane · 4 — Dhamane, Ekveera, Hadshi, Ghodegoan; Ghodegoan enters at step 4 from Fagane.",
+  "The order: Ambavane, Bhorgiri, Dhamane, Ekveera, Cheladi, Hadshi, Ghodegoan, Fagane; the descents: Ambavane→Bhorgiri, Bhorgiri→Dhamane, Dhamane→Ekveera, Ekveera→Cheladi, Cheladi→Hadshi, Hadshi→Ghodegoan, Ghodegoan→Fagane; V − 1 = 7 tree edges — chapter 5’s tree law, alive inside the graph.",
+  "Widest at steps 3 and 4 with 4 stations; 8 enqueues and 22 entry scans; the bill is Θ(V + E) — every station once, every track’s two entries once.",
+  "The stack deepens frame by frame to all eight at visit 8 — A · B · D · E · C · H · G · F — with no pop before the last visit; the scanned-never-descended tracks are Ambavane–Cheladi, Ambavane–Fagane, Dhamane–Ghodegoan and Ekveera–Fagane; Fagane is discovered from Ghodegoan because that frame scans first.",
+  "Both walks: 8 visits, 22 scans, Θ(V + E); Ghodegoan is 2 tracks out — level 2, answered by the BFS level census (Ambavane → Fagane → Ghodegoan); the orders differ because the containers’ service laws differ — the reach never ordered anything.",
+  "The offered order is the stack’s walk and no queue’s — Dhamane (level 2) at visit 3 refuses BFS in one step; and no stack walk yields the queue’s order, because the third visit after Bhorgiri must be Dhamane — Cheladi is not even adjacent to Bhorgiri."
+ ],
+ "termNames": [
+  "traversal",
+  "breadth-first search (BFS)",
+  "depth-first search (DFS)",
+  "frontier",
+  "visit order",
+  "level",
+  "marking",
+  "tree edge"
+ ],
+ "tableShapes": [
+  [
+   4,
+   8
+  ],
+  [
+   3,
+   8
+  ],
+  [
+   3,
+   6
+  ]
+ ],
+ "words": 10176
+}

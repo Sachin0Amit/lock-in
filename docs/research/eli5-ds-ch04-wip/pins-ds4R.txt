@@ -1,0 +1,109 @@
+lesson_4.R
+{
+ "number": "4.R",
+ "title": "Unit 4 Completion Review",
+ "id": "ds-unit-4-completion-review",
+ "prereq": [
+  "ds-the-stack-lifo-push-pop",
+  "ds-the-queue-family",
+  "ds-expressions-infix-prefix-postfix"
+ ],
+ "sources": [
+  "cs-ds-clrs3e",
+  "cs-ds-skiena3e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "The unit recited: the stack, the family, the expressions",
+  "The concept map: three stations, three named edges",
+  "The witnesses re-run: every pinned number walked again",
+  "The craft census: the after-state and conversion GATE register",
+  "The ch.5 doorstep: the hierarchy and the traversal census named forward"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>para>para>callout>terms>heading>para>para>figure>para>para>para>example>para>heading>para>para>para>list>callout>heading>para>para>table>para>algorithm>para>callout>para>table>para>table>para>formula>para>para>para>equation>para>table>para>table>table>figure>para>heading>para>para>table>callout>para>table>para>list>heading>para>para>para>example>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 34,
+  "callout": 5,
+  "terms": 1,
+  "figure": 2,
+  "example": 2,
+  "list": 2,
+  "table": 8,
+  "algorithm": 1,
+  "formula": 1,
+  "equation": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "16d42d47c2bd3df1",
+  "879e9e692987aa45"
+ ],
+ "quizKeys": [
+  2,
+  3,
+  4,
+  0,
+  4
+ ],
+ "exerciseAnswers": [
+  "The peek reads t4 with the length staying 4; the pops serve t4 and t3; the top index ends at 2.",
+  "The overflow: the 7th push refused at top = 6, capacity 6; the underflow: a pop on the empty dispenser at top = 0 hands the attendant the spring base.",
+  "Anaya is served; the front reads Bhaskar and the length is 3.",
+  "The fares are 104 and 64 — the 40-fare difference; the postfix forms are 40 12 + 2 × and 40 12 2 × +, and the prefix form is × + 40 12 2.",
+  "Four pushes then four pops — 8 moves on 4 coaches — and the rake leaves the siding M4-M3-M2-M1; a stack reverses any sequence in n pushes plus n pops.",
+  "The wrap: (7 + 1) mod 8 = 0. The sacrifice dialect calls front = 2, rear = 1 full — (1 + 1) mod 8 = 2 = front — while the count dialect does not, since only count = 8 is full and count = 7.",
+  "The four verbs are pushFront, pushBack, popFront, popBack — both ends live, so a deque is not a stack glued to a queue; the waitlist serves at O(n) on an unsorted array, against ch.6’s O(log n) heap promise.",
+  "The conversion gives 40 12 + 2 ×; the evaluation pushes 40 and 12, the + collapses them to 52, and after the 2 is pushed the × collapses 2 and 52 to 104 — the fare 104.",
+  "Enqueue #1 lands at (2 + 1) mod 6 = 3 with count = 6 — FULL — so enqueue #2 is refused; the dequeue serves slot 4 and moves front to (4 + 1) mod 6 = 5 with count = 5. After-state: slots 5, 0, 1, 2, 3 seated, slot 4 free.",
+  "The postfix form is 24 18 + 3 ×; the evaluation collapses 24 + 18 = 42, then 42 × 3 = 126 — the fare 126.",
+  "Stack: push, pop, peek each O(1) on both layouts; queue: enqueue and dequeue each O(1) on the ring and on the linked tail; waitlist serve: O(n) on the unsorted array against ch.6’s O(log n) promise — O(1) at the ends, never the middle."
+ ],
+ "termNames": [
+  "the LIFO discipline",
+  "the top index",
+  "the ring",
+  "the false-full trap",
+  "the deque",
+  "the priority queue",
+  "postfix form",
+  "the single-scan census"
+ ],
+ "tableShapes": [
+  [
+   3,
+   8
+  ],
+  [
+   3,
+   8
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   3,
+   8
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   13
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   4,
+   5
+  ]
+ ],
+ "words": 11727
+}

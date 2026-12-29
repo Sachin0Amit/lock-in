@@ -1,0 +1,641 @@
+{
+ "chapter": {
+  "number": 5,
+  "slug": "trees",
+  "title": "Trees",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_5.1": {
+  "number": "5.1",
+  "title": "The Tree Idea and the Traversal Census",
+  "id": "ds-tree-idea-traversal-census",
+  "prereq": [
+   "ds-unit-4-completion-review"
+  ],
+  "sources": [
+   "cs-ds-clrs3e",
+   "cs-ds-gate-s4"
+  ],
+  "concepts": [
+   "The branching idea: a node may own many children — the hierarchy arrives",
+   "The tree law: n nodes carry exactly n − 1 edges (one parent each, no cycles)",
+   "The vocabulary census: root, parent, child, leaf, sibling, depth, height",
+   "The three general-tree traversals: preorder, postorder, level order",
+   "The recursive census: a tree is a node and zero or more subtrees",
+   "The inorder honesty: the inorder walk is a binary-tree census (5.2’s arrival)"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>terms>callout>para>para>figure>callout>derivation>formula>example>para>para>callout>table>para>heading>para>para>callout>example>para>heading>para>para>para>figure>para>para>example>para>algorithm>para>table>para>callout>list>heading>para>para>algorithm>para>example>para>heading>para>para>callout>para>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 27,
+   "terms": 1,
+   "callout": 7,
+   "figure": 2,
+   "derivation": 1,
+   "formula": 1,
+   "example": 4,
+   "table": 2,
+   "algorithm": 2,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "b3576cafebf2c598",
+   "6a649c30452fdec0"
+  ],
+  "quizKeys": [
+   0,
+   0,
+   2,
+   4,
+   3
+  ],
+  "exerciseAnswers": [
+   "12 nodes — 1 root, 3 zones, 8 stations — and 11 edges; HQ depth 0, zones depth 1, stations depth 2; the tree’s height 2, each zone’s subtree height 1, each station’s height 0.",
+   "North: preorder North, Fagane, Ghodegoan, Hadshi; postorder Fagane, Ghodegoan, Hadshi, North. East: preorder East, Dhamane, Ekveera; postorder Dhamane, Ekveera, East. Each block appears unbroken — at the tail of the whole-tree censuses, before the root closes the postorder.",
+   "After serves 1-4 the ring holds: West · East · North; then East · North · Ambavane · Bhorgiri · Cheladi; then North · Ambavane · Bhorgiri · Cheladi · Dhamane · Ekveera; then all eight stations — the peak, 8 residents. The census: HQ, West, East, North, Ambavane, Bhorgiri, Cheladi, Dhamane, Ekveera, Fagane, Ghodegoan, Hadshi.",
+   "13 nodes, 12 edges, the sub-depot at depth 3, the height 3. In the censuses: preorder — immediately after Hadshi; postorder — immediately before Hadshi; level order — last of all.",
+   "The inorder demands a left and a right child at each node — the zone tree’s three-child HQ cannot supply them. Preorder, postorder and level order survive on the general tree; the inorder arrives with lesson 5.2’s binary trees.",
+   "Frames alive at Ambavane: PREORDER on the whole tree → PREORDER on West’s subtree → PREORDER on Ambavane’s subtree — spelling HQ → West → Ambavane. The print is the preorder HQ, West, Ambavane, Bhorgiri, Cheladi, East, Dhamane, Ekveera, North, Fagane, Ghodegoan, Hadshi; the stack peaks at 3 frames.",
+   "Preorder: HQ … Hadshi — the root first, the last-child road last. Postorder: Ambavane … HQ — the first child-order leaf first, the root last. Level order: HQ … Hadshi — the ring’s first resident first, the deepest level’s last node last. Preorder and level order must open at the root; the postorder alone must close there."
+  ],
+  "termNames": [
+   "tree",
+   "root",
+   "parent",
+   "child",
+   "edge",
+   "leaf",
+   "internal node",
+   "sibling",
+   "subtree",
+   "depth",
+   "height"
+  ],
+  "tableShapes": [
+   [
+    5,
+    12
+   ],
+   [
+    4,
+    13
+   ]
+  ]
+ },
+ "lesson_5.2": {
+  "number": "5.2",
+  "title": "Binary Trees and Their Properties",
+  "id": "ds-binary-trees-properties",
+  "prereq": [
+   "ds-tree-idea-traversal-census"
+  ],
+  "sources": [
+   "cs-ds-clrs3e",
+   "cs-ds-gate-s4"
+  ],
+  "concepts": [
+   "The binary constraint: at most two named children, left and right",
+   "The level census: level i holds at most 2ⁱ nodes (1/2/4/8)",
+   "The perfect tree: height 3 holds 2⁴ − 1 = 15 nodes (1+2+4+8)",
+   "The height law: n nodes force height at least ⌈log₂(n+1)⌉ − 1",
+   "The full/complete census: the complete tree’s shape is the array representation’s",
+   "The skew witness: a chain of n nodes has height n − 1 — the linked list in disguise"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "para>para>para>heading>para>terms>callout>para>para>callout>example>para>heading>para>equation>para>formula>figure>para>example>table>para>para>heading>para>derivation>callout>example>formula>para>callout>table>heading>para>callout>formula>para>terms>callout>callout>para>heading>para>formula>example>figure>para>para>para>heading>para>callout>para>para>list>callout>algorithm>para>example>table>para>para>callout>para>quiz>exercises",
+  "blockCounts": {
+   "para": 28,
+   "heading": 6,
+   "terms": 2,
+   "callout": 10,
+   "example": 5,
+   "equation": 1,
+   "formula": 4,
+   "figure": 2,
+   "table": 3,
+   "derivation": 1,
+   "list": 1,
+   "algorithm": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "260fd9f98b6dd2f4",
+   "cbfd8b50779ff39b"
+  ],
+  "quizKeys": [
+   0,
+   3,
+   1,
+   4,
+   1
+  ],
+  "exerciseAnswers": [
+   "Level caps 1, 2, 4, 8; cumulative capacities 1, 3, 7, 15 = 2⁴ − 1; the twelve-node hierarchy needs height 3, since levels 0 through 2 hold only 7 < 12 nodes.",
+   "8 leaves (all at level 3), 7 internal nodes, 2 × 7 = 14 child links — exactly the tree law’s n − 1 = 14 edges; the audit closes with no remainder.",
+   "Node 4 → children 8 and 9; node 9 → parent 4; node 5 → left child 10, right child absent (2 · 5 + 1 = 11 > 10); the root → children 2 and 3; node 10 → parent 5 — and the fill stops at n = 10, cell 11 unborn.",
+   "n = 7 → 2; n = 8 → 3; n = 14 → 3; n = 15 → 3 — the witness 1 + 2 + 4 = 7 < 14 ≤ 15 = 7 + 8 shows that levels 0 through 2 hold only seven berths, so fourteen needs level 3.",
+   "Height 14 = n − 1 against the floor of ⌈log₂ 16⌉ − 1 = 3 — a gap of 11 levels; the chain is the linked list in disguise, and lesson 5.4’s AVL rotations close the gap.",
+   "The sequence is the inorder (left, node, right) — P1 sits between its two subtrees; the preorder reads P1 · P2 · P4 · P5 · P3 · P6 · P7, and the postorder reads P4 · P5 · P2 · P6 · P7 · P3 · P1."
+  ],
+  "termNames": [
+   "binary tree",
+   "left child",
+   "right child",
+   "left subtree",
+   "right subtree",
+   "empty tree",
+   "ordered structure",
+   "leaf",
+   "internal node",
+   "full binary tree",
+   "complete binary tree",
+   "perfect binary tree"
+  ],
+  "tableShapes": [
+   [
+    4,
+    4
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    3
+   ]
+  ]
+ },
+ "lesson_5.3": {
+  "number": "5.3",
+  "title": "BST: Search Organised as Structure",
+  "id": "ds-bst-search-as-structure",
+  "prereq": [
+   "ds-binary-trees-properties"
+  ],
+  "sources": [
+   "cs-ds-clrs3e",
+   "cs-ds-gate-s4"
+  ],
+  "concepts": [
+   "The BST law: left < node < right, recursively — ch.1’s binary search standing upright",
+   "The degenerate witness: sorted insertion builds a right spine (height 14, Kiran at 11 hops)",
+   "The balanced witness: median-first insertion builds height 3 (Kiran at 4 hops)",
+   "The search path: too small / too large / found, hop by hop",
+   "The inorder law: both trees’ inorder = the identical sorted roster",
+   "The delete census: leaf detach, one-child splice, two-children successor swap"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>terms>callout>para>example>para>para>heading>para>table>derivation>para>example>callout>para>para>figure>para>heading>para>table>para>para>example>formula>para>table>equation>figure>para>example>algorithm>para>callout>heading>para>callout>table>para>para>heading>para>table>algorithm>example>para>formula>heading>para>example>figure>para>heading>para>list>terms>figure>table>algorithm>para>heading>para>table>example>para>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 8,
+   "para": 29,
+   "terms": 2,
+   "callout": 5,
+   "example": 7,
+   "table": 7,
+   "derivation": 1,
+   "figure": 4,
+   "formula": 2,
+   "equation": 1,
+   "algorithm": 3,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "f27802fcbaa193f4",
+   "bcca3dd17ab77a3f",
+   "c5939ddff17828ca",
+   "236a930a77f2abb1"
+  ],
+  "quizKeys": [
+   1,
+   2,
+   0,
+   2,
+   3
+  ],
+  "exerciseAnswers": [
+   "The walk: 45264 too small → right, 47828 too large → left, 46546 too large → left, 45905 too small → right; the graft at 45905’s null right link — sixteen bookings at height 4, the census’s floor for sixteen keys.",
+   "The edge 41207 < 46546 passes; the inorder reads 45264 · 41207 · 46546 — the first descent, immediately after the root, convicts the tree: 41207 sits in the right subtree smaller than the root 45264.",
+   "(a) the leaf — detach, one write; (b) the one-child node — splice, one link re-aimed; (c) the two-child root — the successor 45905 swaps in and her node splices 46000 up; each inorder is the sorted holding minus the one key, ascending.",
+   "Both walks print the identical sorted fifteen — 41207 · 41538 · … · 42640 · … · 43952 · … · 45264 · … · 45905 · 46546 · 47187 · 47828 · … · 49110 · … — the spine descending its chain without one left turn, the balanced tree threading its shape.",
+   "Balanced: worst search 4 probes, worst insert 4 probes plus one write, delete at most 4 probes plus a short hunt — O(log n); spine: worst search 15 probes, Kiran 11, worst insert 15 — O(n): the same discipline billed by two different heights.",
+   "Insert: 4 probes and one write — sixteen bookings at height 4; delete: 1 probe, 3 hunt hops, one swap, one splice — fifteen bookings at height 3 under 45905, the level census full; the day proves the verbs pay the height, and the height belongs to the arrival order."
+  ],
+  "termNames": [
+   "binary search tree (BST)",
+   "the order law",
+   "PNR",
+   "probe (hop)",
+   "verdict",
+   "right spine",
+   "degenerate tree",
+   "graft",
+   "inorder successor",
+   "null link (NIL)",
+   "detach (the leaf case)",
+   "splice (the one-child case)",
+   "the successor hunt"
+  ],
+  "tableShapes": [
+   [
+    4,
+    6
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    5,
+    5
+   ],
+   [
+    5,
+    3
+   ],
+   [
+    5,
+    5
+   ]
+  ]
+ },
+ "lesson_5.4": {
+  "number": "5.4",
+  "title": "The Balance Problem: AVL",
+  "id": "ds-avl-balance-problem",
+  "prereq": [
+   "ds-bst-search-as-structure"
+  ],
+  "sources": [
+   "cs-ds-clrs3e",
+   "cs-ds-gate-s4"
+  ],
+  "concepts": [
+   "The balance problem: the degenerate spine is the linked list",
+   "The balance factor census: height(left) − height(right), legal −1/0/+1",
+   "The rotation witness: 41207 → 43952 → 46546 and the RR left rotation",
+   "The four cases: LL, RR, LR, RL — read from the two steps of imbalance",
+   "The AVL law: |BF| ≤ 1 at every node, height within 1.44·log₂(n+2)",
+   "The red-black hand-off: the exam’s other balanced tree lives in Algorithms"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>terms>callout>para>table>callout>para>heading>example>figure>para>para>callout>para>algorithm>table>para>heading>para>para>figure>para>example>para>table>callout>algorithm>para>heading>para>callout>equation>formula>formula>derivation>para>heading>para>para>example>table>callout>para>heading>para>callout>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 21,
+   "terms": 1,
+   "callout": 8,
+   "table": 4,
+   "example": 3,
+   "figure": 2,
+   "algorithm": 2,
+   "equation": 1,
+   "formula": 2,
+   "derivation": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "9248727e74e7c328",
+   "9a26d0abacd8d11c"
+  ],
+  "quizKeys": [
+   2,
+   3,
+   0,
+   0,
+   1
+  ],
+  "exerciseAnswers": [
+   "The spine reads BF −2 at 41207, −1 at 43952, 0 at 46546 — the violation at the root; after the left rotation every node reads 0 and the height falls from 2 to 1.",
+   "(a) LL — one right rotation at 46546; (b) RL — right rotation at the child 46546, then left rotation at 41207; both end 43952 root, 41207 left, 46546 right, every BF 0.",
+   "LR — a left rotation at the child 41207, then a right rotation at 46546; the after-state is 43952 root, 41207 left, 46546 right, every BF 0. The single right rotation at 46546 instead leaves BF(41207) = −2 at the new root — the imbalance relocated, not repaired.",
+   "46000 and 47187 are absorbed with no rotation (the BFs stay inside the band); 47828 tips the root to BF −2 — the RR case — and one left rotation at 43952 delivers 46546 as the root at height 2, every balance factor legal.",
+   "RR (41207 → 43952 → 46546), LL (46546 → 43952 → 41207), LR (46546 → 41207 → 43952) and RL (41207 → 46546 → 43952) trip the law; the two orders starting 43952 never trip it — the root ends with two leaf children, BF 0; every road ends 43952 root, 41207 left, 46546 right.",
+   "Heights: spine 14, AVL 4, minimum 3, bound 5.75 — so no AVL build of the fifteen can exceed height 5. Kiran’s search: 11 hops on the spine, at most 5 on the AVL build, 4 on the median-first tree. The bound promises the logarithmic band, never the perfect minimum."
+  ],
+  "termNames": [
+   "balance factor (BF)",
+   "AVL tree",
+   "height of a subtree",
+   "rotation",
+   "tipping node",
+   "self-balancing tree",
+   "the AVL violation"
+  ],
+  "tableShapes": [
+   [
+    5,
+    3
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    4,
+    3
+   ]
+  ]
+ },
+ "lesson_5.5": {
+  "number": "5.5",
+  "title": "The Threaded Binary Tree, Named",
+  "id": "ds-threaded-binary-tree",
+  "prereq": [
+   "ds-avl-balance-problem"
+  ],
+  "sources": [
+   "cs-ds-clrs3e",
+   "cs-ds-gate-s4"
+  ],
+  "concepts": [
+   "The null-link census: a binary tree with n nodes carries n + 1 null links",
+   "The thread idea: null right → inorder successor, null left → predecessor",
+   "The stackless walk: the inorder traversal rides the threads, no stack, no recursion",
+   "The tag census: child-or-thread per link, 2 bits per node",
+   "The representation cost named honestly: memory against the recursion’s walk cost"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "para>para>para>heading>para>derivation>callout>terms>para>figure>para>para>callout>example>para>formula>callout>para>heading>para>callout>terms>para>table>para>para>example>para>heading>para>para>algorithm>table>figure>para>example>equation>callout>para>heading>para>terms>table>para>example>callout>para>para>heading>callout>callout>para>list>para>quiz>exercises",
+  "blockCounts": {
+   "para": 24,
+   "heading": 5,
+   "derivation": 1,
+   "callout": 8,
+   "terms": 3,
+   "figure": 2,
+   "example": 4,
+   "formula": 1,
+   "table": 3,
+   "algorithm": 1,
+   "equation": 1,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "0dba141c8bd2271e",
+   "096ad66e68e54317"
+  ],
+  "quizKeys": [
+   3,
+   2,
+   4,
+   3,
+   1
+  ],
+  "exerciseAnswers": [
+   "Both trees carry 16 null links: the perfect tree’s eight leaves hold two apiece; the spine holds fifteen null left links along the column plus the deepest node’s null right link — n + 1 = 16 either way.",
+   "(a) 45905’s left thread → 45264; (b) her right thread → 46546, her own parent; (c) 47187’s right thread → 47828; (d) 41207’s right thread → 41538 — one predecessor thread, three successor threads.",
+   "41207 → one thread hop to 41538; 45264 → a three-hop descent to 45905; 45905 → one thread hop to 46546; 46546 → a one-hop descent to 47187; 47187 → one thread hop to 47828 — three thread hops, two descents.",
+   "47187 →(thread hop) 46546 →(one-hop descent: left to 45905, the rightmost of that subtree) 45905 →(thread hop) 45264 — three backward steps, no stack.",
+   "The perfect tree: 7 nodes at (0, 0) and 8 at (1, 1), no mixed node; the spine: 14 nodes at (1, 0) and 1 at (1, 1) — thirty tag bits on either shape, one bit per link.",
+   "The recursion: 15 visits, up to 4 live frames at height 3. The threaded walk: the same 15 visits, 0 frames, 22 pointer steps — the 3-hop opening walk, 7 descents costing 11 hops, 7 inter-name thread hops and the terminal hop to the head — with the 30 tag bits the whole design costs beyond the plain tree."
+  ],
+  "termNames": [
+   "null link",
+   "the null census",
+   "wasted pointer",
+   "the link ledger",
+   "thread",
+   "successor thread",
+   "predecessor thread",
+   "fully threaded tree",
+   "right-threaded tree",
+   "header node",
+   "tag",
+   "LT (left tag)",
+   "RT (right tag)",
+   "the five-field record",
+   "mixed node"
+  ],
+  "tableShapes": [
+   [
+    3,
+    8
+   ],
+   [
+    4,
+    15
+   ],
+   [
+    4,
+    3
+   ]
+  ]
+ },
+ "lesson_5.6": {
+  "number": "5.6",
+  "title": "External Balance: B, B+ and B* Trees",
+  "id": "ds-external-balance-b-trees",
+  "prereq": [
+   "ds-threaded-binary-tree"
+  ],
+  "sources": [
+   "cs-ds-clrs3e",
+   "cs-ds-gate-s4"
+  ],
+  "concepts": [
+   "The disk demand: disk reads blocks, the tree must fan out (the 3-probe archive)",
+   "The B-tree census: degree t, t−1..2t−1 keys, t..2t children per node",
+   "The height law: height at most ⌈logₜ((n+1)/2)⌉",
+   "The B+ variant: all data in the linked leaves, pure-index internals",
+   "The B* variant: nodes at least 2/3 full — shallower trees",
+   "The DBMS hand-off: B+ trees as indexes are the DBMS book’s subject"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>para>para>terms>figure>callout>example>heading>para>para>para>figure>terms>callout>example>table>para>heading>para>algorithm>para>callout>derivation>formula>formula>example>para>heading>para>para>terms>para>algorithm>para>table>callout>example>para>heading>para>para>callout>terms>table>heading>para>list>callout>para>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 22,
+   "terms": 4,
+   "figure": 2,
+   "callout": 7,
+   "example": 4,
+   "table": 3,
+   "algorithm": 2,
+   "derivation": 1,
+   "formula": 2,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "9657f4082420461b",
+   "74cdc37a07a43a7b"
+  ],
+  "quizKeys": [
+   4,
+   2,
+   3,
+   1,
+   1
+  ],
+  "exerciseAnswers": [
+   "t = 2: 1 … 3 keys, 2 … 4 children — the 2-3-4 census. t = 100: 99 … 199 keys, 100 … 200 children. Keys = children − 1 at every edge of both bands.",
+   "Binary spine: ⌈log₂ 1,000,001⌉ = 20 levels, one read per level — 20 probes. The 100-way archive: 100³ = 1,000,000 booking slots, one read per rung — 3 probes.",
+   "h ≤ ⌈log₁₀₀ 500,000.5⌉ = 3, for 100² = 10,000 falls short of 500,000.5 and 100³ = 1,000,000 covers it. The sparsest 3-read tree holds at least 19,999 keys — a million fits; the sparsest 4-read tree needs 1,999,999 — never forceable. The archive stands three reads tall.",
+   "The B+ walk: 3 + 3 = 6 probes. The plain B-tree: 4 × 3 = 12. General census: 3 + (m − 1) against 3m for m in-range leaves — the chain wins, and the margin grows a leaf at a time.",
+   "B floor: t of 2t = 1/2. B* floor at t = 2: 2/3 × 3 = 2 keys of a 3-key capacity, against the B floor of 1. The 2-into-3 split: 3 + 3 + the arriving key = 4t − 1 = 7 keys spread 2, 2, 3 — every node past the floor — and fuller nodes mean fewer blocks and a shallower tree.",
+   "Order 4 is t = 2 — the 2-3-4 census: 1 … 3 keys, 2 … 4 children per non-root node. The bound holds: ⌈log₂ 500,000.5⌉ = 19, for 2¹⁸ = 262,144 falls short and 2¹⁹ = 524,288 covers it. The 19 against the spine’s 20: the census floor forbids the single-child lean, so the sparsest legal shape doubles every rung — 2ʰ − 1 keys at h reads. The disk-scale running belongs to Database Management Systems."
+  ],
+  "termNames": [
+   "external memory",
+   "block (page)",
+   "disk probe",
+   "buffer",
+   "fan-out",
+   "multiway node",
+   "B-tree",
+   "minimum degree",
+   "2-3-4 tree",
+   "root exemption",
+   "split",
+   "B+ tree",
+   "pure index",
+   "leaf chain",
+   "sequential set",
+   "B* tree",
+   "occupancy (fill factor)",
+   "index"
+  ],
+  "tableShapes": [
+   [
+    6,
+    3
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    4,
+    5
+   ]
+  ]
+ },
+ "lesson_5.R": {
+  "number": "5.R",
+  "title": "Unit 5 Completion Review",
+  "id": "ds-unit-5-completion-review",
+  "prereq": [
+   "ds-tree-idea-traversal-census",
+   "ds-binary-trees-properties",
+   "ds-bst-search-as-structure",
+   "ds-avl-balance-problem",
+   "ds-threaded-binary-tree",
+   "ds-external-balance-b-trees"
+  ],
+  "sources": [
+   "cs-ds-clrs3e",
+   "cs-ds-gate-s4"
+  ],
+  "concepts": [
+   "The unit recited: six content seats + the review, the book’s biggest chapter",
+   "The concept map: idea → binary census → BST → AVL → threads → disk",
+   "The witnesses re-run: every engine-pinned number walked again",
+   "The craft census: traversal traces, BST walks, rotation identification, B-tree arithmetic",
+   "The cost table: every structure priced so far"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>para>table>para>callout>example>heading>para>para>figure>para>callout>table>example>heading>para>para>para>algorithm>example>table>para>para>equation>formula>table>callout>para>para>example>table>callout>para>para>example>table>para>derivation>para>para>formula>example>callout>heading>para>list>para>figure>para>para>list>callout>heading>para>para>formula>example>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 26,
+   "table": 6,
+   "callout": 6,
+   "example": 7,
+   "figure": 2,
+   "algorithm": 1,
+   "equation": 1,
+   "formula": 3,
+   "derivation": 1,
+   "list": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "7bc3d1ad117c9147",
+   "51f42b32b2c56d53"
+  ],
+  "quizKeys": [
+   4,
+   4,
+   1,
+   0,
+   3
+  ],
+  "exerciseAnswers": [
+   "Preorder HQ, West, Ambavane, Bhorgiri, Cheladi, East, Dhamane, Ekveera, North, Fagane, Ghodegoan, Hadshi; postorder Ambavane, Bhorgiri, Cheladi, West, Dhamane, Ekveera, East, Fagane, Ghodegoan, Hadshi, North, HQ; level order HQ, West, East, North, then the eight stations. Endpoints: preorder HQ … Hadshi, postorder Ambavane … HQ, level order HQ … Hadshi. Every walk: 12 visits, exactly once each.",
+   "Levels: 1, 2, 4, 8 seats, filled exactly — 1 + 2 + 4 + 8 = 15 = 2⁴ − 1. The fifteen force height ⌈log₂ 16⌉ − 1 = 3; the eight stations force ⌈log₂ 9⌉ − 1 = 3 — the same minimum, because 8 opens level 3 and 15 fills it.",
+   "On the spine: found at the eleventh probe, having read ranks 1 through 11 in order. On the balanced tree: found at the fourth probe along 45264 → 47828 → 46546 → 47187, the candidates halving 15 → 7 → 3 → 1. The height sets the price: 14 against 3.",
+   "2 × 15 = 30 links bought, 14 spent on edges, 16 = 15 + 1 null links — the census n + 1. The threads convert them: right nulls to inorder successors, left nulls to predecessors, and the inorder walk needs no stack and no recursion.",
+   "45264 depth 0; 42640 and 47828 depth 1; 41538, 43952, 46546 and 49110 depth 2; 41207, 45905 and 47187 depth 3. The tree’s height is 3; 46546’s subtree has height 1. The eight leaves of level 3 — and only they — have depth equal to the height.",
+   "Balanced tree: not found in 4 probes, ending at 45905’s null right link — the gap between 45905 and 46546, exactly where an insert of 46000 grafts. Spine: refused at the tenth probe, at 46546’s null left link.",
+   "(a) BF −2 at 46546, the steps RIGHT then RIGHT — RR; one left rotation at 46546. (b) BF +2 at 47828, the steps LEFT then RIGHT — LR; left rotation at the child 46546, then right rotation at 47828. Both end: 47187 root, 46546 left, 47828 right, height 1, every BF 0.",
+   "Height 3 is exact: 100² = 10,000 < 1,000,000 = 100³. The binary archive pays ≈ 20 reads (2²⁰ = 1,048,576 first passes a million). The nodes hold 49 to 99 keys over 50 to 100 children — t = 50.",
+   "Fourteen: 7 < 14 ≤ 15 forces height 3. Thirty-one: ⌈log₂ 32⌉ − 1 = 4 — the perfect tree 2⁵ − 1 = 31 achieves it. Thirty-two: ⌈log₂ 33⌉ − 1 = 5 — the thirty-second booking opens level 5, as the sixteenth opened level 4 and the eighth level 3.",
+   "(a) Height 14, Kiran at 11 probes — the arrival order rules. (b) Height 3, Kiran at 4 probes — the builder’s one-time care. (c) Height 4, Kiran at at most 5 hops — the law at every graft, O(1) a repair.",
+   "45905: right thread → 46546, left thread → 45264. 47187: right thread → 47828 (left thread → 46546). 41207, the leftmost node: his left thread aims nowhere — no predecessor exists; the walk starts there. The threaded inorder walk needs no stack and no recursion.",
+   "Node 9 → parent ⌊9/2⌋ = 4. Node 7 → children 14 and 15. Node 8 → none (16 and 17 lie beyond n = 15). Height 3 — the perfect tree 1 + 2 + 4 + 8 = 15. The serve reads cell 1 and sifts at most 3 edges — O(log n) against the O(n) scan.",
+   "Minimum height 3: 100² = 10,000 < 1,000,000 = 100³, achieved exactly. The fourth level opens at the million-and-first booking — 1,000,001 — with a ceiling of 100⁴ = 100,000,000; the binary parallel opens level 4 at its own sixteenth node."
+  ],
+  "termNames": [],
+  "tableShapes": [
+   [
+    4,
+    6
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    3
+   ],
+   [
+    4,
+    3
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "5.1": 10553,
+  "5.2": 10314,
+  "5.3": 12340,
+  "5.4": 9737,
+  "5.5": 10586,
+  "5.6": 10420,
+  "5.R": 14393
+ }
+}

@@ -1,0 +1,15 @@
+
+export const chapter7: Chapter = {
+  number: 7,
+  slug: 'hash-tables',
+  title: 'Hash Tables',
+  summary: 'Direct addressing grown up: hash functions and the division/multiplication practice, collision resolution (separate chaining versus open addressing — linear and quadratic probing, double hashing), the load-factor arithmetic with the probe-cost formulas, and rehashing as honest growth.',
+  status: 'complete',
+  lessons: [
+  lesson71,
+  lesson72,
+  lesson73,
+  lesson7R
+  ],
+  plannedLessons: [],
+}

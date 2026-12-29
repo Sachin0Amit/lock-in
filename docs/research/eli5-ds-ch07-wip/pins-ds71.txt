@@ -1,0 +1,85 @@
+lesson_7.1
+{
+ "number": "7.1",
+ "title": "Hash Functions: the Direct-Address Growth",
+ "id": "ds-hash-functions-direct-address",
+ "prereq": [
+  "ds-unit-6-completion-review"
+ ],
+ "sources": [
+  "cs-ds-clrs3e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "The direct-address promise: the key as the index — one read, O(1)",
+  "THE DIRECT-ADDRESS WITNESS: 49,752 slots for 15 passengers — the honest waste priced",
+  "THE DIVISION METHOD h(k) = k mod 7 — the engine census: chains of three at slots 0/2/6, pairs at 3/5, lone keys at 1/4 — 5 of 7 collide",
+  "The multiplication method named honestly (A ≈ 0.618)",
+  "The good-modulus honesty: a prime not close to a power of two",
+  "THE BIRTHDAY CENSUS: 23 people, 365 days — 50.7%"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "para>para>para>heading>para>para>terms>para>figure>example>callout>heading>para>table>para>callout>para>terms>formula>heading>para>para>table>example>para>figure>algorithm>para>callout>para>callout>heading>para>para>example>callout>para>equation>terms>heading>para>formula>para>example>para>callout>heading>para>derivation>para>example>callout>callout>para>quiz>exercises",
+ "blockCounts": {
+  "para": 23,
+  "heading": 6,
+  "terms": 3,
+  "figure": 2,
+  "example": 5,
+  "callout": 8,
+  "table": 2,
+  "formula": 2,
+  "algorithm": 1,
+  "equation": 1,
+  "derivation": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "3417714d8c4bc392",
+  "c4187e72378fdf4f"
+ ],
+ "quizKeys": [
+  0,
+  1,
+  0,
+  3,
+  4
+ ],
+ "exerciseAnswers": [
+  "The direct-address table spans 0 … 49751 — 49,752 slots: 15 seated, 49,737 empty (41,207 leading, 8,530 interior); Kiran at slot 47187 and Omkar at slot 49751 are each found in one read, O(1) worst-case.",
+  "Kiran 47187 → slot 0 (7 × 6741 + 0); Mandar 48469 → slot 1 (7 × 6924 + 1); Lalita 47828 → slot 4 (7 × 6832 + 4); Bhaskar 41538 → slot 0 (7 × 5934 + 0); Esha 43311 → slot 2 (7 × 6187 + 2); Farid 43952 → slot 6 (7 × 6278 + 6).",
+  "Slots 0, 2 and 6 hold chains of three (Bhaskar–Chinmay–Kiran; Esha–Harsh–Omkar; Farid–Gauri–Indrayani); slots 3 and 5 hold pairs (Divya–Jayant; Anaya–Niraja); slots 1 and 4 hold lone keys (Mandar; Lalita); 5 of 7 slots collide, the longest chain is 3 — Kiran third in slot 0’s, a 3-probe walk — and the pigeonhole floor ⌈15/7⌉ = 3 was guaranteed in advance.",
+  "Under m = 16 both Anaya 41207 and Omkar 49751 hash to slot 7 (16 × 2575 + 7 and 16 × 3109 + 7), because their difference 8,544 = 534 × 16 is a multiple of the modulus and only the last four bits survive; under m = 7 they land apart — slots 5 and 2. The register prefers a prime not close to a power of two (the chapter’s 7 and 31 are the small walking witnesses).",
+  "The no-match product over the 22 factors ∏(1 − i/365) ≈ 0.4927, its complement 0.5073 — 23 people, 50.7%; 253 pairs with expected matches 253/365 ≈ 0.69 explain the early crossing, and the hash table inherits the same arithmetic with m in place of 365.",
+  "h(k) = ⌊m · (kA mod 1)⌋ with A ≈ 0.618: five consecutive keys ride the fractions 0.618, 0.236, 0.854, 0.472, 0.090 into slots 4, 1, 5, 3, 0 under m = 7 — the irrational stride never repeats, the multiply mixes all the bits, and the modulus’s shape is free."
+ ],
+ "termNames": [
+  "PNR",
+  "direct addressing",
+  "universe of keys",
+  "probe",
+  "the roster band",
+  "hash function",
+  "hash value",
+  "table size m",
+  "hash table",
+  "collision",
+  "modulus m",
+  "the low-bits law",
+  "prime modulus",
+  "chain",
+  "the worst-case walk"
+ ],
+ "tableShapes": [
+  [
+   4,
+   3
+  ],
+  [
+   3,
+   7
+  ]
+ ],
+ "words": 11128
+}

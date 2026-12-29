@@ -1,0 +1,15 @@
+
+export const chapter3: Chapter = {
+  number: 3,
+  slug: 'linked-lists',
+  title: 'Linked Lists',
+  summary: 'The linked idea versus the array contract (insertion at the price of access), singly and doubly linked lists with their pointer craft (the header node, the traversal discipline, the reversal), and the application census — polynomial arithmetic and sparse matrices as the classic pair.',
+  status: 'complete',
+  lessons: [
+  lesson31,
+  lesson32,
+  lesson33,
+  lesson3R
+  ],
+  plannedLessons: [],
+}

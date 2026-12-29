@@ -1,0 +1,31 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/** Data Structures - chapter 5 "Trees" (THE SEVEN-SEAT CHAPTER — the book's
+ * biggest; whole-chapter 7-of-7: CS RUN 60, 2026-12-12, under the owner
+ * directive 'pause dbms and start authoring data structure book and finish
+ * it completely'). The bank-first swarm: pins-ds5.txt 69 witnesses ALL
+ * GREEN before any prose; seven seats authored against COMMON_SPEC + seat
+ * specs on the SAME railway world (the zone hierarchy, the 15-PNR roster
+ * BSTs, the AVL rotations, the reservation archive). Seat 5.1 walks the
+ * tree idea (the zone tree 12 nodes / 11 edges — the tree law n-1; the
+ * three traversals pinned exact; the recursive census); 5.2 the binary
+ * census (the perfect 15 = 1+2+4+8; the height law with the 8 stations at
+ * 3; the array representation parent ⌊i/2⌋ children 2i/2i+1; the skew
+ * witness); 5.3 the BST (THE DEGENERATE WITNESS: the 15 sorted PNRs build
+ * a right spine of height 14 with Kiran at 11 hops; THE BALANCED WITNESS:
+ * median-first height 3 with Kiran at 4; the search paths found and
+ * absent; the inorder law; the delete census with the successor swap);
+ * 5.4 the AVL balance (the RR rotation 41207-43952-46546; the four cases;
+ * the 1.44·log2(n+2) bound; the sorted 15-key spine kept at height 4);
+ * 5.5 the threaded variant (the null census 16 = 15+1; the threads; the
+ * stackless walk; the tag census); 5.6 the external B-family (the 3-probe
+ * archive 100-cubed = 1,000,000; the t-census; the B+/B* variants; the
+ * DBMS hand-off); 5.R the unit review. Quiz keys pairwise distinct,
+ * banked-disjoint near-permutations against the 211-tuple ledger. The
+ * palette is the DLD slate scheme — the library-wide standard.
+ *
+ * PROVENANCE: ground = cs-ds-clrs3e (ch.10.4 rooted trees + ch.12 binary
+ * search trees, the banked extracts) + cs-ds-gate-s4 — absorbed, never
+ * reproduced. OUR OWN Amba Valley Railway world replaces the books'
+ * examples throughout.
+ */

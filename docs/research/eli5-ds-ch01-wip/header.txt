@@ -1,0 +1,36 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Data Structures - chapter 1 "The Organisation of Data"
+ * (whole-chapter 4-of-4: CS RUN 56, 2026-12-11 — the book's opener,
+ * written under the 2026-12-11 owner directive 'pause dbms and start
+ * authoring data structure book and finish it completely'). The
+ * bank-first swarm: pins-ds1.txt 46 witnesses ALL GREEN before any prose;
+ * four seats authored against COMMON_SPEC + seat specs on the SAME
+ * railway world (the Amba Valley Railway: 8 valley stations, the
+ * 15-passenger 8:05 Ambavane roster, the 60-passenger Diwali Special, the
+ * 1,200-passenger Mela Special). Seat 1.1 prices organisation against
+ * brute force (the 9-probe name walk, the PNR-sort honesty, THE canonical
+ * binary walk 8-12-10-11 found at 4, the absent walk 8-12-10-9 landing in
+ * the 45905/46546 gap, the 60/30.5-vs-6 festival census, the 1,200-vs-11
+ * mela, the 20x-for-5 honesty); 1.2 defines the abstract data type (the
+ * operations-named representation-hidden contract, the plate stack t4
+ * first, the tea-stall queue Anaya first, the List's five verbs, the
+ * two-prices preview, the nine-structure census); 1.3 borrows the
+ * complexity register (the probe unit, berth arithmetic, the doubling
+ * ladder 6-7-8-9-10-11, the sort-once 360, the handshake 1,770, the
+ * borrowed boundary named); 1.R recites the unit (the concept map, every
+ * witness re-run, the craft census with the 44970 drill 8-4-6-7, the
+ * ch.2 doorstep). Quiz keys pairwise distinct, banked-disjoint
+ * near-permutations against the 195-tuple five-book ledger. The palette
+ * is the DLD slate scheme — the library-wide standard.
+ *
+ * PROVENANCE: ground = cs-ds-clrs3e (Cormen, Leiserson, Rivest, Stein,
+ * Introduction to Algorithms 3e — ch.1, ch.3, ch.10 opening, the banked
+ * extracts) + cs-ds-skiena3e (Skiena, The Algorithm Design Manual 3e —
+ * ch.2, ch.3, the banked extracts) + cs-ds-sedgewick4e (Sedgewick &
+ * Wayne, Algorithms 4e — sections 1.2-1.5, the banked extracts) +
+ * cs-ds-gate-s9-style GATE CSE Section 4 exam lens — absorbed, never
+ * reproduced. OUR OWN Amba Valley Railway world replaces the books'
+ * examples throughout.
+ */

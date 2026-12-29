@@ -1,0 +1,106 @@
+lesson_5.3
+{
+ "number": "5.3",
+ "title": "BST: Search Organised as Structure",
+ "id": "ds-bst-search-as-structure",
+ "prereq": [
+  "ds-binary-trees-properties"
+ ],
+ "sources": [
+  "cs-ds-clrs3e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "The BST law: left < node < right, recursively — ch.1’s binary search standing upright",
+  "The degenerate witness: sorted insertion builds a right spine (height 14, Kiran at 11 hops)",
+  "The balanced witness: median-first insertion builds height 3 (Kiran at 4 hops)",
+  "The search path: too small / too large / found, hop by hop",
+  "The inorder law: both trees’ inorder = the identical sorted roster",
+  "The delete census: leaf detach, one-child splice, two-children successor swap"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>terms>callout>para>example>para>para>heading>para>table>derivation>para>example>callout>para>para>figure>para>heading>para>table>para>para>example>formula>para>table>equation>figure>para>example>algorithm>para>callout>heading>para>callout>table>para>para>heading>para>table>algorithm>example>para>formula>heading>para>example>figure>para>heading>para>list>terms>figure>table>algorithm>para>heading>para>table>example>para>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 8,
+  "para": 29,
+  "terms": 2,
+  "callout": 5,
+  "example": 7,
+  "table": 7,
+  "derivation": 1,
+  "figure": 4,
+  "formula": 2,
+  "equation": 1,
+  "algorithm": 3,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "f27802fcbaa193f4",
+  "bcca3dd17ab77a3f",
+  "c5939ddff17828ca",
+  "236a930a77f2abb1"
+ ],
+ "quizKeys": [
+  1,
+  2,
+  0,
+  2,
+  3
+ ],
+ "exerciseAnswers": [
+  "The walk: 45264 too small → right, 47828 too large → left, 46546 too large → left, 45905 too small → right; the graft at 45905’s null right link — sixteen bookings at height 4, the census’s floor for sixteen keys.",
+  "The edge 41207 < 46546 passes; the inorder reads 45264 · 41207 · 46546 — the first descent, immediately after the root, convicts the tree: 41207 sits in the right subtree smaller than the root 45264.",
+  "(a) the leaf — detach, one write; (b) the one-child node — splice, one link re-aimed; (c) the two-child root — the successor 45905 swaps in and her node splices 46000 up; each inorder is the sorted holding minus the one key, ascending.",
+  "Both walks print the identical sorted fifteen — 41207 · 41538 · … · 42640 · … · 43952 · … · 45264 · … · 45905 · 46546 · 47187 · 47828 · … · 49110 · … — the spine descending its chain without one left turn, the balanced tree threading its shape.",
+  "Balanced: worst search 4 probes, worst insert 4 probes plus one write, delete at most 4 probes plus a short hunt — O(log n); spine: worst search 15 probes, Kiran 11, worst insert 15 — O(n): the same discipline billed by two different heights.",
+  "Insert: 4 probes and one write — sixteen bookings at height 4; delete: 1 probe, 3 hunt hops, one swap, one splice — fifteen bookings at height 3 under 45905, the level census full; the day proves the verbs pay the height, and the height belongs to the arrival order."
+ ],
+ "termNames": [
+  "binary search tree (BST)",
+  "the order law",
+  "PNR",
+  "probe (hop)",
+  "verdict",
+  "right spine",
+  "degenerate tree",
+  "graft",
+  "inorder successor",
+  "null link (NIL)",
+  "detach (the leaf case)",
+  "splice (the one-child case)",
+  "the successor hunt"
+ ],
+ "tableShapes": [
+  [
+   4,
+   6
+  ],
+  [
+   5,
+   7
+  ],
+  [
+   5,
+   4
+  ],
+  [
+   2,
+   2
+  ],
+  [
+   5,
+   5
+  ],
+  [
+   5,
+   3
+  ],
+  [
+   5,
+   5
+  ]
+ ],
+ "words": 12340
+}

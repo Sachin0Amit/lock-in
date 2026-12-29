@@ -1,0 +1,15 @@
+
+export const chapter2: Chapter = {
+  number: 2,
+  slug: 'arrays-and-strings',
+  title: 'Arrays and Strings',
+  summary: 'The contiguous contract (O(1) indexing priced against the shifting cost), one- and two-dimensional arrays with the address arithmetic, the row-major and column-major census, and strings as structures (the classic null-terminated and length-prefixed designs with their trade-offs).',
+  status: 'complete',
+  lessons: [
+  lesson21,
+  lesson22,
+  lesson23,
+  lesson2R
+  ],
+  plannedLessons: [],
+}

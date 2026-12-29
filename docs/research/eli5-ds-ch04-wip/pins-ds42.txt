@@ -1,0 +1,112 @@
+lesson_4.2
+{
+ "number": "4.2",
+ "title": "The Queue Family: FIFO, the Deque, the Priority Queue",
+ "id": "ds-the-queue-family",
+ "prereq": [
+  "ds-the-stack-lifo-push-pop"
+ ],
+ "sources": [
+  "cs-ds-clrs3e",
+  "cs-ds-skiena3e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "The two-ended discipline: enqueue at the rear, dequeue at the front",
+  "The ring: the circular array queue and the wrap arithmetic",
+  "The false-full trap: both dialects named (the sacrificed slot vs the count)",
+  "The deque: four verbs, both ends live",
+  "The priority queue: the ADT named, the heap deferred to ch.6"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>terms>callout>table>para>callout>callout>heading>para>para>terms>formula>para>algorithm>table>figure>para>example>para>heading>para>table>para>callout>para>para>formula>algorithm>derivation>table>callout>heading>para>para>table>para>callout>heading>para>terms>para>algorithm>table>para>figure>para>example>para>heading>para>para>terms>para>table>algorithm>para>formula>callout>para>list>para>para>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 29,
+  "terms": 4,
+  "callout": 8,
+  "table": 7,
+  "formula": 3,
+  "algorithm": 4,
+  "figure": 2,
+  "example": 2,
+  "derivation": 1,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "df434a557e4250b8",
+  "ea1d770b35188ff8"
+ ],
+ "quizKeys": [
+  3,
+  0,
+  2,
+  1,
+  3
+ ],
+ "exerciseAnswers": [
+  "Anaya is served; the front reads Bhaskar; the length is 3 — and the next dequeue serves Bhaskar, then Chinmay, then Divya: arrival order is service order.",
+  "The next enqueue lands at seat 0 — (7 + 1) mod 8 = 0; after the dequeue, front = (2 + 1) mod 8 = 3.",
+  "After the four operations: front = 4, rear = 3, count = 7, seat 3 free — Jatin at seat 1, Kiran at seat 2 — and the sacrifice test (3 + 1) mod 8 = 4 = front fires FULL again.",
+  "Sacrifice: FULL by (1 + 1) mod 8 = 2 = front — Jatin refused, seat 1 empty. Count: Jatin boards seat 1 — front = 2, rear = 2, count = 8, the honest full — a posture the indices alone cannot tell from empty.",
+  "Scans 4, 3, 2, 1 — Divya, Chinmay, Anaya, Bhaskar — 10 visits in all; one serve costs $O(n)$, the whole drain is quadratic, and the heap’s promise is $O(\\log n)$ per serve.",
+  "Naive: 7 shifts, $O(n)$ — the counter-witness, $n - 1$ in general. Ring: one read plus one wrap advance, $O(1)$. Linked: one re-direction at the head and two writes at the tail, $O(1)$ — and the wrap is what cures the drift by reusing the vacated head.",
+  "The spool — FIFO for fairness; the ready queue — a priority ladder layered over FIFO classes; chapter 8’s BFS frontier — a plain queue whose order is the level order; against all three stands 4.1’s LIFO call stack, and the heap belongs to chapter 6."
+ ],
+ "termNames": [
+  "queue",
+  "FIFO — first in, first out",
+  "enqueue",
+  "dequeue",
+  "front (the head)",
+  "rear (the tail)",
+  "length",
+  "the ring (the circular queue)",
+  "the front index",
+  "the rear index",
+  "wrap-around",
+  "modular arithmetic (mod)",
+  "deque",
+  "pushFront",
+  "pushBack",
+  "popFront",
+  "popBack",
+  "priority queue",
+  "priority (the tier)",
+  "serve-the-highest",
+  "the heap (ch.6’s promise)"
+ ],
+ "tableShapes": [
+  [
+   5,
+   6
+  ],
+  [
+   6,
+   6
+  ],
+  [
+   6,
+   6
+  ],
+  [
+   5,
+   2
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   4,
+   4
+  ]
+ ],
+ "words": 12653
+}

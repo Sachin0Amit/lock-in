@@ -1,0 +1,87 @@
+lesson_5.2
+{
+ "number": "5.2",
+ "title": "Binary Trees and Their Properties",
+ "id": "ds-binary-trees-properties",
+ "prereq": [
+  "ds-tree-idea-traversal-census"
+ ],
+ "sources": [
+  "cs-ds-clrs3e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "The binary constraint: at most two named children, left and right",
+  "The level census: level i holds at most 2ⁱ nodes (1/2/4/8)",
+  "The perfect tree: height 3 holds 2⁴ − 1 = 15 nodes (1+2+4+8)",
+  "The height law: n nodes force height at least ⌈log₂(n+1)⌉ − 1",
+  "The full/complete census: the complete tree’s shape is the array representation’s",
+  "The skew witness: a chain of n nodes has height n − 1 — the linked list in disguise"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "para>para>para>heading>para>terms>callout>para>para>callout>example>para>heading>para>equation>para>formula>figure>para>example>table>para>para>heading>para>derivation>callout>example>formula>para>callout>table>heading>para>callout>formula>para>terms>callout>callout>para>heading>para>formula>example>figure>para>para>para>heading>para>callout>para>para>list>callout>algorithm>para>example>table>para>para>callout>para>quiz>exercises",
+ "blockCounts": {
+  "para": 28,
+  "heading": 6,
+  "terms": 2,
+  "callout": 10,
+  "example": 5,
+  "equation": 1,
+  "formula": 4,
+  "figure": 2,
+  "table": 3,
+  "derivation": 1,
+  "list": 1,
+  "algorithm": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "260fd9f98b6dd2f4",
+  "cbfd8b50779ff39b"
+ ],
+ "quizKeys": [
+  0,
+  3,
+  1,
+  4,
+  1
+ ],
+ "exerciseAnswers": [
+  "Level caps 1, 2, 4, 8; cumulative capacities 1, 3, 7, 15 = 2⁴ − 1; the twelve-node hierarchy needs height 3, since levels 0 through 2 hold only 7 < 12 nodes.",
+  "8 leaves (all at level 3), 7 internal nodes, 2 × 7 = 14 child links — exactly the tree law’s n − 1 = 14 edges; the audit closes with no remainder.",
+  "Node 4 → children 8 and 9; node 9 → parent 4; node 5 → left child 10, right child absent (2 · 5 + 1 = 11 > 10); the root → children 2 and 3; node 10 → parent 5 — and the fill stops at n = 10, cell 11 unborn.",
+  "n = 7 → 2; n = 8 → 3; n = 14 → 3; n = 15 → 3 — the witness 1 + 2 + 4 = 7 < 14 ≤ 15 = 7 + 8 shows that levels 0 through 2 hold only seven berths, so fourteen needs level 3.",
+  "Height 14 = n − 1 against the floor of ⌈log₂ 16⌉ − 1 = 3 — a gap of 11 levels; the chain is the linked list in disguise, and lesson 5.4’s AVL rotations close the gap.",
+  "The sequence is the inorder (left, node, right) — P1 sits between its two subtrees; the preorder reads P1 · P2 · P4 · P5 · P3 · P6 · P7, and the postorder reads P4 · P5 · P2 · P6 · P7 · P3 · P1."
+ ],
+ "termNames": [
+  "binary tree",
+  "left child",
+  "right child",
+  "left subtree",
+  "right subtree",
+  "empty tree",
+  "ordered structure",
+  "leaf",
+  "internal node",
+  "full binary tree",
+  "complete binary tree",
+  "perfect binary tree"
+ ],
+ "tableShapes": [
+  [
+   4,
+   4
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   3
+  ]
+ ],
+ "words": 10314
+}

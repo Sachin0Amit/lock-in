@@ -1,0 +1,90 @@
+lesson_3.R
+{
+ "number": "3.R",
+ "title": "Unit 3 Completion Review",
+ "id": "ds-unit-3-completion-review",
+ "prereq": [
+  "ds-the-linked-idea",
+  "ds-pointer-craft",
+  "ds-application-census"
+ ],
+ "sources": [
+  "cs-ds-clrs3e",
+  "cs-ds-skiena3e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "The unit recited: the coupling, the craft, the census",
+  "The concept map: three stations, three named edges",
+  "The witnesses re-run: every pinned number walked again",
+  "The craft census: the reversal and pointer-rewiring GATE register",
+  "The ch.4 doorstep: the plate dispenser and the tea-stall line return"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>para>para>callout>terms>heading>para>para>figure>para>para>para>example>para>heading>para>para>para>list>callout>heading>para>para>algorithm>algorithm>para>para>para>algorithm>callout>para>para>equation>para>equation>para>para>formula>callout>table>figure>para>heading>para>para>table>callout>para>table>para>list>heading>para>para>para>example>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 32,
+  "callout": 6,
+  "terms": 1,
+  "figure": 2,
+  "example": 2,
+  "list": 2,
+  "algorithm": 3,
+  "equation": 2,
+  "formula": 1,
+  "table": 3,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "22e1cecc424636d2",
+  "d6ec1f314d96bed3"
+ ],
+ "quizKeys": [
+  3,
+  2,
+  1,
+  0,
+  1
+ ],
+ "exerciseAnswers": [
+  "Two re-couplings — C3 → X and X → C4 — giving the walk C1 C2 C3 X C4 C5; the array paid 67 shifts.",
+  "Singly 8 = 7 live + 1 null; doubly 16 = 14 live + 2 nulls; the empty list is the head pointing at null.",
+  "The rake reads M4-M3-M2-M1 with the head at M4 — four coupling re-directions and one head re-assignment, no coach moved.",
+  "The stored list is [2, 5] — 2 nodes — and new terms insert in exponent order by the insert-in-order discipline.",
+  "Reaching C5 pays 4 hops (C1 → C2 → C3 → C4 → C5) against the array’s one stride to berth 37; searching Ck walks k couplings, and no binary search rides the couplings.",
+  "Five coupling re-directions and one head re-assignment; the after-state reads N5-N4-N3-N2-N1 with the head at N5.",
+  "16 = 14 live + 2 nulls; the backward walk C8 → C1 costs 7 hops; a known coach deletes at O(1) with two links re-directed.",
+  "A + B = 6 + 3x + 6x² (one merge pass, the zero riding honestly); A × B = 8 + 6x + 22x² + 15x³ + 5x⁴ from 9 term-products, the x² pile collecting 20 + 2.",
+  "Dense 42 against sparse 9 × 3 = 27 — the 15-cell saving, with 9 services under the line 14 = 42 ÷ 3.",
+  "Dense 48 against sparse 5 × 3 = 15 — the 33-cell saving — with the board’s one-third line at 48 ÷ 3 = 16 bookings.",
+  "Insert: C3 → X and X → C4 (the rake reads C1 C2 C3 X C4 C5); delete: X → C5 — the final rake reads C1 C2 C3 X C5.",
+  "Array: access O(1), insert O(n), delete O(n); linked: access O(n), insert O(1), delete O(1) at a known node; search O(n) on both — the coupling buys the cheap edit and charges the walk."
+ ],
+ "termNames": [
+  "the coupling",
+  "head",
+  "header node",
+  "prev · curr",
+  "reversal",
+  "sparseness in the index",
+  "the one-third line",
+  "witness"
+ ],
+ "tableShapes": [
+  [
+   3,
+   11
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   3,
+   4
+  ]
+ ],
+ "words": 10066
+}

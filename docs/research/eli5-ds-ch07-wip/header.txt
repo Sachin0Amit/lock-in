@@ -1,0 +1,27 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/** Data Structures - chapter 7 "Hash Tables" (the O(1)-honest chapter: the
+ * roster found in one probe; whole-chapter 4-of-4: CS RUN 62, 2026-12-12,
+ * under the owner directive 'pause dbms and start authoring data structure
+ * book and finish it completely'). The bank-first swarm: pins-ds7.txt 35
+ * witnesses ALL GREEN before any prose — OUR OWN hash simulators on the PNR
+ * roster; four seats authored against COMMON_SPEC + seat specs on the SAME
+ * railway world. Seat 7.1 walks the hash functions (the direct-address
+ * promise and its 49,752-slot waste; the division census on m = 7 with the
+ * chains of three; the multiplication method; the birthday census 23 at
+ * 50.7%); 7.2 the collision disciplines (separate chaining on the seven-slot
+ * table; THE OPEN-ADDRESSING REFUSAL — the eighth key probes forever; the
+ * linear probe ledger on m = 31 averaging 2.0 with Omkar's 5-probe bill and
+ * the primary cluster of 6; double hashing averaging 1.53); 7.3 the
+ * load-factor arithmetic (α = 15/31 ≈ 0.48; the probe-cost bound 1/(1 − α)
+ * ≈ 1.94; the chaining bill 1 + α; REHASHING 7 → 31 with the honest
+ * slot-25 census; the amortized growth law); 7.R the unit review. Quiz keys
+ * pairwise distinct, banked-disjoint near-permutations against the
+ * 222-tuple ledger. The palette is the DLD slate scheme — the library-wide
+ * standard.
+ *
+ * PROVENANCE: ground = cs-ds-clrs3e (ch.11 'Hash Tables', the banked
+ * extract) + cs-ds-gate-s4 — absorbed, never reproduced. OUR OWN Amba
+ * Valley Railway world (the PNR roster) replaces the books' examples
+ * throughout.
+ */

@@ -1,0 +1,94 @@
+lesson_8.1
+{
+ "number": "8.1",
+ "title": "The Graph Idea and Its Vocabulary",
+ "id": "ds-graph-idea-vocabulary",
+ "prereq": [
+  "ds-unit-7-completion-review"
+ ],
+ "sources": [
+  "cs-ds-clrs3e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "The network arrives: the 8 stations as vertices, the 11 tracks as edges — the map IS the drawing",
+  "The vocabulary census: vertex, edge, degree, adjacency, path, cycle, connected, component",
+  "THE HANDSHAKE: the degree census sums to 22 = 2E — six odd stations, two even",
+  "THE CYCLE WITNESS: the ring of five — the loop the tree forbids; the cycle rank E − V + 1 = 4",
+  "The connectivity census: one component — 7 merging unions, 4 refused",
+  "The Discrete Mathematics cross-reference: the theory owned across the shelf"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "para>para>para>heading>para>para>para>figure>terms>table>example>callout>heading>para>para>para>terms>para>table>para>example>callout>heading>para>table>para>algorithm>formula>derivation>figure>example>callout>callout>heading>para>figure>derivation>para>callout>heading>para>figure>table>example>callout>heading>para>para>callout>quiz>exercises",
+ "blockCounts": {
+  "para": 18,
+  "heading": 6,
+  "figure": 4,
+  "terms": 2,
+  "table": 4,
+  "example": 4,
+  "callout": 7,
+  "algorithm": 1,
+  "formula": 1,
+  "derivation": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "077347dd46bc88ca",
+  "ca3b1eb0a74dd428",
+  "30ad7638076d1cee",
+  "e9a3ee03317f54d4"
+ ],
+ "quizKeys": [
+  0,
+  1,
+  0,
+  2,
+  4
+ ],
+ "exerciseAnswers": [
+  "Ambavane 3, Bhorgiri 2, Cheladi 3, Dhamane 3, Ekveera 3, Fagane 3, Ghodegoan 3, Hadshi 2; sum 22 = 2 × 11; the even pair is Bhorgiri and Hadshi.",
+  "9 edges (18 / 2); no — the count of odd-degree vertices must be even, so five of six is impossible.",
+  "Rank 4; 6 merging unions and 4 refusals; merges + refusals = E because every edge is one or the other, and each independent loop forces exactly one refusal.",
+  "Sum 28 = 2 × 14 with Junnar 3, Ambavane 4, Cheladi 4, Hadshi 3; rank 14 − 9 + 1 = 6; the third track is refused if it arrives after Junnar has already merged — the ends are then already connected.",
+  "Ambavane–Cheladi joins the two claimed families (as do Ekveera–Fagane, Ambavane–Fagane and Dhamane–Ghodegoan) — the map is one component and the two-island claim is refused straight from the register.",
+  "Merges = V − 1 (one per island reduction, from V down to 1); refusals = E − V + 1 by exhaustion (each edge is one or the other); on the map: 7 and 4; on the variant: 8 and 6.",
+  "E = 15 confirmed; 9 merges and 6 refusals on three components (V − C and E − V + C); any cross-component track flips one refusal into a merge and drops C to 2."
+ ],
+ "termNames": [
+  "graph",
+  "vertex",
+  "edge",
+  "undirected graph",
+  "self-track (loop)",
+  "parallel edges",
+  "degree",
+  "adjacency",
+  "walk",
+  "path",
+  "cycle",
+  "connected",
+  "component",
+  "vertex and edge, once more"
+ ],
+ "tableShapes": [
+  [
+   3,
+   11
+  ],
+  [
+   3,
+   8
+  ],
+  [
+   4,
+   8
+  ],
+  [
+   5,
+   11
+  ]
+ ],
+ "words": 9111
+}

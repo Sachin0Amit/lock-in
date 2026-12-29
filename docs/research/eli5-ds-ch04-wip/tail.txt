@@ -1,0 +1,15 @@
+
+export const chapter4: Chapter = {
+  number: 4,
+  slug: 'stacks-and-queues',
+  title: 'Stacks and Queues',
+  summary: 'The last-in-first-out discipline (LIFO — push, pop, the peek) and the first-in-first-out family (FIFO — the linear queue, the circular ring, the deque, the priority queue), each priced on its honest cost table, and the application census — infix, prefix and postfix expressions converted and evaluated on a stack, function calls, parsing, and BFS’s frontier.',
+  status: 'complete',
+  lessons: [
+  lesson41,
+  lesson42,
+  lesson43,
+  lesson4R
+  ],
+  plannedLessons: [],
+}

@@ -1,0 +1,85 @@
+lesson_2.1
+{
+ "number": "2.1",
+ "title": "Arrays: the Contiguous Contract",
+ "id": "ds-arrays-contiguous-contract",
+ "prereq": [
+  "ds-why-organisation-beats-brute-force",
+  "ds-abstract-data-type-idea"
+ ],
+ "sources": [
+  "cs-ds-skiena3e",
+  "cs-ds-csapp3e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "The contiguous contract: berth i+1 immediately after berth i",
+  "The fixed capacity: 72 declared at build time, no growth mid-journey",
+  "The O(1) access: berth i computed as base + 4·(i−1), never searched",
+  "The insert trap: 67 shifts for one berth, the 73rd passenger refused",
+  "The trade named: contiguity buys the arithmetic and charges the shifting"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>terms>callout>para>para>para>para>para>table>para>para>figure>para>para>para>callout>para>heading>para>formula>derivation>para>table>example>algorithm>para>para>callout>para>heading>para>para>para>callout>figure>example>algorithm>heading>para>para>terms>heading>para>table>para>para>callout>para>heading>para>para>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 31,
+  "terms": 2,
+  "callout": 6,
+  "table": 3,
+  "figure": 2,
+  "formula": 1,
+  "derivation": 1,
+  "example": 2,
+  "algorithm": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "8d3cf2e623ea79a4",
+  "98d6dbe4ced92b2b"
+ ],
+ "quizKeys": [
+  3,
+  0,
+  1,
+  4,
+  3
+ ],
+ "exerciseAnswers": [
+  "Berths 1, 9, 37, 40, 72 ride at base + 0, base + 32, base + 144, base + 156, base + 284; berth 9 is Indrayani’s, chapter 1’s walk priced as memory.",
+  "Berth 37 → berth 60: 23 berths, 92 bytes forward; berth 37 → berth 1: 36 berths, 144 bytes back — both one subtraction.",
+  "(a) 11 shifts — records 5..15 move to 6..16, berth 16 was free, the booking succeeds. (b) Refused at zero shifts — the check comes first; the ripple would have demanded 67 shifts (72 − 5) plus a berth 73 that cannot exist.",
+  "Berth 1 demands 71 shifts (72 − 1) against berth 5’s 67 (72 − 5); both grow linearly with the coach — the same cost-table row, $O(n)$, with the head as the worst case.",
+  "(i) In-place overwrite at base + 32 — zero shifts, $O(1)$. (ii) Six shifts (records 10..15 to 11..16), the newcomer at berth 10 — $O(n)$ in general.",
+  "Access $O(1)$ (base + 144 at berth 37), update $O(1)$ (berth 40 overwritten in place), insert $O(n)$ (67 shifts demanded at berth 5, 71 at the head), tail delete $O(1)$ (berth 72 cleared, zero shifts) — contiguity buys the arithmetic and charges the shifting.",
+  "The 73rd record cannot ride — 67 shifts re-seat berths 5..71 into 6..72 and berth 73 was never built; the naive clerk loses the tail record off the slab’s end, the honest clerk refuses the booking after one capacity check at zero shifts, and chapter 3’s linked list buys the cheap insert by selling the computed read."
+ ],
+ "termNames": [
+  "array",
+  "element (record)",
+  "index",
+  "base address",
+  "capacity",
+  "contiguous",
+  "byte offset",
+  "ripple",
+  "in-place update",
+  "capacity check"
+ ],
+ "tableShapes": [
+  [
+   2,
+   15
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   3,
+   4
+  ]
+ ],
+ "words": 8929
+}

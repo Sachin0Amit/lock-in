@@ -1,0 +1,110 @@
+lesson_1.R
+{
+ "number": "1.R",
+ "title": "Unit 1 Completion Review",
+ "id": "ds-unit-1-completion-review",
+ "prereq": [
+  "ds-why-organisation-beats-brute-force",
+  "ds-abstract-data-type-idea",
+  "ds-complexity-contract-borrowed"
+ ],
+ "sources": [
+  "cs-ds-clrs3e",
+  "cs-ds-skiena3e",
+  "cs-ds-sedgewick4e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "The unit recited: three seats plus the review on one valley line",
+  "The concept map: brute force, organisation, contract, price",
+  "The witnesses re-run: every pinned number walked again",
+  "The craft census: the GATE S4 register drilled",
+  "The ch.2 doorstep: the contiguous contract of arrays"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>para>para>callout>para>heading>para>para>para>table>example>para>figure>para>heading>para>table>para>para>para>para>heading>para>para>para>table>para>table>callout>para>algorithm>para>para>callout>table>table>para>table>table>para>figure>terms>para>heading>para>callout>para>example>para>para>para>list>para>heading>para>para>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 35,
+  "callout": 5,
+  "table": 8,
+  "example": 2,
+  "figure": 2,
+  "algorithm": 1,
+  "terms": 1,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "c2d2bf35b7ee387d",
+  "898955d2a82c21d6"
+ ],
+ "quizKeys": [
+  0,
+  2,
+  4,
+  1,
+  2
+ ],
+ "exerciseAnswers": [
+  "Omkar by name: 15 probes; an absent name: 15 probes — the linear worst case is n.",
+  "Probes 8, 12, 10, 11 — found at the fourth; the law ⌈log₂ 15⌉ = 4.",
+  "List 5 (access, insert, delete, search, length); Stack 4 (push, pop, peek, isEmpty); Queue 4 (enqueue, dequeue, front, isEmpty).",
+  "(a) t4, t3, t2, t1; (b) Anaya served, Bhaskar at front, length 3.",
+  "Probes 8, 12, 10, 9 — exhausted at four; 46000 lands between 45905 and 46546.",
+  "60 × 59 / 2 = 1,770 (the $O(n^2)$ handshake); the Mela’s 11 sits on the ladder between the 960 → 10 and 1,920 → 11 rungs.",
+  "The calls survive; the prices swap — array: access $O(1)$, head-insert $O(n)$; linked: access $O(n)$, head-insert $O(1)$.",
+  "⌈log₂ 60⌉ = 6 (32 < 60 ≤ 64); ⌈log₂ 1200⌉ = 11 (1024 < 1200 ≤ 2048); 20× the passengers for 5 extra probes.",
+  "Probes 8, 4, 6, 7 — exhausted at four, absent between Gauri 44603 and Harsh 45264; the linear scan would pay 15.",
+  "Array: access $O(1)$, head-insert $O(n)$; linked: access $O(n)$, head-insert $O(1)$ — contiguity versus coupling.",
+  "Binary worst 8 (the 240 rung, between 120 → 7 and 480 → 9); linear worst 240 — $O(\\log n)$ against $O(n)$."
+ ],
+ "termNames": [
+  "probe",
+  "linear scan",
+  "binary search",
+  "sorted ledger",
+  "abstract data type",
+  "LIFO",
+  "FIFO",
+  "complexity class",
+  "cost table",
+  "insertion point"
+ ],
+ "tableShapes": [
+  [
+   3,
+   15
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   6,
+   4
+  ],
+  [
+   6,
+   4
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   2,
+   6
+  ]
+ ],
+ "words": 8670
+}

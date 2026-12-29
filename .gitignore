@@ -2753,3 +2753,9 @@ docs/research/tm-ch05-wip/*.expanded.json
 !/docs/research/anatomy-ch07-wip/part-anat702.ts
 !/docs/research/anatomy-ch07-wip/part-anat703.ts
 !/docs/research/anatomy-ch07-wip/part-anat704.ts
+
+# eli5 retrofit lane: data-structures instruments (RUN 7)
+!/scripts/eli5_ds.py
+!/scripts/eli5_ds_check_seat.py
+!/scripts/eli5_ds_seat_census.ts
+!/scripts/e2e-eli5-ds1-perlesson.sh

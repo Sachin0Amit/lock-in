@@ -1,0 +1,88 @@
+lesson_4.3
+{
+ "number": "4.3",
+ "title": "Expressions: Infix, Prefix, Postfix — Stacks at Work",
+ "id": "ds-expressions-infix-prefix-postfix",
+ "prereq": [
+  "ds-the-queue-family"
+ ],
+ "sources": [
+  "cs-ds-clrs3e",
+  "cs-ds-skiena3e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "The notation question: same numbers, different fares (104 against 64)",
+  "The three forms: infix, postfix, prefix",
+  "The precedence census: the tiers and the left-to-right tiebreak",
+  "The shunting yard: the operator stack and the conversion walk",
+  "The evaluation walk: two pops and a push per operator, one scan"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>equation>callout>para>para>para>terms>heading>para>para>figure>para>callout>para>table>para>para>callout>para>heading>para>para>algorithm>example>table>para>para>table>callout>heading>para>algorithm>example>figure>table>para>table>callout>para>heading>para>para>derivation>formula>para>callout>para>para>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 25,
+  "equation": 1,
+  "callout": 7,
+  "terms": 1,
+  "figure": 2,
+  "table": 5,
+  "algorithm": 2,
+  "example": 2,
+  "derivation": 1,
+  "formula": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "8467ecaf5bacdad1",
+  "c620c8e77844ce63"
+ ],
+ "quizKeys": [
+  0,
+  2,
+  4,
+  4,
+  1
+ ],
+ "exerciseAnswers": [
+  "The siding and output after each move: ( /(, 40 /((, + /(( +, 12 /( +, ) /empty — 40 12 +, × /×, 2 /× — 40 12 + 2, end /empty — 40 12 + 2 ×.",
+  "push 40; push 12; + pops 12 and 40, pushes 52; push 2; × pops 2 and 52, pushes 104 — the fare 104.",
+  "40 + 12 × 2 → 40 12 2 × +; the × pops 2 and 12 and pushes 24, the + pops 24 and 40 and pushes 64 — the fare 64.",
+  "(24 + 18) × 3 → 24 18 + 3 ×; the + collapse 42, the × collapse 126 — the fare 126.",
+  "× + 40 12 2, read right to left: push 2, 12, 40; the + pops 40 and 12, pushes 52; the × pops 52 and 2, pushes 104 — the same fare as the postfix walk, mirrored.",
+  "Both walks: 5 tokens, 9 stack moves, one pass each; the depth peaks at 2 plates for 40 12 + 2 × and 3 plates for 40 12 2 × + — the parenthesis-free train needs the wider dispenser."
+ ],
+ "termNames": [
+  "token",
+  "infix notation",
+  "postfix notation",
+  "prefix notation",
+  "precedence",
+  "associativity"
+ ],
+ "tableShapes": [
+  [
+   4,
+   4
+  ],
+  [
+   5,
+   8
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   4,
+   5
+  ]
+ ],
+ "words": 9377
+}

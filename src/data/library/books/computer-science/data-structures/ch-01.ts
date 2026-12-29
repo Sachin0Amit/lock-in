@@ -122,45 +122,45 @@ function ds11LinearLadderSvg(): string {
 }
 
 export const blocks11a: Block[] = [
-  { kind: 'heading', text: 'A valley line, a paper manifest and one honest question' },
+  { kind: 'heading', text: 'A little train, a paper list, and one honest question' },
 
   {
     kind: 'para',
-    text: 'The Amba Valley Railway — the AVR, to everyone who works it — is a narrow-gauge heritage line that climbs out of the Hadshi flats into the Sahyadri foothills. Eight stations dot its length. From the junction at Hadshi the line climbs through Ghodegoan, Fagane, Ekveera, Dhamane, Cheladi and Bhorgiri before it terminates at Ambavane, the village at the head of the valley. The 8:05 morning service is the line’s quiet artery: two coaches, a guard with a leather folder, and — on most days — a short roster of reserved passengers booked through to the far end. Nothing about the railway is fast, and that is exactly why everything about it is disciplined: on a line this small, every mistake is visible by lunchtime.',
+    text: 'There is a little railway in a green valley. People call it the **Amba Valley Railway** — the AVR, to everyone who works it. It is a narrow-gauge heritage line: a small, old train on a small, old track. It climbs out of the Hadshi flats and up into the Sahyadri foothills. Eight stations sit along its length. From the junction at Hadshi the line climbs through Ghodegoan, Fagane, Ekveera, Dhamane, Cheladi and Bhorgiri, and stops at Ambavane, the village at the head of the valley. The 8:05 morning service is the line’s quiet artery. It is just two coaches, a guard with a leather folder, and — on most days — a short **roster**: a list of reserved passengers booked through to the far end. Nothing about the railway is fast. That is exactly why everything about it is disciplined. On a line this small, every mistake is visible by lunchtime.',
   },
 
   {
     kind: 'para',
-    text: 'Reserved travel on the AVR is booked against a **PNR** — a Passenger Name Record — the five-digit reference the reservation system prints on every ticket. When the 8:05 is called, the system also prints the guard’s **manifest**: the list of that service’s reserved passengers, one row each, in print order. This lesson lives entirely inside one such manifest — the fifteen-passenger roster of the 8:05 — and inside the questions the day asks of it. The engineering fact that shapes everything is quiet but decisive: the system always prints the manifest **sorted by PNR, ascending**. Sorted is the entry ticket. A manifest arrives organised on that one column, or it does not arrive at all.',
+    text: 'Reserved travel on the AVR is booked against a **PNR** — a Passenger Name Record. That is the five-digit reference the reservation system prints on every ticket. Think of it as the ticket’s name tag. When the 8:05 is called, the system also prints the guard’s **manifest**: the list of that service’s reserved passengers, one row each, in print order. This lesson lives entirely inside one such manifest — the fifteen-passenger roster of the 8:05 — and inside the questions the day asks of it. One quiet engineering fact shapes everything. The system always prints the manifest **sorted by PNR, ascending** — smallest number first, climbing upward. Sorted is the entry ticket. A manifest arrives organised on that one column, or it does not arrive at all.',
   },
 
   {
     kind: 'para',
-    text: 'Look at the roster below and read its two columns with an engineer’s eye. The PNR column climbs strictly, 42917 at the head of the ledger to 49357 at the tail — no repeated value, no step backwards. The name column does no such thing: Vaishali rides at position 1 while Gauri waits at position 7, and alphabetical order is nowhere in it. One sheet of paper therefore carries two different worlds: a column that keeps a promise and a column that keeps none. That distinction — **organisation is a property of a chosen key, not of the data as a whole** — will steer everything this book does, and this lesson is its first working proof.',
+    text: 'Now look at the roster below. Read its two columns, one at a time. The PNR column climbs strictly, 42917 at the head of the ledger to 49357 at the tail. No repeated value. No step backwards. The name column does no such thing. Vaishali rides at position 1, while Gauri waits at position 7. Alphabetical order is nowhere in it. So one sheet of paper carries two different worlds: a column that keeps a promise, and a column that keeps none. That distinction — **organisation is a property of a chosen key, not of the data as a whole** — will steer everything this book does. This lesson is its first working proof. Can you guess which column will be easier to search?',
   },
 
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The claim this book will defend',
-    text: 'Organisation is not decoration; it is an engineering discipline with a price and a purchase. In this lesson brute force pays one price, an organised ledger pays another, and both prices are counted in the same honest unit. In lesson 1.2 we ask what a structure *promises*; in 1.3 we fix the vocabulary in which every price is written; from chapter 2 onward, every structure that joins this book is priced on one honest cost table. The Amba Valley Railway is our worked world, but the method is the method: find the unit, count the unit, compare the counts.',
+    text: 'Organisation is not decoration; it is an engineering discipline with a price and a purchase. In this lesson brute force pays one price, an organised ledger pays another, and both prices are counted in the same honest unit. In lesson 1.2 we ask what a structure *promises*; in 1.3 we fix the vocabulary in which every price is written; from chapter 2 onward, every structure that joins this book is priced on one honest cost table. The Amba Valley Railway is our worked world, but the method is the method: find the unit, count the unit, compare the counts. A child counting cookies can learn that habit.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'manifest', def: 'The printed list of a service’s reserved passengers — the data under examination for this entire lesson.' },
-      { term: 'PNR (Passenger Name Record)', def: 'The five-digit booking reference printed on a ticket; the reservation system sorts every manifest by this key.' },
-      { term: 'roster', def: 'A service’s reserved passengers as one sequence; the 8:05’s roster runs fifteen rows, PNR-ascending.' },
-      { term: 'probe', def: 'The unit every walk in this book is priced in: one read of one row plus one comparison of what was read against what is sought.' },
-      { term: 'brute force', def: 'The method that refuses every shortcut: examine candidates one at a time until the answer appears. Always correct, never clever.' },
-      { term: 'organisation', def: 'An arrangement of data that keeps a promise — ascending order on a chosen key — paid for once and spent on every query.' },
+      { term: 'manifest', def: 'The printed list of a service’s reserved passengers — the sheet of paper this entire lesson studies.' },
+      { term: 'PNR (Passenger Name Record)', def: 'The five-digit booking reference printed on a ticket. The reservation system sorts every manifest by this key.' },
+      { term: 'roster', def: 'A service’s reserved passengers as one list, one row per passenger. The 8:05’s roster runs fifteen rows, PNR-ascending.' },
+      { term: 'probe', def: 'The unit every walk in this book is priced in. One probe is one read of one row, plus one comparison of what was read against what is sought. Think of it as one step of the walk.' },
+      { term: 'brute force', def: 'The method that refuses every shortcut. It examines candidates one at a time, until the answer appears. It never gives up, and it never guesses. Always correct, never clever.' },
+      { term: 'organisation', def: 'An arrangement of data that keeps a promise — ascending order on a chosen key. You pay for it once, and spend it on every query.' },
     ],
   },
 
   {
     kind: 'table',
-    caption: 'The 8:05 Ambavane service — the fifteen-passenger roster, printed PNR-ascending (the entry ticket).',
+    caption: 'The 8:05 Ambavane service — the fifteen-passenger roster, printed PNR-ascending (the entry ticket). Read it top to bottom, like stairs.',
     head: ['Position', 'Passenger', 'PNR'],
     rows: [
       ['1', 'Vaishali', '42917'],
@@ -183,29 +183,29 @@ export const blocks11a: Block[] = [
 
   {
     kind: 'para',
-    text: 'A word of vocabulary before the walking starts. A **key** is the column a question is asked of — PNR for the refunds desk, name for the platform. A sequence is sorted or unsorted only *relative to a key*, and a search method inherits its powers from that key and from nothing else. This is why the engineer’s first question on any roster is not "how big is it?" but "what is organised, and on what?" The 8:05 is fifteen rows organised on exactly one of its two keys; the festival trains later in this lesson are sixty and twelve hundred rows on the same terms. Size sets the stakes; organisation sets the price.',
+    text: 'One word of vocabulary before the walking starts. A **key** is the column a question is asked of. PNR is the key at the refunds desk. Name is the key at the platform. A list is sorted or unsorted only *relative to a key* — sorted for one question, maybe messy for another. A search method inherits its powers from that key, and from nothing else. So the engineer’s first question on any roster is not "how big is it?" It is "what is organised, and on what?" The 8:05 is fifteen rows organised on exactly one of its two keys. The festival trains later in this lesson are sixty and twelve hundred rows, on the same terms. Size sets the stakes. Organisation sets the price.',
   },
 
   {
     kind: 'para',
-    text: 'The day’s work arrives as queries, and the 8:05’s morning brings two. Cheladi telephones first: a connecting bus is being held for a passenger named Indrayani — is she on the service? The Hadshi refunds desk telegraphs second: a booking under PNR 47187 has been cancelled in the system — does the number appear on this manifest or not? Both questions are answered from the same sheet of paper, yet they are not the same question at all. The first is asked of the name column, which keeps no promise; the second of the PNR column, which keeps a strict one. Before we may spend that promise, we must first pay the honest price of not having it.',
+    text: 'The day’s work arrives as **queries** — little questions asked of the paper. The 8:05’s morning brings two. Two questions, one sheet of paper. Cheladi telephones first. A connecting bus is being held for a passenger named Indrayani. Is she on the train? The Hadshi refunds desk telegraphs second. A booking under PNR 47187 has been cancelled in the system. Does that number appear on this manifest, or not? Both questions are answered from the same sheet of paper. Yet they are not the same question at all. The first is asked of the name column, which keeps no promise. The second is asked of the PNR column, which keeps a strict one. Before we may spend that promise, we must first pay the honest price of not having it.',
   },
 
   { kind: 'heading', text: 'Brute force first: the walk that reads every line' },
 
   {
     kind: 'para',
-    text: 'Answer the Cheladi query the only way an unsorted column permits: read the manifest name by name, from the first row to the answer. This is the **linear scan** — sequential search, in the older books — and it is the honest face of brute force. The scan holds a single idea: the target either is the next row or is not, and no other fact can be certified along the way. Its cost is counted in **probes**, the unit this book will never abandon: one probe is one read of one row plus one comparison of what was read against what is sought. Nothing else is charged — no arithmetic, no memory, no cleverness — because on this question there is none to buy.',
+    text: 'How do we answer the Cheladi query? The unsorted column permits only one way: read the manifest name by name, from the first row to the answer. This is the **linear scan**. Older books call it sequential search. It is the honest face of brute force. No peeking, no skipping. One name at a time. The scan holds one simple idea. The next row is the target, or it is not. No other fact can be trusted along the way. The scan’s cost is counted in **probes**. One probe is one read of one row, plus one comparison of what was read against what is sought. Nothing else is charged. No arithmetic, no memory, no cleverness. On this question there is none to buy.',
   },
 
   {
     kind: 'para',
-    text: 'One quiet assumption keeps the probe count honest: every probe costs the same, wherever it lands. Reading position 1 is one probe; reading position 15 is one probe; for the purposes of counting, the ledger lies flat. This is the analysis world’s flat-memory ideal — the Random Access Machine model of the classical texts — and it is borrowed, not owned: the Algorithms book on this shelf owns the full craft of machine-independent counting, and this book borrows the unit, names the boundary, and moves on. What we keep is the discipline: a walk is priced by counting probes, and a method is judged by comparing counts on the same roster. The count never depends on the guard’s eyesight or the paper’s quality — only on the order of reads.',
+    text: 'One quiet assumption keeps the probe count honest. Every probe costs the same, wherever it lands. Reading position 1 is one probe. Reading position 15 is one probe too. For counting, the ledger lies flat. Imagine the folder lying flat on the counter. Every row is one easy reach away. This flat-memory ideal is called the **Random Access Machine** model, and the classical texts use it. It is borrowed, not owned. The Algorithms book on this shelf owns the full craft of machine-independent counting. This book borrows the unit, names the boundary, and moves on. What we keep is the discipline. A walk is priced by counting probes. A method is judged by comparing counts on the same roster. The count never depends on the guard’s eyesight or the paper’s quality. It depends only on the order of reads.',
   },
 
   {
     kind: 'para',
-    text: 'Two counts matter before the walk even begins. The **worst case** is the deepest possible walk — the answer that makes the scan read the most rows — and it is the promise a timetable can be built on: the guard who budgets for the worst case is never surprised. The **average case** is the arithmetic hope: add the costs of the equally likely targets and divide. Both counts will be pinned to real rosters in a moment, because a number printed without its walk attached is an opinion, not a cost. The walk law of this book is simple: every walk is counted aloud, probe by probe, on a roster you can point at.',
+    text: 'Two counts matter before the walk even begins. The **worst case** is the deepest possible walk — the answer that makes the scan read the most rows. It is the promise a timetable can be built on. The guard who budgets for the worst case is never surprised. The **average case** is the arithmetic hope. Add the costs of the equally likely targets, then divide. Both counts will be pinned to real rosters in a moment. A number printed without its walk attached is an opinion, not a cost. The walk law of this book is simple. Every walk is counted aloud, probe by probe, on a roster you can point at.',
   },
 
   {
@@ -224,25 +224,25 @@ export const blocks11a: Block[] = [
 
   {
     kind: 'para',
-    text: 'Now walk it. The Cheladi query names Indrayani; the manifest lies PNR-sorted on the counter; and the scan cannot use that fact, because a sorted PNR column says nothing about where names sit. Every row read below is a probe, and the verdict column of the ledger is deliberately uniform: until the target itself is read, every verdict is the same verdict. Count the probes aloud — this roster is the one the whole lesson re-uses, so the walk is worth learning cold.',
+    text: 'Now walk it. Walk beside the guard, row by row. The Cheladi query names Indrayani. The manifest lies PNR-sorted on the counter. But the scan cannot use that fact. A sorted PNR column says nothing about where names sit. Every row read below is a probe. Watch the verdict column too. Until the target itself is read, every verdict is the same verdict. Count the probes aloud. This roster is the one the whole lesson re-uses, so the walk is worth learning cold.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 1. Find Indrayani by name — the walk that reads nine lines',
     steps: [
-      'Take the roster exactly as printed — fifteen rows, PNR 42917 at position 1 through 49357 at position 15 — and the Cheladi query: one passenger, Indrayani, bus held.',
+      'Take the roster exactly as printed — fifteen rows, PNR 42917 at position 1 through 49357 at position 15. And take the Cheladi query: one passenger, Indrayani, bus held.',
       'Now, the scan opens at position 1 and reads aloud: Vaishali, PNR 42917 — not Indrayani, walk on. Position 2: Rohan, 43118 — walk on. Position 3: Tanmay, 43452 — walk on.',
-      'So, the scan works through the middle of the sheet: Snehal at 43780, Pratik at 44019, Urmila at 44296 — three more probes, three more verdicts of walk on.',
-      'Now, positions 7 and 8 read Gauri, 44603, and Harsh, 45264 — names that alphabetically *precede* Indrayani — and the scan cannot use that fact, because the name column promises nothing.',
+      'So, the scan works through the middle of the sheet: Snehal at 43780, Pratik at 44019, Urmila at 44296. Three more probes. Three more verdicts of walk on.',
+      'Now, positions 7 and 8 read Gauri, 44603, and Harsh, 45264. Both names come alphabetically *before* Indrayani. The scan cannot use that fact, because the name column promises nothing.',
       'Check position 9: Indrayani, PNR 45905 — found, on the ninth probe.',
     ],
-    answer: 'Indrayani rides at position 9; the by-name scan pays 9 probes.',
+    answer: 'Indrayani rides at position 9. The by-name scan pays 9 probes.',
   },
 
   {
     kind: 'table',
-    caption: 'The probe ledger of the by-name walk — nine probes, every verdict the same until the target.',
+    caption: 'The probe ledger of the by-name walk — nine probes, every verdict the same until the target. Each row is one counted probe.',
     head: ['Probe', 'Position', 'Name read', 'PNR read', 'Verdict'],
     rows: [
       ['1', '1', 'Vaishali', '42917', 'not the name — walk on'],
@@ -265,12 +265,12 @@ export const blocks11a: Block[] = [
 
   {
     kind: 'para',
-    text: 'The ladder pays its worst without drama. Had the bus been held for Omkar — position 15, PNR 49357 — the same scan would have read the entire sheet and answered on the fifteenth probe. Had Cheladi asked for a name with no berth at all — Madhur, say, who never booked — the scan would still have read all fifteen rows, because on an unsorted column the only certificate of absence is exhaustion. The worst case of the linear scan is the roster itself: fifteen probes on fifteen rows, and on a bigger roster, one probe per row again. That flat, stubborn rate — $O(n)$ probes for a roster of $n$ rows — is the price of refusing organisation.',
+    text: 'The ladder pays its worst without drama. Say the bus was held for Omkar — position 15, PNR 49357. The same scan would read the entire sheet and answer on the fifteenth probe. Say Cheladi asked for a name with no berth at all — Madhur, say, who never booked. The scan would still read all fifteen rows. On an unsorted column, the only certificate of absence is exhaustion. So the worst case of the linear scan is the roster itself. Fifteen probes on fifteen rows. On a bigger roster, one probe per row again. That flat, stubborn rate — $O(n)$ probes for a roster of $n$ rows — is the price of refusing organisation.',
   },
 
   {
     kind: 'para',
-    text: 'Brute force has an average-case arithmetic too, and the festival season supplies the roster for it. The **Diwali Special** — an evening extra train — carries 60 reserved passengers, and its name column is as unorganised as the 8:05’s. A successful by-name search for the passenger at position $k$ pays exactly $k$ probes; averaged over all sixty equally likely targets, the cost is the pinned 30.5 probes. The derivation below runs the honest sum. Note what the average is not: it is not a promise. The guard who budgets 30.5 probes will be wrong on roughly half the queries; the guard who budgets 60 never is.',
+    text: 'Brute force has an average-case arithmetic too. The festival season supplies the roster for it. The **Diwali Special** — an evening extra train — carries 60 reserved passengers. Its name column is as unorganised as the 8:05’s. A successful by-name search for the passenger at position $k$ pays exactly $k$ probes. Average it over all sixty equally likely targets, and the cost is the pinned 30.5 probes. The derivation below runs the honest sum. But note what the average is not. It is not a promise. The guard who budgets 30.5 probes will be wrong on roughly half the queries. The guard who budgets 60 never is.',
   },
 
   {
@@ -278,10 +278,10 @@ export const blocks11a: Block[] = [
     title: 'The average successful walk on the Diwali sixty',
     statement: 'The Diwali Special carries 60 reserved passengers, and the by-name question must be answered on a manifest whose name column is unsorted. If the passenger being sought sits at position $k$, the scan pays exactly $k$ probes. What does a successful search cost on average?',
     steps: [
-      { label: 'Take', formula: '1, 2, 3, \\ldots, 60', explanation: 'the sixty possible target positions, and with them the sixty possible successful walks: the scan for the passenger at position $k$ reads exactly $k$ rows before it answers.' },
-      { label: 'So,', formula: '\\frac{1 + 2 + \\cdots + 60}{60}', explanation: 'the honest average divides the total paid over all sixty targets by the number of targets — every target is one equally likely query at the counter.' },
-      { label: 'Now,', formula: '1 + 2 + \\cdots + 60 = \\frac{60 \\times 61}{2} = 1830', explanation: 'pair the ends — 1 with 60, 2 with 59, and so on — thirty pairs, each pair summing to 61.' },
-      { label: 'Hence', formula: '\\frac{1830}{60} = 30.5', explanation: 'the average successful by-name walk on the festival manifest pays 30.5 probes — the pinned festival average, $(1 + 60)/2$.' },
+      { label: 'Take', formula: '1, 2, 3, \\ldots, 60', explanation: 'these are the sixty possible target positions. With them come the sixty possible successful walks. The scan for the passenger at position $k$ reads exactly $k$ rows before it answers.' },
+      { label: 'So,', formula: '\\frac{1 + 2 + \\cdots + 60}{60}', explanation: 'the honest average divides the total paid over all sixty targets by the number of targets. Every target is one equally likely query at the counter.' },
+      { label: 'Now,', formula: '1 + 2 + \\cdots + 60 = \\frac{60 \\times 61}{2} = 1830', explanation: 'pair the ends: 1 with 60, 2 with 59, and so on. Thirty pairs, each pair summing to 61.' },
+      { label: 'Hence', formula: '\\frac{1830}{60} = 30.5', explanation: 'the average successful by-name walk on the festival manifest pays 30.5 probes. That is the pinned festival average, $(1 + 60)/2$.' },
     ],
     result: 'A successful by-name search on the Diwali Special averages **30.5 probes** — $(1+60)/2$ — while the worst case pays the whole manifest: **60**.',
   },
@@ -290,12 +290,12 @@ export const blocks11a: Block[] = [
     kind: 'callout',
     tone: 'warn',
     title: 'The organisation you have is the only organisation you can spend',
-    text: 'The 8:05’s manifest is PNR-sorted — and that sort buys nothing for the Cheladi query. A sorted column certifies verdicts only about its own key: the PNR order lets us discard rows by PNR, never by name. The by-name walk paid nine probes while passing Gauri and Harsh, two names that alphabetically precede Indrayani — a sorted name column would have licensed an early stop, but no such column exists on this sheet. When a later exercise proposes the halving walk on an unsorted column, this callout is the refutation: a verdict is only as good as the promise that certified it.',
+    text: 'The 8:05’s manifest is PNR-sorted. That sort buys nothing for the Cheladi query. Why? A sorted column certifies verdicts only about its own key. The PNR order lets us discard rows by PNR, never by name. The by-name walk paid nine probes while passing Gauri and Harsh. Both names come alphabetically before Indrayani. A sorted name column would have licensed an early stop. But no such column exists on this sheet. When a later exercise proposes the halving walk on an unsorted column, this callout is the refutation. A verdict is only as good as the promise that certified it.',
   },
 
   {
     kind: 'para',
-    text: 'So the ledger stands: nine probes for a passenger nine rows deep, fifteen for the deepest, 30.5 on the average festival walk — the price of the question when nothing about the answer’s column is organised. The chapter’s question now sharpens into a comparison. The same sheet carries one column that *does* keep a promise, the refunds desk has already asked its question of exactly that column, and the next section walks the answer. What organisation costs, and what it buys, is about to become a countable difference — fifteen probes against four.',
+    text: 'So the ledger stands. Nine probes for a passenger nine rows deep. Fifteen for the deepest. 30.5 on the average festival walk. That is the price of the question when nothing about the answer’s column is organised. Now the chapter’s question sharpens into a comparison. The same sheet carries one column that *does* keep a promise. The refunds desk has already asked its question of exactly that column. The next section walks the answer. What organisation costs, and what it buys, is about to become a countable difference — fifteen probes against four.',
   },
 ]
 
@@ -369,12 +369,12 @@ export const blocks11b: Block[] = [
 
   {
     kind: 'para',
-    text: 'The Hadshi desk asks its question of the column that keeps the promise: is PNR 47187 — Kiran, the desk believes — booked on the 8:05? On a PNR-sorted ledger, one glance anywhere retires half the candidates, and that single fact is worth slowing down for. Open the roster at any row, read its PNR, compare it with the target once, and the ascending order certifies a verdict about *every* row on one side of your finger: all of them are too small, or all of them are too large. Sortedness is not a convenience. It is a licence to discard, and the halving walk that follows is the discipline of spending that licence one probe at a time.',
+    text: 'Now the Hadshi desk asks its question of the column that keeps the promise. Is PNR 47187 — Kiran, the desk believes — booked on the 8:05? On a PNR-sorted ledger, one glance anywhere retires half the candidates. That single fact is worth slowing down for. It is like the game of guessing a number: every guess tells you which half to forget. Open the roster at any row. Read its PNR. Compare it with the target once. The ascending order now certifies a verdict about *every* row on one side of your finger. All of them are too small. Or all of them are too large. Sortedness is not a convenience. It is a licence to discard. And the halving walk that follows is the discipline of spending that licence one probe at a time.',
   },
 
   {
     kind: 'para',
-    text: 'The walk keeps three names for the portion of the ledger still under suspicion — the **candidate window**. **low** is its first position, **high** its last, and **mid** the row the next probe reads: the computed middle of the window, interrogated on the spot. Before any probe, the window is the whole roster: low 1, high 15. Each probe reads mid, compares its PNR with the target once, and re-draws the window by verdict. The walk halts in one of two ways: the mid PNR equals the target — found — or the window empties, low overtaking high. And emptiness, on a sorted ledger, is an answer with an address, as the absent walk below will show.',
+    text: 'The walk needs three names for the part of the ledger still under suspicion. That part is the **candidate window** — the rows that could still hold the answer. Picture a paper frame sliding along the rows: only the rows inside it are still suspects. **low** is the window’s first position. **high** is its last. **mid** is the row the next probe reads — the computed middle of the window, checked on the spot. Before any probe, the window is the whole roster: low 1, high 15. Each probe reads mid, compares its PNR with the target once, and re-draws the window by its verdict. The walk halts in one of two ways. The mid PNR equals the target — found. Or the window empties, with low overtaking high. And emptiness, on a sorted ledger, is an answer with an address. The absent walk below will show you.',
   },
 
   {
@@ -389,7 +389,7 @@ export const blocks11b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the second and third verdicts again and notice what dares to happen: rows are thrown away unread. That is only sound because the ascending PNR order is a promise about every discarded row — each one is provably not the target, certified by a single comparison at mid. On the name column the identical sentence would be a guess, because no promise backs it; the warn callout of the previous section is the standing refutation. This is the entire difference between the two worlds of this lesson, and it compresses into one line: a verdict is only as strong as the promise that certified it.',
+    text: 'Read the second and third verdicts again. Notice what dares to happen: rows are thrown away unread. That is only sound because the ascending PNR order is a promise about every discarded row. Each one is provably not the target, certified by a single comparison at mid. On the name column, the identical sentence would be a guess. No promise backs it. The warn callout of the previous section is the standing refutation. This is the entire difference between the two worlds of this lesson. It compresses into one line: a verdict is only as strong as the promise that certified it.',
   },
 
   {
@@ -414,7 +414,7 @@ export const blocks11b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Now walk it aloud, exactly as an examination will one day ask you to. The target is 47187; the ledger is the same fifteen-row roster; every probe below names its window, its mid, the PNR read, and the verdict that PNR earned. The refunds desk believes the booking belongs to Kiran, and the walk will confirm this only when Kiran’s own row is finally read — organisation accelerates the *search*, never the *proof*. Four probes follow, each with its window drawn; the figure beneath the ledger draws the same walk as a picture of windows collapsing.',
+    text: 'Now walk it aloud, exactly as an examination will one day ask you to. The target is 47187. The ledger is the same fifteen-row roster. Every probe below names its window, its mid, the PNR read, and the verdict that PNR earned. The refunds desk believes the booking belongs to Kiran. The walk will confirm this only when Kiran’s own row is finally read. Organisation accelerates the *search*, never the *proof*. Four probes follow, each with its window drawn. And the figure beneath the ledger draws the same walk as a picture of windows collapsing.',
   },
 
   {
@@ -422,17 +422,17 @@ export const blocks11b: Block[] = [
     title: 'Illustration 2. Kiran, PNR 47187 — the halving walk on the sorted ledger',
     steps: [
       'Take the PNR-sorted roster, positions 1 through 15, and the target 47187. The window opens as the whole ledger: low 1, high 15.',
-      'Now, probe 1: low 1, high 15, mid 8 — read Harsh, PNR 45264. Since 45264 < 47187, the verdict is *too small*: Kiran rides higher, so positions 1 to 8 are discarded and the window narrows to 9 through 15.',
-      'So, probe 2: low 9, high 15, mid 12 — read Laxmi, PNR 47731. Since 47731 > 47187, the verdict is *too large*: keep positions 9 through 11.',
-      'Now, probe 3: low 9, high 11, mid 10 — read Jayant, PNR 46546. Since 46546 < 47187, the verdict is *too small*: keep position 11 alone.',
+      'Now, probe 1: low 1, high 15, mid 8 — read Harsh, PNR 45264. Since 45264 < 47187, the verdict is *too small*. Kiran rides higher. So positions 1 to 8 are discarded, and the window narrows to 9 through 15.',
+      'So, probe 2: low 9, high 15, mid 12 — read Laxmi, PNR 47731. Since 47731 > 47187, the verdict is *too large*. Keep positions 9 through 11.',
+      'Now, probe 3: low 9, high 11, mid 10 — read Jayant, PNR 46546. Since 46546 < 47187, the verdict is *too small*. Keep position 11 alone.',
       'Check, probe 4: low 11, high 11, mid 11 — read Kiran, PNR 47187. Equal — found, on the fourth probe.',
     ],
-    answer: 'Kiran rides at position 11; the halving walk read positions 8, 12, 10, 11 — found at the 4th probe.',
+    answer: 'Kiran rides at position 11. The halving walk read positions 8, 12, 10, 11 — found at the 4th probe.',
   },
 
   {
     kind: 'table',
-    caption: 'The probe ledger of the halving walk — four probes, each naming its window, its mid, the PNR read and the verdict earned.',
+    caption: 'The probe ledger of the halving walk — four probes, each naming its window, its mid, the PNR read and the verdict earned. Watch the window shrink.',
     head: ['Probe', 'low', 'high', 'mid', 'PNR read', 'Verdict'],
     rows: [
       ['1', '1', '15', '8', 'Harsh — 45264', 'too small → keep 9 to 15'],
@@ -450,22 +450,22 @@ export const blocks11b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Put the four probes side by side and read the windows: fifteen cells under suspicion, then seven, then three, then one. Every verdict halves the window — at best halves it; that is the ceiling of what one comparison can buy — and four probes is what fifteen rows cost under that law. Even Omkar, the by-name worst case at fifteen probes, sits inside this law: organised by PNR, the deepest target on this roster is still found, or refuted, within four reads. The chain 15 → 7 → 3 → 1 is worth memorising as a shape, because it is the shape of every halving argument this book will ever make.',
+    text: 'Put the four probes side by side and read the windows. Fifteen cells under suspicion. Then seven. Then three. Then one. Half, and half again, until almost nothing is left. Every verdict halves the window — at best halves it. That is the ceiling of what one comparison can buy. Four probes is what fifteen rows cost under that law. Even Omkar, the by-name worst case at fifteen probes, sits inside this law. Organised by PNR, the deepest target on this roster is still found, or refuted, within four reads. The chain 15 → 7 → 3 → 1 is worth memorising as a shape. It is the shape of every halving argument this book will ever make.',
   },
 
   {
     kind: 'para',
-    text: 'A discipline note, because the walk invites improvisation. The mid is not a suggestion — it is the computed middle of the live window, and every trace in this book reads exactly that row. A clerk who "skips ahead" to a promising row has not sped the walk up; he has left the licence behind, because the halving argument prices only the computed mid. The examination form tests precisely this: a trace question hands you a roster, a target and a mid convention, and the probes follow mechanically — positions 8, 12, 10, 11 are not cleverness, they are arithmetic. Learn to run that arithmetic cold, and no trace question can surprise you.',
+    text: 'One discipline note, because the walk invites improvisation. The mid is not a suggestion. It is the computed middle of the live window, and every trace in this book reads exactly that row. A clerk who "skips ahead" to a promising row has not sped the walk up. He has left the licence behind. The halving argument prices only the computed mid. The examination form tests precisely this. A trace question hands you a roster, a target and a mid convention. Then the probes follow mechanically. Positions 8, 12, 10, 11 are not cleverness. They are arithmetic. Learn to run that arithmetic cold, and no trace question can surprise you.',
   },
 
   {
     kind: 'para',
-    text: 'The desk’s second query looks harder: PNR 46000 — a booking cancelled in the system, refund pending — must be shown to be *absent*, and absence is exactly what brute force certifies worst. The halving walk answers it in the same four probes. Probe 1 reads mid 8: Harsh, 45264 — too small, keep 9 to 15. Probe 2 reads mid 12: Laxmi, 47731 — too large, keep 9 to 11. Probe 3 reads mid 10: Jayant, 46546 — too large, keep 9 alone. Probe 4 reads mid 9: Indrayani, 45905 — too small, so low moves to 10 and overtakes high at 9. The window is empty: 46000 books no berth on the 8:05.',
+    text: 'The desk’s second query looks harder. PNR 46000 — a booking cancelled in the system, refund pending — must be shown to be *absent*. And absence is exactly what brute force certifies worst. But the halving walk answers it in the same four probes. Probe 1 reads mid 8: Harsh, 45264 — too small, keep 9 to 15. Probe 2 reads mid 12: Laxmi, 47731 — too large, keep 9 to 11. Probe 3 reads mid 10: Jayant, 46546 — too large, keep 9 alone. Probe 4 reads mid 9: Indrayani, 45905 — too small. So low moves to 10 and overtakes high at 9. The window is empty. 46000 books no berth on the 8:05.',
   },
 
   {
     kind: 'table',
-    caption: 'The absent walk for PNR 46000 — four probes, the window emptying to nothing between Indrayani and Jayant.',
+    caption: 'The absent walk for PNR 46000 — four probes, the window emptying to nothing between Indrayani and Jayant. No berth — and an address anyway.',
     head: ['Probe', 'low', 'high', 'mid', 'PNR read', 'Verdict'],
     rows: [
       ['1', '1', '15', '8', 'Harsh — 45264', 'too small → keep 9 to 15'],
@@ -477,7 +477,7 @@ export const blocks11b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Notice what the empty window is: not a shrug, but an address. The walk’s last live suspicion sat between Indrayani at 45905 and Jayant at 46546, and 46000 falls precisely in that gap — so the verdict names the **insertion point**: the position where a 46000 booking would sit, behind Indrayani and ahead of Jayant, had it existed. The halving walk therefore answers two questions for the price of one — is the key present, and if not, where does it belong — and the second answer is not a curiosity. Chapter 2 prices insertion into sorted structures, and the insertion point is exactly where that price is paid. On the refunds desk, the address settles the dispute the telegraph could not: the booking was cancelled before the manifest was printed, and the manifest is right.',
+    text: 'Notice what the empty window is. Not a shrug — an address. The walk’s last live suspicion sat between Indrayani at 45905 and Jayant at 46546. And 46000 falls precisely in that gap. So the verdict names the **insertion point**. That is the position where a 46000 booking would sit, behind Indrayani and ahead of Jayant, had it existed. The halving walk therefore answers two questions for the price of one. Is the key present? And if not, where does it belong? The second answer is not a curiosity. Chapter 2 prices insertion into sorted structures, and the insertion point is exactly where that price is paid. At the refunds desk, the address settles the dispute the telegraph could not. The booking was cancelled before the manifest was printed. The manifest is right.',
   },
 
   {
@@ -485,10 +485,10 @@ export const blocks11b: Block[] = [
     title: 'The worst-case law on fifteen rows',
     statement: 'Why can no target on the fifteen-row PNR-sorted ledger — present or absent — ever cost the halving walk more than 4 probes?',
     steps: [
-      { label: 'Take', explanation: 'the best any single probe can do is halve the candidate window: one read, one comparison, and the half that cannot contain the target is discarded unread.' },
-      { label: 'So,', formula: '15 \\to 7 \\to 3 \\to 1', explanation: 'the window shrinks at least this fast — fifteen rows, then the seven above the first mid, then three, then one. Both pinned walks traced exactly this chain.' },
-      { label: 'Now,', formula: '2^3 = 8 < 15 \\le 16 = 2^4', explanation: 'a walk of $k$ probes conquers every ledger of at most $2^k$ rows: three probes conquer only 8 rows, four conquer 16.' },
-      { label: 'Hence', formula: '\\lceil \\log_2 15 \\rceil = 4', explanation: 'the worst case is the ceiling of log₂ 15 — and both walks of this section, the found walk and the absent walk, paid exactly 4.' },
+      { label: 'Take', explanation: 'the best any single probe can do is halve the candidate window. One read, one comparison. The half that cannot contain the target is discarded unread.' },
+      { label: 'So,', formula: '15 \\to 7 \\to 3 \\to 1', explanation: 'the window shrinks at least this fast. Fifteen rows. Then the seven above the first mid. Then three. Then one. Both pinned walks traced exactly this chain.' },
+      { label: 'Now,', formula: '2^3 = 8 < 15 \\le 16 = 2^4', explanation: 'a walk of $k$ probes conquers every ledger of at most $2^k$ rows. Three probes conquer only 8 rows. Four conquer 16.' },
+      { label: 'Hence', formula: '\\lceil \\log_2 15 \\rceil = 4', explanation: 'the worst case is the ceiling of log₂ 15. And both walks of this section — the found walk and the absent walk — paid exactly 4.' },
     ],
     result: '**⌈log₂ 15⌉ = 4 probes** — the ceiling law, pinned by the power sandwich $2^3 = 8 < 15 \\le 16 = 2^4$; both walks paid exactly 4.',
   },
@@ -497,28 +497,28 @@ export const blocks11b: Block[] = [
     kind: 'callout',
     tone: 'theorem',
     title: 'The halving law',
-    text: 'On a sorted ledger of $n$ rows, the halving walk’s worst case is $\\lceil \\log_2 n \\rceil$ probes — the ceiling of the base-two logarithm. On the 8:05’s fifteen rows the law reads ⌈log₂ 15⌉ = 4, and both walks of this section paid exactly 4: the found walk and the absent walk alike. The same law scales without sentiment — 6 probes on the Diwali Special’s sixty rows, 11 on the Mela’s twelve hundred — the numbers the next section counts carefully. Every doubling of the ledger adds at most one probe to the worst case.',
+    text: 'On a sorted ledger of $n$ rows, the halving walk’s worst case is $\\lceil \\log_2 n \\rceil$ probes — the ceiling of the base-two logarithm. On the 8:05’s fifteen rows the law reads ⌈log₂ 15⌉ = 4. Both walks of this section paid exactly 4 — the found walk and the absent walk alike. The same law scales without sentiment. It gives 6 probes on the Diwali Special’s sixty rows, and 11 on the Mela’s twelve hundred. Those are the numbers the next section counts carefully. Every doubling of the ledger adds at most one probe to the worst case. Can you see why? Each probe can at least halve what is left.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'candidate window', def: 'The live suspicion — the contiguous run of positions that could still hold the target, named by its ends low and high.' },
-      { term: 'low / high', def: 'The first and last positions of the candidate window; the walk certifies absence when low overtakes high.' },
-      { term: 'mid', def: 'The position the next probe reads: the computed middle of the window, rounded down — never a guess.' },
-      { term: 'insertion point', def: 'The gap an absent key would occupy — the address the empty window names between two neighbouring rows.' },
-      { term: 'ceiling ⌈ ⌉', def: 'The smallest whole number at least as large as the value beneath — ⌈log₂ 15⌉ = 4 because 15 sits strictly between 8 and 16.' },
+      { term: 'candidate window', def: 'The live suspicion — the run of positions, side by side, that could still hold the target. The window is named by its ends, low and high.' },
+      { term: 'low / high', def: 'The first and last positions of the candidate window. When low overtakes high, the window is empty and the walk certifies absence.' },
+      { term: 'mid', def: 'The position the next probe reads. It is the computed middle of the window, rounded down — never a guess.' },
+      { term: 'insertion point', def: 'The gap an absent key would occupy. It is the address the empty window names, between two neighbouring rows.' },
+      { term: 'ceiling ⌈ ⌉', def: 'The smallest whole number at least as large as the value beneath. ⌈log₂ 15⌉ = 4, because 15 sits strictly between 8 and 16.' },
     ],
   },
 
   {
     kind: 'para',
-    text: 'The unit never changed. Every probe in this section was one read plus one compare, priced identically to the linear scan’s probes; only the *order* of reads differed, and the order was licensed by the sort. Nine probes for Indrayani by name, four for Kiran by PNR, on the same sheet, in the same unit — that is the whole difference organisation made, and it is already countable. The vocabulary for the pattern — a walk whose worst case grows like $O(\\log n)$ against one that grows like $O(n)$ — is borrowed from the shelf’s Algorithms book, and lesson 1.3 opens that loan properly: what the notation promises, what it hides, and why this book returns the analysis craft and keeps the per-structure price table.',
+    text: 'The unit never changed. Every probe in this section was one read plus one compare, priced just like the linear scan’s probes. Only the *order* of reads differed, and the sort licensed that order. Nine probes for Indrayani by name. Four for Kiran by PNR. Same sheet, same unit. Two walks, two prices. That is the whole difference organisation made, and it is already countable. The vocabulary for the pattern — a walk whose worst case grows like $O(\\log n)$ against one that grows like $O(n)$ — is borrowed from the shelf’s Algorithms book. Lesson 1.3 opens that loan properly: what the notation promises, what it hides, and why this book returns the analysis craft and keeps the per-structure price table.',
   },
 
   {
     kind: 'para',
-    text: 'Two honesty notes close the section, because the ledger’s power was bought, not found. Someone sorted the manifest — the reservation system paid that cost once, at print time, and every query since has been drawing down the single payment; what the sort itself costs is a question the Algorithms book owns, and we cross-reference it rather than duplicate it. And a ledger that outgrows paper is a different engineering world — the disk-scale structures of Database Management Systems, where the same halving idea grows into B+ trees, cross-referenced at chapter 5 of this book’s tour. For the AVR’s fifteens and sixties, paper suffices; for the Mela’s twelve hundred, we need only count. Before the section closes, set the two ledgers side by side at their worst cases — fifteen probes against four on the 8:05 — and notice that the comparison is not complete until the bigger rosters are counted, because brute force’s price and organisation’s price diverge precisely as the crowds grow. The counting is next.',
+    text: 'Two honesty notes close the section, because the ledger’s power was bought, not found. Note one: someone sorted the manifest. The reservation system paid that cost once, at print time. Every query since has been drawing down that single payment. What the sort itself costs is a question the Algorithms book owns, so we cross-reference it rather than duplicate it. Note two: a ledger that outgrows paper is a different engineering world. That is the disk-scale world of Database Management Systems, where the same halving idea grows into B+ trees — cross-referenced at chapter 5 of this book’s tour. For the AVR’s fifteens and sixties, paper suffices. For the Mela’s twelve hundred, we need only count. Before the section closes, set the two ledgers side by side at their worst cases. Fifteen probes against four on the 8:05. But notice: the comparison is not complete until the bigger rosters are counted. Brute force’s price and organisation’s price drift apart precisely as the crowds grow. The counting is next.',
   },
 ]
 
@@ -616,22 +616,22 @@ export const blocks11c: Block[] = [
 
   {
     kind: 'para',
-    text: 'The Amba Valley doubles as a festival corridor, and its two seasonal services give this lesson its bigger rosters. The **Diwali Special** — an evening extra train — carries 60 reserved passengers; the **Mela Special**, run for the valley fair, carries 1,200. Both manifests arrive from the same reservation system, on the same terms as the 8:05’s: PNR-ascending, always. Both therefore live in the two worlds of this lesson at once — an unsorted name column for the platform queries, a sorted PNR column for the desk — and the honest way to compare methods is to price the same question on both columns of both trains, worst case against worst case.',
+    text: 'Festival time comes to the valley too, and the two seasonal services give this lesson its bigger rosters. The **Diwali Special** — an evening extra train — carries 60 reserved passengers. The **Mela Special**, run for the valley fair, carries 1,200. Both manifests arrive from the same reservation system, on the same terms as the 8:05’s: PNR-ascending, always. So both trains live in the two worlds of this lesson at once. An unsorted name column serves the platform queries. A sorted PNR column serves the desk. The honest way to compare methods is to price the same question on both columns of both trains. Worst case against worst case.',
   },
 
   {
     kind: 'para',
-    text: 'The by-name census is brutal in its flatness. On the Diwali Special a platform query pays up to 60 probes — one per row, the whole manifest — and averages 30.5 on a successful search, exactly the arithmetic of the previous section scaled from fifteen to sixty. On the Mela Special the same query pays up to 1,200 probes, because twelve hundred rows offer no discount on brute force. The linear price is the crowd itself: $n$ rows, $n$ probes, $O(n)$ in the borrowed vocabulary. Nothing about the paper, the guard or the morning changes the count; a method that must read every row to be sure reads a crowd-sized number of rows.',
+    text: 'The by-name census is brutal in its flatness. Picture calling out every name in a crowd, one by one, until you find your friend. On the Diwali Special, a platform query pays up to 60 probes — one per row, the whole manifest. A successful search averages 30.5. That is the arithmetic of the previous section, scaled from fifteen to sixty. On the Mela Special, the same query pays up to 1,200 probes. Twelve hundred rows offer no discount on brute force. The linear price is the crowd itself: $n$ rows, $n$ probes, $O(n)$ in the borrowed vocabulary. Nothing about the paper, the guard or the morning changes the count. A method that must read every row to be sure reads a crowd-sized number of rows.',
   },
 
   {
     kind: 'para',
-    text: 'The by-PNR census, on the sorted column, is the reason this chapter exists. Sixty rows cost at most 6 probes, because thirty-two does not reach sixty and sixty-four covers it: $2^5 = 32 < 60 \\le 64 = 2^6$, so ⌈log₂ 60⌉ = 6. Twelve hundred rows cost at most 11, because $2^{10} = 1024 < 1200 \\le 2048 = 2^{11}$, so ⌈log₂ 1200⌉ = 11. Both ceilings are exact — never "about six", never "roughly eleven" — in the same way the 8:05’s four was exact: $2^3 = 8 < 15 \\le 16 = 2^4$. The floors-and-ceilings honesty is a habit this book keeps: an answer with no power sandwich behind it is a guess wearing notation.',
+    text: 'The by-PNR census, on the sorted column, is the reason this chapter exists. Sixty rows cost at most 6 probes. Why? Thirty-two does not reach sixty, and sixty-four covers it: $2^5 = 32 < 60 \\le 64 = 2^6$. So ⌈log₂ 60⌉ = 6. Twelve hundred rows cost at most 11, because $2^{10} = 1024 < 1200 \\le 2048 = 2^{11}$. So ⌈log₂ 1200⌉ = 11. Both ceilings are exact. Never "about six", never "roughly eleven". The 8:05’s four was exact the same way: $2^3 = 8 < 15 \\le 16 = 2^4$. This book keeps a habit we call the **power sandwich**: a power of 2 sits below the count, and the next power of 2 sits above it. An answer with no power sandwich behind it is a guess wearing notation.',
   },
 
   {
     kind: 'table',
-    caption: 'The scale census — worst case by name (unsorted column) against worst case by PNR (sorted column), with the powers that pin each ceiling.',
+    caption: 'The scale census — worst case by name (unsorted column) against worst case by PNR (sorted column), with the powers that pin each ceiling. Three trains, two worlds.',
     head: ['Manifest', 'Passengers', 'By name — linear worst', 'By PNR — binary worst', 'The power sandwich'],
     rows: [
       ['8:05 Ambavane service', '15', '15 probes', '4 probes', '2³ = 8 < 15 ≤ 16 = 2⁴'],
@@ -642,20 +642,20 @@ export const blocks11c: Block[] = [
 
   {
     kind: 'para',
-    text: 'One line of arithmetic in that table deserves to be read aloud, because it is the whole plot of this book compressed into a subtraction. The Mela carries twenty times the Diwali’s passengers — 1,200 against 60, and 1,200 ÷ 60 = 20 — yet its organised search costs five more probes, 6 against 11, not twenty times more. The linear price multiplied by twenty, exactly as crowds do; the halving price added five. The reason is the halving law itself: every doubling of the ledger adds at most one probe, and twenty-fold sits between four and five doublings, so the price climbs from six to eleven and stops. Multiplication versus addition — that is the difference organisation buys, and it widens with every passenger the valley sends.',
+    text: 'One line of arithmetic in that table deserves to be read aloud. It is the whole plot of this book, compressed into a subtraction. The Mela carries twenty times the Diwali’s passengers — 1,200 against 60, and 1,200 ÷ 60 = 20. Yet its organised search costs five more probes, 6 against 11. Not twenty times more! The linear price multiplied by twenty, exactly as crowds do. The halving price added five. The reason is the halving law itself. Every doubling of the ledger adds at most one probe. And twenty-fold sits between four and five doublings. So the price climbs from six to eleven, and stops. Multiplication versus addition — that is the difference organisation buys. And it widens with every passenger the valley sends.',
   },
 
   {
     kind: 'equation',
     latex: '\\frac{1200}{60} = 20 \\;\\text{fold the passengers}, \\qquad 11 - 6 = 5 \\;\\text{more probes}',
-    note: 'Twenty times the passengers for five more probes: the linear column multiplies with the crowd, the halving column adds one probe per doubling.',
+    note: 'Twenty times the passengers for five more probes. The linear column multiplies with the crowd. The halving column adds one probe per doubling.',
   },
 
   {
     kind: 'formula',
     name: 'Linear scan — worst and average',
     latex: 'n \\;\\text{probes worst}, \\quad \\frac{n+1}{2} \\;\\text{probes average success}',
-    note: 'On $n$ unsorted rows: worst case $n$ probes (Omkar at 15 on the roster; 60 on the Diwali Special; 1,200 on the Mela), average successful walk $(n+1)/2$ — 30.5 on the festival sixty.',
+    note: 'On $n$ unsorted rows: worst case $n$ probes (Omkar at 15 on the roster; 60 on the Diwali Special; 1,200 on the Mela). Average successful walk $(n+1)/2$ — 30.5 on the festival sixty.',
   },
 
   {
@@ -667,38 +667,38 @@ export const blocks11c: Block[] = [
 
   {
     kind: 'para',
-    text: 'What did the organisation cost? The reservation system sorted each manifest once, at print time — the entry ticket, paid before the first query — and every search since has been drawing down that single payment. What the sort itself costs is a real and famous question, and it belongs to the Algorithms book: sorting has its own methods and its own price classes, cross-referenced there rather than duplicated here. This book’s share of the bargain is the one that follows the guard around: given an organised structure, what does each operation cost? The same honesty sets the shelf’s other boundaries — ledgers that outgrow a folder and live on disks grow into Database Management Systems’ B+ trees, cross-referenced at chapter 5, and the sets, relations and graph theory beneath the later chapters belong to the Mathematics shelf’s Discrete Mathematics, cross-referenced at chapter 8.',
+    text: 'What did the organisation cost? The reservation system sorted each manifest once, at print time. That is the entry ticket, paid before the first query. Every search since has been drawing down that single payment. What the sort itself costs is a real and famous question. It belongs to the Algorithms book: sorting has its own methods and its own price classes, cross-referenced there rather than duplicated here. This book’s share of the bargain is the question that follows the guard around. Given an organised structure, what does each operation cost? The same honesty sets the shelf’s other boundaries. Ledgers that outgrow a folder and live on disks grow into Database Management Systems’ B+ trees — cross-referenced at chapter 5. And the sets, relations and graph theory beneath the later chapters belong to the Mathematics shelf’s Discrete Mathematics — cross-referenced at chapter 8.',
   },
 
   {
     kind: 'callout',
     tone: 'insight',
     title: 'Sort once, search forever',
-    text: 'The economic shape of the whole chapter: the linear scan pays $n$ on every query and needs nothing; the sorted ledger pays the sort once and then $\\lceil \\log_2 n \\rceil$ per query. Which wins depends on how many queries ride on one sort — a question this book prices honestly when sorting returns as a cross-reference, and a preview that lesson 1.3 turns into a vocabulary. On a festival timetable, where one printed manifest answers a platform-full of queries, the sort repays itself before the second tea break.',
+    text: 'This is the economic shape of the whole chapter. The linear scan pays $n$ on every query and needs nothing. The sorted ledger pays the sort once, then $\\lceil \\log_2 n \\rceil$ per query. It is like sharpening a pencil once, then writing all day. Which wins? It depends on how many queries ride on one sort. This book prices that honestly when sorting returns as a cross-reference. And lesson 1.3 turns the comparison into a vocabulary. On a festival timetable, one printed manifest answers a platform-full of queries. There, the sort repays itself before the second tea break.',
   },
 
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The GATE lens: traces and classes',
-    text: 'The CSE examination’s Programming and Data Structures section names arrays, stacks, queues, linked lists, trees, binary search trees and heaps — the roster of structures this book opens, chapter by chapter. Two standing question forms live in this lesson already: the *trace* (given a roster, a target and a mid convention, list the probes — exactly this lesson’s ledgers, with mid positions 8, 12, 10, 11 asked as options) and the *complexity identification* (match a described walk to $O(n)$ or $O(\\log n)$ — lesson 1.3’s register). A student who can run the halving walk cold on a fifteen-row ledger already holds the trace form.',
+    text: 'The CSE examination’s Programming and Data Structures section names arrays, stacks, queues, linked lists, trees, binary search trees and heaps. That is the roster of structures this book opens, chapter by chapter. Two standing question forms already live in this lesson. Form one is the *trace*. You get a roster, a target and a mid convention, and you list the probes. That is exactly this lesson’s ledgers, with mid positions 8, 12, 10, 11 asked as options. Form two is *complexity identification*. You match a described walk to $O(n)$ or $O(\\log n)$ — lesson 1.3’s register. A student who can run the halving walk cold on a fifteen-row ledger already holds the trace form.',
   },
 
   { kind: 'heading', text: 'What organisation bought' },
 
   {
     kind: 'para',
-    text: 'Collect the lesson’s counts in one breath. On the 8:05’s fifteen rows: nine probes for Indrayani by name, fifteen for Omkar or for any absent name, and four for any PNR question, present or absent — the found walk and the absent walk alike. On the Diwali’s sixty: sixty at worst and 30.5 on average by name, six by PNR. On the Mela’s twelve hundred: 1,200 against 11. Every pair is the same sentence at a different volume: organisation converts a price that multiplies with the crowd into a price that barely moves.',
+    text: 'Collect the lesson’s counts in one breath. On the 8:05’s fifteen rows: nine probes for Indrayani by name. Fifteen for Omkar, or for any absent name. Four for any PNR question, present or absent — the found walk and the absent walk alike. On the Diwali’s sixty: sixty at worst and 30.5 on average by name, six by PNR. On the Mela’s twelve hundred: 1,200 against 11. Every pair is the same sentence at a different volume. Organisation converts a price that multiplies with the crowd into a price that barely moves.',
   },
 
   {
     kind: 'para',
-    text: 'The deeper purchase is the discipline, not the number. Organisation is a promise kept in the arrangement of data — ascending on a chosen key — and it is strictly per-key: the PNR sort bought the refunds desk its four probes and the Cheladi bus none of its nine. So the engineer’s standing questions take shape. What does a given arrangement promise, and to which operations? What does each promise cost per query? The first question is lesson 1.2’s — the contract idea: what a structure promises, never how it keeps the promise. The second is lesson 1.3’s — the borrowed complexity vocabulary in which every cost in this book will be written. Together they are the spine: from chapter 2 onward, every structure walks onto the table and is priced on it.',
+    text: 'The deeper purchase is the discipline, not the number. Organisation is a promise kept in the arrangement of data — ascending on a chosen key. And the promise is strictly per-key. The PNR sort bought the refunds desk its four probes. It bought the Cheladi bus none of its nine. So the engineer’s standing questions take shape. What does a given arrangement promise, and to which operations? What does each promise cost per query? The first question belongs to lesson 1.2 — the contract idea: what a structure promises, never how it keeps the promise. The second belongs to lesson 1.3 — the borrowed complexity vocabulary in which every cost in this book will be written. Together they are the spine. From chapter 2 onward, every structure walks onto the table and is priced on it.',
   },
 
   {
     kind: 'para',
-    text: 'The close of the lesson is the doorstep of the book. Brute force was measured, not mocked: it is always correct, it needs no precondition, and on a fifteen-row roster nine probes against four is a difference too small to fight about. The fight arrives with the crowds — sixty, then twelve hundred — where the honest counts separate into $O(n)$ and $O(\\log n)$ and stay separated for as long as the ledger grows. The Amba Valley Railway will carry every chapter of this book, and the manifest will keep its two worlds: questions asked of unsorted columns will walk, and questions asked of sorted ones will halve. Next lesson the ledger becomes a contract — the five verbs of the List, the disciplines of the stack and the queue — and the structures of chapters 2 through 8 begin arriving to be priced.',
+    text: 'The close of the lesson is the doorstep of the book. Brute force was measured, not mocked. It is always correct. It needs no precondition. On a fifteen-row roster, nine probes against four is a difference too small to fight about. The fight arrives with the crowds — sixty, then twelve hundred. There the honest counts separate into $O(n)$ and $O(\\log n)$, and they stay separated for as long as the ledger grows. The Amba Valley Railway will carry every chapter of this book. And the manifest will keep its two worlds. Questions asked of unsorted columns will walk. Questions asked of sorted ones will halve. Next lesson the ledger becomes a contract — the five verbs of the List, the disciplines of the stack and the queue. Then the structures of chapters 2 through 8 begin arriving, ready to be priced.',
   },
 
   {
@@ -706,7 +706,7 @@ export const blocks11c: Block[] = [
     title: 'Check yourself',
     items: [
       {
-        q: 'The 8:05’s roster is sorted by PNR. Cheladi asks for Indrayani by name; she sits at position 9. How many probes does the by-name scan pay, and why?',
+        q: 'The 8:05’s roster is sorted by PNR. Cheladi asks for Indrayani by name. She sits at position 9. How many probes does the by-name scan pay, and why?',
         options: [
           '4 probes — the ceiling law ⌈log₂ 15⌉ = 4 covers every question on the roster.',
           '15 probes — every by-name walk pays the worst case.',
@@ -715,7 +715,7 @@ export const blocks11c: Block[] = [
           '30.5 probes — the average festival walk transfers to the roster.',
         ],
         answer: 2,
-        explain: 'The by-name question is asked of the name column, which is not sorted, so no verdict but "walk on" is ever certified: the scan reads positions 1 through 9 and pays 9 probes. Option 0 quotes the halving walk’s price on the sorted PNR column — the organisation the name column does not have. Option 1 is the worst case, paid only when the target sits at position 15 (Omkar) or is absent; Indrayani’s walk stops at 9. Option 3 confuses sortedness on PNR with sortedness on name. Option 4 is the Diwali Special’s average on sixty rows, not this roster’s count on fifteen.',
+        explain: 'The by-name question is asked of the name column, which is not sorted. So no verdict but "walk on" is ever certified. The scan reads positions 1 through 9 and pays 9 probes. Option 0 quotes the halving walk’s price on the sorted PNR column — the organisation the name column does not have. Option 1 is the worst case, paid only when the target sits at position 15 (Omkar) or is absent. Indrayani’s walk stops at 9. Option 3 confuses sortedness on PNR with sortedness on name. Option 4 is the Diwali Special’s average on sixty rows, not this roster’s count on fifteen.',
       },
       {
         q: 'On the fifteen-row PNR-sorted roster, the halving walk for Kiran — PNR 47187 — reads which position first?',
@@ -727,7 +727,7 @@ export const blocks11c: Block[] = [
           'Position 1 — the head of the ledger, like the scan.',
         ],
         answer: 0,
-        explain: 'The window opens as the whole ledger, low 1 and high 15, and the mid is $(1 + 15) \\div 2 = 8$: Harsh’s row, PNR 45264, read first. Option 1 names the second probe, reached only after the first verdict "too small" moves low to 9. Option 2 names the third probe. Option 3 names the fourth and final probe — the walk earns its way to Kiran row by row, it does not start there. Option 4 describes the linear scan, which opens at the head because the name column promises nothing.',
+        explain: 'The window opens as the whole ledger, low 1 and high 15. The mid is $(1 + 15) \\div 2 = 8$: Harsh’s row, PNR 45264, read first. Option 1 names the second probe. It is reached only after the first verdict "too small" moves low to 9. Option 2 names the third probe. Option 3 names the fourth and final probe — the walk earns its way to Kiran row by row. It does not start there. Option 4 describes the linear scan, which opens at the head because the name column promises nothing.',
       },
       {
         q: 'The refunds desk asks about PNR 46000, which books no berth on the 8:05. After the walk 8, 12, 10, 9, where does the verdict land?',
@@ -739,7 +739,7 @@ export const blocks11c: Block[] = [
           'The walk never halts — absence has no answer.',
         ],
         answer: 3,
-        explain: 'The fourth probe reads mid 9 — Indrayani, 45905 — with the verdict "too small": low moves to 10, overtakes high at 9, and the empty window halts the walk at 4 probes. The last live suspicion lay between Indrayani (45905, position 9) and Jayant (46546, position 10), so the insertion point falls exactly there. Option 0 is the gap a target just above 44603 but below 45264 would fall into — 46000 is far above it. Option 1 was discarded when probe 3’s "too large" verdict kept only positions 9 through 11. Option 2 confuses the last row read with a found target: 45905 is not 46000, and the verdict was too small, not equal. Option 4 misunderstands the halt: the empty window is itself the certificate of absence, delivered in exactly ⌈log₂ 15⌉ = 4 probes.',
+        explain: 'The fourth probe reads mid 9 — Indrayani, 45905 — with the verdict "too small". So low moves to 10, overtakes high at 9, and the empty window halts the walk at 4 probes. The last live suspicion lay between Indrayani (45905, position 9) and Jayant (46546, position 10). So the insertion point falls exactly there. Option 0 is the gap a target just above 44603 but below 45264 would fall into — 46000 is far above it. Option 1 was discarded when probe 3’s "too large" verdict kept only positions 9 through 11. Option 2 confuses the last row read with a found target. 45905 is not 46000, and the verdict was too small, not equal. Option 4 misunderstands the halt. The empty window is itself the certificate of absence, delivered in exactly ⌈log₂ 15⌉ = 4 probes.',
       },
       {
         q: 'The Mela Special’s manifest carries 1,200 passengers, PNR-sorted. Worst-case probes for one by-PNR query?',
@@ -751,7 +751,7 @@ export const blocks11c: Block[] = [
           '1,200 — every row read once, as in the by-name walk.',
         ],
         answer: 1,
-        explain: 'The halving law prices the walk at the ceiling of log₂ 1200, and the power sandwich reads $2^{10} = 1024 < 1200 \\le 2048 = 2^{11}$: ten probes conquer at most 1,024 rows, so the Mela needs the eleventh. Option 0 undercounts — 1,024 rows fall short of 1,200. Option 2 pads the ceiling: this book’s ceilings are exact, never rounded up for comfort, and the walk halts at 11 because 2,048 already covers 1,200. Option 3 quotes the Diwali Special’s ceiling on sixty rows, a far smaller ledger. Option 4 is the linear price on the unsorted name column — the by-PNR question is asked of the sorted column and never reads the crowd.',
+        explain: 'The halving law prices the walk at the ceiling of log₂ 1200. The power sandwich reads $2^{10} = 1024 < 1200 \\le 2048 = 2^{11}$. Ten probes conquer at most 1,024 rows, so the Mela needs the eleventh. Option 0 undercounts — 1,024 rows fall short of 1,200. Option 2 pads the ceiling. This book’s ceilings are exact, never rounded up for comfort, and the walk halts at 11 because 2,048 already covers 1,200. Option 3 quotes the Diwali Special’s ceiling on sixty rows — a far smaller ledger. Option 4 is the linear price on the unsorted name column. The by-PNR question is asked of the sorted column and never reads the crowd.',
       },
       {
         q: 'The Diwali Special carries 60 passengers. Worst-case probes by name (unsorted column) versus worst case by PNR (sorted column)?',
@@ -763,7 +763,7 @@ export const blocks11c: Block[] = [
           '1,200 versus 11 — the Mela’s counts by mistake.',
         ],
         answer: 0,
-        explain: 'By name the scan may read every row of an unsorted column: 60 probes at worst. By PNR the sorted column halves: ⌈log₂ 60⌉ = 6, because $2^5 = 32 < 60 \\le 64 = 2^6$. Option 1 substitutes the average successful walk, 30.5 — an arithmetic hope, not the worst case the question asks for. Option 2 pairs the linear worst with the Mela Special’s binary ceiling — 11 belongs to 1,200 rows, not to 60. Option 3 reverses the classes, pricing the unsorted walk at 6 and the sorted at 60, the opposite of everything this lesson counted. Option 4 quotes both of the Mela’s numbers — the twelve-hundred crowd, not the sixty.',
+        explain: 'By name, the scan may read every row of an unsorted column: 60 probes at worst. By PNR, the sorted column halves: ⌈log₂ 60⌉ = 6, because $2^5 = 32 < 60 \\le 64 = 2^6$. Option 1 substitutes the average successful walk, 30.5 — an arithmetic hope, not the worst case the question asks for. Option 2 pairs the linear worst with the Mela Special’s binary ceiling. 11 belongs to 1,200 rows, not to 60. Option 3 reverses the classes, pricing the unsorted walk at 6 and the sorted at 60 — the opposite of everything this lesson counted. Option 4 quotes both of the Mela’s numbers — the twelve-hundred crowd, not the sixty.',
       },
     ],
   },
@@ -776,24 +776,24 @@ export const blocks11c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'The bus is held at Cheladi for Omkar. Walk the by-name scan on the 8:05 roster and state the probe count; then state what the same query costs when the name asked for has no berth at all.',
+            q: 'The bus is held at Cheladi for Omkar. Walk the by-name scan on the 8:05 roster. State the probe count. Then state what the same query costs when the name asked for has no berth at all.',
             solution: [
-              'Take the roster as printed — fifteen rows, PNR 42917 through 49357 — and the query: Omkar, by name, on the unsorted name column.',
-              'Now, the scan reads positions 1 through 14 — Vaishali, Rohan, Tanmay, Snehal, Pratik, Urmila, Gauri, Harsh, Indrayani, Jayant, Kiran, Laxmi, Manisha, Nilesh — each read a probe, each verdict "walk on".',
+              'Take the roster as printed — fifteen rows, PNR 42917 through 49357. And take the query: Omkar, by name, on the unsorted name column.',
+              'Now, the scan reads positions 1 through 14 — Vaishali, Rohan, Tanmay, Snehal, Pratik, Urmila, Gauri, Harsh, Indrayani, Jayant, Kiran, Laxmi, Manisha, Nilesh. Each read is a probe. Each verdict is "walk on".',
               'So, at position 15 the scan reads Omkar, PNR 49357 — found, on the fifteenth probe.',
-              'Check the law: no target can sit deeper than the last row, so 15 is the worst case on this roster — and an absent name cannot stop the scan any earlier.',
-              'Hence a by-name search for Omkar pays 15 probes, and a by-name search for a passenger who never booked pays the same 15: absence is certified only by exhaustion.',
+              'Check the law. No target can sit deeper than the last row. So 15 is the worst case on this roster. And an absent name cannot stop the scan any earlier.',
+              'Hence a by-name search for Omkar pays 15 probes. And a by-name search for a passenger who never booked pays the same 15. Absence is certified only by exhaustion.',
             ],
             answer: 'Omkar is found at position 15 on the 15th probe; an absent name also exhausts all 15 probes — the worst case either way.',
           },
           {
-            q: 'On the Diwali Special’s sixty-row manifest, by-name searches are asked of the unsorted name column. Compute the average cost of a successful walk, and state the worst case.',
+            q: 'On the Diwali Special’s sixty-row manifest, by-name searches are asked of the unsorted name column. Compute the average cost of a successful walk. Then state the worst case.',
             solution: [
-              'Take the sixty possible targets: the passenger at position $k$ is found after exactly $k$ probes, so the successful costs are $1, 2, \\ldots, 60$.',
+              'Take the sixty possible targets. The passenger at position $k$ is found after exactly $k$ probes. So the successful costs are $1, 2, \\ldots, 60$.',
               'So, the average is the total paid over all targets divided by sixty: $(1 + 2 + \\cdots + 60)/60$.',
-              'Now, pair the ends — $1 + 60$, $2 + 59$, and so on — thirty pairs each summing to 61, for a total of $60 \\times 61 / 2 = 1830$.',
-              'Check the arithmetic: $1830 / 60 = 30.5$ probes — the pinned festival average, $(1 + 60)/2$.',
-              'Hence a successful by-name walk on the Diwali Special averages 30.5 probes, while the worst case pays the whole manifest: 60.',
+              'Now, pair the ends: $1 + 60$, $2 + 59$, and so on. Thirty pairs, each summing to 61, for a total of $60 \\times 61 / 2 = 1830$.',
+              'Check the arithmetic: $1830 / 60 = 30.5$ probes. That is the pinned festival average, $(1 + 60)/2$.',
+              'Hence a successful by-name walk on the Diwali Special averages 30.5 probes. And the worst case pays the whole manifest: 60.',
             ],
             answer: 'Average successful walk: 30.5 probes; worst case: 60 probes.',
           },
@@ -806,9 +806,9 @@ export const blocks11c: Block[] = [
             q: 'Trace the halving walk for Kiran, PNR 47187, on the fifteen-row PNR-sorted roster: name each probe’s window, mid, PNR read and verdict, and state the probe count.',
             solution: [
               'Take the sorted ledger with the window at low 1 to high 15, and the target 47187.',
-              'Now, probe 1: mid 8 reads Harsh, 45264 — too small, so positions 1 to 8 are discarded and the window narrows to 9 to 15, seven rows.',
-              'So, probe 2: low 9, high 15, mid 12 reads Laxmi, 47731 — too large; the window narrows to 9 to 11, three rows.',
-              'Now, probe 3: low 9, high 11, mid 10 reads Jayant, 46546 — too small; the window narrows to position 11 alone.',
+              'Now, probe 1: mid 8 reads Harsh, 45264 — too small. So positions 1 to 8 are discarded, and the window narrows to 9 to 15, seven rows.',
+              'So, probe 2: low 9, high 15, mid 12 reads Laxmi, 47731 — too large. The window narrows to 9 to 11, three rows.',
+              'Now, probe 3: low 9, high 11, mid 10 reads Jayant, 46546 — too small. The window narrows to position 11 alone.',
               'Check, probe 4: low 11, high 11, mid 11 reads Kiran, 47187 — equal, found.',
               'Hence the walk reads positions 8, 12, 10, 11 and pays 4 probes — exactly the ceiling ⌈log₂ 15⌉ = 4, since $2^3 = 8 < 15 \\le 16 = 2^4$.',
             ],
@@ -820,8 +820,8 @@ export const blocks11c: Block[] = [
               'Take the PNR-sorted roster and the target 46000, with the window at low 1 to high 15.',
               'Now, probe 1: mid 8 reads Harsh, 45264 — too small; keep 9 to 15. Probe 2: mid 12 reads Laxmi, 47731 — too large; keep 9 to 11.',
               'So, probe 3: mid 10 reads Jayant, 46546 — too large; keep 9 to 9. Probe 4: mid 9 reads Indrayani, 45905 — too small, and low moves to 10 while high sits at 9.',
-              'Check the halt: the window is empty — low has overtaken high — so 46000 books no berth, certified at 4 probes.',
-              'Hence the verdict lands in the gap between Indrayani 45905 and Jayant 46546: that gap is the insertion point, where a 46000 booking would sit had it existed.',
+              'Check the halt. The window is empty — low has overtaken high. So 46000 books no berth, certified at 4 probes.',
+              'Hence the verdict lands in the gap between Indrayani 45905 and Jayant 46546. That gap is the insertion point, where a 46000 booking would sit had it existed.',
             ],
             answer: 'Absent — probes 8, 12, 10, 9 (4 probes); the insertion point lies between PNR 45905 and PNR 46546.',
             figures: [
@@ -842,7 +842,7 @@ export const blocks11c: Block[] = [
               'Take the two sorted manifests: sixty rows for the Diwali Special, twelve hundred for the Mela.',
               'So, the halving law prices each at the ceiling of its base-two logarithm. For sixty: $2^5 = 32 < 60 \\le 64 = 2^6$, so ⌈log₂ 60⌉ = 6 probes.',
               'Now, for twelve hundred: $2^{10} = 1024 < 1200 \\le 2048 = 2^{11}$, so ⌈log₂ 1200⌉ = 11 probes.',
-              'Check the linear prices for contrast: 60 and 1,200 — the crowd itself, one probe per row.',
+              'Check the linear prices for contrast: 60 and 1,200. The crowd itself — one probe per row.',
               'Hence the twenty-fold honesty: 1,200 ÷ 60 = 20 times the passengers for 11 − 6 = 5 more probes — the linear column multiplies by twenty, the halving column adds five.',
             ],
             answer: '⌈log₂ 60⌉ = 6 (32 < 60 ≤ 64); ⌈log₂ 1200⌉ = 11 (1024 < 1200 ≤ 2048); twenty times the passengers for five more probes.',
@@ -856,11 +856,11 @@ export const blocks11c: Block[] = [
           {
             q: 'A new clerk proposes to speed up by-name queries by running the halving walk on the name column of the printed roster. Refute the proposal with a concrete trace, and name the two honest repairs.',
             solution: [
-              'Take the proposal at its word: the ledger is treated as if names climbed with position, so mid verdicts would be licensed for the name column.',
+              'Take the proposal at its word. The ledger is treated as if names climbed with position. Then mid verdicts would be licensed for the name column.',
               'Now, run the trace for a target the roster actually holds: Pratik, by name. Probe 1 reads mid 8 — Harsh — and "Pratik" sorts after "Harsh", so the verdict says too small: keep positions 9 to 15.',
-              'So, the walk discards positions 1 to 8 unread — but Pratik sits at position 5, inside the discarded half.',
-              'Check the cause: the name column keeps no promise (Vaishali rides at position 1, Gauri at 7), so no verdict but "walk on" is certified — the sort-honesty of section 2.',
-              'Hence the proposal is unsound: it would certify a booked passenger absent. The honest repairs: pay for a name-sorted ledger once — a second organisation, spent on every name query — or route the query through the column that is already organised, the PNR.',
+              'So, the walk discards positions 1 to 8 unread. But Pratik sits at position 5, inside the discarded half.',
+              'Check the cause. The name column keeps no promise — Vaishali rides at position 1, Gauri at 7. So no verdict but "walk on" is certified. That is the sort-honesty of section 2.',
+              'Hence the proposal is unsound. It would certify a booked passenger absent. The honest repairs: pay for a name-sorted ledger once — a second organisation, spent on every name query. Or route the query through the column that is already organised, the PNR.',
             ],
             answer: 'Unsound — searching Pratik by name discards his own position 5 at the first probe; repair by sorting once on the name key, or by querying the sorted PNR column instead.',
           },
@@ -969,62 +969,62 @@ export const blocks12a: Block[] = [
   { kind: 'heading', text: 'The Window and the Coach' },
   {
     kind: 'para',
-    text: 'Stand at the reservation window of Ambavane station and look honestly at what you are allowed to do there. You may reserve a berth, cancel a booking, ask whether a PNR is on the roster, change a boarding station, and claim a refund — five requests, printed on the board above the counter, and that board is the whole of your relationship with the railway’s machinery. What you may never do is walk behind the window. Whether the clerk keeps the bookings in a paper register, a card cabinet, or a terminal linked to Pune is not written on the board, and the railway has no intention of putting it there. The window is a small published list of promises; the back office is none of your business.',
+    text: 'This lesson starts at a small window. Stand at the booking window of Ambavane station. Look at the board above the counter. It lists the five things you may ask for. Reserve a berth. Cancel a booking. Ask whether a PNR is on the **roster** — the official list of passengers. Change a boarding station. Claim a refund. That board is your whole relationship with the railway’s machinery. And what may you never do? You may never walk behind the window. Does the clerk keep the bookings in a paper register? A card cabinet? A terminal linked to Pune? The board does not say. The railway will not say. The window is a small published list of promises. The back office is none of your business. Hold that picture — it is the whole lesson in one scene.',
   },
   {
     kind: 'para',
-    text: 'Software learned this discipline early and never unlearned it. In Lesson 1.1 the guard searched the manifest of the 8:05 Ambavane service — the binary walk for the passenger Kiran, PNR 47187, read positions 8, 12, 10 and 11 and found the booking at the fourth probe — yet nothing in that walk told the guard how the fifteen passengers were stored. The guard asked; the manifest answered; the storage behind the answer stayed invisible. That invisibility was not an accident of the storytelling. It was a designed boundary, and this lesson names it, because every structure in this book — all nine on the map at the end of the lesson — is defined across exactly this boundary.',
+    text: 'Software learned this trick long ago, and never unlearned it. In Lesson 1.1 the guard searched the manifest of the 8:05 Ambavane service. The passenger was Kiran, PNR 47187. The binary walk read positions 8, 12, 10 and 11, and found the booking on the fourth probe. Now ask a tiny question. Did that walk tell the guard HOW the fifteen passengers were stored? No. It did not. The guard asked. The manifest answered. The storage behind the answer stayed invisible. That invisibility was not an accident of the storytelling. It was a designed boundary. This lesson names it — because every structure in this book, all nine on the map at the end, is defined across exactly this boundary.',
   },
   {
     kind: 'callout',
     tone: 'definition',
     title: 'Definition — the abstract data type',
-    text: 'An abstract data type (ADT) is a named set of operations, each with a precise plain-language promise, whose representation is deliberately hidden. The operations are the what — everything a client may rely on. The representation is the how — never promised, never published, and always free to be replaced.',
+    text: 'An abstract data type (ADT) is a named set of operations, each with a precise plain-language promise, whose representation is deliberately hidden. The operations are the what — everything a client may rely on. The representation is the how — never promised, never published, and always free to be replaced. In five-year-old words: think of the booking window. The board above the counter lists what you may ask. The back office does the work behind the asking. You never see the back office. The board is the what. The hidden office is the how. A **contract** is that board, written down and kept.',
   },
   {
     kind: 'para',
-    text: 'Each phrase of that definition carries weight. Named means the contract has an identity you can point to — the List, the Stack, the Queue — and each name is a different promise, not a different filing system. A set of operations means the contract speaks only in verbs: what you may ask, never how the answer is physically kept. And deliberately hidden is the crucial clause — the representation is not merely unknown to the client, it is withheld on purpose, because that withholding is what buys freedom on both sides of the window.',
+    text: 'Each phrase of that definition carries weight. Named means the contract has a name you can point at — the List, the Stack, the Queue. Each name is a different promise. It is not a different filing system. A set of operations means the contract speaks only in verbs. What may you ask? That is all it says. How is the answer physically kept? Not said. And deliberately hidden is the crucial clause. The representation is not merely unknown to the client. It is withheld ON PURPOSE. Why? Because that withholding buys freedom on both sides of the window.',
   },
   {
     kind: 'para',
-    text: 'The word abstract sometimes misleads beginners into thinking an ADT is a vague or unfinished description, and that reading is exactly backwards. Abstract here means representation-free, not fuzzy: every promise is stated exactly, but stated in the contract’s own vocabulary — positions, passengers, tops, fronts — never in the implementer’s vocabulary of cells, offsets and pointers. A promise such as “position i is handed over, unaltered” is as precise as any arithmetic. What is missing from a contract is not exactness; it is machinery, and the machinery is missing on purpose.',
+    text: 'The word abstract can trick you. Does it mean vague? Unfinished? Many beginners think so. That reading is exactly backwards. Here abstract means representation-free, not fuzzy. Every promise is stated exactly. But each promise speaks the contract’s own vocabulary — positions, passengers, tops, fronts. Never the implementer’s vocabulary of cells, offsets and pointers. Look at one promise: “position i is handed over, unaltered.” That is as precise as any sum in arithmetic. So what is missing from a contract? Not exactness. Machinery. And the machinery is missing on purpose.',
   },
   {
     kind: 'para',
-    text: 'Two roles now get permanent names. The client is whoever asks the contract’s verbs — the guard with the manifest, the clerk’s terminal program, the traveller at the tea stall. The implementation is one concrete way of keeping the contract — one door behind the plate. The client depends only on the published verbs, so the implementer may change the door at any time without a single client line changing; the implementer promises only the verbs, so the client may never reach past them. Software engineering usually publishes the verb list under the name API; we will use the plainer word contract — the List contract, the Stack contract, the Queue contract, each a plate hung above a door.',
+    text: 'Two roles now get permanent names. The **client** is whoever asks the contract’s verbs — the guard with the manifest, the clerk’s terminal program, the traveller at the tea stall. The **implementation** is one concrete way of keeping the contract — one door behind the plate. The client depends only on the published verbs. So the door can change at any time, and not one line of client code changes with it. The implementer promises only the verbs. So the client may never reach past them. Software engineering usually publishes the verb list under the name API. We will use the plainer word contract — the List contract, the Stack contract, the Queue contract. Each one is a plate hung above a door.',
   },
   {
     kind: 'para',
-    text: 'The railway has always lived this way, which is why its platform makes the idea easy to see. Ambavane’s paper register was replaced by a terminal linked to Pune, and no traveller relearned how to ask for a berth; the board above the window did not change a word. That is what a contract buys — the verbs survive the machinery. This book re-fights one battle at a time, namely which machinery at which price, but always behind a plate the client can read.',
+    text: 'The railway has always lived this way. That is why its platform shows the idea so plainly. Ambavane’s paper register was replaced by a terminal linked to Pune. Did any traveller relearn how to ask for a berth? No. The board above the window did not change a word. That is what a contract buys — the verbs survive the machinery. This book re-fights one battle at a time: which machinery, at which price. But the battle always stays behind a plate the client can read.',
   },
   {
     kind: 'terms',
     items: [
-      { term: 'abstract data type (ADT)', def: 'a named set of operations with a deliberately hidden representation — the what promised, the how never promised.' },
-      { term: 'operation', def: 'one verb of a contract, carrying a precise plain-language promise of its effect, such as access(i) or pop().' },
-      { term: 'representation', def: 'the machinery behind a contract — layout, bookkeeping, indices — which the client never sees and never depends on.' },
-      { term: 'client', def: 'the code, or the person, that asks only the contract’s verbs and relies on nothing behind them.' },
+      { term: 'abstract data type (ADT)', def: 'a named set of operations with a deliberately hidden representation — the board above the counter, never the back office. The what is promised; the how is not.' },
+      { term: 'operation', def: 'one verb of a contract, carrying a precise plain-language promise of its effect, such as access(i) or pop(). One ask, one promise.' },
+      { term: 'representation', def: 'the machinery behind a contract — layout, bookkeeping, indices. The client never sees it and never depends on it.' },
+      { term: 'client', def: 'the code, or the person, that asks only the contract’s verbs and relies on nothing behind them. The traveller at the window.' },
       { term: 'implementation', def: 'one concrete way of keeping a contract — one door behind the plate, replaceable at any time.' },
-      { term: 'contract', def: 'the published list of operations and their promises (engineering texts often say API); the only thing a client may depend on.' },
+      { term: 'contract', def: 'the published list of operations and their promises (engineering texts often say API). It is the only thing a client may depend on.' },
     ],
   },
   {
     kind: 'para',
-    text: 'Hiding buys freedom only when the promises are exact, so exactness is a law of the form, not a courtesy. If the plate said only “things can be added” and the two doors behind it interpreted “things” differently, a swap would quietly change behaviour and every client would break. Every verb therefore gets a promise a client can check: access(i) hands position i over; insert(i, x) seats x at position i and keeps the rest in order; isEmpty reports true exactly when nothing remains. In this book every contract is written to that standard, and every cost table later in the book assumes it.',
+    text: 'Hiding buys freedom only when the promises are exact. So exactness is a law of the form, not a courtesy. Suppose the plate said only “things can be added”. The two doors behind it might read “things” differently. Then a swap would quietly change behaviour, and every client would break. So every verb gets a promise a client can check. access(i) hands position i over. insert(i, x) seats x at position i and keeps the rest in order. isEmpty reports true exactly when nothing remains. Every contract in this book is written to that standard. Every cost table later in the book assumes it.',
   },
   {
     kind: 'callout',
     tone: 'historical',
     title: 'The name of the wall',
-    text: 'Building the wall between the what and the how hardened into a named discipline during the 1970s, when large programs first had to be split into independently written modules. The phrase that stuck is information hiding — the representation is hidden precisely so that the contract can stay published. Every modern mechanism you will meet, from classes to interfaces to modules, descends from that one idea. This book keeps the idea and stays agnostic about the mechanism: a contract is a plate above a door, whatever the language calls the door.',
+    text: 'Building the wall between the what and the how hardened into a named discipline during the 1970s. Large programs first had to be split into independently written modules. The phrase that stuck is **information hiding** — the representation is hidden precisely so that the contract can stay published. Every modern mechanism you will meet, from classes to interfaces to modules, descends from that one idea. This book keeps the idea and stays agnostic about the mechanism. A contract is a plate above a door, whatever the language calls the door.',
   },
   {
     kind: 'para',
-    text: 'Now read Lesson 1.1 again, because without announcing it, every walk there was already performing verbs of a contract. The binary walk’s probes at positions 8, 12, 10 and 11 were four calls of the verb access — position reads. The absent walk for PNR 46000, whose verdict landed in the gap between Indrayani’s 45905 and Jayant’s 46546, was a rehearsal of the verb insert — it named exactly where a new booking would take its position. The by-name walk that spent 9 probes on Indrayani was the verb search in action. And the headcount that made the worst case honest — 15 passengers across 8 stations — was the verb length.',
+    text: 'Now read Lesson 1.1 again. Without announcing it, every walk there was already performing verbs of a contract. The binary walk’s probes at positions 8, 12, 10 and 11 were four calls of the verb access — position reads. The absent walk for PNR 46000, whose verdict landed in the gap between Indrayani’s 45905 and Jayant’s 46546, was a rehearsal of the verb insert — it named exactly where a new booking would take its position. The by-name walk that spent 9 probes on Indrayani was the verb search in action. And the headcount that made the worst case honest — 15 passengers across 8 stations — was the verb length.',
   },
   {
     kind: 'table',
-    caption: 'Table 1. The five List verbs — the census Lesson 1.1 already trusted without naming it.',
+    caption: 'Table 1. The five List verbs — the census Lesson 1.1 already trusted, without naming it. Each row: the verb, its plain promise, and the walk in Lesson 1.1 that used it.',
     head: ['List verb', 'The promise in plain language', 'Where Lesson 1.1 performed it'],
     rows: [
       ['access(i)', 'position i is handed over, unaltered', 'the binary walk read positions 8, 12, 10, 11 on the way to Kiran'],
@@ -1036,36 +1036,36 @@ export const blocks12a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The manifest, in other words, already had a contract; Lesson 1.1 simply trusted it without naming it. Its name is the List — the positional contract — and its census is pinned for the whole book: five verbs, no more and no fewer — access(i), insert(i, x), delete(i), search(x) and length(). Five is a design decision, not a law of nature: the census carries exactly the verbs a manifest’s clients need and nothing about a layout. The same honesty will give the Stack four verbs and the Queue four verbs in the next section, and the three censuses together — 5 + 4 + 4 = 13 verbs — are the platform’s complete public surface.',
+    text: 'The manifest, in other words, already had a contract. Lesson 1.1 trusted it without naming it. Its name is the **List** — the positional contract — and its census is pinned for the whole book: five verbs, no more and no fewer. access(i), insert(i, x), delete(i), search(x) and length(). Why five? It is a design decision, not a law of nature. The census carries exactly the verbs a manifest’s clients need — and nothing at all about a layout. The same honesty will give the Stack four verbs and the Queue four verbs in the next section. Count them all together: 5 + 4 + 4 = 13 verbs. That is the platform’s complete public surface.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The two honest questions',
-    text: 'A client asks exactly one question — what may I ask? An implementer answers exactly one — how shall I keep it? A third question — what does each ask cost? — belongs to neither the plate nor the door: it belongs to the cost table, and Lesson 1.3 builds its vocabulary. This book’s whole method is to keep the three questions separate: the contract promises verbs, the implementation chooses machinery, and the cost table prices the pair.',
+    text: 'A client asks exactly one question: what may I ask? An implementer answers exactly one: how shall I keep it? A third question — what does each ask cost? — belongs to neither the plate nor the door. It belongs to the cost table, and Lesson 1.3 builds its vocabulary. This book’s whole method is to keep the three questions apart. The contract promises verbs. The implementation chooses machinery. The cost table prices the pair.',
   },
   {
     kind: 'para',
-    text: 'The List contract says nothing about how the fifteen travellers are kept, but an implementer must still choose, and two canonical futures stand ready. The array future keeps them as berths side by side in one long coach, so that a position is an address you can compute. The linked future keeps them as separate pages coupled by links, so that the order lives in the couplings rather than in any addresses. Both futures keep every one of the five verbs — and, as the figure shows, they do not keep them at the same price.',
+    text: 'The List contract says nothing about how the fifteen travellers are kept. But an implementer must still choose, and two canonical futures stand ready. The array future keeps them as berths side by side in one long coach. A position is an address you can compute. The linked future keeps them as separate pages coupled by links. The order lives in the couplings, not in any addresses. Both futures keep every one of the five verbs. And — as the figure shows — they do not keep them at the same price.',
   },
   {
     kind: 'figure',
-    caption: 'The contract plate: the List’s five promised verbs on one strip, and beneath it two implementation doors — the array future of side-by-side berths and the linked future of coupled pages, each door already carrying its price tags for access(i) and head insert. The plate itself carries no price at all.',
+    caption: 'The contract plate: the List’s five promised verbs on one strip, and beneath it two implementation doors — the array future of side-by-side berths and the linked future of coupled pages, each door already carrying its price tags for access(i) and head insert. The plate itself carries no price at all. Look for the shape: one plate, two doors, and prices that differ.',
     svg: ds12ContractPlateSvg(),
   },
   {
     kind: 'para',
-    text: 'Read the figure from the top down, the way a client reads a contract. The five blue chips are the whole of the what — no verb mentions berths or pages, and none may. The arrows drop from the plate to two doors, because the how is a free choice the plate never makes. On the doors the price tags already differ, and the two-prices preview is pinned for the rest of the book: the array future reads access(i) in $O(1)$ but pays $O(n)$ for a head insert, since every berth shifts; the linked future walks $O(n)$ couplings to reach position i but re-couples only two links, $O(1)$, to insert at the head. Notice what the plate itself promises about speed: nothing, at any price.',
+    text: 'Read the figure from the top down, the way a client reads a contract. The five blue chips are the whole of the what. No verb mentions berths or pages — and none may. The arrows drop from the plate to two doors, because the how is a free choice the plate never makes. On the doors the price tags already differ, and the two-prices preview is pinned for the rest of the book. The array future reads access(i) in $O(1)$ but pays $O(n)$ for a head insert, since every berth shifts. The linked future walks $O(n)$ couplings to reach position i but re-couples only two links, $O(1)$, to insert at the head. Now notice what the plate itself promises about speed: nothing, at any price.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'Mistaking the door for the plate',
-    text: 'The classic beginner error is to say “an array is a list”, or worse, “a list is an array”. The truth has a direction: an array is one door behind the List plate, and a linked list is another. The second error follows the first — believing that the contract promises speed. It does not: the verbs promise behaviour only, and any timing claim belongs to a cost table such as Lesson 1.3’s, never to the plate. Keep the vocabulary disciplined and the rest of the book stays honest.',
+    text: 'The classic beginner error is to say “an array is a list”, or worse, “a list is an array”. The truth has a direction. An array is ONE door behind the List plate. A linked list is ANOTHER door. The second error follows the first — believing that the contract promises speed. It does not. The verbs promise behaviour only. Any timing claim belongs to a cost table such as Lesson 1.3’s, never to the plate. Keep the vocabulary disciplined, and the rest of the book stays honest.',
   },
   {
     kind: 'para',
-    text: 'The lesson now walks the platform itself. First come the three contracts in service order — the buffet coach’s plate dispenser, the Ambavane tea-stall line, and the manifest — each with its census, its promises and a fully walked illustration. Then one of them, the List, goes through its two doors, and the chapter’s map is unrolled: nine structures, each a contract waiting to be priced.',
+    text: 'The lesson now walks the platform itself. First come the three contracts in service order — the buffet coach’s plate dispenser, the Ambavane tea-stall line, and the manifest. Each gets its census, its promises, and a fully walked illustration. Then one of them, the List, goes through its two doors. And the chapter’s map is unrolled: nine structures, each a contract waiting to be priced. Walk it slowly — every later chapter stands on this platform.',
   },
 ]
 
@@ -1153,61 +1153,61 @@ export const blocks12b: Block[] = [
   { kind: 'heading', text: 'Three Contracts on the Platform' },
   {
     kind: 'para',
-    text: 'Contracts are easiest to read on hardware you can touch, and the Amba Valley Railway conveniently runs three of them on every service. The buffet coach keeps its thalis in a spring-loaded dispenser; the platform tea stall keeps its travellers in a line; the guard keeps the day’s passengers in a manifest. Each is a contract in the wild — a fixed list of verbs, and a representation nobody at the counter ever sees. This section walks all three, in the order a traveller meets them, and the walk total is pinned: 5 verbs for the List, 4 for the Stack, 4 for the Queue — 13 verbs on the whole platform.',
+    text: 'Contracts are easiest to read on hardware you can touch, and the Amba Valley Railway conveniently runs three of them on every service. The buffet coach keeps its thalis in a spring-loaded dispenser. The platform tea stall keeps its travellers in a line. The guard keeps the day’s passengers in a manifest. Each is a contract in the wild — a fixed list of verbs, and a representation nobody at the counter ever sees. This section walks all three, in the order a traveller meets them. The walk total is pinned: 5 verbs for the List, 4 for the Stack, 4 for the Queue — 13 verbs on the whole platform.',
   },
   { kind: 'heading', text: 'The stack — the buffet coach’s plate dispenser' },
   {
     kind: 'para',
-    text: 'The buffet coach of the 8:05 service carries a steel dispenser, loaded before departure with steel thalis. The attendant presses a fresh thali onto the top and the spring below takes the weight; the counter flips the whole column up so that exactly one plate — the top one — is ever within reach. Passengers never see the bottom of the column, and never need to. When a passenger is served, the attendant takes the top thali, and the spring raises the next one into reach. That is the entire machine, and it is already a contract.',
+    text: 'The buffet coach of the 8:05 service carries a steel dispenser, loaded before departure with steel thalis. Watch it work. The attendant presses a fresh thali onto the top. The spring below takes the weight. The counter flips the whole column up, so exactly one plate — the top one — is ever within reach. Passengers never see the bottom of the column, and never need to. When a passenger is served, the attendant takes the top thali, and the spring raises the next one into reach. That is the entire machine. And it is already a contract.',
   },
   {
     kind: 'para',
-    text: 'The census is pinned at four verbs — push(x), pop(), peek() and isEmpty() — and each promise is worth stating in full. push(x) makes x the new top; nothing deeper is disturbed. pop() removes the top and hands it back — the only verb that serves. peek() reads the top without removing it, the honest way to ask “who is next?”, and isEmpty() reports true exactly when no thali remains. Notice what the census does not contain: no verb reaches the middle, no verb reads the bottom, and no verb mentions a spring, a column or a shelf.',
+    text: 'The census is pinned at four verbs — push(x), pop(), peek() and isEmpty() — and each promise is worth stating in full. push(x) makes x the new top. Nothing deeper is disturbed. pop() removes the top and hands it back — the only verb that serves. peek() reads the top without removing it. It is the honest way to ask “who is next?”. And isEmpty() reports true exactly when no thali remains. Now notice what the census does NOT contain. No verb reaches the middle. No verb reads the bottom. No verb mentions a spring, a column or a shelf.',
   },
   {
     kind: 'example',
     title: 'Illustration 1. Walk the plate dispenser',
     steps: [
-      'Take the dispenser empty before the 8:05 service — isEmpty reports true, and no thali is reachable.',
-      'So, the attendant pushes thali-1, then thali-2, then thali-3, then thali-4: each push lands on the top, so the column reads thali-1 at the bottom and thali-4 on the top.',
-      'Now, pop four times in a row: the first pop hands thali-4, the second thali-3, the third thali-2, and the last thali-1.',
+      'Take the dispenser empty before the 8:05 service. isEmpty reports true, and no thali is reachable.',
+      'So, the attendant pushes thali-1, then thali-2, then thali-3, then thali-4. Each push lands on the top. The column reads thali-1 at the bottom and thali-4 on the top.',
+      'Now, pop four times in a row. The first pop hands thali-4. The second thali-3. The third thali-2. The last thali-1.',
       'Check the order pushed against the order served: pushed 1, 2, 3, 4 — served 4, 3, 2, 1. The served order is exactly the pushed order reversed.',
-      'Hence the dispenser is last-in, first-out: the last thali in is the first thali out, and after the fourth pop isEmpty reports true again.',
+      'Hence the dispenser is last-in, first-out: the last thali in is the first thali out. After the fourth pop, isEmpty reports true again.',
     ],
     answer: 'The pop order is thali-4, thali-3, thali-2, thali-1 — the last-in plate serves first.',
   },
   {
     kind: 'para',
-    text: 'The walked illustration earns the contract its name: last-in, first-out — LIFO. The order pushed was thali-1, thali-2, thali-3, thali-4; the order served was thali-4, thali-3, thali-2, thali-1; the served order is exactly the pushed order reversed. This reversal is not a quirk of our four thalis — it is the contract: a stack hands back any sequence in reverse, because only the top is ever reachable. The name LIFO is therefore a promise about behaviour, not a description of machinery. An implementer may keep the dispenser with berths, with coupled pages, or with a spring and a column of steel — chapter 4 prices those doors — but every door must serve the last-in thali first.',
+    text: 'The walked illustration earns the contract its name: last-in, first-out — **LIFO**. Say the two orders aloud. The order pushed was thali-1, thali-2, thali-3, thali-4. The order served was thali-4, thali-3, thali-2, thali-1. The served order is exactly the pushed order reversed. Is that a quirk of our four thalis? No — it is the contract. A stack hands back any sequence in reverse, because only the top is ever reachable. The name LIFO is a promise about behaviour, not a description of machinery. An implementer may keep the dispenser with berths, with coupled pages, or with a spring and a column of steel — chapter 4 prices those doors. But every door must serve the last-in thali first.',
   },
   {
     kind: 'para',
-    text: 'It is worth pausing on how little the four verbs reveal. Nothing in push, pop, peek or isEmpty says how many thalis fit, where they sit while stacked, or what happens inside the spring. A client cannot even ask for the third thali from the top — the contract has no such verb, and refusing to promise it is a design decision, not an omission. The hiding is doing real work here: because the client sees only the top, the implementer is free to re-organise everything below it at any time.',
+    text: 'Pause on how little the four verbs reveal. Nothing in push, pop, peek or isEmpty says how many thalis fit. Nothing says where they sit while stacked. Nothing says what happens inside the spring. Can a client ask for the third thali from the top? No. The contract has no such verb. Refusing to promise it is a design decision, not an omission. The hiding is doing real work here. Because the client sees only the top, the implementer is free to re-organise everything below it at any time.',
   },
   { kind: 'heading', text: 'The queue — the Ambavane tea-stall line' },
   {
     kind: 'para',
-    text: 'At 8:05 the train reaches Ambavane, and four travellers walk straight to the tea-stall window at the head of the platform. A line forms by itself, the way lines do, and the window serves it from the front. New arrivals join at the back; the served traveller leaves from the front; nobody questions the arrangement, because the arrangement is the fairness itself. The line, like the dispenser, is a contract that everyone on the platform can state without ever seeing a ledger.',
+    text: 'At 8:05 the train reaches Ambavane, and four travellers walk straight to the tea-stall window at the head of the platform. A line forms by itself, the way lines do. The window serves it from the front. New arrivals join at the back. The served traveller leaves from the front. Nobody questions the arrangement, because the arrangement IS the fairness. The line, like the dispenser, is a contract everyone on the platform can state — without ever seeing a ledger.',
   },
   {
     kind: 'para',
-    text: 'The census is pinned at four verbs again — enqueue(x), dequeue(), front() and isEmpty() — with promises stated in the line’s own vocabulary. enqueue(x) puts x at the back of the line. dequeue() serves the traveller at the front and removes them from the line. front() reads who stands at the front without serving anyone — the window’s “next, please” — and isEmpty() reports true exactly when nobody waits.',
+    text: 'The census is pinned at four verbs again — enqueue(x), dequeue(), front() and isEmpty() — with promises stated in the line’s own vocabulary. enqueue(x) puts x at the back of the line. dequeue() serves the traveller at the front and removes them from the line. front() reads who stands at the front without serving anyone — the window’s “next, please”. And isEmpty() reports true exactly when nobody waits. Four verbs, four promises, and not one word about how the line is kept.',
   },
   {
     kind: 'example',
     title: 'Illustration 2. Walk the tea-stall line',
     steps: [
-      'Take the window empty when the 8:05 pulls in — isEmpty reports true, and nobody is in line.',
-      'So, the travellers enqueue in arrival order: Anaya first, then Bhaskar, then Chinmay, then Divya — the line reads Anaya · Bhaskar · Chinmay · Divya, with Anaya standing at the front.',
-      'Now, the window opens and dequeue serves the front: Anaya is served, because the first traveller in is the first traveller out.',
-      'Check the line that remains: Bhaskar · Chinmay · Divya — so front now reads Bhaskar, the length is 3, and isEmpty reports false.',
-      'Hence the line is first-in, first-out: arrival order and service order are the same order, and the pinned witness after one dequeue is front reads Bhaskar with length 3.',
+      'Take the window empty when the 8:05 pulls in. isEmpty reports true, and nobody is in line.',
+      'So, the travellers enqueue in arrival order: Anaya first, then Bhaskar, then Chinmay, then Divya. The line reads Anaya · Bhaskar · Chinmay · Divya, with Anaya at the front.',
+      'Now, the window opens and dequeue serves the front: Anaya is served. The first traveller in is the first traveller out.',
+      'Check the line that remains: Bhaskar · Chinmay · Divya. So front now reads Bhaskar, the length is 3, and isEmpty reports false.',
+      'Hence the line is first-in, first-out: arrival order and service order are the same order. The pinned witness after one dequeue: front reads Bhaskar, length 3.',
     ],
     answer: 'Anaya is served first; the line then reads Bhaskar · Chinmay · Divya — front reads Bhaskar, length 3.',
   },
   {
     kind: 'table',
-    caption: 'Table 2. The tea-stall ledger — every operation named, the line after each step, and what the window reports.',
+    caption: 'Table 2. The tea-stall ledger — every operation named, the line after each step, and what the window reports. Read it top to bottom: it is the whole walk, written down.',
     head: ['Step', 'Operation', 'The line after', 'What the window reports'],
     rows: [
       ['1', 'enqueue(Anaya)', 'Anaya', 'length 1'],
@@ -1220,54 +1220,54 @@ export const blocks12b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The walked illustration names this contract too: first-in, first-out — FIFO. The four travellers enqueued in arrival order — Anaya, then Bhaskar, then Chinmay, then Divya — and the first service went to Anaya, the first arrival; the line that remains reads Bhaskar · Chinmay · Divya, so front reports Bhaskar and the length stands at 3. Under FIFO, service order equals arrival order, always, for every future door that keeps the contract. That is why the line is the fair container: no later arrival can be served before an earlier one, and the longest anyone waits is bounded by the whole line ahead of them. Fairness is a behavioural promise — nothing about it names a machine.',
+    text: 'The walked illustration names this contract too: first-in, first-out — **FIFO**. The four travellers enqueued in arrival order — Anaya, then Bhaskar, then Chinmay, then Divya. The first service went to Anaya, the first arrival. The line that remains reads Bhaskar · Chinmay · Divya, so front reports Bhaskar and the length stands at 3. Under FIFO, service order equals arrival order — always, for every future door that keeps the contract. That is why the line is the fair container. No later arrival can be served before an earlier one. And the longest anyone waits is bounded by the whole line ahead of them. Fairness is a behavioural promise. Nothing about it names a machine.',
   },
   {
     kind: 'para',
-    text: 'As with the stack, the four verbs keep the machinery invisible. Nothing in the census says whether the line is recorded in a circle of berths that wraps around, or in a chain of coupled pages, or on paper tickets clipped together. Chapter 4 will price both doors for this contract and find the prices equal — but that is a cost-table fact, not a contract fact. The contract itself promises only the line, the front, the back and the emptiness test.',
+    text: 'As with the stack, the four verbs keep the machinery invisible. Nothing in the census says whether the line is recorded in a circle of berths that wraps around, or in a chain of coupled pages, or on paper tickets clipped together. Chapter 4 will price both doors for this contract and find the prices equal. But that is a cost-table fact, not a contract fact. The contract itself promises only the line, the front, the back and the emptiness test.',
   },
   {
     kind: 'terms',
     items: [
-      { term: 'stack', def: 'the LIFO service contract — push(x), pop(), peek(), isEmpty() — in which only the top is reachable.' },
-      { term: 'LIFO', def: 'last-in, first-out — the served order is the arrival order reversed; the stack’s behavioural promise.' },
-      { term: 'queue', def: 'the FIFO service contract — enqueue(x), dequeue(), front(), isEmpty() — in which the back joins and the front is served.' },
-      { term: 'FIFO', def: 'first-in, first-out — service order equals arrival order; the queue’s behavioural promise.' },
+      { term: 'stack', def: 'the LIFO service contract — push(x), pop(), peek(), isEmpty(). Only the top is reachable, like the thali dispenser.' },
+      { term: 'LIFO', def: 'last-in, first-out — the served order is the arrival order reversed. The stack’s behavioural promise.' },
+      { term: 'queue', def: 'the FIFO service contract — enqueue(x), dequeue(), front(), isEmpty(). The back joins; the front is served, like the tea-stall line.' },
+      { term: 'FIFO', def: 'first-in, first-out — service order equals arrival order. The queue’s behavioural promise.' },
       { term: 'peek', def: 'the stack verb that reads the top without removing it — the honest way to ask who is next.' },
       { term: 'front', def: 'the queue verb that reads the head of the line without serving; after Anaya is served it reads Bhaskar.' },
     ],
   },
   {
     kind: 'figure',
-    caption: 'The two service contracts side by side. Left: the buffet dispenser — one opening, the top, where push lands and pop serves, with the served order t4 · t3 · t2 · t1 beneath. Right: the Ambavane tea-stall line — a through-line where enqueue joins the back and dequeue serves the front; after Anaya is served, front reads Bhaskar and the length is 3.',
+    caption: 'The two service contracts side by side. Left: the buffet dispenser — one opening, the top, where push lands and pop serves, with the served order t4 · t3 · t2 · t1 beneath. Right: the Ambavane tea-stall line — a through-line where enqueue joins the back and dequeue serves the front; after Anaya is served, front reads Bhaskar and the length is 3. One gate reverses. Two gates preserve.',
     svg: ds12StackQueueSvg(),
   },
   {
     kind: 'para',
-    text: 'Read the two panels as one lesson in shape. The dispenser has a single opening — the top — and both moving verbs, push and pop, use that same opening, which is why the order reverses. The tea-stall line is a through-route with two openings — enqueue enters at the back, dequeue leaves from the front — and the two openings are why the order is preserved. The served-order chips under the dispenser (t4, t3, t2, t1) and the remaining line under the window (Bhaskar · Chinmay · Divya, length 3) are the two pinned walks, drawn where they belong. One gate reverses; two gates preserve — that single geometric difference is the whole behavioural distance between LIFO and FIFO.',
+    text: 'Read the two panels as one lesson in shape. The dispenser has a single opening — the top. Both moving verbs, push and pop, use that same opening. That is why the order reverses. The tea-stall line is a through-route with two openings — enqueue enters at the back, dequeue leaves from the front. The two openings are why the order is preserved. The served-order chips under the dispenser (t4, t3, t2, t1) and the remaining line under the window (Bhaskar · Chinmay · Divya, length 3) are the two pinned walks, drawn where they belong. One gate reverses. Two gates preserve. That single geometric difference is the whole behavioural distance between LIFO and FIFO.',
   },
   { kind: 'heading', text: 'The list — the manifest’s five verbs' },
   {
     kind: 'para',
-    text: 'The third contract on the platform is the largest, and the guard carries it: the manifest. Its census is the five verbs of Table 1 — access(i), insert(i, x), delete(i), search(x) and length() — the positional contract, promising operations over any position, not just an end. Where the stack exposes one place (the top) and the queue two (the front and the back), the List exposes all fifteen positions of the roster equally. That generosity is exactly why it is the hardest contract to keep cheaply, and why it alone gets the two-doors treatment in the next section.',
+    text: 'The third contract on the platform is the largest, and the guard carries it: the manifest. Its census is the five verbs of Table 1 — access(i), insert(i, x), delete(i), search(x) and length(). It is the positional contract: it promises operations over ANY position, not just an end. The stack exposes one place — the top. The queue exposes two — the front and the back. The List exposes all fifteen positions of the roster equally. That generosity is exactly why it is the hardest contract to keep cheaply. And it is why the List alone gets the two-doors treatment in the next section.',
   },
   {
     kind: 'para',
-    text: 'In the guard’s working day the five verbs are unglamorous and constant. access(9) is the berth read that settles a boarding dispute; length() is the headcount — 15 on the 8:05 roster — that decides whether anyone is left to find; search(x) is the Lesson 1.1 walk, linear or binary depending on the ledger’s organisation. insert(i, x) is the re-marshalling that the absent walk rehearsed, seating a new booking into the gap it found between Indrayani’s 45905 and Jayant’s 46546. delete(i) is the cancellation — the one verb Lesson 1.1 never performed in public. All five were present all along; the contract was merely unnamed.',
+    text: 'In the guard’s working day the five verbs are unglamorous and constant. access(9) is the berth read that settles a boarding dispute. length() is the headcount — 15 on the 8:05 roster — that decides whether anyone is left to find. search(x) is the Lesson 1.1 walk, linear or binary depending on the ledger’s organisation. insert(i, x) is the re-marshalling that the absent walk rehearsed, seating a new booking into the gap it found between Indrayani’s 45905 and Jayant’s 46546. delete(i) is the cancellation — the one verb Lesson 1.1 never performed in public. All five were present all along. The contract was merely unnamed.',
   },
   {
     kind: 'para',
-    text: 'There is a deep pattern in the three censuses, and it deserves a sentence of awe. The Stack and the Queue are what a List becomes when the contract deliberately shrinks: instead of five verbs over any position, four verbs over the ends only — the top for the stack, the front and the back for the queue. Shrinking the promise does not make a contract poorer; it makes it easier to keep, and cheaper in more ways. The next callout states the law, and the rest of the book keeps confirming it.',
+    text: 'There is a deep pattern in the three censuses, and it deserves a moment of wonder. The Stack and the Queue are what a List becomes when the contract deliberately shrinks. Instead of five verbs over any position, four verbs over the ends only — the top for the stack, the front and the back for the queue. Does shrinking the promise make a contract poorer? No. It makes it easier to keep, and cheaper in more ways. The next callout states the law. The rest of the book keeps confirming it.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The smaller the contract, the more ways to keep it',
-    text: 'A contract that promises only its top can be kept by berths, by pages, or by a spring-loaded column — everything below the top is the implementer’s free country, and chapter 4 will price those doors side by side. The List’s five verbs, promising every position, constrain the machinery far more: the two futures split the bill, and the split is the whole subject of the next section. Small promise, many doors; big promise, few doors — that trade is the first law of structure design.',
+    text: 'A contract that promises only its top can be kept by berths, by pages, or by a spring-loaded column. Everything below the top is the implementer’s free country — chapter 4 will price those doors side by side. The List’s five verbs, promising every position, constrain the machinery far more: the two futures split the bill, and the split is the whole subject of the next section. Small promise, many doors. Big promise, few doors. That trade is the first law of structure design.',
   },
   {
     kind: 'para',
-    text: 'One contract, then, remains to be opened: the List. Its plate hangs above two canonical doors, and the price tags on those doors are not the same — which is not a scandal but the entire engineering discipline of this book. The next section prices the two futures honestly, and the section after that unrolls the map of nine structures that the whole book will price, one chapter at a time.',
+    text: 'One contract, then, remains to be opened: the List. Its plate hangs above two canonical doors. And the price tags on those doors are not the same — which is not a scandal but the entire engineering discipline of this book. The next section prices the two futures honestly. The section after that unrolls the map of nine structures that the whole book will price, one chapter at a time.',
   },
 ]
 
@@ -1357,19 +1357,19 @@ export const blocks12c: Block[] = [
   { kind: 'heading', text: 'The Contract Is Not the Implementation' },
   {
     kind: 'para',
-    text: 'Sooner or later the door has to open. A contract that never mentioned storage would be useless if no one ever had to choose storage — but someone always does: the implementer wakes up on the morning the manifest is first built and must pick a way to keep the five verbs. The List contract itself is silent on the choice, and that silence is deliberate, because the choice is free to be reversed later. What breaks the silence is not the contract but the price tag, and this section reads both price tags honestly.',
+    text: 'Sooner or later the door has to open. A contract that never mentioned storage would be useless if no one ever had to choose storage. But someone always does. The implementer wakes up on the morning the manifest is first built and must pick a way to keep the five verbs. The List contract itself is silent on the choice. That silence is deliberate — the choice must stay free to be reversed later. What breaks the silence is not the contract but the price tag. This section reads both price tags honestly.',
   },
   {
     kind: 'para',
-    text: 'The array future keeps the roster as one long coach with the berths side by side. Its gift is arithmetic: berth i of a coach sits at offset base + i, so access(i) is one address sum — the position is computed, not searched, and that is the $O(1)$ read of the two-prices preview. Its bill is moving day: a head insert must make berth 1 free, so every existing berth slides one slot to the right. On the 15-passenger roster that is 15 shifts for the single verb insert(1, x) — $O(n)$ work, since in the worst case every one of the n berths moves. Cheap reads, expensive front-door edits: that is the array future’s honest character.',
+    text: 'The array future keeps the roster as one long coach with the berths side by side. Its gift is arithmetic. Berth i of a coach sits at offset base + i. So access(i) is one address sum — the position is computed, not searched. That is the $O(1)$ read of the two-prices preview. Its bill is moving day. A head insert must make berth 1 free, so every existing berth slides one slot to the right. On the 15-passenger roster that is 15 shifts for the single verb insert(1, x) — $O(n)$ work, since in the worst case every one of the n berths moves. Cheap reads, expensive front-door edits. That is the array future’s honest character.',
   },
   {
     kind: 'para',
-    text: 'The linked future keeps the roster as separate pages coupled by links, with a single head pointer marking position 1. Its bill is the walk: the only way to reach position i is to follow couplings from the head, one hop per page, so access(9) — the berth that holds Indrayani — is a walk of 9 couplings, $O(n)$ in general. Its gift is surgery: a head insert builds one new head page and re-couples two links, and the 15 existing pages never move at all — $O(1)$, pinned in the preview. Expensive reads, cheap front-door edits: the exact mirror of the array future. Notice that both futures are honest keepers of all five verbs; neither breaks the contract, they only bill it differently.',
+    text: 'The linked future keeps the roster as separate pages coupled by links, with a single head pointer marking position 1. Its bill is the walk. The only way to reach position i is to follow couplings from the head, one hop per page. So access(9) — the berth that holds Indrayani — is a walk of 9 couplings, $O(n)$ in general. Its gift is surgery. A head insert builds one new head page and re-couples two links, and the 15 existing pages never move at all — $O(1)$, pinned in the preview. Expensive reads, cheap front-door edits. The exact mirror of the array future. And notice: both futures are honest keepers of all five verbs. Neither breaks the contract. They only bill it differently.',
   },
   {
     kind: 'table',
-    caption: 'Table 3. The two-prices preview — the same List verbs under two futures. Neither door wins both rows; the operation mix, not the slogan, picks the door.',
+    caption: 'Table 3. The two-prices preview — the same List verbs under two futures. Neither door wins both rows. The operation mix, not the slogan, picks the door.',
     head: ['List verb', 'Array future — berths side by side', 'Linked future — pages coupled by links'],
     rows: [
       ['access(i)', '$O(1)$ — berth i computed at base + i', '$O(n)$ — walk i couplings from the head'],
@@ -1378,17 +1378,17 @@ export const blocks12c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Read the table the way an engineer reads it, row by row, with the client’s workload in hand. The same verb sits in both columns with two different price tags, and nothing in the contract arbitrates between them — the contract cannot, because it never mentions machinery. This is the pinned witness that one contract has two implementations and therefore two price tags: the honest cost table is the difference an engineer buys. When someone says “the List is fast”, the sentence is not even wrong — a List verb is fast or slow only once a door has been chosen.',
+    text: 'Read the table the way an engineer reads it: row by row, with the client’s workload in hand. The same verb sits in both columns with two different price tags. Nothing in the contract arbitrates between them — the contract cannot, because it never mentions machinery. This is the pinned witness that one contract can have two implementations, and therefore two price tags. The honest cost table is the difference an engineer buys. When someone says “the List is fast”, the sentence is not even wrong. A List verb is fast or slow only once a door has been chosen.',
   },
   {
     kind: 'example',
     title: 'Illustration 3. Price one head insert on the 15-passenger roster',
     steps: [
-      'Take the 15-passenger roster of the 8:05 service — the manifest holds 15 travellers in positions 1 through 15.',
-      'So, under the array future a head insert must free berth 1 first: all 15 berths slide one slot, which is 15 shifts for the single verb insert(1, x).',
-      'Now, under the linked future the same verb builds one new head page and re-couples two links — the 15 existing pages never move.',
-      'Check the read side too: reaching position 9, where Indrayani sits, is one address sum at base + 9 in the array future, but a walk of 9 couplings in the linked future.',
-      'Hence neither door wins both rows — the array door buys the read and pays the insert, the linked door buys the insert and pays the read, and the choice belongs to the operation mix, never to the slogan.',
+      'Take the 15-passenger roster of the 8:05 service. The manifest holds 15 travellers in positions 1 through 15.',
+      'So, under the array future a head insert must free berth 1 first. All 15 berths slide one slot. That is 15 shifts for the single verb insert(1, x).',
+      'Now, under the linked future the same verb builds one new head page and re-couples two links. The 15 existing pages never move.',
+      'Check the read side too. Reaching position 9, where Indrayani sits, is one address sum at base + 9 in the array future. In the linked future it is a walk of 9 couplings.',
+      'Hence neither door wins both rows. The array door buys the read and pays the insert. The linked door buys the insert and pays the read. The choice belongs to the operation mix, never to the slogan.',
     ],
     answer: 'Array future: 15 shifts for the head insert, base + 9 for the read. Linked future: 2 links re-coupled for the insert, 9 couplings walked for the read.',
   },
@@ -1396,26 +1396,26 @@ export const blocks12c: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'The book’s spine — every chapter prices one honest table',
-    text: 'This book’s standing promise can now be stated in full: every later chapter takes one contract, opens its doors, and prints the cost of each verb on each door in one table — chapter 2 for arrays, chapter 3 for linked lists, chapter 4 for stacks and queues, and onward through the nine structures. The pricing vocabulary itself — $O(1)$, $O(\\log n)$, $O(n)$, $O(n \\log n)$, $O(n^2)$ — is borrowed briefly from the Algorithms book, which owns the analysis craft: recurrences, the master method, lower bounds. The boundary is named and kept — complexity is borrowed, the structures and their tables are ours.',
+    text: 'This book’s standing promise can now be stated in full. Every later chapter takes one contract, opens its doors, and prints the cost of each verb on each door in one table. Chapter 2 for arrays. Chapter 3 for linked lists. Chapter 4 for stacks and queues. And onward through the nine structures. The pricing vocabulary itself — $O(1)$, $O(\\log n)$, $O(n)$, $O(n \\log n)$, $O(n^2)$ — is borrowed briefly from the Algorithms book, which owns the analysis craft: recurrences, the master method, lower bounds. The boundary is named and kept. Complexity is borrowed. The structures and their tables are ours.',
   },
   {
     kind: 'para',
-    text: 'The doorstep deserves its own sentence, because the whole book stands on it. Chapter 2 crosses into the array future and derives the berth arithmetic from first principles; chapter 3 crosses into the linked future and learns to re-couple links without breaking the chain; chapter 4 returns to the platform and prices the dispenser and the tea stall on both futures. Every chapter after that opens one more row of the structure census, priced on the same honest grid.',
+    text: 'The doorstep deserves its own sentence, because the whole book stands on it. Chapter 2 crosses into the array future and derives the berth arithmetic from first principles. Chapter 3 crosses into the linked future and learns to re-couple links without breaking the chain. Chapter 4 returns to the platform and prices the dispenser and the tea stall on both futures. Every chapter after that opens one more row of the structure census, priced on the same honest grid.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The empty question — “which structure is better?”',
-    text: 'Asked without an operation mix, the question has no answer, and examiners know it. The array future is not “better” — it wins the read and loses the head insert, while the linked future does the reverse. The honest form of the question is always: which verbs, how often, and where — then the cost table, not taste, decides. Every structure choice in this book is argued exactly that way.',
+    text: 'Asked without an operation mix, the question has no answer — and examiners know it. The array future is not “better”. It wins the read and loses the head insert. The linked future does the reverse. The honest form of the question is always: which verbs, how often, and where? Then the cost table decides, not taste. Every structure choice in this book is argued exactly that way.',
   },
   { kind: 'heading', text: 'The Structure Census — the Book’s Map' },
   {
     kind: 'para',
-    text: 'With the contract idea in hand, the whole book can now be announced in one breath. Nine structures lie ahead, and each is best introduced the way this lesson introduced the List: by its contract, in one line, before any machinery is discussed. The array is indexing, the linked list is coupling, the stack is LIFO, the queue is FIFO — four of the nine are already on the platform you know. The table below is the map, and each row is a chapter that prices it.',
+    text: 'With the contract idea in hand, the whole book can be announced in one breath. Nine structures lie ahead. Each is best introduced the way this lesson introduced the List: by its contract, in one line, before any machinery is discussed. The array is indexing. The linked list is coupling. The stack is LIFO. The queue is FIFO. Four of the nine are already on the platform you know. The table below is the map, and each row is a chapter that prices it.',
   },
   {
     kind: 'table',
-    caption: 'Table 4. The structure census — nine structures, each named by its contract in one line, each priced in its chapter.',
+    caption: 'Table 4. The structure census — nine structures, each named by its contract in one line, each priced in its chapter. This table is the map of the whole book.',
     head: ['Structure', 'Its contract in one line', 'Priced in'],
     rows: [
       ['array', 'indexing — position i is computed, not searched', 'chapter 2'],
@@ -1431,34 +1431,34 @@ export const blocks12c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Three honest boundaries keep the census truthful. The balanced search trees with guaranteed logarithmic prices — the red-black trees — are algorithmic machinery, and they live in the Algorithms book; chapter 5 grows the plain search trees and cross-references there rather than duplicating them. The disk-scale cousins, the B+ trees, grow in Database Management Systems, cross-referenced where chapter 5 asks which search trees must survive a crash. Graph theory and set theory as mathematics belong to the Mathematics shelf’s Discrete Mathematics, cross-referenced at chapter 8 rather than re-taught. Each boundary is a courtesy to the neighbouring shelf, not a hole in this book — the contracts are priced here, the theory that rides them is visited by name.',
+    text: 'Three honest boundaries keep the census truthful. The balanced search trees with guaranteed logarithmic prices — the red-black trees — are algorithmic machinery. They live in the Algorithms book. Chapter 5 grows the plain search trees and cross-references there, rather than duplicating them. The disk-scale cousins, the B+ trees, grow in Database Management Systems, cross-referenced where chapter 5 asks which search trees must survive a crash. Graph theory and set theory as mathematics belong to the Mathematics shelf’s Discrete Mathematics, cross-referenced at chapter 8 rather than re-taught. Each boundary is a courtesy to the neighbouring shelf, not a hole in this book. The contracts are priced here. The theory that rides them is visited by name.',
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The GATE S4 lens — the roster this chapter opens',
-    text: 'The GATE CSE Section 4 syllabus line “Programming and Data Structures” names its roster explicitly: arrays, stacks, queues, linked lists, trees, BSTs and heaps — seven families. Chapters 2 through 6 of this book open exactly that roster, family for family: arrays in chapter 2, linked lists in chapter 3, stacks and queues in chapter 4, trees and BSTs in chapter 5, heaps in chapter 6. The BST is the tree’s searching door — the ordered search contract grown on hierarchy — and chapter 5 prices it with its cousins. This chapter’s census is the map of the exam’s territory; the later chapters are the territory itself.',
+    text: 'The GATE CSE Section 4 syllabus line “Programming and Data Structures” names its roster explicitly: arrays, stacks, queues, linked lists, trees, BSTs and heaps — seven families. Chapters 2 through 6 of this book open exactly that roster, family for family. Arrays in chapter 2. Linked lists in chapter 3. Stacks and queues in chapter 4. Trees and BSTs in chapter 5. Heaps in chapter 6. The BST is the tree’s searching door — the ordered search contract grown on hierarchy — and chapter 5 prices it with its cousins. This chapter’s census is the map of the exam’s territory. The later chapters are the territory itself.',
   },
   {
     kind: 'para',
-    text: 'What the census buys is orientation, and orientation is worth real marks. When a question names a structure — “a priority queue is implemented as…” — you already know the contract (priority: the most urgent key serves first) before any implementation is named, and you know which chapter priced the doors. Read the table once more before moving on; the rest of the book is those nine rows, opened one at a time.',
+    text: 'What does the census buy you? Orientation — and orientation is worth real marks. When a question names a structure — “a priority queue is implemented as…” — you already know the contract (priority: the most urgent key serves first) before any implementation is named. And you know which chapter priced the doors. Read the table once more before moving on. The rest of the book is those nine rows, opened one at a time.',
   },
   { kind: 'heading', text: 'Why Contracts Travel' },
   {
     kind: 'para',
-    text: 'Close the lesson where the railway does: overnight. The array future is retired and the linked future is installed behind the List plate, and by morning the guard’s code — manifest.access(9) — has not changed by one character, because it names only a verb and a position. The answer has not changed either: position 9 still holds Indrayani, since the roster did not change, only its storage. What moved is the price — a read that cost one address sum at base + 9 now costs a walk of 9 couplings, so $O(1)$ became $O(n)$ for that verb on that day. The contract travelled intact across the swap; only the bill moved.',
+    text: 'Close the lesson where the railway does: overnight. The array future is retired. The linked future is installed behind the List plate. By morning, the guard’s code — manifest.access(9) — has not changed by one character, because it names only a verb and a position. The answer has not changed either: position 9 still holds Indrayani. The roster did not change, only its storage. What moved is the price. A read that cost one address sum at base + 9 now costs a walk of 9 couplings. So $O(1)$ became $O(n)$ for that verb on that day. The contract travelled intact across the swap. Only the bill moved.',
   },
   {
     kind: 'para',
-    text: 'The same discipline runs the whole platform. The tea-stall counter is never rebuilt when the coach behind it is re-coupled; the board above the window is the contract, and the travellers in line never learn the ledger’s format. Client code written against verbs survives implementation swaps — that is the entire engineering payoff of abstraction, and it is why this book can discuss implementations so aggressively without ever confusing them with contracts. The guard does not care which door holds the manifest; the railway cares, and the cost table is where the railway argues.',
+    text: 'The same discipline runs the whole platform. The tea-stall counter is never rebuilt when the coach behind it is re-coupled. The board above the window is the contract, and the travellers in line never learn the ledger’s format. Client code written against verbs survives implementation swaps. That is the entire engineering payoff of abstraction — and it is why this book can discuss implementations so aggressively without ever confusing them with contracts. The guard does not care which door holds the manifest. The railway cares, and the cost table is where the railway argues.',
   },
   {
     kind: 'para',
-    text: 'The ADT is also what makes Lesson 1.1’s question askable per structure. “What does organisation cost, and what does it buy?” began as a question about one manifest; stated in contract language it becomes the book’s method — for each of the nine contracts, for each of its verbs, on each of its doors, what is the honest price? The concept map is now four stations long: brute force gave way to organisation, organisation was pinned by the contract, the contract is priced by the cost table, and the nine structures are what get priced. This lesson was the third station; the fourth is Lesson 1.3.',
+    text: 'The ADT is also what makes Lesson 1.1’s question askable per structure. “What does organisation cost, and what does it buy?” began as a question about one manifest. Stated in contract language it becomes the book’s method. For each of the nine contracts, for each of its verbs, on each of its doors: what is the honest price? The concept map is now four stations long. Brute force gave way to organisation. Organisation was pinned by the contract. The contract is priced by the cost table. And the nine structures are what get priced. This lesson was the third station. The fourth is Lesson 1.3.',
   },
   {
     kind: 'para',
-    text: 'Lesson 1.3 builds the price vocabulary itself, and it will reuse every witness this chapter has banked: the 60-passenger Diwali Special that costs 60 probes to read linearly and 6 to search in binary; the 1,200-passenger Mela Special that costs 1,200 and 11; the full register from $O(1)$ through $O(n^2)$. The contracts you can already state — five verbs, four verbs, four verbs — are about to be priced on one borrowed but honest vocabulary. Bring the census table with you; every later chapter assumes it.',
+    text: 'Lesson 1.3 builds the price vocabulary itself, and it will reuse every witness this chapter has banked. The 60-passenger Diwali Special that costs 60 probes to read linearly and 6 to search in binary. The 1,200-passenger Mela Special that costs 1,200 and 11. The full register from $O(1)$ through $O(n^2)$. The contracts you can already state — five verbs, four verbs, four verbs — are about to be priced on one borrowed but honest vocabulary. Bring the census table with you. Every later chapter assumes it.',
   },
   {
     kind: 'quiz',
@@ -1475,17 +1475,17 @@ export const blocks12c: Block[] = [
         ],
         answer: 1,
         explain:
-          'Option 1 is the census definition: an ADT names its operations — the what — and withholds its representation on purpose; the how is never promised. Option 0 fails on its second half, because publishing the representation for clients to inspect is exactly what an ADT refuses — a client who depends on the representation loses the freedom to swap it. Option 2 fails the same way from the other side: a memory layout is a representation, and letting clients read it directly couples them to one door. Option 3 fails because timing is the cost table’s business, not the plate’s — a contract promises behaviour, and Lesson 1.3 owns the pricing vocabulary. Option 4 inverts the definition: values with no verbs is not a contract at all — the operations are precisely what makes a data type usable.',
+          'Option 1 is the census definition. An ADT names its operations — the what — and withholds its representation on purpose. The how is never promised. Option 0 fails on its second half: publishing the representation for clients to inspect is exactly what an ADT refuses. A client who depends on the representation loses the freedom to swap it. Option 2 fails the same way from the other side. A memory layout IS a representation, and letting clients read it directly couples them to one door. Option 3 fails because timing is the cost table’s business, not the plate’s. A contract promises behaviour, and Lesson 1.3 owns the pricing vocabulary. Option 4 inverts the definition: values with no verbs is not a contract at all. The operations are precisely what makes a data type usable.',
       },
       {
-        q: 'The buffet dispenser holds thali-1, thali-2, thali-3 and thali-4, pushed in that order. The attendant pops twice and then peeks. What does peek read?',
+        q: 'The buffet dispenser holds thali-1, thali-2, thali-3 and thali-4, pushed in that order. The attendant pops twice, then peeks. What does peek read?',
         options: ['thali-4', 'thali-1', 'thali-3', 'thali-2', 'nothing — the dispenser is empty, so peek reports an error'],
         answer: 3,
         explain:
-          'Option 3 is right. The two pops hand out the top two thalis in reverse order — thali-4 first, then thali-3 — which leaves thali-2 as the new top, and peek reads the top without removing it: thali-2. Option 0 mistakes the first pop: thali-4 has already been served by the time peek runs. Option 1 names the bottom thali, which is reachable only after a third pop empties everything above it. Option 2 names the second pop, thali-3, which has also already left the dispenser. Option 4 miscounts the state: two pops from four thalis leave two thalis in the column, so isEmpty reports false and peek has a perfectly good answer to give.',
+          'Option 3 is right. The two pops hand out the top two thalis in reverse order — thali-4 first, then thali-3. That leaves thali-2 as the new top. And peek reads the top without removing it: thali-2. Option 0 mistakes the first pop: thali-4 has already been served by the time peek runs. Option 1 names the bottom thali, which is reachable only after a third pop empties everything above it. Option 2 names the second pop, thali-3, which has also already left. Option 4 miscounts the state: two pops from four thalis leave two thalis in the column. So isEmpty reports false, and peek has a perfectly good answer to give.',
       },
       {
-        q: 'At the Ambavane tea-stall window, Anaya, Bhaskar, Chinmay and Divya enqueue in that order, and the window then dequeues once. Who stands at the front, and how long is the line?',
+        q: 'At the Ambavane tea-stall window, Anaya, Bhaskar, Chinmay and Divya enqueue in that order. The window then dequeues once. Who stands at the front, and how long is the line?',
         options: [
           'Bhaskar, and the line holds 3 travellers',
           'Anaya, and the line holds 4 travellers',
@@ -1495,7 +1495,7 @@ export const blocks12c: Block[] = [
         ],
         answer: 0,
         explain:
-          'Option 0 is the pinned witness. Under FIFO the first arrival is served first, so the single dequeue serves Anaya; the line then reads Bhaskar · Chinmay · Divya, front reports Bhaskar, and the length is 3. Option 1 keeps Anaya at the front, but Anaya has just been served and left — front never reports a traveller who is gone, and the length dropped from 4. Option 2 describes the line one dequeue later: after a second dequeue Chinmay would stand at the front with length 2, but only one dequeue has run. Option 3 sends Divya to the front, but Divya is last in line and reaches the front only after three dequeues. Option 4 gets the front right but the length wrong — the served traveller is no longer counted in the line.',
+          'Option 0 is the pinned witness. Under FIFO the first arrival is served first, so the single dequeue serves Anaya. The line then reads Bhaskar · Chinmay · Divya. Front reports Bhaskar, and the length is 3. Option 1 keeps Anaya at the front, but Anaya has just been served and left. Front never reports a traveller who is gone, and the length dropped from 4. Option 2 describes the line one dequeue later: after a SECOND dequeue Chinmay would stand at the front with length 2. But only one dequeue has run. Option 3 sends Divya to the front, but Divya is last in line and reaches the front only after three dequeues. Option 4 gets the front right but the length wrong — the served traveller is no longer counted in the line.',
       },
       {
         q: 'On the 1,200-passenger Mela Special the guard reads one manifest position for every boarding check — 1,200 accesses in all — and inserts exactly one new head passenger at Hadshi. Which future should the railway buy for that day, and why?',
@@ -1508,7 +1508,7 @@ export const blocks12c: Block[] = [
         ],
         answer: 4,
         explain:
-          'Option 4 is right because the operation mix decides, not the slogan. The day’s work is 1,200 accesses and one head insert: the array door pays $O(1)$ per access plus $O(n)$ once, while the linked door pays $O(n)$ per access — a walk from the head at every boarding check — plus $O(1)$ once. The 1,200 cheap reads dwarf the single expensive insert, so the array door wins the day. Option 0 inverts the mix: one insert cannot dominate 1,200 accesses. Option 1 overreaches: the array door is not cheaper on every operation — its head insert costs $O(n)$, every berth shifting. Option 2 reverses the mechanics: berth arithmetic is the constant-time side, and coupling walks are the linear side. Option 3 confuses correctness with cost: both doors keep the contract and return identical answers, but the two-prices table bills the day very differently.',
+          'Option 4 is right, because the operation mix decides — not the slogan. The day’s work is 1,200 accesses and one head insert. The array door pays $O(1)$ per access plus $O(n)$ once. The linked door pays $O(n)$ per access — a walk from the head at every boarding check — plus $O(1)$ once. The 1,200 cheap reads dwarf the single expensive insert, so the array door wins the day. Option 0 inverts the mix: one insert cannot dominate 1,200 accesses. Option 1 overreaches: the array door is not cheaper on every operation — its head insert costs $O(n)$, every berth shifting. Option 2 reverses the mechanics: berth arithmetic is the constant-time side, and coupling walks are the linear side. Option 3 confuses correctness with cost: both doors keep the contract and return identical answers, but the two-prices table bills the day very differently.',
       },
       {
         q: 'Which pairing of structure to its one-line contract is WRONG?',
@@ -1521,7 +1521,7 @@ export const blocks12c: Block[] = [
         ],
         answer: 3,
         explain:
-          'Option 3 is the wrong pairing, and therefore the right answer: the heap’s contract is priority — the most urgent key serves first — whereas first-in, first-out is the queue’s contract. Option 0 is correct as written: the array is indexing, position i computed at base + i. Option 1 is correct: the stack is LIFO, the last push served first. Option 2 is correct: the queue is FIFO, the first arrival served first. Option 4 is correct: the hash table is keying — a key finds its record directly. Four honest census lines and one impostor is exactly the form the exam register takes.',
+          'Option 3 is the wrong pairing — and therefore the right answer. The heap’s contract is priority: the most urgent key serves first. First-in, first-out is the QUEUE’s contract. Option 0 is correct as written: the array is indexing, position i computed at base + i. Option 1 is correct: the stack is LIFO, the last push served first. Option 2 is correct: the queue is FIFO, the first arrival served first. Option 4 is correct: the hash table is keying — a key finds its record directly. Four honest census lines and one impostor is exactly the form the exam register takes.',
       },
     ],
   },
@@ -1535,29 +1535,29 @@ export const blocks12c: Block[] = [
           {
             q: 'Write out the operations census of the three platform contracts. For each of the List, the Stack and the Queue: how many verbs does the contract promise, what are their names, and what is the contract’s one-line service promise?',
             solution: [
-              'Take the three contracts in the order the platform presents them: the manifest (List), the plate dispenser (Stack), the tea-stall line (Queue).',
-              'So, the List promises five verbs — access(i), insert(i, x), delete(i), search(x), length() — the positional contract: position i is yours, and the rest stay in order.',
-              'Now, the Stack promises four — push(x), pop(), peek(), isEmpty() — and its service promise is LIFO: the last thali pushed is the first thali served.',
-              'Check the Queue: four verbs again — enqueue(x), dequeue(), front(), isEmpty() — with the promise FIFO: the first traveller in line is the first traveller served.',
-              'Hence the census is 5 + 4 + 4 = 13 verbs across three contracts, and not one of the thirteen names a representation.',
+              'Take the three contracts in the order the platform presents them: the manifest (the List), the plate dispenser (the Stack), the tea-stall line (the Queue).',
+              'So, the List promises five verbs — access(i), insert(i, x), delete(i), search(x), length(). It is the positional contract: position i is yours, and the rest stay in order.',
+              'Now, the Stack promises four — push(x), pop(), peek(), isEmpty(). Its service promise is LIFO: the last thali pushed is the first thali served.',
+              'Check the Queue: four verbs again — enqueue(x), dequeue(), front(), isEmpty(). Its promise is FIFO: the first traveller in line is the first traveller served.',
+              'Hence the census is 5 + 4 + 4 = 13 verbs across three contracts. And not one of the thirteen names a representation.',
             ],
             answer:
               'List 5 — access(i), insert(i, x), delete(i), search(x), length(); Stack 4 — push(x), pop(), peek(), isEmpty(); Queue 4 — enqueue(x), dequeue(), front(), isEmpty().',
             figures: [
               {
-                caption: 'The operations census as one plate: each contract’s verb chips with its count and its one-line promise — 13 verbs in all, none naming a representation.',
+                caption: 'The operations census as one plate: each contract’s verb chips with its count and its one-line promise — 13 verbs in all, none naming a representation. Count the chips: five, four, four.',
                 svg: ds12OpCensusSvg(),
               },
             ],
           },
           {
-            q: 'The buffet dispenser is empty when service begins. The attendant pushes thali-1, thali-2, thali-3 and thali-4 in that order, then pops twice. Which thali does the third pop hand out? What does peek read immediately after that third pop, and what does isEmpty report after the fourth pop?',
+            q: 'The buffet dispenser is empty when service begins. The attendant pushes thali-1, thali-2, thali-3 and thali-4 in that order, then pops twice. Which thali does the third pop hand out? What does peek read right after that third pop, and what does isEmpty report after the fourth pop?',
             solution: [
-              'Take the pushes in order: thali-1 lands first and sinks to the bottom, and thali-4 lands last and sits on the top.',
+              'Take the pushes in order: thali-1 lands first and sinks to the bottom. Thali-4 lands last and sits on the top.',
               'So, the first two pops hand out the top two thalis in reverse order — thali-4 first, then thali-3.',
-              'Now, the third pop hands out the new top, which is thali-2, leaving only thali-1 in the dispenser.',
-              'Check with peek instead of pop: peek reads the top without removing it, so immediately after the third pop it reports thali-1, and the dispenser still holds it.',
-              'Hence after the fourth pop the dispenser is empty and isEmpty reports true — the full served order was thali-4, thali-3, thali-2, thali-1, the reverse of the pushed order.',
+              'Now, the third pop hands out the new top, which is thali-2. Only thali-1 remains in the dispenser.',
+              'Check with peek instead of pop: peek reads the top without removing it. Right after the third pop it reports thali-1, and the dispenser still holds it.',
+              'Hence after the fourth pop the dispenser is empty and isEmpty reports true. The full served order was thali-4, thali-3, thali-2, thali-1 — the reverse of the pushed order.',
             ],
             answer: 'The third pop hands out thali-2; peek then reads thali-1; after the fourth pop isEmpty reports true.',
           },
@@ -1567,13 +1567,13 @@ export const blocks12c: Block[] = [
         level: 'L2',
         questions: [
           {
-            q: 'The tea-stall window opens empty. Anaya, Bhaskar, Chinmay and Divya enqueue in that order, and the window then dequeues twice. Who has been served, who now stands at the front, what does front report, and how many travellers remain in line?',
+            q: 'The tea-stall window opens empty. Anaya, Bhaskar, Chinmay and Divya enqueue in that order. The window then dequeues twice. Who has been served, who now stands at the front, what does front report, and how many travellers remain in line?',
             solution: [
               'Take the line after all four enqueues: Anaya · Bhaskar · Chinmay · Divya, with Anaya at the front and length 4.',
-              'So, the first dequeue serves Anaya — the first in — and the line reads Bhaskar · Chinmay · Divya with length 3, front reporting Bhaskar.',
-              'Now, the second dequeue serves Bhaskar — the new first — and the line reads Chinmay · Divya.',
+              'So, the first dequeue serves Anaya — the first in. The line reads Bhaskar · Chinmay · Divya with length 3, front reporting Bhaskar.',
+              'Now, the second dequeue serves Bhaskar — the new first. The line reads Chinmay · Divya.',
               'Check the reports: front now reads Chinmay, and the remaining length is 2.',
-              'Hence FIFO makes service order equal arrival order: Anaya and Bhaskar served, Chinmay at the front, and 2 travellers remaining in line.',
+              'Hence FIFO makes service order equal arrival order. Anaya and Bhaskar served, Chinmay at the front, and 2 travellers remaining in line.',
             ],
             answer: 'Served: Anaya then Bhaskar. At the front: Chinmay, so front reports Chinmay. Remaining in line: 2 travellers, Chinmay and Divya.',
           },
@@ -1581,10 +1581,10 @@ export const blocks12c: Block[] = [
             q: 'The manifest holds the 15-passenger roster of the 8:05 Ambavane service. Price two verbs under both futures: (a) insert(1, x), where a new passenger must take position 1, and (b) access(9), the berth that holds Indrayani.',
             solution: [
               'Take the two futures from the contract plate: the array future of berths side by side, and the linked future of pages coupled by links.',
-              'So, under the array future the verb insert(1, x) must free berth 1 first — every one of the 15 berths slides one slot, so the verb costs 15 shifts, which is $O(n)$ work on this roster.',
-              'Now, under the linked future the same verb builds one new head page and re-couples two links — the 15 existing pages never move — so it costs $O(1)$.',
-              'Check the verb access(9): the array future computes the berth directly at base + 9, one address sum, $O(1)$, while the linked future walks 9 couplings from the head, $O(n)$.',
-              'Hence the two-prices table on this roster reads: array buys the read and pays the insert; linked buys the insert and pays the read — and the operation mix chooses the door.',
+              'So, under the array future the verb insert(1, x) must free berth 1 first. Every one of the 15 berths slides one slot. The verb costs 15 shifts — $O(n)$ work on this roster.',
+              'Now, under the linked future the same verb builds one new head page and re-couples two links. The 15 existing pages never move. The cost is $O(1)$.',
+              'Check the verb access(9): the array future computes the berth directly at base + 9 — one address sum, $O(1)$. The linked future walks 9 couplings from the head, $O(n)$.',
+              'Hence the two-prices table on this roster reads: array buys the read and pays the insert; linked buys the insert and pays the read. The operation mix chooses the door.',
             ],
             answer:
               'insert(1, x): 15 shifts, $O(n)$, under the array future; 2 links re-coupled, $O(1)$, under the linked future. access(9): base + 9, $O(1)$, array; 9 couplings walked, $O(n)$, linked.',
@@ -1595,20 +1595,20 @@ export const blocks12c: Block[] = [
         level: 'L3',
         questions: [
           {
-            q: 'Overnight the railway re-implements the manifest: the array future is retired and the linked future is installed behind the same List contract. The guard’s client code still calls manifest.access(9). What changes by morning, and what does not?',
+            q: 'Overnight the railway re-implements the manifest: the array future is retired, and the linked future is installed behind the same List contract. The guard’s client code still calls manifest.access(9). What changes by morning, and what does not?',
             solution: [
-              'Take the call exactly as written: manifest.access(9) names one verb of the List contract and one position — nothing about berths or pages appears in it.',
-              'So, the swap replaces the door behind the plate: the machinery changes from berth arithmetic to coupled pages, while the client line stays untouched.',
-              'Now, run the call: position 9 still holds Indrayani — the pinned roster did not change, only its storage — so the answer returned is identical.',
-              'Check what did move: the price. Under the array future the read was one address sum at base + 9; under the linked future it is a walk of 9 couplings — $O(1)$ becomes $O(n)$ for this verb.',
-              'Hence the contract travels: the call, the answer and the client all survive the swap untouched, and only the price tag moves — which is the cost table’s business, never the plate’s.',
+              'Take the call exactly as written: manifest.access(9) names one verb of the List contract and one position. Nothing about berths or pages appears in it.',
+              'So, the swap replaces the door behind the plate. The machinery changes from berth arithmetic to coupled pages. The client line stays untouched.',
+              'Now, run the call: position 9 still holds Indrayani. The pinned roster did not change, only its storage. So the answer returned is identical.',
+              'Check what did move: the price. Under the array future the read was one address sum at base + 9. Under the linked future it is a walk of 9 couplings. $O(1)$ becomes $O(n)$ for this verb.',
+              'Hence the contract travels: the call, the answer and the client all survive the swap untouched. Only the price tag moves — and that is the cost table’s business, never the plate’s.',
             ],
             answer:
               'Nothing changes for the client: the call is untouched and the answer is still Indrayani. Only the price moves — access(9) shifts from $O(1)$ under the array future to $O(n)$ under the linked future.',
             figures: [
               {
                 caption:
-                  'The swap-survival panel: one unchanged client call above two doors — the array future pricing access(9) at O(1) by berth arithmetic, the linked future pricing it at O(n) by walking 9 couplings.',
+                  'The swap-survival panel: one unchanged client call above two doors — the array future pricing access(9) at O(1) by berth arithmetic, the linked future pricing it at O(n) by walking 9 couplings. The call is the same; the bill is not.',
                 svg: ds12SwapSurvivalSvg(),
               },
             ],
@@ -1617,10 +1617,10 @@ export const blocks12c: Block[] = [
             q: 'The GATE CSE Section 4 roster names seven structure families: arrays, stacks, queues, linked lists, trees, BSTs and heaps. Map each family to the chapter of this book that prices it, and give each family’s one-line contract from the structure census.',
             solution: [
               'Take the seven families in the exam’s order and set them against the structure census table.',
-              'So, arrays are priced in chapter 2 with the contract indexing — position i computed, not searched; linked lists in chapter 3 with coupling — order lives in the links.',
+              'So, arrays are priced in chapter 2 with the contract indexing — position i computed, not searched. Linked lists in chapter 3 with coupling — order lives in the links.',
               'Now, stacks and queues both live in chapter 4: the stack with LIFO, the last in served first, and the queue with FIFO, the first in served first.',
-              'Check the tree family: trees are priced in chapter 5 with hierarchy — one parent above, order beneath — and the BST is that chapter’s searching door, the ordered search contract grown on a tree.',
-              'Hence the last family, the heap, is priced in chapter 6 with the contract priority — the most urgent key serves first — and the exam roster and the book’s chapters align family for family.',
+              'Check the tree family: trees are priced in chapter 5 with hierarchy — one parent above, order beneath. The BST is that chapter’s searching door, the ordered search contract grown on a tree.',
+              'Hence the last family, the heap, is priced in chapter 6 with the contract priority — the most urgent key serves first. The exam roster and the book’s chapters align family for family.',
             ],
             answer:
               'arrays — indexing — chapter 2; linked lists — coupling — chapter 3; stacks — LIFO — chapter 4; queues — FIFO — chapter 4; trees — hierarchy — chapter 5; BSTs — the tree’s ordered-search door — chapter 5; heaps — priority — chapter 6.',
@@ -1744,24 +1744,24 @@ function ds13LadderBoardSvg(): string {
 export const blocks13a: Block[] = [
   { kind: 'heading', text: 'The Price Tag on Every Table' },
 
-  { kind: 'para', text: 'Lesson 1.2 closed on a debt. One contract — the List ADT — had been priced twice, and the two bills refused to match: the array-backed list reached position i in a single computed stride while the linked list walked i couplings to arrive at the same seat; the linked list coupled a fresh head in one move while the array shoved every later entry one slot sideways. The lesson named it the two-prices preview and left the money question standing, because a price is meaningless without a currency. This lesson mints the currency. It is the five-class growth register quoted everywhere in computing — $O(1)$, $O(\\log n)$, $O(n)$, $O(n \\log n)$, $O(n^2)$ — and this lesson teaches it the way an engineer learns a tolerance: as a promise about growth, stripped of everything accidental, exact about everything that matters.' },
+  { kind: 'para', text: 'Lesson 1.2 closed on a debt. One contract — the List ADT — had been priced twice, and the two bills refused to match. The array-backed list reached position i in one computed stride. The linked list walked i couplings to arrive at the same seat. The linked list coupled a fresh head in one move, while the array shoved every later entry one slot sideways. The lesson named it the two-prices preview and left the money question standing. Why? Because a price is meaningless without a currency. This lesson mints the currency. It is the five-class growth register quoted everywhere in computing — $O(1)$, $O(\\log n)$, $O(n)$, $O(n \\log n)$, $O(n^2)$ — and this lesson teaches it the way an engineer learns a tolerance: a promise about growth, stripped of everything accidental, exact about everything that matters.' },
 
-  { kind: 'para', text: 'One confession before the first definition, because this book does its borrowing in the open. The deep theory of the register — what it formally means, how growth claims are proved, where the floors and the walls of the notation lie — is the property of the shelf’s *Algorithms* book, a planned sibling on this same shelf. The recurrences, the master method, the lower-bound proofs: all of it lives there, taught in full, and nothing in this book will pretend otherwise. What a structures book needs is smaller and more urgent: enough of the register to price a structure’s operations honestly, table after table, chapter after chapter. So this book borrows the five classes, uses them under a discipline spelled out below, cites the lender by name whenever the proof behind a price is asked for, and returns the loan with interest at chapter 9 — by which point every structure stands priced and the algorithms that ride them can be chosen on evidence instead of folklore. The borrowing is not a gap in this book. It is a boundary, drawn on purpose, and this lesson’s fourth section draws it in full.' },
+  { kind: 'para', text: 'One confession before the first definition, because this book does its borrowing in the open. The deep theory of the register — what it formally means, how growth claims are proved, where the floors and the walls of the notation lie — is the property of the shelf’s *Algorithms* book, a planned sibling on this same shelf. The recurrences, the master method, the lower-bound proofs: all of it lives there, taught in full, and nothing in this book will pretend otherwise. What a structures book needs is smaller and more urgent: enough of the register to price a structure’s operations honestly, table after table, chapter after chapter. So this book borrows the five classes. It uses them under a discipline spelled out below. It cites the lender by name whenever a proof is asked for. And it returns the loan with interest at chapter 9 — by which point every structure stands priced, and the algorithms that ride them can be chosen on evidence instead of folklore. The borrowing is not a gap in this book. It is a boundary, drawn on purpose, and this lesson’s fourth section draws it in full.' },
 
-  { kind: 'para', text: 'Start with what the notation is not, because most misuse begins there. Big-Oh is not an incantation to be recited over code, and it is not a stopwatch reading. It is a contract about growth, and like every good contract it names exactly what is promised and exactly what is surrendered. When this book writes that an operation costs $O(n)$, it promises: there exist a constant $c$ and a threshold $n_0$ such that for every input at or beyond $n_0$, the operation’s cost never exceeds $c \\cdot n$. Two things are surrendered deliberately. Constant factors go first — whether the roll call reads a name in one microsecond or two is a fact about a machine, not about the method. Lower-order terms go second — the fixed three probes of bookkeeping added to a 60-probe walk vanish into the curve as the manifest grows. What survives both surrenders is the growth habit: what happens to the bill when the problem doubles. That habit is the entire content of the contract, and it is the only thing the cost tables of chapters 2 through 8 will quote.' },
+  { kind: 'para', text: 'Start with what the notation is NOT, because most misuse begins there. Big-Oh is not an incantation to recite over code. It is not a stopwatch reading. It is a **contract about growth** — and like every good contract it names exactly what is promised and exactly what is surrendered. When this book writes that an operation costs $O(n)$, it promises: there exist a constant $c$ and a threshold $n_0$ such that for every input at or beyond $n_0$, the operation’s cost never exceeds $c \\cdot n$. Two things are surrendered on purpose. Constant factors go first — whether the roll call reads a name in one microsecond or two is a fact about a machine, not about the method. Lower-order terms go second — the fixed three probes of bookkeeping added to a 60-probe walk vanish into the curve as the manifest grows. What survives both surrenders? The growth habit: what happens to the bill when the problem doubles. That habit is the entire content of the contract. And it is the only thing the cost tables of chapters 2 through 8 will quote.' },
 
-  { kind: 'callout', tone: 'definition', title: 'Definition — the complexity contract, borrowed', text: 'To write $f(n) = O(g(n))$ is to promise: there exist constants $c > 0$ and $n_0$ such that $0 \\le f(n) \\le c \\cdot g(n)$ for every $n \\ge n_0$. Growth is bounded by a constant multiple of $g(n)$ beyond a threshold. The constant factor and the lower-order terms are surrendered on purpose; the growth habit — the bill’s response to a doubling of $n$ — is what is bought. The symbol itself is borrowed: the *Algorithms* book owns the full notation family — $\\Theta$ for tight bounds, $\\Omega$ for lower bounds, little-$o$ for strict domination — and this book borrows only the upper-bound symbol $O$, saying *tight* in plain words on the rare occasions when it means tight.' },
+  { kind: 'callout', tone: 'definition', title: 'Definition — the complexity contract, borrowed', text: 'To write $f(n) = O(g(n))$ is to promise: there exist constants $c > 0$ and $n_0$ such that $0 \\le f(n) \\le c \\cdot g(n)$ for every $n \\ge n_0$. Growth is bounded by a constant multiple of $g(n)$ beyond a threshold. The constant factor and the lower-order terms are surrendered on purpose; the growth habit — the bill’s response to a doubling of $n$ — is what is bought. The symbol itself is borrowed: the *Algorithms* book owns the full notation family — $\\Theta$ for tight bounds, $\\Omega$ for lower bounds, little-$o$ for strict domination — and this book borrows only the upper-bound symbol $O$, saying *tight* in plain words on the rare occasions when it means tight. In five-year-old words: $O(g(n))$ is a promise that your bill grows no faster than $g(n)$ does — maybe a fixed little bit more, never a different shape.' },
 
   { kind: 'equation', latex: 'f(n) = O(g(n)) \\;\\Longleftrightarrow\\; \\exists\\, c > 0,\\; \\exists\\, n_0 \\;\\text{such that}\\; 0 \\le f(n) \\le c \\cdot g(n) \\;\\text{for all}\\; n \\ge n_0', note: 'The contract in symbols. The two existential constants are the two knobs every surrender turns: $c$ absorbs the constant factor, and $n_0$ forgives the small inputs where the discarded lower-order terms still matter. Proving that the knobs can always be set — and proving what can never be promised — is the lender’s craft, used here read-only.' },
 
-  { kind: 'para', text: 'Why count rather than clock? A stopwatch measures one program on one machine on one Tuesday. The same walk pays the same reads on a faster machine, merely quicker, so a timing tells you about the machine and only vaguely about the method. The analysis literature’s own answer is the scientific method — run, measure, hypothesise, predict, validate — and it earns its keep when a program is too tangled to count. But the railway world of this chapter is small enough to count exactly, and this book’s discipline is to count first and clock only when it must. Every price in this lesson is therefore a count of a named unit, defined within a page: whenever a later table says an operation costs $O(\\log n)$, you are entitled to ask *counted in what?* — and the table will have an answer ready. Demanding the unit is what keeps big-Oh honest. Quoting it without one is how it becomes an incantation.' },
+  { kind: 'para', text: 'Why count rather than clock? A stopwatch measures one program, on one machine, on one Tuesday. The same walk pays the same reads on a faster machine — merely quicker. So a timing tells you about the machine, and only vaguely about the method. The analysis literature’s own answer is the scientific method — run, measure, hypothesise, predict, validate — and it earns its keep when a program is too tangled to count. But the railway world of this chapter is small enough to count exactly. This book’s discipline: count first, and clock only when it must. Every price in this lesson is a count of a named unit, defined within a page. Whenever a later table says an operation costs $O(\\log n)$, you are entitled to ask *counted in what?* — and the table will have an answer ready. Demanding the unit is what keeps big-Oh honest. Quoting it without one is how it becomes an incantation.' },
 
   { kind: 'terms', items: [
-    { term: 'probe', def: 'This book’s unit of search work: one array read plus one comparison. Defined and defended in this lesson; every cost table in the book prices in probes unless it names another unit at its head.' },
+    { term: 'probe', def: 'This book’s unit of search work: one array read plus one comparison. Defined and defended in this lesson; every cost table in the book prices in probes unless it names another unit at its head. One read, one verdict — that is all a probe is.' },
     { term: 'complexity contract', def: 'The promise behind $f(n) = O(g(n))$: growth bounded by a constant multiple of $g(n)$ beyond a threshold $n_0$. Constant factors and lower-order terms are surrendered; the growth habit is kept.' },
     { term: 'worst case', def: 'The input of size $n$ that charges the largest bill. This book prices worst cases by default and says so explicitly whenever it quotes an average instead.' },
     { term: 'growth register', def: 'The five classes this book prices in — $O(1)$, $O(\\log n)$, $O(n)$, $O(n \\log n)$, $O(n^2)$ — named constant, logarithmic, linear, linearithmic and quadratic in the wider literature.' },
-    { term: 'doubling habit', def: 'What the bill does when $n$ doubles: unchanged for $O(1)$; exactly one probe more for $O(\\log n)$; doubled for $O(n)$; slightly more than doubled for $O(n \\log n)$; nearly quadrupled for $O(n^2)$.' },
+    { term: 'doubling habit', def: 'What the bill does when $n$ doubles: unchanged for $O(1)$; exactly one probe more for $O(\\log n)$; doubled for $O(n)$; slightly more than doubled for $O(n \\log n)$; nearly quadrupled for $O(n^2)$. Grow the problem, watch the bill, name the rung.' },
     { term: 'borrowed boundary', def: 'The named division of labour between this book and the shelf’s *Algorithms* book: the analysis craft is the lender’s, the per-structure cost table is this book’s own.' },
   ] },
 
@@ -1775,17 +1775,17 @@ export const blocks13a: Block[] = [
 
   { kind: 'figure', caption: 'The ladder board: the five classes priced on the festival manifest — one computed berth read, 6 probes of binary worst case, 60 probes of roll call, 360 probe-units to sort once, and 1,770 greetings for all pairs. Bar lengths are drawn on a logarithmic scale (one gridline per ×10) so that all five fit on one board; the counts printed along the bars are exact.', svg: ds13LadderBoardSvg() },
 
-  { kind: 'para', text: 'Read the board twice — once for its honesty, once for its shock. The honesty first: the bars are drawn on a logarithmic scale, because no honest linear page could hold both 1 and 1,770 — a board on which you could see the first bar would have to be 1,770 units wide to show the last. The scale is labelled and admitted, and the counts printed along the bars are the payload: exact, never rounded, each one certified in the pin ledger of this chapter. Now the shock, in a single line: from the computed berth to the festival handshake, the bill grew one thousand seven hundred and seventy-fold — on the same sixty passengers, in the same coaches, at the same festival. The same $n$, five different worlds. That is the case for this entire chapter in one figure: the class of an operation matters more than any constant, because $n$ is the one thing the world keeps changing on you.' },
+  { kind: 'para', text: 'Read the board twice — once for its honesty, once for its shock. The honesty first. The bars are drawn on a logarithmic scale, because no honest linear page could hold both 1 and 1,770: a board on which you could see the first bar would have to be 1,770 units wide to show the last. The scale is labelled and admitted, and the counts printed along the bars are the payload — exact, never rounded, each one certified in the pin ledger of this chapter. Now the shock, in a single line. From the computed berth to the festival handshake, the bill grew one thousand seven hundred and seventy-fold — on the same sixty passengers, in the same coaches, at the same festival. The same $n$, five different worlds. That is the case for this entire chapter in one figure: the class of an operation matters more than any constant, because $n$ is the one thing the world keeps changing on you.' },
 
   { kind: 'heading', text: 'The Honest Unit, and the Constant Class' },
 
-  { kind: 'para', text: 'Every honest currency names its unit, and this book’s unit is the probe. One probe is one array read plus one comparison: fetch one entry from the manifest, hold it against the name you are hunting. The definition is deliberately two-part. The read is real work — a name cannot be compared before it is fetched — and the comparison is real work too — a fetch without a verdict decides nothing. Lesson 1.1 counted all its walks in this currency without yet naming it: the name search for Indrayani read nine entries aloud and paid 9 probes; the worst case on the fifteen-name roster paid 15; the binary walk that found PNR 47187 read positions 8, 12, 10 and 11 — four probes, each a read and a verdict: too small, too large, too small, found.' },
+  { kind: 'para', text: 'Every honest currency names its unit, and this book’s unit is the **probe**. One probe is one array read plus one comparison: fetch one entry from the manifest, hold it against the name you are hunting. The definition is deliberately two-part. The read is real work — a name cannot be compared before it is fetched. And the comparison is real work too — a fetch without a verdict decides nothing. Lesson 1.1 counted all its walks in this currency without yet naming it. The name search for Indrayani read nine entries aloud and paid 9 probes. The worst case on the fifteen-name roster paid 15. The binary walk that found PNR 47187 read positions 8, 12, 10 and 11 — four probes, each a read and a verdict: too small, too large, too small, found.' },
 
-  { kind: 'para', text: 'The unit earns its honesty by what it refuses to be. It is not a millisecond: time depends on the machine, the language and the compiler, while a probe count is the same number on every machine ever built — that machine-freedom is exactly what the complexity contract buys. It is not a loop iteration: a loop body is a box that may hide one read, three reads or none, and a currency with variable contents is not a currency. It is not a comparison alone: the fetch is half the work of every search, and a unit that ignores it underprices every walk ever taken. Where a later chapter needs a different unit — a tree’s height in chapter 5, a hash table’s load factor in chapter 7, the vertex and edge counts in chapter 8 — the cost table will name the unit at its head and keep it fixed for the whole table. No table in this book prices in an unnamed unit; that is a law of the house, and it is enforced from the next page of this lesson onward.' },
+  { kind: 'para', text: 'The unit earns its honesty by what it refuses to be. It is not a millisecond: time depends on the machine, the language and the compiler, while a probe count is the same number on every machine ever built — that machine-freedom is exactly what the complexity contract buys. It is not a loop iteration: a loop body is a box that may hide one read, three reads or none, and a currency with variable contents is not a currency. It is not a comparison alone: the fetch is half the work of every search, and a unit that ignores it underprices every walk ever taken. Where a later chapter needs a different unit — a tree’s height in chapter 5, a hash table’s load factor in chapter 7, the vertex and edge counts in chapter 8 — the cost table will name the unit at its head and keep it fixed for the whole table. No table in this book prices in an unnamed unit. That is a law of the house, enforced from the next page onward.' },
 
   { kind: 'callout', tone: 'definition', title: 'Definition — the probe, this book’s unit', text: 'ONE probe = one array read plus one comparison. The unit every cost table in this book prices in. It is machine-free (the same walk pays the same count everywhere), two-part (read and verdict, neither hidden), and exact (a walk of six probes pays six — never “about six”). Where a table prices in another unit — heights, load factors, vertex and edge counts — it names the unit at its head.' },
 
-  { kind: 'para', text: 'Now the first rung of the ladder, and the only one that never climbs. The Diwali Special stands at the platform, sixty passengers aboard, and the reservation chart is pinned by the coach door: every berth of the coach is numbered, and the numbering runs from a base — the coach’s first berth — onwards in one unbroken sequence. Berth $i$ sits at offset $\\text{base} + i$. Say that again slowly, because it is the quietest superpower in this whole book: the address of berth $i$ is computed, not searched. Nobody walks positions 1, 2, 3 looking for it; nobody halves a range; there is no verdict to return because there is no question to answer. One piece of arithmetic names the berth, one read fetches it, and the coach could hold sixty berths or twelve hundred — the mela’s rake — and the price would not move. That immovability is the constant class, $O(1)$, and the board above prices it at one probe: the read happens, the comparison never does, and the register does not care about the difference.' },
+  { kind: 'para', text: 'Now the first rung of the ladder — the only one that never climbs. The Diwali Special stands at the platform, sixty passengers aboard. The reservation chart is pinned by the coach door: every berth of the coach is numbered, and the numbering runs from a base — the coach’s first berth — onwards in one unbroken sequence. Berth $i$ sits at offset $\\text{base} + i$. Say that again slowly, because it is the quietest superpower in this whole book. The address of berth $i$ is COMPUTED, not searched. Nobody walks positions 1, 2, 3 looking for it. Nobody halves a range. There is no verdict to return, because there is no question to answer. One piece of arithmetic names the berth. One read fetches it. And the coach could hold sixty berths or twelve hundred — the mela’s rake — and the price would not move. That immovability is the constant class, $O(1)$. The board above prices it at one probe: the read happens, the comparison never does, and the register does not care about the difference.' },
 
   { kind: 'algorithm', title: 'The berth read — the O(1) witness', lines: [
     { code: 'read berth i of the coach:', note: 'the request: one berth, by number' },
@@ -1793,9 +1793,9 @@ export const blocks13a: Block[] = [
     { code: '  return coach[address]', note: 'one read; no comparison, because nothing is searched' },
   ], note: 'No loop, no halving, no verdict: the price is one computed read. Chapter 2 will write this same three-liner as the array’s access operation and price it exactly this way — the address-arithmetic contract, the first row of chapter 2’s cost table, banked here in advance.' },
 
-  { kind: 'para', text: 'Two honest caveats before the class is banked, because the constant class collects more misunderstandings than the rest of the register together. First, $O(1)$ does not mean instant, free or negligible; it means bounded. The berth read pays one read; a three-read operation is just as constant; the contract deliberately refuses to tell them apart, because a factor of three is a machine’s business, not a structure’s. Even the berth size hides in the arithmetic: honest addressing computes base plus $i$ times the berth size, and the multiply is by a constant — the register rounds it away without a qualm, which is the surrender of constant factors doing quiet, useful work. Second, the comparison never happens in the berth read. A probe is a read plus a verdict; the computed access pays its read and has no verdict to pay, which is why the board prices it at one probe and the prose says *one read*. One, half of one, three — all of them constant, all of them $O(1)$, and the register’s deliberate blindness to the difference is not a flaw. It is the point.' },
+  { kind: 'para', text: 'Two honest caveats before the class is banked, because the constant class collects more misunderstandings than the rest of the register together. First: $O(1)$ does not mean instant, free or negligible. It means BOUNDED. The berth read pays one read. A three-read operation is just as constant. The contract deliberately refuses to tell them apart, because a factor of three is a machine’s business, not a structure’s. Even the berth size hides in the arithmetic: honest addressing computes base plus $i$ times the berth size, and the multiply is by a constant — the register rounds it away without a qualm. That is the surrender of constant factors doing quiet, useful work. Second: the comparison never happens in the berth read. A probe is a read plus a verdict. The computed access pays its read and has no verdict to pay — which is why the board prices it at one probe and the prose says *one read*. One, half of one, three — all constant, all $O(1)$. The register’s deliberate blindness to the difference is not a flaw. It is the point.' },
 
-  { kind: 'callout', tone: 'insight', title: 'The chapter 2 preview, priced early', text: 'The berth arithmetic is array access, wearing a railway uniform. When chapter 2 opens arrays and strings — the first structure on the table — its cost table’s first row is already written by this witness: access priced $O(1)$, because the address of element $i$ is base plus $i$ times the element size, computed in fixed work. Strings ride the same contract: the fourth character of a name is a berth read. Lesson 1.2 promised two prices for one List ADT; this rung is the first of them, and chapter 3’s linked list, with its walking access and its one-move head insert, will be its counterpart.' },
+  { kind: 'callout', tone: 'insight', title: 'The chapter 2 preview, priced early', text: 'The berth arithmetic is array access, wearing a railway uniform. When chapter 2 opens arrays and strings — the first structure on the table — its cost table’s first row is already written by this witness: access priced $O(1)$, because the address of element $i$ is base plus $i$ times the element size, computed in fixed work. Strings ride the same contract: the fourth character of a name is a berth read. Lesson 1.2 promised two prices for one List ADT. This rung is the first of them. And chapter 3’s linked list, with its walking access and its one-move head insert, will be its counterpart.' },
 
   { kind: 'example', title: 'Illustration 1. Price the five classes on the festival world.', steps: [
     'Take the constant class: berth $i$ is read at $\\text{base} + i$ — arithmetic, not search — so the festival witness pays one computed read: $O(1)$ at 1.',
@@ -1895,11 +1895,11 @@ function ds13DoublingStairSvg(): string {
 export const blocks13b: Block[] = [
   { kind: 'heading', text: 'The Ladder, Walked Rung by Rung' },
 
-  { kind: 'para', text: 'The constant class sits alone at the bottom of the register, paying nothing as the world grows. The four rungs above it each answer growth with a different habit, and the festival world — sixty passengers at the small end, twelve hundred at the mela — prices them all without a single made-up number. This section walks the ladder one rung at a time: the class, its railway witness, its exact count, and the habit its bill shows when the platform crowd doubles. Keep lesson 1.1’s binary walk in your fingers as you climb: positions 8, 12, 10 and 11 were four probes on fifteen names, every probe a read and a verdict, and every rung below is that same walk, scaled.' },
+  { kind: 'para', text: 'The constant class sits alone at the bottom of the register, paying nothing as the world grows. The four rungs above it each answer growth with a different habit. And the festival world — sixty passengers at the small end, twelve hundred at the mela — prices them all without a single made-up number. This section walks the ladder one rung at a time: the class, its railway witness, its exact count, and the habit its bill shows when the platform crowd doubles. Keep lesson 1.1’s binary walk in your fingers as you climb. Positions 8, 12, 10 and 11 were four probes on fifteen names, every probe a read and a verdict. And every rung below is that same walk, scaled.' },
 
-  { kind: 'para', text: 'The logarithmic rung first, because it is the rung the sorted manifest bought. Lesson 1.1 established the bargain: a sorted roster answers a binary search in at most $\\lceil \\log_2 n \\rceil$ probes, because each probe halves the live range and hands back a verdict — too small, too large, found. On the festival’s 60-passenger manifest the worst case is 6 probes, exactly: $2^5 = 32 < 60 \\le 64 = 2^6$, so $\\lceil \\log_2 60 \\rceil = 6$. On the mela’s 1,200-passenger manifest it is 11, exactly: $2^{10} = 1{,}024 < 1{,}200 \\le 2{,}048 = 2^{11}$. Hold the two side by side and the rung’s famous cruelty to large $n$ appears: twenty times the passengers — $1{,}200 / 60 = 20$ — cost five extra probes, $11 - 6$. A crowd twenty times larger pays a bill under twice as tall. No other rung of the ladder forgives growth so completely, and no rung is quoted more often in the chapters ahead.' },
+  { kind: 'para', text: 'The logarithmic rung first, because it is the rung the sorted manifest bought. Lesson 1.1 established the bargain: a sorted roster answers a binary search in at most $\\lceil \\log_2 n \\rceil$ probes, because each probe halves the live range and hands back a verdict — too small, too large, found. On the festival’s 60-passenger manifest the worst case is 6 probes, exactly: $2^5 = 32 < 60 \\le 64 = 2^6$, so $\\lceil \\log_2 60 \\rceil = 6$. On the mela’s 1,200-passenger manifest it is 11, exactly: $2^{10} = 1{,}024 < 1{,}200 \\le 2{,}048 = 2^{11}$. Hold the two side by side, and the rung’s famous kindness to large $n$ appears. Twenty times the passengers — $1{,}200 / 60 = 20$ — cost five extra probes, $11 - 6$. A crowd twenty times larger pays a bill under twice as tall. No other rung of the ladder forgives growth so completely. And no rung is quoted more often in the chapters ahead.' },
 
-  { kind: 'para', text: 'The rung’s habit, stated as a law: every doubling of the manifest adds exactly one probe. Doubling from 60 to 120 pushes the worst case from 6 to 7; doubling again to 240 gives 8; then 480 gives 9, 960 gives 10, and 1,920 gives 11. Six rungs of the ladder, one probe per doubling, never a half and never a skip — the pin ledger certifies every rung. The figure below draws the law as a staircase, and the mela is marked where it actually stands: 1,200 sits between 960 and 1,920, so it shares the top rung’s price — 11 probes — with a manifest more than half again its size. That is the whole character of the logarithm in one drawing: the stair’s tread stretches on forever, and the risers never grow.' },
+  { kind: 'para', text: 'The rung’s habit, stated as a law: every doubling of the manifest adds exactly one probe. Doubling from 60 to 120 pushes the worst case from 6 to 7. Doubling again to 240 gives 8. Then 480 gives 9, 960 gives 10, and 1,920 gives 11. Six rungs of the ladder, one probe per doubling — never a half, never a skip — and the pin ledger certifies every rung. The figure below draws the law as a staircase, and the mela is marked where it actually stands: 1,200 sits between 960 and 1,920, so it shares the top rung’s price — 11 probes — with a manifest more than half again its size. That is the whole character of the logarithm in one drawing. The stair’s tread stretches on forever. The risers never grow.' },
 
   { kind: 'derivation', title: 'Why Six, Exactly: the Halving Chain', statement: 'The binary worst case on $n$ sorted names is $\\lceil \\log_2 n \\rceil$ probes. For the festival manifest, $n = 60$ — and the count can be watched happening.', steps: [
     { label: 'open the range', formula: '60', explanation: 'The whole sorted manifest is live: any of the 60 names could still be the quarry.' },
@@ -1919,7 +1919,7 @@ export const blocks13b: Block[] = [
     'Hence the twenty-fold honesty, recited: $1{,}200 / 60 = 20$ times the passengers for $11 - 6 = 5$ extra probes — the logarithm’s gift, and the reason the sorted manifest was worth buying in lesson 1.1.',
   ], answer: 'The ladder: 60 → 6, 120 → 7, 240 → 8, 480 → 9, 960 → 10, 1,920 → 11 — every doubling adds exactly one probe, and the mela’s 1,200 pays the top rung’s 11.' },
 
-  { kind: 'para', text: 'One rung up, the logarithm’s generosity ends and linearity begins its honest arithmetic. The roll call needs every name: the conductor walks the manifest front to back, reads each berth’s passenger aloud, and ticks the chart — sixty names, sixty probes, nothing skipped and nothing read twice. The linear class $O(n)$ is exactly this shape: a constant amount of work per element, paid on every element, because the question itself — is everyone aboard? — cannot be answered without touching everyone. The mela’s roll call pays 1,200. And when a question genuinely needs all the data, linear is not a failure of imagination; it is the floor. Lesson 1.1 measured the same shape from the other side: the average successful name search on the festival’s 60 paid 30.5 probes — $(1 + 60)/2$ — which is also linear, merely with a smaller constant in front. The register prices both at $O(n)$ and does not apologise: average and worst case are different promises, and a table that quotes one while implying the other is lying twice.' },
+  { kind: 'para', text: 'One rung up, the logarithm’s generosity ends and linearity begins its honest arithmetic. The roll call needs every name. The conductor walks the manifest front to back, reads each berth’s passenger aloud, and ticks the chart — sixty names, sixty probes, nothing skipped and nothing read twice. The linear class $O(n)$ is exactly this shape: a constant amount of work per element, paid on every element, because the question itself — is everyone aboard? — cannot be answered without touching everyone. The mela’s roll call pays 1,200. And when a question genuinely needs all the data, linear is not a failure of imagination. It is the floor. Lesson 1.1 measured the same shape from the other side: the average successful name search on the festival’s 60 paid 30.5 probes — $(1 + 60)/2$ — which is also linear, merely with a smaller constant in front. The register prices both at $O(n)$ and does not apologise: average and worst case are different promises, and a table that quotes one while implying the other is lying twice.' },
 
   { kind: 'algorithm', title: 'The roll call — the O(n) witness', lines: [
     { code: 'roll call over the manifest of n passengers:', note: 'the request: every name, once' },
@@ -1928,11 +1928,11 @@ export const blocks13b: Block[] = [
     { code: '    tick the name aloud', note: 'the work the read buys' },
   ], note: 'Every name is read exactly once: the price is n probes — 60 for the festival, 1,200 for the mela. The loop shape is the class: one pass, constant work per step, and no shortcut, because the question needs every answer.' },
 
-  { kind: 'para', text: 'The fourth rung is the first borrowed one, and the honesty here is the point of the whole lesson. Sorting the festival’s 60-name manifest once — a good comparison sort — costs the scale $60 \\times 6 = 360$ probe-units: roughly one binary-worst-case round of comparisons per name. Why that shape, and not something cheaper? The honest answer is that the proof does not live in this book. The recurrences that describe divide-and-conquer sorting — equations of the shape $T(n) = 2T(n/2) + n$ — are the *Algorithms* book’s material; so is the master method that solves them; so is the classical lower bound saying that comparison sorting itself cannot beat the $n \\log n$ scale in the worst case. This book takes the price the way an engineer takes a supplier’s quote: cited, trusted for this chapter’s arithmetic, and verified in the lender’s own chapters. The register reads $O(n \\log n)$, the festival pays 360, the mela pays $1{,}200 \\times 11 = 13{,}200$, and the pin ledger banks every figure.' },
+  { kind: 'para', text: 'The fourth rung is the first borrowed one, and the honesty here is the point of the whole lesson. Sorting the festival’s 60-name manifest once — a good comparison sort — costs the scale $60 \\times 6 = 360$ probe-units: roughly one binary-worst-case round of comparisons per name. Why that shape, and not something cheaper? The honest answer: the proof does not live in this book. The recurrences that describe divide-and-conquer sorting — equations of the shape $T(n) = 2T(n/2) + n$ — are the *Algorithms* book’s material. So is the master method that solves them. So is the classical lower bound saying that comparison sorting itself cannot beat the $n \\log n$ scale in the worst case. This book takes the price the way an engineer takes a supplier’s quote: cited, trusted for this chapter’s arithmetic, and verified in the lender’s own chapters. The register reads $O(n \\log n)$. The festival pays 360. The mela pays $1{,}200 \\times 11 = 13{,}200$. And the pin ledger banks every figure.' },
 
-  { kind: 'para', text: 'Price the sort against what it buys, because 360 is not a cost — it is an investment. Unsorted, every name search on the festival manifest pays the linear price, 60 probes worst case; sorted, every search pays 6. Compare the two programs over $k$ searches: sort-then-search pays $360 + 6k$; search-the-unsorted-manifest pays $60k$. At $k = 6$ the unsorted program still leads, 360 to 396; at $k = 7$ the sorted program takes the lead for good, 402 to 420, and every search after that widens the gap by 54 probes. Seven searches — one week of the festival’s booking office — and the sort has paid for itself. This little piece of arithmetic is the entire business case for every sorted structure in this book, and you did not need a single theorem to check it.' },
+  { kind: 'para', text: 'Price the sort against what it buys, because 360 is not a cost — it is an investment. Unsorted, every name search on the festival manifest pays the linear price, 60 probes worst case. Sorted, every search pays 6. Compare the two programs over $k$ searches. Sort-then-search pays $360 + 6k$. Search-the-unsorted-manifest pays $60k$. At $k = 6$ the unsorted program still leads, 360 to 396. At $k = 7$ the sorted program takes the lead for good, 402 to 420, and every search after that widens the gap by 54 probes. Seven searches — one week of the festival’s booking office — and the sort has paid for itself. This little piece of arithmetic is the entire business case for every sorted structure in this book. And you did not need a single theorem to check it.' },
 
-  { kind: 'para', text: 'The top rung of this book’s register is the quadratic, and its festival witness is the most physical of the five: the greeting. The Diwali Special has arrived; sixty passengers step onto the platform; festival manners demand that every pair greet — every two passengers, once each. The count is a piece of arithmetic every engineer should be able to do cold, and it is worth doing slowly, because the shape of the count — the number of pairs among $n$ things — returns in every chapter of this book, most loudly in chapter 8, where graphs will count their edges exactly this way.' },
+  { kind: 'para', text: 'The top rung of this book’s register is the quadratic, and its festival witness is the most physical of the five: the greeting. The Diwali Special has arrived. Sixty passengers step onto the platform. Festival manners demand that every pair greet — every two passengers, once each. The count is a piece of arithmetic every engineer should be able to do cold, and it is worth doing slowly. Why? Because the shape of the count — the number of pairs among $n$ things — returns in every chapter of this book, most loudly in chapter 8, where graphs will count their edges exactly this way.' },
 
   { kind: 'derivation', title: 'The Handshake Counted Honestly', statement: 'Sixty passengers stand on the platform. Every pair greets, each pair exactly once. Count the greetings.', steps: [
     { label: 'count ordered greetings', formula: '60 \\times 59 = 3{,}540', explanation: 'Each of the 60 passengers greets the other 59 — but this counts every pair twice: once when A greets B, once when B greets A.' },
@@ -1947,7 +1947,7 @@ export const blocks13b: Block[] = [
     { code: '      greet(passenger[i], passenger[j])', note: 'one greeting per pair: 60 × 59 / 2 = 1,770 in all' },
   ], note: 'Two nested loops, the inner one starting one step later each time, and the pair count falls out — the quadratic class in its purest code shape. The mela’s platform would pay 1,200 × 1,199 / 2 = 719,400 greetings, and chapter 8 will meet this same pair structure again when graphs count their edges.' },
 
-  { kind: 'para', text: 'These five are not an arbitrary handful; they are the census of common growth that real structures actually charge, and the wider literature gives the rungs one-word names: constant, logarithmic, linear, linearithmic, quadratic. (The census runs on past this book’s needs — cubic, exponential — but no structure in chapters 2 through 8 charges those rates for its core operations, and this book’s tables stop where its structures stop.) What makes the census usable is that each rung answers the doubling question differently, and the doubling question is the fastest sanity check an engineer owns: grow the problem twice as large, watch the bill, name the rung. Constant work does not move. Logarithmic work gains a single probe. Linear work doubles. Linearithmic work slightly more than doubles — the $n$ doubles while the $\\log n$ gains one. Quadratic work almost quadruples. The table below prices both ends of the festival world on all five rungs; read its last column aloud until the habits feel like reflexes.' },
+  { kind: 'para', text: 'These five are not an arbitrary handful. They are the census of common growth that real structures actually charge, and the wider literature gives the rungs one-word names: constant, logarithmic, linear, linearithmic, quadratic. (The census runs on past this book’s needs — cubic, exponential — but no structure in chapters 2 through 8 charges those rates for its core operations, and this book’s tables stop where its structures stop.) What makes the census usable is that each rung answers the doubling question differently — and the doubling question is the fastest sanity check an engineer owns. Grow the problem twice as large. Watch the bill. Name the rung. Constant work does not move. Logarithmic work gains a single probe. Linear work doubles. Linearithmic work slightly more than doubles — the $n$ doubles while the $\\log n$ gains one. Quadratic work almost quadruples. The table below prices both ends of the festival world on all five rungs. Read its last column aloud until the habits feel like reflexes.' },
 
   { kind: 'table', caption: 'The register priced at both ends of the festival world — the 60-passenger Diwali Special and the 1,200-passenger Mela Special — with each rung’s doubling habit named.', head: ['the class', 'the festival, n = 60', 'the mela, n = 1,200', 'when n doubles'], rows: [
     ['$O(1)$', '1 read — computed', '1 read — computed', 'unchanged'],
@@ -1957,7 +1957,7 @@ export const blocks13b: Block[] = [
     ['$O(n^2)$', '1,770 greetings', '$\\frac{1{,}200 \\times 1{,}199}{2} = 719{,}400$ greetings', 'nearly ×4'],
   ] },
 
-  { kind: 'para', text: 'Now read the mela column downward and feel the rungs separate. The computed berth read pays the same single stride at both ends — the constant class’s indifference. The binary search pays 11 for twenty times the names — the logarithm’s near-indifference. The roll call pays a flat twenty times more — linearity’s honesty. The sort pays 13,200 against 360, about thirty-seven times — a little ahead of the twentyfold roster, because each of the mela’s rounds is itself dearer: 11 probes where the festival’s cost 6. And the handshake pays 719,400 greetings against 1,770 — just over four hundredfold — because 20 is the factor on $n$ and $20^2 = 400$ is the factor on $n^2$, with the exact bill running a shade above four hundred since the $-n$ correction inside $\\frac{n(n-1)}{2}$ matters relatively less as the crowd grows. This is the whole point of the register, drawn in a single column: the class of the operation decides how the bill responds to the world’s growth, and no amount of clever constant-factor tuning moves an operation between rungs.' },
+  { kind: 'para', text: 'Now read the mela column downward and feel the rungs separate. The computed berth read pays the same single stride at both ends — the constant class’s indifference. The binary search pays 11 for twenty times the names — the logarithm’s near-indifference. The roll call pays a flat twenty times more — linearity’s honesty. The sort pays 13,200 against 360, about thirty-seven times — a little ahead of the twentyfold roster, because each of the mela’s rounds is itself dearer: 11 probes where the festival’s cost 6. And the handshake pays 719,400 greetings against 1,770 — just over four hundredfold. Why? 20 is the factor on $n$, and $20^2 = 400$ is the factor on $n^2$ — with the exact bill running a shade above four hundred, since the $-n$ correction inside $\\frac{n(n-1)}{2}$ matters relatively less as the crowd grows. This is the whole point of the register, drawn in a single column. The class of the operation decides how the bill responds to the world’s growth. And no amount of clever constant-factor tuning moves an operation between rungs.' },
 
   { kind: 'formula', name: 'the binary worst case on n sorted names', latex: '\\left\\lceil \\log_2 n \\right\\rceil', note: 'The halving law in symbols: each probe halves the live range, so the walk ends within ⌈log₂ n⌉ probes. The festival: ⌈log₂ 60⌉ = 6. The mela: ⌈log₂ 1,200⌉ = 11.' },
 
@@ -2086,11 +2086,11 @@ function ds13BoundaryMapSvg(): string {
 export const blocks13c: Block[] = [
   { kind: 'heading', text: 'The Borrowed Boundary, Drawn Honestly' },
 
-  { kind: 'para', text: 'Time to pay the debt of honesty in full, because a borrowed vocabulary used without acknowledgement is how textbooks teach incantations. The analysis craft — the machinery that proves growth claims — belongs to the shelf’s *Algorithms* book, and the division of property is sharp. The lender owns the recurrences: the equations, of the shape $T(n) = 2T(n/2) + n$, that describe the cost of divide-and-conquer methods. The lender owns the master method: the cookbook that solves those recurrences without re-deriving the mathematics each time. The lender owns the lower bounds: the proofs that wall the prices in — among them the classical result that comparison sorting cannot beat the $n \\log n$ scale in the worst case, which is why the sort-once price of 360 is the register’s honest scale and not merely one supplier’s quotation. And the lender owns the full notation family — $\\Theta$, $\\Omega$, little-$o$ — with all its proof obligations. None of that machinery appears in this book except as a citation, and the citation names its chapter.' },
+  { kind: 'para', text: 'Time to pay the debt of honesty in full, because a borrowed vocabulary used without acknowledgement is how textbooks teach incantations. The analysis craft — the machinery that proves growth claims — belongs to the shelf’s *Algorithms* book, and the division of property is sharp. The lender owns the recurrences: the equations, of the shape $T(n) = 2T(n/2) + n$, that describe the cost of divide-and-conquer methods. The lender owns the master method: the cookbook that solves those recurrences without re-deriving the mathematics each time. The lender owns the lower bounds: the proofs that wall the prices in — among them the classical result that comparison sorting cannot beat the $n \\log n$ scale in the worst case, which is why the sort-once price of 360 is the register’s honest scale and not merely one supplier’s quotation. And the lender owns the full notation family — $\\Theta$, $\\Omega$, little-$o$ — with all its proof obligations. None of that machinery appears in this book except as a citation. And the citation names its chapter.' },
 
-  { kind: 'para', text: 'This book’s property is smaller, sharper, and entirely its own: the per-structure cost table. One honest table per chapter, listing each structure’s operations and the class each one charges, priced in a named unit, worst case unless stated otherwise. The probe unit is this book’s coin. The exactness discipline — $\\lceil \\log_2 60 \\rceil = 6$, never “about 6” — is this book’s law, inherited from lesson 1.1’s ledgers, where the nine-probe name search and the four-probe binary walk were counted to the digit. The structures themselves — the nine of the map, from arrays to graphs — are this book’s territory through chapters 2 to 8. When a later chapter prices one of its operations, the price will be ours and the proof of it — a recurrence, solved — will be the lender’s; the chapter will say so at its table’s foot, every time, because a cost table that hides where its proofs live is not honest.' },
+  { kind: 'para', text: 'This book’s property is smaller, sharper, and entirely its own: the per-structure cost table. One honest table per chapter, listing each structure’s operations and the class each one charges, priced in a named unit, worst case unless stated otherwise. The probe unit is this book’s coin. The exactness discipline — $\\lceil \\log_2 60 \\rceil = 6$, never “about 6” — is this book’s law, inherited from lesson 1.1’s ledgers, where the nine-probe name search and the four-probe binary walk were counted to the digit. The structures themselves — the nine of the map, from arrays to graphs — are this book’s territory through chapters 2 to 8. When a later chapter prices one of its operations, the price is ours and the proof of it — a recurrence, solved — is the lender’s. The chapter will say so at its table’s foot, every time. A cost table that hides where its proofs live is not honest.' },
 
-  { kind: 'para', text: 'One more piece of the exactness discipline, because the borrowing must not blur what this book counts exactly. The register’s exponents live among the real numbers, but probes are whole: a walk that mathematically wants 5.91 comparisons pays 6, and the notation for that rounding-up is the ceiling, written ⌈x⌉ — the smallest integer not smaller than x. This is why the binary worst case on the festival manifest is $\\lceil \\log_2 60 \\rceil = 6$, exact, certified by the sandwich $2^5 = 32 < 60 \\le 64 = 2^6$, and not “about 6”: a count is a count. The same discipline ran all through lesson 1.1’s ledgers — the 9 probes that found Indrayani, the 15 that exhausted the unsorted roster, the 4 of the mids walk 8, 12, 10, 11 — and it will run through every table from chapter 2 onward. The floor, ⌊x⌋ — the largest integer not larger than x — will earn its keep in chapter 5, where tree levels round the other way. A book that rounds carelessly at the small end is teaching you to guess at the large end, and this book refuses.' },
+  { kind: 'para', text: 'One more piece of the exactness discipline, because the borrowing must not blur what this book counts exactly. The register’s exponents live among the real numbers, but probes are whole: a walk that mathematically wants 5.91 comparisons pays 6. The notation for that rounding-up is the ceiling, written ⌈x⌉ — the smallest integer not smaller than x. This is why the binary worst case on the festival manifest is $\\lceil \\log_2 60 \\rceil = 6$, exact, certified by the sandwich $2^5 = 32 < 60 \\le 64 = 2^6$ — and not “about 6”. A count is a count. The same discipline ran all through lesson 1.1’s ledgers — the 9 probes that found Indrayani, the 15 that exhausted the unsorted roster, the 4 of the mids walk 8, 12, 10, 11 — and it will run through every table from chapter 2 onward. The floor, ⌊x⌋ — the largest integer not larger than x — will earn its keep in chapter 5, where tree levels round the other way. A book that rounds carelessly at the small end is teaching you to guess at the large end. This book refuses.' },
 
   { kind: 'callout', tone: 'theorem', title: 'The floors-and-ceilings law', text: '$\\lceil \\log_2 60 \\rceil = 6$ EXACT — never “about 6”. The certification is the power-of-two sandwich: $2^5 = 32 < 60 \\le 64 = 2^6$. The same law prices the mela — $2^{10} = 1{,}024 < 1{,}200 \\le 2{,}048 = 2^{11}$, so $\\lceil \\log_2 1{,}200 \\rceil = 11$ — and the ladder’s rungs 120, 240, 480, 960 and 1,920 at 7, 8, 9, 10 and 11 the same way. Where this book prints a count, the count is exact; where the register prints a class, the class is honest about being a class.' },
 
@@ -2106,11 +2106,11 @@ export const blocks13c: Block[] = [
     ['the B+ tree', 'Database Management Systems', 'cross-referenced at chapter 5, grown there'],
   ] },
 
-  { kind: 'para', text: 'What does returning the loan with interest actually mean? Walk it forward. Chapters 2 through 8 publish their tables: arrays, lists, stacks, queues, trees, heaps, hash tables, graphs — each structure priced, each price honest, each proof either given in a line or cited to the lender. By chapter 9 the book owns a complete price list, and that is the interest: the borrowed register arrives as five abstract symbols and returns as five classes with a named structure standing under each one. At that point an algorithm’s fit to a structure can be argued from prices — this search needs a sorted array, that insertion pattern needs a linked head, this priority queue needs a heap — and the engineer holding the argument needs no recurrence solved on the spot to make it. The *Algorithms* book then takes its vocabulary back into richer territory: lower-bound proofs, algorithm design families, the red-black trees this book names but never grows. Two books, one boundary, and the reader who works through both holds the whole craft.' },
+  { kind: 'para', text: 'What does returning the loan with interest actually mean? Walk it forward. Chapters 2 through 8 publish their tables: arrays, lists, stacks, queues, trees, heaps, hash tables, graphs — each structure priced, each price honest, each proof either given in a line or cited to the lender. By chapter 9 the book owns a complete price list, and that is the interest. The borrowed register arrives as five abstract symbols and returns as five classes with a named structure standing under each one. At that point an algorithm’s fit to a structure can be argued from prices — this search needs a sorted array, that insertion pattern needs a linked head, this priority queue needs a heap — and the engineer holding the argument needs no recurrence solved on the spot to make it. The *Algorithms* book then takes its vocabulary back into richer territory: lower-bound proofs, algorithm design families, the red-black trees this book names but never grows. Two books, one boundary. And the reader who works through both holds the whole craft.' },
 
   { kind: 'heading', text: 'The Spine of the Book: One Honest Table per Structure' },
 
-  { kind: 'para', text: 'Here is the discipline this lesson exists to install, pinned once and honoured everywhere after: every later chapter prices operations against structures on one honest table. The columns never change — the operations a structure offers, the class each one charges, the unit the prices are counted in, worst case unless a stated average is quoted. The rows are the chapters, and the register below names them all. Read it as a promise, not a table of contents: by the time the book ends you will be able to reproduce every row from memory, priced, because pricing them is what the chapters are for. The GATE lens matters here too, and it is drawn below the list.' },
+  { kind: 'para', text: 'Here is the discipline this lesson exists to install, pinned once and honoured everywhere after: every later chapter prices operations against structures on one honest table. The columns never change — the operations a structure offers, the class each one charges, the unit the prices are counted in, worst case unless a stated average is quoted. The rows are the chapters, and the register below names them all. Read it as a promise, not a table of contents. By the time the book ends you will be able to reproduce every row from memory, priced — because pricing them is what the chapters are for. The GATE lens matters here too, and it is drawn below the list.' },
 
   { kind: 'list', marker: 'decimal', items: [
     'Chapter 2 — arrays and strings: access, insert, delete, search — the address-arithmetic contract; access already priced $O(1)$ by this lesson’s berth witness.',
@@ -2122,9 +2122,9 @@ export const blocks13c: Block[] = [
     'Chapter 8 — graphs: add edge, list neighbours, traverse — priced on the vertex and edge counts together, with the Mathematics shelf’s *Discrete Mathematics* owning the graph theory as mathematics.',
   ] },
 
-  { kind: 'callout', tone: 'exam', title: 'THE GATE LENS', text: 'GATE CSE Section 4 — “Programming and Data Structures” — names the roster this register opens: arrays, stacks, queues, linked lists, trees, BSTs, heaps. Chapters 2 through 6 of this book walk exactly that roster, and the examination’s standing question form is time-complexity identification: a fragment or an operation is described, and the class must be named. The drill this lesson arms you for is three moves: count the honest unit (how many probes, in terms of n?), find the doubling habit (what happens at 2n?), name the rung. The register plus the doubling habits is the complete toolkit, and the wrong options the paper offers are usually a neighbouring rung — linearithmic quoted for quadratic, logarithmic quoted for linear.' },
+  { kind: 'callout', tone: 'exam', title: 'THE GATE LENS', text: 'GATE CSE Section 4 — “Programming and Data Structures” — names the roster this register opens: arrays, stacks, queues, linked lists, trees, BSTs, heaps. Chapters 2 through 6 of this book walk exactly that roster. And the examination’s standing question form is time-complexity identification: a fragment or an operation is described, and the class must be named. The drill this lesson arms you for is three moves. Count the honest unit (how many probes, in terms of n?). Find the doubling habit (what happens at 2n?). Name the rung. The register plus the doubling habits is the complete toolkit. And the wrong options the paper offers are usually a neighbouring rung — linearithmic quoted for quadratic, logarithmic quoted for linear.' },
 
-  { kind: 'para', text: 'The contract closes where it opened, at a price tag. You now hold the register and can read it: five classes, five habits, five railway witnesses — the computed berth, the halved manifest, the roll call, the borrowed sort, the platform handshake. You can write it: $O(1)$, $O(\\log n)$, $O(n)$, $O(n \\log n)$, $O(n^2)$, each meaning growth up to a constant, each honestly borrow-marked. And you can demand it: no cost table in the rest of this book gets to price in an unnamed unit, quote an average while implying a worst case, or round a count that could have been exact. One station remains on this chapter’s line — the unit review, which re-runs the three lessons’ witnesses and hands you the map of the road ahead. Beyond it, chapter 2 opens the first structure on the table: arrays and strings, the contiguous contract, address arithmetic — a chapter whose most important row, you now know, was priced a lesson early, by a conductor who never once searched for a berth.' },
+  { kind: 'para', text: 'The contract closes where it opened, at a price tag. You now hold the register and can read it: five classes, five habits, five railway witnesses — the computed berth, the halved manifest, the roll call, the borrowed sort, the platform handshake. You can write it: $O(1)$, $O(\\log n)$, $O(n)$, $O(n \\log n)$, $O(n^2)$ — each meaning growth up to a constant, each honestly borrow-marked. And you can demand it: no cost table in the rest of this book gets to price in an unnamed unit, quote an average while implying a worst case, or round a count that could have been exact. One station remains on this chapter’s line — the unit review, which re-runs the three lessons’ witnesses and hands you the map of the road ahead. Beyond it, chapter 2 opens the first structure on the table: arrays and strings, the contiguous contract, address arithmetic. And its most important row, you now know, was priced a lesson early — by a conductor who never once searched for a berth.' },
 
   { kind: 'quiz', title: 'Check yourself', items: [
     {
@@ -2137,7 +2137,7 @@ export const blocks13c: Block[] = [
         'One array read plus one comparison — two named parts, and no hiding place for extra work.',
       ],
       answer: 4,
-      explain: 'The pinned unit: one probe = one array read plus one comparison, and every walk in lesson 1.1 was counted in exactly this currency — the 9 that found Indrayani, the 15 that exhausted the roster, the 4 of the mids walk. Option 0 prices time, which is machine-dependent: the same walk pays the same count on every machine ever built, and only the clock differs. Option 1 forgets that the verdict is real work — a search without comparisons is not a search. Option 2 counts iterations, but a loop pass is not a fixed currency: one pass may hide one read, three reads or none. Option 3 inverts the honesty — the read is half the work of every search, and a unit that ignores it underprices every walk ever taken.',
+      explain: 'The pinned unit: one probe = one array read plus one comparison. Every walk in lesson 1.1 was counted in exactly this currency — the 9 that found Indrayani, the 15 that exhausted the roster, the 4 of the mids walk. Option 0 prices time, which is machine-dependent: the same walk pays the same count on every machine ever built, and only the clock differs. Option 1 forgets that the verdict is real work — a search without comparisons is not a search. Option 2 counts iterations, but a loop pass is not a fixed currency: one pass may hide one read, three reads or none. Option 3 inverts the honesty — the read is half the work of every search, and a unit that ignores it underprices every walk ever taken.',
     },
     {
       q: 'The reservation chart is pinned to the coach door. Why is berth $i$ priced $O(1)$?',
@@ -2149,7 +2149,7 @@ export const blocks13c: Block[] = [
         'Because every berth read is followed by exactly one comparison, and one comparison is constant work.',
       ],
       answer: 1,
-      explain: 'The pinned witness: berth $i$ of a coach sits at offset base + $i$ — the seat number is computed, not searched. No positions are walked and no range is halved; arithmetic names the address in one stride, and the price does not move whether the coach holds the festival’s 60 berths or the mela’s 1,200. Option 0 confuses smallness with constancy — “small enough” expires the moment $n$ grows, while the class $O(1)$ never does. Option 2 invents a search where none exists: the berth’s place is not looked for at all, so the logarithm never enters. Option 3 leans on a human cache, and no price tag in this book may depend on somebody’s memory. Option 4 describes the probe unit rather than the witness — the berth read pays its read and skips the comparison entirely, because nothing is searched.',
+      explain: 'The pinned witness: berth $i$ of a coach sits at offset base + $i$ — the seat number is COMPUTED, not searched. No positions are walked and no range is halved. Arithmetic names the address in one stride, and the price does not move whether the coach holds the festival’s 60 berths or the mela’s 1,200. Option 0 confuses smallness with constancy — “small enough” expires the moment $n$ grows, while the class $O(1)$ never does. Option 2 invents a search where none exists: the berth’s place is not looked for at all, so the logarithm never enters. Option 3 leans on a human cache, and no price tag in this book may depend on somebody’s memory. Option 4 describes the probe unit rather than the witness — the berth read pays its read and skips the comparison entirely, because nothing is searched.',
     },
     {
       q: 'Sorting the 60-passenger festival manifest once — what does the borrowed $O(n \\log n)$ register price it at, in probe-units?',
@@ -2161,7 +2161,7 @@ export const blocks13c: Block[] = [
         '1,770 probe-units — the same as the festival handshake, since both touch all the passengers.',
       ],
       answer: 3,
-      explain: 'The pinned price: sorting the 60-manifest once costs the scale $60 \\times 6 = 360$ probe-units — the linear pass (60) priced against the logarithmic rounds ($\\lceil \\log_2 60 \\rceil = 6$), taken on loan from the lender’s chapters. Option 0 quotes the roll call: 60 is the price of reading the manifest, not of sorting it. Option 1 adds where the register multiplies — $60 + 6 = 66$ is one pass plus one search, not the sort’s structure. Option 2 subtracts a discount nobody granted — the scale is 360 exact, and nothing about the sort comes free. Option 4 quotes the handshake — 1,770 is the all-pairs greeting count, the quadratic witness, a different job entirely.',
+      explain: 'The pinned price: sorting the 60-manifest once costs the scale $60 \\times 6 = 360$ probe-units — the linear pass (60) priced against the logarithmic rounds ($\\lceil \\log_2 60 \\rceil = 6$), taken on loan from the lender’s chapters. Option 0 quotes the roll call: 60 is the price of READING the manifest, not of sorting it. Option 1 adds where the register multiplies — $60 + 6 = 66$ is one pass plus one search, not the sort’s structure. Option 2 subtracts a discount nobody granted — the scale is 360 exact, and nothing about the sort comes free. Option 4 quotes the handshake — 1,770 is the all-pairs greeting count, the quadratic witness, a different job entirely.',
     },
     {
       q: 'The boundary is drawn honestly. In the division this lesson pins, what does THIS book own?',
@@ -2173,7 +2173,7 @@ export const blocks13c: Block[] = [
         'The asymptotic craft itself — growth up to a constant, in all its forms and notations.',
       ],
       answer: 0,
-      explain: 'The pinned division: the *Algorithms* book owns the analysis craft — the recurrences, the master method, the lower bounds — and this book owns the per-structure cost table, the prices the structures charge. Options 1, 2 and 3 name the lender’s property item by item: the recurrence equations, the cookbook that solves them, and the proofs that wall the sort prices in — each lives in the sibling book, cross-referenced, never duplicated. Option 4 overreaches the farthest: the craft as a whole — the notation family, the proof techniques, the lower-bound machinery — is exactly what is NOT borrowed; only the five-class register is, used honestly and returned with interest at chapter 9.',
+      explain: 'The pinned division: the *Algorithms* book owns the analysis craft — the recurrences, the master method, the lower bounds — and this book owns the per-structure cost table, the prices the structures charge. Options 1, 2 and 3 name the lender’s property item by item: the recurrence equations, the cookbook that solves them, and the proofs that wall the sort prices in — each lives in the sibling book, cross-referenced, never duplicated. Option 4 overreaches the farthest: the craft as a whole — the notation family, the proof techniques, the lower-bound machinery — is exactly what is NOT borrowed. Only the five-class register is, used honestly and returned with interest at chapter 9.',
     },
     {
       q: 'The manifest doubles from 960 to 1,920 passengers. What happens to the binary worst case, exactly?',
@@ -2361,17 +2361,17 @@ function ds1RConceptMapSvg(): string {
 
 export const blocks1Ra: Block[] = [
   { kind: 'heading', text: 'The Unit Recited' },
-  { kind: 'para', text: 'Unit 1 asked one question in three moves, and this review is the fourth: three content seats plus this completion review make four lessons — the unit census. Seat 1.1, *Why Organisation Beats Brute Force*, asked what organisation costs and what it buys, and answered with walks on a real roster: a by-name scan that reads nine cells to reach Indrayani, a binary walk that reads four to reach Kiran. Seat 1.2, *The Abstract Data Type Idea*, asked what a structure promises rather than how it happens to keep the promise, and answered with three contracts — a List of five operations, a Stack of four, a Queue of four. Seat 1.3, *The Complexity Contract, Borrowed*, asked how those promises are priced, and answered with a five-class vocabulary borrowed from the Algorithms book and returned with the boundary named honestly. This review recites the whole of it: the world, the map, the witnesses, the exam register, and the doorstep to chapter 2.' },
-  { kind: 'para', text: 'Seat 1.1’s argument deserves the first recital, because every later number in the unit leans on it. The 8:05 Ambavane service carries fifteen passengers recorded by PNR in strictly ascending order — and that sortedness is the entry ticket. Searching by NAME still walks, because the ledger is PNR-sorted, not name-sorted: reaching Indrayani costs nine probes, reaching Omkar at position 15 costs fifteen, and an absent name also exhausts fifteen. Searching by PNR on the sorted ledger halves instead: Kiran, PNR 47187, is found at positions 8, 12, 10, 11 — four probes — and an absent 46000 also pays exactly four before landing in the gap between Indrayani 45905 and Jayant 46546. Behind both walks stands the worst-case law ⌈log₂ 15⌉ = 4, because 2³ = 8 < 15 ≤ 16 = 2⁴. Then the scale honesty: the sixty-passenger Diwali Special pays sixty probes linear, 30.5 on average, but only six sorted; the twelve-hundred-passenger Mela Special pays 1,200 against eleven.' },
-  { kind: 'para', text: 'Seat 1.2’s argument: a structure is first a CONTRACT. An abstract data type names its operations — the what — and deliberately hides its representation — the how is never promised. The List ADT carries five verbs, access, insert, delete, search and length, which are exactly the operations seat 1.1’s walks performed; the Stack carries push, pop, peek and isEmpty, and the buffet coach’s plate dispenser walked them: push t1, t2, t3, t4, and four pops serve t4, t3, t2, t1 — the last-in plate serves first. The Queue carries enqueue, dequeue, front and isEmpty, and the tea-stall line walked them: Anaya, Bhaskar, Chinmay and Divya enqueue, a dequeue serves Anaya — first in, first served — leaving Bhaskar at the front and length three. And the seat’s honesty: one contract, two futures. The same List priced as an array buys access in $O(1)$ and pays $O(n)$ to insert at the head; priced as a linked list the tags swap — the cost table is the honest difference.' },
-  { kind: 'para', text: 'Seat 1.3’s argument: every price is a growth family, and the vocabulary is borrowed. One probe — one array read plus one comparison — is the unit every table prices. The berth arithmetic buys the constant class: berth i sits at offset base + i, the seat number computed, not searched. The sorted search is $O(\\log n)$: sixty passengers cost six probes, twelve hundred cost eleven. Reading the whole manifest is $O(n)$. Sorting it once is $O(n \\log n)$ — the sixty-cell festival manifest pays the scale 60 × 6 = 360 probe-units, paid once at the door. The festival handshake — every pair of the sixty greeting — is $O(n^2)$ at 60 × 59 / 2 = 1,770 greetings. The borrowed boundary was named and kept: the Algorithms book owns the recurrences, the master method and the lower bounds; this book owns the per-structure cost table, and returns the analysis craft with interest at chapter 9.' },
-  { kind: 'para', text: 'One more census belongs to the recital: the exam lens. GATE CSE Section 4, *Programming and Data Structures*, names arrays, stacks, queues, linked lists, trees, BSTs and heaps — the register this unit opens and chapters 2 through 6 fill. Each content seat closed on that lens, and the craft census below collects it whole: probe-walking traces, complexity identification, contract identification. If the review has one exam-facing promise, it is this — by the weekend you can do all three forms cold on this roster, with the ledger in your head rather than on your screen.' },
-  { kind: 'callout', tone: 'insight', title: 'The unit in one sentence', text: 'Organisation is an engineering discipline: every structure is a promise — a contract naming operations — plus a price — a growth class on an honest cost table — and the engineer’s job is to buy the right pair for the roster at hand. Unit 1 built that sentence word by word: brute force measured, organisation bought, the contract written, the price borrowed. Every later chapter of this book prices one more structure on the same table.' },
-  { kind: 'para', text: 'How this review works: five moves, in the order the unit taught them. First the world is recited whole, so that every number which follows has an address rather than a footnote. Second, the concept map is walked edge by edge — four stations, four named edges, each edge a question. Third, every pinned witness is re-run, not merely named: the probe ledgers are re-drawn and the arithmetic is re-performed. Fourth, the craft census drills the three standing exam forms against the GATE Section 4 register, and lays out the week plan. Fifth, the doorstep: chapter 2, *Arrays and Strings*, where the first structure walks onto the table. Read with a pencil — a review is a re-run, or it is nothing.' },
+  { kind: 'para', text: 'Unit 1 asked one question in three moves, and this review is the fourth: three content seats plus this completion review make four lessons — the unit census. Seat 1.1, *Why Organisation Beats Brute Force*, asked what organisation costs and what it buys, and answered with walks on a real roster: a by-name scan that reads nine cells to reach Indrayani, and a binary walk that reads four to reach Kiran. Seat 1.2, *The Abstract Data Type Idea*, asked what a structure promises — rather than how it keeps the promise — and answered with three contracts: a List of five operations, a Stack of four, a Queue of four. Seat 1.3, *The Complexity Contract, Borrowed*, asked how those promises are priced, and answered with a five-class vocabulary borrowed from the Algorithms book and returned with the boundary named honestly. This review recites the whole of it: the world, the map, the witnesses, the exam register, and the doorstep to chapter 2.' },
+  { kind: 'para', text: 'Seat 1.1’s argument deserves the first recital, because every later number in the unit leans on it. The 8:05 Ambavane service carries fifteen passengers recorded by PNR in strictly ascending order — and that sortedness is the entry ticket. Search by NAME and you still walk, because the ledger is PNR-sorted, not name-sorted. Reaching Indrayani costs nine probes. Reaching Omkar at position 15 costs fifteen. An absent name also exhausts fifteen. Search by PNR on the sorted ledger and you halve instead. Kiran, PNR 47187, is found at positions 8, 12, 10, 11 — four probes. An absent 46000 also pays exactly four, landing in the gap between Indrayani 45905 and Jayant 46546. Behind both walks stands the worst-case law ⌈log₂ 15⌉ = 4, because 2³ = 8 < 15 ≤ 16 = 2⁴. Then the scale honesty: the sixty-passenger Diwali Special pays sixty probes linear, 30.5 on average, but only six sorted. The twelve-hundred-passenger Mela Special pays 1,200 against eleven.' },
+  { kind: 'para', text: 'Seat 1.2’s argument: a structure is first a CONTRACT. An abstract data type names its operations — the what — and deliberately hides its representation — the how is never promised. The List ADT carries five verbs: access, insert, delete, search and length. They are exactly the operations seat 1.1’s walks performed. The Stack carries push, pop, peek and isEmpty, and the buffet coach’s plate dispenser walked them: push t1, t2, t3, t4, and four pops serve t4, t3, t2, t1 — the last-in plate serves first. The Queue carries enqueue, dequeue, front and isEmpty, and the tea-stall line walked them: Anaya, Bhaskar, Chinmay and Divya enqueue; a dequeue serves Anaya — first in, first served — leaving Bhaskar at the front and length three. And the seat’s honesty: one contract, two futures. The same List priced as an array buys access in $O(1)$ and pays $O(n)$ to insert at the head. Priced as a linked list, the tags swap. The cost table is the honest difference.' },
+  { kind: 'para', text: 'Seat 1.3’s argument: every price is a growth family, and the vocabulary is borrowed. One probe — one array read plus one comparison — is the unit every table prices. The berth arithmetic buys the constant class: berth i sits at offset base + i, the seat number computed, not searched. The sorted search is $O(\\log n)$: sixty passengers cost six probes, twelve hundred cost eleven. Reading the whole manifest is $O(n)$. Sorting it once is $O(n \\log n)$ — the sixty-cell festival manifest pays the scale 60 × 6 = 360 probe-units, paid once at the door. The festival handshake — every pair of the sixty greeting — is $O(n^2)$ at 60 × 59 / 2 = 1,770 greetings. And the borrowed boundary was named and kept: the Algorithms book owns the recurrences, the master method and the lower bounds. This book owns the per-structure cost table, and returns the analysis craft with interest at chapter 9.' },
+  { kind: 'para', text: 'One more census belongs to the recital: the exam lens. GATE CSE Section 4, *Programming and Data Structures*, names arrays, stacks, queues, linked lists, trees, BSTs and heaps — the register this unit opens and chapters 2 through 6 fill. Each content seat closed on that lens, and the craft census below collects it whole: probe-walking traces, complexity identification, contract identification. If the review has one exam-facing promise, it is this. By the weekend you can do all three forms cold on this roster, with the ledger in your head rather than on your screen.' },
+  { kind: 'callout', tone: 'insight', title: 'The unit in one sentence', text: 'Organisation is an engineering discipline: every structure is a promise — a contract naming operations — plus a price — a growth class on an honest cost table — and the engineer’s job is to buy the right pair for the roster at hand. Unit 1 built that sentence word by word: brute force measured, organisation bought, the contract written, the price borrowed. Every later chapter of this book prices one more structure on the same table. Say the sentence aloud once — it is the whole unit, folded small.' },
+  { kind: 'para', text: 'How this review works: five moves, in the order the unit taught them. First the world is recited whole, so that every number which follows has an address rather than a footnote. Second, the concept map is walked edge by edge — four stations, four named edges, each edge a question. Third, every pinned witness is re-run, not merely named: the probe ledgers are re-drawn and the arithmetic is re-performed. Fourth, the craft census drills the three standing exam forms against the GATE Section 4 register, and lays out the week plan. Fifth, the doorstep: chapter 2, *Arrays and Strings*, where the first structure walks onto the table. Read with a pencil. A review is a re-run, or it is nothing.' },
   { kind: 'heading', text: 'The World, Recited Whole' },
   { kind: 'para', text: 'The Amba Valley Railway is a narrow-gauge heritage line in the Sahyadri foothills, and it is ours: eight stations — Ambavane, Bhorgiri, Cheladi, Dhamane, Ekveera, Fagane, Ghodegoan and Hadshi. The morning service departs Ambavane at 8:05 and works the valley, and its manifest is a roster of fifteen passengers, each with a five-digit PNR, recorded in strictly ascending PNR order. That sortedness is not decoration — every binary walk in the unit stood on it, and the ledger below re-prints it as the entry ticket. The festivals scale the same problem up: the Diwali Special carries sixty passengers, and the Mela Special carries twelve hundred.' },
-  { kind: 'para', text: 'Why three sizes? Because the unit’s honesty is arithmetic on scale. Fifteen names price the walks you can check by hand, end to end, in under a minute. Sixty prices the festival census — linear worst 60, average success (1 + 60) / 2 = 30.5, binary worst 6. Twelve hundred prices the Mela census — linear 1,200 against binary 11 — and the twenty-fold arithmetic closes it: twenty times the passengers cost five extra probes, six to eleven. When a later chapter claims a structure is fast, it is against this ladder of witnesses that the claim gets measured.' },
-  { kind: 'para', text: 'The world is our own on purpose, and the discipline matters: every number this unit printed is a measurement on this exact world — no borrowed rosters, no imported war stories. The ledger below is the whole cast, so recite it until the platform feels familiar. Position 8 is Harsh at 45264, the first mid every binary walk reads. Position 9 is Indrayani at 45905, the by-name walk’s destination; position 11 is Kiran at 47187, the canonical found-target. The two famous gaps sit between positions 9 and 10 — where the absent 46000 lands between 45905 and 46546 — and between positions 7 and 8, where the fresh drill’s 44970 lands between Gauri 44603 and Harsh 45264.' },
+  { kind: 'para', text: 'Why three sizes? Because the unit’s honesty is arithmetic on scale. Fifteen names price the walks you can check by hand, end to end, in under a minute. Sixty prices the festival census — linear worst 60, average success (1 + 60) / 2 = 30.5, binary worst 6. Twelve hundred prices the Mela census — linear 1,200 against binary 11 — and the twenty-fold arithmetic closes it: twenty times the passengers cost five extra probes, six to eleven. When a later chapter claims a structure is fast, it is against this ladder of witnesses that the claim gets measured. Keep the ladder in your pocket; it answers most exam traps before they finish being asked.' },
+  { kind: 'para', text: 'The world is our own on purpose, and the discipline matters: every number this unit printed is a measurement on this exact world — no borrowed rosters, no imported war stories. The ledger below is the whole cast, so recite it until the platform feels familiar. Position 8 is Harsh at 45264, the first mid every binary walk reads. Position 9 is Indrayani at 45905, the by-name walk’s destination. Position 11 is Kiran at 47187, the canonical found-target. The two famous gaps sit between positions 9 and 10 — where the absent 46000 lands between 45905 and 46546 — and between positions 7 and 8, where the fresh drill’s 44970 lands between Gauri 44603 and Harsh 45264.' },
   { kind: 'table', caption: 'The 15-passenger ledger of the 8:05 Ambavane service — PNRs strictly ascending, the entry ticket every binary walk of the unit stood on.', head: ['position', 'PNR', 'passenger'], rows: [
     ['1', '41207', 'Anaya'],
     ['2', '41538', 'Bhaskar'],
@@ -2455,28 +2455,28 @@ function ds1RBookMapSvg(): string {
 
 export const blocks1Rb: Block[] = [
   { kind: 'heading', text: 'The Concept Map, Edge by Edge' },
-  { kind: 'para', text: 'A concept map earns its keep only if its edges carry questions — otherwise it is furniture. The unit’s map has four stations and four named edges, and each edge is a question you should be able to answer standing up, without notes, before you call the unit finished. The table recites the four; the paragraphs after walk them one at a time.' },
+  { kind: 'para', text: 'A concept map earns its keep only if its edges carry questions — otherwise it is furniture. The unit’s map has four stations and four named edges, and each edge is a question you should be able to answer standing up, without notes, before you call the unit finished. The table recites the four. The paragraphs after walk them one at a time. Say each edge’s question aloud before reading its answer — that is the audit.' },
   { kind: 'table', caption: 'The four edges of the unit’s concept map, each with its question and the pinned witness that answers it.', head: ['edge', 'the question it asks', 'the pinned witness that answers'], rows: [
     ['1 · brute force → organisation', 'what does the sort buy?', 'the line becomes the logarithm: 9 and 15 by name, 4 by PNR'],
     ['2 · organisation → the contract', 'what survives the implementation swap?', 'the operations only: List 5, Stack 4, Queue 4 — the what, never the how'],
     ['3 · the contract → the price', 'what does the table price?', 'one contract, two futures: array access $O(1)$ against linked access $O(n)$'],
     ['4 · the price → the nine structures', 'where does the book walk next?', 'the register of chapters 2–8, from array to disjoint set'],
   ] },
-  { kind: 'para', text: 'Edge one — the sort, paid once. Before organisation, search reads: Indrayani by name costs nine probes, because the ledger is PNR-sorted and names did not inherit that order; Omkar at position fifteen costs the whole roster, and an absent name also exhausts fifteen, because only the roster’s end can say no. After the sort, search halves: Kiran’s PNR 47187 is found at 8, 12, 10, 11 — four probes — and the absent 46000 pays the same four before its verdict lands in the gap between 45905 and 46546. What the sort buys, then, is the exchange of the line for the logarithm at every future search; what it costs is paid once — seat 1.3 priced the sixty-cell sort at 360 probe-units, the borrowed $O(n \\log n)$ scale. And the sort-honesty rides along: the organisation buys PNR search only, so a name search still walks.' },
-  { kind: 'para', text: 'Edge two — the what, never the how. Organisation is infrastructure someone must own, and ownership needs a promise that outlives any particular machine or vendor. The abstract data type is that promise: a named set of operations, with the representation deliberately hidden. The List’s five verbs — access, insert, delete, search, length — are exactly what seat 1.1’s walks performed; the Stack’s four — push, pop, peek, isEmpty — served the buffet plates last-in-first, t4 before t1; the Queue’s four — enqueue, dequeue, front, isEmpty — served the tea stall first-in-first, Anaya out, Bhaskar at front, length three. What survives an implementation swap is precisely this: the verbs and their meanings. The client that calls enqueue never rebuilds when the coach behind the counter is re-coupled.' },
-  { kind: 'para', text: 'Edge three — the cost table. A contract that promises without pricing invites the brute-force mistake in a new uniform, so seat 1.3 priced each verb by growth class. The prices attach not to the contract alone but to the contract-and-implementation pair, and that is the edge’s whole lesson: one List, two futures, two price tags. The array future computes access in $O(1)$ — the berth arithmetic, base + i — and pays $O(n)$ to insert at the head, shifting every berth one cell; the linked future walks access in $O(n)$, counting couplings from the head, and re-couples two links for a head-insert in $O(1)$. The engineer does not really buy a structure; the engineer buys a price tag that happens to carry a structure with it.' },
-  { kind: 'para', text: 'Edge four — the register. Prices are only interesting because nine structures are waiting to be priced: array, linked list, stack, queue, tree, heap, hash table, graph and disjoint set. Chapter 2 opens with arrays, chapter 3 links lists, chapter 4 stacks and queues together, chapter 5 climbs trees, chapter 6 heaps, chapter 7 hashes, chapter 8 walks graphs and disjoint sets — and the spurs off the valley line point at the neighbours that own what this book only borrows. Red-black trees live in the Algorithms book, along with the analysis craft itself; B+ trees grow in Database Management Systems, cross-referenced at chapter 5; and the mathematics of graphs and sets lives in the Mathematics shelf’s Discrete Mathematics. The figure at the end of the witnesses draws the whole register on the valley line.' },
+  { kind: 'para', text: 'Edge one — the sort, paid once. Before organisation, search reads. Indrayani by name costs nine probes, because the ledger is PNR-sorted and names did not inherit that order. Omkar at position fifteen costs the whole roster, and an absent name also exhausts fifteen — only the roster’s end can say no. After the sort, search halves. Kiran’s PNR 47187 is found at 8, 12, 10, 11 — four probes — and the absent 46000 pays the same four before its verdict lands in the gap between 45905 and 46546. So what does the sort buy? The exchange of the line for the logarithm at every future search. And what does it cost? It is paid once — seat 1.3 priced the sixty-cell sort at 360 probe-units, the borrowed $O(n \\log n)$ scale. The sort-honesty rides along: the organisation buys PNR search only, so a name search still walks.' },
+  { kind: 'para', text: 'Edge two — the what, never the how. Organisation is infrastructure someone must own, and ownership needs a promise that outlives any particular machine or vendor. The abstract data type is that promise: a named set of operations, with the representation deliberately hidden. The List’s five verbs — access, insert, delete, search, length — are exactly what seat 1.1’s walks performed. The Stack’s four — push, pop, peek, isEmpty — served the buffet plates last-in-first, t4 before t1. The Queue’s four — enqueue, dequeue, front, isEmpty — served the tea stall first-in-first: Anaya out, Bhaskar at front, length three. What survives an implementation swap? Precisely this: the verbs and their meanings. The client that calls enqueue never rebuilds when the coach behind the counter is re-coupled.' },
+  { kind: 'para', text: 'Edge three — the cost table. A contract that promises without pricing invites the brute-force mistake in a new uniform. So seat 1.3 priced each verb by growth class. The prices attach not to the contract alone but to the contract-and-implementation pair, and that is the edge’s whole lesson: one List, two futures, two price tags. The array future computes access in $O(1)$ — the berth arithmetic, base + i — and pays $O(n)$ to insert at the head, shifting every berth one cell. The linked future walks access in $O(n)$, counting couplings from the head, and re-couples two links for a head-insert in $O(1)$. The engineer does not really buy a structure. The engineer buys a price tag that happens to carry a structure with it.' },
+  { kind: 'para', text: 'Edge four — the register. Prices are only interesting because nine structures are waiting to be priced: array, linked list, stack, queue, tree, heap, hash table, graph and disjoint set. Chapter 2 opens with arrays, chapter 3 links lists, chapter 4 stacks and queues together, chapter 5 climbs trees, chapter 6 heaps, chapter 7 hashes, chapter 8 walks graphs and disjoint sets. The spurs off the valley line point at the neighbours that own what this book only borrows. Red-black trees live in the Algorithms book, along with the analysis craft itself. B+ trees grow in Database Management Systems, cross-referenced at chapter 5. And the mathematics of graphs and sets lives in the Mathematics shelf’s Discrete Mathematics. The figure at the end of the witnesses draws the whole register on the valley line.' },
   { kind: 'heading', text: 'The Witnesses Re-Run' },
-  { kind: 'para', text: 'A witness re-run is not a summary — it is the number performed again, on the ledger, aloud. The unit’s witnesses come in three tranches: the walks of seat 1.1, the contracts of seat 1.2, the prices of seat 1.3. Take them in order, pencil in hand, and treat any witness you cannot re-derive as a debt: the week plan in the craft census is where such debts get paid.' },
-  { kind: 'para', text: 'The linear witnesses first. By name: the roster is PNR-sorted, not name-sorted, so a name scan reads from position 1 — Indrayani sits at position 9, and the walk pays nine probes. Omkar sits at position 15, and the walk pays fifteen; an absent name also exhausts fifteen, because only the roster’s end can say no. The festival census scales it: sixty Diwali passengers cost sixty probes worst-case and (1 + 60) / 2 = 30.5 on average success. The sorted answer to the same census: the same manifest, halved instead of read, pays ⌈log₂ 60⌉ = 6 — exact, because 2⁵ = 32 < 60 ≤ 64 = 2⁶.' },
-  { kind: 'para', text: 'The canonical found-walk: Kiran, PNR 47187. The live interval opens at the whole ledger, low 1 to high 15; every probe reads the middle berth, compares once, and throws away half the interval on a verdict. The ledger below re-runs all four probes with the PNR read and the verdict at each — found at the fourth, exactly as pinned.' },
+  { kind: 'para', text: 'A witness re-run is not a summary — it is the number performed again, on the ledger, aloud. The unit’s witnesses come in three tranches: the walks of seat 1.1, the contracts of seat 1.2, the prices of seat 1.3. Take them in order, pencil in hand. Treat any witness you cannot re-derive as a debt: the week plan in the craft census is where such debts get paid.' },
+  { kind: 'para', text: 'The linear witnesses first. By name: the roster is PNR-sorted, not name-sorted, so a name scan reads from position 1. Indrayani sits at position 9, and the walk pays nine probes. Omkar sits at position 15, and the walk pays fifteen. An absent name also exhausts fifteen, because only the roster’s end can say no. The festival census scales it: sixty Diwali passengers cost sixty probes worst-case and (1 + 60) / 2 = 30.5 on average success. The sorted answer to the same census: the same manifest, halved instead of read, pays ⌈log₂ 60⌉ = 6 — exact, because 2⁵ = 32 < 60 ≤ 64 = 2⁶.' },
+  { kind: 'para', text: 'The canonical found-walk: Kiran, PNR 47187. The live interval opens at the whole ledger, low 1 to high 15. Every probe reads the middle berth, compares once, and throws away half the interval on a verdict. The ledger below re-runs all four probes with the PNR read and the verdict at each — found at the fourth, exactly as pinned. Follow it with your pencil; every row is one probe.' },
   { kind: 'table', caption: 'The found-walk re-run: Kiran, PNR 47187 — probes at 8, 12, 10, 11, found at the fourth.', head: ['probe', 'low', 'high', 'mid', 'reads', 'verdict'], rows: [
     ['1', '1', '15', '8', 'Harsh · 45264', 'too small — low moves to 9'],
     ['2', '9', '15', '12', 'Lalita · 47828', 'too large — high moves to 11'],
     ['3', '9', '11', '10', 'Jayant · 46546', 'too small — low moves to 11'],
     ['4', '11', '11', '11', 'Kiran · 47187', 'found — the target itself'],
   ] },
-  { kind: 'para', text: 'The canonical absent-walk: PNR 46000, a booking that was never issued. The first three probes shadow the Kiran walk until Jayant at position 10 comes back too large; the interval then collapses to position 9 alone, Indrayani’s 45905 comes back too small, low crosses high, and the walk is exhausted at four — with a verdict rather than a shrug. 46000 lands in the gap between Indrayani 45905 and Jayant 46546, and that gap is the insertion point: where a sort would seat the new booking.' },
+  { kind: 'para', text: 'The canonical absent-walk: PNR 46000, a booking that was never issued. The first three probes shadow the Kiran walk until Jayant at position 10 comes back too large. The interval then collapses to position 9 alone. Indrayani’s 45905 comes back too small, low crosses high, and the walk is exhausted at four — with a verdict rather than a shrug. 46000 lands in the gap between Indrayani 45905 and Jayant 46546, and that gap is the insertion point: where a sort would seat the new booking.' },
   { kind: 'table', caption: 'The absent-walk re-run: PNR 46000 — probes at 8, 12, 10, 9, exhausted at four; the verdict lands in the gap between 45905 and 46546.', head: ['probe', 'low', 'high', 'mid', 'reads', 'verdict'], rows: [
     ['1', '1', '15', '8', 'Harsh · 45264', 'too small — low moves to 9'],
     ['2', '9', '15', '12', 'Lalita · 47828', 'too large — high moves to 11'],
@@ -2627,7 +2627,7 @@ export const blocks1Rc: Block[] = [
     answer: 'Probes 8, 4, 6, 7 — exhausted at four; 44970 is absent, landing between Gauri 44603 and Harsh 45264.' },
   { kind: 'para', text: 'The complexity-identification form is the register recited as multiple choice: given the operation, name the class. The five answers never change. A berth read is $O(1)$ — the address arithmetic computes it; a sorted search is $O(\\log n)$ — six probes on sixty, eleven on twelve hundred; a full read is $O(n)$ — sixty or 1,200; a sort is $O(n \\log n)$ — the 360 probe-units paid once; an all-pairs greeting is $O(n^2)$ — 1,770 handshakes on the festival platform. The unit’s exactness rule is the defence against this form’s traps: ⌈log₂ 60⌉ = 6 exactly, never “about 6”, and the average-success count 30.5 is a number, not a vibe. When a distractor offers 30 instead of 30.5, or six probes where the ledger demands sixty, the ledger in your head should reject it before the clock does.' },
   { kind: 'para', text: 'The contract-identification form hands you five lines and asks which one belongs in the ADT. The test is the what-never-how question. A contract line names an operation and its observable meaning; an implementation line names a mechanism — cells, couplings, walks or resizes. “insert(i, x) places x at position i, so a later access(i) returns x” is contract. “Shift every berth one cell to the right to open position i” is implementation — the array future. “Re-couple the head link so the new node precedes the old first” is implementation — the linked future. “Walk from the first node, counting i steps” is implementation, and “double the backing array when the last cell fills” is implementation — a policy the contract is free to break. Five lines, one what, four hows.' },
-  { kind: 'para', text: 'The craft census closes with the study discipline, because a unit review is a plan or it is a decoration. The unit is small enough to re-read honestly inside one week, and the plan below is the pacing the seats were built for. It front-loads the walks and the contracts, gives the borrowed vocabulary a day of its own, and leaves the exercises the room they need:' },
+  { kind: 'para', text: 'The craft census closes with the study discipline, because a unit review is a plan or it is a decoration. The unit is small enough to re-read honestly inside one week, and the plan below is the pacing the seats were built for. It front-loads the walks and the contracts, gives the borrowed vocabulary a day of its own, and leaves the exercises the room they need. Follow it lightly but daily — five short touches beat one long stare.' },
   { kind: 'list', marker: 'decimal', items: [
     'Days 1–2 — re-read seats 1.1 and 1.2 together: first the walks (9 by name, 15 worst, the mids 8, 12, 10, 11, the absent 8, 12, 10, 9), then the three contracts (List 5, Stack 4, Queue 4) and the two platform walks (the plates t4-first, the tea stall Anaya-first).',
     'Day 3 — re-read seat 1.3: the probe unit, the five classes priced 1, 6, 60, 360 and 1,770 on the festival world, and the doubling ladder 6, 7, 8, 9, 10, 11.',
@@ -2771,7 +2771,7 @@ export const chapter1: Chapter = {
   number: 1,
   slug: 'the-organisation-of-data',
   title: 'The Organisation of Data',
-  summary: 'Why organisation beats brute force priced on a search\u2019s cost, the abstract data type as the honest contract (what a structure promises, never how), and the complexity vocabulary borrowed briefly from Algorithms — the book\u2019s own spine for every later claim.',
+  summary: 'Organisation beats brute force, and the price is a search\u2019s cost. The abstract data type is the honest contract: a structure promises what it does, never how it is kept. And the complexity vocabulary — borrowed briefly from Algorithms — prices every promise. It is the book\u2019s own spine for every later claim.',
   status: 'complete',
   lessons: [
   lesson11,

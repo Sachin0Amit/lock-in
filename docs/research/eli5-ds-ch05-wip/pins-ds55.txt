@@ -1,0 +1,89 @@
+lesson_5.5
+{
+ "number": "5.5",
+ "title": "The Threaded Binary Tree, Named",
+ "id": "ds-threaded-binary-tree",
+ "prereq": [
+  "ds-avl-balance-problem"
+ ],
+ "sources": [
+  "cs-ds-clrs3e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "The null-link census: a binary tree with n nodes carries n + 1 null links",
+  "The thread idea: null right → inorder successor, null left → predecessor",
+  "The stackless walk: the inorder traversal rides the threads, no stack, no recursion",
+  "The tag census: child-or-thread per link, 2 bits per node",
+  "The representation cost named honestly: memory against the recursion’s walk cost"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "para>para>para>heading>para>derivation>callout>terms>para>figure>para>para>callout>example>para>formula>callout>para>heading>para>callout>terms>para>table>para>para>example>para>heading>para>para>algorithm>table>figure>para>example>equation>callout>para>heading>para>terms>table>para>example>callout>para>para>heading>callout>callout>para>list>para>quiz>exercises",
+ "blockCounts": {
+  "para": 24,
+  "heading": 5,
+  "derivation": 1,
+  "callout": 8,
+  "terms": 3,
+  "figure": 2,
+  "example": 4,
+  "formula": 1,
+  "table": 3,
+  "algorithm": 1,
+  "equation": 1,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "0dba141c8bd2271e",
+  "096ad66e68e54317"
+ ],
+ "quizKeys": [
+  3,
+  2,
+  4,
+  3,
+  1
+ ],
+ "exerciseAnswers": [
+  "Both trees carry 16 null links: the perfect tree’s eight leaves hold two apiece; the spine holds fifteen null left links along the column plus the deepest node’s null right link — n + 1 = 16 either way.",
+  "(a) 45905’s left thread → 45264; (b) her right thread → 46546, her own parent; (c) 47187’s right thread → 47828; (d) 41207’s right thread → 41538 — one predecessor thread, three successor threads.",
+  "41207 → one thread hop to 41538; 45264 → a three-hop descent to 45905; 45905 → one thread hop to 46546; 46546 → a one-hop descent to 47187; 47187 → one thread hop to 47828 — three thread hops, two descents.",
+  "47187 →(thread hop) 46546 →(one-hop descent: left to 45905, the rightmost of that subtree) 45905 →(thread hop) 45264 — three backward steps, no stack.",
+  "The perfect tree: 7 nodes at (0, 0) and 8 at (1, 1), no mixed node; the spine: 14 nodes at (1, 0) and 1 at (1, 1) — thirty tag bits on either shape, one bit per link.",
+  "The recursion: 15 visits, up to 4 live frames at height 3. The threaded walk: the same 15 visits, 0 frames, 22 pointer steps — the 3-hop opening walk, 7 descents costing 11 hops, 7 inter-name thread hops and the terminal hop to the head — with the 30 tag bits the whole design costs beyond the plain tree."
+ ],
+ "termNames": [
+  "null link",
+  "the null census",
+  "wasted pointer",
+  "the link ledger",
+  "thread",
+  "successor thread",
+  "predecessor thread",
+  "fully threaded tree",
+  "right-threaded tree",
+  "header node",
+  "tag",
+  "LT (left tag)",
+  "RT (right tag)",
+  "the five-field record",
+  "mixed node"
+ ],
+ "tableShapes": [
+  [
+   3,
+   8
+  ],
+  [
+   4,
+   15
+  ],
+  [
+   4,
+   3
+  ]
+ ],
+ "words": 10586
+}

@@ -1,0 +1,96 @@
+lesson_3.3
+{
+ "number": "3.3",
+ "title": "The Application Census: Polynomials and Sparse Matrices",
+ "id": "ds-application-census",
+ "prereq": [
+  "ds-pointer-craft"
+ ],
+ "sources": [
+  "cs-ds-clrs3e",
+  "cs-ds-skiena3e",
+  "cs-ds-gate-s4"
+ ],
+ "concepts": [
+  "Sparse in the index: most exponents absent, most cells empty",
+  "The sum walk: 6 + 3x + 6x², both lists walked once",
+  "The product walk: 8 + 6x + 22x² + 15x³ + 5x⁴, nine term-products",
+  "The sparse witness: 576 cells dense against 26 x 3 = 78, the 498 saved",
+  "The density law: sparse wins under the one-third line (192 of 576)"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>terms>callout>para>heading>para>para>callout>para>table>para>heading>para>derivation>equation>example>figure>para>algorithm>list>para>para>para>para>derivation>table>equation>algorithm>para>para>para>callout>heading>para>para>terms>example>figure>table>para>derivation>callout>callout>para>heading>para>para>para>algorithm>para>para>terms>heading>para>table>formula>para>callout>para>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 29,
+  "terms": 3,
+  "callout": 7,
+  "table": 4,
+  "derivation": 3,
+  "equation": 2,
+  "example": 2,
+  "figure": 2,
+  "algorithm": 3,
+  "list": 1,
+  "formula": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "be33eca5a746c5c9",
+  "35d0f1f657f71a6e"
+ ],
+ "quizKeys": [
+  2,
+  0,
+  4,
+  1,
+  0
+ ],
+ "exerciseAnswers": [
+  "A(x) + B(x) = 6 + 3x + 6x² — the merged coefficient list [6, 3, 6].",
+  "The stored list is [2, 5] — 2 nodes; the sum walk still lands 6 + 3x + 6x², the x-node emitted from A alone.",
+  "A(x) × B(x) = 8 + 6x + 22x² + 15x³ + 5x⁴ — 9 term-products, the x² pile 20 + 2 = 22.",
+  "Dense 576 cells; sparse 26 × 3 = 78; the saving 498; the break-even at 192 = 576/3 (density 26/576 ≈ 4.5 percent).",
+  "Dense 42 cells; sparse 9 × 3 = 27; the saving 15 cells; the 9 services sit under the one-third line at 14 (42/3) — about 21 percent density.",
+  "(a) Array O(1) at cell 2 vs linked O(n); (b) linked O(1) by two re-couplings vs array O(n) ripple; (c) the merge O(n + m), both lists once; (d) the degree-4 product pays 5 cells with no zero inside, while B’s stored list pays 2 nodes ([2, 5]) against the full array’s 3."
+ ],
+ "termNames": [
+  "application census",
+  "sparse in the index",
+  "polynomial",
+  "coefficient",
+  "exponent",
+  "degree",
+  "term node",
+  "dense storage",
+  "sparse matrix",
+  "triple",
+  "PNR",
+  "density",
+  "break-even line",
+  "cross-walk",
+  "zero-term census",
+  "insert-in-order",
+  "exponent as index"
+ ],
+ "tableShapes": [
+  [
+   4,
+   3
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   6
+  ]
+ ],
+ "words": 9745
+}
