@@ -106,30 +106,30 @@ function ds21BerthStripSvg(): string {
 }
 
 export const blocks21a: Block[] = [
-  { kind: 'heading', text: 'The first structure walks onto the table' },
+  { kind: 'heading', text: 'The first structure walks onto the cost table' },
 
   {
     kind: 'para',
-    text: 'Chapter 1 closed with a promise and a price tag. The promise was a cost table — one honest grid on which every structure in this book would be priced, row by row, in the probe unit and its complexity classes. The price tag hung on a door: lesson 1.2 drew two futures for one List contract, and the array future already carried its two prices, $O(1)$ for a computed read and $O(n)$ for a head insert, printed as a preview and deliberately unearned. This chapter pays the first instalment. The first structure walks onto the table, and it arrives the only way this book allows anything to arrive — on the Amba Valley Railway, wearing a coach number.',
+    text: 'Chapter 1 closed with a promise. It also left behind a price tag. The promise was a cost table — one honest grid. On it, every structure in this book will be priced, row by row, in the probe unit — chapter 1’s counting stick for work — and its complexity classes. The price tag hung on a door. Lesson 1.2 drew two futures for one List contract, and the array future already carried its two prices: $O(1)$ for a computed read and $O(n)$ for a head insert, printed as a preview and deliberately unearned. This chapter pays the first instalment. The first structure walks onto the table now. And it arrives the only way this book allows anything to arrive — on the Amba Valley Railway, wearing a coach number. You met this future on paper in lesson 1.2. Now you get to live inside it.',
   },
 
   {
     kind: 'para',
-    text: 'Meet coach C2. It is one of the rake’s eight coaches, C1 through C8, and like every AVR coach it is built to a single disciplined plan: seventy-two berths, numbered 1 to 72 in one unbroken sequence, one berth per passenger. For this chapter the railway does something quietly radical with that plan — it lets us look at the coach the way the reservation system does, not the way a passenger does. To the system a berth is a numbered slot, and what rides in the slot is not a mattress and a window but a record: one roster entry, four bytes of memory holding a single integer, the PNR — the Passenger Name Record reference — of the passenger assigned to that berth. Seventy-two slots, four bytes each, one number per slot.',
+    text: 'Meet coach C2. It is one of the rake’s eight coaches, C1 through C8. Like every AVR coach, it is built to a single disciplined plan: seventy-two berths, numbered 1 to 72 in one unbroken sequence, one berth per passenger. For this chapter the railway does something quietly radical with that plan. It lets us look at the coach the way the reservation system does, not the way a passenger does. To a passenger, a berth is a bed and a window. To the system, a berth is a numbered slot — and what rides in the slot is not a mattress at all. It is a **record**: one roster entry, four bytes of memory holding a single integer, the PNR — the Passenger Name Record reference — of the passenger assigned to that berth. Seventy-two slots. Four bytes each. One number per slot.',
   },
 
   {
     kind: 'para',
-    text: 'In memory, coach C2 is not a picture of a coach at all — it is a slab. The system reserves one unbroken block of $72 \\times 4 = 288$ bytes and lays the seventy-two records into it side by side: record 1 at the front, record 72 at the back, no gap, no marker and no spare room between them. That arrangement is the oldest and most consequential idea in this book, and it has a name. An array is a fixed number of identical records held in one contiguous block of memory, each record reached by its position rather than by searching. Everything in this lesson — the arithmetic that makes access free, the ripple that makes insertion dear, the refusal that caps the roster — follows from that one sentence.',
+    text: 'In memory, coach C2 is not a picture of a coach at all. It is a slab — one solid strip, like a chocolate bar poured in a single mould. The system reserves one unbroken block of $72 \\times 4 = 288$ bytes and lays the seventy-two records into it side by side: record 1 at the front, record 72 at the back, no gap, no marker and no spare room between them. That arrangement is the oldest and most consequential idea in this book, and it has a name. An **array** is a fixed number of identical records held in one **contiguous** block of memory, each record reached by its position rather than by searching. Say that sentence slowly; it carries the whole lesson. Everything in this lesson follows from that one sentence: the arithmetic that makes access free, the **ripple** — the wave of shifting records — that makes insertion dear, and the refusal that caps the roster.',
   },
 
   {
     kind: 'terms',
     items: [
       { term: 'array', def: 'A fixed number of identical records held in one contiguous block of memory, in which each record is reached by its position, never by searching.' },
-      { term: 'element (record)', def: 'One slot’s payload — for coach C2, one 4-byte integer holding a passenger’s PNR.' },
-      { term: 'index', def: 'The position number that names a slot — the berth number, 1 through 72 in our railway.' },
-      { term: 'base address', def: 'The memory address where the slab’s first byte sits — berth 1’s first byte, the anchor of every offset in this lesson.' },
+      { term: 'element (record)', def: 'What rides in one slot — for coach C2, one 4-byte integer holding a passenger’s PNR. The slot is the berth; this is what the berth carries.' },
+      { term: 'index', def: 'The position number that names a slot — the berth number, 1 through 72 on our railway. Say the index, and the address follows.' },
+      { term: 'base address', def: 'The memory address where the slab’s first byte sits — berth 1’s first byte. It is the anchor every offset in this lesson is measured from.' },
       { term: 'capacity', def: 'The number of slots the array was declared with — 72 for coach C2 — fixed at build time and never extended mid-journey.' },
       { term: 'contiguous', def: 'Occupying one unbroken block — berth $i + 1$ begins exactly where berth $i$ ends, four bytes down the slab.' },
     ],
@@ -139,37 +139,37 @@ export const blocks21a: Block[] = [
     kind: 'callout',
     tone: 'definition',
     title: 'The contract of the array — three clauses',
-    text: 'An array is a fixed number of identical records in one contiguous block, and the contract has exactly three clauses. CONTIGUOUS: berth $i + 1$ begins exactly where berth $i$ ends — one slab, no gaps, no links between records. FIXED CAPACITY: the slab is declared with 72 slots at build time and is never grown mid-journey. CONSTANT-TIME ACCESS: the address of berth $i$ is computed from $i$ by one line of arithmetic, never found by searching. Every price in this lesson is one of these three clauses wearing a rupee sign — and a structure that quietly drops a clause is not a clever array but a different structure with different prices.',
+    text: 'An array is a fixed number of identical records in one contiguous block, and the contract has exactly three clauses. In five-year-old words: picture a long egg tray poured in one single piece — seventy-two identical pockets, side by side, with a number painted on every pocket. CONTIGUOUS: berth $i + 1$ begins exactly where berth $i$ ends — one slab, no gaps, no links between records. FIXED CAPACITY: the slab is declared with 72 slots at build time and is never grown mid-journey. CONSTANT-TIME ACCESS: the address of berth $i$ is computed from $i$ by one line of arithmetic, never found by searching. Every price in this lesson is one of these three clauses wearing a rupee sign — and a structure that quietly drops a clause is not a clever array but a different structure with different prices.',
   },
 
   {
     kind: 'para',
-    text: 'Read the contract clause by clause, because each clause is a promise the machine keeps without being asked. The first clause is CONTIGUITY: berth $i + 1$ begins exactly where berth $i$ ends, four bytes further along the slab. There is no padding between records, no pointer from one record to the next, and no empty berth held back for growth — the records touch. Contiguity is what turns a berth number into an address, and it is also what makes every record’s position a matter of public arithmetic rather than private knowledge: anyone who knows where the slab starts can compute where any berth sits, without consulting a single berth on the way.',
+    text: 'Read the contract clause by clause. Each clause is a promise the machine keeps without being asked. The first clause is CONTIGUITY: berth $i + 1$ begins exactly where berth $i$ ends, four bytes further along the slab. No padding sits between records. No pointer leads from one record to the next. No empty berth is held back for growth. The records touch — and that touching is a quiet superpower. Contiguity is what turns a berth number into an address. It also makes every record’s position a matter of public arithmetic rather than private knowledge: anyone who knows where the slab starts can compute where any berth sits, without consulting a single berth on the way.',
   },
 
   {
     kind: 'para',
-    text: 'The second clause is FIXED CAPACITY: the slab is poured at seventy-two slots, declared once at build time, and it is never stretched. If a seventy-third booking wants a berth on coach C2, the answer is not to extend the slab — the memory on either side of it is already spoken for — but to refuse the booking, or to pour a new and bigger slab elsewhere and carry the records over. This clause is an honesty rather than an inconvenience, and this lesson will price it exactly: the day the 73rd passenger is refused at the door of a full coach is the day the fixed-capacity clause becomes visible. Chapter 3 exists, in large part, because of this clause.',
+    text: 'The second clause is FIXED CAPACITY. The slab is poured at seventy-two slots, declared once at build time, and it is never stretched. Can you guess what happens when a seventy-third booking wants a berth on coach C2? The answer is not to extend the slab — the memory on either side of it is already spoken for. The answer is to refuse the booking, or to pour a new and bigger slab elsewhere and carry the records over. This clause is an honesty rather than an inconvenience, and this lesson will price it exactly. The day the 73rd passenger is refused at the door of a full coach is the day the fixed-capacity clause becomes visible. Chapter 3 exists, in large part, because of this clause.',
   },
 
   {
     kind: 'para',
-    text: 'The third clause is CONSTANT-TIME ACCESS: the address of berth $i$ is computed from $i$ by arithmetic, never found by searching. Chapter 1 met this promise in its simplest uniform — lesson 1.3’s berth read, priced $O(1)$ because the berth’s address was the base plus its number, and the register rounded the details away. The honest form of the promise carries the record width: berth $i$ rides at $\\mathrm{base} + 4 \\cdot (i - 1)$, and the next section walks that arithmetic slowly enough to see every step of it. No probe is spent walking, no range is halved, no verdict is returned — one multiplication, one addition, one read.',
+    text: 'The third clause is CONSTANT-TIME ACCESS. The address of berth $i$ is computed from $i$ by arithmetic. It is never found by searching. Chapter 1 met this promise in its simplest uniform — lesson 1.3’s berth read, priced $O(1)$ because the berth’s address was the base plus its number, and the register — chapter 1’s honest price book — rounded the details away. The honest form of the promise carries the record width: berth $i$ rides at $\\mathrm{base} + 4 \\cdot (i - 1)$. The next section walks that arithmetic slowly — slowly enough to see every step of it. No probe is spent walking. No range is halved. No verdict is returned. One multiplication, one addition, one read.',
   },
 
   {
     kind: 'para',
-    text: 'Where does this structure sit in the frame chapter 1 built? An abstract data type names its verbs and hides its machinery; an array is machinery, not a contract — it is one honest answer to the List contract of lesson 1.2, the first of the two futures on that lesson’s plate. The List promised five verbs: access, length, search, insert, delete. The slab answers all five, and this lesson prices each answer on the 72-berth coach: two verbs ride the arithmetic for free, one pays the ripple, one walks the records, one keeps a count. That is the honest way to meet any structure — never as a bundle of syntax, always as a priced answer to a published contract — and the array is the first answer this book can price completely.',
+    text: 'Where does this structure sit in the frame chapter 1 built? An abstract data type, chapter 1’s verb-first idea, names its verbs and hides its machinery. An array is machinery, not a contract — it is one honest answer to the List contract of lesson 1.2, the first of the two futures on that lesson’s plate. The List promised five verbs: access, length, search, insert, delete. The slab answers all five, and this lesson prices each answer on the 72-berth coach. Two verbs ride the arithmetic for free. One pays the ripple. One walks the records. One keeps a count. That is the honest way to meet any structure — never as a bundle of syntax, always as a priced answer to a published contract — and the array is the first answer this book can price completely.',
   },
 
   {
     kind: 'para',
-    text: 'The morning service gives the slab its passengers. The 8:05 Ambavane service — the fifteen-passenger roster chapter 1 walked to exhaustion — books its reserved travellers into the head of coach C2: fifteen records in berths 1 to 15, PNR-ascending exactly as the manifest prints them, and berths 16 to 72 riding empty until the day fills them. An empty berth is not a hole in the slab — the four bytes exist and are simply unwritten — which is why the coach’s capacity is 72 whether the morning carries fifteen records or a sell-out run carries all seventy-two. Keep berth 9 in view as you read the table: Indrayani’s record, position 9 of the chapter 1 roster, will be our first computed address in the next section.',
+    text: 'The morning service gives the slab its passengers. The 8:05 Ambavane service — the fifteen-passenger roster chapter 1 walked to exhaustion — books its reserved travellers into the head of coach C2. Fifteen records ride in berths 1 to 15, PNR-ascending, exactly as the manifest prints them. Berths 16 to 72 ride empty until the day fills them. An empty berth is not a hole in the slab. The four bytes exist; they are simply unwritten. That is why the coach’s **capacity** is 72, whether the morning carries fifteen records or a sell-out run carries all seventy-two. Keep berth 9 in view as you read the table: Indrayani’s record, position 9 of the chapter 1 roster, will be our first computed address in the next section.',
   },
 
   {
     kind: 'table',
-    caption: 'The 8:05 Ambavane service re-seated — fifteen roster records at the head of coach C2; berths 16..72 ride empty on the morning run.',
+    caption: 'The 8:05 Ambavane service takes its seats — fifteen roster records at the head of coach C2; berths 16..72 ride empty on the morning run.',
     head: ['Berth', 'Passenger'],
     rows: [
       ['1', 'Vaishali'],
@@ -192,12 +192,12 @@ export const blocks21a: Block[] = [
 
   {
     kind: 'para',
-    text: 'It is worth pausing on what the machine actually does with the slab, because the array’s reputation for speed is earned below the reservation system, in the memory itself. In the C view of memory — the view of our machine-level ground text — a declaration that asks for seventy-two integer records does two things: it reserves a contiguous region of $4 \\times 72$ bytes, and it binds the coach’s name to the address of that region’s first byte. The bound address is the base. After that, the hardware does the arithmetic of access unaided: a single load instruction can name the base, the berth index and the record width in one stride, and the memory hands back the record. The structure provides the layout; the machine provides the stride; neither consults the other’s paperwork.',
+    text: 'Pause for a moment on what the machine actually does with the slab, because the array’s reputation for speed is earned below the reservation system, down in the memory itself. In the C view of memory — the view of our machine-level ground text — a declaration that asks for seventy-two integer records does two things. It reserves a contiguous region of $4 \\times 72$ bytes. And it binds the coach’s name to the address of that region’s first byte. That bound address is the **base address** — the anchor every offset in this lesson is measured from. After that, the hardware does the arithmetic of access unaided: a single load instruction can name the base, the berth **index** and the record width in one stride, and the memory hands back the record. The structure provides the layout. The machine provides the stride. Neither consults the other’s paperwork. That is why the array is fast by birth, not by effort — the layout itself does the work.',
   },
 
   {
     kind: 'para',
-    text: 'One dialect note before the arithmetic starts, pinned now so it never surprises you later. Our berths count from 1 — berth 1 is the first record, berth 72 the last — because a railway numbers its berths that way. The C language counts from 0, so a C array of seventy-two integers offers indices 0 through 71, and its address law reads $\\mathrm{base} + 4 \\cdot i$ rather than $\\mathrm{base} + 4 \\cdot (i - 1)$. Both dialects name the same slab, and the difference is one shift of the index, nothing more. Lesson 2.2 walks the two dialects carefully on the full reservation grid, where the examinations care about them; for this lesson the railway’s 1-based numbering is our only dialect, and every offset below is honest to it.',
+    text: 'One dialect note before the arithmetic starts — pinned now so it never surprises you later. Our berths count from 1. Berth 1 is the first record, berth 72 the last, because a railway numbers its berths that way. The C language counts from 0. So a C array of seventy-two integers offers indices 0 through 71, and its address law reads $\\mathrm{base} + 4 \\cdot i$ rather than $\\mathrm{base} + 4 \\cdot (i - 1)$. Both dialects name the same slab. The difference is one shift of the index, nothing more. Lesson 2.2 walks the two dialects carefully on the full reservation grid — that is where the examinations care about them. For this lesson, the railway’s 1-based numbering is our only dialect, and every offset below is honest to it.',
   },
 
   {
@@ -208,29 +208,29 @@ export const blocks21a: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the strip with an engineer’s suspicion, because a diagram can flatter what it draws. Every cell in the figure is the same width — that is the identical-record clause, and without it the arithmetic below would be meaningless. Every cell touches its neighbours — that is the contiguity clause, and it is why “next berth” costs nothing to express. The strip has a first cell and a last cell and nothing beyond either — that is the fixed-capacity clause, and section 3 will price what it forbids. And the two walks drawn beneath berth 37 are not movements of records at all; they are the arithmetic of distance, which the next section makes literal: how many bytes from the base, how many from one berth to another, and why the answer never requires visiting the berths in between.',
+    text: 'Now read the strip with an engineer’s suspicion, because a picture can flatter what it draws. Look closer. Every cell in the figure is the same width — that is the identical-record clause, and without it the arithmetic below would be meaningless. Every cell touches its neighbours — that is the contiguity clause, and it is why “next berth” costs nothing to express. The strip has a first cell and a last cell, and nothing beyond either — that is the fixed-capacity clause, and section 3 will price what it forbids. And the two walks drawn beneath berth 37? They are not records moving at all. They are the arithmetic of distance, and the next section makes that literal: how many bytes from the base, how many from one berth to another, and why the answer never requires visiting the berths in between.',
   },
 
   {
     kind: 'para',
-    text: 'What does contiguity buy? The first purchase is the one this lesson keeps meeting: constant-time access, bought by arithmetic. Because the records are identical in size and unbroken in placement, the berth number alone determines the address — nothing has to be consulted, followed or searched. The second purchase is packed space: the slab is nothing but records. Not one byte of the 288 is spent on couplings, markers or administrative links between records, because the geometry of the slab already encodes every relationship — the next berth is simply four bytes along. The linked future of lesson 1.2 will pay for every relationship it encodes, one coupling field per page, and chapter 3 will price that overhead honestly.',
+    text: 'So what does contiguity buy? The first purchase is the one this lesson keeps meeting: constant-time access, bought by arithmetic. The records are identical in size and unbroken in placement. So the berth number alone determines the address — nothing has to be consulted, followed or searched. The second purchase is packed space: the slab is nothing but records. Not one byte of the 288 is spent on couplings, markers or administrative links between records. The slab’s own shape already says who sits next to whom — the next berth is simply four bytes along. The linked future of lesson 1.2 will pay for every relationship it encodes, one coupling field per page, and chapter 3 will price that overhead honestly.',
   },
 
   {
     kind: 'para',
-    text: 'The third purchase is quieter, and we name it honestly and lightly: locality. Because the slab is one physical block, walking the berths in order walks memory in order, and the machines that run our programs reward visitors who stay close together — the cache keeps a neighbourhood of memory hot on the expectation that the next read lives near the last one. A structure whose records are scattered across memory pays for the scattering every time it walks; the array pays nothing. This book will not chase the cache down its hierarchy — that craft belongs to the computer-organisation texts — but every structure in this chapter carries a locality character, and the array’s is the best there is: perfect.',
+    text: 'The third purchase is quieter, and we name it honestly and lightly: **locality** — the habit of living close together in memory. Because the slab is one physical block, walking the berths in order walks memory in order. And the machines that run our programs reward visitors who stay close together: the cache keeps a neighbourhood of memory hot, betting that the next read lives near the last one. A structure whose records are scattered across memory pays for the scattering every time it walks. The array pays nothing. This book will not chase the cache down its hierarchy — that craft belongs to the computer-organisation texts — but every structure in this chapter carries a locality character, and the array’s is the best there is: perfect.',
   },
 
   {
     kind: 'callout',
     tone: 'insight',
     title: 'Chapter 1’s promise, paid in full view',
-    text: 'Lesson 1.2 pinned two prices on the array future’s door — access $O(1)$, head insert $O(n)$ — and this lesson pays both with named witnesses: berth 37’s computed address for the read, and a sixty-seven-shift ripple for the insert. Lesson 1.3 priced the constant class on a festival coach and called the berth read “the quietest superpower in this book”; the arithmetic in the next section is that superpower with its engine cover off. When the cost table’s first rows are printed in section 4, every cell will carry a witness you have already walked yourself.',
+    text: 'Lesson 1.2 pinned two prices on the array future’s door — access $O(1)$, head insert $O(n)$ — and this lesson pays both, with named witnesses: berth 37’s computed address for the read, and a sixty-seven-shift ripple for the insert. Lesson 1.3 priced the constant class on a festival coach and called the berth read “the quietest superpower in this book.” The arithmetic in the next section is that superpower with its engine cover off. When the cost table’s first rows are printed in section 4, every cell will carry a witness you have already walked yourself. None of these prices is taken on trust. You will earn each one by hand.',
   },
 
   {
     kind: 'para',
-    text: 'The plan for the rest of the lesson follows the contract. The next section walks the contiguous witness — the address law, the offset ledger, and the position-blind honesty that charges berth 1 and berth 72 the same single read. The section after it walks the insert trap — the ripple of shifting records that contiguity charges for making room, and the refusal that meets a full coach. Then come the cost table’s first rows with every witness named, and the close stands at the fixed-capacity door and points through it at chapter 3. One slab, three clauses, five stations — and by the end, the first structure on the table will have paid its way in public.',
+    text: 'Here is the plan for the rest of the lesson. It follows the contract. The next section walks the contiguous witness — the address law, the offset ledger, and the position-blind honesty that charges berth 1 and berth 72 the same single read. The section after that walks the insert trap — the ripple of shifting records that contiguity charges for making room, and the refusal that meets a full coach. Then come the cost table’s first rows, with every witness named. And the close stands at the fixed-capacity door, pointing through it at chapter 3. One slab. Three clauses. Five stations. By the end, the first structure on the table will have paid its way in public.',
   },
 ]
 
@@ -337,40 +337,40 @@ export const blocks21b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Chapter 1 priced the berth read on faith: the address of berth $i$, lesson 1.3 said, is the base plus the berth number, and the register rounded the details away. The contiguous slab lets us open the engine cover, and what is inside is almost embarrassingly plain. Berth 1 rides at the base itself — zero bytes in. Berth 2 begins four bytes in, exactly where berth 1’s record ends. Berth 3 begins eight bytes in. This is not a pattern to admire; it is the slab’s rhythm made arithmetic: each berth stands one record width, four bytes, further along than the berth before it. The address law of the one-dimensional array follows in one line, and it is the most reused formula in this book.',
+    text: 'Chapter 1 priced the berth read on faith. Lesson 1.3 said the address of berth $i$ is the base plus the berth number, and the register rounded the details away. The contiguous slab lets us open the engine cover. What is inside is almost embarrassingly plain. Berth 1 rides at the base itself — zero bytes in. Berth 2 begins four bytes in, exactly where berth 1’s record ends. Berth 3 begins eight bytes in. Can you see the rhythm yet? This is not a pattern to admire. It is the slab’s rhythm made arithmetic: each berth stands one record width — four bytes — further along than the berth before it. The address law of the one-dimensional array follows in one line, and it is the most reused formula in this book.',
   },
 
   {
     kind: 'formula',
     name: 'The berth address law — one dimension',
     latex: '\\mathrm{LOC}(\\text{berth } i) \\;=\\; \\mathrm{base} + w \\cdot (i - 1), \\qquad w = 4 \\text{ bytes}',
-    note: 'The location of berth $i$ is the base address plus the record width $w$ times the number of steps walked from berth 1 — which is $i - 1$ on a railway that counts berths from 1. The width $w$ is the formula’s silent partner: change the record and every offset changes with it.',
+    note: 'Where berth $i$ lives: start at the base address, then add the record width $w$ once for every step walked from berth 1 — and that is $i - 1$ steps on a railway that counts berths from 1. The width $w$ is the formula’s silent partner: change the record, and every offset changes with it.',
   },
 
   {
     kind: 'derivation',
     title: 'Where berth 37 lives — the address computed, not searched',
-    statement: 'Coach C2 holds one 4-byte roster record per berth, berths numbered from 1, and the slab begins at the base address. The task: compute where berth 37’s record rides, without visiting a single berth on the way.',
+    statement: 'Coach C2 holds one 4-byte roster record per berth, berths numbered from 1, and the slab begins at the base address. The task: find where berth 37’s record rides — without visiting a single berth on the way.',
     steps: [
       {
         label: 'Berth 1 rides at the base',
         formula: 'w \\cdot 0 = 0',
-        explanation: 'The first record begins exactly at the slab’s start — zero bytes in. Every offset in this lesson is a distance from this berth, which is why the count of walked berths starts at zero.',
+        explanation: 'The first record begins exactly at the slab’s start — zero bytes in. Every offset in this lesson is a distance measured from this berth, which is why the count of walked berths starts at zero.',
       },
       {
         label: 'Each step along the strip is one record width',
         formula: 'w = 4 \\text{ bytes}',
-        explanation: 'Berth $i + 1$ begins exactly where berth $i$ ends — four bytes further along. This is the contiguity clause doing arithmetic: adjacency is not stored anywhere, it is measured.',
+        explanation: 'Berth $i + 1$ begins exactly where berth $i$ ends — four bytes further along. This is the contiguity clause doing arithmetic: adjacency is not stored anywhere. It is measured.',
       },
       {
         label: 'Berth i is i − 1 steps from the base',
         formula: '\\text{offset}(i) = w \\cdot (i - 1)',
-        explanation: 'Berth 2 is one step in, berth 3 is two steps in, and berth $i$ is $i - 1$ steps in. The minus one is not decoration — it is berth 1’s head start at the base, and forgetting it is the classic off-by-one of address arithmetic.',
+        explanation: 'Berth 2 is one step in. Berth 3 is two steps in. And berth $i$ is $i - 1$ steps in. The minus one is not decoration — it is berth 1’s head start at the base, and forgetting it is the classic off-by-one of address arithmetic.',
       },
       {
         label: 'Evaluate the law at berth 37',
         formula: '4 \\cdot (37 - 1) = 4 \\times 36 = 144',
-        explanation: 'Thirty-six walked berths at four bytes each: one hundred forty-four. The whole computation is one multiplication and one addition — the berth number and the record width meet once and are done.',
+        explanation: 'Thirty-six walked berths at four bytes each: one hundred forty-four. That number is the **byte offset** — berth 37’s distance from the base, counted in bytes. The whole computation is one multiplication and one addition. The berth number and the record width meet once, and they are done.',
       },
     ],
     result: 'Berth 37’s record rides at $\\mathrm{base} + 144$ — computed in one line, searched nowhere.',
@@ -378,12 +378,12 @@ export const blocks21b: Block[] = [
 
   {
     kind: 'para',
-    text: 'The ledger below runs the law on five berths of coach C2, and one of them should look familiar. Berth 9 is Indrayani’s — position 9 on the chapter 1 roster, the name the by-name scan hunted through nine probes — and the law prices her record’s place in the slab at $\\mathrm{base} + 32$. That is chapter 1’s probe story told in bytes: the scan that read nine rows to find her was a search through unorganised names, but the berth that holds her record was never searched for at all; it was computed. The same one-line law prices the mid-coach berth 40 at $\\mathrm{base} + 156$ and the tail at $\\mathrm{base} + 284$. No berth on the strip asks for a different method — the law is one line, and it covers all seventy-two.',
+    text: 'The ledger below runs the law on five berths of coach C2 — and one of them should look familiar. Berth 9 is Indrayani’s: position 9 on the chapter 1 roster, the name the by-name scan hunted through nine probes. The law prices her record’s place in the slab at $\\mathrm{base} + 32$. That is chapter 1’s probe story told in bytes. The scan that read nine rows to find her was a search through unorganised names. But the berth that holds her record was never searched for at all. It was computed. Finding the name took nine probes; finding the berth takes one small sum. The same one-line law prices the mid-coach berth 40 at $\\mathrm{base} + 156$ and the tail at $\\mathrm{base} + 284$. No berth on the strip asks for a different method. The law is one line, and it covers all seventy-two.',
   },
 
   {
     kind: 'table',
-    caption: 'The offset ledger — five berths of coach C2, every address the same one-step arithmetic. Berth 9 is chapter 1’s Indrayani walk priced as memory.',
+    caption: 'The offset ledger — five berths of coach C2, every address the same little piece of arithmetic. Berth 9 is chapter 1’s Indrayani walk, priced as memory.',
     head: ['Berth', 'Walked berths (i − 1)', 'Arithmetic', 'Byte offset'],
     rows: [
       ['1', '0', '4 × 0', 'base + 0'],
@@ -421,48 +421,48 @@ export const blocks21b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Now the honesty that makes the access row famous: the law is position-blind. Berth 1 costs one multiplication by zero — $\\mathrm{base} + 0$ — and berth 72 costs one multiplication by 71 — $\\mathrm{base} + 284$ — and the difference between those two answers, all 284 bytes of it, is invisible to the price. Neither read consults a record on the way; neither read cares whether the coach is empty, half-full or sold out. Chapter 1’s register priced the computed read at one probe — a read with no verdict — and the slab explains why that price cannot grow: the arithmetic is fixed work, the fetch is one access, and access on an array is $O(1)$ not because the coach is small but because the coach’s size never enters the computation.',
+    text: 'Now for the honesty that makes the access row famous: the law is position-blind. Berth 1 costs one multiplication by zero — $\\mathrm{base} + 0$. Berth 72 costs one multiplication by 71 — $\\mathrm{base} + 284$. The difference between those two answers is all 284 bytes of it — and the price cannot see any of it. Neither read consults a record on the way. Neither read cares whether the coach is empty, half-full or sold out. Chapter 1’s register priced the computed read at one probe — a read with no verdict. The slab explains why that price cannot grow. The arithmetic is fixed work. The fetch is one access. Access on an array is $O(1)$ not because the coach is small, but because the coach’s size never enters the computation.',
   },
 
   {
     kind: 'para',
-    text: 'Contiguity also prices the walks between berths, and it prices them symmetrically — this is the adjacency honesty. From berth 37, berth 60 is $60 - 37 = 23$ berths forward: twenty-three record widths, $23 \\times 4 = 92$ bytes along the slab. From berth 37 again, berth 1 is $37 - 1 = 36$ berths back: $36 \\times 4 = 144$ bytes — and notice, before the coincidence escapes, that 144 is exactly berth 37’s own offset from the base. It is no coincidence at all: walking 36 berths back from berth 37 lands on berth 1, which rides at $\\mathrm{base} + 0$, and the two computations are the same subtraction wearing different uniforms. Distance on a contiguous slab is always one subtraction of berth numbers — forward and backward are ledger conventions, because memory itself has no direction, only addresses that grow.',
+    text: 'Contiguity also prices the walks between berths, and it prices them fairly in both directions — this is the adjacency honesty. From berth 37, berth 60 is $60 - 37 = 23$ berths forward: twenty-three record widths, $23 \\times 4 = 92$ bytes along the slab. From berth 37 again, berth 1 is $37 - 1 = 36$ berths back: $36 \\times 4 = 144$ bytes. And notice, before the coincidence escapes you — 144 is exactly berth 37’s own offset from the base. It is no coincidence at all. Walking 36 berths back from berth 37 lands on berth 1, which rides at $\\mathrm{base} + 0$. The two computations are the same subtraction wearing different uniforms. Distance on a contiguous slab is always one subtraction of berth numbers. Forward and backward are ledger conventions, because memory itself has no direction — only addresses that grow.',
   },
 
   {
     kind: 'callout',
     tone: 'theorem',
     title: 'The address law is the whole access story',
-    text: 'For a contiguous array of identical records, the location of berth $i$ is $\\mathrm{base} + w \\cdot (i - 1)$, and the distance between berths $a$ and $b$ is $w \\cdot |b - a|$ — one multiplication either way. Access is $O(1)$ and adjacency is $O(1)$ because both are computed, never searched. Every constant price in this lesson is that law wearing a railway uniform; every trap in the next section is what the same law charges for making room in a full slab.',
+    text: 'For a contiguous array of identical records, the location of berth $i$ is $\\mathrm{base} + w \\cdot (i - 1)$, and the distance between berths $a$ and $b$ is $w \\cdot |b - a|$ — one multiplication either way. Access is $O(1)$ and adjacency is $O(1)$ because both are computed, never searched. In five-year-old words: the berth numbers already know the distance; you just multiply by the width. Every constant price in this lesson is that law wearing a railway uniform; every trap in the next section is what the same law charges for making room in a full slab.',
   },
 
   {
     kind: 'para',
-    text: 'Priced, then, are the verbs that never move a record: access is one computed read. But the List contract of lesson 1.2 promised five verbs, and the remaining honest prices belong to the verbs that rearrange — insert, which must make room, delete, which must close ranks, and update, which only repaints. On a contiguous slab these split into two different worlds, and the split is the whole cost story of the array. The next section walks the expensive world first, because it hides the lesson’s one genuine trap.',
+    text: 'Priced, then, are the verbs that never move a record: access is one computed read. But the List contract of lesson 1.2 promised five verbs. The remaining honest prices belong to the verbs that rearrange things. Insert must make room. Delete must close ranks. Update only repaints. On a contiguous slab these split into two different worlds — and that split is the whole cost story of the array. The next section walks the expensive world first, because it hides the lesson’s one genuine trap.',
   },
 
   { kind: 'heading', text: 'The insert trap — the ripple and the refusal' },
 
   {
     kind: 'para',
-    text: 'Begin on the roomy morning coach, because the ripple is easiest to watch where it ends safely. The 8:05’s roster rides berths 1 to 15 of C2; berths 16 to 72 stand empty. A late booking arrives with a plain request — berth 5, next to a relative holding berth 4 — and the clerk must make room. On a contiguous slab, making room is moving records: a record cannot simply float between berths, so every record from berth 5 to the tail of the roster must step one berth along. The eleven records standing at berths 5 through 15 each move one berth toward the tail — berth 5’s record to berth 6, berth 15’s to berth 16 — and the newcomer’s record is written into the opened gap at berth 5. Eleven shifts, one write, and the roster has grown to sixteen records inside a 72-berth slab: the booking succeeds because berth 16 existed, empty, to absorb the ripple.',
+    text: 'Begin on the roomy morning coach. The ripple is easiest to watch where it ends safely. The 8:05’s roster rides berths 1 to 15 of C2; berths 16 to 72 stand empty. A late booking arrives with a plain request — berth 5, please, next to a relative holding berth 4 — and the clerk must make room. On a contiguous slab, making room means moving records. A record cannot simply float between berths. So every record from berth 5 to the tail of the roster must step one berth along. The eleven records standing at berths 5 through 15 each move one berth toward the tail — berth 5’s record to berth 6, berth 15’s to berth 16 — and then the newcomer’s record is written into the opened gap at berth 5. Eleven shifts, one write. The roster has grown to sixteen records, still inside a 72-berth slab. The booking succeeds because berth 16 existed, empty, ready to absorb the ripple.',
   },
 
   {
     kind: 'para',
-    text: 'Now the sell-out run, when the coach is full: seventy-two records in seventy-two berths, not one free slot, capacity reached exactly. The same booking arrives — berth 5, the same request — and the same ripple is priced before anyone moves. The records standing at berths 5 through 71 must re-seat into berths 6 through 72: that is $72 - 5 = 67$ shifts, and the block that receives them is exactly the berths 6..72 of the strip. But the ripple does not end there, because the record at berth 72 must also step — into berth 73. No such berth exists. The slab was poured at seventy-two slots; the memory beyond it belongs to other data; the array cannot grow mid-journey. A coach that cannot hold a seventy-third record must refuse somebody, and the honest reservation system refuses the booking that would create the surplus: the would-be 73rd passenger is turned away at the door.',
+    text: 'Now the sell-out run, when the coach is full. Seventy-two records in seventy-two berths. Not one free slot. Capacity reached, exactly. The same booking arrives — berth 5, the same request — and the same ripple is priced before anyone moves. The records standing at berths 5 through 71 must re-seat into berths 6 through 72: that is $72 - 5 = 67$ shifts, and the block that receives them is exactly the berths 6..72 of the strip. But the ripple does not end there. The record at berth 72 must also step — into berth 73. No such berth exists. The slab was poured at seventy-two slots. The memory beyond it belongs to other data. The array cannot grow mid-journey. A coach that cannot hold a seventy-third record must refuse somebody. And the honest reservation system refuses the booking that would create the surplus: the would-be 73rd passenger is turned away at the door.',
   },
 
   {
     kind: 'para',
-    text: 'Hold the two ledgers side by side, because they price the same verb and they do not agree — that disagreement is the trap. The completed ledger: the honest system counts first, finds 72 records in 72 berths, and refuses the new booking before a single record moves; a refused insert costs zero shifts. The demanded ledger: had a berth stood free at the tail, the same booking would have paid its ripple in full — 67 shifts, each one a record read from one berth and written to the next. Both ledgers are true, and the second is the one the cost table cares about, because it is the one that grows: at berth 5 the ripple is 67 shifts wide; at berth 1 it is $72 - 1 = 71$; on a coach of $n$ berths, a head-berth ripple demands $n - 1$ shifts. The refusal is a constant check; the insert it refuses is a linear verb.',
+    text: 'Hold the two ledgers side by side. They price the same verb, and they do not agree — that disagreement is the trap. The completed ledger: the honest system counts first, finds 72 records in 72 berths, and refuses the new booking before a single record moves. A refused insert costs zero shifts. The demanded ledger: had a berth stood free at the tail, the same booking would have paid its ripple in full — 67 shifts, each one a record read from one berth and written to the next. Both ledgers are true. And the second is the one the cost table cares about, because it is the one that grows. At berth 5 the ripple is 67 shifts wide. At berth 1 it is $72 - 1 = 71$. On a coach of $n$ berths, a head-berth ripple demands $n - 1$ shifts. The refusal is one **capacity check** — constant work. The insert it refuses is a linear verb.',
   },
 
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The clerk who shifts first',
-    text: 'Run the ripple before running the count, and you discover the wall only at the tail: sixty-seven records re-seat, and then the last of them steps toward berth 73 — a berth no builder ever poured. A record pushed off the end of a slab is not refused; it is lost, overwritten into whatever memory happens to sit beyond the coach. The honest algorithm counts first: 72 records already fill 72 berths, the would-be 73rd is refused at the door, and not one record moves. The 67-shift ripple is real all the same — it is the bill the insert pays whenever room exists, and the bill that grows with the coach.',
+    text: 'Run the ripple before running the count, and you discover the wall only at the tail. Sixty-seven records re-seat. Then the last of them steps toward berth 73 — a berth no builder ever poured. And a record pushed off the end of a slab is not refused. It is lost — overwritten into whatever memory happens to sit beyond the coach. The honest algorithm counts first: 72 records already fill 72 berths, the would-be 73rd is refused at the door, and not one record moves. The 67-shift ripple is real all the same. It is the bill the insert pays whenever room exists — and the bill that grows with the coach.',
   },
 
   {
@@ -475,9 +475,9 @@ export const blocks21b: Block[] = [
     kind: 'example',
     title: 'Illustration 2. Walk the insert trap — a berth-5 booking on the full coach',
     steps: [
-      'Take the coach as it rolls on the sell-out run: 72 roster records in 72 berths, capacity 72, not one free slot — and a late booking that wants berth 5, next to a relative at berth 4.',
+      'Take the coach as it rolls on the sell-out run: 72 roster records in 72 berths, capacity 72, and not one free slot. A late booking arrives, wanting berth 5 — of course next to a relative at berth 4.',
       'So, price the ripple before anyone moves: the records standing at berths 5 through 71 must re-seat into berths 6 through 72, which is $72 - 5 = 67$ shifts.',
-      'Now, the wall: the record at berth 72 must step into berth 73 — and berth 73 was never built. The slab was poured at 72 slots, the memory beyond it is spoken for, and the array cannot grow mid-journey.',
+      'Now, the wall. The record at berth 72 must step into berth 73 — and berth 73 was never built. The slab was poured at 72 slots. The memory beyond it is spoken for. And the array cannot grow mid-journey.',
       'Check the honest ledger: the system counts first — 72 records already fill 72 berths — so the would-be 73rd booking is refused at the door, at zero shifts, and no record is lost.',
       'Hence the insert’s two prices: the refusal is one capacity check, constant work; the insert it refuses is priced by its ripple — 67 shifts here, 71 demanded at the head — and the ripple grows with the coach, which is why insert carries $O(n)$.',
     ],
@@ -502,12 +502,12 @@ export const blocks21b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Deletion runs the ripple in reverse, and one seat in the coach deletes for free. Cancel berth 72 — the last booking on a full coach — and nothing moves: the record is cleared where it sits, the roster count falls from seventy-two to seventy-one, and the emptied berth still rides at $\\mathrm{base} + 284$, simply unwritten. This is the tail-delete honesty: the only delete that shifts nothing is the delete at the tail, because no records stand behind it to close ranks. Delete anywhere else re-seats the block that does stand behind it — cancelling berth 5 on the full coach pulls the records at berths 6..72 one berth toward the head, the same sixty-seven-record block walking back. The delete row mirrors the insert row exactly: $O(1)$ at the tail, $O(n)$ anywhere a block must close ranks.',
+    text: 'Deletion runs the ripple in reverse. And one seat in the coach deletes for free. Cancel berth 72 — the last booking on a full coach — and nothing moves. The record is cleared where it sits. The roster count falls from seventy-two to seventy-one. The emptied berth still rides at $\\mathrm{base} + 284$, simply unwritten. This is the tail-delete honesty: the only delete that shifts nothing is the delete at the tail, because no records stand behind it to close ranks. Delete anywhere else, and the block that does stand behind it must re-seat. Cancelling berth 5 on the full coach pulls the records at berths 6..72 one berth toward the head — the same sixty-seven-record block, walking back. The delete row mirrors the insert row exactly: $O(1)$ at the tail, $O(n)$ anywhere a block must close ranks.',
   },
 
   {
     kind: 'para',
-    text: 'The update verb is cheaper still, and it is worth being precise about why. A passenger at berth 40 exchanges tickets — the record’s contents must change — and the system answers by overwriting the four bytes at $\\mathrm{base} + 156$: one computed address, one read, one write, zero shifts. Nothing about the berth’s position changes; only the payload does. This is the in-place honesty of the array: an update changes a record’s contents at its berth, while an insert changes which records ride which berths. The two verbs look alike in a reservation ledger — both are “a change to the coach” — and they are priced a complexity class apart, $O(1)$ against $O(n)$. Examinations and production incidents alike are built on the confusion between them, and the distinction is always the same question: does the operation repaint a berth, or does it re-seat the house?',
+    text: 'The update verb is cheaper still, and it is worth being precise about why. A passenger at berth 40 exchanges tickets — the record’s contents must change. The system answers by overwriting the four bytes at $\\mathrm{base} + 156$: one computed address, one read, one write, zero shifts. Nothing about the berth’s position changes. Only the payload does. This is the honesty of the **in-place update**: an update changes a record’s contents at its own berth, while an insert changes which records ride which berths. The two verbs look alike in a reservation ledger — both are “a change to the coach” — and they are priced a complexity class apart, $O(1)$ against $O(n)$. Examinations and production incidents alike are built on the confusion between them. And the distinction is always the same question: does the operation repaint a berth, or does it re-seat the house?',
   },
 
   {
@@ -623,7 +623,7 @@ export const blocks21c: Block[] = [
 
   {
     kind: 'para',
-    text: 'Chapter 1 promised a cost table and refused to print it, because a table of prices without witnesses is a table of opinions. The 72-berth coach has now walked every witness this lesson needs, and the first rows can be printed with each price tied to a named event. The census below is the honest one: four operations, four prices, and not one price quoted without the walk that earned it. This is the grid on which every later structure in this book will be measured — the stack and the queue of chapter 4, the trees and tables after them — and the array sets the standard simply by being first.',
+    text: 'Chapter 1 promised a cost table and refused to print it. Why? Because a table of prices without witnesses is a table of opinions. The 72-berth coach has now walked every witness this lesson needs. So the first rows can be printed, each price tied to a named event. The census below is the honest one: four operations, four prices, and not one price quoted without the walk that earned it. This is the grid on which every later structure in this book will be measured — the stack and the queue of chapter 4, the trees and tables after them — and the array sets the standard simply by being first.',
   },
 
   {
@@ -640,48 +640,48 @@ export const blocks21c: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the table twice — once down the cost column, once across the witness column. Down the costs: three constant rows and one linear row, out of the same slab, under the same contract — the array is the first structure this book has priced completely, and its profile is not uniform. Access is $O(1)$ because the address is computed; update is $O(1)$ because a berth is repainted in place; tail delete is $O(1)$ because nothing stands behind the tail; insert is $O(n)$ because making room means re-seating every record that stands behind the gap. Across the witnesses: base + 144, zero shifts, 67 shifts, zero shifts — numbers you have already walked yourself, not prices taken on authority. That is the standard every table in this book will be held to: no row without its walk.',
+    text: 'Read the table twice — once down the cost column, once across the witness column. Down the costs: three constant rows and one linear row, out of the same slab, under the same contract. The array is the first structure this book has priced completely, and its profile is not uniform. Access is $O(1)$ because the address is computed. Update is $O(1)$ because a berth is repainted in place. Tail delete is $O(1)$ because nothing stands behind the tail. Insert is $O(n)$ because making room means re-seating every record that stands behind the gap. Now across the witnesses: base + 144, zero shifts, 67 shifts, zero shifts — numbers you have already walked yourself, not prices taken on authority. That is the standard every table in this book will be held to: no row without its walk.',
   },
 
   {
     kind: 'para',
-    text: 'The four rows tell one story if you let them: contiguity buys the arithmetic and charges the shifting. Every constant row is the computed address being spent — a read, a repaint, a clear at the tail — and the linear row is the same contiguity being paid for: because the records touch, a new record cannot join the middle without pushing the whole neighbourhood along. The buy and the charge are the same fact. If the records did not touch, the arithmetic would die — no computed addresses, no $O(1)$ reads — but the ripple would die too, because records that do not touch need not shove each other along to make room. No structure in this book escapes that coupling; each merely chooses where to stand on it.',
+    text: 'The four rows tell one story, if you let them: contiguity buys the arithmetic and charges the shifting. Every constant row is the computed address being spent — a read, a repaint, a clear at the tail. And the linear row is the same contiguity being paid for: because the records touch, a new record cannot join the middle without pushing the whole neighbourhood along. The buy and the charge are the same fact. If the records did not touch, the arithmetic would die — no computed addresses, no $O(1)$ reads. But the ripple would die too, because records that do not touch need not shove each other along to make room. No structure in this book escapes that coupling. Each merely chooses where to stand on it.',
   },
 
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The trade, named once',
-    text: 'Contiguity BUYS the arithmetic and CHARGES the shifting — one clause, two consequences, and no version of the array that keeps the first while refusing the second. When chapter 3’s linked list walks onto this table, it will make the opposite trade at the same counter: it gives up the computed address (access becomes a walk down couplings) to buy the cheap insert (re-couple two links, move no house). Neither structure wins; each is a priced answer, and the engineer’s question is always which price the day’s work actually pays.',
+    text: 'Contiguity BUYS the arithmetic and CHARGES the shifting — one clause, two consequences, and no version of the array that keeps the first while refusing the second. When chapter 3’s linked list walks onto this table, it will make the opposite trade at the same counter. It gives up the computed address — access becomes a walk down couplings — to buy the cheap insert: re-couple two links, move no house. Neither structure wins. Each is a priced answer, and the engineer’s question is always: which price does the day’s work actually pay?',
   },
 
   {
     kind: 'para',
-    text: 'Which is why the honest question about the array is never “is it good?” but “what does the day’s work look like?”. A boarding morning is array weather: the guard’s checks are computed reads, berth after berth, each $O(1)$, and the roster rarely rearranges — the slab’s cheap rows carry the day. A cancellations afternoon is mild weather: tail cancels are free, and mid-coach cancels pay a ripple the timetable can absorb. A group-booking rush is array storm: every request wants adjacent berths, every insert opens a mid-coach gap, and the ripple runs all day at $O(n)$ a time. Chapter 1 taught the register precisely so that days could be priced before structures are chosen, and the first priced structure already earns the lesson.',
+    text: 'Which is why the honest question about the array is never “is it good?” but “what does the day’s work look like?”. A boarding morning is array weather. The guard’s checks are computed reads, berth after berth, each $O(1)$, and the roster rarely rearranges — the slab’s cheap rows carry the day. A cancellations afternoon is mild weather. Tail cancels are free, and mid-coach cancels pay a ripple the timetable can absorb. A group-booking rush is array storm. Every request wants adjacent berths. Every insert opens a mid-coach gap. And the ripple runs all day, at $O(n)$ a time. Chapter 1 taught you the register precisely so that days could be priced before structures are chosen — and the first priced structure already earns the lesson.',
   },
 
   { kind: 'heading', text: 'The fixed-capacity door' },
 
   {
     kind: 'para',
-    text: 'Close the lesson where the contract closes: at the walls the array cannot move. The slab cannot grow — the 73rd booking is refused, whatever its berth preference, because seventy-two slots were poured and no more exist. It cannot shrink its way to savings — an emptied berth still costs its four bytes, because the slab was paid for at build time and keeps its shape empty or full. It cannot insert mid-coach without the ripple, and it cannot delete mid-coach without the mirror ripple. None of these are bugs; they are the fixed-capacity clause read honestly, and every one of them is a door.',
+    text: 'Close the lesson where the contract closes: at the walls the array cannot move. The slab cannot grow. The 73rd booking is refused, whatever its berth preference, because seventy-two slots were poured and no more exist. It cannot shrink its way to savings either. An emptied berth still costs its four bytes, because the slab was paid for at build time and keeps its shape, empty or full. It cannot insert mid-coach without the ripple. It cannot delete mid-coach without the mirror ripple. None of these are bugs. They are the fixed-capacity clause read honestly — and every one of them is a door.',
   },
 
   {
     kind: 'para',
-    text: 'Chapter 3 stands on the other side of that door, and it is worth naming what it sells. The linked list keeps the roster as separate pages — one record per page, coupled by links — so that making room means re-coupling: a new page joins between two neighbours, two links change, and no record moves at all. A coach that grows by re-coupling never shifts a full house, and its insert is $O(1)$ wherever the gap is found. The price is the mirror of the array’s: the linked list has no slab, so it has no computed addresses — reaching berth $i$ means walking $i$ couplings from the head, and access becomes $O(n)$. Chapter 1’s two futures were drawn as two doors with two price tags; this lesson has now lived inside one of them, and chapter 3 lives inside the other. The coupling answers the fixed-capacity honesty — that is the doorstep, and it is named.',
+    text: 'Chapter 3 stands on the other side of that door, and it is worth naming what it sells. The linked list keeps the roster as separate pages — one record per page, coupled by links. Making room means re-coupling: a new page joins between two neighbours, two links change, and no record moves at all. A coach that grows by re-coupling never shifts a full house. Its insert is $O(1)$, wherever the gap is found. But the price is the mirror of the array’s. The linked list has no slab, so it has no computed addresses. Reaching berth $i$ means walking $i$ couplings from the head, and access becomes $O(n)$. Chapter 1’s two futures were drawn as two doors with two price tags. This lesson has now lived inside one of them; chapter 3 lives inside the other. The coupling answers the fixed-capacity honesty — that is the doorstep, and it is named.',
   },
 
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The GATE lens — a standing question family',
-    text: 'The GATE CSE syllabus examines exactly this lesson’s centre: identify the time complexity of array operations, and trace what an insert or delete moves. The classic distractors are all in this lesson — the depth of the berth (position does not price access; the address is computed), the size of the coach (72 berths or a coach twice the size, the class never moves), and the confusion of update with insert (repaint the berth, or re-seat the house). Exam-style drills on this pattern appear in the exercises below; they are styled on the question family, never lifted from any past paper.',
+    text: 'The GATE CSE syllabus examines exactly this lesson’s centre: identify the time complexity of array operations, and trace what an insert or delete moves. The classic distractors are all in this lesson. The depth of the berth — position does not price access; the address is computed. The size of the coach — 72 berths or a coach twice the size, the class never moves. The confusion of update with insert — repaint the berth, or re-seat the house. Exam-style drills on this pattern appear in the exercises below; they are styled on the question family, never lifted from any past paper.',
   },
 
   {
     kind: 'para',
-    text: 'One more piece of the same slab waits inside this chapter itself. Coach C2 is one row of the rake’s reservation grid — eight coaches by seventy-two berths — and the arithmetic that priced a berth can price a grid cell, once the two numbering dialects are walked honestly. Lesson 2.2 opens that grid: the row-major and column-major walks, the two dialects’ disagreement over a single berth’s address, and the three-dimensional rake above them. Lesson 2.3 then hands the slab characters — the station-name boards as arrays of bytes — and finds the contract holding there too. The contiguous contract is the foundation this chapter stands on; the next two lessons build on it, and chapter 3 arrives at its door.',
+    text: 'One more piece of the same slab waits inside this chapter itself. Coach C2 is one row of the rake’s reservation grid — eight coaches by seventy-two berths — and the arithmetic that priced a berth can price a grid cell, once the two numbering dialects are walked honestly. Lesson 2.2 opens that grid: the row-major and column-major walks, the two dialects’ disagreement over a single berth’s address, and the three-dimensional rake above them. Lesson 2.3 then hands the slab characters — the station-name boards as arrays of bytes — and finds the contract holding there too. The contiguous contract is the foundation this chapter stands on. The next two lessons build on it. And chapter 3 arrives at its door.',
   },
 
   {
@@ -699,7 +699,7 @@ export const blocks21c: Block[] = [
         ],
         answer: 3,
         explain:
-          'The law is $\\mathrm{base} + 4 \\cdot (i - 1)$: berth 37 stands 36 berths — thirty-six record widths — from the base, and $4 \\times 36 = 144$. Option 0 forgets the 4-byte width entirely — a berth number is not a byte count. Option 1 multiplies correctly but walks 37 berths instead of 36, forgetting that berth 1 itself rides at the base, so only $i - 1$ widths are walked. Option 2 quotes a correct offset for the wrong berth — 284 is berth 72’s address, $4 \\times 71$. Option 4 counts walked berths in the wrong place (71 belongs to berth 72) and drops the width, naming berths where bytes are required. Only option 3 walks 36 berths and multiplies by the width.',
+          'The law is $\\mathrm{base} + 4 \\cdot (i - 1)$. Berth 37 stands 36 berths — thirty-six record widths — from the base, and $4 \\times 36 = 144$. Option 0 forgets the 4-byte width entirely. A berth number is not a byte count. Option 1 multiplies correctly but walks 37 berths instead of 36. It forgets that berth 1 itself rides at the base, so only $i - 1$ widths are walked. Option 2 quotes a correct offset for the wrong berth — 284 is berth 72’s address, $4 \\times 71$. Option 4 counts walked berths in the wrong place (71 belongs to berth 72) and drops the width, naming berths where bytes are required. Only option 3 walks 36 berths and multiplies by the width.',
       },
       {
         q: 'On the sell-out run, coach C2 rolls full: 72 records in 72 berths. A late booking asks for berth 5. Why does the honest system refuse it?',
@@ -712,7 +712,7 @@ export const blocks21c: Block[] = [
         ],
         answer: 0,
         explain:
-          'Capacity is the wall: the slab was declared with 72 slots, all 72 hold records, and a 73rd record has no bytes to ride — the array cannot grow, so the booking is refused at the door, at zero shifts. Option 1 misreads the mechanism: berth 5 being occupied is exactly what a shift ripple solves whenever room exists; the wall stands at the tail, not at the gap. Option 2 invents a promise — nothing in the array contract keeps records sorted; ascending order is a property of the roster’s data, not of the slab. Option 3 is simply false — shifting records between berths is precisely what memory does well, and the ripple is attempted arithmetic, not an impossibility. Option 4 describes a constraint that never arises: records move whole, four bytes at a time.',
+          'Capacity is the wall. The slab was declared with 72 slots. All 72 hold records. A 73rd record has no bytes to ride — the array cannot grow, so the booking is refused at the door, at zero shifts. Option 1 misreads the mechanism: berth 5 being occupied is exactly what a shift ripple solves whenever room exists; the wall stands at the tail, not at the gap. Option 2 invents a promise — nothing in the array contract keeps records sorted. Ascending order is a property of the roster’s data, not of the slab. Option 3 is simply false. Shifting records between berths is precisely what memory does well, and the ripple is attempted arithmetic, not an impossibility. Option 4 describes a constraint that never arises: records move whole, four bytes at a time.',
       },
       {
         q: 'Before the capacity check refuses it, a berth-5 booking on the full 72-berth coach is priced. How wide is the ripple it demands?',
@@ -725,7 +725,7 @@ export const blocks21c: Block[] = [
         ],
         answer: 1,
         explain:
-          'The block standing at berths 5..71 counts $71 - 5 + 1 = 67$ records, which is also $72 - 5$: sixty-seven shifts, landing in berths 6..72 — and the record at berth 72 is the one left demanding a berth 73 that does not exist. Option 0 miscounts by stopping at berth 70. Option 2 includes the tail record among the movers, but its destination — berth 73 — cannot be built; that demand is the refusal, not a completed shift. Option 3 overruns: even a head-berth ripple moves only 71 records (berths 1 through 71), never 72, because the last destination is always the impossible berth 73. Option 4 imagines a local shuffle; on a contiguous slab every record behind the gap moves, all the way to the tail.',
+          'Count the block standing at berths 5..71: $71 - 5 + 1 = 67$ records, which is also $72 - 5$. Sixty-seven shifts, landing in berths 6..72 — and the record at berth 72 is the one left demanding a berth 73 that does not exist. Option 0 miscounts by stopping at berth 70. Option 2 includes the tail record among the movers, but its destination — berth 73 — cannot be built; that demand is the refusal, not a completed shift. Option 3 overruns. Even a head-berth ripple moves only 71 records (berths 1 through 71), never 72, because the last destination is always the impossible berth 73. Option 4 imagines a local shuffle. On a contiguous slab every record behind the gap moves, all the way to the tail.',
       },
       {
         q: 'Four operations are requested on the full 72-berth coach. Which one is priced $O(1)$?',
@@ -738,7 +738,7 @@ export const blocks21c: Block[] = [
         ],
         answer: 4,
         explain:
-          'Cancelling berth 72 clears the last record where it sits — no record stands behind the tail, so nothing closes ranks: zero shifts, $O(1)$. Option 0 is the dearest insert: the head ripple re-seats 71 records. Option 1 is this lesson’s witness ripple: 67 shifts. Option 3 is the seductive middle — a berth-36 insert still re-seats $72 - 36 = 36$ records, and a ripple half the coach long is the same class as a ripple the whole coach long. Option 2 hides a mirror ripple: deleting berth 5 pulls the 67 records at berths 6..72 one berth toward the head — mid-coach delete is $O(n)$; only the tail deletes for free.',
+          'Cancelling berth 72 clears the last record where it sits. No record stands behind the tail, so nothing closes ranks: zero shifts, $O(1)$. Option 0 is the dearest insert — the head ripple re-seats 71 records. Option 1 is this lesson’s witness ripple: 67 shifts. Option 3 is the seductive middle. A berth-36 insert still re-seats $72 - 36 = 36$ records, and a ripple half the coach long is the same class as a ripple the whole coach long. Option 2 hides a mirror ripple: deleting berth 5 pulls the 67 records at berths 6..72 one berth toward the head. Mid-coach delete is $O(n)$; only the tail deletes for free.',
       },
       {
         q: 'Which berth of coach C2 costs the most to read — a single access, one record fetched by number?',
@@ -751,7 +751,7 @@ export const blocks21c: Block[] = [
         ],
         answer: 3,
         explain:
-          'Access is computed, not walked: every berth’s address is $\\mathrm{base} + 4 \\cdot (i - 1)$ — one multiplication and one addition — and the fetch is one read, whichever $i$ you name. Berth 1 computes $\\mathrm{base} + 0$, berth 37 computes $\\mathrm{base} + 144$, berth 72 computes $\\mathrm{base} + 284$, and all three computations are the same size. Option 0 mistakes depth for cost: 284 bytes is a distance, and the arithmetic does not travel it. Option 1 invents a middle premium — position names an address, never a surcharge. Option 2 describes a scan: nothing in a computed read touches berth 1, and there is no order to obey. Option 4 imports the roster’s history into the slab’s geometry — the slab has no memory of who booked when, only of berth numbers and bytes.',
+          'Access is computed, not walked. Every berth’s address is $\\mathrm{base} + 4 \\cdot (i - 1)$ — one multiplication and one addition — and the fetch is one read, whichever $i$ you name. Berth 1 computes $\\mathrm{base} + 0$. Berth 37 computes $\\mathrm{base} + 144$. Berth 72 computes $\\mathrm{base} + 284$. And all three computations are the same size. Option 0 mistakes depth for cost: 284 bytes is a distance, and the arithmetic does not travel it. Option 1 invents a middle premium — position names an address, never a surcharge. Option 2 describes a scan: nothing in a computed read touches berth 1, and there is no order to obey. Option 4 imports the roster’s history into the slab’s geometry. The slab has no memory of who booked when — only of berth numbers and bytes.',
       },
     ],
   },
@@ -764,7 +764,7 @@ export const blocks21c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'Walk the address law on coach C2. Compute the byte offset of berths 1, 9, 37, 40 and 72, showing the multiplication for each; then say which berth chapter 1 already met, and at which address its record rides.',
+            q: 'Walk the address law on coach C2. Compute the byte offset of berths 1, 9, 37, 40 and 72, showing the multiplication for each. Then say which berth chapter 1 already met — and at which address its record rides.',
             solution: [
               'Take the law exactly as pinned: berth $i$ rides at $\\mathrm{base} + 4 \\cdot (i - 1)$ — the base plus four bytes for every berth walked from the front.',
               'So, berth 1 walks $1 - 1 = 0$ berths: $4 \\times 0 = 0$, and the record rides at $\\mathrm{base} + 0$.',
@@ -776,13 +776,13 @@ export const blocks21c: Block[] = [
             answer: 'Berths 1, 9, 37, 40, 72 ride at base + 0, base + 32, base + 144, base + 156, base + 284; berth 9 is Indrayani’s, chapter 1’s walk priced as memory.',
             figures: [
               {
-                caption: 'The offset ladder for this solution: berths 1, 37, 40 and 72 as rungs — each bar’s length is the walked-berths count times the 4-byte width, and every address is one multiplication from the berth number.',
+                caption: 'The offset ladder for this solution: berths 1, 37, 40 and 72 as rungs. Each bar’s length is the walked-berths count times the 4-byte width, and every address is one multiplication from the berth number.',
                 svg: ds21OffsetLadderSvg(),
               },
             ],
           },
           {
-            q: 'The adjacency census. A guard stands at berth 37 of coach C2 and is asked to walk to berth 60; later, from berth 37 again, to walk to berth 1. State each walk in berths and in bytes, and explain why neither walk ever needs to visit the berths in between.',
+            q: 'The adjacency census. A guard stands at berth 37 of coach C2 and is asked to walk to berth 60; later, from berth 37 again, to walk to berth 1. State each walk in berths and in bytes. Then explain why neither walk ever needs to visit the berths in between.',
             solution: [
               'Take the slab’s distance rule: the gap between berths $a$ and $b$ is one subtraction of berth numbers, $|b - a|$ berths, each worth 4 bytes.',
               'So, the walk to berth 60 is $60 - 37 = 23$ berths forward — $23 \\times 4 = 92$ bytes along the slab.',
@@ -800,34 +800,34 @@ export const blocks21c: Block[] = [
           {
             q: 'The insert census, two coaches. (a) The 8:05 roster rides berths 1..15 of coach C2, berths 16..72 empty; a late booking takes berth 5 — how many records shift, and why does the booking succeed? (b) On the sell-out run the same coach is full, 72 records in 72 berths; the same berth-5 booking arrives — what does the honest system do, and what would the ripple have demanded?',
             solution: [
-              'Take (a) first: to open a gap at berth 5, every record from berth 5 to the tail of the roster must step one berth along — the records standing at berths 5 through 15.',
+              'Take (a) first. To open a gap at berth 5, every record from berth 5 to the tail of the roster must step one berth along. That is the records standing at berths 5 through 15.',
               'So, that block is $15 - 5 + 1 = 11$ records: eleven shifts into berths 6 through 16, and the newcomer’s record is written at berth 5.',
               'Check the landing: berth 16 stood empty, so the ripple has somewhere to end — the booking succeeds, and the roster grows to sixteen records, still inside the 72-berth slab.',
-              'Now, (b): the full coach has no empty berth, so the honest system counts first — 72 records already fill 72 berths — and refuses the would-be 73rd booking at the door, at zero shifts.',
+              'Now, (b). The full coach has no empty berth. So the honest system counts first — 72 records already fill 72 berths — and refuses the would-be 73rd booking at the door, at zero shifts.',
               'So, the refused ripple would have re-seated the records at berths 5 through 71 into berths 6 through 72 — $72 - 5 = 67$ shifts — and then demanded berth 73 for the tail record, a berth no builder poured.',
-              'Hence the two ledgers: the refusal is a constant-time check; the insert it refuses is a linear verb — 11 shifts on the roomy roster, 67 demanded on the full one, $O(n)$ in general.',
+              'Hence the two ledgers. The refusal is a constant-time check. The insert it refuses is a linear verb — 11 shifts on the roomy roster, 67 demanded on the full one, $O(n)$ in general.',
             ],
             answer: '(a) 11 shifts — records 5..15 move to 6..16, berth 16 was free, the booking succeeds. (b) Refused at zero shifts — the check comes first; the ripple would have demanded 67 shifts (72 − 5) plus a berth 73 that cannot exist.',
           },
           {
             q: 'The head-berth worst case. Price the insert that wants berth 1 of the full 72-berth coach, compare its ripple with the berth-5 booking’s, and explain why both carry the same class $O(n)$ even though their shift counts differ.',
             solution: [
-              'Take the head booking: to open a gap at berth 1, the records standing at berths 1 through 71 must re-seat into berths 2 through 72 — that is $72 - 1 = 71$ shifts.',
+              'Take the head booking. To open a gap at berth 1, the records standing at berths 1 through 71 must re-seat into berths 2 through 72 — that is $72 - 1 = 71$ shifts.',
               'So, the tail record at berth 72 is again the surplus — it would need berth 73, which does not exist — and the honest system, counting first, refuses the booking at zero shifts.',
-              'Now, compare: the berth-5 ripple demands 67 shifts and the berth-1 ripple demands 71 — four shifts apart on a 72-berth coach.',
+              'Now, compare. The berth-5 ripple demands 67 shifts and the berth-1 ripple demands 71 — just four shifts apart on a 72-berth coach.',
               'Check the class: both ripples grow in lockstep with the coach — a booking at berth $i$ demands $72 - i$ shifts — so growing the coach grows either ripple in the same proportion.',
-              'Hence both are $O(n)$: the register deliberately cannot see the difference between 67 and 71, because the growth rate, not the count, decides the row — and the head berth is simply the ripple’s worst case.',
+              'Hence both are $O(n)$. The register deliberately cannot see the difference between 67 and 71, because the growth rate, not the count, decides the row. And the head berth is simply the ripple’s worst case.',
             ],
             answer: 'Berth 1 demands 71 shifts (72 − 1) against berth 5’s 67 (72 − 5); both grow linearly with the coach — the same cost-table row, $O(n)$, with the head as the worst case.',
           },
           {
             q: 'Update against insert, next door to each other. The 8:05 roster rides berths 1..15 of coach C2. Two requests arrive: (i) Indrayani’s ticket is re-issued — the record at berth 9 must be corrected; (ii) a new passenger is seated at berth 10. Price both requests, and name the distinction that puts them in different complexity classes.',
             solution: [
-              'Take request (i): a correction changes a record’s contents, not its berth — the system computes berth 9’s address, $4 \\times 8 = 32$, so $\\mathrm{base} + 32$, and overwrites the four bytes in place.',
+              'Take request (i). A correction changes a record’s contents, not its berth. The system computes berth 9’s address, $4 \\times 8 = 32$, so $\\mathrm{base} + 32$, and overwrites the four bytes in place.',
               'So, the cost is one computed address, one read and one write — zero shifts — priced $O(1)$.',
-              'Now, request (ii): seating a new passenger at berth 10 opens a gap, so the records at berths 10 through 15 must step to berths 11 through 16 — $15 - 10 + 1 = 6$ shifts — and the newcomer is written at berth 10.',
+              'Now, request (ii). Seating a new passenger at berth 10 opens a gap. So the records at berths 10 through 15 must step to berths 11 through 16 — $15 - 10 + 1 = 6$ shifts — and the newcomer is written at berth 10.',
               'Check the landing: berth 16 stood empty, so the booking succeeds and the roster grows to sixteen records.',
-              'Hence the distinction: update repaints a berth in place — the record never moves — while insert re-seats the house behind the gap, one berth at a time; the repaint is $O(1)$, the re-seat is $O(n)$, and the two verbs are a complexity class apart even at neighbouring berths.',
+              'Hence the distinction. Update repaints a berth in place — the record never moves. Insert re-seats the house behind the gap, one berth at a time. The repaint is $O(1)$, the re-seat is $O(n)$, and the two verbs are a complexity class apart even at neighbouring berths.',
             ],
             answer: '(i) In-place overwrite at base + 32 — zero shifts, $O(1)$. (ii) Six shifts (records 10..15 to 11..16), the newcomer at berth 10 — $O(n)$ in general.',
           },
@@ -839,12 +839,12 @@ export const blocks21c: Block[] = [
           {
             q: 'The census question — assemble the cost table. Price access, in-place update, insert at berth $i$, and tail delete on coach C2, naming the witness for each row; then state the single property of the slab that buys the three constant rows, and the single property that charges the linear one.',
             solution: [
-              'Take the four verbs one at a time, and pin each to a walk already made in this lesson.',
+              'Take the four verbs one at a time. Pin each to a walk you have already made in this lesson.',
               'So, access: the address is computed — berth 37 at $4 \\times 36 = 144$, so $\\mathrm{base} + 144$ — one read, never a search: $O(1)$.',
               'So, update: berth 40’s record is overwritten at $\\mathrm{base} + 156$, in place — zero shifts: $O(1)$.',
               'Now, insert at berth $i$: the ripple — 67 shifts demanded at berth 5 ($72 - 5$), 71 at the head ($72 - 1$) — grows with the coach: $O(n)$; on a full coach the would-be 73rd record is refused at the door.',
               'Check the tail delete: cancelling berth 72 clears the last record where it sits — nothing stands behind the tail — zero shifts: $O(1)$.',
-              'Hence the two properties are one property: contiguity — the records touch, so addresses are computed (the buy: three constant rows) and so records must shove along to make room (the charge: the linear row).',
+              'Hence the two properties are one property: contiguity. The records touch, so addresses are computed (the buy: three constant rows). And because they touch, records must shove along to make room (the charge: the linear row).',
             ],
             answer: 'Access $O(1)$ (base + 144 at berth 37), update $O(1)$ (berth 40 overwritten in place), insert $O(n)$ (67 shifts demanded at berth 5, 71 at the head), tail delete $O(1)$ (berth 72 cleared, zero shifts) — contiguity buys the arithmetic and charges the shifting.',
             figures: [
@@ -857,11 +857,11 @@ export const blocks21c: Block[] = [
           {
             q: 'The door question — the full-coach honesty. Explain, with the ripple’s arithmetic, why coach C2 cannot seat a 73rd record; what the naive clerk who shifts first would lose; what the honest clerk checks and when; and which chapter’s structure answers the capacity charge — and at what price of its own.',
             solution: [
-              'Take the arithmetic: a berth-5 booking on the full coach re-seats the records at berths 5..71 into berths 6..72 — $72 - 5 = 67$ shifts — and leaves the record at berth 72 demanding berth 73.',
-              'So, the slab ends at berth 72: seventy-two slots were poured at build time, the array cannot grow mid-journey, and seventy-two records plus one newcomer is one record too many — the 73rd cannot ride.',
-              'Now, the naive clerk shifts first and discovers the wall only at the tail: the last displaced record would step off the end of the slab, into memory that belongs to other data — a record lost, not refused.',
-              'Check the honest clerk: count before moving — 72 records already fill 72 berths — so the booking is refused at the door, at zero shifts, and nothing is lost; the refusal is a constant-time check standing guard over a linear-time verb.',
-              'Hence the door: chapter 3’s linked list answers the capacity charge — a coach that grows by re-coupling, a new page joined between neighbours, no house shifted, insert $O(1)$ wherever the gap is found — and it pays with its access, which walks couplings from the head at $O(n)$: the opposite trade at the same counter.',
+              'Take the arithmetic. A berth-5 booking on the full coach re-seats the records at berths 5..71 into berths 6..72 — $72 - 5 = 67$ shifts — and leaves the record at berth 72 demanding berth 73.',
+              'So, the slab ends at berth 72. Seventy-two slots were poured at build time, the array cannot grow mid-journey, and seventy-two records plus one newcomer is one record too many — the 73rd cannot ride.',
+              'Now, the naive clerk shifts first and discovers the wall only at the tail. The last displaced record would step off the end of the slab, into memory that belongs to other data — a record lost, not refused.',
+              'Check the honest clerk: count before moving — 72 records already fill 72 berths. So the booking is refused at the door, at zero shifts, and nothing is lost. The refusal is a constant-time check standing guard over a linear-time verb.',
+              'Hence the door. Chapter 3’s linked list answers the capacity charge — a coach that grows by re-coupling, a new page joined between neighbours, no house shifted, insert $O(1)$ wherever the gap is found. And it pays with its access, which walks couplings from the head at $O(n)$: the opposite trade at the same counter.',
             ],
             answer: 'The 73rd record cannot ride — 67 shifts re-seat berths 5..71 into 6..72 and berth 73 was never built; the naive clerk loses the tail record off the slab’s end, the honest clerk refuses the booking after one capacity check at zero shifts, and chapter 3’s linked list buys the cheap insert by selling the computed read.',
           },

@@ -3,7 +3,7 @@ export const chapter2: Chapter = {
   number: 2,
   slug: 'arrays-and-strings',
   title: 'Arrays and Strings',
-  summary: 'The contiguous contract (O(1) indexing priced against the shifting cost), one- and two-dimensional arrays with the address arithmetic, the row-major and column-major census, and strings as structures (the classic null-terminated and length-prefixed designs with their trade-offs).',
+  summary: 'Berths sit side by side. That is the contiguous contract. It buys O(1) indexing. It pays with the shifting cost. The chapter walks one-row and two-grid arrays with the address arithmetic. It counts the row-major and column-major ways to flatten a grid. Then it meets strings as structures. The null-terminated and length-prefixed designs each pay their own price. The chapter names both prices.',
   status: 'complete',
   lessons: [
   lesson21,
