@@ -110,35 +110,35 @@ function ds51ZoneTreeSvg(): string {
 }
 
 export const blocks51a: Block[] = [
-  { kind: 'heading', text: 'The branching idea — one roof, many rooms' },
+  { kind: 'heading', text: 'One roof, many rooms — the branching idea arrives' },
 
   {
     kind: 'para',
-    text: 'Unit 4’s completion review left the discipline chapter standing at a signed door, and this is what the door said: two structures shipped — the stack’s one open end, the queue’s two doors — and both were the same honest admission that everything built so far in this book is a line. Chapter 2’s coach was a line of berths; chapter 3’s rake was a line of coupled records; the stack was a line with one door, the queue a line with two. A line is a fine shape for a passenger list, and the valley’s railway ran on those lists for four chapters. But a railway is not a line. It is a family of lines that branch — and chapter 5, the biggest chapter in this book, finally lets the structure branch.',
+    text: 'Unit 4’s completion review left the discipline chapter standing at a signed door. Here is what the door said. Two structures shipped — the stack’s one open end, the queue’s two doors. And both made the same honest admission: everything built so far in this book is a line. Chapter 2’s coach was a line of berths. Chapter 3’s rake was a line of coupled records. The stack was a line with one door. The queue was a line with two. A line is a fine shape for a passenger list — and the valley’s railway ran on those lists for four chapters. But a railway is not a line. It is a family of lines that branch. Chapter 5, the biggest chapter in this book, finally lets the structure branch. Take a breath. Two shapes you know already — and one new shape arriving. This is where the book stops being a line.',
   },
 
   {
     kind: 'para',
-    text: 'The Amba Valley Railway has been this book’s working world since chapter 1, and its organisation has been standing off-stage the whole time, waiting for a chapter that could read it. One control office — HQ — answers for the whole valley. Under HQ sit three zones: West, East and North. Under the zones sit the eight stations the valley serves — Ambavane, Bhorgiri and Cheladi in the West; Dhamane and Ekveera in the East; Fagane, Ghodegoan and Hadshi in the North. Draw the picture the surveyors draw — HQ at the top, the zones one rung down, the stations one rung below them, a line from each station up to its zone and from each zone up to HQ — and what stands on the paper is neither a list, nor a ring, nor a column. It is a tree, and this lesson’s whole work is to teach you to read it: its census, its vocabulary, and the three walks that flatten it into a line again.',
+    text: 'The Amba Valley Railway has been this book’s world since chapter 1. Its organisation has been standing off-stage the whole time — waiting for a chapter that could read it. One control office — HQ — answers for the whole valley. Under HQ sit three zones: West, East and North. Under the zones sit the eight stations the valley serves. Ambavane, Bhorgiri and Cheladi in the West. Dhamane and Ekveera in the East. Fagane, Ghodegoan and Hadshi in the North. One boss, three helpers, eight workers. Now draw the picture the surveyors draw. HQ at the top. The zones one rung down. The stations one rung below them. A line from each station up to its zone. A line from each zone up to HQ. Hold that picture. What stands on the paper is not a list. It is not a ring. It is not a column. It is a tree. And this lesson’s whole work is to teach you to read it: its census, its vocabulary, and the three walks that flatten it into a line again.',
   },
 
   {
     kind: 'para',
-    text: 'Define the structure precisely, because the definition is one sentence long and the surprise in it is the word many. A **tree** is a set of nodes in which one node is named the root, every node except the root owns exactly one parent — the node directly above it — and a node may own zero, one or many children, the nodes directly below it. The last clause is the revolution. Chapter 3’s linked node owned one forward pointer; chapter 2’s berth owned no pointers at all; a tree node owns as many children as its work requires — HQ owns three, West owns three, East owns two — and every structure in the rest of this book grows out of that one freedom. The parent-child bonds are the tree’s edges, and the zone tree’s census is small enough to hold in one line: 12 nodes, 11 edges.',
+    text: 'Now the definition, said precisely. It is one sentence long. The surprise inside it is the word many. A **tree** is a set of nodes in which one node is named the root, every node except the root owns exactly one parent — the node directly above it — and a node may own zero, one or many children, the nodes directly below it. That last part is the big change. Chapter 3’s linked node owned one forward pointer. Chapter 2’s berth owned no pointers at all. A tree node owns as many children as its work requires — HQ owns three, West owns three, East owns two. Freedom is the whole point. Every structure in the rest of this book grows out of that one freedom. The parent-child bonds are the tree’s edges. And the zone tree’s census is small enough to hold in one line: 12 nodes, 11 edges.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'tree', def: 'A set of nodes with one designated root and exactly one parent for every other node; a node may own zero, one or many children — the first branching structure of the book.' },
-      { term: 'root', def: 'The one parentless node — the zone tree’s HQ. Every other node reaches the root by following its single parent link upward.' },
-      { term: 'parent', def: 'The node directly above a node — the zone a station hangs from, or HQ for a zone. Every node except the root has exactly one.' },
-      { term: 'child', def: 'A node directly below a parent — the zones are HQ’s children, the stations their zones’ children. A node may own many; it owns them in a pinned sibling order.' },
-      { term: 'edge', def: 'One parent-child bond. The zone tree owns 11 of them — one per non-root node, no more, no fewer.' },
-      { term: 'leaf', def: 'A node that owns no children — in the zone tree, all eight stations. A leaf is where every descent ends.' },
-      { term: 'internal node', def: 'A node that owns at least one child — the root and the three zones. The internal nodes are the tree’s branches; the leaves are its ends.' },
+      { term: 'tree', def: 'A set of nodes with one named root and exactly one parent for every other node; a node may own zero, one or many children — the book’s first branching structure.' },
+      { term: 'root', def: 'The one node with no parent — the zone tree’s HQ. Every other node climbs its single parent link upward and lands on the root.' },
+      { term: 'parent', def: 'The node directly above a node — the zone a station hangs from, or HQ for a zone. Every node except the root has exactly one parent.' },
+      { term: 'child', def: 'A node directly below a parent — the zones are HQ’s children, the stations are their zones’ children. A node may own many, and it owns them in a pinned sibling order.' },
+      { term: 'edge', def: 'One parent-child bond. The zone tree owns 11 of them — one per non-root node, no more and no fewer.' },
+      { term: 'leaf', def: 'A node that owns no children — in the zone tree, all eight stations. Every descent ends at a leaf.' },
+      { term: 'internal node', def: 'A node that owns at least one child — the root and the three zones. Internal nodes are the tree’s branches; leaves are its ends.' },
       { term: 'sibling', def: 'Nodes that share a parent — West, East and North are siblings under HQ; Ambavane, Bhorgiri and Cheladi under West.' },
-      { term: 'subtree', def: 'A node together with all its descendants — West plus its three stations is a subtree, and it is itself a tree.' },
+      { term: 'subtree', def: 'A node together with all its descendants — West plus its three stations is a subtree, and it is itself a whole tree.' },
       { term: 'depth', def: 'The number of edges on the path from the root down to a node — HQ at 0, the zones at 1, the stations at 2.' },
       { term: 'height', def: 'The number of edges on the longest root-to-leaf path — the zone tree’s height is 2, the rung HQ → zone → station.' },
     ],
@@ -148,17 +148,17 @@ export const blocks51a: Block[] = [
     kind: 'callout',
     tone: 'definition',
     title: 'The contract of the tree — one root, one parent, no cycles',
-    text: 'A tree is connected — every node reaches every other along edges; acyclic — no walk along edges returns to its own start; singular at the top — exactly one root; and singular in every family — every node except the root has exactly one parent. Each clause is load-bearing. Drop the one-parent clause and a station may hang from two zones at once; drop the acyclic clause and a loop closes somewhere below; the broken shapes are still graphs, and that is the honest doorstep this lesson names: a graph is any set of nodes and edges, and a tree is the graph that owns exactly n − 1 edges and spends none of them on cycles. Chapter 8 walks through that door in both directions; every chapter between here and there grows on the tree.',
+    text: 'A tree is connected — every node reaches every other along edges; acyclic — no walk along edges returns to its own start; singular at the top — exactly one root; and singular in every family — every node except the root has exactly one parent. In five-year-old words: you can walk from any node to any other node; you can never walk in a circle back to your own start; there is exactly one boss at the top; and every node below the boss answers to exactly one parent. Each clause carries real weight. Drop the one-parent clause and a station may hang from two zones at once. Drop the acyclic clause and a loop closes somewhere below. The broken shapes are still graphs — and that is the honest doorstep this lesson names: a graph is any set of nodes and edges, and a tree is the graph that owns exactly n − 1 edges and spends none of them on cycles. Chapter 8 walks through that door in both directions. Every chapter between here and there grows on the tree.',
   },
 
   {
     kind: 'para',
-    text: 'One honest paragraph about how such a shape sits in memory, because branching has a cost the line never charged. A linked node spent one pointer on its next; a tree node must spend as many child links as it owns children — in practice a small ordered list rides beside each record: HQ’s record carries West, East, North in that order, and West’s carries Ambavane, Bhorgiri, Cheladi in theirs. The order is not decoration. This book’s trees are ordered trees — the sibling order is part of the data, pinned once for the zone tree — and that order is precisely what will make the traversal censuses of this lesson’s second half well-defined: change the sibling order and you change the census. The full representation census belongs to later lessons — 5.2 narrows the children to two and names them left and right, and 5.6 grows the family onto disk; here the plain list suffices.',
+    text: 'How does the branching shape sit in memory? One honest paragraph, because branching has a cost the line never charged. A linked node spent one pointer on its next. A tree node must spend as many child links as it owns children. In practice, a small ordered list rides beside each record. HQ’s record carries West, East, North — in that order. West’s carries Ambavane, Bhorgiri, Cheladi — in theirs. The order is not decoration. This book’s trees are ordered trees: the sibling order is part of the data, pinned once for the zone tree. That order is precisely what will make the traversal censuses of this lesson’s second half well-defined. Change the sibling order and you change the census. The full representation census belongs to later lessons — 5.2 narrows the children to two and names them left and right; 5.6 grows the family onto disk. Here the plain list is enough.',
   },
 
   {
     kind: 'para',
-    text: 'Now read the figure’s census panel, because every number in it is a rule wearing a census-taker’s badge. Count the nodes: 1 root, 3 zones, 8 stations — 12 in all. Count the edges: 11, one fewer, and the shortfall is not this drawing’s accident but the tree law itself — a tree with n nodes owns exactly n − 1 edges, and the zone tree obeys it at n = 12. Count the parents: every node except HQ has exactly one — 11 parented nodes, 11 parent links, 11 edges. The three counts are one count seen from three sides. And the deepest rung is two edges down — HQ to zone to station — which is the tree’s height, a word the next section pins precisely.',
+    text: 'Now read the figure’s census panel. Every number in it is a rule wearing a census-taker’s badge. Every census starts with counting. Count the nodes: 1 root, 3 zones, 8 stations — 12 in all. Count the edges: 11. One fewer. And that shortfall is not this drawing’s accident — it is the tree law itself. A tree with n nodes owns exactly n − 1 edges, and the zone tree obeys it at n = 12. Count the parents: every node except HQ has exactly one. That makes 11 parented nodes, 11 parent links, 11 edges. The three counts are one count, seen from three sides. That is the whole trick — three views, one truth. And the deepest rung is two edges down — HQ to zone to station. That is the tree’s height. The next section pins that word precisely.',
   },
 
   {
@@ -171,18 +171,18 @@ export const blocks51a: Block[] = [
     kind: 'callout',
     tone: 'theorem',
     title: 'THE TREE LAW — n nodes, n − 1 edges',
-    text: 'Count by parents. Every node except the root has exactly one parent, and each parent-child bond is one edge, so the edges are exactly the non-root nodes: n − 1. No edge is counted twice — the child contributes it, the parent does not. No bond is missing — the root is the only parentless node. And the law is the tree’s signature: a connected graph needs at least n − 1 edges, and the tree is the graph that owns the minimum and spends nothing on cycles. Add a twelfth edge to the zone tree and you have not a richer tree but a non-tree: a cycle, and somewhere a node with two parents.',
+    text: 'Count by parents. Every node except the root has exactly one parent. Each parent-child bond is one edge. So the edges are exactly the non-root nodes: n − 1. No edge is counted twice — the child contributes it, the parent does not. No bond is missing — the root is the only parentless node. And the law is the tree’s signature. A connected graph needs at least n − 1 edges. The tree is the graph that owns the minimum and spends nothing on cycles. That is the law, and it never breaks. Try one small experiment. Add a twelfth edge to the zone tree. You do not get a richer tree — you get a non-tree: a cycle, and somewhere a node with two parents.',
   },
 
   {
     kind: 'derivation',
-    title: 'The edge census — count the zone tree’s edges without consulting the drawing',
-    statement: 'The zone tree owns 12 nodes. Predict its edge count from the parent census alone.',
+    title: 'The edge census — count the zone tree’s edges without looking at the drawing',
+    statement: 'The zone tree owns 12 nodes. Can you predict its edge count from the parent census alone?',
     steps: [
-      { label: 'The parentless one', explanation: 'Exactly one node — HQ — owns no parent; that is the root’s definition. The remaining nodes number 12 − 1 = 11.' },
-      { label: 'One parent each', formula: '11 \\times 1 = 11', explanation: 'Each of those 11 nodes owns exactly one parent, and each parent-child bond is one edge — so 11 edges exist, no more and no fewer.' },
-      { label: 'No double count', explanation: 'An edge is contributed by its child alone; the parent end of the same bond adds nothing to the census, so no edge is counted twice.' },
-      { label: 'The law generalises', formula: 'e = n - 1', explanation: 'The same parent count on any tree: with n nodes, the non-root nodes number n − 1, hence exactly n − 1 edges.' },
+      { label: 'The parentless one', explanation: 'Exactly one node — HQ — owns no parent. That is what the root means. The remaining nodes number 12 − 1 = 11.' },
+      { label: 'One parent each', formula: '11 \\times 1 = 11', explanation: 'Each of those 11 nodes owns exactly one parent. Each parent-child bond is one edge. So 11 edges exist — no more and no fewer.' },
+      { label: 'No double count', explanation: 'An edge is contributed by its child alone. The parent end of the same bond adds nothing to the census. So no edge is counted twice.' },
+      { label: 'The law generalises', formula: 'e = n - 1', explanation: 'Run the same parent count on any tree. With n nodes, the non-root nodes number n − 1 — hence exactly n − 1 edges.' },
     ],
     result: 'The zone tree owns 12 − 1 = 11 edges — and every tree with n nodes owns n − 1: the tree law.',
   },
@@ -191,42 +191,42 @@ export const blocks51a: Block[] = [
     kind: 'formula',
     name: 'The tree law',
     latex: 'e = n - 1',
-    note: 'A tree with n nodes owns exactly n − 1 edges — every node except the root has exactly one parent, and each bond is one edge. The zone tree: 12 nodes, 11 edges.',
+    note: 'A tree with n nodes owns exactly n − 1 edges. Why? Every node except the root has exactly one parent, and each bond is one edge. The zone tree: 12 nodes, 11 edges.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 1. Walk the zone census',
     steps: [
-      'Take the census level by level, top down: level 0 holds HQ alone — one node; level 1 holds the three zones, West, East and North — three nodes; level 2 holds the eight stations — Ambavane, Bhorgiri and Cheladi under West, Dhamane and Ekveera under East, Fagane, Ghodegoan and Hadshi under North.',
-      'So, the node count is 1 + 3 + 8 = 12 nodes in all, and the leaf count is 8 — every station owns no child of its own, while the root and the three zones stand as the 4 internal nodes.',
-      'Now, count the parents by name: HQ parents three zones, West parents three stations, East two, North three — 3 + 3 + 2 + 3 = 11 parented nodes, and each parented node hangs by exactly one edge.',
-      'Check the edge census against the tree law: 12 nodes must own 12 − 1 = 11 edges, and the parent census found exactly 11 — the two counts agree, as they must.',
-      'Hence the zone tree: 12 nodes, 11 edges, 8 leaves, 4 internal nodes — one root, three zones — and not one node anywhere in the census owns two parents.',
+      'Take the census level by level, top down. Level 0 holds HQ alone — one node. Level 1 holds the three zones, West, East and North — three nodes. Level 2 holds the eight stations — Ambavane, Bhorgiri and Cheladi under West, Dhamane and Ekveera under East, Fagane, Ghodegoan and Hadshi under North.',
+      'So, the node count is 1 + 3 + 8 = 12 nodes in all. The leaf count is 8 — every station owns no child of its own. The root and the three zones stand as the 4 internal nodes.',
+      'Now, count the parents by name. HQ parents three zones. West parents three stations. East, two. North, three. That is 3 + 3 + 2 + 3 = 11 parented nodes — and each parented node hangs by exactly one edge.',
+      'Check the edge census against the tree law. 12 nodes must own 12 − 1 = 11 edges. The parent census found exactly 11. The two counts agree — as they must.',
+      'Hence the zone tree: 12 nodes, 11 edges, 8 leaves, 4 internal nodes — one root, three zones — and not one node anywhere owns two parents.',
     ],
     answer: 'The zone tree: 12 nodes — 1 root, 3 zones, 8 stations — joined by 11 edges; the eight stations are the leaves, the root and the three zones the internal nodes.',
   },
 
   {
     kind: 'para',
-    text: 'Try to break the law and you learn what a tree is by watching the drawing refuse. Bond Ambavane directly to North, say, while its bond to West stays: the picture still holds 12 nodes, but now 12 edges, and two things have gone wrong at once. Ambavane now owns two parents — the census of families no longer has one head per family — and the rung from HQ down to North, joined through the new bond and back up through HQ’s zones, closes a cycle: a path that returns to its own start. The structure is no longer a tree; it is a graph with a loop, and the very rules that make this lesson’s traversal censuses lawful — one parent, one family head, no second way around — are gone. Graphs, which welcome any number of edges and cycles with open arms, are chapter 8’s subject; the tree is the graph disciplined to the minimum, and this chapter stays inside the discipline.',
+    text: 'Try to break the law. The drawing will refuse — and the refusal teaches you what a tree is. Bond Ambavane directly to North, say, while its bond to West stays. The picture still holds 12 nodes. But now 12 edges — and two things have gone wrong at once. Ambavane now owns two parents. The census of families no longer has one head per family. And the rung from HQ down to North — joined through the new bond, back up through HQ’s zones — closes a cycle: a path that returns to its own start. The structure is no longer a tree. It is a graph with a loop. The very rules that make this lesson’s traversal censuses lawful — one parent, one family head, no second way around — are gone. Graphs welcome any number of edges and cycles with open arms; they are chapter 8’s subject. The tree is the graph disciplined to the minimum, and this chapter stays inside the discipline.',
   },
 
   {
     kind: 'para',
-    text: 'The branching is not decoration; it is why the hierarchy works, and it is worth one paragraph of why before the vocabulary arrives. One roof with many rooms lets the railway delegate: HQ need never know the eight stations by name — three zones suffice — and each zone need know only its own stations. The shape is everywhere once you learn to look for it. This book’s own table of contents is a tree: the book owns chapters, the chapters own lessons, and this chapter — the book’s biggest — owns seven of them, six content lessons and the unit review. Chapter 6 will grow the heap on a tree’s shoulders, and chapter 8 will finally let the loops in when the track map demands them. First, though, the dictionary — because a shape that branches needs a bigger vocabulary than the line ever did.',
+    text: 'The branching is not decoration. It is why the hierarchy works — and it is worth one paragraph of why before the vocabulary arrives. One roof with many rooms lets the railway delegate. HQ need never know the eight stations by name — three zones suffice. Each zone need know only its own stations. One roof, many rooms — that is the trick of it. And the shape is everywhere once you learn to look for it. This book’s own table of contents is a tree: the book owns chapters, the chapters own lessons, and this chapter — the book’s biggest — owns seven of them: six content lessons and the unit review. Chapter 6 will grow the heap on a tree’s shoulders. Chapter 8 will finally let the loops in, when the track map demands them. First, though, the dictionary — because a shape that branches needs a bigger vocabulary than the line ever did.',
   },
 
   {
     kind: 'callout',
     tone: 'historical',
     title: 'Why the tree grows root-up',
-    text: 'The botanical tree grows from its root at the bottom, and the computer scientist’s tree grows from its root at the top. The convention belongs to the drawing, not the data: the root is where every question starts — the entry point of the structure, the one node the outside world addresses first — and documents are read from the top of the page. So the tree is drawn upside down, HQ above the zones above the stations, and the vocabulary follows the drawing: the nodes below a parent are its children, and the whole structure descends from the root. The census does not care which way the paper faces; the three traversal walks of this lesson run the same in either orientation.',
+    text: 'A tree in the garden grows from its root at the bottom. A computer scientist’s tree grows from its root at the top. Why the difference? The convention belongs to the drawing, not the data. The root is where every question starts — the entry point of the structure, the one node the outside world addresses first. And documents are read from the top of the page. So the tree is drawn upside down: HQ above the zones, the zones above the stations. Upside down — and yet it reads naturally. The vocabulary follows the drawing. The nodes below a parent are its children. The whole structure descends from the root. The census does not care which way the paper faces — the three traversal walks of this lesson run the same in either orientation.',
   },
 
   {
     kind: 'table',
-    caption: 'The zone tree’s relationship census — every node named with its kind, its one parent, its children and its depth. The parent column holds 11 names and one dash, the root’s; the children column’s counts, summed, give the edge census again.',
+    caption: 'The zone tree’s relationship census — every node named with its kind, its one parent, its children and its depth. Read the parent column: 11 names and one dash, the root’s. Add up the children column, and the edge census comes back again.',
     head: ['Node', 'Kind', 'Its one parent', 'Its children', 'Depth'],
     rows: [
       ['HQ', 'the root', '— none', 'West · East · North', '0'],
@@ -246,7 +246,7 @@ export const blocks51a: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the table column by column and the tree’s census laws fall out of it. The parent column holds exactly 11 names and one dash — the root’s — which is the tree law restated one family at a time: one dash for the one parentless node, one name for each of the 11 edges. The children column, summed, gives the edge census again: 3 + 3 + 2 + 3 = 11. And the depth column owns only three values — 0, 1 and 2 — because the tree is only two rungs deep. That last observation opens the next section: the depth of a node and the height of a tree are the two rulers that measure a branching shape, and the difference between them is the first place beginners trip.',
+    text: 'Read the table column by column. The tree’s census laws fall right out of it. Every column tells the same story a different way. The parent column holds exactly 11 names and one dash — the root’s. That is the tree law, restated one family at a time: one dash for the one parentless node, one name for each of the 11 edges. The children column, summed, gives the edge census again: 3 + 3 + 2 + 3 = 11. And the depth column owns only three values — 0, 1 and 2 — because the tree is only two rungs deep. That last observation opens the next section. The depth of a node and the height of a tree are the two rulers that measure a branching shape. And the difference between them is the first place beginners trip.',
   },
 ]
 
@@ -317,58 +317,58 @@ function ds51TraversalLadderSvg(): string {
 }
 
 export const blocks51b: Block[] = [
-  { kind: 'heading', text: 'Depth, height and the vocabulary census' },
+  { kind: 'heading', text: 'Depth and height — the two rulers' },
 
   {
     kind: 'para',
-    text: 'The line’s dictionary was short — head, tail, top, front, rear — and the branching shape needs more, because a tree offers positions no line ever had. The first ruler is depth. The **depth** of a node is the number of edges on the path from the root down to it — the length of the descent that reaches it. The root itself sits at depth 0: no descent is needed. Each zone sits at depth 1, one edge below HQ. Each station sits at depth 2, the full rung HQ → zone → station. Depth is a fact about one node, and it is shared by whole cohorts: West, East and North all sit at depth 1 because they all hang one edge from the root, and all eight stations sit at depth 2. Siblings always share a depth, because they all hang from the same rung of the same parent.',
+    text: 'The line’s dictionary was short — head, tail, top, front, rear. The branching shape needs more, because a tree offers positions no line ever had. The first ruler is depth. The ruler is tiny: just count the rungs. The **depth** of a node is the number of edges on the path from the root down to it — the length of the descent that reaches it. The root itself sits at depth 0: no descent is needed. Each zone sits at depth 1, one edge below HQ. Each station sits at depth 2 — the full rung HQ → zone → station. Depth is a fact about one node. But whole cohorts share it: West, East and North all sit at depth 1, because they all hang one edge from the root. All eight stations sit at depth 2. Siblings always share a depth, because they all hang from the same rung of the same parent.',
   },
 
   {
     kind: 'para',
-    text: 'The second ruler measures the whole shape at once. The **height** of a tree is the number of edges on the longest root-to-leaf path — the deepest descent the tree offers anywhere. The zone tree’s height is 2: no path runs longer than the two edges from HQ down to a station, and eight different paths achieve exactly that length, one per station. Where depth belongs to a node, height belongs to a tree — or to any subtree, because a subtree is itself a tree. North’s subtree — North with Fagane, Ghodegoan and Hadshi — owns height 1, a single rung from zone to station; so do West’s and East’s; a lone station’s subtree owns height 0, a tree with no descent left in it. A tree of one node is all root and no rung: height 0, depth 0, and both rulers agreeing out of triviality rather than out of law.',
+    text: 'The second ruler measures the whole shape at once. The **height** of a tree is the number of edges on the longest root-to-leaf path — the deepest descent the tree offers anywhere. The zone tree’s height is 2. No path runs longer than the two edges from HQ down to a station. And eight different paths achieve exactly that length — one per station. Where depth belongs to a node, height belongs to a tree. Deep for one node; tall for the whole tree. Or to any subtree, because a subtree is itself a tree. North’s subtree — North with Fagane, Ghodegoan and Hadshi — owns height 1: a single rung from zone to station. So do West’s and East’s. A lone station’s subtree owns height 0 — a tree with no descent left in it. A tree of one node is all root and no rung: height 0, depth 0, both rulers agreeing out of triviality rather than out of law.',
   },
 
   {
     kind: 'callout',
     tone: 'warn',
     title: 'Depth is not height — and both rulers count edges, not nodes',
-    text: 'Depth counts edges downward from the root to one node; height counts edges along the longest downward path the whole tree offers. On the zone tree the deepest nodes — the stations, at depth 2 — sit exactly as deep as the tree is tall, so the numbers coincide; do not let the coincidence teach you they are the same ruler. The two standing confusions are these. First, counting nodes instead of edges: the path HQ, zone, station passes three nodes but measures two edges, and the census prices rungs, not stations on them. Second, assigning height to nodes that own it only indirectly: the tree’s height is 2, a station’s depth is 2, but a station’s subtree has height 0 — the deepest node has nothing below it at all.',
+    text: 'Depth counts edges downward, from the root to one node. Height counts edges along the longest downward path the whole tree offers. On the zone tree, the deepest nodes — the stations, at depth 2 — sit exactly as deep as the tree is tall. So the two numbers happen to match. Do not let that coincidence teach you they are the same ruler. Slow down here; this corner trips everyone once. Two confusions stand. First: counting nodes instead of edges. The path HQ, zone, station passes three nodes but measures two edges — the census prices rungs, not the stations standing on them. Second: giving a node a height it owns only indirectly. The tree’s height is 2. A station’s depth is 2. But a station’s subtree has height 0 — the deepest node has nothing below it at all.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 2. Run the two rulers',
     steps: [
-      'Take the depth ruler to every node in turn: HQ — the path from the root to HQ has no edges — depth 0; West, East and North — one edge down from HQ — depth 1; and all eight stations — the rung HQ → zone → station, two edges — depth 2.',
-      'So, the census of depths reads: one node at depth 0, three nodes at depth 1, eight nodes at depth 2 — twelve nodes in all, and not one node anywhere sits at depth 3.',
-      'Now, take the height ruler to the whole tree: the longest root-to-leaf path is HQ → zone → station — two edges — so the zone tree’s height is 2, and eight paths tie for the record, one ending at each station.',
-      'Check the subtrees, which are trees in their own right: West’s subtree, East’s and North’s each own exactly one rung — zone to station — so each zone’s subtree has height 1; each station’s subtree is a lone leaf with height 0.',
-      'Hence the plate: the stations’ depth 2 equals the tree’s height 2 only because the stations are the deepest nodes — the equality is this tree’s coincidence, not the rulers’ law, and a tree with a deeper branch would break it immediately.',
+      'Take the depth ruler to every node in turn. HQ — the path from the root to HQ has no edges — depth 0. West, East and North — one edge down from HQ — depth 1. And all eight stations — the rung HQ → zone → station, two edges — depth 2.',
+      'So, the census of depths reads: one node at depth 0, three nodes at depth 1, eight nodes at depth 2 — twelve nodes in all. And not one node anywhere sits at depth 3.',
+      'Now, take the height ruler to the whole tree. The longest root-to-leaf path is HQ → zone → station — two edges. So the zone tree’s height is 2. And eight paths tie for the record — one ending at each station.',
+      'Check the subtrees, which are trees in their own right. West’s, East’s and North’s each own exactly one rung — zone to station. So each zone’s subtree has height 1. Each station’s subtree is a lone leaf, with height 0.',
+      'Hence the plate: the stations’ depth 2 equals the tree’s height 2 only because the stations are the deepest nodes. The equality is this tree’s coincidence, not the rulers’ law. A tree with a deeper branch would break it immediately.',
     ],
     answer: 'Depths: HQ 0; the zones 1; all eight stations 2. The tree’s height: 2. Each zone’s subtree: height 1; each station’s subtree: height 0.',
   },
 
   {
     kind: 'para',
-    text: 'The depth ruler also slices the tree into levels — the cohorts of nodes that share one depth. Level 0 holds HQ alone; level 1 holds West, East and North; level 2 holds the eight stations. The level census is how the third traversal of this lesson reads the tree, so it is worth staring at the shape of it: one node, then three, then eight. For a general tree no ceiling on a level is pinned — a node may own three children, or eight, or any number, so a level may swell as wide as its parents’ parenthood allows. The moment every node is restricted to at most two children, the level census acquires the sharpest ceiling in the book, and that law — with the binary tree that earns it — opens lesson 5.2. Everything here, by contrast, is the general tree’s honest width.',
+    text: 'The depth ruler also slices the tree into levels — the cohorts of nodes that share one depth. Level 0 holds HQ alone. Level 1 holds West, East and North. Level 2 holds the eight stations. The level census is how the third traversal of this lesson reads the tree, so stare at the shape of it: one node, then three, then eight. Say it out loud once. For a general tree no ceiling on a level is pinned. A node may own three children, or eight, or any number — so a level may swell as wide as its parents’ parenthood allows. The moment every node is restricted to at most two children, the level census acquires the sharpest ceiling in the book. That law — with the binary tree that earns it — opens lesson 5.2. Everything here, by contrast, is the general tree’s honest width.',
   },
 
   { kind: 'heading', text: 'The traversals — three ways to read one tree' },
 
   {
     kind: 'para',
-    text: 'A tree is a shape; a report is a line. When the control office prints the valley’s manifest, the paper lists names one under another — first line, second line, last line — and no printer can draw a two-dimensional hierarchy on a one-dimensional page. The traversal is the rule that flattens the shape into a line honestly: a rule that visits every node exactly once, omits none, and repeats none. The need is not new, only harder. Chapter 1’s array walk met the flattening problem in its easiest form — an array is already a line, so reading left to right was the whole rule — and chapter 3’s linked walk followed the couplings in one direction. A tree offers no single direction: from HQ the walk may descend toward West, East or North, and a rule must say not only where to step but when to step there. This lesson pins three such rules, and each answers a different question about the same tree.',
+    text: 'A tree is a shape. A report is a line. When the control office prints the valley’s manifest, the paper lists names one under another — first line, second line, last line. No printer can draw a two-dimensional hierarchy on a one-dimensional page. Can you see the problem? The page has one direction; the tree has many. The **traversal** is the rule that flattens the shape into a line, honestly. It visits every node exactly once. It omits none. It repeats none. The need is not new — only harder. Chapter 1’s array walk met the flattening problem in its easiest form: an array is already a line, so reading left to right was the whole rule. Chapter 3’s linked walk followed the couplings in one direction. A tree offers no single direction. From HQ the walk may descend toward West, East or North — so a rule must say not only where to step, but when to step there. This lesson pins three such rules. Each answers a different question about the same tree.',
   },
 
   {
     kind: 'para',
-    text: 'The first rule puts the visit first. The **preorder** walk visits a node, then commits to each child’s subtree in sibling order, finishing each family entirely before the next begins. Run it on the zone tree: HQ prints first; then the walk descends into West’s subtree and prints West, Ambavane, Bhorgiri, Cheladi; then East’s subtree prints East, Dhamane, Ekveera; then North’s prints North, Fagane, Ghodegoan, Hadshi. The full census: HQ, West, Ambavane, Bhorgiri, Cheladi, East, Dhamane, Ekveera, North, Fagane, Ghodegoan, Hadshi. Notice what the rule bought: every unit is named before its parts — the org-chart read, printed top-down, so each zone’s name tells you where its family begins. The root opens the census because the root is visited before any descent starts.',
+    text: 'The first rule puts the visit first. The **preorder** walk visits a node, then commits to each child’s subtree in sibling order — finishing each family entirely before the next begins. Run it on the zone tree. HQ prints first. Then the walk descends into West’s subtree and prints West, Ambavane, Bhorgiri, Cheladi. Then East’s subtree prints East, Dhamane, Ekveera. Then North’s prints North, Fagane, Ghodegoan, Hadshi. The full census: HQ, West, Ambavane, Bhorgiri, Cheladi, East, Dhamane, Ekveera, North, Fagane, Ghodegoan, Hadshi. Read it aloud — it sounds like an announcement at HQ. Notice what the rule bought. Every unit is named before its parts — the org-chart read, printed top-down. Each zone’s name tells you where its family begins. And the root opens the census, because the root is visited before any descent starts.',
   },
 
   {
     kind: 'para',
-    text: 'The second rule moves the visit to the end of each family. The **postorder** walk runs each child’s subtree first, in sibling order, and visits the node only after its whole family has printed. Run it on the zone tree: West’s stations print before West — Ambavane, Bhorgiri, Cheladi, then West; East’s print Dhamane, Ekveera, then East; North’s print Fagane, Ghodegoan, Hadshi, then North; and HQ, the last family head standing, closes the census. The full sequence: Ambavane, Bhorgiri, Cheladi, West, Dhamane, Ekveera, East, Fagane, Ghodegoan, Hadshi, North, HQ. The root that opened the preorder now closes the postorder, and every zone prints immediately after its own last station — each family closes before its head is named, the audit read.',
+    text: 'The second rule moves the visit to the end of each family. The **postorder** walk runs each child’s subtree first, in sibling order, and visits the node only after its whole family has printed. Run it on the zone tree. West’s stations print before West — Ambavane, Bhorgiri, Cheladi, then West. East’s print Dhamane, Ekveera, then East. North’s print Fagane, Ghodegoan, Hadshi, then North. And HQ — the last family head standing — closes the census. The full sequence: Ambavane, Bhorgiri, Cheladi, West, Dhamane, Ekveera, East, Fagane, Ghodegoan, Hadshi, North, HQ. The root that opened the preorder now closes the postorder. Every zone prints immediately after its own last station. Each family closes before its head is named. That is the audit read.',
   },
 
   {
@@ -379,31 +379,31 @@ export const blocks51b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the three lanes side by side and the differences are purely positional, because the membership is identical: the same twelve names, each lane visiting every node exactly once. The preorder opens at the root and closes at Hadshi. The postorder opens at a leaf — Ambavane, the first child-order leaf in the tree — and closes at the root. The level order opens at the root, like the preorder, and closes at Hadshi, like the preorder — but for a different reason, as the next paragraphs show: the preorder ends at Hadshi because Hadshi is the last node of the last subtree, while the level order ends there because Hadshi is the last node of the deepest level. One shape, three honest linearisations — and the choice between them is never about correctness. It is about which question the printed line must answer.',
+    text: 'Read the three lanes side by side. The differences are purely positional, because the membership is identical: the same twelve names, each lane visiting every node exactly once. The preorder opens at the root and closes at Hadshi. The postorder opens at a leaf — Ambavane, the first child-order leaf in the tree — and closes at the root. The level order opens at the root, like the preorder, and closes at Hadshi, like the preorder. But for a different reason, as the next paragraphs show. The preorder ends at Hadshi because Hadshi is the last node of the last subtree. The level order ends there because Hadshi is the last node of the deepest level. One shape, three honest linearisations. Same tree, three voices. And the choice between them is never about correctness. It is about which question the printed line must answer.',
   },
 
   {
     kind: 'para',
-    text: 'Before the third walk, learn the craft that makes every traversal readable by hand: subtrees are blocks. When a preorder census prints a zone’s name, everything that prints from that moment until the zone’s family is finished belongs to that zone — West’s name at position 2 is followed immediately by its three stations at positions 3, 4 and 5, and East cannot appear until all three have printed. The same holds in the postorder mirrored: a zone’s name is the last print of its own family — West closes the block Ambavane, Bhorgiri, Cheladi, West. So a census can be read backwards into its tree: find a zone’s name, and the block around it is the zone’s entire subtree, unbroken. This block law is the standing examination craft, and the illustration below walks it explicitly.',
+    text: 'Before the third walk, learn the craft that makes every traversal readable by hand: subtrees are blocks. When a preorder census prints a zone’s name, everything that prints from that moment until the zone’s family is finished belongs to that zone. West’s name at position 2 is followed immediately by its three stations at positions 3, 4 and 5. East cannot appear until all three have printed. The same holds in the postorder, mirrored: a zone’s name is the last print of its own family. West closes the block Ambavane, Bhorgiri, Cheladi, West. So a census can be read backwards into its tree. Find a zone’s name, and the block around it is the zone’s entire subtree — unbroken. That little trick is worth gold in an examination hall. This block law is the standing examination craft, and the illustration below walks it explicitly.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 3. Walk the two depth-first censuses node by node',
     steps: [
-      'Take the preorder’s opening: visit HQ — the census prints its first name — and the rule immediately descends into HQ’s first child’s subtree, West’s, before any other name is considered.',
-      'So, inside West’s subtree the rule repeats itself: visit West — the second print — then descend into West’s first child, Ambavane, which prints third; Ambavane owns no children, so the walk climbs back, prints Bhorgiri, then Cheladi, and West’s family is closed.',
-      'Now, the walk returns to HQ’s children loop: East’s subtree prints East, Dhamane, Ekveera as a block; then North’s prints North, Fagane, Ghodegoan, Hadshi as a block — and the census ends at Hadshi, twelve names printed.',
-      'Then run the postorder with the visit moved to the family’s end: at Ambavane the children loop is empty, so the visit fires immediately and the census opens Ambavane; Bhorgiri and Cheladi follow, and only when all three stations have printed may West itself print.',
-      'Check the mirror on the rest of the tree: East prints after Dhamane and Ekveera; North prints after Fagane, Ghodegoan and Hadshi; and HQ, whose family is the whole tree, prints last of all — the census closes at the root.',
-      'Hence the two walks are one recursion with the visit in two positions: printing on the way into a family gives the preorder, printing on the way out gives the postorder — the same machine, the visit moved one line of code.',
+      'Take the preorder’s opening. Visit HQ — the census prints its first name — and the rule immediately descends into HQ’s first child’s subtree, West’s, before any other name is considered.',
+      'So, inside West’s subtree the rule repeats itself. Visit West — the second print. Then descend into West’s first child, Ambavane, which prints third. Ambavane owns no children, so the walk climbs back, prints Bhorgiri, then Cheladi — and West’s family is closed.',
+      'Now, the walk returns to HQ’s children loop. East’s subtree prints East, Dhamane, Ekveera as a block. Then North’s prints North, Fagane, Ghodegoan, Hadshi as a block. The census ends at Hadshi — twelve names printed.',
+      'Then run the postorder with the visit moved to the family’s end. At Ambavane the children loop is empty, so the visit fires immediately and the census opens Ambavane. Bhorgiri and Cheladi follow. Only when all three stations have printed may West itself print.',
+      'Check the mirror on the rest of the tree. East prints after Dhamane and Ekveera. North prints after Fagane, Ghodegoan and Hadshi. And HQ — whose family is the whole tree — prints last of all. The census closes at the root.',
+      'Hence the two walks are one recursion with the visit in two positions. Print on the way into a family and you get the preorder. Print on the way out and you get the postorder. The same machine — the visit moved one line of code.',
     ],
     answer: 'Preorder: HQ, West, Ambavane, Bhorgiri, Cheladi, East, Dhamane, Ekveera, North, Fagane, Ghodegoan, Hadshi; postorder: the same twelve names with every family head moved to the end of its own family block.',
   },
 
   {
     kind: 'para',
-    text: 'The third rule refuses to descend at all. The **level-order** walk reads the tree rank by rank — the whole of depth 0, then the whole of depth 1, then the whole of depth 2 — which is why it is also called the breadth-first walk. Its census on the zone tree: HQ; then West, East, North; then Ambavane, Bhorgiri, Cheladi, Dhamane, Ekveera, Fagane, Ghodegoan, Hadshi. And the machinery that runs it is no newcomer: it is chapter 4’s queue, the tea-stall ring, back at work. The discipline is one sentence — serve the node at the front, and as you serve it, enqueue its children at the back in sibling order. First-in-first-served is the breadth law itself: the zones enter the ring before any station, so the zones are served first, and no station can overtake a zone that queued ahead of it.',
+    text: 'The third rule refuses to descend at all. The **level-order** walk reads the tree rank by rank — the whole of depth 0, then the whole of depth 1, then the whole of depth 2. That is why it is also called the breadth-first walk. Its census on the zone tree: HQ; then West, East, North; then Ambavane, Bhorgiri, Cheladi, Dhamane, Ekveera, Fagane, Ghodegoan, Hadshi. And the machinery that runs it is no newcomer. It is chapter 4’s queue — the tea-stall ring — back at work. You have met every part of this machine before. The discipline is one sentence. Serve the node at the front. As you serve it, enqueue its children at the back, in sibling order. First-in-first-served is the breadth law itself. The zones enter the ring before any station, so the zones are served first. No station can overtake a zone that queued ahead of it.',
   },
 
   {
@@ -424,12 +424,12 @@ export const blocks51b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Walk the code once with a finger on the queue, because the queue’s contents are the whole story of the walk. The ring opens holding HQ alone — the root is both the first to be served and, for one moment, the only resident. Serving HQ enqueues West, East and North; serving West enqueues its three stations behind North; serving East and North enqueue the remaining five stations behind those. From the fifth serve onward the ring holds nothing but stations — leaves enqueue nothing, so the ring only drains — and the twelfth serve empties it. The table below traces every step; the census it hands back is the pinned level order, and the ring’s own census — how many residents it holds at each moment — is the walk’s honest bookkeeping.',
+    text: 'Walk the code once with a finger on the queue. The queue’s contents are the whole story of the walk. The ring opens holding HQ alone — the root is both the first to be served and, for one moment, the only resident. Serving HQ enqueues West, East and North. Serving West enqueues its three stations behind North. Serving East and North enqueues the remaining five stations behind those. From the fifth serve onward the ring holds nothing but stations — leaves enqueue nothing, so the ring only drains. The twelfth serve empties it. Keep your finger moving; do not skip a serve. The table below traces every step. The census it hands back is the pinned level order. And the ring’s own census — how many residents it holds at each moment — is the walk’s honest bookkeeping.',
   },
 
   {
     kind: 'table',
-    caption: 'The level-order walk as a queue trace — who is served, which children join the back, and what the ring holds after each serve. The ring peaks at eight residents — all the stations — after North is served, and drains leaf by leaf to empty.',
+    caption: 'The level-order walk as a queue trace — who is served, which children join the back, and what the ring holds after each serve. The ring peaks at eight residents — all the stations — after North is served. From there it drains leaf by leaf to empty.',
     head: ['Serve', 'Who is served', 'Children joining the back', 'The ring after (front → back)'],
     rows: [
       ['— start', '—', 'the root joins', 'HQ'],
@@ -450,14 +450,14 @@ export const blocks51b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the table’s last column downward and the queue’s biography is the walk’s law made visible. The ring holds one resident, then three, then six, then eight — its peak, exactly the eight stations, reached the moment the last zone is served — and then it only shrinks, because leaves are the end of every family line and enqueue nothing. The serve column, read top to bottom, is the pinned level order: HQ, West, East, North, Ambavane, Bhorgiri, Cheladi, Dhamane, Ekveera, Fagane, Ghodegoan, Hadshi. And the FIFO law explains the column without memorising it: the zones entered before the stations, so they are served before the stations — the ring cannot descend until every shallower node has been served, which is the definition of reading rank by rank.',
+    text: 'Read the table’s last column downward. The queue’s biography is the walk’s law made visible. The ring holds one resident, then three, then six, then eight — its peak, exactly the eight stations, reached the moment the last zone is served. Then it only shrinks, because leaves are the end of every family line and enqueue nothing. The serve column, read top to bottom, is the pinned level order: HQ, West, East, North, Ambavane, Bhorgiri, Cheladi, Dhamane, Ekveera, Fagane, Ghodegoan, Hadshi. And the FIFO law explains the column without memorising it. The zones entered before the stations, so they are served before the stations. The ring cannot descend until every shallower node has been served — which is the definition of reading rank by rank. The ring never lies about its turn.',
   },
 
   {
     kind: 'callout',
     tone: 'insight',
     title: 'Three rules, one census each',
-    text: 'Every walk visits every node exactly once — twelve visits on twelve nodes, no repeats, no omissions — so the cost of each census is one visit per node: O(n), with n the node count. The difference between the walks is not thoroughness but the question each answers. Preorder is the manifest that names each unit before its parts — the org-chart read, opening at the root. Postorder is the roll-up that closes each family before its head — the audit read, closing at the root. Level order is the muster that reads rank by rank — the breadth-first read, the queue’s own census. Three linearisations of one shape; the tree itself never changes while you read it.',
+    text: 'Every walk visits every node exactly once. Twelve visits on twelve nodes — no repeats, no omissions. So the cost of each census is one visit per node: O(n), with n the node count. That is the whole cost story. The difference between the walks is not thoroughness. It is the question each answers. Preorder is the manifest that names each unit before its parts — the org-chart read, opening at the root. Postorder is the roll-up that closes each family before its head — the audit read, closing at the root. Level order is the muster that reads rank by rank — the breadth-first read, the queue’s own census. Three linearisations of one shape. And the tree itself never changes while you read it.',
   },
 
   {
@@ -628,16 +628,16 @@ function ds51RecursionSvg(): string {
 }
 
 export const blocks51c: Block[] = [
-  { kind: 'heading', text: 'The recursive census — the tree defined by itself' },
+  { kind: 'heading', text: 'The recursive census — a tree made of trees' },
 
   {
     kind: 'para',
-    text: 'The definition that makes the traversals inevitable is the recursive one, and it is worth stating before any walk is priced. A tree is a node, together with zero or more subtrees — one subtree per child, each itself a tree. A leaf is the base case: a node with zero subtrees. The zone tree is HQ plus three subtrees — West’s, East’s and North’s; West’s subtree is West plus three subtrees, one per station; each station’s subtree is the station alone. The definition bottoms out at the leaves, exactly the way chapter 1’s recursive definitions bottomed out, and it has the same self-similar honesty: cut any edge and the tree falls into two trees, each lawful, each with its own root. The whole chapter ahead is this paragraph wearing different clothes.',
+    text: 'The definition that makes the traversals inevitable is the recursive one. It is worth stating before any walk is priced. A tree is a node, together with zero or more subtrees — one subtree per child, each itself a tree. A tree inside a tree inside a tree. A leaf is the base case: a node with zero subtrees. The zone tree is HQ plus three subtrees — West’s, East’s and North’s. West’s subtree is West plus three subtrees, one per station. Each station’s subtree is the station alone. The definition bottoms out at the leaves — exactly the way chapter 1’s recursive definitions bottomed out. And it has the same self-similar honesty. Cut any edge and the tree falls into two trees. Each lawful. Each with its own root. The whole chapter ahead is this paragraph wearing different clothes.',
   },
 
   {
     kind: 'para',
-    text: 'Now place the visit verb, and the walks become programs. PREORDER: visit the root, then run PREORDER on each child’s subtree, in sibling order — and the census it prints is the pinned preorder of this lesson, which is why the honest slogan is that the preorder IS the recursion read aloud. POSTORDER is the same recursion with the visit moved: run each child’s subtree first, then visit the node — and its census is the pinned postorder. The two programs differ by one line’s position, nothing more; the entire difference between naming a unit before its parts and closing each family before its head is the placement of a single verb.',
+    text: 'Now place the visit verb, and the walks become programs. PREORDER: visit the root, then run PREORDER on each child’s subtree, in sibling order. The census it prints is the pinned preorder of this lesson — which is why the honest slogan says the preorder IS the recursion read aloud. POSTORDER is the same recursion with the visit moved: run each child’s subtree first, then visit the node. Its census is the pinned postorder. The two programs differ by one line’s position — nothing more. One verb, moved — and the whole census changes. The entire difference between naming a unit before its parts and closing each family before its head is the placement of a single verb.',
   },
 
   {
@@ -660,61 +660,61 @@ export const blocks51c: Block[] = [
 
   {
     kind: 'para',
-    text: 'Run the program by hand once, frame by frame, because the frames are a structure this book has already met. Each call to PREORDER is a frame — chapter 4’s call stack, the guard’s clipboard, back at work — and the frames stack as the recursion dives. When the deepest call prints Ambavane, three frames are alive: PREORDER on the whole tree, PREORDER on West’s subtree, and PREORDER on Ambavane’s subtree. Read the live frames top to bottom and they spell the path HQ → West → Ambavane — the call stack always spells the root-to-node path of the node being visited, because a frame exists exactly for each ancestor whose children loop is still open. The illustration walks it; the census it prints never deviates from the recursion.',
+    text: 'Run the program by hand once, frame by frame. The frames are a structure this book has already met. Each call to PREORDER is a frame — chapter 4’s call stack, the guard’s clipboard, back at work. The clipboard remembers where you left off. The frames stack as the recursion dives. When the deepest call prints Ambavane, three frames are alive: PREORDER on the whole tree, PREORDER on West’s subtree, and PREORDER on Ambavane’s subtree. Read the live frames top to bottom and they spell the path HQ → West → Ambavane. The call stack always spells the root-to-node path of the node being visited — a frame exists exactly for each ancestor whose children loop is still open. The illustration walks it. The census it prints never deviates from the recursion.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 4. The recursion walk, frame by frame',
     steps: [
-      'Take the run’s opening: PREORDER on the whole tree visits HQ — the visit prints before any recursion — then opens its children loop and calls PREORDER on West’s subtree, the first of three.',
-      'So, the dive deepens: that call visits West — the second print — then calls PREORDER on Ambavane’s subtree, and at that moment three frames are alive: the whole tree’s frame, West’s frame, and Ambavane’s frame.',
-      'Now, the leaf: Ambavane owns no children, so its children loop is empty; the call prints its visit and returns at once, popping its frame — West’s loop resumes, and Bhorgiri and Cheladi each run as a one-frame visit and return.',
-      'Check the pattern on the rest of the run: West’s call returns, and HQ’s loop moves on — East’s subtree prints East, Dhamane, Ekveera; North’s prints North, Fagane, Ghodegoan, Hadshi; then the last frame pops and the run ends.',
-      'Hence the printed census — HQ, West, Ambavane, Bhorgiri, Cheladi, East, Dhamane, Ekveera, North, Fagane, Ghodegoan, Hadshi — is the pinned preorder: the recursion and the walk are one object, and the call stack peaks at three frames, because the tree is two deep and the visiting frame rides on top of its two ancestors.',
+      'Take the run’s opening. PREORDER on the whole tree visits HQ — the visit prints before any recursion. Then it opens its children loop and calls PREORDER on West’s subtree, the first of three.',
+      'So, the dive deepens. That call visits West — the second print — then calls PREORDER on Ambavane’s subtree. At that moment three frames are alive: the whole tree’s frame, West’s frame, and Ambavane’s frame.',
+      'Now, the leaf. Ambavane owns no children, so its children loop is empty. The call prints its visit and returns at once, popping its frame. West’s loop resumes. Bhorgiri and Cheladi each run as a one-frame visit and return.',
+      'Check the pattern on the rest of the run. West’s call returns, and HQ’s loop moves on. East’s subtree prints East, Dhamane, Ekveera. North’s prints North, Fagane, Ghodegoan, Hadshi. Then the last frame pops and the run ends.',
+      'Hence the printed census — HQ, West, Ambavane, Bhorgiri, Cheladi, East, Dhamane, Ekveera, North, Fagane, Ghodegoan, Hadshi — is the pinned preorder. The recursion and the walk are one object. And the call stack peaks at three frames, because the tree is two deep and the visiting frame rides on top of its two ancestors.',
     ],
     answer: 'Three frames alive at Ambavane — PREORDER on the whole tree, PREORDER on West’s subtree, PREORDER on Ambavane’s subtree, spelling HQ → West → Ambavane; the print is the preorder; the stack peaks at 3 frames.',
   },
 
   {
     kind: 'para',
-    text: 'The recursion also prices itself, and the arithmetic is short enough to do in one breath. Every node is visited exactly once — twelve visits. Every edge is crossed exactly twice — once descending into a child’s call, once rising from it — and eleven edges make twenty-two crossings. Add the bookkeeping and the census is O(n) in the node count, the same honest price the level-order ring pays through its queue. The stack’s peak is the tree’s depth plus the visiting frame — three frames on a tree two deep — which is the first hint of a law this book will return to repeatedly: recursion on a tree costs memory shaped like the tree’s depth, and a tree that degenerates into a chain would make that stack as tall as the tree is long. That honest worry belongs to the binary chapter, where the shape can go wrong on purpose.',
+    text: 'The recursion also prices itself. The arithmetic is short enough to do in one breath. Every node is visited exactly once — twelve visits. Every edge is crossed exactly twice — once descending into a child’s call, once rising from it — and eleven edges make twenty-two crossings. Cheap, is it not? One visit per node, two crossings per edge. Add the bookkeeping and the census is O(n) in the node count. The same honest price the level-order ring pays through its queue. The stack’s peak is the tree’s depth plus the visiting frame — three frames on a tree two deep. That is the first hint of a law this book will return to again and again. Recursion on a tree costs memory shaped like the tree’s depth. A tree that degenerates into a chain would make that stack as tall as the tree is long. That honest worry belongs to the binary chapter, where the shape can go wrong on purpose.',
   },
 
-  { kind: 'heading', text: 'The inorder honesty — a census the general tree refuses' },
+  { kind: 'heading', text: 'The inorder honesty — the walk the general tree refuses' },
 
   {
     kind: 'para',
-    text: 'There is a fourth famous walk, and this lesson refuses to run it — the refusal is the honest part, so state it precisely. The **inorder** walk visits the left child’s family, then the node, then the right child’s family. Read the rule again and count the lanes it demands: a left child and a right child — two named positions, no third, no ambiguity. The walk is a binary census: it is defined for trees in which every node owns at most two children, each child sitting in a named lane, left or right. On such trees the inorder is the most important walk in this book — it is the walk that prints a search tree’s keys in sorted order — and it arrives, with those trees, in lesson 5.2.',
+    text: 'There is a fourth famous walk. This lesson refuses to run it — and the refusal is the honest part, so let us state it precisely. The **inorder** walk visits the left child’s family, then the node, then the right child’s family. Read the rule again and count the lanes it demands. A left child and a right child. Two named positions — no third, no ambiguity. Two lanes only; remember that number. The walk is a binary census: it is defined for trees in which every node owns at most two children, each child sitting in a named lane, left or right. On such trees the inorder is the most important walk in this book. It is the walk that prints a search tree’s keys in sorted order. And it arrives — with those trees — in lesson 5.2.',
   },
 
   {
     kind: 'para',
-    text: 'The zone tree cannot answer the inorder’s question. HQ owns three children — West, East and North — and the rule asks which of them is the left child and which the right; the third child has no lane to stand in, and the question has no answer. West owns three as well. “The children in order” is a list, and a list with three members has no left end and right end — that is not a failure of imagination but a failure of definition, and the honest data structures answer is to refuse the operation rather than to invent a convention the structure never promised. So the general tree carries three censuses — preorder, postorder, level order — and the fourth belongs to the binary tree alone, where every node owns at most two children and both lanes exist.',
+    text: 'The zone tree cannot answer the inorder’s question. HQ owns three children — West, East and North. The rule asks which of them is the left child and which the right. The third child has no lane to stand in — and the question has no answer. West owns three as well. Three children, two lanes — the arithmetic simply refuses. “The children in order” is a list, and a list with three members has no left end and right end. That is not a failure of imagination. It is a failure of definition. And the honest data structures answer is to refuse the operation rather than invent a convention the structure never promised. So the general tree carries three censuses — preorder, postorder, level order. The fourth belongs to the binary tree alone, where every node owns at most two children and both lanes exist.',
   },
 
   {
     kind: 'callout',
     tone: 'warn',
     title: 'No inorder on the general tree',
-    text: 'The standing trap is the question that asks for “all four traversals” of a general tree. The honest answer names three: preorder, postorder and level order run on any ordered tree; the inorder is a binary-tree census, lawful only where every node owns at most two children with named lanes, left and right. The zone tree — three children at HQ, three at West, three at North — cannot define its inorder, not because the walk is hard but because the lanes it walks on do not exist. Lesson 5.2 narrows the tree to two children per node, and the fourth census walks in immediately.',
+    text: 'The standing trap is the question that asks for “all four traversals” of a general tree. The honest answer names three. Preorder, postorder and level order run on any ordered tree. The inorder is a binary-tree census — lawful only where every node owns at most two children with named lanes, left and right. The zone tree — three children at HQ, three at West, three at North — cannot define its inorder. Not because the walk is hard. Because the lanes it walks on do not exist. Lesson 5.2 narrows the tree to two children per node — and the fourth census walks in immediately. The trap is set every year. Step over it.',
   },
 
   {
     kind: 'para',
-    text: 'And the examination knows all of this. The GATE CSE syllabus’s Programming and Data Structures line keeps traversal traces as standing question families: a tree is drawn and a census is asked — the preorder, the postorder, the level order; or a census is listed and the walk must be named; or the endpoints are probed — which walk must open at the root, which must close there, which names a family’s head first. The traces are short to grade and merciless to guess at, which is exactly why they recur: a candidate who has walked the rules by hand can produce any of them in under a minute, and a candidate who has memorised one example cannot produce the second. The drills below and in the exercises are the hand-walking kind.',
+    text: 'And the examination knows all of this. The GATE CSE syllabus’s Programming and Data Structures line keeps traversal traces as standing question families. A tree is drawn and a census is asked — the preorder, the postorder, the level order. Or a census is listed and the walk must be named. Or the endpoints are probed: which walk must open at the root, which must close there, which names a family’s head first. The traces are short to grade and merciless to guess at — which is exactly why they recur. A candidate who has walked the rules by hand can produce any of them in under a minute. A candidate who has memorised one example cannot produce the second. The drills below and in the exercises are the hand-walking kind — and hand-walking is the only way through.',
   },
 
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The GATE S4 lens — traversal traces as standing MCQ families',
-    text: 'Drill the three censuses on the zone tree until the hand knows the rules. Preorder: visit, then each child’s family as a block — HQ, West, Ambavane, Bhorgiri, Cheladi, East, Dhamane, Ekveera, North, Fagane, Ghodegoan, Hadshi. Postorder: each family closed before its head — Ambavane, Bhorgiri, Cheladi, West, Dhamane, Ekveera, East, Fagane, Ghodegoan, Hadshi, North, HQ. Level order: the queue’s muster — HQ, then the zones, then the stations. Then test yourself on the reverse questions: given a census, name the walk; given a drawn tree, produce all three; given endpoints, name the rule. The examination’s favourite variants ride on the block law — a zone’s name opens its family in the preorder and closes it in the postorder — and on the binary refusal: an inorder trace offered for a three-child tree is wrong by definition, whatever its order.',
+    text: 'Drill the three censuses on the zone tree until the hand knows the rules. Preorder: visit, then each child’s family as a block — HQ, West, Ambavane, Bhorgiri, Cheladi, East, Dhamane, Ekveera, North, Fagane, Ghodegoan, Hadshi. Postorder: each family closed before its head — Ambavane, Bhorgiri, Cheladi, West, Dhamane, Ekveera, East, Fagane, Ghodegoan, Hadshi, North, HQ. Level order: the queue’s muster — HQ, then the zones, then the stations. Then test yourself on the reverse questions. Given a census, name the walk. Given a drawn tree, produce all three. Given endpoints, name the rule. The examination’s favourite variants ride on the block law — a zone’s name opens its family in the preorder and closes it in the postorder — and on the binary refusal: an inorder trace offered for a three-child tree is wrong by definition, whatever its order.',
   },
 
   {
     kind: 'para',
-    text: 'This lesson grew one idea and pinned three censuses. The idea: a node may own many children — the hierarchy is a structure with laws, and the laws are census-friendly: one root, one parent each, n − 1 edges, no cycles, height 2 on a two-rung tree. The censuses: preorder, postorder and level order — three honest linearisations, each a different question, each visiting every node exactly once. Lesson 5.2 narrows the branching to two: the binary tree, every node owning at most a left child and a right child. There the refused fourth census — the inorder — becomes lawful and central; the level census acquires the book’s sharpest ceiling; and the valley’s fifteen-passenger roster will stand upright as a search tree in 5.3, where chapter 1’s binary search finally grows into a structure. Six stations stand in this chapter — the idea, the binary census, the search tree, the balance, the threads, the disk — and the branch begins, as every tree does, at a single root.',
+    text: 'This lesson grew one idea and pinned three censuses. The idea: a node may own many children. The hierarchy is a structure with laws — and the laws are census-friendly. One root. One parent each. n − 1 edges. No cycles. Height 2 on a two-rung tree. The censuses: preorder, postorder and level order — three honest linearisations, each a different question, each visiting every node exactly once. Lesson 5.2 narrows the branching to two: the binary tree, every node owning at most a left child and a right child. There the refused fourth census — the inorder — becomes lawful and central. The level census acquires the book’s sharpest ceiling. And the valley’s fifteen-passenger roster will stand upright as a search tree in 5.3, where chapter 1’s binary search finally grows into a structure. Six stations stand in this chapter — the idea, the binary census, the search tree, the balance, the threads, the disk. And the branch begins, as every tree does, at a single root. You have planted it.',
   },
 
   {
@@ -732,7 +732,7 @@ export const blocks51c: Block[] = [
         ],
         answer: 0,
         explain:
-          'Count by parents, the census the derivation ran: only HQ is parentless, so 11 nodes each contribute exactly one parent link, and each link is one edge — 12 − 1 = 11, option 0. Option 1 has the law backwards: connectivity forces at least n − 1 edges, and the tree sits at that minimum — a twelfth edge would close a cycle, not rescue a stranded node. Option 2 double-bills the zones: the edge from HQ down to West and the edge from West down to Ambavane are different bonds, and both are already counted once each, by their children. Option 3 reaches the right total by the wrong census — the eleven edges come from all eleven non-root nodes, three zones and eight stations alike, each hanging by its own single bond. Option 4 confuses an undirected edge with directed links: one bond, drawn once, is one edge — the walks may cross it both ways, but the census counts it once.',
+          'Count by parents — the census the derivation ran. Only HQ is parentless. So 11 nodes each contribute exactly one parent link, and each link is one edge: 12 − 1 = 11, option 0. Option 1 has the law backwards. Connectivity forces at least n − 1 edges, and the tree sits at that minimum — a twelfth edge would close a cycle, not rescue a stranded node. Option 2 double-bills the zones. The edge from HQ down to West and the edge from West down to Ambavane are different bonds, and both are already counted once each, by their children. Option 3 reaches the right total by the wrong census. The eleven edges come from all eleven non-root nodes — three zones and eight stations alike — each hanging by its own single bond. Option 4 confuses an undirected edge with directed links. One bond, drawn once, is one edge — the walks may cross it both ways, but the census counts it once.',
       },
       {
         q: 'Chapter 4’s queue ring reads the zone tree level by level: serve the front node, enqueue its children at the back. Which census does the ring hand back?',
@@ -745,7 +745,7 @@ export const blocks51c: Block[] = [
         ],
         answer: 0,
         explain:
-          'Trace the ring: it opens holding HQ alone; serving HQ enqueues West, East and North; serving West enqueues Ambavane, Bhorgiri and Cheladi behind North — so no station can be served before all three zones, because the zones entered first and the queue serves first-in-first-served: the census is root, zones, stations — option 0. Option 1 is the preorder, the depth-first walk: a queue does not dive, it spreads, and a structure that finished each family before starting the next would be a stack, chapter 4’s other discipline. Option 2 is the postorder — children before parents — which no breadth-first ring can print, since the root is the walk’s very first serve. Option 3 miscounts the muster: stations enter the ring as their own zones are served, and West is served before North, so West’s three stations are mustered first — Fagane, Ghodegoan and Hadshi entered last of all. Option 4 delays the root, but the root is the ring’s first and, for a moment, only resident — nothing in FIFO law lets three later arrivals pass it.',
+          'Trace the ring. It opens holding HQ alone. Serving HQ enqueues West, East and North. Serving West enqueues Ambavane, Bhorgiri and Cheladi behind North. So no station can be served before all three zones — the zones entered first, and the queue serves first-in-first-served. The census is root, zones, stations — option 0. Option 1 is the preorder, the depth-first walk. A queue does not dive; it spreads. A structure that finished each family before starting the next would be a stack — chapter 4’s other discipline. Option 2 is the postorder — children before parents — which no breadth-first ring can print, since the root is the walk’s very first serve. Option 3 miscounts the muster. Stations enter the ring as their own zones are served, and West is served before North — so West’s three stations are mustered first. Fagane, Ghodegoan and Hadshi entered last of all. Option 4 delays the root, but the root is the ring’s first and, for a moment, only resident. Nothing in FIFO law lets three later arrivals pass it.',
       },
       {
         q: 'A survey hands back the census: Ambavane, Bhorgiri, Cheladi, West, Dhamane, Ekveera, East, Fagane, Ghodegoan, Hadshi, North, HQ. Which walk produced it, and what is its rule?',
@@ -758,7 +758,7 @@ export const blocks51c: Block[] = [
         ],
         answer: 2,
         explain:
-          'Read the family blocks: Ambavane, Bhorgiri and Cheladi print first and West immediately after them — the stations before their zone; then Dhamane, Ekveera and East; then Fagane, Ghodegoan, Hadshi and North; and HQ last of all. Children before parents at every family — the postorder, option 2. Option 0 fails on the first name: a preorder census opens at the root, HQ, and names every zone before its stations — exactly the inversion of this listing. Option 1 fails the same way: the level order serves HQ first and the whole of depth 1 second; no level-reading prints eight stations before the root. Option 3 names the walk this lesson refused: the inorder needs a left child and a right child at every node, and the zone tree’s three-child HQ has no left and right to offer — that walk is binary-only, and it arrives with lesson 5.2. Option 4 is refuted by the block structure: alphabetically the names run Ambavane, Bhorgiri, Cheladi, Dhamane, East, Ekveera — East would fall between Cheladi and Dhamane, but here West prints between them: the census follows family structure, not spelling.',
+          'Read the family blocks. Ambavane, Bhorgiri and Cheladi print first — and West immediately after them. The stations before their zone. Then Dhamane, Ekveera and East. Then Fagane, Ghodegoan, Hadshi and North. And HQ last of all. Children before parents at every family — the postorder, option 2. Option 0 fails on the first name. A preorder census opens at the root, HQ, and names every zone before its stations — exactly the inversion of this listing. Option 1 fails the same way. The level order serves HQ first and the whole of depth 1 second; no level-reading prints eight stations before the root. Option 3 names the walk this lesson refused. The inorder needs a left child and a right child at every node, and the zone tree’s three-child HQ has no left and right to offer — that walk is binary-only, and it arrives with lesson 5.2. Option 4 is refuted by the block structure. Alphabetically the names run Ambavane, Bhorgiri, Cheladi, Dhamane, East, Ekveera — East would fall between Cheladi and Dhamane. But here West prints between them. The census follows family structure, not spelling.',
       },
       {
         q: 'Depth and height on the zone tree: which plate is honest?',
@@ -771,7 +771,7 @@ export const blocks51c: Block[] = [
         ],
         answer: 4,
         explain:
-          'Depth counts edges from the root down: HQ owns none — depth 0; each zone hangs by one edge — depth 1; each station by two, the rung HQ → zone → station — depth 2; and the longest such path, two edges, is the tree’s height — option 4. Option 0 invents a division rung that does not exist: the tree is two deep, and no station needs a third edge to reach HQ. Option 1 counts nodes where the convention counts edges — the path HQ, zone, station is three nodes but two edges, and the census prices rungs, not the stations standing on them. Option 2 inverts the ladder: children sit below their parents — deeper, not shallower — so the zones at one edge down are shallower than their stations at two. Option 3 breaks both rulers: the root is the one node with no parent, so its depth is 0 by definition, and a height of 12 would demand a descent of twelve edges — a chain far deeper than this two-rung tree, the skew the binary chapter will meet as the linked list in disguise.',
+          'Depth counts edges from the root down. HQ owns none — depth 0. Each zone hangs by one edge — depth 1. Each station by two, the rung HQ → zone → station — depth 2. And the longest such path, two edges, is the tree’s height — option 4. Option 0 invents a division rung that does not exist. The tree is two deep, and no station needs a third edge to reach HQ. Option 1 counts nodes where the convention counts edges. The path HQ, zone, station is three nodes but two edges — the census prices rungs, not the stations standing on them. Option 2 inverts the ladder. Children sit below their parents — deeper, not shallower — so the zones at one edge down are shallower than their stations at two. Option 3 breaks both rulers. The root is the one node with no parent, so its depth is 0 by definition. And a height of 12 would demand a descent of twelve edges — a chain far deeper than this two-rung tree, the skew the binary chapter will meet as the linked list in disguise.',
       },
       {
         q: 'The recursive walk PREORDER — visit the root, then run PREORDER on each child’s subtree in order — runs on the zone tree. Which statement is honest?',
@@ -784,7 +784,7 @@ export const blocks51c: Block[] = [
         ],
         answer: 3,
         explain:
-          'Follow the code: the visit verb sits before the children loop, so each frame prints its own node on entry — HQ prints first, the call into West’s subtree prints West before diving further, and West’s stations print before the loop ever returns to HQ’s next child: HQ, West, Ambavane, Bhorgiri, Cheladi, East, Dhamane, Ekveera, North, Fagane, Ghodegoan, Hadshi — option 3, the preorder. Option 0 describes no walk on this tree: the postorder closes at the root but opens at a leaf — no single walk both opens and closes with HQ. Option 1 is the postorder’s property, and it belongs to the walk with the visit moved after the children loop — this walk greets every parent before its family. Option 2 mistakes the recursion’s shape: it is depth-first — it commits to West’s entire family before ever seeing East — while the level-by-level census belongs to the queue, not the recursion. Option 4 invents a sort: the sibling order is part of the tree’s data — West, East, North, and each zone’s stations in their listed order — and the loop simply follows it.',
+          'Follow the code. The visit verb sits before the children loop, so each frame prints its own node on entry. HQ prints first. The call into West’s subtree prints West before diving further. And West’s stations print before the loop ever returns to HQ’s next child: HQ, West, Ambavane, Bhorgiri, Cheladi, East, Dhamane, Ekveera, North, Fagane, Ghodegoan, Hadshi — option 3, the preorder. Option 0 describes no walk on this tree. The postorder closes at the root but opens at a leaf — no single walk both opens and closes with HQ. Option 1 is the postorder’s property, and it belongs to the walk with the visit moved after the children loop. This walk greets every parent before its family. Option 2 mistakes the recursion’s shape. It is depth-first — it commits to West’s entire family before ever seeing East — while the level-by-level census belongs to the queue, not the recursion. Option 4 invents a sort. The sibling order is part of the tree’s data — West, East, North, and each zone’s stations in their listed order — and the loop simply follows it.',
       },
     ],
   },
@@ -797,13 +797,13 @@ export const blocks51c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'The census walk. Count the zone tree’s nodes level by level, verify the edge census from the parent count, and name the depth of each kind of node together with the height of the tree and of each zone’s subtree.',
+            q: 'The census walk. Count the zone tree’s nodes level by level. Check the edge census from the parent count. Then name the depth of each kind of node, the height of the tree, and the height of each zone’s subtree.',
             solution: [
-              'Take the census level by level, top down: level 0 holds HQ alone — one node; level 1 holds the three zones West, East and North; level 2 holds the eight stations — Ambavane, Bhorgiri and Cheladi under West, Dhamane and Ekveera under East, Fagane, Ghodegoan and Hadshi under North — so the node count is 1 + 3 + 8 = 12.',
-              'So, count the parents: HQ parents three zones, West parents three stations, East two, North three — 3 + 3 + 2 + 3 = 11 parented nodes, and each parented node hangs by exactly one edge.',
-              'Now, check the edge census against the tree law: 12 nodes must own 12 − 1 = 11 edges, and the parent count found exactly 11 — the two censuses agree, as they must.',
-              'Check the depths: HQ sits at depth 0; the zones at depth 1, one edge down from the root; all eight stations at depth 2, the rung HQ → zone → station — and no node anywhere sits deeper.',
-              'Hence the heights: the tree’s height is 2, the longest root-to-leaf path; each zone’s subtree owns height 1, a single rung; each station’s subtree, a lone leaf, owns height 0.',
+              'Take the census level by level, top down. Level 0 holds HQ alone — one node. Level 1 holds the three zones West, East and North. Level 2 holds the eight stations — Ambavane, Bhorgiri and Cheladi under West, Dhamane and Ekveera under East, Fagane, Ghodegoan and Hadshi under North. So the node count is 1 + 3 + 8 = 12.',
+              'So, count the parents. HQ parents three zones. West parents three stations. East, two. North, three. That is 3 + 3 + 2 + 3 = 11 parented nodes — and each parented node hangs by exactly one edge.',
+              'Now, check the edge census against the tree law. 12 nodes must own 12 − 1 = 11 edges. The parent count found exactly 11. The two censuses agree — as they must.',
+              'Check the depths. HQ sits at depth 0. The zones sit at depth 1, one edge down from the root. All eight stations sit at depth 2, the rung HQ → zone → station — and no node anywhere sits deeper.',
+              'Hence the heights. The tree’s height is 2 — the longest root-to-leaf path. Each zone’s subtree owns height 1, a single rung. Each station’s subtree, a lone leaf, owns height 0.',
             ],
             answer:
               '12 nodes — 1 root, 3 zones, 8 stations — and 11 edges; HQ depth 0, zones depth 1, stations depth 2; the tree’s height 2, each zone’s subtree height 1, each station’s height 0.',
@@ -816,13 +816,13 @@ export const blocks51c: Block[] = [
             ],
           },
           {
-            q: 'The subtree blocks. Write the preorder and the postorder of the North subtree alone, and of the East subtree alone; then say exactly where each block sits inside the whole-tree preorder and postorder censuses.',
+            q: 'The subtree blocks. Write the preorder and the postorder of the North subtree alone. Then do the same for the East subtree alone. Then say exactly where each block sits inside the whole-tree preorder and postorder censuses.',
             solution: [
               'Take North’s subtree first: the node North with its three stations in sibling order — Fagane, Ghodegoan and Hadshi.',
-              'So, its preorder visits the node before its family: North, Fagane, Ghodegoan, Hadshi; its postorder visits the family before the node: Fagane, Ghodegoan, Hadshi, North.',
-              'Now, East’s subtree the same way: preorder East, Dhamane, Ekveera; postorder Dhamane, Ekveera, East.',
-              'Check the whole-tree censuses: the full preorder closes with exactly North, Fagane, Ghodegoan, Hadshi — North’s block, unbroken and untouched — and the full postorder closes with Fagane, Ghodegoan, Hadshi, North, HQ — North’s block followed only by the root.',
-              'Hence the block law: a traversal of a tree traverses each subtree as one unbroken block — censuses nest — which is why a zone’s name in any census tells you where its family begins and where it ends.',
+              'So, its preorder visits the node before its family: North, Fagane, Ghodegoan, Hadshi. Its postorder visits the family before the node: Fagane, Ghodegoan, Hadshi, North.',
+              'Now, East’s subtree the same way. Preorder East, Dhamane, Ekveera. Postorder Dhamane, Ekveera, East.',
+              'Check the whole-tree censuses. The full preorder closes with exactly North, Fagane, Ghodegoan, Hadshi — North’s block, unbroken and untouched. The full postorder closes with Fagane, Ghodegoan, Hadshi, North, HQ — North’s block followed only by the root.',
+              'Hence the block law. A traversal of a tree traverses each subtree as one unbroken block — censuses nest. That is why a zone’s name in any census tells you where its family begins and where it ends.',
             ],
             answer:
               'North: preorder North, Fagane, Ghodegoan, Hadshi; postorder Fagane, Ghodegoan, Hadshi, North. East: preorder East, Dhamane, Ekveera; postorder Dhamane, Ekveera, East. Each block appears unbroken — at the tail of the whole-tree censuses, before the root closes the postorder.',
@@ -833,37 +833,37 @@ export const blocks51c: Block[] = [
         level: 'L2',
         questions: [
           {
-            q: 'The ring’s trace. Run chapter 4’s queue on the zone tree level-order: serve the front, enqueue the served node’s children at the back, in sibling order. Give the ring’s contents after each of the first four serves, the census the ring hands back, and the peak occupancy of the ring.',
+            q: 'The ring’s trace. Run chapter 4’s queue on the zone tree level order: serve the front, enqueue the served node’s children at the back, in sibling order. Give the ring’s contents after each of the first four serves, the census the ring hands back, and the ring’s peak occupancy.',
             solution: [
-              'Take the start: the ring opens holding HQ alone — the root is the walk’s first and, for one moment, its only resident.',
-              'So, serve 1 — HQ — and its three children join the back: the ring holds West · East · North.',
-              'Now, serve 2 — West — and its stations join behind North: East · North · Ambavane · Bhorgiri · Cheladi; serve 3 — East — joins Dhamane and Ekveera behind Cheladi; serve 4 — North — joins Fagane, Ghodegoan and Hadshi behind Ekveera.',
-              'Check the peak: after serve 4 the ring holds all eight stations at once — its largest moment, eight residents — and from there it only drains, each station served in turn and enqueuing nothing.',
-              'Hence the census the ring hands back: HQ, West, East, North, Ambavane, Bhorgiri, Cheladi, Dhamane, Ekveera, Fagane, Ghodegoan, Hadshi — the level-order walk, breadth first: the root, the three zones, then the eight stations.',
+              'Take the start. The ring opens holding HQ alone — the root is the walk’s first and, for one moment, its only resident.',
+              'So, serve 1 — HQ — and its three children join the back. The ring holds West · East · North.',
+              'Now, serve 2 — West — and its stations join behind North: East · North · Ambavane · Bhorgiri · Cheladi. Serve 3 — East — and Dhamane and Ekveera join behind Cheladi. Serve 4 — North — and Fagane, Ghodegoan and Hadshi join behind Ekveera.',
+              'Check the peak. After serve 4 the ring holds all eight stations at once — its largest moment, eight residents. From there it only drains: each station is served in turn and enqueues nothing.',
+              'Hence the census the ring hands back: HQ, West, East, North, Ambavane, Bhorgiri, Cheladi, Dhamane, Ekveera, Fagane, Ghodegoan, Hadshi — the level-order walk, breadth first. The root, the three zones, then the eight stations.',
             ],
             answer:
               'After serves 1-4 the ring holds: West · East · North; then East · North · Ambavane · Bhorgiri · Cheladi; then North · Ambavane · Bhorgiri · Cheladi · Dhamane · Ekveera; then all eight stations — the peak, 8 residents. The census: HQ, West, East, North, Ambavane, Bhorgiri, Cheladi, Dhamane, Ekveera, Fagane, Ghodegoan, Hadshi.',
           },
           {
-            q: 'The graft. The depot proposes a sub-depot: one new node hanging below Hadshi. Give the new census — nodes, edges, the sub-depot’s depth, the new height — and say where the new node appears in each of the three traversal censuses.',
+            q: 'The graft. The depot proposes a sub-depot: one new node hanging below Hadshi. Give the new census — nodes, edges, the sub-depot’s depth, the new height. Then say where the new node appears in each of the three traversal censuses.',
             solution: [
-              'Take the node count: the census was 12 nodes — 1 root, 3 zones, 8 stations — and the graft adds one sub-depot: 13 nodes in all.',
-              'So, the edges: the tree law prices any tree — 13 − 1 = 12 edges — and the twelfth is the new bond Hadshi → sub-depot, the child’s single parent link.',
-              'Now, the depths: the sub-depot hangs one rung below Hadshi, whose own depth is 2 — so the sub-depot sits at depth 3, the deepest node in the tree, and the height rises from 2 to 3, the longest path now HQ → North → Hadshi → sub-depot.',
-              'Check the censuses: the preorder visits a node before its children, so the sub-depot prints immediately after Hadshi; the postorder visits children first, so it prints immediately before Hadshi; the level order serves all of depth 2 before any of depth 3, so it prints last of all, at the census’s very end.',
-              'Hence one graft, three honest updates — the censuses are rules, not stored lists: change the tree, and the rules re-run the census for you.',
+              'Take the node count. The census was 12 nodes — 1 root, 3 zones, 8 stations — and the graft adds one sub-depot: 13 nodes in all.',
+              'So, the edges. The tree law prices any tree: 13 − 1 = 12 edges. The twelfth is the new bond Hadshi → sub-depot — the child’s single parent link.',
+              'Now, the depths. The sub-depot hangs one rung below Hadshi, whose own depth is 2. So the sub-depot sits at depth 3 — the deepest node in the tree — and the height rises from 2 to 3. The longest path is now HQ → North → Hadshi → sub-depot.',
+              'Check the censuses. The preorder visits a node before its children, so the sub-depot prints immediately after Hadshi. The postorder visits children first, so it prints immediately before Hadshi. The level order serves all of depth 2 before any of depth 3, so it prints last of all — at the census’s very end.',
+              'Hence one graft, three honest updates. The censuses are rules, not stored lists. Change the tree, and the rules re-run the census for you.',
             ],
             answer:
               '13 nodes, 12 edges, the sub-depot at depth 3, the height 3. In the censuses: preorder — immediately after Hadshi; postorder — immediately before Hadshi; level order — last of all.',
           },
           {
-            q: 'The refused census. A junior surveyor proposes to add an inorder manifest of the zone tree — “the left family, then the node, then the right family.” Refuse the proposal precisely: what does the walk demand that the zone tree cannot supply, which of the three censuses survive on a general tree, and where does the inorder arrive?',
+            q: 'The refused census. A junior surveyor proposes an inorder manifest of the zone tree — “the left family, then the node, then the right family.” Refuse the proposal precisely. What does the walk demand that the zone tree cannot supply? Which of the three censuses survive on a general tree? And where does the inorder arrive?',
             solution: [
-              'Take the walk’s demand: the inorder rule visits the left child’s family, then the node, then the right child’s family — it needs every node to own two named child lanes, a left and a right.',
-              'So, check the zone tree: HQ owns three children — West, East and North — and the rule’s question, which child is the left one and which the right, has no answer for a third child; West owns three as well; the tree is not binary and the lanes do not exist.',
-              'Now, what survives: preorder, postorder and level order demand only “the children in order” — a lane a node may own any number of — so all three run lawfully on the zone tree, and this lesson pinned each of their censuses.',
-              'Check the boundary: the moment every node owns at most two children — a left lane and a right lane — the inorder walk becomes lawful; that structure is the binary tree, and it is lesson 5.2’s opening subject.',
-              'Hence the refusal, stated honestly: the inorder is a binary-tree census — not a census the general tree forgot to run, but one the general tree cannot even define.',
+              'Take the walk’s demand. The inorder rule visits the left child’s family, then the node, then the right child’s family. It needs every node to own two named child lanes — a left and a right.',
+              'So, check the zone tree. HQ owns three children — West, East and North — and the rule’s question, which child is the left one and which the right, has no answer for a third child. West owns three as well. The tree is not binary, and the lanes do not exist.',
+              'Now, what survives. Preorder, postorder and level order demand only “the children in order” — a lane a node may own any number of. So all three run lawfully on the zone tree, and this lesson pinned each of their censuses.',
+              'Check the boundary. The moment every node owns at most two children — a left lane and a right lane — the inorder walk becomes lawful. That structure is the binary tree, and it is lesson 5.2’s opening subject.',
+              'Hence the refusal, stated honestly. The inorder is a binary-tree census — not a census the general tree forgot to run, but one the general tree cannot even define.',
             ],
             answer:
               'The inorder demands a left and a right child at each node — the zone tree’s three-child HQ cannot supply them. Preorder, postorder and level order survive on the general tree; the inorder arrives with lesson 5.2’s binary trees.',
@@ -874,13 +874,13 @@ export const blocks51c: Block[] = [
         level: 'L3',
         questions: [
           {
-            q: 'The recursion, read aloud. Run PREORDER on the zone tree — visit the root, then recurse over each child’s subtree in order. Name the frames alive at the moment Ambavane is visited, give the census the run prints, and state the deepest the call stack grows.',
+            q: 'The recursion, read aloud. Run PREORDER on the zone tree — visit the root, then recurse over each child’s subtree in order. Name the frames alive at the moment Ambavane is visited. Give the census the run prints. And state the deepest the call stack grows.',
             solution: [
-              'Take the run’s opening: PREORDER on the whole tree visits HQ — the visit prints before any recursion — then opens its children loop and calls PREORDER on West’s subtree.',
-              'So, the dive: that call visits West, then calls PREORDER on Ambavane’s subtree — three frames alive: the whole tree’s frame waiting on child 1 of 3, West’s frame waiting on child 1 of 3, and Ambavane’s own frame.',
-              'Now, the leaf: Ambavane owns no children, so its call prints its visit and returns at once, popping its frame; West’s loop resumes, and Bhorgiri and Cheladi each run as a one-frame visit and return; West’s call returns and HQ’s loop moves to East, then North — the pattern repeating zone by zone.',
+              'Take the run’s opening. PREORDER on the whole tree visits HQ — the visit prints before any recursion. Then it opens its children loop and calls PREORDER on West’s subtree.',
+              'So, the dive. That call visits West, then calls PREORDER on Ambavane’s subtree. Three frames alive: the whole tree’s frame waiting on child 1 of 3, West’s frame waiting on child 1 of 3, and Ambavane’s own frame.',
+              'Now, the leaf. Ambavane owns no children, so its call prints its visit and returns at once, popping its frame. West’s loop resumes, and Bhorgiri and Cheladi each run as a one-frame visit and return. West’s call returns, and HQ’s loop moves to East, then North — the pattern repeating zone by zone.',
               'Check the print, name by name: HQ, West, Ambavane, Bhorgiri, Cheladi, East, Dhamane, Ekveera, North, Fagane, Ghodegoan, Hadshi — the pinned preorder, because the visit verb fires before the children loop at every frame.',
-              'Hence the two censuses are one object — the recursion IS the walk read aloud — and the call stack, chapter 4’s clipboard again, peaks at three frames: root, zone, station, the tree being two deep.',
+              'Hence the two censuses are one object — the recursion IS the walk read aloud. And the call stack, chapter 4’s clipboard again, peaks at three frames: root, zone, station — the tree being two deep.',
             ],
             answer:
               'Frames alive at Ambavane: PREORDER on the whole tree → PREORDER on West’s subtree → PREORDER on Ambavane’s subtree — spelling HQ → West → Ambavane. The print is the preorder HQ, West, Ambavane, Bhorgiri, Cheladi, East, Dhamane, Ekveera, North, Fagane, Ghodegoan, Hadshi; the stack peaks at 3 frames.',
@@ -893,13 +893,13 @@ export const blocks51c: Block[] = [
             ],
           },
           {
-            q: 'The endpoints census. For each of the three walks on the zone tree, name the first and the last node of the census and justify each choice in one clause; then answer the examiner’s standing question: which walks must open at the root, and which must close there?',
+            q: 'The endpoints census. For each of the three walks on the zone tree, name the census’s first and last node, and justify each choice in one clause. Then answer the examiner’s standing question: which walks must open at the root, and which must close there?',
             solution: [
-              'Take the preorder: it opens at HQ — the root is visited before any recursion begins — and it closes at Hadshi, because the walk commits to each subtree as a block and the last block it enters is North’s, whose last child is Hadshi: follow the last-child road from the root and you land on the census’s final name.',
-              'So, the postorder: it opens at Ambavane — children print before parents, so the census’s first name is a leaf, and the first child-order leaf in the tree is West’s first station — and it closes at HQ, because every other node precedes the root and the root is the final print.',
-              'Now, the level order: it opens at HQ — the ring starts holding the root alone — and it closes at Hadshi, the last node of the deepest level in sibling order: the last to enter the ring is the last to leave it.',
-              'Check the pairings: two walks open at the root — the preorder and the level order, one diving, one spreading — and one walk closes at the root: the postorder, whose rule holds every parent after its children.',
-              'Hence the examiner’s law: opening at the root belongs to the preorder and the level order on any tree; closing at the root belongs to the postorder alone — and the shared closing name Hadshi, which this tree’s preorder and level order also happen to end on, is this shape’s coincidence, not a general law.',
+              'Take the preorder. It opens at HQ — the root is visited before any recursion begins. And it closes at Hadshi, because the walk commits to each subtree as a block, and the last block it enters is North’s, whose last child is Hadshi. Follow the last-child road from the root and you land on the census’s final name.',
+              'So, the postorder. It opens at Ambavane — children print before parents, so the census’s first name is a leaf, and the first child-order leaf in the tree is West’s first station. And it closes at HQ, because every other node precedes the root and the root is the final print.',
+              'Now, the level order. It opens at HQ — the ring starts holding the root alone. And it closes at Hadshi, the last node of the deepest level in sibling order: the last to enter the ring is the last to leave it.',
+              'Check the pairings. Two walks open at the root — the preorder and the level order, one diving, one spreading. And one walk closes at the root: the postorder, whose rule holds every parent after its children.',
+              'Hence the examiner’s law. Opening at the root belongs to the preorder and the level order on any tree. Closing at the root belongs to the postorder alone. And the shared closing name Hadshi — which this tree’s preorder and level order also happen to end on — is this shape’s coincidence, not a general law.',
             ],
             answer:
               'Preorder: HQ … Hadshi — the root first, the last-child road last. Postorder: Ambavane … HQ — the first child-order leaf first, the root last. Level order: HQ … Hadshi — the ring’s first resident first, the deepest level’s last node last. Preorder and level order must open at the root; the postorder alone must close there.',
@@ -1037,58 +1037,58 @@ function ds52PerfectTreeSvg(): string {
 export const blocks52a: Block[] = [
   {
     kind: 'para',
-    text: 'Lesson 5.1 ended with a promise left on the platform. The zone hierarchy — headquarters at the root, three zones beneath it, the eight stations at the leaves — had been read three ways: the preorder that speaks the root first, the postorder that speaks it last, and the level order that queues storey by storey. But a fourth walk, the inorder, was confessed missing: the walk that visits the left branch, then the node, then the right branch. On a general tree the confession was honest — a node with five children has no obvious middle to visit between them, and no named left or right to frame the question. The inorder needed a world in which every node owned exactly two named subtrees. This lesson builds that world.',
+    text: 'Lesson 5.1 ended with a promise left on the platform. Do you remember the zone hierarchy? Headquarters sat at the root. Three zones sat beneath it. The eight stations sat at the leaves. You learned to read that tree three ways. The preorder speaks the root first. The postorder speaks the root last. The level order queues storey by storey. But a fourth walk was confessed missing: the **inorder**, the walk that visits the left branch, then the node, then the right branch. On a general tree that confession was honest. A node with five children has no obvious middle to visit between them. It has no named left or right to frame the question. The inorder needed a world in which every node owned exactly two named subtrees. This lesson builds that world. Take it one small step at a time. Ready? Let us go.',
   },
   {
     kind: 'para',
-    text: 'The discipline is a single constraint, and the whole lesson narrows to it. A **binary tree** is a tree in which every node owns at most two children, and those two possibilities are not a crowd but a named pair of seats: the left child and the right child. The naming is structure, not decoration. A node whose left child is one passenger and whose right child is another is a different binary tree from the same node with the two passengers swapped — same nodes, same edges, different tree. Order is part of the contract. The binary tree is the first shape in this book whose children carry addresses of their own, and those two addresses — left and right — are about to do all of the work.',
+    text: 'The whole lesson narrows to one rule. A **binary tree** is a tree in which every node owns at most two children. Two is the limit. And the two possibilities are not a crowd but a named pair of seats: the **left child** and the **right child**. The naming is structure, not decoration. Try a tiny scene. A node whose left child is one passenger and whose right child is another is one binary tree. Swap the two passengers and you have drawn a different one — same nodes, same edges, different tree. Order is part of the contract. The binary tree is the first shape in this book whose children carry addresses of their own. Those two addresses — left and right — are about to do all of the work. Keep the two seats in mind. Every law in this lesson comes back to them.',
   },
   {
     kind: 'para',
-    text: 'Why narrow the world to two? Because two is the smallest branching factor that still branches, and the smallest that can carry order. With one child per node there is no structure at all — that is a list, and chapter 3 already owns it. With two, a node can divide the world into “this side” and “that side”, and a tree full of such divisions can index and search: the binary search tree of lesson 5.3 is exactly a tree whose left side means “smaller” and whose right side means “larger”. Every census in this lesson falls out of the constraint by doubling, and the railway world rides along as always — the fifteen-passenger roster and the eight stations are the counts this lesson seats. By the end, the roster will sit in a tree that appears to have been measured for it.',
+    text: 'Why narrow the world to two? Because two is the smallest branching factor that still branches. It is also the smallest that can carry order. With one child per node there is no structure at all. That is a list, and chapter 3 already owns it. You already know that shape well. With two, a node can divide the world into “this side” and “that side”. A tree full of such divisions can index and search. The binary search tree of lesson 5.3 is exactly that: a tree whose left side means “smaller” and whose right side means “larger”. Every census in this lesson falls out of the two-child rule by doubling. The railway world rides along as always — the fifteen-passenger roster and the eight stations are the counts this lesson seats. By the end, the roster will sit in a tree that looks measured for it. Watch it happen.',
   },
-  { kind: 'heading', text: 'The binary constraint — two children, named and ordered' },
+  { kind: 'heading', text: 'The binary rule — two children, named and ordered' },
   {
     kind: 'para',
-    text: 'Define the structure precisely. A **binary tree** is either the empty tree — no nodes at all, which counts as a binary tree, and the recursion that follows will lean on that honesty — or it is a node together with an ordered pair of binary trees: a left subtree and a right subtree, each of which may itself be empty. The node is the parent of its left child when that seat is filled, and of its right child when it is; either seat may stand empty while the other is filled. That asymmetry is real structure: a node with a left child and no right child, and the same node with a right child and no left child, are two different binary trees — though a general tree, seeing only “one child”, would call them the same shape.',
+    text: 'Now define the shape precisely. A **binary tree** is either the **empty tree** — no nodes at all — or it is a node together with an ordered pair of binary trees: a **left subtree** and a **right subtree**, each of which may itself be empty. Yes, the empty tree counts as a binary tree. The recursion that follows will lean on that honesty. The node is the parent of its left child when that seat is filled, and of its right child when it is. Either seat may stand empty while the other is filled. That lopsidedness is real structure. Picture a node with a left child and no right child. Now picture the same node with a right child and no left child. Those are two different binary trees. A general tree, seeing only “one child”, would call them the same shape. The binary tree is more careful than that. That care is what the walks of this lesson will need.',
   },
   {
     kind: 'terms',
     items: [
-      { term: 'binary tree', def: 'Either the empty tree, or a node with an ordered pair of binary subtrees — a left subtree and a right subtree, each possibly empty. At most two children per node, and the two seats are named.' },
-      { term: 'left child', def: 'The node occupying the first of a parent’s two named seats — drawn on the left in every figure in this book, and held in the node’s left link.' },
-      { term: 'right child', def: 'The node occupying the second seat, drawn on the right; a single right child with an empty left seat is a different tree from a single left child.' },
-      { term: 'left subtree', def: 'The entire binary tree hanging from the left child’s position — that child and all its descendants; the recursion’s first branch.' },
-      { term: 'right subtree', def: 'The binary tree hanging from the right seat; the recursion’s second branch, walked second in every walk of this lesson.' },
-      { term: 'empty tree', def: 'The binary tree with no nodes — the base case of every binary-tree recursion, and the reason the “at most two” laws hold without exceptions.' },
-      { term: 'ordered structure', def: 'A shape in which positions carry meaning: the binary tree’s two children form an ordered pair, so exchanging a filled left seat with a filled right seat produces a different tree.' },
+      { term: 'binary tree', def: 'Either the empty tree, or a node with an ordered pair of binary subtrees — a left subtree and a right subtree, each possibly empty. Every node owns at most two children, and the two seats have names.' },
+      { term: 'left child', def: 'The node sitting in the first of a parent’s two named seats — drawn on the left in every figure of this book, and held in the node’s left link.' },
+      { term: 'right child', def: 'The node sitting in the second seat, drawn on the right. One lone right child with an empty left seat is a different tree from one lone left child.' },
+      { term: 'left subtree', def: 'The entire binary tree hanging under the left child’s seat — that child and all its descendants. It is the recursion’s first branch.' },
+      { term: 'right subtree', def: 'The entire binary tree hanging under the right seat. It is the recursion’s second branch — walked second in every walk of this lesson.' },
+      { term: 'empty tree', def: 'The binary tree with no nodes at all. It is the base case of every binary-tree recursion, and the reason the “at most two” laws hold without exceptions.' },
+      { term: 'ordered structure', def: 'A shape in which positions carry meaning. The binary tree’s two children form an ordered pair, so trading a filled left seat for a filled right seat produces a different tree.' },
     ],
   },
   {
     kind: 'callout',
     tone: 'definition',
     title: 'The contract of the binary tree — at most two, named and ordered',
-    text: 'Every node owns at most two children, and the two seats are named: a left child and a right child. Each seat may be filled or empty independently, so a node takes one of four shapes — no children, left only, right only, or both — and the seats are ordered: swapping two filled seats produces a different tree. The general tree of lesson 5.1 asked “how many children?”; the binary tree asks the sharper question “which child, in which seat?”. That sharpening is what makes the inorder walk of this lesson meaningful, and it is what will let lesson 5.3’s search tree say “smaller keys left, larger keys right”.',
+    text: 'A tree is said to be a binary tree if every node owns at most two children and the two seats are named: a left child and a right child. Each seat may be filled or empty on its own. So a node takes one of four shapes — no children, left only, right only, or both. And the seats are ordered: swapping two filled seats produces a different tree. In five-year-old words: every node is a parent with just two named chairs, left and right. Either chair may sit empty. But swap who sits in them and you have drawn a different tree. Lesson 5.1’s general tree asked “how many children?”. The binary tree asks the sharper question: “which child, in which seat?”. That sharper question is what makes this lesson’s inorder walk meaningful. And it is what will let lesson 5.3’s search tree say “smaller keys left, larger keys right”.',
   },
   {
     kind: 'para',
-    text: 'The representation follows chapter 3’s craft directly. A binary-tree node is the record the linked list already used — a payload plus links — except it carries two links instead of one: a left link and a right link, each either null or aimed at a child. In the railway’s world, a passenger record with two links is a binary-tree node, and the tree is the shape the links draw; an empty seat is a null link, and the empty tree is the null pointer itself. Count the links honestly and there are more of them than the tree seems to need — every leaf wastes two, and a tree full of leaves wastes plenty. Lesson 5.5 will put those wasted links to work, and this lesson will not spoil how.',
+    text: 'The drawing of a node follows chapter 3’s craft directly. A linked-list record was a payload plus links. A binary-tree node is that same record, except it carries two links instead of one: a left link and a right link. Each link is either null or aimed at a child. Two links instead of one — that is the only change. In the railway’s world, a passenger record with two links is a binary-tree node. The tree is the shape the links draw. An empty seat is a null link. The empty tree is the null pointer itself. Now count the links honestly. There are more of them than the tree seems to need. Every leaf wastes two. A tree full of leaves wastes plenty. Lesson 5.5 will put those wasted links to work. This lesson will not spoil how.',
   },
   {
     kind: 'para',
-    text: 'Now the first census, the one every other law in this lesson stands on. Lesson 5.1 pinned the vocabulary of levels: level 0 is the root’s storey, level 1 the root’s children, level 2 their children, and so on down — the stations of the zone tree sat at level 2. Ask of the binary tree the census question: how many nodes can each level hold? Level 0 is capped at one, because a tree has one root. Level 1 is capped at two, because the root owns exactly two seats. Level 2 is capped at four, because each of the level-1 nodes owns two seats of its own. Level 3 caps at eight by the same compounding, and the pattern is already visible: every storey can at most double the one above it, because every node contributes at most two children downward.',
+    text: 'Now for the first census. Every other law in this lesson stands on it. Lesson 5.1 pinned the vocabulary of levels. Level 0 is the root’s storey. Level 1 is the root’s children. Level 2 is their children, and so on down. The stations of the zone tree sat at level 2. Now count the storeys one by one. Ask the binary tree the census question: how many nodes can each level hold? Level 0 is capped at one, because a tree has one root. Level 1 is capped at two, because the root owns exactly two seats. Level 2 is capped at four, because each of the level-1 nodes owns two seats of its own. Level 3 caps at eight by the same compounding. Do you see the pattern already? Every storey can at most double the one above it. That is because every node sends down at most two children.',
   },
   {
     kind: 'callout',
     tone: 'theorem',
     title: 'THE LEVEL CENSUS — level i holds at most 2ⁱ nodes',
-    text: 'Level 0 at most 1, level 1 at most 2, level 2 at most 4, level 3 at most 8 — and so on forever: level i of a binary tree holds at most 2ⁱ nodes. The proof is one induction: if level i − 1 holds at most 2ⁱ⁻¹ nodes, and each of those nodes owns at most two seats, then level i holds at most 2 · 2ⁱ⁻¹ = 2ⁱ. The doubling is the branching factor made visible — each storey can be at most twice the storey above it.',
+    text: 'Level 0 holds at most 1. Level 1 holds at most 2. Level 2 holds at most 4. Level 3 holds at most 8. And so on forever: level i of a binary tree holds at most 2ⁱ nodes. The proof is one induction. If level i − 1 holds at most 2ⁱ⁻¹ nodes, and each of those nodes owns at most two seats, then level i holds at most 2 · 2ⁱ⁻¹ = 2ⁱ. The doubling is the branching factor made visible. Each storey can be at most twice the storey above it.',
   },
   {
     kind: 'example',
     title: 'Illustration 1. Walk the level census storey by storey',
     steps: [
-      'Take a binary tree being filled with intent, and start at the top: level 0 holds exactly 1 node, never more, because a tree has exactly one root.',
+      'Take a binary tree filling up seat by seat, and start at the top: level 0 holds exactly 1 node, never more, because a tree has exactly one root.',
       'So, level 1: the root owns two named seats, so at most 2 nodes can sit there — one per seat, left and right.',
       'Now, level 2: each of those at-most-2 nodes owns two seats of its own, so the storey holds at most 2 × 2 = 4 nodes.',
       'Check level 3 the same way: at most 2 × 4 = 8 nodes — the ceiling of the fourth storey from the top.',
@@ -1098,12 +1098,12 @@ export const blocks52a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Stare at the census until the number doing the work shows itself: two. The caps 1, 2, 4, 8 are the branching factor compounded storey by storey — one node begets at most two, two beget at most four, four beget at most eight. Chapter 1 met this same two from the other direction: binary search halved a sorted manifest’s window step by step, and the number of halvings it could afford was a logarithm. Doubling downward and halving upward are one ladder climbed from opposite ends, so it should surprise nobody that the logarithm returns later in this lesson as the law of how short a tree can stand. The level census is the doubling; the height law will be its shadow.',
+    text: 'Stare at the census until the number doing the work shows itself. That number is two. The caps 1, 2, 4, 8 are the branching factor compounded storey by storey. One node begets at most two. Two beget at most four. Four beget at most eight. Chapter 1 met this same two from the other direction. Binary search halved a sorted manifest’s window step by step, and the number of halvings it could afford was a logarithm. Doubling downward and halving upward are one ladder climbed from opposite ends. So it should surprise nobody that the logarithm returns later in this lesson, as the law of how short a tree can stand. The level census is the doubling. The height law will be its shadow.',
   },
   { kind: 'heading', text: 'The perfect tree — the roster seated exactly' },
   {
     kind: 'para',
-    text: 'Cap every storey at once and a shape falls out. A **perfect binary tree** is a binary tree in which every level is completely full — no empty seat anywhere above the deepest storey, and the deepest storey full from end to end. The perfect tree of height 3 therefore holds 1 + 2 + 4 + 8 nodes across levels 0 through 3, and that sum is 15. The chapter’s railway world carries a roster of exactly fifteen passengers — call them P1 through P15, the tags this lesson’s figures will use. The perfect tree of height 3 was measured for the roster: every passenger seated, no seat left over, and no storey deeper than the census allows.',
+    text: 'Fill every storey to its cap at once, and a shape falls out. A **perfect binary tree** is a binary tree in which every level is completely full. No empty seat anywhere above the deepest storey. The deepest storey itself is full from end to end. So the perfect tree of height 3 holds 1 + 2 + 4 + 8 nodes across levels 0 through 3. That sum is 15. Say it slowly with me: 1 + 2 + 4 + 8. Fifteen. The chapter’s railway world carries a roster of exactly fifteen passengers. Call them P1 through P15 — the tags this lesson’s figures will use. Here is the lovely part. The perfect tree of height 3 was measured for the roster. Every passenger seated. No seat left over. No storey deeper than the census allows.',
   },
   {
     kind: 'equation',
@@ -1112,38 +1112,38 @@ export const blocks52a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The identity deserves a slow walk, because it is the census in one line. Sum the powers of two from 2⁰ to 2³ and the answer is 2⁴ − 1: each full level doubles the running total and adds one, and the running total never quite catches the next power. The arithmetic holds at every height — a perfect tree of height h holds 2ʰ⁺¹ − 1 nodes. Check it against the small heights until it feels inevitable: height 0 holds the lone root, 2¹ − 1 = 1; height 1 holds 3 = 2² − 1; height 2 holds 7 = 2³ − 1; height 3 holds the roster’s fifteen, 2⁴ − 1. The perfect tree is the level census with every cap achieved at once — the fullest shape a binary tree of that height can be, with no room for one node more.',
+    text: 'The identity deserves a slow walk, because it is the census in one line. Sum the powers of two from 2⁰ to 2³ and the answer is 2⁴ − 1. Each full level doubles the running total and adds one. The running total never quite catches the next power. The arithmetic holds at every height: a perfect tree of height h holds 2ʰ⁺¹ − 1 nodes. Check it against the small heights until it feels inevitable. Height 0 holds the lone root, 2¹ − 1 = 1. Height 1 holds 3 = 2² − 1. Height 2 holds 7 = 2³ − 1. Height 3 holds the roster’s fifteen, 2⁴ − 1. The perfect tree is the level census with every cap achieved at once. It is the fullest shape a binary tree of that height can be — no room for one node more.',
   },
   {
     kind: 'formula',
     name: 'The perfect census',
     latex: '2^{h+1} - 1',
-    note: 'A perfect binary tree of height h holds 2ʰ⁺¹ − 1 nodes — height 3: 2⁴ − 1 = 15, exactly the fifteen-passenger roster. The perfect tree is the maximum node count at every level at once.',
+    note: 'A perfect binary tree of height h holds 2ʰ⁺¹ − 1 nodes. Height 3: 2⁴ − 1 = 15, exactly the fifteen-passenger roster. The perfect tree is the maximum node count at every level, all at once.',
   },
   {
     kind: 'figure',
-    caption: 'The fifteen-passenger perfect tree of height 3: P1 at the root on level 0, P2 and P3 at level 1, P4 through P7 at level 2, and the eight leaves P8 through P15 all at level 3 — every level completely full, 1 + 2 + 4 + 8 = 15 = 2⁴ − 1 nodes. The left gutter pins each storey’s census cap; the strip below sums the census and names the leaf law the next section walks.',
+    caption: 'The fifteen-passenger perfect tree of height 3. P1 sits at the root on level 0. P2 and P3 sit at level 1. P4 through P7 sit at level 2. The eight leaves P8 through P15 all sit at level 3. Every level is completely full: 1 + 2 + 4 + 8 = 15 = 2⁴ − 1 nodes. The left gutter pins each storey’s census cap. The strip below sums the census and names the leaf law the next section walks.',
     svg: ds52PerfectTreeSvg(),
   },
   {
     kind: 'para',
-    text: 'Read the figure storey by storey, the way the census demands. P1 rides the root alone on level 0. P2 and P3 fill level 1’s two seats — P2 on the left, P3 on the right, and the order already matters, since swapping them makes a different tree. P4 through P7 fill level 2’s four seats; P8 through P15 fill level 3’s eight. And notice what the bottom storey is: eight leaves, every one of them at the same depth, no leaf anywhere else in the drawing. The perfect tree is the only shape in which all the leaves sit on one full storey — a later section pins that eight as the ceiling on leaves that any height-3 tree can reach, and this tree reaches it.',
+    text: 'Read the figure storey by storey, the way the census demands. P1 rides the root alone on level 0. P2 and P3 fill level 1’s two seats — P2 on the left, P3 on the right. The order already matters here, since swapping them makes a different tree. P4 through P7 fill level 2’s four seats. P8 through P15 fill level 3’s eight. Now notice what the bottom storey is. Eight leaves. Every one of them at the same depth. No leaf anywhere else in the drawing. The perfect tree is the only shape in which all the leaves sit on one full storey. A later section pins that eight as the ceiling on leaves that any height-3 tree can reach. This tree reaches it.',
   },
   {
     kind: 'example',
     title: 'Illustration 2. Seat the roster in the perfect tree',
     steps: [
-      'Take the fifteen-passenger roster and the empty perfect frame of height 3 — fifteen seats, no more and no less.',
-      'So, seat the head of the roster first: P1 takes level 0’s single seat, the root of the whole shape.',
-      'Now, level 1: P2 takes the left seat and P3 the right — the two named positions filled in roster order, left first.',
-      'Check level 2: P4 through P7 take the four seats, left to right — the left-to-right fill that this lesson’s array representation will later turn into an address.',
-      'Hence level 3: P8 through P15 take the eight seats, left to right — and the seating is exact: 1 + 2 + 4 + 8 = 15, no seat free, no passenger standing.',
+      'Take the fifteen-passenger roster, and take the empty perfect frame of height 3. Fifteen seats, no more and no less.',
+      'So, seat the head of the roster first. P1 takes level 0’s single seat. That is the root of the whole shape.',
+      'Now, level 1. P2 takes the left seat. P3 takes the right. The two named positions are filled in roster order, left first.',
+      'Check level 2. P4 through P7 take the four seats, left to right. Remember that left-to-right fill: this lesson’s array representation will later turn it into an address.',
+      'Hence level 3. P8 through P15 take the eight seats, left to right. And the seating is exact: 1 + 2 + 4 + 8 = 15. No seat free. No passenger standing.',
     ],
     answer: 'The seating is exact — every level full, all fifteen passengers placed, and the eight leaves P8 through P15 all sharing the bottom storey.',
   },
   {
     kind: 'table',
-    caption: 'The level census and the roster’s seating — each storey’s ceiling, the perfect tree’s fill, and the running total. The cumulative column is the census summed: 1, 3, 7, 15 — each one short of the next power of two.',
+    caption: 'The level census and the roster’s seating — each storey’s ceiling, the perfect tree’s fill, and the running total. The cumulative column is the census summed: 1, 3, 7, 15. Each total sits one short of the next power of two.',
     head: ['Level', 'At most $2^i$ nodes', 'The perfect tree seats', 'Cumulative capacity'],
     rows: [
       ['0', '1', '1 — P1 at the root', '1'],
@@ -1154,11 +1154,11 @@ export const blocks52a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The cumulative column is the quiet hero of the table. After level 0 the tree holds at most 1 node; after level 1, at most 3; after level 2, at most 7; after level 3, at most 15 — each total one short of the next power of two, because each storey doubles the total and then adds one. Those cumulative ceilings are the entire arsenal for this lesson’s next question: given a count of nodes, how many levels must the tree have? The seven-berth ceiling on levels 0 through 2 is about to become the reason no arrangement can seat the fifteen-passenger roster in a height-2 tree — count first, shape second.',
+    text: 'The cumulative column is the quiet hero of the table. After level 0 the tree holds at most 1 node. After level 1, at most 3. After level 2, at most 7. After level 3, at most 15. Each total sits one short of the next power of two, because each storey doubles the total and then adds one. Those cumulative ceilings are the entire arsenal for this lesson’s next question. Given a count of nodes, how many levels must the tree have? The seven-berth ceiling on levels 0 through 2 is about to become the reason no arrangement can seat the fifteen-passenger roster in a height-2 tree. Count first. Shape second.',
   },
   {
     kind: 'para',
-    text: 'And that is the question the perfect tree begs. The roster seated exactly — but could it have seated shallower? Could fifteen nodes stand in a tree of height 2, or does the count itself force level 3 to open? The perfect tree is the fullest shape, and fullness is height’s enemy: piling nodes sideways fills levels before it digs new ones. The next section makes the intuition a law — the height law — with the arithmetic that examination papers quote, and then a witness that shows the law biting even one passenger short of the roster.',
+    text: 'And that is the question the perfect tree begs. The roster seated exactly — but could it have seated shallower? Could fifteen nodes stand in a tree of height 2? Or does the count itself force level 3 to open? The perfect tree is the fullest shape, and fullness is height’s enemy. Piling nodes sideways fills levels before it digs new ones. The next section turns that intuition into a law — the height law. It uses the arithmetic that examination papers quote. Then it shows a witness of the law biting even one passenger short of the roster.',
   },
 ]
 
@@ -1276,7 +1276,7 @@ export const blocks52b: Block[] = [
   { kind: 'heading', text: 'The height law — fifteen nodes force height 3' },
   {
     kind: 'para',
-    text: 'The perfect tree raises the question every count asks: how short can a tree stand? Height, pinned in lesson 5.1, is the length of the longest root-to-leaf path measured in edges — the zone tree stood at height 2, because the longest walk from headquarters to a station crossed two edges. A tree of height 2 spans levels 0, 1 and 2, and the level census caps those three storeys at 1, 2 and 4 nodes — seven berths in all. Fifteen passengers cannot sit in seven berths. It does not matter how cleverly the reservation clerk arranges the seating; the count itself forbids it. Turning that refusal into a general law is this section’s work, and the law’s tool is the derivation.',
+    text: 'The perfect tree raises the question every count asks: how short can a tree stand? Height, pinned in lesson 5.1, is the length of the longest root-to-leaf path, measured in edges. The zone tree stood at height 2. Why? Its longest walk from headquarters to a station crossed two edges. A tree of height 2 spans levels 0, 1 and 2. The level census caps those three storeys at 1, 2 and 4 nodes. That is seven berths in all. Fifteen passengers cannot sit in seven berths. Seven berths, fifteen passengers — the arithmetic itself refuses. It does not matter how cleverly the reservation clerk arranges the seating. The count itself forbids it. Turning that refusal into a general law is this section’s work. The law’s tool is the derivation.',
   },
   {
     kind: 'derivation',
@@ -1286,22 +1286,22 @@ export const blocks52b: Block[] = [
       {
         label: 'Cap a short tree',
         formula: 'n \\le 2^0 + 2^1 + \\cdots + 2^h = 2^{h+1} - 1',
-        explanation: 'A tree of height h spans levels 0 through h, and the level census caps level i at 2ⁱ nodes. Sum the caps — the same geometric sum that seated the roster — and a height-h tree holds at most 2ʰ⁺¹ − 1 nodes.',
+        explanation: 'A tree of height h spans levels 0 through h. The level census caps level i at 2ⁱ nodes. Sum the caps — the same geometric sum that seated the roster. A height-h tree holds at most 2ʰ⁺¹ − 1 nodes.',
       },
       {
         label: 'Add one to both sides',
         formula: 'n + 1 \\le 2^{h+1}',
-        explanation: 'The “minus one” is the geometric sum’s signature; adding one to each side cancels it and leaves a clean power of two on the right.',
+        explanation: 'The “minus one” is the geometric sum’s signature. Add one to each side and it cancels. What is left on the right is a clean power of two.',
       },
       {
         label: 'Take logarithms',
         formula: '\\log_2(n + 1) \\le h + 1',
-        explanation: 'The logarithm base two is an increasing function, so the inequality survives the transformation — and the logarithm of a power of two is exactly its exponent.',
+        explanation: 'The logarithm base two is an increasing function, so the inequality survives the change. And the logarithm of a power of two is exactly its exponent.',
       },
       {
         label: 'Round up, then subtract one',
         formula: 'h \\ge \\lceil \\log_2(n + 1) \\rceil - 1',
-        explanation: 'Height is a whole number, so it must clear the ceiling of the real-valued bound — the smallest lawful height for n nodes is ⌈log₂(n + 1)⌉ − 1, and no arrangement of the nodes beats it.',
+        explanation: 'Height is a whole number, so it must clear the ceiling of the bound. The smallest lawful height for n nodes is ⌈log₂(n + 1)⌉ − 1. No arrangement of the nodes beats it.',
       },
     ],
     result: 'A binary tree with n nodes has height at least ⌈log₂(n + 1)⌉ − 1. For the fifteen-passenger roster: ⌈log₂ 16⌉ − 1 = 4 − 1 = 3. For the eight stations: ⌈log₂ 9⌉ − 1 = 3.',
@@ -1310,17 +1310,17 @@ export const blocks52b: Block[] = [
     kind: 'callout',
     tone: 'theorem',
     title: 'THE HEIGHT LAW — n nodes force height ⌈log₂(n + 1)⌉ − 1',
-    text: 'Height counts edges on the longest root-to-leaf path, so a tree of height h spans levels 0 through h — at most 2⁰ + 2¹ + … + 2ʰ = 2ʰ⁺¹ − 1 nodes by the level census. Turning the cap around: n nodes force height at least ⌈log₂(n + 1)⌉ − 1. For the fifteen-passenger roster, ⌈log₂ 16⌉ − 1 = 4 − 1 = 3 — and the perfect tree achieves it, so 3 is not just a floor but the exact minimum. For the eight stations, ⌈log₂ 9⌉ − 1 = 3 as well: even the stations alone need height 3.',
+    text: 'Height counts edges on the longest root-to-leaf path. So a tree of height h spans levels 0 through h — at most 2⁰ + 2¹ + … + 2ʰ = 2ʰ⁺¹ − 1 nodes by the level census. Now turn the cap around: n nodes force height at least ⌈log₂(n + 1)⌉ − 1. For the fifteen-passenger roster, ⌈log₂ 16⌉ − 1 = 4 − 1 = 3. The perfect tree achieves it, so 3 is not just a floor but the exact minimum. For the eight stations, ⌈log₂ 9⌉ − 1 = 3 as well. Even the stations alone need height 3.',
   },
   {
     kind: 'example',
     title: 'Illustration 3. Apply the height law twice',
     steps: [
-      'Take the roster’s fifteen nodes: the law demands height at least ⌈log₂(15 + 1)⌉ − 1 = ⌈log₂ 16⌉ − 1.',
-      'So, evaluate the ceiling: 16 is exactly 2⁴, so log₂ 16 = 4 exactly — and the demand is 4 − 1 = 3.',
-      'Now, take the eight stations instead: the law demands ⌈log₂(8 + 1)⌉ − 1 = ⌈log₂ 9⌉ − 1.',
-      'Check that ceiling: 8 < 9 ≤ 16 means 3 < log₂ 9 ≤ 4, so ⌈log₂ 9⌉ = 4 — and the demand is again 4 − 1 = 3.',
-      'Hence both counts sit in the same band: eight through fifteen nodes all need level 3 to open, because seven berths fit in levels 0 through 2 and fifteen fill levels 0 through 3 exactly — the stations and the full roster share the minimum.',
+      'Take the roster’s fifteen nodes first. The law demands height at least ⌈log₂(15 + 1)⌉ − 1 = ⌈log₂ 16⌉ − 1.',
+      'So, evaluate the ceiling. 16 is exactly 2⁴, so log₂ 16 = 4 exactly. And the demand is 4 − 1 = 3.',
+      'Now, take the eight stations instead. The law demands ⌈log₂(8 + 1)⌉ − 1 = ⌈log₂ 9⌉ − 1.',
+      'Check that ceiling. 8 < 9 ≤ 16 means 3 < log₂ 9 ≤ 4, so ⌈log₂ 9⌉ = 4. And the demand is again 4 − 1 = 3.',
+      'Hence both counts sit in the same band. Eight through fifteen nodes all need level 3 to open. Why? Seven berths fit in levels 0 through 2, and fifteen fill levels 0 through 3 exactly. The stations and the full roster share the minimum.',
     ],
     answer: 'Fifteen nodes force height ⌈log₂ 16⌉ − 1 = 3; the eight stations force ⌈log₂ 9⌉ − 1 = 3 — the same minimum, three edges of height.',
   },
@@ -1328,21 +1328,21 @@ export const blocks52b: Block[] = [
     kind: 'formula',
     name: 'The height law',
     latex: 'h \\ge \\lceil \\log_2(n + 1) \\rceil - 1',
-    note: 'A binary tree with n nodes has height at least ⌈log₂(n + 1)⌉ − 1 — fifteen nodes force 3, and the eight stations force 3; the perfect tree of height 3 achieves the floor exactly.',
+    note: 'A binary tree with n nodes has height at least ⌈log₂(n + 1)⌉ − 1. Fifteen nodes force 3. The eight stations force 3 too. The perfect tree of height 3 achieves the floor exactly.',
   },
   {
     kind: 'para',
-    text: 'The band deserves its own witness, because examination papers love its boundary. Ask of fourteen nodes — one passenger short of the roster — whether a height-2 tree could ever hold them. Levels 0 through 2 cap at 1 + 2 + 4 = 7 berths, and 7 < 14: no arrangement seats fourteen at height 2. Levels 0 through 3 cap at 15 = 7 + 8, and 14 ≤ 15: height 3 suffices, with a berth to spare. The chain 1 + 2 + 4 = 7 < 14 ≤ 15 = 7 + 8 is the minimum-height witness in one line — level 3 is needed even one passenger short of the roster. The same arithmetic shows where the band starts: seven nodes fit exactly at height 2, the perfect tree 1 + 2 + 4, but the eighth has nowhere lawful to sit but level 3 — which is why the eight stations and the fifteen-passenger roster were forced to the same minimum in the illustration above.',
+    text: 'The band deserves its own witness, because examination papers love its boundary. So ask about fourteen nodes — one passenger short of the roster. Could a height-2 tree ever hold them? Levels 0 through 2 cap at 1 + 2 + 4 = 7 berths, and 7 < 14. No arrangement seats fourteen at height 2. Levels 0 through 3 cap at 15 = 7 + 8, and 14 ≤ 15. So height 3 suffices, with a berth to spare. The chain 1 + 2 + 4 = 7 < 14 ≤ 15 = 7 + 8 is the minimum-height witness in one line. Level 3 is needed even one passenger short of the roster. One passenger fewer changes nothing here. The same arithmetic shows where the band starts. Seven nodes fit exactly at height 2 — the perfect tree 1 + 2 + 4. But the eighth node has nowhere lawful to sit except level 3. That is why the eight stations and the fifteen-passenger roster were forced to the same minimum in the illustration above.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The logarithm returns',
-    text: 'Chapter 1 halved a sorted coach to find a berth; the height law is the same ladder read from the bottom. A tree of height h can hold at most 2ʰ⁺¹ − 1 nodes, so n nodes need about log₂ n of height — and the ⌈log₂(n + 1)⌉ − 1 form is that “about” made honest for whole-numbered heights. The logarithm that priced binary search’s probes now prices a tree’s levels, and when lesson 5.3 grows the roster into a binary search tree, the height law will price its searches too: a search walks one edge per comparison, so the height is the search cost. Tall trees search slowly — which is why the chapter will care so much about balance.',
+    text: 'Chapter 1 halved a sorted coach to find a berth. The height law is the same ladder read from the bottom. A tree of height h can hold at most 2ʰ⁺¹ − 1 nodes, so n nodes need about log₂ n of height. The ⌈log₂(n + 1)⌉ − 1 form is that “about” made honest for whole-numbered heights. The logarithm that priced binary search’s probes now prices a tree’s levels. And when lesson 5.3 grows the roster into a binary search tree, the height law will price its searches too. A search walks one edge per comparison, so the height is the search cost. Tall trees search slowly. That is why the chapter will care so much about balance.',
   },
   {
     kind: 'table',
-    caption: 'The height law’s band around the roster — each count’s forced minimum. Seven nodes fit at height 2; eight through fifteen all need height 3; the perfect tree of height 3 seats fifteen exactly.',
+    caption: 'The height law’s band around the roster — each count’s forced minimum height. Seven nodes fit at height 2. Eight through fifteen all need height 3. The perfect tree of height 3 seats fifteen exactly.',
     head: ['Nodes n', 'The law ⌈log₂(n + 1)⌉ − 1', 'Minimum height'],
     rows: [
       ['7', '⌈log₂ 8⌉ − 1 = 3 − 1 = 2', '2 — the perfect tree 1 + 2 + 4'],
@@ -1354,89 +1354,89 @@ export const blocks52b: Block[] = [
   { kind: 'heading', text: 'Leaves, full trees and complete trees' },
   {
     kind: 'para',
-    text: 'The second census counts the ends of the lines. A **leaf** is a node with no children — in the linked representation, both links null; in the roster’s perfect tree, the eight passengers P8 through P15 on the bottom storey. How many leaves can a binary tree of height h carry? The deepest storey, level h, is capped at 2ʰ seats, and the perfect tree puts a leaf in every one of them — so 2ʰ is certainly reachable. That it cannot be beaten is the leaf census, and its proof is the same recursion the whole lesson has been building.',
+    text: 'The first census counted nodes. This second census counts the ends of the lines. A **leaf** is a node with no children at all — both links null in the linked representation. In the roster’s perfect tree, the leaves are the eight passengers P8 through P15 on the bottom storey. Now ask: how many leaves can a binary tree of height h carry? The deepest storey, level h, is capped at 2ʰ seats. The perfect tree puts a leaf in every one of them, so 2ʰ is certainly reachable. Can anything beat it? No — that is the leaf census. Its proof is the same recursion the whole lesson has been building.',
   },
   {
     kind: 'callout',
     tone: 'theorem',
     title: 'THE LEAF CENSUS — at most 2ʰ leaves at height h',
-    text: 'A binary tree of height h carries at most 2ʰ leaves. The induction runs on the root: its left and right subtrees each have height at most h − 1, so each carries at most 2ʰ⁻¹ leaves, and the two together carry at most 2 · 2ʰ⁻¹ = 2ʰ. Height 3 caps the leaf count at 8, and the perfect fifteen-node tree reaches the cap exactly — its eight leaves all sit at level 3, one per seat of the full bottom storey.',
+    text: 'A binary tree of height h carries at most 2ʰ leaves. The induction runs on the root. Its left and right subtrees each have height at most h − 1. So each carries at most 2ʰ⁻¹ leaves. Together they carry at most 2 · 2ʰ⁻¹ = 2ʰ. Height 3 caps the leaf count at 8. The perfect fifteen-node tree reaches the cap exactly. Its eight leaves all sit at level 3, one per seat of the full bottom storey.',
   },
   {
     kind: 'formula',
     name: 'The leaf census',
     latex: '\\text{leaves} \\le 2^h',
-    note: 'A binary tree of height h carries at most 2ʰ leaves — height 3 caps at 8, and the perfect tree’s eight leaves all sit at level 3.',
+    note: 'A binary tree of height h carries at most 2ʰ leaves. Height 3 caps the count at 8, and the perfect tree’s eight leaves all sit at level 3.',
   },
   {
     kind: 'para',
-    text: 'The perfect tree also lets you audit the census, and the audit is worth doing once because examinations ask it in exactly this form. The fifteen nodes split into 8 leaves and 7 internal nodes — every node is one or the other, so 15 − 8 = 7. Every internal node of the perfect tree carries exactly two children, so the child links number 2 × 7 = 14 — and 14 is exactly the edge count the tree law of lesson 5.1 demanded: n nodes carry n − 1 edges, and 15 − 1 = 14. The level census, the leaf census and the tree law all agree on the same drawing — three laws, one shape, no remainder.',
+    text: 'The perfect tree also lets you audit the census. The audit is worth doing once, because examinations ask it in exactly this form. The fifteen nodes split into 8 leaves and 7 internal nodes. Every node is one or the other, so 15 − 8 = 7. Every internal node of the perfect tree carries exactly two children. So the child links number 2 × 7 = 14. And 14 is exactly the edge count the tree law of lesson 5.1 demanded: n nodes carry n − 1 edges, and 15 − 1 = 14. The level census, the leaf census and the tree law all agree on the same drawing. Three laws, one shape, no remainder. Lovely, is it not?',
   },
   {
     kind: 'terms',
     items: [
-      { term: 'leaf', def: 'A node with no children — both links null in the linked representation; the end of a line. A binary tree of height h carries at most 2ʰ leaves.' },
-      { term: 'internal node', def: 'A node with at least one child — any node that is not a leaf; in the perfect tree of height 3, the 7 nodes of levels 0 through 2.' },
-      { term: 'full binary tree', def: 'A binary tree in which every node carries either zero children or two — no node owns exactly one child; every internal node of the roster’s perfect tree obeys it.' },
-      { term: 'complete binary tree', def: 'A binary tree in which every level is completely filled except possibly the last, and the last fills strictly left to right — the shape the array representation packs gap-free.' },
-      { term: 'perfect binary tree', def: 'A binary tree in which every level is completely filled — both full and complete at once; height 3 holds 2⁴ − 1 = 15 nodes, all leaves at level 3.' },
+      { term: 'leaf', def: 'A node with no children at all — both links null in the linked representation. The end of a line. A binary tree of height h carries at most 2ʰ leaves.' },
+      { term: 'internal node', def: 'A node with at least one child — any node that is not a leaf. In the perfect tree of height 3, the 7 nodes of levels 0 through 2.' },
+      { term: 'full binary tree', def: 'A binary tree in which every node carries either zero children or two. No node owns exactly one child. Every internal node of the roster’s perfect tree obeys it.' },
+      { term: 'complete binary tree', def: 'A binary tree in which every level is completely filled except possibly the last. The last fills strictly left to right. This is the shape the array representation packs gap-free.' },
+      { term: 'perfect binary tree', def: 'A binary tree in which every level is completely filled — both full and complete at once. Height 3 holds 2⁴ − 1 = 15 nodes, all leaves at level 3.' },
     ],
   },
   {
     kind: 'callout',
     tone: 'definition',
     title: 'The census words — full, complete, perfect',
-    text: 'Full is a law about nodes: every node carries 0 or 2 children, never one. Complete is a law about levels: every level filled except possibly the last, which fills strictly left to right — the packing shape. Perfect is both at once: every level completely filled. The roster’s fifteen-node tree is perfect, therefore full and complete; but the three words are independent — a complete tree need not be full, a full tree need not be complete, and the examination’s favourite question is exactly the one that swaps them.',
+    text: 'A binary tree is said to be full if every node carries 0 or 2 children, never one. A binary tree is said to be complete if every level is filled except possibly the last, and the last fills strictly left to right — the packing shape. A binary tree is said to be perfect if every level is completely filled — both laws at once. In five-year-old words: full is a law about nodes, complete is a law about levels, and perfect is both together. The roster’s fifteen-node tree is perfect, therefore full and complete. But the three words are independent. A complete tree need not be full. A full tree need not be complete. And the examination’s favourite question is exactly the one that swaps them.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The full/complete swap — the standing trap',
-    text: 'A complete tree of ten nodes carries a node with exactly one child: the tenth node is the left child of node 5, and node 5’s right seat stays empty — complete, but not full. Turn it around: a root whose left child owns two children while the right child is a leaf is full — every node has 0 or 2 — but its last level is not left-to-right filled, so it is not complete. Only the perfect tree is guaranteed both. When an examination option says “complete, therefore full”, check the last level’s right edge before believing it.',
+    text: 'A complete tree of ten nodes carries a node with exactly one child. The tenth node is the left child of node 5. Node 5’s right seat stays empty. So the tree is complete, but not full. Now turn it around. Picture a root whose left child owns two children, while the right child is a leaf. Every node has 0 or 2, so it is full. But its last level is not filled left to right, so it is not complete. Only the perfect tree is guaranteed both. So when an examination option says “complete, therefore full”, check the last level’s right edge before you believe it.',
   },
   {
     kind: 'para',
-    text: 'Of the three words, complete is the one about to earn a salary. The left-to-right fill means a complete tree has no gaps — every level is solid, except possibly the last, and the last is packed from its left edge. That gap-free solidity is exactly what an array needs: chapter 2 taught that an array’s power is its computed addresses, and computed addresses need a packing rule with no holes. A complete binary tree of n nodes, seated level by level and left to right into cells 1 through n, gives the whole tree an address arithmetic — and the next section writes it down.',
+    text: 'Of the three words, complete is the one about to earn a salary. The left-to-right fill means a complete tree has no gaps. Every level is solid, except possibly the last. The last is packed from its left edge. That gap-free solidity is exactly what an array needs. Chapter 2 taught that an array’s power is its computed addresses. Computed addresses need a packing rule with no holes. A complete binary tree of n nodes, seated level by level and left to right into cells 1 through n, gives the whole tree an address arithmetic. The next section writes it down.',
   },
   { kind: 'heading', text: 'The array representation — the complete tree’s address' },
   {
     kind: 'para',
-    text: 'Seat a complete tree in an array. The root takes cell 1; its children take cells 2 and 3; level 2 takes cells 4 through 7; level 3 takes cells 8 onward, as far as the count reaches — always level by level, and within each level strictly left to right. The complete shape guarantees the packing never gaps: a tree of n nodes occupies exactly cells 1 through n, with cell 0 left unused because the arithmetic prefers a root at 1. And once the seating is fixed, kinship stops being pointers and becomes arithmetic. The children of the node in cell i sit at cells 2i and 2i + 1; its parent sits at cell ⌊i/2⌋. One doubling or one halving, and the family is found.',
+    text: 'Seat a complete tree in an array. The root takes cell 1. Its children take cells 2 and 3. Level 2 takes cells 4 through 7. Level 3 takes cells 8 onward, as far as the count reaches. Always level by level. And within each level, strictly left to right. The complete shape guarantees the packing never gaps. A tree of n nodes occupies exactly cells 1 through n. Cell 0 sits unused, because the arithmetic prefers a root at 1. Once the seating is fixed, kinship stops being pointers and becomes arithmetic. Kinship means family: parent, child, sibling. The children of the node in cell i sit at cells 2i and 2i + 1. Its parent sits at cell ⌊i/2⌋. One doubling or one halving, and the family is found.',
   },
   {
     kind: 'formula',
     name: 'The array address of a complete tree',
     latex: 'parent(i) = \\lfloor i/2 \\rfloor, \\quad left(i) = 2i, \\quad right(i) = 2i + 1',
-    note: 'Node i’s parent sits at ⌊i/2⌋ and its children at 2i and 2i + 1: node 4’s children at 8 and 9, node 9’s parent at 4 — the heap’s address, chapter 6’s doorstep.',
+    note: 'Node i’s parent sits at ⌊i/2⌋. Its children sit at 2i and 2i + 1. Check it: node 4’s children sit at 8 and 9, and node 9’s parent sits at 4. This is the heap’s address — chapter 6’s doorstep.',
   },
   {
     kind: 'example',
     title: 'Illustration 4. Walk the array arithmetic',
     steps: [
-      'Take the complete tree of the first ten passengers, P1 through P10, seated level by level, left to right, into cells 1 through 10 — the left-to-right fill leaves no gap.',
-      'So, find node 4’s children by the law: left at 2 · 4 = 8 and right at 2 · 4 + 1 = 9 — the siblings sit in adjacent cells, as siblings always do.',
-      'Now, find node 9’s parent: ⌊9/2⌋ = 4 — and the arithmetic is its own check, since 9 = 2 · 4 + 1 makes node 9 the right child of node 4.',
-      'Check the tree’s right edge: node 5’s left child is 2 · 5 = 10, which exists; the right child 2 · 5 + 1 = 11 would land beyond n = 10 — the left-to-right fill made visible as arithmetic.',
-      'Hence every kinship question is one multiplication or one halving: parent, children, siblings — no links walked, no pointers stored, the address is the relationship.',
+      'Take the complete tree of the first ten passengers, P1 through P10, seated level by level, left to right, into cells 1 through 10. The left-to-right fill leaves no gap.',
+      'So, find node 4’s children by the law. Left child at 2 · 4 = 8. Right child at 2 · 4 + 1 = 9. The siblings sit in adjacent cells, as siblings always do.',
+      'Now, find node 9’s parent: ⌊9/2⌋ = 4. And the arithmetic is its own check. Since 9 = 2 · 4 + 1, node 9 is the right child of node 4.',
+      'Check the tree’s right edge. Node 5’s left child is 2 · 5 = 10, which exists. But the right child 2 · 5 + 1 = 11 would land beyond n = 10. That is the left-to-right fill made visible as arithmetic.',
+      'Hence every kinship question is one multiplication or one halving. Parent, children, siblings — no links walked, no pointers stored. The address is the relationship.',
     ],
     answer: 'Node 4 → children at cells 8 and 9; node 9 → parent at cell 4; node 5 → left child at cell 10, right child absent (2 · 5 + 1 = 11 lies beyond n = 10) — the complete tree’s whole kinship in three arithmetic facts.',
   },
   {
     kind: 'figure',
-    caption: 'The complete tree of ten nodes beside its array of ten cells: the last level fills left to right — nodes 8, 9 and 10 present, the ghost berths 11 through 15 unborn — so the cells pack gap-free. Blue pairs node 4 with its children at cells 8 and 9; violet pairs node 9 with its parent at cell 4; amber marks the last leaf, node 5’s left child at cell 10, with 2 · 5 + 1 = 11 beyond the count. The panel states the address laws: parent ⌊i/2⌋, children 2i and 2i + 1 — the heap’s doorstep.',
+    caption: 'The complete tree of ten nodes beside its array of ten cells. The last level fills left to right — nodes 8, 9 and 10 present, the ghost berths 11 through 15 unborn — so the cells pack gap-free. Blue pairs node 4 with its children at cells 8 and 9. Violet pairs node 9 with its parent at cell 4. Amber marks the last leaf, node 5’s left child at cell 10, with 2 · 5 + 1 = 11 beyond the count. The panel states the address laws: parent ⌊i/2⌋, children 2i and 2i + 1 — the heap’s doorstep.',
     svg: ds52ArrayMapSvg(),
   },
   {
     kind: 'para',
-    text: 'The arithmetic is honest only because the tree is complete, and it is worth watching the law break before trusting it. Suppose a gap sat in the middle of the seating — say cell 9 empty, its node stored further along. The children of node 4 would still compute to cells 8 and 9, but cell 9 would hold nothing: a computed address pointing at a hole. The doubling law works because the packing is dense — the k-th node of any level always lands at the same computed cell, so the address never lies. A general binary tree, ragged and gapped, cannot be seated this way without wasting cells or breaking the arithmetic, and that is why the linked representation remains the honest home for the general shape. The two doors of chapters 2 and 3 divide the binary-tree world between them: complete trees live in arrays, everything else lives in links.',
+    text: 'The arithmetic is honest only because the tree is complete. Watch the law break before you trust it. Suppose a gap sat in the middle of the seating — say cell 9 empty, its node stored further along. The children of node 4 would still compute to cells 8 and 9. But cell 9 would hold nothing. A computed address would point at a hole. The doubling law works because the packing is dense. The k-th node of any level always lands at the same computed cell, so the address never lies. A general binary tree is ragged and gapped. It cannot be seated this way without wasting cells or breaking the arithmetic. That is why the linked representation remains the honest home for the general shape. The two doors of chapters 2 and 3 divide the binary-tree world between them. Complete trees live in arrays. Everything else lives in links.',
   },
   {
     kind: 'para',
-    text: 'This address has a name waiting one chapter ahead. A **heap** — chapter 6’s structure — is a complete binary tree stored in exactly this array, with one additional law inside each node: a parent’s payload outranks its children’s. The parent, children and sibling addresses this section computed are the heap’s entire navigation system — no pointers to follow, just arithmetic. Chapter 6 will build the railway’s priority queue on this doorstep, the waitlist that always serves the most urgent passenger first, and its speed will ride this lesson’s laws: a complete tree of fifteen nodes stands at height 3, so every root-to-leaf walk is three edges long, and the structure lesson 4.2’s queue had to scan end to end finally meets the shape that beats the scan.',
+    text: 'This address has a name waiting one chapter ahead. A **heap** — chapter 6’s structure — is a complete binary tree stored in exactly this array, with one extra law inside each node: a parent’s payload outranks its children’s. The parent, children and sibling addresses this section computed are the heap’s entire navigation system. No pointers to follow. Just arithmetic. Chapter 6 will build the railway’s priority queue on this doorstep. That is the waitlist that always serves the most urgent passenger first. And its speed will ride this lesson’s laws. A complete tree of fifteen nodes stands at height 3, so every root-to-leaf walk is three edges long. The structure lesson 4.2’s queue had to scan end to end now meets the shape that beats the scan. Urgent first, always — that is the heap’s promise.',
   },
   {
     kind: 'para',
-    text: 'So the complete tree is the array’s shape, the perfect tree its fullest case, and both are short — the height law said fifteen nodes need only reach level 3, and the complete packing achieves exactly that. But nothing in the binary tree’s definition enforces shortness. The same fifteen nodes can be hung as one long chain — every node a single right child, fifteen levels deep — and the height law will not complain, because it was only ever a floor. The next section draws that tallest shape, names the structure it has been in disguise all along, and closes the lesson with the three walks that read any binary tree aloud.',
+    text: 'So the complete tree is the array’s shape, and the perfect tree is its fullest case. Both are short. The height law said fifteen nodes need only reach level 3, and the complete packing achieves exactly that. But nothing in the binary tree’s definition enforces shortness. The same fifteen nodes can be hung as one long chain. Every node a single right child. Fifteen levels deep. And the height law will not complain, because it was only ever a floor. The next section draws that tallest shape. It names the structure the chain has been in disguise all along. And it closes the lesson with the three walks that read any binary tree aloud.',
   },
 ]
 
@@ -1558,36 +1558,36 @@ export const blocks52c: Block[] = [
   { kind: 'heading', text: 'The skew witness and the three binary walks' },
   {
     kind: 'para',
-    text: 'The height law is a floor, and floors are easy to stand on. The opposite pole — the ceiling — is one drawing. Take the fifteen passengers and hang them as a single chain: P1 at the root, P2 as P1’s right child, P3 as P2’s right child, and so on down to P15, every node carrying exactly one child and every left seat standing empty. The longest root-to-leaf path walks all fourteen edges from P1 down to P15, so the tree’s height is 14 — which is n − 1 in general: a tree of n nodes in one chain has height n − 1. Nothing in the binary tree’s contract forbids the chain. The count law demanded at least 3; the chain stands at 14, and the law is silent, because a floor never said how tall a tree may grow.',
+    text: 'The height law is a floor, and floors are easy to stand on. The opposite pole — the ceiling — is one drawing. Take the fifteen passengers and hang them as a single chain. P1 at the root. P2 as P1’s right child. P3 as P2’s right child. And so on down to P15. Every node carries exactly one child. Every left seat stands empty. The longest root-to-leaf path walks all fourteen edges from P1 down to P15. So the tree’s height is 14. In general that is n − 1: a tree of n nodes in one chain has height n − 1. Nothing in the binary tree’s contract forbids the chain. The count law demanded at least 3. The chain stands at 14. The law is silent, because a floor never said how tall a tree may grow. A tall tree is still a legal tree. That is exactly the trouble.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'THE SKEW WITNESS — the linked list in disguise',
-    text: 'A tree of n nodes in one chain, every node one child, has height n − 1 — for the fifteen-passenger roster, height 14 against the height law’s floor of 3. Read the chain from the root down and chapter 3 reappears: one head, one next link per record, one long walk to find anything — the binary tree’s worst case IS the linked list. The disguise is the balance problem’s seed: a binary tree’s height is only guaranteed short if something keeps it short, and that something is lesson 5.4’s subject.',
+    text: 'A tree of n nodes in one chain, every node one child, has height n − 1. For the fifteen-passenger roster, that is height 14 against the height law’s floor of 3. Now read the chain from the root down. Chapter 3 reappears: one head, one next link per record, one long walk to find anything. The binary tree’s worst case IS the linked list. The disguise is the balance problem’s seed. A binary tree’s height is only guaranteed short if something keeps it short. That something is lesson 5.4’s subject.',
   },
   {
     kind: 'para',
-    text: 'The disguise deserves its own paragraph, because it prices the chapter ahead. Chapter 3 measured the linked list exactly: an insert at the head was two pointer writes, but a search walked the chain record by record, and a walk to the far end touched every node. The skewed binary tree inherits the whole bill — the same fifteen reservation records, the same one-link-per-node layout, and finding the passenger at the chain’s end means walking all fourteen links. Between the perfect tree, height 3 with every walk short, and the chain, height 14 with one walk the length of the roster, lies every binary tree the railway will ever grow. Lesson 5.3 grows the roster into a search structure whose fate depends on which end of that gap it lands in; lesson 5.4 installs the rotations that keep it near the perfect end. This lesson only draws the gap — and then keeps the promise 5.1 made about the fourth walk.',
+    text: 'The disguise deserves its own paragraph, because it prices the chapter ahead. Chapter 3 measured the linked list exactly. An insert at the head was two pointer writes. But a search walked the chain record by record. A walk to the far end touched every node. The skewed binary tree inherits the whole bill. The same fifteen reservation records. The same one-link-per-node layout. Finding the passenger at the chain’s end means walking all fourteen links. Same fifteen passengers — very different walks. Now picture the two ends. The perfect tree: height 3, every walk short. The chain: height 14, one walk the length of the roster. Between those two ends lies every binary tree the railway will ever grow. Lesson 5.3 grows the roster into a search structure whose fate depends on which end of that gap it lands in. Lesson 5.4 installs the rotations that keep it near the perfect end. This lesson only draws the gap. Then it keeps the promise 5.1 made about the fourth walk.',
   },
   {
     kind: 'para',
-    text: 'So to the walks. Lesson 5.1 read a general tree three ways — preorder, a node before its subtrees; postorder, after them; level order, the queue’s census — and confessed that a fourth walk made no sense there: the **inorder**, which visits between the subtrees. “Between” needs exactly two subtrees in a known order — left first, right second — and that is precisely what the binary constraint bought. Every binary-tree node has a left subtree and a right subtree, either possibly empty, and the visit can be placed in any of three positions: before both walks, between them, or after both. Three walks, one recursion, the visit moved.',
+    text: 'So, to the walks. Lesson 5.1 read a general tree three ways. The preorder: a node before its subtrees. The postorder: a node after them. The level order: the queue’s census. And it confessed that a fourth walk made no sense there. That fourth walk is the **inorder**, which visits between the subtrees. “Between” needs exactly two subtrees in a known order — left first, right second. And that is precisely what the binary rule bought. Every binary-tree node has a left subtree and a right subtree. Either may be empty. The visit can sit in any of three positions: before both walks, between them, or after both. Three walks, one recursion, the visit moved. Three positions, three walks. That is all the memorizing there is.',
   },
   {
     kind: 'list',
     marker: 'decimal',
     items: [
-      'Preorder — (node, left, right): visit the node first, then walk the left subtree, then the right; every parent is read before its children, and the root of any subtree comes first.',
-      'Inorder — (left, node, right): walk the left subtree first, visit the node between, then walk the right; the walk 5.1 promised the binary world, and the one 5.3’s search tree will live by.',
-      'Postorder — (left, right, node): walk both subtrees first, visit the node last; every child is read before its parent, and the root of the whole tree comes last.',
+      'Preorder — (node, left, right): visit the node first. Then walk the left subtree. Then the right. Every parent is read before its children, and the root of any subtree comes first.',
+      'Inorder — (left, node, right): walk the left subtree first. Visit the node between. Then walk the right. This is the walk 5.1 promised the binary world, and the one 5.3’s search tree will live by.',
+      'Postorder — (left, right, node): walk both subtrees first. Visit the node last. Every child is read before its parent, and the root of the whole tree comes last.',
     ],
   },
   {
     kind: 'callout',
     tone: 'definition',
     title: 'The three binary walks — one recursion, the visit moved',
-    text: 'Preorder visits (node, left, right); inorder visits (left, node, right); postorder visits (left, right, node). The three are one algorithm with the visit line lifted to a different position — the same two recursive calls in the same order, only the visit moved. Each walk visits every node exactly once, so all three run in O(n) on a tree of n nodes; what differs is the sequence in which the nodes come out.',
+    text: 'A walk of a binary tree is said to be a preorder if it visits (node, left, right); an inorder if it visits (left, node, right); and a postorder if it visits (left, right, node). In five-year-old words: the three walks are one algorithm with the visit line lifted to a different spot. The same two recursive calls, in the same order — only the visit moved. Each walk visits every node exactly once. So all three run in O(n) on a tree of n nodes. What differs is the order in which the nodes come out.',
   },
   {
     kind: 'algorithm',
@@ -1605,23 +1605,23 @@ export const blocks52c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Read the algorithm once and the three walks stop being three things to memorize. The procedure descends the same way every time — left call, then right call — and the only question is when the visit fires: before the left call for preorder, between the calls for inorder, after the right call for postorder. The empty tree returns at once, which is why absent children simply contribute nothing to the sequence. And because the recursion visits each node exactly once — one visit per call — the cost is O(n) for all three orders alike: the sequences differ, the bill does not.',
+    text: 'Read the algorithm once, and the three walks stop being three things to memorize. The procedure descends the same way every time. Left call, then right call. The only question is when the visit fires. Before the left call? That is preorder. Between the calls? That is inorder. After the right call? That is postorder. The empty tree returns at once. That is why absent children simply add nothing to the sequence. And the recursion visits each node exactly once — one visit per call. So the cost is O(n) for all three orders alike. The sequences differ. The bill does not.',
   },
   {
     kind: 'example',
     title: 'Illustration 5. Walk the upper tree three ways',
     steps: [
       'Take the roster seating’s upper tree — the perfect tree of height 2 holding P1 at the root, P2 and P3 at level 1, and P4 through P7 at level 2, seven nodes in all.',
-      'So, preorder (node, left, right): P1 first, then the left subtree preorder — P2, P4, P5 — then the right — P3, P6, P7; the sequence reads P1 · P2 · P4 · P5 · P3 · P6 · P7, every parent before its children.',
-      'Now, inorder (left, node, right): the left subtree inorder — P4, P2, P5 — then P1, then the right subtree — P6, P3, P7; the sequence reads P4 · P2 · P5 · P1 · P6 · P3 · P7, every node between its subtrees.',
-      'Check postorder (left, right, node): the left subtree postorder — P4, P5, P2 — then the right — P6, P7, P3 — then P1 last; the sequence reads P4 · P5 · P2 · P6 · P7 · P3 · P1, every child before its parent.',
-      'Hence the same seven labels come out in three orders — the visit moved and nothing else — and the three sequences are permutations of one another, as they must be: same tree, same nodes, same recursion.',
+      'So, preorder (node, left, right). P1 comes first. Then the left subtree preorder — P2, P4, P5. Then the right — P3, P6, P7. The sequence reads P1 · P2 · P4 · P5 · P3 · P6 · P7, every parent before its children.',
+      'Now, inorder (left, node, right). The left subtree inorder comes first — P4, P2, P5. Then P1. Then the right subtree — P6, P3, P7. The sequence reads P4 · P2 · P5 · P1 · P6 · P3 · P7, every node between its subtrees.',
+      'Check postorder (left, right, node). The left subtree postorder comes first — P4, P5, P2. Then the right — P6, P7, P3. Then P1 comes last. The sequence reads P4 · P5 · P2 · P6 · P7 · P3 · P1, every child before its parent.',
+      'Hence the same seven labels come out in three orders. The visit moved, and nothing else. The three sequences are permutations of one another, as they must be: same tree, same nodes, same recursion.',
     ],
     answer: 'Preorder P1 · P2 · P4 · P5 · P3 · P6 · P7; inorder P4 · P2 · P5 · P1 · P6 · P3 · P7; postorder P4 · P5 · P2 · P6 · P7 · P3 · P1.',
   },
   {
     kind: 'table',
-    caption: 'The three walks of the fifteen-passenger perfect tree, node by node — the same fifteen tags in three orders: preorder reads every parent before its subtree, inorder every node between its subtrees, postorder every child before its parent. All three are O(n): fifteen visits, once each, in every column.',
+    caption: 'The three walks of the fifteen-passenger perfect tree, node by node — the same fifteen tags in three orders. Preorder reads every parent before its subtree. Inorder reads every node between its subtrees. Postorder reads every child before its parent. All three are O(n): fifteen visits, once each, in every column.',
     head: ['Walk', 'The order', 'The roster read, node by node'],
     rows: [
       ['Preorder', '(node, left, right)', 'P1 · P2 · P4 · P8 · P9 · P5 · P10 · P11 · P3 · P6 · P12 · P13 · P7 · P14 · P15'],
@@ -1631,28 +1631,28 @@ export const blocks52c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Stare at the three rows and the fingerprints appear. The preorder begins P1 — the root first, always, because the visit precedes both walks. The postorder ends P1 — the root last, always, because the visit follows both. The inorder parks P1 in the middle, eighth of fifteen, with the seven tags of the left subtree before it and the seven of the right after it: the inorder splits any tree at its root, and that split is the walk lesson 5.1 owed the binary world. In this roster tree the tags sit in roster order, so the inorder sequence is not sorted — but keep the walk; when lesson 5.3 grows the roster into a binary search tree, the very same inorder walk will return the passengers in sorted order, and that law will define the structure.',
+    text: 'Stare at the three rows and the fingerprints appear. The preorder begins P1. The root comes first, always, because the visit precedes both walks. The postorder ends P1. The root comes last, always, because the visit follows both. The inorder parks P1 in the middle — eighth of fifteen. The seven tags of the left subtree come before it. The seven of the right come after it. The inorder splits any tree at its root. That split is the walk lesson 5.1 owed the binary world. In this roster tree the tags sit in roster order, so the inorder sequence is not sorted. But keep the walk. When lesson 5.3 grows the roster into a binary search tree, the very same inorder walk will return the passengers in sorted order. That law will define the structure. The root tells you the walk. That is a handy check on any examination question.',
   },
   {
     kind: 'para',
-    text: 'One more walk closes the loop with the previous section. Lesson 5.1’s level order reads a tree storey by storey, left to right — on a general tree it needs the queue of chapter 4 to hold the discovered children. On a complete tree in the array representation, the level order is already lying in the cells: the seating packed level by level, left to right, so the level-order walk is simply the array read from cell 1 to cell n. Of the four walks, three are one recursion with the visit moved; the fourth is the array’s own order — the complete tree keeps all four in the family.',
+    text: 'One more walk closes the loop with the previous section. Lesson 5.1’s level order reads a tree storey by storey, left to right. On a general tree it needs the queue of chapter 4 to hold the discovered children. On a complete tree in the array representation, the level order is already lying in the cells. The seating packed level by level, left to right. So the level-order walk is simply the array read from cell 1 to cell n. Of the four walks, three are one recursion with the visit moved. The fourth is the array’s own order. The complete tree keeps all four in the family. The cells are already in order. No recursion needed.',
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'THE GATE S4 LENS — the standing MCQ families',
-    text: 'The examination register draws on this lesson by the property, not the accident: the maximum node count at level i (the census 2ⁱ); the node count of a perfect tree of height h (2ʰ⁺¹ − 1 — fifteen at height 3); the minimum height for n nodes (⌈log₂(n + 1)⌉ − 1 — three edges for eight nodes and for fifteen alike); the leaf ceiling (2ʰ — eight at height 3); the full, complete and perfect verdicts on a drawn tree; the array arithmetic (node 4’s children at cells 8 and 9, node 9’s parent at cell 4); and the pre, in and post traces of a drawn binary tree. Each is a one-step census from this lesson’s laws — the numbers are few, and the families repeat.',
+    text: 'The examination register draws on this lesson by the property, not the accident. What is the maximum node count at level i? The census 2ⁱ. The node count of a perfect tree of height h? 2ʰ⁺¹ − 1 — fifteen at height 3. The minimum height for n nodes? ⌈log₂(n + 1)⌉ − 1 — three edges for eight nodes and for fifteen alike. The leaf ceiling? 2ʰ — eight at height 3. Then come the full, complete and perfect verdicts on a drawn tree. Then the array arithmetic: node 4’s children at cells 8 and 9, node 9’s parent at cell 4. And the pre, in and post traces of a drawn binary tree. Each is a one-step census from this lesson’s laws. The numbers are few, and the families repeat.',
   },
   {
     kind: 'para',
-    text: 'And so the binary tree stands measured. Two children, named and ordered; levels capped at powers of two; fifteen passengers seated exactly at height 3; eight leaves on the bottom storey; the complete shape packed into an array whose arithmetic makes kinship a multiplication; the chain standing fourteen tall as the warning; and three walks — one recursion, the visit moved — that read any of it aloud. The next lesson asks the question this census was building toward: what if the tree’s order were not just left and right, but left-small and right-large? Grow the fifteen-passenger roster into a binary search tree and chapter 1’s binary search stands upright as a structure — the height law becomes the search cost, the chain becomes the warning it already is, and the balance problem begins.',
+    text: 'And so the binary tree stands measured. Two children, named and ordered. Levels capped at powers of two. Fifteen passengers seated exactly at height 3. Eight leaves on the bottom storey. The complete shape packed into an array whose arithmetic makes kinship a multiplication. The chain standing fourteen tall as the warning. And three walks — one recursion, the visit moved — that read any of it aloud. The next lesson asks the question this census was building toward. What if the tree’s order were not just left and right, but left-small and right-large? Grow the fifteen-passenger roster into a binary search tree, and chapter 1’s binary search stands upright as a structure. The height law becomes the search cost. The chain becomes the warning it already is. And the balance problem begins.',
   },
   {
     kind: 'quiz',
     title: 'Check yourself',
     items: [
       {
-        q: 'The fifteen-passenger roster is seated in a perfect binary tree of height 3. How many nodes does the tree hold, and how is the count read level by level?',
+        q: 'The fifteen-passenger roster sits in a perfect binary tree of height 3. How many nodes does the tree hold? And how does the count read level by level?',
         options: [
           '15 nodes — level 0 holds 1, level 1 holds 2, level 2 holds 4 and level 3 holds 8, and 1 + 2 + 4 + 8 = 2⁴ − 1',
           '16 nodes — a tree of height 3 tops out at 2⁴, one node for every power-of-two storey',
@@ -1662,10 +1662,10 @@ export const blocks52c: Block[] = [
         ],
         answer: 0,
         explain:
-          'The perfect tree fills every level, and the level census caps a height-3 tree’s storeys at 1, 2, 4 and 8: the sum is 15 = 2⁴ − 1, one short of the next power — option 0, the roster seated exactly. Option 1 confuses the sum with the next power: 2⁴ = 16 is one more than the geometric sum, and no height-3 binary tree can hold sixteen nodes. Option 2 counts one storey and calls it the tree — the three storeys above hold 1, 2 and 4 nodes between them. Option 3 misapplies the tree law: n − 1 = 14 counts the edges of a fifteen-node tree, not its nodes — the law assumes the node count and prices the links. Option 4 stops after level 2 — 1 + 2 + 4 = 7 is the perfect tree of height 2, and the roster still has eight passengers standing.',
+          'The perfect tree fills every level. The level census caps a height-3 tree’s storeys at 1, 2, 4 and 8. The sum is 15 = 2⁴ − 1, one short of the next power. Option 0 it is — the roster seated exactly. Option 1 confuses the sum with the next power: 2⁴ = 16 is one more than the geometric sum, and no height-3 binary tree can hold sixteen nodes. Option 2 counts one storey and calls it the tree. The three storeys above hold 1, 2 and 4 nodes between them. Option 3 misapplies the tree law: n − 1 = 14 counts the edges of a fifteen-node tree, not its nodes. The law assumes the node count and prices the links. Option 4 stops after level 2. 1 + 2 + 4 = 7 is the perfect tree of height 2, and the roster still has eight passengers standing.',
       },
       {
-        q: 'The railway wants a binary tree holding the eight stations, one node each. What is the minimum possible height of that tree, and why?',
+        q: 'The railway wants a binary tree holding the eight stations, one node each. What is the smallest height that tree can stand? And why?',
         options: [
           'Height 2 — levels 0 through 2 hold 1 + 2 + 4 = 7 berths, and 7 is close enough to eight for the seating to squeeze',
           'Height 7 — a chain of eight nodes has height 8 − 1, and the chain is the most compact shape there is',
@@ -1675,10 +1675,10 @@ export const blocks52c: Block[] = [
         ],
         answer: 3,
         explain:
-          'The height law is the level census turned around: n nodes need height at least ⌈log₂(n + 1)⌉ − 1, and for n = 8 that is ⌈log₂ 9⌉ − 1 = 4 − 1 = 3 — the witness chain reads 1 + 2 + 4 = 7 < 8 ≤ 15 = 7 + 8, so level 3 must open and a well-packed tree of height 3 holds up to fifteen — option 3. Option 0 is refuted by its own arithmetic: seven berths cannot seat eight stations, and no squeeze exists in a census. Option 1 quotes the chain — the maximum height, the least compact shape — while the question asks for the minimum. Option 2 misquotes the law twice: the n + 1 belongs inside the logarithm, and the law subtracts one rather than adding — the honest reading gives 3, not 4. Option 4 confuses the floor with the outcome: the grafting order changes the height achieved, but no arrangement beats the count’s floor — eight nodes cannot stand shorter than three.',
+          'The height law is the level census turned around. n nodes need height at least ⌈log₂(n + 1)⌉ − 1. For n = 8 that is ⌈log₂ 9⌉ − 1 = 4 − 1 = 3. The witness chain reads 1 + 2 + 4 = 7 < 8 ≤ 15 = 7 + 8, so level 3 must open. A well-packed tree of height 3 holds up to fifteen — option 3. Option 0 is refuted by its own arithmetic: seven berths cannot seat eight stations, and no squeeze exists in a census. Option 1 quotes the chain — the maximum height, the least compact shape — while the question asks for the minimum. Option 2 misquotes the law twice. The n + 1 belongs inside the logarithm, and the law subtracts one rather than adding. The honest reading gives 3, not 4. Option 4 confuses the floor with the outcome. The grafting order changes the height achieved, but no arrangement beats the count’s floor. Eight nodes cannot stand shorter than three.',
       },
       {
-        q: 'A complete binary tree is stored in an array with the root at cell 1 and no gaps. Where do node 4’s children sit, and where does node 9’s parent sit?',
+        q: 'A complete binary tree sits in an array with the root at cell 1 and no gaps. Where do node 4’s children sit? And where does node 9’s parent sit?',
         options: [
           'Node 4’s children sit at cells 4 + 1 = 5 and 4 + 2 = 6, and node 9’s parent sits at cell 9 − 1 = 8',
           'Node 4’s children sit at cells 2 · 4 = 8 and 2 · 4 + 1 = 9, and node 9’s parent sits at cell ⌊9/2⌋ = 4',
@@ -1688,7 +1688,7 @@ export const blocks52c: Block[] = [
         ],
         answer: 1,
         explain:
-          'The array address is arithmetic, and the two facts check each other: node 4’s children sit at cells 2 · 4 = 8 and 2 · 4 + 1 = 9, and node 9’s parent sits at ⌊9/2⌋ = 4 — option 1, with 9 = 2 · 4 + 1 confirming node 9 as the right child. Option 0 treats the array as a list: cell neighbours are not kin, and kinship is multiplicative, not additive — adding one or two to an index finds no family. Option 2 half-remembers the law — the parent halving is right, but children are found by doubling and adding one, never by stepping one off either side. Option 3 swaps in a zero-based habit: with the root at cell 1 the pair is 2i and 2i + 1, and the parent is the floor of the halving — the ceiling would send the odd child 9 to the wrong house at 5. Option 4 gets the children right by memory but computes the parent by subtraction — a parent is found by halving an index, not by differencing it.',
+          'The array address is arithmetic, and the two facts check each other. Node 4’s children sit at cells 2 · 4 = 8 and 2 · 4 + 1 = 9. Node 9’s parent sits at ⌊9/2⌋ = 4. Option 1 — and 9 = 2 · 4 + 1 confirms node 9 as the right child. Option 0 treats the array as a list. Cell neighbours are not kin, and kinship is multiplicative, not additive. Adding one or two to an index finds no family. Option 2 half-remembers the law. The parent halving is right, but children are found by doubling and adding one, never by stepping one off either side. Option 3 swaps in a zero-based habit. With the root at cell 1 the pair is 2i and 2i + 1, and the parent is the floor of the halving. The ceiling would send the odd child 9 to the wrong house at 5. Option 4 gets the children right by memory but computes the parent by subtraction. A parent is found by halving an index, not by differencing it.',
       },
       {
         q: 'Three census words describe binary-tree shapes: full, complete and perfect. Which sentence is the honest one?',
@@ -1701,10 +1701,10 @@ export const blocks52c: Block[] = [
         ],
         answer: 4,
         explain:
-          'Perfect means every level completely filled, and that forces both other laws: a node above a full level must own both children (full), and there is no partial level left to fill (complete) — the fifteen-node roster tree is the witness, option 4. Option 0 fails on the last level’s right edge: a complete tree of ten nodes has node 5 owning only its left child — complete, but not full. Option 1 fails on raggedness: a root whose left child owns two children while the right child is a leaf is full, but its last level is not filled left to right — full, but not complete. Option 2 describes an impossibility: a finite tree must end in leaves with zero children, so “every node exactly two” never terminates — the perfect law is about levels, and the height-3 tree’s eight leaves carry none. Option 3 recites the definition of complete under the name of full — exactly the swap the examination sets as its trap.',
+          'Perfect means every level completely filled, and that forces both other laws. A node above a full level must own both children (full). And there is no partial level left to fill (complete). The fifteen-node roster tree is the witness — option 4. Option 0 fails on the last level’s right edge. A complete tree of ten nodes has node 5 owning only its left child. Complete, but not full. Option 1 fails on raggedness. A root whose left child owns two children while the right child is a leaf is full, but its last level is not filled left to right. Full, but not complete. Option 2 describes an impossibility. A finite tree must end in leaves with zero children, so “every node exactly two” never terminates. The perfect law is about levels, and the height-3 tree’s eight leaves carry none. Option 3 recites the definition of complete under the name of full — exactly the swap the examination sets as its trap.',
       },
       {
-        q: 'A binary tree is built as a single chain of fifteen nodes — every node one right child, no left child anywhere. What is the tree’s height, and what structure is it in disguise?',
+        q: 'A binary tree is built as one chain of fifteen nodes — every node one right child, no left child anywhere. What is the tree’s height? And what structure is it in disguise?',
         options: [
           'Height 15 — fifteen nodes stack into fifteen storeys, one node per storey',
           'Height 14 — a chain of n nodes has height n − 1, and the chain is the linked list in disguise: one head, one next link per record',
@@ -1714,7 +1714,7 @@ export const blocks52c: Block[] = [
         ],
         answer: 1,
         explain:
-          'The skew witness: one chain, every node one child, height n − 1 = 14 — and read from the root down it is chapter 3’s linked list, one head and one next link per record, the balance problem’s seed — option 1. Option 0 is off by one: the root’s level is level 0, so fifteen stacked nodes occupy levels 0 through 14, and the height, counting edges, is 14. Option 2 turns a floor into a verdict: the height law says fifteen nodes need at least 3, and the chain happily stands at 14 — a minimum is never a maximum. Option 3 keeps the count and loses the shape: the perfect tree fills its levels and stands at height 3 — height follows shape, not count, and no re-hanging makes a chain perfect. Option 4 invents an order-sensitivity: a left chain and a right chain are indeed different binary trees, because the seats are named, but both walk fourteen edges — the height is blind to which seat is used.',
+          'The skew witness: one chain, every node one child, height n − 1 = 14. Read it from the root down and it is chapter 3’s linked list — one head and one next link per record, the balance problem’s seed. Option 1. Option 0 is off by one. The root’s level is level 0, so fifteen stacked nodes occupy levels 0 through 14, and the height, counting edges, is 14. Option 2 turns a floor into a verdict. The height law says fifteen nodes need at least 3, and the chain happily stands at 14. A minimum is never a maximum. Option 3 keeps the count and loses the shape. The perfect tree fills its levels and stands at height 3. Height follows shape, not count, and no re-hanging makes a chain perfect. Option 4 invents an order-sensitivity. A left chain and a right chain are indeed different binary trees, because the seats are named. But both walk fourteen edges. The height is blind to which seat is used. Keep the count and the shape apart, and this family of questions stays easy.',
       },
     ],
   },
@@ -1726,32 +1726,32 @@ export const blocks52c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'The level-census drill. State the maximum number of nodes a binary tree can hold at each of levels 0 through 3, give the cumulative capacity after each level, and then find the smallest height that can seat all twelve nodes of the Amba Valley zone hierarchy (headquarters, three zones, eight stations).',
+            q: 'The level-census drill. State the most nodes a binary tree can hold at each of levels 0 through 3. Give the cumulative capacity after each level. Then find the smallest height that can seat all twelve nodes of the Amba Valley zone hierarchy (headquarters, three zones, eight stations).',
             solution: [
-              'Take the census level by level: level 0 holds at most 1 node — the root alone; level 1 at most 2; level 2 at most 4; level 3 at most 8 — each storey at most double the one above.',
+              'Take the census level by level. Level 0 holds at most 1 node — the root alone. Level 1 at most 2. Level 2 at most 4. Level 3 at most 8. Each storey is at most double the one above.',
               'So, the cumulative capacities: after level 0, 1; after level 1, 1 + 2 = 3; after level 2, 3 + 4 = 7; after level 3, 7 + 8 = 15 = 2⁴ − 1.',
-              'Now, seat the hierarchy’s twelve nodes: a height-2 tree spans levels 0 through 2 — at most 1 + 2 + 4 = 7 berths, and 7 < 12.',
-              'Check the height-3 tree: levels 0 through 3 offer 15 = 7 + 8 berths, and 12 ≤ 15 — level 3 is needed and sufficient.',
-              'Hence the smallest height that seats twelve nodes is 3 — the witness chain 1 + 2 + 4 = 7 < 12 ≤ 15 = 7 + 8, the same band arithmetic that seats eight through fifteen nodes at height 3.',
+              'Now, seat the hierarchy’s twelve nodes. A height-2 tree spans levels 0 through 2 — at most 1 + 2 + 4 = 7 berths, and 7 < 12.',
+              'Check the height-3 tree. Levels 0 through 3 offer 15 = 7 + 8 berths, and 12 ≤ 15. So level 3 is needed and sufficient.',
+              'Hence the smallest height that seats twelve nodes is 3 — the witness chain 1 + 2 + 4 = 7 < 12 ≤ 15 = 7 + 8. It is the same band arithmetic that seats eight through fifteen nodes at height 3.',
             ],
             answer:
               'Level caps 1, 2, 4, 8; cumulative capacities 1, 3, 7, 15 = 2⁴ − 1; the twelve-node hierarchy needs height 3, since levels 0 through 2 hold only 7 < 12 nodes.',
             figures: [
               {
                 caption:
-                  'The level census plate for this solution: the four storeys’ caps as filled slot rows — 1, 2, 4 and 8 seats — with the cumulative capacities 1, 3, 7 and 15 = 2⁴ − 1 at the right, and the twelve-node witness chain 1 + 2 + 4 = 7 < 12 ≤ 15 = 7 + 8 naming level 3 as the one the hierarchy needs.',
+                  'The level census plate for this solution. The four storeys’ caps appear as filled slot rows — 1, 2, 4 and 8 seats. The right side carries the cumulative capacities 1, 3, 7 and 15 = 2⁴ − 1. And the twelve-node witness chain 1 + 2 + 4 = 7 < 12 ≤ 15 = 7 + 8 names level 3 as the one the hierarchy needs.',
                 svg: ds52LevelCensusSvg(),
               },
             ],
           },
           {
-            q: 'The perfect census, audited. The fifteen-passenger roster sits in the perfect tree of height 3. Count the leaves, count the internal nodes, verify the full census (every internal node exactly two children), and check the tree law’s edge count from lesson 5.1.',
+            q: 'The perfect census, audited. The fifteen-passenger roster sits in the perfect tree of height 3. Count the leaves. Count the internal nodes. Verify the full census (every internal node exactly two children). And check the tree law’s edge count from lesson 5.1.',
             solution: [
               'Take the perfect tree of height 3: every level full, so level 3 holds all the leaves — 8 of them, one per seat of the bottom storey.',
-              'So, the internal nodes are the rest: 15 − 8 = 7 — the nodes of levels 0 through 2, every one of them a parent.',
-              'Now, audit the full census: every internal node of a perfect tree owns exactly two children, so the child links number 2 × 7 = 14.',
-              'Check the tree law: a tree with n nodes has exactly n − 1 edges, and 15 − 1 = 14 — the link audit and the tree law agree on the same fourteen edges.',
-              'Hence the census closes with no remainder: 8 leaves + 7 internal = 15 nodes, 14 child links = 14 edges, and every internal node full — the perfect tree is the full census at its ceiling.',
+              'So, the internal nodes are the rest: 15 − 8 = 7. These are the nodes of levels 0 through 2, and every one of them is a parent.',
+              'Now, audit the full census. Every internal node of a perfect tree owns exactly two children. So the child links number 2 × 7 = 14.',
+              'Check the tree law. A tree with n nodes has exactly n − 1 edges, and 15 − 1 = 14. The link audit and the tree law agree on the same fourteen edges.',
+              'Hence the census closes with no remainder. 8 leaves + 7 internal = 15 nodes. 14 child links = 14 edges. And every internal node is full. The perfect tree is the full census at its ceiling.',
             ],
             answer:
               '8 leaves (all at level 3), 7 internal nodes, 2 × 7 = 14 child links — exactly the tree law’s n − 1 = 14 edges; the audit closes with no remainder.',
@@ -1762,25 +1762,25 @@ export const blocks52c: Block[] = [
         level: 'L2',
         questions: [
           {
-            q: 'The array arithmetic walk. The first ten passengers P1 through P10 sit in the complete tree’s array, root at cell 1, packed level by level, left to right. Locate node 4’s children, node 9’s parent, node 5’s children, the root’s children, and node 10’s parent — and say exactly why node 5’s right child is absent.',
+            q: 'The array arithmetic walk. The first ten passengers P1 through P10 sit in the complete tree’s array, root at cell 1, packed level by level, left to right. Locate node 4’s children. Locate node 9’s parent, node 5’s children, the root’s children, and node 10’s parent. And say exactly why node 5’s right child is absent.',
             solution: [
-              'Take the address laws: the children of node i sit at cells 2i and 2i + 1, and its parent at cell ⌊i/2⌋.',
-              'So, node 4’s children: 2 · 4 = 8 and 2 · 4 + 1 = 9 — the siblings in adjacent cells, as doubling and doubling-plus-one always place them.',
-              'Now, node 9’s parent: ⌊9/2⌋ = 4 — and node 5’s children: 2 · 5 = 10, which exists, and 2 · 5 + 1 = 11, which would land beyond n = 10.',
-              'Check the root and the tail: node 1’s children sit at 2 · 1 = 2 and 2 · 1 + 1 = 3, and node 10’s parent is ⌊10/2⌋ = 5 — node 10 is node 5’s left child.',
-              'Hence node 5’s right child is absent because the tree stops at n = 10: the left-to-right fill seats the tenth node in cell 10 and leaves cell 11 unborn — the last level, three of its eight berths filled, all on the left.',
+              'Take the address laws. The children of node i sit at cells 2i and 2i + 1. Its parent sits at cell ⌊i/2⌋.',
+              'So, node 4’s children: 2 · 4 = 8 and 2 · 4 + 1 = 9. The siblings sit in adjacent cells, as doubling and doubling-plus-one always place them.',
+              'Now, node 9’s parent: ⌊9/2⌋ = 4. And node 5’s children: 2 · 5 = 10, which exists, and 2 · 5 + 1 = 11, which would land beyond n = 10.',
+              'Check the root and the tail. Node 1’s children sit at 2 · 1 = 2 and 2 · 1 + 1 = 3. And node 10’s parent is ⌊10/2⌋ = 5 — so node 10 is node 5’s left child.',
+              'Hence node 5’s right child is absent because the tree stops at n = 10. The left-to-right fill seats the tenth node in cell 10 and leaves cell 11 unborn. The last level has three of its eight berths filled, all on the left.',
             ],
             answer:
               'Node 4 → children 8 and 9; node 9 → parent 4; node 5 → left child 10, right child absent (2 · 5 + 1 = 11 > 10); the root → children 2 and 3; node 10 → parent 5 — and the fill stops at n = 10, cell 11 unborn.',
           },
           {
-            q: 'The height-law band. Apply the minimum-height law h ≥ ⌈log₂(n + 1)⌉ − 1 to n = 7, n = 8, n = 14 and n = 15, and write the witness chain that shows why fourteen nodes still need level 3.',
+            q: 'The height-law band. Apply the minimum-height law h ≥ ⌈log₂(n + 1)⌉ − 1 to n = 7, n = 8, n = 14 and n = 15. Then write the witness chain that shows why fourteen nodes still need level 3.',
             solution: [
-              'Take n = 7: ⌈log₂ 8⌉ − 1 = 3 − 1 = 2 — seven nodes fit exactly in levels 0 through 2, the perfect tree 1 + 2 + 4.',
-              'So, n = 8: ⌈log₂ 9⌉ − 1 = 4 − 1 = 3, because 8 < 9 ≤ 16 sends the ceiling to 4 — the eighth node needs level 3.',
-              'Now, n = 14 and n = 15: ⌈log₂ 15⌉ − 1 = 4 − 1 = 3 and ⌈log₂ 16⌉ − 1 = 4 − 1 = 3 — both sit in the same band of three.',
-              'Check the witness chain for fourteen: levels 0 through 2 cap at 1 + 2 + 4 = 7, and 7 < 14; levels 0 through 3 cap at 15 = 7 + 8, and 14 ≤ 15 — so level 3 is needed even one passenger short of the roster.',
-              'Hence the band: seven nodes stand at minimum height 2; eight through fifteen all need height 3 — the count alone fixes the floor, and the perfect fifteen achieves it exactly.',
+              'Take n = 7: ⌈log₂ 8⌉ − 1 = 3 − 1 = 2. Seven nodes fit exactly in levels 0 through 2 — the perfect tree 1 + 2 + 4.',
+              'So, n = 8: ⌈log₂ 9⌉ − 1 = 4 − 1 = 3. That is because 8 < 9 ≤ 16 sends the ceiling to 4. The eighth node needs level 3.',
+              'Now, n = 14 and n = 15: ⌈log₂ 15⌉ − 1 = 4 − 1 = 3 and ⌈log₂ 16⌉ − 1 = 4 − 1 = 3. Both sit in the same band of three.',
+              'Check the witness chain for fourteen. Levels 0 through 2 cap at 1 + 2 + 4 = 7, and 7 < 14. Levels 0 through 3 cap at 15 = 7 + 8, and 14 ≤ 15. So level 3 is needed even one passenger short of the roster.',
+              'Hence the band. Seven nodes stand at minimum height 2. Eight through fifteen all need height 3. The count alone fixes the floor, and the perfect fifteen achieves it exactly.',
             ],
             answer:
               'n = 7 → 2; n = 8 → 3; n = 14 → 3; n = 15 → 3 — the witness 1 + 2 + 4 = 7 < 14 ≤ 15 = 7 + 8 shows that levels 0 through 2 hold only seven berths, so fourteen needs level 3.',
@@ -1791,32 +1791,32 @@ export const blocks52c: Block[] = [
         level: 'L3',
         questions: [
           {
-            q: 'The skew witness, priced. The fifteen passengers arrive one by one, each new passenger grafted as the current tail’s right child — a single right-hand chain. Give the resulting height, the height law’s floor for fifteen nodes, the size of the gap between them, the structure the chain is in disguise, and the lesson of this chapter that repairs the gap.',
+            q: 'The skew witness, priced. The fifteen passengers arrive one by one. Each new passenger is grafted as the current tail’s right child — a single right-hand chain. Give the resulting height. Give the height law’s floor for fifteen nodes. Give the size of the gap between them. Name the structure the chain is in disguise. And name the lesson of this chapter that repairs the gap.',
             solution: [
-              'Take the chain: fifteen nodes, every node one right child — the longest root-to-leaf path walks from P1 down to P15, crossing 14 edges.',
-              'So, the height is n − 1 = 15 − 1 = 14 — the skew witness, every level holding exactly one node.',
-              'Now, the floor: the height law demands at least ⌈log₂ 16⌉ − 1 = 4 − 1 = 3 for fifteen nodes — and the perfect tree achieves it.',
-              'Check the gap: 14 − 3 = 11 levels above the floor — and the chain is chapter 3’s linked list in disguise, one head, one next link per record, every search a walk.',
-              'Hence the repair is lesson 5.4’s rotations: the AVL tree keeps every node’s balance factor legal and holds the height near the floor — the balance problem this chain seeds is the very thing 5.4 exists to solve.',
+              'Take the chain. Fifteen nodes, every node one right child. The longest root-to-leaf path walks from P1 down to P15, crossing 14 edges.',
+              'So, the height is n − 1 = 15 − 1 = 14. That is the skew witness: every level holds exactly one node.',
+              'Now, the floor. The height law demands at least ⌈log₂ 16⌉ − 1 = 4 − 1 = 3 for fifteen nodes. And the perfect tree achieves it.',
+              'Check the gap: 14 − 3 = 11 levels above the floor. And the chain is chapter 3’s linked list in disguise — one head, one next link per record, every search a walk.',
+              'Hence the repair is lesson 5.4’s rotations. The AVL tree keeps every node’s balance factor legal and holds the height near the floor. The balance problem this chain seeds is the very thing 5.4 exists to solve.',
             ],
             answer:
               'Height 14 = n − 1 against the floor of ⌈log₂ 16⌉ − 1 = 3 — a gap of 11 levels; the chain is the linked list in disguise, and lesson 5.4’s AVL rotations close the gap.',
             figures: [
               {
                 caption:
-                  'The skew witness plate for this solution: the fifteen passengers as one right-hand chain — the head at level 0, the tail at level 14, every left link null — with the census panel naming height n − 1 = 14, the floor ⌈log₂ 16⌉ − 1 = 3, the gap of 11 levels, and the linked list in disguise.',
+                  'The skew witness plate for this solution. The fifteen passengers hang as one right-hand chain — the head at level 0, the tail at level 14, every left link null. The census panel names height n − 1 = 14, the floor ⌈log₂ 16⌉ − 1 = 3, the gap of 11 levels, and the linked list in disguise.',
                 svg: ds52SkewWitnessSvg(),
               },
             ],
           },
           {
-            q: 'The walk, identified. A seven-node binary tree is walked and the visit sequence reads P4 · P2 · P5 · P1 · P6 · P3 · P7. The tree is the roster seating’s upper tree: P1 at the root, P2 and P3 its children, P4 and P5 under P2, P6 and P7 under P3. Name the walk, and give the other two walks’ sequences.',
+            q: 'The walk, identified. A seven-node binary tree is walked, and the visit sequence reads P4 · P2 · P5 · P1 · P6 · P3 · P7. The tree is the roster seating’s upper tree: P1 at the root, P2 and P3 its children, P4 and P5 under P2, P6 and P7 under P3. Name the walk. Then give the other two walks’ sequences.',
             solution: [
-              'Take the sequence’s split: P1 sits exactly in the middle — three tags before it (P4, P2, P5) and three after it (P6, P3, P7) — which is the inorder’s fingerprint: the root between its subtrees.',
-              'So, confirm on the tree: the left subtree’s inorder is P4, P2, P5 — P4 under P2 on the left, P5 on the right — then P1, then the right subtree’s P6, P3, P7: the given sequence, node by node.',
-              'Now, the preorder (node, left, right): P1 first, then P2, P4, P5, then P3, P6, P7 — every parent read before its children.',
-              'Check the postorder (left, right, node): P4, P5, P2 first, then P6, P7, P3, and P1 last — every child read before its parent.',
-              'Hence the identification: the given sequence is the inorder walk — and the three sequences are permutations of the same seven tags, one recursion with the visit moved.',
+              'Take the sequence’s split. P1 sits exactly in the middle — three tags before it (P4, P2, P5) and three after it (P6, P3, P7). That is the inorder’s fingerprint: the root between its subtrees.',
+              'So, confirm on the tree. The left subtree’s inorder is P4, P2, P5 — P4 under P2 on the left, P5 on the right. Then P1. Then the right subtree’s P6, P3, P7. That is the given sequence, node by node.',
+              'Now, the preorder (node, left, right). P1 first, then P2, P4, P5, then P3, P6, P7 — every parent read before its children.',
+              'Check the postorder (left, right, node). P4, P5, P2 first, then P6, P7, P3, and P1 last — every child read before its parent.',
+              'Hence the identification. The given sequence is the inorder walk. And the three sequences are permutations of the same seven tags — one recursion with the visit moved.',
             ],
             answer:
               'The sequence is the inorder (left, node, right) — P1 sits between its two subtrees; the preorder reads P1 · P2 · P4 · P5 · P3 · P6 · P7, and the postorder reads P4 · P5 · P2 · P6 · P7 · P3 · P1.',
@@ -1841,11 +1841,11 @@ const lesson52: Lesson = {
           'The skew witness: a chain of n nodes has height n − 1 — the linked list in disguise',
   ],
   objectives: [
-          'Count the levels: 1/2/4/8 at levels 0-3',
-          'Seat the roster: the perfect 15-node tree = 1+2+4+8',
-          'Apply the height law: 15 nodes force height 3; the 8 stations force 3',
-          'Map the array representation: parent ⌊i/2⌋, children 2i and 2i+1 (node 4 to 8 and 9)',
-          'Walk pre/in/post on a binary tree: the same recursion, the visit moved',
+          'You can count the levels: 1/2/4/8 at levels 0-3',
+          'You can seat the roster: the perfect 15-node tree = 1+2+4+8',
+          'You can apply the height law: 15 nodes force height 3; the 8 stations force 3',
+          'You can map the array representation: parent ⌊i/2⌋, children 2i and 2i+1 (node 4 to 8 and 9)',
+          'You can walk pre/in/post on a binary tree: the same recursion, the visit moved',
   ],
   prerequisites: ['ds-tree-idea-traversal-census'],
   sources: ['cs-ds-clrs3e', 'cs-ds-gate-s4'],
@@ -2004,32 +2004,32 @@ export const blocks53a: Block[] = [
 
   {
     kind: 'para',
-    text: 'Lesson 5.2 closed on a warning. The binary tree, we proved there, is a shape with a floor and no ceiling: fifteen nodes can stand as the perfect tree of height 3 — one root, two children, four grandchildren, eight leaves — or as a chain of height 14, every node clinging to a single child, and both are perfectly legal binary trees. The census gave us the bounds; it could not say why anyone would build such a thing. This lesson supplies the reason. A binary tree becomes a searching machine the moment one law is poured into it, and the law is an old acquaintance: it is chapter 1’s binary search, which walked a sorted manifest probe by probe and verdict by verdict, standing upright as a structure. Lesson 5.2 asked what a binary tree is; this lesson asks what it is for.',
+    text: 'Lesson 5.2 ended with a warning. We proved it together: a binary tree has a floor and no ceiling. Fifteen nodes can stand as the perfect tree of height 3 — one root, two children, four grandchildren, eight leaves. Or they can stand as a chain of height 14, every node clinging to a single child. Both are perfectly legal binary trees. The census gave us the bounds. It could not say why anyone would build such a thing. This lesson supplies the reason. Pour one law into a binary tree, and it becomes a searching machine. The law is an old acquaintance. It is chapter 1’s binary search — the walk that read a sorted manifest probe by probe and verdict by verdict — standing upright as a structure. Lesson 5.2 asked what a binary tree is. This lesson asks what it is for. Stay close: the answer is one small law.',
   },
 
   {
     kind: 'para',
-    text: 'The railway world gives the machine its cargo. The Amba Valley Railway’s reservation desk holds a roster of fifteen bookings, each carried by its PNR — the Passenger Name Record, the unique number the booking system stamps on every reservation it opens. Among the fifteen this lesson will walk with: Abhay 41207, Kiran 47187, Harsh 45264 and Indrayani 45905, with 41538, 42640, 43952, 46546, 47828 and 49110 joining them as the walks need them, and the roster’s remaining five numbers standing in their sorted places whenever the whole fifteen must be read. The desk’s verbs are three: find a booking, add a booking, cancel a booking. Chapter 2 knew this roster as a sorted array — four probes to any PNR, but every arrival rippling the coach behind it. Chapter 3 knew it as a linked list — a two-write insert anywhere, but a search that walks node after node. The desk wants both gifts at once, and the binary search tree is the attempt to buy them: search priced like the sorted array, insert priced like the list.',
+    text: 'The railway world gives the machine its cargo. The Amba Valley Railway’s reservation desk holds a roster of fifteen bookings. Each booking is carried by its PNR — the Passenger Name Record, the unique number the booking system stamps on every reservation it opens. Among the fifteen this lesson will walk with: Abhay 41207, Kiran 47187, Harsh 45264 and Indrayani 45905. Joining them as the walks need them: 41538, 42640, 43952, 46546, 47828 and 49110. The roster’s remaining five numbers stand in their sorted places whenever the whole fifteen must be read. The desk’s verbs are three: find a booking, add a booking, cancel a booking. Chapter 2 knew this roster as a sorted array — four probes to any PNR, but every arrival rippling the coach behind it. Chapter 3 knew it as a linked list — a two-write insert anywhere, but a search that walks node after node. The desk wants both gifts at once. Can one shape really hold both? The binary search tree is the attempt to buy them: search priced like the sorted array, insert priced like the list. And whether the price stays honest — that question is this lesson’s whole story.',
   },
 
   {
     kind: 'para',
-    text: 'Define the structure precisely, because the definition is one sentence and the whole lesson grows out of it. A **binary search tree** is a binary tree obeying the **order law**: at every node, every key in the node’s left subtree is smaller than the node’s key, and every key in the node’s right subtree is larger — and the same law holds recursively inside both subtrees. The emphasis falls on the word subtree. The law does not merely compare a node with its two children; it compares the node with everything below it on each side. That single sentence is the entire structure — no arrays, no offsets, no address arithmetic — and it is the second time in this book that a structure’s power has been a rule rather than a layout: the stack bought its speed by promising to touch one end only, and the BST buys its speed by promising to keep one order everywhere.',
+    text: 'Let us define the structure precisely. The definition is one sentence, and the whole lesson grows out of it. A **binary search tree** is a binary tree obeying the **order law**. The law says: at every node, every key in the node’s left subtree is smaller than the node’s key, and every key in the node’s right subtree is larger — and the same law holds recursively inside both subtrees. Put the weight on the word subtree. The law does not merely compare a node with its two children. It compares the node with everything below it, on each side. That single sentence is the entire structure — no arrays, no offsets, no address arithmetic. And it is the second time in this book that a structure’s power has been a rule rather than a layout. The stack bought its speed by promising to touch one end only. The BST buys its speed by promising to keep one order everywhere.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'binary search tree (BST)', def: 'A binary tree in which, at every node, every key in the left subtree is smaller than the node’s key and every key in the right subtree is larger — the law holding recursively at every level below.' },
-      { term: 'the order law', def: 'left < node < right, understood over whole subtrees and applied recursively — the one rule that turns a binary tree into a searching machine.' },
-      { term: 'PNR', def: 'Passenger Name Record — the unique number the booking system stamps on every reservation; the roster’s fifteen PNRs are this lesson’s keys.' },
+      { term: 'binary search tree (BST)', def: 'A binary tree where, at every node, every key in the left subtree is smaller than the node’s key and every key in the right subtree is larger — the law holding recursively at every level below.' },
+      { term: 'the order law', def: 'left < node < right, understood over whole subtrees and applied recursively — the one rule that turns a plain binary tree into a searching machine.' },
+      { term: 'PNR', def: 'Passenger Name Record — the unique number the booking system stamps on every reservation it opens; the roster’s fifteen PNRs are this lesson’s keys.' },
       { term: 'probe (hop)', def: 'One comparison on a search walk: the sought key measured against one node’s key, beginning at the root.' },
-      { term: 'verdict', def: 'The probe’s three-part answer: too small (the sought key is larger — step right), too large (smaller — step left), or found.' },
+      { term: 'verdict', def: 'The probe’s three-part answer: too small (the sought key is larger — step right), too large (the sought key is smaller — step left), or found.' },
       { term: 'right spine', def: 'The degenerate shape a sorted build produces: a chain in which every node is its parent’s right child — the linked list wearing a tree’s clothes.' },
       { term: 'degenerate tree', def: 'A BST of height n − 1 on n keys — lawful at every node, but priced like a list: every search walks it end to end.' },
       { term: 'graft', def: 'The insert’s single write: a fresh node attached at the null link where its own search walk ended.' },
       { term: 'inorder successor', def: 'The node that follows a given node in the inorder walk — in a BST, the right subtree’s leftmost node; the stand-in a two-child delete promotes.' },
-      { term: 'null link (NIL)', def: 'A child pointer that points at nothing — where every failed search ends, and therefore where every insert grafts.' },
+      { term: 'null link (NIL)', def: 'A child pointer that points at nothing — where every failed search ends, and therefore exactly where every insert grafts.' },
     ],
   },
 
@@ -2037,42 +2037,42 @@ export const blocks53a: Block[] = [
     kind: 'callout',
     tone: 'definition',
     title: 'The BST contract — order as shape',
-    text: 'At every node: the whole left subtree below the key, the whole right subtree above it, the same law inside both, all the way down. That is all the contract says. It says not one word about height, balance or shape — and this silence is the lesson’s whole plot. The same fifteen keys can keep the law as a perfect tree of height 3 or as a spine of height 14, and every verb the desk performs will pay the difference. The stack disciplined its operations to one address; the BST disciplines its data to one order. Both structures teach the same lesson from opposite ends: choose the promise carefully, because the machinery will keep exactly that promise and nothing more.',
+    text: 'A binary tree is said to be a binary search tree if, at every node, the whole left subtree falls below the node’s key, the whole right subtree rises above it, and the same law holds inside both, all the way down. That is all the contract says. In five-year-old words: everything smaller sits on the left, everything bigger sits on the right, and the same rule is kept in every little tree below. Now notice what the contract does not say. It says not one word about height, balance or shape — and this silence is the lesson’s whole plot. The same fifteen keys can keep the law as a perfect tree of height 3 or as a spine of height 14, and every verb the desk performs will pay the difference. The stack disciplined its operations to one address; the BST disciplines its data to one order. Both structures teach the same lesson from opposite ends: choose the promise carefully, because the machinery will keep exactly that promise and nothing more.',
   },
 
   {
     kind: 'para',
-    text: 'Because the law is recursive, it must be checked along whole ancestor chains, not single edges. In the balanced tree this lesson builds, Indrayani’s 45905 is 46546’s left child, and the law binds her from three directions at once: 45905 < 46546, because she is his left child; 45905 > 45264, because she stands in the root’s right subtree; and 45905 < 47828, because she hangs below 47828’s left link. The local edge test alone is too weak, and it is worth seeing the failure plainly: hang Abhay’s 41207 as the left child of 46546 and every parent-child comparison on that new edge passes — 41207 < 46546 — yet the placement is an outlaw, because 41207 would now stand in the root’s right subtree while being smaller than the root’s 45264. The ancestor chain catches what the single edge forgives; that is what the word recursively buys, and why a BST’s law is a treaty over the whole tree rather than a habit of its edges.',
+    text: 'Because the law is recursive, it must be checked along whole ancestor chains, not single edges. In the balanced tree this lesson builds, Indrayani’s 45905 is 46546’s left child. The law binds her from three directions at once. 45905 < 46546, because she is his left child. 45905 > 45264, because she stands in the root’s right subtree. And 45905 < 47828, because she hangs below 47828’s left link. Can a small edge test do this job alone? No — and it is worth seeing the failure plainly. Hang Abhay’s 41207 as the left child of 46546. Every parent-child comparison on that new edge passes: 41207 < 46546. Yet the placement is an outlaw. Why? 41207 would now stand in the root’s right subtree while being smaller than the root’s 45264. The ancestor chain catches what the single edge forgives. That is what the word recursively buys — and why a BST’s law is a treaty over the whole tree rather than a habit of its edges.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 1. Read the law at three nodes',
     steps: [
-      'Take the root, Harsh’s 45264: the seven roster PNRs of the left subtree — Abhay’s 41207 among them — must all be smaller than 45264, and the seven of the right — Indrayani’s 45905 and Kiran’s 47187 among them — must all be larger. The root sits exactly at the roster’s middle: the eighth of the fifteen, the median.',
-      'So, check the node 42640, the root’s left child: its left side holds 41538 and everything below — all below 42640; its right side holds 43952 and everything below — all above 42640; and both sides must also stay below the root’s 45264, which the ancestor law demands of everything on the root’s left.',
-      'Now, check the node 46546, deep in the root’s right subtree: its left child is 45905 and its right child 47187, so 45905 < 46546 < 47187 — and the chain above adds two more bindings, 46546 > 45264 and 46546 < 47828.',
-      'Check the corner the chain forbids: 45905 must exceed the root 45264 (she is in the right subtree), stay below 46546 (she is a left child), and stay below 47828 (she hangs under its left link) — three comparisons on one small key, all true at once.',
-      'Hence the law is global: a BST is not a tree of local agreements but one tree-wide treaty — every key simultaneously above every key on its left chain and below every key on its right chain, all the way to the root.',
+      'Take the root, Harsh’s 45264. The left subtree holds the seven roster PNRs — Abhay’s 41207 among them — and every one must be smaller than 45264. The right side holds seven too — Indrayani’s 45905 and Kiran’s 47187 among them — and every one must be larger. So the root sits exactly at the roster’s middle: the eighth of the fifteen, the median.',
+      'So, check the node 42640, the root’s left child. Its left side holds 41538 and everything below — all below 42640. Its right side holds 43952 and everything below — all above 42640. And both sides must also stay below the root’s 45264 — the ancestor law demands that of everything on the root’s left.',
+      'Now, check the node 46546, deep in the root’s right subtree. Its left child is 45905 and its right child 47187, so 45905 < 46546 < 47187. The chain above adds two more bindings: 46546 > 45264 and 46546 < 47828.',
+      'Check the corner the chain forbids. 45905 must exceed the root 45264, because she is in the right subtree. She must stay below 46546, because she is a left child. And she must stay below 47828, because she hangs under its left link. Three comparisons on one small key, all true at once.',
+      'Hence the law is global: a BST is not a tree of local agreements but one tree-wide treaty — every key above every key on its left chain and below every key on its right chain, all the way to the root.',
     ],
     answer: 'The law holds at every node checked — 45264 the median root, 42640 with 41538 below and 43952 above, 46546 with 45905 and 47187 bracketing him — as one tree-wide order, not a set of edge agreements.',
   },
 
   {
     kind: 'para',
-    text: 'What does the desk get for its treaty? A search that throws away half the world at every step. To find Kiran’s 47187, stand at the root and compare: 47187 is larger than 45264 — too small, says the verdict — and with one comparison the entire left subtree, seven bookings, is out of the question; not deferred, discarded. Step right and repeat: at 47828 the verdict is too large, and that subtree goes; at 46546, too small again, and the left branch with it. Each probe on a balanced tree cuts the remaining candidates the way chapter 1’s binary search cut the sorted manifest: fifteen, then seven, then three, then one — and the one that remains is Kiran’s booking, found at the fourth probe. The verdict is the machine: the structure remembers, in its very shape, which half of the world every comparison has already ruled out, so the walk never has to look back.',
+    text: 'What does the desk get for its treaty? A search that throws away half the world at every step. Watch. To find Kiran’s 47187, stand at the root and compare. 47187 is larger than 45264 — too small, says the verdict — and with one comparison the entire left subtree, seven bookings, is out of the question. Not deferred. Discarded. Step right and repeat. At 47828 the verdict is too large, and that subtree goes. At 46546 it is too small again, and the left branch goes with it. Each probe on a balanced tree cuts the remaining candidates the way chapter 1’s binary search cut the sorted manifest: fifteen, then seven, then three, then one. The one that remains is Kiran’s booking, found at the fourth probe. Four probes, and seven bookings were never even glanced at. That is the whole trick. The verdict is the machine. The structure remembers, in its very shape, which half of the world every comparison has already ruled out — so the walk never has to look back.',
   },
 
   {
     kind: 'para',
-    text: 'Now the honesty that gives this lesson its plot: the order law promises order, and nothing else. It promises no height, no balance, no shape. The same fifteen PNRs can keep the treaty as the perfect tree of height 3 or as a chain of height 14, and every node in both shapes can be fully lawful — a fact lesson 5.2’s census already prepared us for, since the height of a binary tree with n nodes ranges from the logarithm’s floor to n − 1. What decides between the shapes is not the law but the arrival order of the inserts: the one thing the desk does not control. This lesson builds the same roster twice, with the same insert discipline, and watches the two builds part. In the first, the fifteen arrive sorted — which is exactly how a printed manifest reads. In the second, they arrive median-first — 45264 before 42640 before 47828, and so on — which is how a careful builder would seed the tree. The discipline is innocent in both builds; only the input differs; the price differs by eleven probes.',
+    text: 'Now for the honesty that gives this lesson its plot. The order law promises order, and nothing else. It promises no height. It promises no balance. It promises no shape. The same fifteen PNRs can keep the treaty as the perfect tree of height 3 or as a chain of height 14 — and every node in both shapes can be fully lawful. Lesson 5.2’s census already prepared us for this: the height of a binary tree with n nodes ranges from the logarithm’s floor to n − 1. So what decides between the shapes? Not the law. The arrival order of the inserts — the one thing the desk does not control. This lesson builds the same roster twice, with the same insert discipline, and watches the two builds part. In the first build the fifteen arrive sorted — exactly how a printed manifest reads. In the second they arrive median-first — 45264 before 42640 before 47828, and so on — which is how a careful builder would seed the tree. The discipline is innocent in both builds. Only the input differs. The price differs by eleven probes. Eleven probes: that gap is the lesson’s whole drama.',
   },
 
   { kind: 'heading', text: 'The degenerate witness — the naive build’s honest failure' },
 
   {
     kind: 'para',
-    text: 'Begin with the build nobody plans and everybody meets. The desk’s manifest prints the roster sorted — of course it does; sorted is how rosters print — and a clerk with a newly emptied tree enters the bookings in manifest order. The first PNR, Abhay’s 41207, meets an empty tree and becomes the root: an insert into nothing, zero probes. The second, 41538, is larger; it walks one probe at the root, hears the verdict too small, steps to the root’s right link, finds it null, and grafts there — 41207’s right child. The roster’s third number is larger still; it walks past the root, past 41538, and grafts at the chain’s tail. Every arriving key is the largest key the tree has ever seen, and a largest-so-far key never once steps left. The tree is not being careless; it is being perfectly obedient to a hostile caller.',
+    text: 'Begin with the build nobody plans and everybody meets. The desk’s manifest prints the roster sorted. Of course it does — sorted is how rosters print. A clerk with a newly emptied tree enters the bookings in manifest order. The first PNR, Abhay’s 41207, meets an empty tree and becomes the root. An insert into nothing: zero probes. The second, 41538, is larger. It walks one probe at the root, hears the verdict too small, steps to the root’s right link, finds it null, and grafts there — 41207’s right child. The roster’s third number is larger still. It walks past the root, past 41538, and grafts at the chain’s tail. Do you see the pattern forming? Every arriving key is the largest key the tree has ever seen. And a largest-so-far key never once steps left. The tree is not being careless. It is being perfectly obedient to a hostile caller. Nobody broke any rule. The rules themselves were not enough.',
   },
 
   {
@@ -2096,21 +2096,21 @@ export const blocks53a: Block[] = [
     steps: [
       {
         label: 'The base',
-        explanation: 'The first key, 41207, meets an empty tree and becomes the root — one node, two null links, height 0.',
+        explanation: 'The first key, 41207, meets an empty tree and becomes the root. One node, two null links, height 0.',
       },
       {
         label: 'The inductive step',
         formula: 'k_{\\text{new}} > k_{\\text{old}} \\text{ for every stored } k_{\\text{old}}',
-        explanation: 'Each arriving key exceeds every key already stored — that is what sorted arrival means. So every probe’s verdict is too small, every step goes right, and the walk cannot stop until it reaches the current tail’s null right link. The graft extends the tail by one right child.',
+        explanation: 'Each arriving key exceeds every key already stored — that is what sorted arrival means. So every probe’s verdict is too small, and every step goes right. The walk cannot stop until it reaches the current tail’s null right link. The graft extends the tail by one right child.',
       },
       {
         label: 'The shape',
-        explanation: 'After all fifteen inserts, every node except the last has exactly one child, and that child is a right child: the right spine. No node anywhere in the tree has a left child, so every left link in the tree is null.',
+        explanation: 'After all fifteen inserts, every node except the last has exactly one child, and that child is a right child: the right spine. No node anywhere in the tree has a left child. So every left link in the tree is null.',
       },
       {
         label: 'The census',
         formula: 'h = n - 1 = 15 - 1 = 14',
-        explanation: 'A chain of n nodes has height n − 1 — lesson 5.2’s skew witness, arrived at by honest means: for the roster’s fifteen keys, height 14.',
+        explanation: 'A chain of n nodes has height n − 1. That is lesson 5.2’s skew witness, arrived at by honest means. For the roster’s fifteen keys: height 14.',
       },
     ],
     result: 'Sorted arrival builds the right spine: fifteen nodes, every node one right child, height 14 — the binary tree’s worst case, wearing chapter 3’s linked list.',
@@ -2118,18 +2118,18 @@ export const blocks53a: Block[] = [
 
   {
     kind: 'para',
-    text: 'The census is merciless. The spine is a legal BST — the order law holds at every node, and its inorder walk returns the sorted roster, as the next section proves — and it is useless as a search structure, because its height is 14 and every verb this lesson prices pays the height. Searching Kiran’s 47187 down the spine costs eleven probes: the walk visits the roster in rank order — 41207, 41538, the third number, 42640, and so on — hearing too small at every node and turning right at every answer. Nothing is ever discarded, because the spine offers the same single subtree at every node: a null left side. The roster’s own last number would cost all fifteen probes, and the fourteenth would cost fourteen. The search that should halve merely scans, and the BST has degenerated into chapter 3’s linked list with one extra null pointer stored at every node.',
+    text: 'The census is merciless. The spine is a legal BST — the order law holds at every node, and its inorder walk returns the sorted roster, as the next section proves. And it is useless as a search structure. Why? Its height is 14, and every verb this lesson prices pays the height. Searching Kiran’s 47187 down the spine costs eleven probes. The walk visits the roster in rank order — 41207, 41538, the third number, 42640, and so on — hearing too small at every node and turning right at every answer. Nothing is ever discarded. The spine offers the same single subtree at every node: a null left side. The roster’s own last number would cost all fifteen probes. The fourteenth would cost fourteen. The search that should halve merely scans, and the BST has degenerated into chapter 3’s linked list with one extra null pointer stored at every node.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 2. Kiran’s walk down the spine',
     steps: [
-      'Take the spine as built: the root 41207 — the roster’s smallest PNR — and below it the right chain, one node per rank, the leaf at rank 15 standing fourteen levels down.',
-      'So, the search for Kiran 47187 begins at the root: probe 1 at 41207 — 47187 is larger — the verdict too small, go right.',
-      'Now, the walk reads the roster aloud: probe 2 at 41538, too small, right; probe 3 at the roster’s third number, too small, right; probe 4 at 42640, right; probe 5 at the roster’s fifth number, right; probe 6 at 43952, right; probe 7 at the roster’s seventh number, right; probe 8 at 45264 — Harsh’s key, still too small — right; probe 9 at 45905 — Indrayani’s key, too small — right; probe 10 at 46546, right.',
-      'Check the eleventh node: 47187 — Kiran’s own PNR. The comparison answers equal: found, at probe 11.',
-      'Hence the spine’s price: the search visited every roster PNR from the smallest up to Kiran’s — the first eleven keys in order — a linear scan of the manifest standing upright as a tree. The verdict never once said too large; there was never a left turn available to take.',
+      'Take the spine as built. The root is 41207, the roster’s smallest PNR. Below it runs the right chain, one node per rank, with the leaf at rank 15 standing fourteen levels down.',
+      'So, the search for Kiran 47187 begins at the root. Probe 1 at 41207: 47187 is larger, the verdict too small, go right.',
+      'Now, the walk reads the roster aloud. Probe 2 at 41538: too small, right. Probe 3 at the roster’s third number: too small, right. Probe 4 at 42640: right. Probe 5 at the roster’s fifth number: right. Probe 6 at 43952: right. Probe 7 at the roster’s seventh number: right. Probe 8 at 45264 — Harsh’s key, still too small — right. Probe 9 at 45905 — Indrayani’s key, too small — right. Probe 10 at 46546: right.',
+      'Check the eleventh node: 47187 — Kiran’s own PNR. The comparison answers equal. Found, at probe 11.',
+      'Hence the spine’s price. The search visited every roster PNR from the smallest up to Kiran’s — the first eleven keys in order. It was a linear scan of the manifest standing upright as a tree. The verdict never once said too large; there was never a left turn available to take.',
     ],
     answer: 'Found at the eleventh probe, after walking the roster’s first eleven keys in order — the linear scan of chapter 3 disguised as a tree search.',
   },
@@ -2138,17 +2138,17 @@ export const blocks53a: Block[] = [
     kind: 'callout',
     tone: 'warn',
     title: 'The naive build’s honest failure',
-    text: 'Sorted input does not break the BST — it embarrasses it. The insert discipline is faithful at every step; the tree that results is lawful at every node; and the structure is a linked list all the same, height n − 1, searches O(n), every walk reading the roster in order. This is the honest reading the examination register expects: the BST’s worst case is the sorted arrival, its shape the right spine, its search a linear scan. The cure is not a better insert walk — the walk is already minimal — but a tree that repairs its own balance, and that is lesson 5.4’s AVL discipline, which keeps this very roster at height 4 even when all fifteen arrive sorted.',
+    text: 'Sorted input does not break the BST — it embarrasses it. The insert discipline is faithful at every step. The tree that results is lawful at every node. And the structure is a linked list all the same: height n − 1, searches O(n), every walk reading the roster in order. This is the honest reading the examination register expects. The BST’s worst case is the sorted arrival. Its shape is the right spine. Its search is a linear scan. Say it plainly: the tree is fine, and the shape is the problem. What is the cure? Not a better insert walk — the walk is already minimal. The cure is a tree that repairs its own balance, and that is lesson 5.4’s AVL discipline, which keeps this very roster at height 4 even when all fifteen arrive sorted.',
   },
 
   {
     kind: 'para',
-    text: 'It is worth one slow paragraph on what the spine actually is, because the identification is exact and the register expects it. A node in the spine holds a key, a left link and a right link; at every node the left link is null and the right link continues the chain. Chapter 3’s singly linked rake held a record and one useful link; the spine holds a record, one useful link, and one dead null on the other side. The search down the spine is the list’s search; the graft at the spine’s tail is the list’s tail insert; the costs are the list’s costs. The lesson of the degenerate witness is that a BST is a linked list plus a promise — and the promise, the order law, is exactly the part the sorted arrival never exercises. Order the input, and no verdict ever gets to discard anything, because there is only ever one side to discard from.',
+    text: 'It is worth one slow paragraph on what the spine actually is, because the identification is exact and the register expects it. A node in the spine holds a key, a left link and a right link. At every node the left link is null and the right link continues the chain. Chapter 3’s singly linked rake held a record and one useful link. The spine holds a record, one useful link, and one dead null on the other side. That is the whole difference. The search down the spine is the list’s search. The graft at the spine’s tail is the list’s tail insert. The costs are the list’s costs. The lesson of the degenerate witness: a BST is a linked list plus a promise — and the promise, the order law, is exactly the part the sorted arrival never exercises. Order the input, and no verdict ever gets to discard anything. Why? Because there is only ever one side to discard from.',
   },
 
   {
     kind: 'para',
-    text: 'The build that puts the promise to work is the same discipline with a different arrival order. Insert the roster’s middle first — 45264, the eighth of the fifteen — then the middle of each half — 42640, then 47828 — then the middles of the quarters: 41538, 43952, 46546, 49110 — and onward through the remaining eight. The next section walks that build probe by probe and shows why it lands at the minimum height the key count permits; the figure below draws the two witnesses side by side so the failure and the cure can be taken in at one look — the same fifteen keys, the same insert discipline, two shapes fourteen and three levels tall, one search priced at eleven probes and at four.',
+    text: 'The build that puts the promise to work is the same discipline with a different arrival order. Insert the roster’s middle first — 45264, the eighth of the fifteen. Then the middle of each half — 42640, then 47828. Then the middles of the quarters: 41538, 43952, 46546, 49110. And onward through the remaining eight. The next section walks that build probe by probe and shows why it lands at the minimum height the key count permits. The figure below draws the two witnesses side by side, so the failure and the cure can be taken in at one look: the same fifteen keys, the same insert discipline, two shapes fourteen and three levels tall, one search priced at eleven probes and at four.',
   },
 
   {
@@ -2159,7 +2159,7 @@ export const blocks53a: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the two panels against each other, because they hold the same keys and obey the same law. Both trees contain exactly the roster’s fifteen PNRs — the labels are the same numbers in both drawings — and both pass the order law at every node; the difference is entirely in the height: fourteen levels against three. The right panel’s census is the one lesson 5.2 proved inevitable: fifteen nodes cannot fit in the first three levels, whose seven seats fall short at 1 + 2 + 4 = 7 < 14, so a third level is forced, and a tree that fills levels 0 through 3 exactly — 1 + 2 + 4 + 8 = 15 — is the perfect tree, the minimum height the key count permits. The median-first build is not luck; it is arithmetic, and the next section shows the arithmetic at work insert by insert, then walks the searches that make the whole enterprise worth building.',
+    text: 'Read the two panels against each other. They hold the same keys and obey the same law. Both trees contain exactly the roster’s fifteen PNRs — the labels are the same numbers in both drawings — and both pass the order law at every node. The difference is entirely in the height: fourteen levels against three. The right panel’s census is the one lesson 5.2 proved inevitable. Fifteen nodes cannot fit in the first three levels, whose seven seats fall short at 1 + 2 + 4 = 7 < 14, so a third level is forced. A tree that fills levels 0 through 3 exactly — 1 + 2 + 4 + 8 = 15 — is the perfect tree, the minimum height the key count permits. The median-first build is not luck. It is arithmetic. The next section shows the arithmetic at work insert by insert, then walks the searches that make the whole enterprise worth building.',
   },
 ]
 
@@ -2267,7 +2267,7 @@ export const blocks53b: Block[] = [
 
   {
     kind: 'para',
-    text: 'The median-first discipline is one sentence: whenever you control the order, insert the middle of what remains. The desk can do this with a printed manifest because the manifest is already sorted — the middle line is directly readable, and so is the middle of every half after that. Watch the first three inserts buy the tree’s whole upper frame. The roster’s middle, 45264, roots the tree. The left half’s middle, 42640, walks one probe — too small at the root, go left — and grafts as the root’s left child. The right half’s middle, 47828, walks one probe the other way — too small at the root, go right — and grafts as the root’s right child. Three inserts, three probes in total, and both level-1 slots are already filled by the middles of their sides.',
+    text: 'The median-first discipline is one sentence: whenever you control the order, insert the middle of what remains. The desk can do this with a printed manifest, because the manifest is already sorted. The middle line is directly readable — and so is the middle of every half after that. Now watch the first three inserts buy the tree’s whole upper frame. The roster’s middle, 45264, roots the tree. The left half’s middle, 42640, walks one probe — too small at the root, go left — and grafts as the root’s left child. The right half’s middle, 47828, walks one probe the other way — too small at the root, go right — and grafts as the root’s right child. Three inserts, three probes in total — and both level-1 slots are already filled by the middles of their sides. The frame fills before the crowd arrives. Neat, is it not?',
   },
 
   {
@@ -2287,23 +2287,23 @@ export const blocks53b: Block[] = [
 
   {
     kind: 'para',
-    text: 'After those seven inserts the tree is the perfect seven: one root, two children, four grandchildren, every level full, height 2. The remaining eight roster numbers — Abhay’s 41207, Indrayani’s 45905, Kiran’s 47187 and the five unpinned — each walk exactly three probes and graft into one of the eight open third-level slots: 41207 becomes 41538’s left child, 45905 becomes 46546’s left child, 47187 becomes 46546’s right child, and the five unpinned fill the rest. The finished census: levels holding 1, 2, 4 and 8 nodes — 1 + 2 + 4 + 8 = 15 — height 3, every leaf standing on the same level. The build ends exactly at the floor the key count permits, and the reason is visible in the trace: each insert lands in the middle of an open gap, so no gap ever grows lopsided.',
+    text: 'After those seven inserts the tree is the perfect seven: one root, two children, four grandchildren, every level full, height 2. The remaining eight roster numbers — Abhay’s 41207, Indrayani’s 45905, Kiran’s 47187 and the five unpinned — each walk exactly three probes. Each grafts into one of the eight open third-level slots. 41207 becomes 41538’s left child. 45905 becomes 46546’s left child. 47187 becomes 46546’s right child. The five unpinned fill the rest. And the finished census: levels holding 1, 2, 4 and 8 nodes — 1 + 2 + 4 + 8 = 15 — height 3, every leaf standing on the same level. The build ends exactly at the floor the key count permits. The reason is visible in the trace: each insert lands in the middle of an open gap, so no gap ever grows lopsided. Half by half, quarter by quarter — the tree fills the way water finds its level.',
   },
 
   {
     kind: 'para',
-    text: 'The level census from lesson 5.2 explains why median-first is the right order, and it is worth reading as a price list. Level i of a binary tree holds at most 2ⁱ nodes — 1, 2, 4, 8 — and fifteen keys need the first four levels exactly. The median-first order fills those levels in the order the tree offers them: the first insert takes level 0, the next two fill level 1, the next four fill level 2, the last eight fill level 3. Each insert’s walk ends at the topmost open slot on its side, so each insert walks exactly the level it lands on — zero probes for the root, one apiece for level 1, two apiece for level 2, three apiece for level 3. The whole build costs 0 + 2·1 + 4·2 + 8·3 = 34 probes, against the sorted build’s 0 + 1 + 2 + … + 14 = 105 — the same fifteen keys, the same discipline, a third of the work and a third of the height.',
+    text: 'The level census from lesson 5.2 explains why median-first is the right order. Read it as a price list. Level i of a binary tree holds at most 2ⁱ nodes — 1, 2, 4, 8 — and fifteen keys need the first four levels exactly. The median-first order fills those levels in the order the tree offers them. The first insert takes level 0. The next two fill level 1. The next four fill level 2. The last eight fill level 3. Each insert’s walk ends at the topmost open slot on its side, so each insert walks exactly the level it lands on — zero probes for the root, one apiece for level 1, two apiece for level 2, three apiece for level 3. Now add it up. The whole build costs 0 + 2·1 + 4·2 + 8·3 = 34 probes, against the sorted build’s 0 + 1 + 2 + … + 14 = 105. Thirty-four against one hundred and five — read that pair twice, because the whole lesson lives between those two numbers. The same fifteen keys. The same discipline. A third of the work and a third of the height.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 3. The median-first build, level by level',
     steps: [
-      'Take the roster printed sorted — the very manifest the naive clerk used — and read its middle line: 45264, the eighth of the fifteen. Insert: the root, at zero probes.',
-      'So, the middles of the halves: 42640 grafts left of the root after one probe, and 47828 grafts right after one probe — the level-1 frame is filled with two single-probe inserts.',
-      'Now, the middles of the quarters: 41538 and 43952 walk two probes each under 42640, and 46546 and 49110 walk two probes each under 47828 — level 2 is filled with four two-probe inserts, and the tree stands as the perfect seven of height 2.',
-      'Check the last eight: each walks three probes into the third level — 41207 to 41538’s left, 45905 to 46546’s left, 47187 to 46546’s right, and the five unpinned roster numbers to the remaining slots — so no insert in the entire build ever walks more than three probes.',
-      'Hence the finished census: fifteen nodes, height 3, every leaf at level 3 — the perfect tree, the minimum height lesson 5.2’s counting proved fifteen keys must occupy.',
+      'Take the roster printed sorted — the very manifest the naive clerk used — and read its middle line: 45264, the eighth of the fifteen. Insert: it becomes the root, at zero probes.',
+      'So, the middles of the halves: 42640 grafts left of the root after one probe, and 47828 grafts right after one probe. The level-1 frame is filled with two single-probe inserts.',
+      'Now, the middles of the quarters: 41538 and 43952 walk two probes each under 42640, and 46546 and 49110 walk two probes each under 47828. Level 2 is filled with four two-probe inserts, and the tree stands as the perfect seven of height 2.',
+      'Check the last eight: each walks three probes into the third level — 41207 to 41538’s left, 45905 to 46546’s left, 47187 to 46546’s right, and the five unpinned roster numbers to the remaining slots. No insert in the entire build ever walks more than three probes.',
+      'Hence the finished census: fifteen nodes, height 3, every leaf at level 3. That is the perfect tree — the minimum height lesson 5.2’s counting proved fifteen keys must occupy.',
     ],
     answer: 'The median-first build ends at the perfect tree — levels of 1, 2, 4 and 8 nodes, fifteen in all, height 3 — with every insert costing at most three probes.',
   },
@@ -2312,12 +2312,12 @@ export const blocks53b: Block[] = [
     kind: 'formula',
     name: 'The minimum-height law',
     latex: 'h \\ge \\lceil \\log_2(n + 1) \\rceil - 1',
-    note: 'A binary tree with n nodes cannot be shallower than this. For the roster’s n = 15 the law reads ⌈log₂ 16⌉ − 1 = 4 − 1 = 3: the median-first build ends exactly at the floor, while the sorted build’s spine stands at 14 — eleven levels above the minimum the same fifteen keys permit.',
+    note: 'A binary tree with n nodes cannot be shallower than this — it is the floor. For the roster’s n = 15 the law reads ⌈log₂ 16⌉ − 1 = 4 − 1 = 3. The median-first build ends exactly at the floor. The sorted build’s spine stands at 14 — eleven levels above the minimum the same fifteen keys permit. Same keys, same law, very different trees.',
   },
 
   {
     kind: 'para',
-    text: 'THE SEARCH PATH. Kiran’s booking, PNR 47187, is in the desk’s tree — the question every walk answers is where, and at what price. The search begins at the root, and each probe both narrows the world and names the next node. The walk that follows is the whole point of the structure — chapter 1’s probe walk, upright — so it deserves to be traced verdict by verdict, in a table the register would accept as a complete answer, and then drawn on the tree itself.',
+    text: 'THE SEARCH PATH. Kiran’s booking, PNR 47187, is in the desk’s tree. The question every walk answers is: where, and at what price? The search begins at the root. Each probe does two things at once — it narrows the world, and it names the next node. The walk that follows is the whole point of the structure: chapter 1’s probe walk, upright. So it deserves to be traced verdict by verdict — first in a table the register would accept as a complete answer, then drawn on the tree itself. Can you guess the price before the table answers? Count the levels, and you have it.',
   },
 
   {
@@ -2346,18 +2346,18 @@ export const blocks53b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the figure’s two walks together, because they share their first three probes — right at the root, left at 47828, arrival at 46546 — and then part company exactly where the keys part: Kiran’s 47187 is larger than 46546 and turns right into his own slot; the absent 46000 is smaller and turns left toward Indrayani. Both walks cost four probes. That equality is not a coincidence, and it is worth staring at: the found walk and the failed walk pay the same price, because the search pays for the levels it descends, not for its success. A search is a question with a route, and the route’s length is governed by the tree’s height — which is why the height, and not the key count, is the number this whole lesson keeps pricing.',
+    text: 'Read the figure’s two walks together. They share their first three probes — right at the root, left at 47828, arrival at 46546 — and then part company exactly where the keys part. Kiran’s 47187 is larger than 46546, so it turns right into his own slot. The absent 46000 is smaller, so it turns left toward Indrayani. Both walks cost four probes. That equality is not a coincidence — it is worth staring at. The found walk and the failed walk pay the same price, because the search pays for the levels it descends, not for its success. A search is a question with a route. The route’s length is governed by the tree’s height. That is why the height — and not the key count — is the number this whole lesson keeps pricing. Hold that line: it is the lesson’s one-sentence summary.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 4. The absent walk — PNR 46000',
     steps: [
-      'Take the PNR 46000 — a booking the roster does not hold; the desk’s ledger calls it a cancelled booking, and the question is what the tree says when it is asked for a key it does not store.',
-      'So, the walk starts identically to Kiran’s: probe 1 at the root 45264 — 46000 > 45264, too small, go right; probe 2 at 47828 — 46000 < 47828, too large, go left; both walks arrive together at 46546.',
+      'Take the PNR 46000 — a booking the roster does not hold. The desk’s ledger calls it a cancelled booking. The question is: what does the tree say when it is asked for a key it does not store?',
+      'So, the walk starts identically to Kiran’s. Probe 1 at the root 45264: 46000 > 45264, too small, go right. Probe 2 at 47828: 46000 < 47828, too large, go left. Both walks arrive together at 46546.',
       'Now, the parting: 46000 < 46546 — too large, the verdict says — so this walk turns left to 45905, where Kiran’s turned right. Probe 4 at Indrayani’s 45905: 46000 > 45905 — too small, go right.',
-      'Check the right link of 45905: it is null — the walk has run out of tree. Four probes, and the verdict is not found.',
-      'Hence the gap verdict, chapter 1’s name for the same report: the tree does not merely say no, it says where — 46000 belongs between 45905 and 46546, in the one gap the walk landed in. The failed search has, for free, computed the exact insertion point.',
+      'Check the right link of 45905: it is null. The walk has run out of tree. Four probes, and the verdict is not found.',
+      'Hence the gap verdict — chapter 1’s name for the same report. The tree does not merely say no. It says where: 46000 belongs between 45905 and 46546, in the one gap the walk landed in. The failed search has, for free, computed the exact insertion point.',
     ],
     answer: 'Not found in four probes, the walk ending at 45905’s null right link — the gap between Indrayani’s 45905 and 46546, which is exactly where an insert of 46000 would graft.',
   },
@@ -2378,28 +2378,28 @@ export const blocks53b: Block[] = [
 
   {
     kind: 'para',
-    text: 'The census of the verbs can now be stated, and the statement is one line repeated: every verb costs the height. Search walks from the root to its answer — O(h). Insert, as the next section shows, walks a failed search and then adds one link write — O(h). Delete walks a search and then a successor hunt, both descents — O(h). The entire BST contract is priced by one number, and that number is the one thing the contract does not promise: the height belongs to the arrival order. The best case is the perfect tree, where the height sits at the logarithm’s floor and every verb costs O(log n); the worst case is the spine of height n − 1, where every verb costs O(n); and the two witnesses built the same fifteen keys into both. Between the poles, an arbitrary arrival order usually lands somewhere moderate — and lesson 5.4 will refuse to trust usually, which is the whole reason the AVL exists.',
+    text: 'The census of the verbs can now be stated, and the statement is one line repeated: every verb costs the height. One number prices all three verbs — hold that thought to the end of the lesson. Search walks from the root to its answer — O(h). Insert, as the next section shows, walks a failed search and then adds one link write — O(h). Delete walks a search and then a successor hunt, both descents — O(h). So the entire BST contract is priced by one number. And that number is the one thing the contract does not promise: the height belongs to the arrival order. The best case is the perfect tree. There the height sits at the logarithm’s floor, and every verb costs O(log n). The worst case is the spine of height n − 1. There every verb costs O(n). And the two witnesses built the same fifteen keys into both. Between the poles, an arbitrary arrival order usually lands somewhere moderate. Lesson 5.4 will refuse to trust usually — and that refusal is the whole reason the AVL exists.',
   },
 
   {
     kind: 'callout',
     tone: 'insight',
     title: 'Chapter 1, standing upright',
-    text: 'Set the two bodies of the same algorithm side by side and the correspondence is exact. The sorted array’s mid-element and the tree’s root play the same role: the one comparison whose verdict discards half the world. The array’s discarded half and the subtree never entered are the same discard. The array’s report that a missing key falls in the gap between cells j and j + 1, and the tree’s null link, are the same gap verdict. What changed is the machinery underneath: the array computes where to go next — the address arithmetic of chapter 2 — while the tree remembers where to go next, in a pointer. One algorithm, two bodies; and the tree’s body is the one that lets the desk add a booking without moving anybody else.',
+    text: 'Set the two bodies of the same algorithm side by side, and the correspondence is exact. The sorted array’s mid-element and the tree’s root play the same role: the one comparison whose verdict discards half the world. The array’s discarded half and the subtree never entered are the same discard. The array’s report that a missing key falls in the gap between cells j and j + 1, and the tree’s null link, are the same gap verdict. So what changed? Only the machinery underneath. The array computes where to go next — the address arithmetic of chapter 2. The tree remembers where to go next, in a pointer. One algorithm, two bodies. And the tree’s body is the one that lets the desk add a booking without moving anybody else.',
   },
 
   { kind: 'heading', text: 'The inorder law and the insert discipline' },
 
   {
     kind: 'para',
-    text: 'The order law has a second reading, and it is the reading the examinations love. Lesson 5.2 defined the inorder walk — left subtree, then the node, then the right subtree, recursively — and on a BST that walk performs the sort. The proof is the law itself, read once per node: everything the walk prints before a node comes from that node’s left subtree, and all of it is smaller; everything it prints after comes from the right subtree, and all of it is larger; so the printed sequence ascends through the node — and the same argument, unrolled recursively, is the whole induction, from the root down to the leaves.',
+    text: 'The order law has a second reading, and it is the reading the examinations love. Lesson 5.2 defined the inorder walk: left subtree, then the node, then the right subtree, recursively. On a BST, that walk performs the sort. The proof is the law itself, read once per node. Everything the walk prints before a node comes from that node’s left subtree, and all of it is smaller. Everything it prints after comes from the right subtree, and all of it is larger. So the printed sequence ascends through the node. And the same argument, unrolled recursively, is the whole induction — from the root down to the leaves.',
   },
 
   {
     kind: 'callout',
     tone: 'theorem',
     title: 'The inorder law',
-    text: 'A binary tree is a BST if and only if its inorder walk lists the keys in ascending order. The forward direction is the order law unrolled; the reverse is the working test — walk the tree inorder, and the first descent in the printed sequence convicts the tree of breaking the order law somewhere. Both witnesses of this lesson obey it: the spine’s inorder walks straight down the chain, since every left link in a spine is null, and the balanced tree’s inorder threads its shape — and both print the identical sorted fifteen.',
+    text: 'A binary tree is a BST if and only if its inorder walk lists the keys in ascending order. In five-year-old words: walk the tree the gentle way — everything on the left first, then the node, then everything on the right — and the numbers must come out small to big, every time. The forward direction is the order law unrolled; the reverse is the working test — walk the tree inorder, and the first descent in the printed sequence convicts the tree of breaking the order law somewhere. Both witnesses of this lesson obey it: the spine’s inorder walks straight down the chain, since every left link in a spine is null, and the balanced tree’s inorder threads its shape — and both print the identical sorted fifteen.',
   },
 
   {
@@ -2414,12 +2414,12 @@ export const blocks53b: Block[] = [
 
   {
     kind: 'para',
-    text: 'The reverse direction of the law is the examiner’s working tool, so it deserves its own sentence of method. Handed a drawn tree and asked whether it is a BST, do not test edges one by one — walk it. Print the inorder sequence in your head, left to right; if the sequence never descends, the tree is lawful, and the first descent names the outlaw node together with the ancestor it betrayed. The test costs one traversal, O(n), and it is complete where the edge test is not: the outlaw placement of 41207 under 46546 from earlier in this lesson passes every edge test on its own edge and is caught instantly by the inorder descent. The sorted-walk test, in other words, is the order law read as a single sentence instead of fifteen comparisons — which is exactly why the register likes it.',
+    text: 'The reverse direction of the law is the examiner’s working tool, so it deserves its own sentence of method. Handed a drawn tree and asked whether it is a BST — what do you do? Do not test edges one by one. Walk it. Print the inorder sequence in your head, left to right. If the sequence never descends, the tree is lawful. If it does descend, the first descent names the outlaw node together with the ancestor it betrayed. The test costs one traversal, O(n), and it is complete where the edge test is not. Remember the outlaw placement of 41207 under 46546 from earlier in this lesson? It passes every edge test on its own edge, and the inorder descent catches it instantly. The sorted-walk test is the order law read as a single sentence instead of fifteen comparisons. That is exactly why the register likes it. One gentle walk, and the whole question is answered.',
   },
 
   {
     kind: 'para',
-    text: 'The insert discipline is now almost a corollary, and it is the discipline both builds of this lesson have been obeying all along. A new booking walks the tree exactly as a search for its own PNR would — the same probes, the same verdicts, the same path down — and where the search ends at a null link, the insert writes one pointer: the fresh node becomes that null link’s child. The insert is a failed search plus a single link write. Nothing moves: no key shifts and no node is re-seated — compare chapter 2’s sorted array, where the same arrival rippled sixty-seven berths down the coach. The walk costs what a search costs, O(h), and the desk’s two verbs, find and add, turn out to be one verb walked twice — the next section watches the re-registered booking 46000 walk the very path Illustration 4 traced, and graft.',
+    text: 'The insert discipline is now almost a corollary. And it is the discipline both builds of this lesson have been obeying all along. A new booking walks the tree exactly as a search for its own PNR would — the same probes, the same verdicts, the same path down. And where the search ends at a null link, the insert writes one pointer: the fresh node becomes that null link’s child. The insert is a failed search plus a single link write. Nothing moves. No key shifts, and no node is re-seated. Compare chapter 2’s sorted array, where the same arrival rippled sixty-seven berths down the coach. The walk costs what a search costs, O(h), and the desk’s two verbs — find and add — turn out to be one verb walked twice. The next section watches the re-registered booking 46000 walk the very path Illustration 4 traced, and graft.',
   },
 ]
 
@@ -2668,7 +2668,7 @@ export const blocks53c: Block[] = [
 
   {
     kind: 'para',
-    text: 'The ledger’s morning note reads: the cancelled booking 46000 is re-registered — the passenger is back, and the desk’s tree has never heard of her. The insert discipline, promised a section ago, is one sentence long: a new key walks the tree exactly as a search for that same key would — the same probes, the same verdicts, the same lefts and rights — and where the search ended at a null link and reported a gap, the insert writes one pointer and grafts the fresh node there. The insert is a failed search plus one link write. No key shifts, no node is re-seated, nothing moves: the arrival that rippled sixty-seven berths down chapter 2’s coach costs the pointer tree one walk and one write.',
+    text: 'The ledger’s morning note reads: the cancelled booking 46000 is re-registered. The passenger is back — and the desk’s tree has never heard of her. The insert discipline, promised a section ago, is one sentence long. A new key walks the tree exactly as a search for that same key would — the same probes, the same verdicts, the same lefts and rights. And where the search ended at a null link and reported a gap, the insert writes one pointer and grafts the fresh node there. The insert is a failed search plus one link write. No key shifts. No node is re-seated. Nothing moves. The arrival that rippled sixty-seven berths down chapter 2’s coach costs the pointer tree one walk and one write. One walk, one write — that is the whole verb.',
   },
 
   {
@@ -2708,42 +2708,42 @@ export const blocks53c: Block[] = [
     title: 'Illustration 5. The re-registered booking grafts',
     steps: [
       'Take the tree as the median-first build left it — fifteen bookings, height 3, every leaf at level 3 — and the ledger’s note that the cancelled booking 46000 is re-registered.',
-      'So, the walk: probe 1 at the root 45264 — 46000 is larger, the verdict too small, go right; probe 2 at 47828 — too large, go left; probe 3 at 46546 — too large, go left; probe 4 at Indrayani’s 45905 — too small, go right. Four probes, and the walk stands at the null link it has walked itself to.',
-      'Now, the graft: one pointer written into 45905’s null right link, and 46000 stands at level 4 — the tree’s sixteenth booking, a leaf by construction, both links null.',
-      'Check the census after: sixteen bookings, and the height has risen from 3 to 4 — necessarily, because levels 0 through 3 hold 1 + 2 + 4 + 8 = 15 seats, one short of sixteen. The floor itself moved, and the graft lands exactly on the new floor, ⌈log₂ 17⌉ − 1 = 4, with the root-to-46000 path the tree’s only level-4 path.',
-      'Hence the insert’s whole bill: four probes, one write, O(h) — and no other booking moved, against the sixty-seven-berth ripple the same arrival cost the sorted array.',
+      'So, the walk: probe 1 at the root 45264 — 46000 is larger, the verdict too small, go right. Probe 2 at 47828 — too large, go left. Probe 3 at 46546 — too large, go left. Probe 4 at Indrayani’s 45905 — too small, go right. Four probes, and the walk stands at the null link it has walked itself to.',
+      'Now, the graft: one pointer written into 45905’s null right link, and 46000 stands at level 4 — the tree’s sixteenth booking. A leaf by construction, both links null.',
+      'Check the census after: sixteen bookings, and the height has risen from 3 to 4. Necessarily — because levels 0 through 3 hold 1 + 2 + 4 + 8 = 15 seats, one short of sixteen. The floor itself moved. And the graft lands exactly on the new floor, ⌈log₂ 17⌉ − 1 = 4, with the root-to-46000 path the tree’s only level-4 path.',
+      'Hence the insert’s whole bill: four probes, one write, O(h). And no other booking moved — against the sixty-seven-berth ripple the same arrival cost the sorted array.',
     ],
     answer: '46000 grafts as 45905’s right child at level 4 after a four-probe walk — sixteen bookings, height 4, the census’s own floor for sixteen keys; the insert is the failed search plus one pointer write.',
   },
 
   {
     kind: 'para',
-    text: 'The same insert prices differently on the two witnesses, and the difference is this lesson’s whole arithmetic. On the balanced tree the re-registration cost four probes. On the spine it would cost ten: the walk reads the roster in rank order — 41207, 41538, the third, 42640, the fifth, 43952, the seventh, 45264, 45905 — hearing too small nine times, and at the tenth probe, 46546, the first too large of its life turns it left, where the sorted build has never once turned, and it grafts as 46546’s left child — the first left link the spine ever grew. Same key, same discipline, two trees: the verb pays the height, and the height belongs to the arrival order.',
+    text: 'The same insert prices differently on the two witnesses, and the difference is this lesson’s whole arithmetic. On the balanced tree the re-registration cost four probes. On the spine it would cost ten. The walk reads the roster in rank order — 41207, 41538, the third, 42640, the fifth, 43952, the seventh, 45264, 45905 — hearing too small nine times. At the tenth probe, 46546, the first too large of its life turns it left — where the sorted build has never once turned — and it grafts as 46546’s left child: the first left link the spine ever grew. Same key. Same discipline. Two trees. The verb pays the height, and the height belongs to the arrival order.',
   },
 
   {
     kind: 'formula',
     name: 'The verbs’ price',
     latex: '\\text{search} = \\text{insert} = \\text{delete} = O(h)',
-    note: 'Every desk verb is a root-to-answer walk: the search descends to its verdict, the insert descends to its null link, the delete descends to its node and then hunts the successor. On the median-first fifteen, h = 3 and the worst walk pays four probes; on the spine, h = 14, Kiran’s search pays eleven, and the roster’s last number would pay all fifteen — O(n), the list’s bill.',
+    note: 'Every desk verb is a root-to-answer walk. The search descends to its verdict. The insert descends to its null link. The delete descends to its node and then hunts the successor. On the median-first fifteen, h = 3 and the worst walk pays four probes. On the spine, h = 14: Kiran’s search pays eleven, and the roster’s last number would pay all fifteen — O(n), the list’s bill.',
   },
 
   { kind: 'heading', text: 'The definition itself — both walks print one roster' },
 
   {
     kind: 'para',
-    text: 'Did the graft keep the treaty? The order law must still hold at every node, and checking it node by node would be tedious — but the inorder law turns the check into a reading. Walk the tree inorder — left subtree, node, right subtree, recursively — and the walk performs the sort: every key printed before a node comes from that node’s left subtree and is smaller; every key printed after comes from the right subtree and is larger. So the desk’s sixteenth booking must appear in the printed walk exactly where it belongs in the roster’s order — between 45905 and 46546 — or the tree was never lawful to begin with.',
+    text: 'Did the graft keep the treaty? The order law must still hold at every node, and checking it node by node would be tedious. But the inorder law turns the check into a reading. Walk the tree inorder — left subtree, node, right subtree, recursively — and the walk performs the sort. Every key printed before a node comes from that node’s left subtree and is smaller. Every key printed after comes from the right subtree and is larger. So the desk’s sixteenth booking must appear in the printed walk exactly where it belongs in the roster’s order — between 45905 and 46546 — or the tree was never lawful to begin with.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 6. The inorder of both witnesses — one roster',
     steps: [
-      'Take the median-first tree as the graft left it — sixteen bookings — and walk it inorder: descend left as far as the tree allows, print on the way back up, then walk right.',
-      'So, the left subtree prints first: 41207 · 41538 · the third · 42640 · the fifth · 43952 · the seventh — seven keys ascending, the roster’s smaller half; then the root 45264 prints eighth, the roster’s median, exactly where the median-first build seated him.',
-      'Now, the right subtree: 45905 · 46000 · 46546 · 47187 · 47828 · the thirteenth · 49110 · the fifteenth — eight keys ascending, and the re-registered 46000 slots precisely between Indrayani’s 45905 and 46546, in the very gap Illustration 4 named.',
-      'Check the spine’s walk: every left link in the spine is null, so the recursion’s left call returns at once at every node — the walk simply descends the chain, printing 41207 first and the roster’s largest last, the roster in rank order.',
-      'Hence both witnesses print the identical sorted roster — the spine as built and the balanced tree as built, fifteen keys apiece, the same sequence character for character — and the grafted tree prints the same sequence with one key added in its sorted place. The law is kept, and the keeping was free.',
+      'Take the median-first tree as the graft left it — sixteen bookings — and walk it inorder. The rule: descend left as far as the tree allows, print on the way back up, then walk right.',
+      'So, the left subtree prints first: 41207 · 41538 · the third · 42640 · the fifth · 43952 · the seventh — seven keys ascending, the roster’s smaller half. Then the root 45264 prints eighth — the roster’s median, exactly where the median-first build seated him.',
+      'Now, the right subtree: 45905 · 46000 · 46546 · 47187 · 47828 · the thirteenth · 49110 · the fifteenth — eight keys ascending. And the re-registered 46000 slots precisely between Indrayani’s 45905 and 46546, in the very gap Illustration 4 named.',
+      'Check the spine’s walk: every left link in the spine is null, so the recursion’s left call returns at once at every node. The walk simply descends the chain, printing 41207 first and the roster’s largest last — the roster in rank order.',
+      'Hence both witnesses print the identical sorted roster — the spine as built and the balanced tree as built, fifteen keys apiece, the same sequence character for character. And the grafted tree prints the same sequence with one key added in its sorted place. The law is kept, and the keeping was free.',
     ],
     answer: 'Both trees’ inorder walks return the identical sorted fifteen — the spine descending its chain, the balanced tree threading its shape; after the graft, the same walk prints the sorted sixteen, with 46000 in her slot between 45905 and 46546.',
   },
@@ -2756,14 +2756,14 @@ export const blocks53c: Block[] = [
 
   {
     kind: 'para',
-    text: 'This is why the register treats the inorder law as the definition itself. The order law at every node and the ascending inorder are not two facts but one fact read two ways, so “is this tree a BST?” and “does its inorder ascend?” are the same question — and the second is the one a hand can check in a single pass. Both witnesses of this lesson pass it: the spine, shameful in height, is fully lawful in order; the balanced tree passes with the same printed sequence. And the delete, which must remove a key without breaking the treaty, will be judged by this same reading — the inorder after a delete must be the sorted roster with exactly the deleted key struck out, and nothing else changed.',
+    text: 'This is why the register treats the inorder law as the definition itself. The order law at every node and the ascending inorder are not two facts. They are one fact read two ways. So “is this tree a BST?” and “does its inorder ascend?” are the same question — and the second is the one a hand can check in a single pass. Both witnesses of this lesson pass it. The spine, shameful in height, is fully lawful in order. The balanced tree passes with the same printed sequence. And the delete, which must remove a key without breaking the treaty, will be judged by this same reading: the inorder after a delete must be the sorted roster with exactly the deleted key struck out, and nothing else changed.',
   },
 
   { kind: 'heading', text: 'The delete census — three cases, one invariant' },
 
   {
     kind: 'para',
-    text: 'The desk’s third verb is the hard one, because an insert only ever adds a leaf, while a delete can be asked to remove any node whatever — a leaf, a branch, the root itself. The hole must close without breaking the treaty, and the treaty’s reading is fixed in advance: the inorder walk after the delete must be the sorted roster minus the deleted key, every other booking in its place. What the repair looks like depends on the deleted node’s shape, and the census of shapes is short — a node has a left link and a right link, and each is either a child or null: three cases, counted by the children present.',
+    text: 'The desk’s third verb is the hard one. An insert only ever adds a leaf. A delete can be asked to remove any node whatever — a leaf, a branch, the root itself. The hole must close without breaking the treaty. And the treaty’s reading is fixed in advance: the inorder walk after the delete must be the sorted roster minus the deleted key, every other booking in its place. What the repair looks like depends on the deleted node’s shape. The census of shapes is short: a node has a left link and a right link, and each is either a child or null. Three cases, counted by the children present. Count them with me: no children, one child, two children — the list below walks all three.',
   },
 
   {
@@ -2826,14 +2826,14 @@ export const blocks53c: Block[] = [
 
   {
     kind: 'para',
-    text: 'Why the successor, and why from the right subtree? Because the seat has two constituencies and only one key satisfies both. The stand-in must be larger than every key of the left subtree — so it must come from the right side — and smaller than every other key of the right subtree — so it must be the right side’s leftmost. The inorder successor is the unique key meeting both demands at once. The mirror image works equally: the left subtree’s rightmost, the inorder predecessor, and the register accepts either — an examination answer naming the predecessor with a correct hunt is as right as this book’s pinned successor.',
+    text: 'Why the successor, and why from the right subtree? Because the seat has two constituencies, and only one key satisfies both. The stand-in must be larger than every key of the left subtree — so it must come from the right side. And it must be smaller than every other key of the right subtree — so it must be the right side’s leftmost. The inorder successor is the unique key meeting both demands at once. Two promises, one key — and the hunt finds her in a few short hops. The mirror image works equally: the left subtree’s rightmost, the inorder predecessor. The register accepts either — an examination answer naming the predecessor with a correct hunt is as right as this book’s pinned successor.',
   },
 
   { kind: 'heading', text: 'The delete witness — the root cancels' },
 
   {
     kind: 'para',
-    text: 'The ledger’s afternoon note: Harsh’s booking 45264 cancels — and Harsh’s node is the root of the desk’s tree, both subtrees present, the hard case in its hardest seat. The delete begins where the search ends, and the search ends at once: one probe, and the walk is standing on the target. The census reads two children, so the successor hunt opens — the delete’s second walk, named hop by hop in the table below, with the verdict at each hop.',
+    text: 'The ledger’s afternoon note: Harsh’s booking 45264 cancels. And Harsh’s node is the root of the desk’s tree — both subtrees present, the hard case in its hardest seat. The delete begins where the search ends, and the search ends at once: one probe, and the walk is standing on the target. The census reads two children, so the successor hunt opens. It is the delete’s second walk, named hop by hop in the table below, with the verdict at each hop. Only three hops long — but every hop matters.',
   },
 
   {
@@ -2853,30 +2853,30 @@ export const blocks53c: Block[] = [
     kind: 'example',
     title: 'Illustration 7. The root cancels — the successor takes the seat',
     steps: [
-      'Take the desk’s tree after the re-registration — sixteen bookings, 45264 at the root — and the cancellation: Harsh’s node holds the left subtree’s seven bookings below its left link and the right subtree’s eight below its right, so the census opens case 3.',
-      'So, the hunt: right from the root to 47828 — hop 1, because the successor must come from the right side; left to 46546 — hop 2, his left link is occupied; left again to 45905 — hop 3, and her left link is null: Indrayani’s node is the right subtree’s leftmost, the inorder successor.',
-      'Now, the swap: 45905’s record takes the root seat — lawful by construction, since she is larger than every key of the left subtree and smaller than every other key of the right.',
-      'Check her old node: it holds exactly one child, 46000 on the right — case 2 — so the splice lifts the child: 46546’s left link re-aims from 45905 to 46000, and the delete ends inside the easy cases, exactly as the census promised.',
-      'Hence the after-tree: fifteen bookings, Indrayani’s 45905 at the root over 42640’s seven and 47828’s eight; the level census full again — 1 + 2 + 4 + 8 = 15, every leaf at level 3 — and the height settled back to 3. The desk’s day ends where its arithmetic began.',
+      'Take the desk’s tree after the re-registration — sixteen bookings, 45264 at the root — and the cancellation. Harsh’s node holds the left subtree’s seven bookings below its left link and the right subtree’s eight below its right. So the census opens case 3.',
+      'So, the hunt: right from the root to 47828 — hop 1, because the successor must come from the right side. Left to 46546 — hop 2, his left link is occupied. Left again to 45905 — hop 3, and her left link is null. Indrayani’s node is the right subtree’s leftmost, the inorder successor.',
+      'Now, the swap: 45905’s record takes the root seat. Lawful by construction — she is larger than every key of the left subtree and smaller than every other key of the right.',
+      'Check her old node: it holds exactly one child, 46000 on the right — case 2. So the splice lifts the child: 46546’s left link re-aims from 45905 to 46000, and the delete ends inside the easy cases, exactly as the census promised.',
+      'Hence the after-tree: fifteen bookings, Indrayani’s 45905 at the root over 42640’s seven and 47828’s eight. The level census full again — 1 + 2 + 4 + 8 = 15, every leaf at level 3 — and the height settled back to 3. The desk’s day ends where its arithmetic began.',
     ],
     answer: 'The hunt walks 47828, then 46546, then 45905 — the leftmost; she takes the root seat, and her old node splices 46000 up: fifteen bookings at height 3, the inorder reading the sorted roster with 45264 struck out.',
   },
 
   {
     kind: 'para',
-    text: 'The invariant reading settles the day. Walk the after-tree inorder: the left subtree prints its seven as before; the new root 45905 prints eighth — she is, after the swap, the median of what remains; and the right subtree prints 46000 · 46546 · 47187 · 47828 · the thirteenth · 49110 · the fifteenth, ascending. The whole reads the sorted roster with Harsh’s number struck out — one key removed, every other booking in its place, and the re-registered 46000 still between the root and 46546, still ascending. The delete cost one probe, three hunt hops, one swap and one splice — and the treaty never noticed the day happened.',
+    text: 'The invariant reading settles the day. Walk the after-tree inorder. The left subtree prints its seven as before. The new root 45905 prints eighth — she is, after the swap, the median of what remains. And the right subtree prints 46000 · 46546 · 47187 · 47828 · the thirteenth · 49110 · the fifteenth, ascending. The whole reads the sorted roster with Harsh’s number struck out. One key removed, every other booking in its place, and the re-registered 46000 still between the root and 46546, still ascending. The delete cost one probe, three hunt hops, one swap and one splice — and the treaty never noticed the day happened. That is the mark of a good repair: the ledger stays clean, and the law stays whole.',
   },
 
   {
     kind: 'callout',
     tone: 'exam',
     title: 'THE GATE S4 LENS — the standing families',
-    text: 'This lesson’s register families are three. The traces: given a drawn BST and a key, produce the search, insert or delete walk hop by hop with the verdict at each hop — Kiran’s four probes, 46000’s four, the hunt’s three — or read a finished walk back into the tree that produced it. The cases: name the delete case from the node’s shape, give the repair, and know that the two-child case always ends inside the other two. The degenerate honesty: sorted arrival builds the spine of height n − 1, and every verb pays O(n) — the register’s own trap asks hopefully whether the BST’s worst case is logarithmic; it is not, and the fifteen-key spine standing at 14 against the floor of 3 is the witness to cite. The inorder test — walk the tree and read for the first descent — completes the set.',
+    text: 'This lesson’s register families are three. The traces: given a drawn BST and a key, produce the search, insert or delete walk hop by hop, with the verdict at each hop — Kiran’s four probes, 46000’s four, the hunt’s three — or read a finished walk back into the tree that produced it. The cases: name the delete case from the node’s shape, give the repair, and know that the two-child case always ends inside the other two. The degenerate honesty: sorted arrival builds the spine of height n − 1, and every verb pays O(n). The register’s own trap asks hopefully whether the BST’s worst case is logarithmic. It is not — and the fifteen-key spine standing at 14 against the floor of 3 is the witness to cite. The inorder test — walk the tree and read for the first descent — completes the set.',
   },
 
   {
     kind: 'para',
-    text: 'And so the desk’s day closes with the confession this lesson was always building toward. The tree that served it so well — four probes for Kiran, one walk and one write for the re-registration, a lawful delete for the cancellation — stands at height 3 because the build was median-first, and the median-first ritual is a luxury the desk will not always have: it needed the whole roster printed sorted before the first graft, and the sixteenth booking walked in unannounced. The BST keeps whatever shape the arrival order builds — lawful at every node, priced by whatever height results, spine or perfection. What the desk needs is a tree that repairs its own balance at every operation, and that is lesson 5.4’s AVL: a law checked on every path after every graft, which holds the sorted fifteen at height 4 and keeps every verb inside the logarithmic band. The balance problem has been stated honestly; the next lesson solves it.',
+    text: 'And so the desk’s day closes with the confession this lesson was always building toward. The tree that served it so well — four probes for Kiran, one walk and one write for the re-registration, a lawful delete for the cancellation — stands at height 3 because the build was median-first. And the median-first ritual is a luxury the desk will not always have. It needed the whole roster printed sorted before the first graft. The sixteenth booking walked in unannounced. Real desks do not get to choose their arrival order. The BST keeps whatever shape the arrival order builds — lawful at every node, priced by whatever height results, spine or perfection. What the desk needs is a tree that repairs its own balance at every operation. That is lesson 5.4’s AVL: a law checked on every path after every graft, which holds the sorted fifteen at height 4 and keeps every verb inside the logarithmic band. The balance problem has been stated honestly. The next lesson solves it.',
   },
 
   {
@@ -2884,7 +2884,7 @@ export const blocks53c: Block[] = [
     title: 'Check yourself',
     items: [
       {
-        q: 'The desk’s tree stands as the median-first build left it — fifteen bookings, height 3 — and the cancelled booking 46000 re-registers. Where does the insert graft, and what does the walk cost?',
+        q: 'The desk’s tree stands as the median-first build left it — fifteen bookings, height 3. The cancelled booking 46000 re-registers. Where does the insert graft, and what does the walk cost?',
         options: [
           'At 46546’s null left link, after two probes — the walk stops at its first left turn.',
           'At 45905’s null right link, after four probes — too small at 45264, too large at 47828, too large at 46546, too small at 45905 — and one pointer write seats the sixteenth booking.',
@@ -2894,7 +2894,7 @@ export const blocks53c: Block[] = [
         ],
         answer: 1,
         explain:
-          'The insert is a failed search for its own key: the walk runs 45264 (too small, go right), 47828 (too large, go left), 46546 (too large, go left), 45905 (too small, go right), and 45905’s null right link is the graft point — four probes, one write, O(h) — option 1. Option 0 stops the walk early at the wrong node: 46546’s left link is not null, it holds 45905, and no walk may stop at an occupied link. Option 2 charges the degenerate tree’s price: eleven probes is Kiran’s walk down the spine of height 14, while the median-first tree is height 3 and no walk on it can exceed four probes. Option 3 misplaces the graft twice over: the root’s right link is occupied by 47828, and 46000 is not the roster’s largest — the maximum sits on 49110’s side. Option 4 imports chapter 2’s ripple — the sixty-seven-berth shift of the sorted array — which the pointer tree exists to abolish: nothing moves but the one written link.',
+          'The insert is a failed search for its own key. The walk runs 45264 (too small, go right), 47828 (too large, go left), 46546 (too large, go left), 45905 (too small, go right), and 45905’s null right link is the graft point — four probes, one write, O(h) — option 1. Option 0 stops the walk early at the wrong node: 46546’s left link is not null, it holds 45905, and no walk may stop at an occupied link. Option 2 charges the degenerate tree’s price: eleven probes is Kiran’s walk down the spine of height 14, while the median-first tree is height 3 and no walk on it can exceed four probes. Option 3 misplaces the graft twice over: the root’s right link is occupied by 47828, and 46000 is not the roster’s largest — the maximum sits on 49110’s side. Option 4 imports chapter 2’s ripple — the sixty-seven-berth shift of the sorted array — which the pointer tree exists to abolish. In a pointer tree, nothing moves but the one written link.',
       },
       {
         q: 'Harsh’s booking 45264 — the root, with both subtrees present — cancels. Which stand-in takes the root seat, and why that one?',
@@ -2907,7 +2907,7 @@ export const blocks53c: Block[] = [
         ],
         answer: 2,
         explain:
-          'The stand-in must satisfy both constituencies at once: larger than the whole left subtree, so it must come from the right side, and smaller than every other key of the right subtree, so it must be the right side’s leftmost — the inorder successor, 45905, the unique key that fits, and the one whose own node is at worst a one-child splice afterwards — option 2. Options 0 and 1 both promote a child that already rules its own subtree and leave the sibling subtree homeless — re-hanging a whole subtree under a promoted child is the re-shape the successor rule exists to avoid, and neither is the census’s repair. Option 3 invents a rebuild: the delete is local — one swap plus one splice — and no median is recomputed; the median-first ritual belongs to the build, never the delete. Option 4 is unlawful in general: any right-subtree leaf except the leftmost exceeds some key it would then sit above — the roster’s largest leaf would rule 47828’s whole family from the root seat.',
+          'The stand-in must satisfy both constituencies at once. It must be larger than the whole left subtree, so it must come from the right side. And it must be smaller than every other key of the right subtree, so it must be the right side’s leftmost — the inorder successor, 45905, the unique key that fits, and the one whose own node is at worst a one-child splice afterwards — option 2. Options 0 and 1 both promote a child that already rules its own subtree and leave the sibling subtree homeless. Re-hanging a whole subtree under a promoted child is the re-shape the successor rule exists to avoid, and neither is the census’s repair. Option 3 invents a rebuild: the delete is local — one swap plus one splice — and no median is recomputed; the median-first ritual belongs to the build, never the delete. Option 4 is unlawful in general: any right-subtree leaf except the leftmost exceeds some key it would then sit above — the roster’s largest leaf would rule 47828’s whole family from the root seat.',
       },
       {
         q: 'The desk’s fifteen PNRs arrive in manifest order — sorted. What does the insert discipline build, and what does searching Kiran 47187 pay?',
@@ -2920,7 +2920,7 @@ export const blocks53c: Block[] = [
         ],
         answer: 0,
         explain:
-          'Sorted arrival makes every arriving key the largest so far, so every verdict is too small and every graft extends the chain’s tail: the right spine, fifteen nodes, height n − 1 = 14, and Kiran — the roster’s eleventh key — is found at the eleventh probe after walking the first ten in order — option 0. Option 1 is the off-by-one: a chain of n nodes has height n − 1, not n; fifteen keys give fourteen edges. Option 2 credits a repair the BST does not perform: the insert discipline inherits shape, never re-balances it — only a median-first arrival order or lesson 5.4’s AVL law repairs balance. Option 3 confuses the floor with a guarantee: ⌈log₂ 16⌉ − 1 = 3 is the minimum fifteen keys permit, and height 4 is what the AVL build delivers on the sorted fifteen — the naive build stands at 14. Option 4 libels the spine: every node is lawful and the inorder still prints the sorted roster — sorted arrival embarrasses the BST, it does not break it.',
+          'Sorted arrival makes every arriving key the largest so far. So every verdict is too small, and every graft extends the chain’s tail: the right spine, fifteen nodes, height n − 1 = 14. And Kiran — the roster’s eleventh key — is found at the eleventh probe after walking the first ten in order — option 0. Option 1 is the off-by-one: a chain of n nodes has height n − 1, not n; fifteen keys give fourteen edges. Option 2 credits a repair the BST does not perform: the insert discipline inherits shape, never re-balances it — only a median-first arrival order or lesson 5.4’s AVL law repairs balance. Option 3 confuses the floor with a guarantee: ⌈log₂ 16⌉ − 1 = 3 is the minimum fifteen keys permit, and height 4 is what the AVL build delivers on the sorted fifteen — the naive build stands at 14. Option 4 libels the spine: every node is lawful and the inorder still prints the sorted roster — sorted arrival embarrasses the BST, it does not break it.',
       },
       {
         q: 'The register hands you a drawn binary tree and asks whether it is a BST. The working test is:',
@@ -2933,7 +2933,7 @@ export const blocks53c: Block[] = [
         ],
         answer: 2,
         explain:
-          'The inorder law is the definition itself: a binary tree is a BST if and only if its inorder walk ascends, so one O(n) traversal decides the question, and the first descent in the printed sequence names the outlaw — option 2. Option 0 is the edge test, which the ancestor chain defeats: 41207 re-hung as 46546’s left child passes his own edge — 41207 < 46546 — while breaking the treaty, sitting smaller than the root’s 45264 inside the root’s right subtree. Option 1 is doubly wrong: a lawful BST need not root at any roster’s median, and a root-only check says nothing about the nodes below. Option 3 tests hierarchy, not order — preorder proves parents precede children, which every binary tree’s preorder does, lawful or not. Option 4 confuses the order law with a shape law: the BST contract says nothing about height, and the spine of height 14 on fifteen keys is a fully legal BST.',
+          'The inorder law is the definition itself: a binary tree is a BST if and only if its inorder walk ascends. So one O(n) traversal decides the question, and the first descent in the printed sequence names the outlaw — option 2. Option 0 is the edge test, which the ancestor chain defeats: 41207 re-hung as 46546’s left child passes his own edge — 41207 < 46546 — while breaking the treaty, sitting smaller than the root’s 45264 inside the root’s right subtree. Option 1 is doubly wrong: a lawful BST need not root at any roster’s median, and a root-only check says nothing about the nodes below. Option 3 tests hierarchy, not order — preorder proves parents precede children, which every binary tree’s preorder does, lawful or not. Option 4 confuses the order law with a shape law: the BST contract says nothing about height, and the spine of height 14 on fifteen keys is a fully legal BST.',
       },
       {
         q: 'After the re-registered 46000’s graft, Harsh 45264 cancels — the root, two children. Trace the delete: what does the desk end with?',
@@ -2946,7 +2946,7 @@ export const blocks53c: Block[] = [
         ],
         answer: 3,
         explain:
-          'The search finds the root in one probe; the hunt steps right to 47828, left to 46546, left to 45905, whose left link is null — the right subtree’s leftmost, the inorder successor; her record takes the root seat, and her old node, holding only 46000, splices the child up — leaving fifteen bookings, the height settled back to 3 with the level census full again, and the inorder reading the sorted roster with 45264 struck out — option 3. Option 0 leaves a hole the census never permits: the successor fills the seat at once. Option 1 misapplies the splice — that is the one-child repair, and the root has two children; re-hanging the left family under 47828 is exactly the re-shape the successor rule avoids. Option 2 names the wrong successor: 46546 has a left child, 45905, so he is not the leftmost — the hunt must continue to the null left link. Option 4 invents a rebuild: the delete is local — one swap plus one splice — and the median-first ritual is a build-time luxury the delete neither needs nor has.',
+          'The search finds the root in one probe. The hunt steps right to 47828, left to 46546, left to 45905, whose left link is null — the right subtree’s leftmost, the inorder successor. Her record takes the root seat, and her old node, holding only 46000, splices the child up. The desk is left with fifteen bookings, the height settled back to 3 with the level census full again, and the inorder reading the sorted roster with 45264 struck out — option 3. Option 0 leaves a hole the census never permits: the successor fills the seat at once. Option 1 misapplies the splice — that is the one-child repair, and the root has two children; re-hanging the left family under 47828 is exactly the re-shape the successor rule avoids. Option 2 names the wrong successor: 46546 has a left child, 45905, so he is not the leftmost — the hunt must continue to the null left link. Option 4 invents a rebuild: the delete is local — one swap plus one splice — and the median-first ritual is a build-time luxury the delete neither needs nor has.',
       },
     ],
   },
@@ -2959,11 +2959,11 @@ export const blocks53c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'The re-registered booking, walked and priced. The desk’s tree stands as the median-first build left it — fifteen bookings, height 3 — and the cancelled booking 46000 re-registers. Give the walk verdict by verdict, name the graft point, and give the after-census: bookings, height, and why the height moved.',
+            q: 'The re-registered booking, walked and priced. The desk’s tree stands as the median-first build left it — fifteen bookings, height 3 — and the cancelled booking 46000 re-registers. Give the walk verdict by verdict. Name the graft point. And give the after-census: bookings, height, and why the height moved.',
             solution: [
               'Take the walk from the root: probe 1 at 45264 — 46000 > 45264, too small, go right; probe 2 at 47828 — too large, go left; probe 3 at 46546 — too large, go left; probe 4 at 45905 — too small, go right.',
               'So, the walk ends at 45905’s null right link — the very gap Illustration 4’s absent walk reported — and the graft writes one pointer: 46000 becomes 45905’s right child, a leaf by construction.',
-              'Now, the census after: sixteen bookings, and the height has moved from 3 to 4 — necessarily, because levels 0 through 3 hold 1 + 2 + 4 + 8 = 15 seats, one short of sixteen.',
+              'Now, the census after: sixteen bookings, and the height has moved from 3 to 4. Necessarily — because levels 0 through 3 hold 1 + 2 + 4 + 8 = 15 seats, one short of sixteen.',
               'Check the floor the new count permits: ⌈log₂ 17⌉ − 1 = 5 − 1 = 4, so the graft lands the tree exactly on the floor, with the root-to-46000 path its only level-4 path.',
               'Hence the insert’s bill: four probes, one write, O(h) — and no other booking moved.',
             ],
@@ -2971,7 +2971,7 @@ export const blocks53c: Block[] = [
               'The walk: 45264 too small → right, 47828 too large → left, 46546 too large → left, 45905 too small → right; the graft at 45905’s null right link — sixteen bookings at height 4, the census’s floor for sixteen keys.',
           },
           {
-            q: 'The working test convicts an outlaw. Take the median-first tree, remove 41207 from 41538’s left link, and re-hang him as 46546’s left child instead. Show that the edge test passes on the new edge, and convict the tree with the inorder walk.',
+            q: 'The working test convicts an outlaw. Take the median-first tree, remove 41207 from 41538’s left link, and re-hang him as 46546’s left child instead. Show that the edge test passes on the new edge. Then convict the tree with the inorder walk.',
             solution: [
               'Take the new edge alone: 41207 < 46546, so the parent-child comparison passes — the edge test has nothing to complain of on this edge.',
               'So, ask the ancestor question the edge test never asks: 41207 now stands in the root’s right subtree while being smaller than the root’s 45264 — the tree-wide treaty is broken, and no single edge shows it.',
@@ -2988,10 +2988,10 @@ export const blocks53c: Block[] = [
         level: 'L2',
         questions: [
           {
-            q: 'The three cases on the desk’s own bookings. After 46000’s graft, three cancellations are considered one at a time, each from the same tree: (a) Kiran 47187; (b) Indrayani 45905; (c) Harsh 45264. Name each node’s case, give the repair and its writes, and give the inorder after each.',
+            q: 'The three cases on the desk’s own bookings. After 46000’s graft, three cancellations are considered one at a time, each from the same tree: (a) Kiran 47187; (b) Indrayani 45905; (c) Harsh 45264. Name each node’s case. Give the repair and its writes. And give the inorder after each.',
             solution: [
               'Take (a): Kiran’s node stands at level 3 with both links null — the leaf; the repair is the detach: 46546’s right link becomes null, one pointer write, and the inorder loses 47187 alone.',
-              'So, (b): Indrayani’s node holds exactly one child — 46000 on the right, null on the left; the repair is the splice: 46546’s left link re-aims from 45905 to 46000, the child taking the node’s seat, one link re-aimed, and the inorder loses 45905 alone — 46000 already prints after her.',
+              'So, (b): Indrayani’s node holds exactly one child — 46000 on the right, null on the left. The repair is the splice: 46546’s left link re-aims from 45905 to 46000, the child taking the node’s seat. One link re-aimed, and the inorder loses 45905 alone — 46000 already prints after her.',
               'Now, (c): the root holds both subtrees — the successor swap: the hunt walks right to 47828, left to 46546, left to 45905, the right subtree’s leftmost; her record takes the seat, and her old node — exactly case (b)’s shape — splices 46000 up.',
               'Check the writes: (a) one pointer, (b) one link re-aimed, (c) one record swap plus one splice — and the hard case borrows the easy ones, because the successor has no left child by construction.',
               'Hence the three inorders: (a) the sorted sixteen minus 47187; (b) the sorted sixteen minus 45905, with 46000 keeping the gap; (c) the sorted roster with 45264 struck out — every walk ascending, the treaty unbroken in all three.',
@@ -3007,9 +3007,9 @@ export const blocks53c: Block[] = [
             ],
           },
           {
-            q: 'Both witnesses, one walk. Walk the inorder of the two witnesses — the degenerate spine and the median-first tree, fifteen keys apiece — and show that both print the identical sorted roster; then say why the spine’s walk needs no left turns at all.',
+            q: 'Both witnesses, one walk. Walk the inorder of the two witnesses — the degenerate spine and the median-first tree, fifteen keys apiece — and show that both print the identical sorted roster. Then say why the spine’s walk needs no left turns at all.',
             solution: [
-              'Take the spine first: every left link is null, so at every node the walk’s left call returns at once, the visit prints the node, and the walk continues right — the chain read top to bottom: 41207, 41538, the third, 42640, and so on to the fifteenth.',
+              'Take the spine first: every left link is null, so at every node the walk’s left call returns at once, the visit prints the node, and the walk continues right. The chain is read top to bottom: 41207, 41538, the third, 42640, and so on to the fifteenth.',
               'So, the median-first tree: the walk opens at the leftmost leaf — 41207, rank 1 — climbs to 41538, threads the unpinned third, climbs to 42640, and so threads the whole shape, each node printed between its left subtree and its right.',
               'Now, read the two printed sequences side by side: both begin 41207 · 41538, both park 45264 in the eighth seat — the roster’s median — and both close on the roster’s largest; they are identical, character for character, all fifteen keys.',
               'Check the reason: the spine prints the keys in arrival order and the balanced tree prints them in tree order, but the order law forces both orders to be the same sorted order — the shape differs, the walk’s output cannot.',
@@ -3031,10 +3031,10 @@ export const blocks53c: Block[] = [
         level: 'L3',
         questions: [
           {
-            q: 'The honest price table, both witnesses. Price the desk’s three verbs — search, insert, delete — at their worst on the two witnesses: the median-first fifteen and the sorted-arrival spine. Give the worst-case probe counts and the O-classes, and explain in one line why the same discipline bills so differently.',
+            q: 'The honest price table, both witnesses. Price the desk’s three verbs — search, insert, delete — at their worst on the two witnesses: the median-first fifteen and the sorted-arrival spine. Give the worst-case probe counts and the O-classes. And explain in one line why the same discipline bills so differently.',
             solution: [
-              'Take the median-first fifteen first: height 3 with every leaf at level 3, so every search — found or absent — visits at most four nodes: the worst search costs four probes, and the worst insert walk the same four probes plus one pointer write.',
-              'So, the spine: height 14, one node per level. The worst search — the roster’s last number — walks all fifteen nodes, and Kiran’s own search pays eleven; the worst insert, the next key larger than the roster’s own, walks all fifteen probes and grafts at the tail’s right link.',
+              'Take the median-first fifteen first: height 3 with every leaf at level 3, so every search — found or absent — visits at most four nodes. The worst search costs four probes, and the worst insert walk the same four probes plus one pointer write.',
+              'So, the spine: height 14, one node per level. The worst search — the roster’s last number — walks all fifteen nodes, and Kiran’s own search pays eleven. The worst insert, the next key larger than the roster’s own, walks all fifteen probes and grafts at the tail’s right link.',
               'Now, the deletes: on the balanced tree a delete costs its search — at most four probes — plus the hunt, itself at most three hops; on the spine, deleting the tail costs the full fifteen-probe walk and repairs nothing, since the tail is a leaf — the detach.',
               'Check the classes: four probes on fifteen keys is the halving census 15 → 7 → 3 → 1 — O(log n); fifteen probes on fifteen keys is chapter 3’s linear scan — O(n).',
               'Hence the honest table: one discipline, two bills — the verbs are priced by the height, the height is priced by the arrival order, and the contract is silent on the arrival order. That silence is lesson 5.4’s whole agenda.',
@@ -3046,9 +3046,9 @@ export const blocks53c: Block[] = [
             q: 'The desk’s day, end to end. The desk opens with the median-first fifteen — height 3 — and through the day: 46000 re-registers, then Harsh 45264 cancels. Price every walk of the day, give the closing census — bookings, root, height, level fill — and say in one sentence what the day proves about the BST contract.',
             solution: [
               'Take the opening census: fifteen bookings, height 3, the level census full — 1 + 2 + 4 + 8 = 15, every leaf at level 3.',
-              'So, the re-registration: 46000 walks four probes — too small at 45264, too large at 47828, too large at 46546, too small at 45905 — and grafts at her null right link, one write; the midday census: sixteen bookings, height 4, the floor the new count forces, since 15 < 16.',
+              'So, the re-registration: 46000 walks four probes — too small at 45264, too large at 47828, too large at 46546, too small at 45905 — and grafts at her null right link, one write. The midday census: sixteen bookings, height 4, the floor the new count forces, since 15 < 16.',
               'Now, the cancellation: the search finds the root in one probe; the hunt pays three hops — right to 47828, left to 46546, left to 45905; the swap seats Indrayani at the root; the splice lifts 46000 into her old seat.',
-              'Check the closing census: fifteen bookings, 45905 at the root, the level census full again, every leaf at level 3, the height settled back to 3 — the two verbs have cancelled each other’s count exactly, and the tree never left the floor the key count permits.',
+              'Check the closing census: fifteen bookings, 45905 at the root, the level census full again, every leaf at level 3, the height settled back to 3. The two verbs have cancelled each other’s count exactly, and the tree never left the floor the key count permits.',
               'Hence what the day proves: the BST contract prices every verb by the height and promises nothing about the height — the day went well because the build was median-first, and the contract would have said nothing at all had the day gone otherwise.',
             ],
             answer:
@@ -3172,33 +3172,33 @@ function ds54RotationWitnessSvg(): string {
 }
 
 export const blocks54a: Block[] = [
-  { kind: 'heading', text: 'The failure recited — the spine is a linked list' },
+  { kind: 'heading', text: 'The failure retold — the spine is a linked list' },
 
   {
     kind: 'para',
-    text: 'Lesson 5.3 closed on a confession, and this lesson exists because of it. The binary search tree promised chapter 1’s binary search standing upright as a structure — every comparison a hop down the tree, every search a root-to-leaf walk — but the promise carried a condition the structure itself never checked: the shape depends on the order in which the keys arrive. The Amba Valley roster proved it twice. Inserted in sorted order, the fifteen PNRs built a right spine of fifteen nodes — height 14, every node one right child — and Kiran 47187’s search paid 11 hops for a booking a balanced tree reaches in 4. Rebuilt median-first, the same fifteen keys stood at height 3 and the same search cost 4 hops. Same keys, same insertion discipline, same BST law — and two trees wildly different in height, because the arrival order decided, and the structure had no opinion of its own.',
+    text: 'Lesson 5.3 closed on a confession — and this lesson exists because of it. The binary search tree had made a big promise. It promised chapter 1’s binary search standing upright as a structure: every comparison a hop down the tree, every search a root-to-leaf walk. But the promise carried a hidden condition, and the structure itself never checked it. The shape depends on the order in which the keys arrive. The Amba Valley roster proved it twice. Watch. Inserted in sorted order, the fifteen PNRs built a right spine of fifteen nodes — height 14, every node one right child — and Kiran 47187’s search paid 11 hops for a booking a balanced tree reaches in 4. Rebuilt median-first, the same fifteen keys stood at height 3, and the same search cost 4 hops. Same keys. Same insertion discipline. Same BST law. Yet two trees wildly different in height. Why? Because the arrival order decided, and the structure had no opinion of its own.',
   },
 
   {
     kind: 'para',
-    text: 'Name the problem precisely, because the whole lesson is its answer. Every binary search tree operation — search, insert, delete — walks a single root-to-node path, so every operation’s worst case is the tree’s height h: the costs are $O(h)$, and the height is the whole story. A chain of n nodes, each node one child, has height n − 1 — lesson 5.2’s skew witness, the linked list wearing a tree’s clothes. The other end is pinned just as firmly: a binary tree with n nodes has height at least $\\lceil \\log_2(n + 1) \\rceil - 1$, which reads 3 at n = 15, because the perfect tree of height 3 holds exactly 15 nodes. The gap between 3 and 14 — eleven levels of pure waste — is the balance problem: the arrival order decides which tree you get, and the structure cannot complain.',
+    text: 'Name the problem precisely, because the whole lesson is its answer. Try one sentence first. Every binary search tree operation — search, insert, delete — walks a single root-to-node path. So every operation’s worst case is the tree’s height h: the costs are $O(h)$, and the height is the whole story. Now the two ends. At the bad end sits a chain of n nodes, each node one child, with height n − 1 — lesson 5.2’s skew witness, the linked list wearing a tree’s clothes. The other end is pinned just as firmly: a binary tree with n nodes has height at least $\\lceil \\log_2(n + 1) \\rceil - 1$, which reads 3 at n = 15, because the perfect tree of height 3 holds exactly 15 nodes. So the gap between 3 and 14 is eleven levels of pure waste — and that gap is the balance problem. The arrival order decides which tree you get, and the structure cannot complain.',
   },
 
   {
     kind: 'para',
-    text: 'The fix this lesson installs is not another build ritual but a law the structure keeps on itself. The median-first rebuild was honest engineering, but it needs the whole sorted roster in hand before the first graft, and a reservation register never has that: bookings arrive one at a time, in whatever order the valley’s passengers choose to book. What the register needs is a tree that repairs its own shape using only local information — the heights of the two subtrees at each node — and the oldest such design is the AVL tree, the first self-balancing search tree: after every operation, every node must satisfy one small inequality on its two subtree heights, and a violation is repaired immediately by a rotation, a local restructuring paid for in a handful of pointer writes. The law is small enough to check node by node and strong enough to pin the whole tree’s height near the logarithm — and the examination register lists it by name beside its younger cousin, the red-black tree, which this lesson crosses but does not duplicate.',
+    text: 'So what is the fix? Not another build ritual. This lesson installs a law the structure keeps on itself. The median-first rebuild was honest engineering, but it needs the whole sorted roster in hand before the first graft — and a reservation register never has that. Bookings arrive one at a time, in whatever order the valley’s passengers choose to book. What the register needs is a tree that repairs its own shape using only local information — the heights of the two subtrees at each node. The oldest such design is the **AVL tree**. It is the first **self-balancing tree**: a search tree that keeps its own shape law as operations arrive, with no rebuild pass. After every operation, every node must satisfy one small inequality on its two subtree heights. And a violation is repaired immediately — by a **rotation**, a local restructuring, like two passengers politely swapping seats, paid for in a handful of pointer writes. The law is small enough to check node by node, and strong enough to pin the whole tree’s height near the logarithm. The examination register lists it by name beside its younger cousin, the red-black tree, which this lesson crosses but does not duplicate.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'balance factor (BF)', def: 'At a node: height(left subtree) − height(right subtree), with an empty subtree’s height read as −1. The AVL legal band is −1, 0, +1; the BF is a difference of heights, never of node counts.' },
-      { term: 'AVL tree', def: 'A binary search tree that keeps the balance law at every node — |BF| ≤ 1 — after every operation, repairing violations with rotations as they arise; named for G. M. Adelson-Velskii and E. M. Landis, who reported it in 1962.' },
-      { term: 'height of a subtree', def: 'The number of edges on the longest downward path out of a node; a single node has height 0 and the empty tree −1 — lesson 5.2’s vocabulary, recited because the BF is made of heights.' },
-      { term: 'rotation', def: 'A local, order-preserving restructuring among three nodes — one promoted, one demoted — that re-aims parent-child links without moving any record; a constant census of pointer writes, $O(1)$.' },
-      { term: 'tipping node', def: 'After a graft, the node closest to the graft whose BF reaches ±2 — the first place the law breaks; the two steps down its taller side (node → child → grandchild) name the repair case.' },
-      { term: 'self-balancing tree', def: 'A search tree that enforces its own shape law as operations arrive — no rebuild pass, no foreknowledge of the arrival order; the AVL is the first and the strictest in the register.' },
-      { term: 'the AVL violation', def: 'Any node whose BF reaches +2 or −2; the tree is not an AVL tree until a rotation restores the band — two levels of height difference, and nothing milder, is a violation.' },
+      { term: 'balance factor (BF)', def: 'At a node: height(left subtree) − height(right subtree), with an empty subtree’s height read as −1. In five-year-old words: look down the left branch, look down the right branch, subtract. The AVL legal band is −1, 0, +1. The BF is a difference of heights, never of node counts.' },
+      { term: 'AVL tree', def: 'A binary search tree that keeps the balance law at every node — |BF| ≤ 1 — after every operation, repairing violations with rotations as they arise. It is named for G. M. Adelson-Velskii and E. M. Landis, who reported it in 1962.' },
+      { term: 'height of a subtree', def: 'The number of edges on the longest downward path out of a node. A single node has height 0 and the empty tree −1 — lesson 5.2’s vocabulary, recited here because the BF is made of heights.' },
+      { term: 'rotation', def: 'A local, order-preserving restructuring among three nodes — one promoted, one demoted — that re-aims parent-child links without moving any record. It costs a constant census of pointer writes, $O(1)$.' },
+      { term: 'tipping node', def: 'After a graft, the node closest to the graft whose BF reaches ±2 — the first place the law breaks. The two steps down its taller side (node → child → grandchild) name the repair case.' },
+      { term: 'self-balancing tree', def: 'A search tree that enforces its own shape law as operations arrive — no rebuild pass, no foreknowledge of the arrival order. The AVL is the first and the strictest in the register.' },
+      { term: 'the AVL violation', def: 'Any node whose BF reaches +2 or −2. The tree is not an AVL tree until a rotation restores the band — two levels of height difference, and nothing milder, is a violation.' },
     ],
   },
 
@@ -3206,12 +3206,12 @@ export const blocks54a: Block[] = [
     kind: 'callout',
     tone: 'definition',
     title: 'The AVL law — the balance factor band',
-    text: 'At every node of an AVL tree, BF = height(left) − height(right) must read −1, 0 or +1 — equivalently, the two subtrees’ heights never differ by more than one. The empty subtree reads −1 and a leaf reads 0, so a two-node chain is already legal: the root’s BF is −1 when the child sits at the right, +1 when it sits at the left. The band breaks the moment one side of some node stands two levels above the other. The law is deliberately local — a node checks it from three integers: the left’s height, the right’s height, its own. Its power is global: keeping the band everywhere forces the whole tree to stay close to logarithmic height, the bound this lesson names at its end.',
+    text: 'At every node of an AVL tree, BF = height(left) − height(right) must read −1, 0 or +1 — equivalently, the two subtrees’ heights never differ by more than one. In five-year-old words: stand on any node and look down its two branches. Count the steps each branch reaches down — that count is the **height of a subtree**. The two counts may be equal. One branch may reach one step deeper. Never two. That is the whole law. The empty subtree reads −1 and a leaf reads 0, so a two-node chain is already legal: the root’s BF is −1 when the child sits at the right, +1 when it sits at the left. The band breaks the moment one side of some node stands two levels above the other. And the law is deliberately local — a node checks it from three integers: the left’s height, the right’s height, its own. Its power is global: keeping the band everywhere forces the whole tree to stay close to logarithmic height — the bound this lesson names at its end.',
   },
 
   {
     kind: 'para',
-    text: 'Read the sign convention once, carefully, because every number in this lesson leans on it: the BF is left minus right, so a right-heavy node reads negative and a left-heavy node reads positive. The census of small shapes is then mechanical. A single leaf — say 46546 — has an empty left (height −1) and an empty right (−1), so its BF is (−1) − (−1) = 0. Graft one right child under 41207 and the root reads (−1) − 0 = −1: right-heavy by one level, still inside the band. The band is crossed only at three nodes in a chain: with 41207 above 43952 above 46546, all on right links, the root’s left is empty (−1) while its right subtree has height 1, so the root’s BF is (−1) − 1 = −2. Two levels of difference — that, and nothing milder, is the AVL violation (D01).',
+    text: 'Read the sign convention once, carefully — every number in this lesson leans on it. The **balance factor (BF)** is left minus right. So a right-heavy node reads negative, and a left-heavy node reads positive. With the sign in hand, the census of small shapes is mechanical. A single leaf — say 46546 — has an empty left (height −1) and an empty right (−1). Its BF is (−1) − (−1) = 0. Now graft one right child under 41207. The root reads (−1) − 0 = −1: right-heavy by one level, still inside the band. The band is crossed only at three nodes in a chain. Put 41207 above 43952 above 46546, all on right links. The root’s left is empty (−1), while its right subtree has height 1 — so the root’s BF is (−1) − 1 = −2. Two levels of difference — that, and nothing milder, is the **AVL violation** (D01).',
   },
 
   {
@@ -3229,25 +3229,25 @@ export const blocks54a: Block[] = [
     kind: 'callout',
     tone: 'warn',
     title: 'Two classic balance-factor misreads',
-    text: 'First, the sign: BF is height(left) − height(right), so a spine growing to the right reads −2, not +2 — flip the subtraction and every case name in the register comes out inverted. Second, the units: the BF is a difference of heights, never of node counts. A node whose left subtree is a perfect seven-node tree of height 2 and whose right is a three-node chain of height 2 has BF 0 — balanced, by the law — even though its two sides carry four different numbers of nodes. The law does not care how many nodes each side holds; it cares only how deep they stand. Both misreads are standing examination traps, and both are cheap to dodge: write the two heights, subtract left minus right, read the band.',
+    text: 'Two traps, and the examination room loves them both. First, the sign. BF is height(left) − height(right), so a spine growing to the right reads −2, not +2. Flip the subtraction, and every case name in the register comes out inverted. Second, the units. The BF is a difference of heights, never of node counts. Picture a node whose left subtree is a perfect seven-node tree of height 2, and whose right is a three-node chain of height 2. Its BF is 0 — balanced, by the law — even though its two sides carry four different numbers of nodes. The law does not care how many nodes each side holds. It cares only how deep they stand. Both misreads are standing examination traps, and both are cheap to dodge: write the two heights, subtract left minus right, read the band.',
   },
 
   {
     kind: 'para',
-    text: 'Now watch the law trip and the repair fire, on the smallest tree that can show both. Three bookings reach the register in sorted order — PNR 41207, then PNR 43952, then PNR 46546 — the same poison that built lesson 5.3’s fifteen-node spine, in a three-key dose. The build is walked graft by graft below, the BF read at every node after every step; when the violation arrives, the repair is read as a census of pointer writes — chapter 3’s linked-list craft, promoted one level up to heal a tree (D02, D06).',
+    text: 'Now watch the law trip — and watch the repair fire. The stage is the smallest tree that can show both. Three bookings reach the register in sorted order: PNR 41207, then PNR 43952, then PNR 46546. It is the same poison that built lesson 5.3’s fifteen-node spine, in a three-key dose. The build is walked graft by graft below, with the BF read at every node after every step. And when the violation arrives, the repair is read as a census of pointer writes — chapter 3’s linked-list craft, promoted one level up to heal a tree (D02, D06).',
   },
 
   { kind: 'heading', text: 'The rotation witness — one left turn' },
 
   {
     kind: 'example',
-    title: 'Illustration 1. Walk the three-key witness and its RR repair',
+    title: 'Illustration 1. Walk the three-key witness, then its RR repair',
     steps: [
-      'Take the first graft: 41207 lands on the empty register as the root — a single node of height 0, BF 0, the law holding with room to spare.',
-      'So, the second booking: 43952 rides the search discipline of lesson 5.3 — 43952 is larger than 41207, so the walk turns right, finds the null right link, and grafts there. The root’s left is empty (−1) and its right is a leaf (0): BF(41207) = −1, legal, and the tree’s height is 1.',
-      'Now, the third: 46546 walks 41207 (too small — turn right), then 43952 (too small — turn right again), and grafts at the null right link of 43952. Reading the balance factors bottom-up: BF(46546) = 0; BF(43952) = (−1) − 0 = −1; BF(41207) = (−1) − 1 = −2 — the law is broken at the root, the tipping node, and the tree is a right spine of height 2.',
-      'Check the case from the two steps of imbalance: from the tipping node 41207, the taller side turns RIGHT to the child 43952, and from 43952 the taller side turns RIGHT again to the grandchild 46546 — Right-Right, the RR case (D03).',
-      'Hence the repair: one left rotation at 41207 — 43952 rises to the root, 41207 drops to its left, 46546 stays on the right. The after-tree stands at height 1 with every BF reading 0, and the inorder walk 41207 · 43952 · 46546 is exactly what it was: the rotation re-shaped the tree and re-ordered nothing (lesson 5.3’s inorder law).',
+      'Take the first graft. 41207 lands on the empty register as the root — a single node of height 0, BF 0, the law holding with room to spare.',
+      'So, the second booking. 43952 rides the search discipline of lesson 5.3 — 43952 is larger than 41207, so the walk turns right, finds the null right link, and grafts there. Now read the root: its left is empty (−1) and its right is a leaf (0). BF(41207) = −1, legal, and the tree’s height is 1.',
+      'Now, the third. 46546 walks 41207 (too small — turn right), then 43952 (too small — turn right again), and grafts at the null right link of 43952. Reading the balance factors bottom-up: BF(46546) = 0; BF(43952) = (−1) − 0 = −1; BF(41207) = (−1) − 1 = −2. The law is broken at the root — the **tipping node**, the first place the law breaks — and the tree is a right spine of height 2.',
+      'Check the case from the two steps of imbalance. From the tipping node 41207, the taller side turns RIGHT to the child 43952. From 43952, the taller side turns RIGHT again to the grandchild 46546. Right, then Right: Right-Right, the RR case (D03).',
+      'Hence the repair: one left rotation at 41207. 43952 rises to the root, 41207 drops to its left, and 46546 stays on the right. The after-tree stands at height 1 with every BF reading 0 — and the inorder walk 41207 · 43952 · 46546 is exactly what it was. The rotation re-shaped the tree and re-ordered nothing (lesson 5.3’s inorder law).',
     ],
     answer: 'The three sorted keys build the right spine — height 2, the root’s BF −2, the RR case; one left rotation at 41207 promotes 43952 to the root, and the tree ends at height 1 with every BF 0.',
   },
@@ -3260,24 +3260,24 @@ export const blocks54a: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the drawing in the order the machine lives it. On the left, the before-state: the three bookings have built the right spine, every node one right child, and the root’s badge reads BF −2 in warning red — the law’s refusal, the AVL violation. The middle arrow is the entire repair: a left rotation at 41207, the RR case’s answer. On the right, the after-state: 43952 stands at the root with 41207 at its left and 46546 at its right — height 1, every badge reading BF 0, the law holding everywhere. And the strip below the drawing is the census the next paragraph prices: what the machine actually wrote to make the right-hand tree out of the left-hand one.',
+    text: 'Read the drawing in the order the machine lives it. On the left is the before-state: the three bookings have built the right spine, every node one right child, and the root’s badge reads BF −2 in warning red — the law’s refusal, the AVL violation. The middle arrow is the entire repair: a left rotation at 41207, the RR case’s answer. On the right is the after-state: 43952 stands at the root, with 41207 at its left and 46546 at its right — height 1, every badge reading BF 0, the law holding everywhere. And the strip below the drawing? That is the census the next paragraph prices: what the machine actually wrote to make the right-hand tree out of the left-hand one.',
   },
 
   {
     kind: 'para',
-    text: 'Why is the rotation allowed to do this? Because it is a re-shape, never a re-sort. The BST law of lesson 5.3 — left subtree below the node, right subtree above, recursively — is a claim about key order, and key order is exactly what the rotation preserves: in the after-tree, 43952’s left subtree holds exactly the keys below 43952 and its right subtree exactly the keys above it. The inorder walk proves it in one line — 41207 · 43952 · 46546 before, 41207 · 43952 · 46546 after, the identical sorted sequence (C03’s law). A rotation may promote a node, demote another and re-aim links; it may never move a key across another. That is what makes it safe to fire without asking the rest of the tree.',
+    text: 'Why is the rotation allowed to do this? Because it is a re-shape, never a re-sort. Recall the BST law of lesson 5.3: left subtree below the node, right subtree above, recursively. That law is a claim about key order — and key order is exactly what the rotation preserves. In the after-tree, 43952’s left subtree holds exactly the keys below 43952, and its right subtree exactly the keys above it. The inorder walk proves it in one line: 41207 · 43952 · 46546 before, 41207 · 43952 · 46546 after — the identical sorted sequence (C03’s law). So a rotation may promote a node, demote another, and re-aim links. It may never move a key across another. That is what makes it safe to fire without asking the rest of the tree.',
   },
 
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The rotation is chapter 3’s craft at a node',
-    text: 'Count what the machine wrote, because the count is the whole cost. The register’s head link re-aimed from 41207 to 43952 — one head change. The child 43952’s left link, which was null, now points at 41207 — one re-direction. The old root 41207’s right link, which pointed at 43952, now releases it to the null — the second re-direction. Three pointer writes in total, zero data moves: no booking record was copied, shifted or re-inserted, where chapter 2’s contiguous slab had to ripple a coach-full of records to seat one late booking mid-coach. This is the linked list’s two-write insert, grown one level up — the AVL tree is the linked structure healing itself locally, and that locality is why a rotation is $O(1)$ no matter how large the register has grown (D02, D06).',
+    text: 'Count what the machine wrote, because the count is the whole cost. Write one: the register’s head link re-aims from 41207 to 43952 — one head change. Write two: the child 43952’s left link, which was null, now points at 41207 — one re-direction. Write three: the old root 41207’s right link, which pointed at 43952, now releases it to the null — the second re-direction. Three pointer writes in total, zero data moves. No booking record was copied, shifted or re-inserted — where chapter 2’s contiguous slab had to ripple a coach-full of records to seat one late booking mid-coach. This is the linked list’s two-write insert, grown one level up. The AVL tree is the linked structure healing itself locally, and that locality is why a rotation is $O(1)$ no matter how large the register has grown (D02, D06).',
   },
 
   {
     kind: 'para',
-    text: 'State the primitive in general, because the register will need it at nodes that are not the root. A left rotation at a node x with right child y promotes y, demotes x to y’s left, and re-homes y’s old left subtree — call it the middle keys, the block that sits between x and y in key order — as x’s new right child. The middle keys must travel with the demotion precisely because they lie between the two nodes: below y but above x, they stay legal at x’s right. In the witness the middle block was empty — 43952 had no left child — which is why the census read so clean: the second re-direction released 41207’s right link to the null. The right rotation is the exact mirror: y rises from the left, x drops to y’s right, and y’s old right subtree re-homes as x’s left.',
+    text: 'Now state the primitive in general, because the register will need it at nodes that are not the root. A left rotation at a node x with right child y promotes y, demotes x to y’s left, and re-homes y’s old left subtree — call it the middle keys, the block that sits between x and y in key order — as x’s new right child. Why must the middle keys travel with the demotion? Because they lie between the two nodes: below y but above x, they stay legal at x’s right. In the witness the middle block was empty — 43952 had no left child — which is why the census read so clean: the second re-direction released 41207’s right link to the null. And the right rotation is the exact mirror: y rises from the left, x drops to y’s right, and y’s old right subtree re-homes as x’s left.',
   },
 
   {
@@ -3308,7 +3308,7 @@ export const blocks54a: Block[] = [
 
   {
     kind: 'para',
-    text: 'One case is down, and it cost three pointer writes and nothing else. But the register’s bookings do not arrive sorted, or rather they arrive in every order the valley can produce, and sorted arrival is only one of the roads to imbalance — the straight right-hand road. A moment’s reflection shows there must be four: the taller path below the tipping node can turn left or right on its first step, and again on its second. The next section pins the four cases, reads each from its two steps, and repairs each with the one primitive just built — one turn for the straight roads, two for the zigzags.',
+    text: 'One case is down, and it cost three pointer writes and nothing else. But the register’s bookings do not arrive sorted — or rather, they arrive in every order the valley can produce. Sorted arrival is only one of the roads to imbalance: the straight right-hand road. A moment’s reflection shows there must be four. The taller path below the tipping node can turn left or right on its first step, and again on its second. The next section pins the four cases. It reads each from its two steps, and repairs each with the one primitive just built — one turn for the straight roads, two for the zigzags.',
   },
 ]
 
@@ -3396,16 +3396,16 @@ function ds54FourCasesSvg(): string {
 }
 
 export const blocks54b: Block[] = [
-  { kind: 'heading', text: 'The four cases — the imbalance read in two steps' },
+  { kind: 'heading', text: 'The four cases — read the imbalance in two steps' },
 
   {
     kind: 'para',
-    text: 'Imbalance does not always arrive sorted, and the AVL discipline answers with a case census that is read the same way every time. Find the tipping node — the node closest to the fresh graft whose BF has just reached ±2 — and walk down its taller side: the first step, node → child, gives the first letter; the second step, child → grandchild, gives the second. Left then Left spells LL; Right then Right spells RR; Left then Right spells LR; Right then Left spells RL. Four cases, two straight and two zigzag, and the whole identification is two steps of walking from one node — the register reads the road, not the keys (D03). The register’s examination family runs on exactly this census: the three keys 41207, 43952 and 46546, sent in the four tripping orders, are the witnesses drawn below.',
+    text: 'Imbalance does not always arrive sorted — and the AVL discipline answers with a case census that is read the same way every time. First find the tipping node: the node closest to the fresh graft whose BF has just reached ±2. Then walk down its taller side. The first step, node → child, gives the first letter. The second step, child → grandchild, gives the second. Left then Left spells LL. Right then Right spells RR. Left then Right spells LR. Right then Left spells RL. Four cases: two straight, two zigzag. And the whole identification is two steps of walking from one node — the register reads the road, not the keys (D03). The register’s examination family runs on exactly this census: the three keys 41207, 43952 and 46546, sent in the four tripping orders, are the witnesses drawn below.',
   },
 
   {
     kind: 'para',
-    text: 'The straight cases take one rotation. LL is repaired by a single right rotation at the tipping node; RR, the case this lesson has already witnessed at 41207, by a single left rotation — the promotion of the middle key. The zigzag cases take two, and the order is pinned: the child turns first, the node second. LR (left, then right) is repaired by a left rotation at the child, which straightens the zigzag into the LL shape, and then a right rotation at the node finishes; RL (right, then left) by a right rotation at the child, then a left rotation at the node. Both turns are the same primitive built in the last section — each one a three-write census of pointer re-directions — so even a double repair costs a constant handful: two turns, six pointer writes, $O(1)$ altogether (D06).',
+    text: 'The straight cases take one rotation. LL is repaired by a single right rotation at the tipping node. RR — the case this lesson has already witnessed at 41207 — takes a single left rotation: the promotion of the middle key. The zigzag cases take two, and the order is pinned: the child turns first, the node second. LR (left, then right) is repaired by a left rotation at the child, which straightens the zigzag into the LL shape; then a right rotation at the node finishes. RL (right, then left) is repaired by a right rotation at the child, then a left rotation at the node. Both turns are the same primitive built in the last section — each one a three-write census of pointer re-directions. So even a double repair costs a constant handful: two turns, six pointer writes, $O(1)$ altogether (D06).',
   },
 
   {
@@ -3416,25 +3416,25 @@ export const blocks54b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the four panels as one census and the punchline is the strip beneath them: all four repairs end at the same tree. Send the keys sorted — 41207, then 43952, then 46546 — and the RR repair promotes 43952. Send them in the LL order, or either zigzag order, and the matching repair still lands 43952 at the root with 41207 left and 46546 right — height 1, every BF 0. The case name tells you which road the imbalance took, never where the repair ends: the middle key of the three rises in every case, because that is where the key order wants it. Four roads, one destination — and that is the quiet promise of the whole AVL discipline: the repairs are order-preserving, so the destination is decided by the keys, and only the road is decided by the arrival order.',
+    text: 'Read the four panels as one census, and the punchline is the strip beneath them: all four repairs end at the same tree. Send the keys sorted — 41207, then 43952, then 46546 — and the RR repair promotes 43952. Send them in the LL order, or either zigzag order, and the matching repair still lands 43952 at the root, with 41207 left and 46546 right — height 1, every BF 0. So the case name tells you which road the imbalance took. It never tells you where the repair ends. The middle key of the three rises in every case, because that is where the key order wants it. Four roads, one destination. And that is the quiet promise of the whole AVL discipline: the repairs are order-preserving, so the destination is decided by the keys — and only the road is decided by the arrival order.',
   },
 
   {
     kind: 'example',
-    title: 'Illustration 2. Walk the LR zigzag and its two-turn repair',
+    title: 'Illustration 2. The LR zigzag, walked and repaired in two turns',
     steps: [
-      'Take the arrival order 46546, then 41207, then 43952. The first graft makes 46546 the root. The second booking is smaller, so it walks left and grafts as the left child: the root’s left is a leaf (height 0) and its right is empty (−1), so BF(46546) = +1 — legal, and the tree’s height is 1.',
-      'So, the third booking: 43952 walks 46546 (too large — turn left), then 41207 (too small — turn right), and grafts at the null right link of 41207. Reading bottom-up: BF(43952) = 0; BF(41207) = (−1) − 0 = −1; BF(46546) = height(left = 1) − height(right = −1) = +2 — the law is broken at the root.',
-      'Now, spell the case from the two steps: from the tipping node 46546, the taller side turns LEFT to the child 41207; from 41207 it turns RIGHT to the grandchild 43952 — Left-Right, the LR case (D03).',
-      'Check the repair, turn one: a left rotation at the child 41207 promotes 43952 — the subtree becomes 43952 standing above 41207, which is exactly the LL shape locally. Turn two: the right rotation at the node 46546 promotes 43952 to the root.',
-      'Hence the after-state: 43952 root, 41207 left, 46546 right — height 1, every BF 0 — the same tree the sorted witness ended at, reached by a two-turn road, and the inorder 41207 · 43952 · 46546 never changed.',
+      'Take the arrival order 46546, then 41207, then 43952. The first graft makes 46546 the root. The second booking is smaller, so it walks left and grafts as the left child. Now read the root: its left is a leaf (height 0) and its right is empty (−1). So BF(46546) = +1 — legal — and the tree’s height is 1.',
+      'So, the third booking. 43952 walks 46546 (too large — turn left), then 41207 (too small — turn right), and grafts at the null right link of 41207. Reading bottom-up: BF(43952) = 0; BF(41207) = (−1) − 0 = −1; BF(46546) = height(left = 1) − height(right = −1) = +2. The law is broken at the root.',
+      'Now, spell the case from the two steps. From the tipping node 46546, the taller side turns LEFT to the child 41207. From 41207, it turns RIGHT to the grandchild 43952. Left, then Right: Left-Right, the LR case (D03).',
+      'Check the repair, turn one. A left rotation at the child 41207 promotes 43952. The subtree becomes 43952 standing above 41207 — exactly the LL shape, locally. Turn two: the right rotation at the node 46546 promotes 43952 to the root.',
+      'Hence the after-state: 43952 root, 41207 left, 46546 right — height 1, every BF 0. It is the same tree the sorted witness ended at, reached by a two-turn road. And the inorder 41207 · 43952 · 46546 never changed.',
     ],
     answer: 'The LR order 46546 → 41207 → 43952 tips the root to BF +2; the repair is a left rotation at the child 41207, then a right rotation at 46546 — and the tree ends 43952 root, 41207 left, 46546 right, every BF 0.',
   },
 
   {
     kind: 'para',
-    text: 'Why must the child turn first? Because a single rotation at the node on a zigzag does not repair the imbalance — it relocates it. Rotate the LR tree right once at the root, skipping the child’s turn: 41207 lands at the root, 46546 becomes its right child, and the grandchild 43952 rides along as 46546’s left child. Now read the census: BF(46546) = 0 − (−1) = +1, but BF(41207) = (−1) − 1 = −2 — the violation has simply moved house, from the old root to the new one, and the tree is exactly as illegal as before. The child’s first turn exists to straighten the zigzag into a straight case; the node’s second turn then lands the promotion in the middle, where the key order wants it. One turn on a straight road, two on a zigzag, and no other roads exist — the census is complete.',
+    text: 'Why must the child turn first? Because a single rotation at the node on a zigzag does not repair the imbalance — it relocates it. Try it. Rotate the LR tree right once at the root, skipping the child’s turn. 41207 lands at the root, 46546 becomes its right child, and the grandchild 43952 rides along as 46546’s left child. Now read the census: BF(46546) = 0 − (−1) = +1, but BF(41207) = (−1) − 1 = −2. The violation has simply moved house — from the old root to the new one — and the tree is exactly as illegal as before. The child’s first turn exists to straighten the zigzag into a straight case. The node’s second turn then lands the promotion in the middle, where the key order wants it. One turn on a straight road, two on a zigzag — and no other roads exist. The census is complete.',
   },
 
   {
@@ -3453,7 +3453,7 @@ export const blocks54b: Block[] = [
     kind: 'callout',
     tone: 'warn',
     title: 'Reading the case — the two standing traps',
-    text: 'Trap one: reading the case from the arrival order instead of from the tree. The letters name the two turns of the taller path below the tipping node after the graft — 46546 then 41207 then 43952 is an LR case not because 43952 arrived third, but because from the tipping node 46546 the taller path turns left to 41207 and then right to 43952. Trap two: turning the node first on a zigzag. The double cases turn the child first, by design — the child’s turn straightens the zigzag; turning the node first merely relocates the violation to the new root. The register’s own drill: find the tipping node, walk the two steps, spell the two letters, then turn inside-out — child, then node.',
+    text: 'Two traps catch readers every year. Trap one: reading the case from the arrival order instead of from the tree. The letters name the two turns of the taller path below the tipping node after the graft. The order 46546, then 41207, then 43952 is an LR case not because 43952 arrived third. It is LR because, from the tipping node 46546, the taller path turns left to 41207 and then right to 43952. Trap two: turning the node first on a zigzag. The double cases turn the child first, by design — the child’s turn straightens the zigzag. Turning the node first merely relocates the violation to the new root. The register’s own drill: find the tipping node, walk the two steps, spell the two letters, then turn inside-out — child, then node.',
   },
 
   {
@@ -3476,21 +3476,21 @@ export const blocks54b: Block[] = [
 
   {
     kind: 'para',
-    text: 'An honesty is owed before the law itself: the AVL discipline is a fence, not a treadmill — most grafts rotate nothing at all. Stand the witness tree as the rotation left it: 43952 at the root, 41207 left, 46546 right, height 1, every BF 0. Now the cancelled booking 46000 — lesson 5.3’s own insert example, which landed as 45905’s right child in the median-first tree — arrives at this tree instead. It walks 43952 (too small — turn right), then 46546 (too large — turn left), and grafts at the null left link of 46546. The balance factors re-read: BF(46546) = 0 − (−1) = +1, BF(43952) = 0 − 1 = −1 — both inside the band, and no rotation fires. The tree’s height rises to 2 and the law never noticed: a rotation is spent only when a height difference of two actually appears, and on real arrival patterns most grafts cost nothing but the walk.',
+    text: 'One honesty is owed before the law itself. The AVL discipline is a fence, not a treadmill — most grafts rotate nothing at all. Stand the witness tree as the rotation left it: 43952 at the root, 41207 left, 46546 right, height 1, every BF 0. Now the cancelled booking 46000 arrives. This is lesson 5.3’s own insert example, which landed as 45905’s right child in the median-first tree — but here it arrives at this tree instead. It walks 43952 (too small — turn right), then 46546 (too large — turn left), and grafts at the null left link of 46546. The balance factors re-read: BF(46546) = 0 − (−1) = +1, and BF(43952) = 0 − 1 = −1. Both sit inside the band, and no rotation fires. The tree’s height rises to 2, and the law never noticed. A rotation is spent only when a height difference of two actually appears — and on real arrival patterns, most grafts cost nothing but the walk.',
   },
 
   { kind: 'heading', text: 'The AVL law — the height bound' },
 
   {
     kind: 'para',
-    text: 'Recite the law whole, because its parts have all been met separately: a binary search tree (lesson 5.3’s structure), the balance band at every node (this lesson’s census), and the rotation repairs (the four cases). An AVL tree is a binary search tree in which |BF| ≤ 1 holds at every node after every operation. What does that local band buy globally? The height stays within 1.44 · log₂(n + 2) — the AVL bound (D04). The constant is not arbitrary: the sparsest trees the band permits grow at the Fibonacci rate, and the logarithm of that rate lands at 1.44 — but the proof is deliberately not this lesson’s work; the register needs the bound’s use, not its derivation.',
+    text: 'Recite the law whole, because its parts have all been met separately. A binary search tree — lesson 5.3’s structure. The balance band at every node — this lesson’s census. The rotation repairs — the four cases. Now put them together: an AVL tree is a binary search tree in which |BF| ≤ 1 holds at every node after every operation. And what does that local band buy globally? The height stays within 1.44 · log₂(n + 2) — the AVL bound (D04). The constant is not arbitrary. The sparsest trees the band permits grow at the Fibonacci rate, and the logarithm of that rate lands at 1.44. But the proof is deliberately not this lesson’s work. The register needs the bound’s use, not its derivation.',
   },
 
   {
     kind: 'callout',
     tone: 'theorem',
     title: 'The AVL height bound',
-    text: 'An AVL tree holding n keys has height at most 1.44 · log₂(n + 2). The proof — a counting of the sparsest legal shapes, which grow at the Fibonacci rate — is not needed here; the use is. At the register’s fifteen keys the bound reads 1.44 · log₂ 16 ≈ 5.75, so no AVL build of the roster can exceed height 5 — against the spine’s 14. That is the promise: the arrival order has lost its power over the shape. Sorted, shuffled or adversarial, the keys cannot build an AVL tree whose height leaves the logarithmic band.',
+    text: 'An AVL tree holding n keys has height at most 1.44 · log₂(n + 2). In five-year-old words: keep the two sides of every node within one level of each other, and the whole tree stays short — within a small multiple of the logarithm of its size. The proof — a counting of the sparsest legal shapes, which grow at the Fibonacci rate — is not needed here; the use is. At the register’s fifteen keys the bound reads 1.44 · log₂ 16 ≈ 5.75. So no AVL build of the roster can exceed height 5 — against the spine’s 14. That is the promise: the arrival order has lost its power over the shape. Sorted, shuffled or adversarial, the keys cannot build an AVL tree whose height leaves the logarithmic band.',
   },
 
   {
@@ -3503,14 +3503,14 @@ export const blocks54b: Block[] = [
     kind: 'formula',
     name: 'The balance factor',
     latex: '\\mathrm{BF}(v) \\;=\\; h(\\mathrm{left}(v)) - h(\\mathrm{right}(v)) \\;\\in\\; \\{-1,\\; 0,\\; +1\\}',
-    note: 'The AVL’s local law: at every node v, the left subtree’s height minus the right’s stays in the band — the empty subtree reads −1, a leaf reads 0.',
+    note: 'The AVL’s local law, in plain words: at every node v, take the left subtree’s height, subtract the right’s, and the answer must stay in the band — the empty subtree reads −1, a leaf reads 0.',
   },
 
   {
     kind: 'formula',
     name: 'The AVL height bound',
     latex: 'h \\;\\le\\; 1.44 \\cdot \\log_2(n + 2)',
-    note: 'The global guarantee the local band buys: an AVL tree on n keys keeps its height within 1.44 · log₂(n + 2), whatever the arrival order.',
+    note: 'The global guarantee the local band buys: an AVL tree on n keys keeps its height within 1.44 · log₂(n + 2), whatever the arrival order. In five-year-old words: mind the little rule at every node, and no arrival order can build a tall tree.',
   },
 
   {
@@ -3519,8 +3519,8 @@ export const blocks54b: Block[] = [
     statement: 'What does one booking cost the AVL register, worst case?',
     steps: [
       { label: 'The walk', formula: 'O(h)', explanation: 'the graft rides the BST search discipline of lesson 5.3 — one root-to-null path, a verdict at every hop.' },
-      { label: 'The re-reads', formula: 'h + 1 nodes', explanation: 'climbing back up the path, each node re-reads its children’s heights and its own BF — a couple of integer writes per node, at most h + 1 of them, since a path at height h visits at most h + 1 nodes.' },
-      { label: 'The repair', formula: 'O(1)', explanation: 'if some node’s band breaks, one case fires: one rotation or two, each a three-pointer census — two links re-directed, one head change (D02, D06).' },
+      { label: 'The re-reads', formula: 'h + 1 nodes', explanation: 'climbing back up the path, each node re-reads its children’s heights and its own BF. That is a couple of integer writes per node — at most h + 1 of them, since a path at height h visits at most h + 1 nodes.' },
+      { label: 'The repair', formula: 'O(1)', explanation: 'if some node’s band breaks, one case fires — one rotation or two, and each rotation is a three-pointer census: two links re-directed, one head change (D02, D06).' },
       { label: 'The ceiling', formula: 'h \\le 1.44 \\cdot \\log_2(n + 2)', explanation: 'the AVL bound caps the walk’s length: the height is logarithmic in the keys held, whatever the arrival order (D04).' },
     ],
     result: 'One AVL insert costs $O(\\log n)$ — the BST’s walk plus a constant-time repair, with the law’s ceiling guaranteeing the walk’s length. The spine’s $O(n)$ search can no longer happen: the law forbids the shape that permits it.',
@@ -3528,7 +3528,7 @@ export const blocks54b: Block[] = [
 
   {
     kind: 'para',
-    text: 'So much for the arithmetic of one insert. The honest test is the one lesson 5.3 failed: the sorted fifteen, fed to the AVL register key by key, with no care taken and no roster known in advance. That build is the next section’s witness — the engine’s own AVL build, run on the exact arrival order that built the height-14 spine — and its delivered height is the number the whole lesson has been earning.',
+    text: 'So much for the arithmetic of one insert. The honest test is the one lesson 5.3 failed: the sorted fifteen, fed to the AVL register key by key, with no care taken and no roster known in advance. That build is the next section’s witness — the engine’s own AVL build, run on the exact arrival order that built the height-14 spine. And its delivered height is the number the whole lesson has been earning.',
   },
 ]
 
@@ -3662,27 +3662,27 @@ function ds54AvlBoundSvg(): string {
 }
 
 export const blocks54c: Block[] = [
-  { kind: 'heading', text: 'The AVL witness — the fifteen, re-built' },
+  { kind: 'heading', text: 'The AVL witness — the fifteen keys, re-built' },
 
   {
     kind: 'para',
-    text: 'Run the experiment lesson 5.3 failed. The fifteen-PNR roster, inserted in sorted order — the arrival that built the right spine of height 14 and charged Kiran 47187’s search 11 hops — goes into the AVL register instead. Nothing about the booking discipline changes: each key still rides the BST walk and grafts at a null link, exactly as lesson 5.3 told it. What changes is the law riding underneath: as each graft climbs back up its path, the heights re-read and the balance factors re-check, and the moment any node’s band breaks, the matching case fires. On the sorted arrival every fresh key is the largest so far and lands on the right fringe, so the repairs that fire are the right-turn family — the RR rotation this lesson has already watched, and its zigzag cousin RL when the fringe zigzags. The engine’s own AVL build runs the whole roster this way, and the delivered height is 4 (D05).',
+    text: 'Run the experiment lesson 5.3 failed. The fifteen-PNR roster, inserted in sorted order — the arrival that built the right spine of height 14 and charged Kiran 47187’s search 11 hops — goes into the AVL register instead. Nothing about the booking discipline changes. Each key still rides the BST walk and grafts at a null link, exactly as lesson 5.3 told it. What changes is the law riding underneath. As each graft climbs back up its path, the heights re-read and the balance factors re-check. The moment any node’s band breaks, the matching case fires. On the sorted arrival, every fresh key is the largest so far and lands on the right fringe. So the repairs that fire are the right-turn family: the RR rotation this lesson has already watched, and its zigzag cousin RL when the fringe zigzags. The engine’s own AVL build runs the whole roster this way. And the delivered height is 4 (D05).',
   },
 
   {
     kind: 'para',
-    text: 'Read the census against the two builds of the same fifteen. The naive sorted build: height 14 — the linked list; Kiran’s search: 11 hops. The median-first build of 5.3: height 3 — the perfect minimum, ⌈log₂ 16⌉ − 1 by the height law, but bought with the whole sorted roster known in advance. The AVL build: height 4 — one level above the perfect tree, comfortably under the bound’s 5.75, and bought with nothing but the law: no roster known in advance, no ritual, no care taken. The AVL register pays that one level for repairing as the keys arrive rather than choosing medians by hand — and in exchange the arrival order stops mattering at all: any fifteen keys, in any order, cannot build an AVL tree whose height leaves the band.',
+    text: 'Read the census against the two builds of the same fifteen. The naive sorted build: height 14 — the linked list — and Kiran’s search paid 11 hops. The median-first build of 5.3: height 3 — the perfect minimum, ⌈log₂ 16⌉ − 1 by the height law — but bought with the whole sorted roster known in advance. The AVL build: height 4. One level above the perfect tree, comfortably under the bound’s 5.75 — and bought with nothing but the law. No roster known in advance. No ritual. No care taken. The AVL register pays that one level for repairing as the keys arrive, rather than choosing medians by hand. In exchange, the arrival order stops mattering at all: any fifteen keys, in any order, cannot build an AVL tree whose height leaves the band.',
   },
 
   {
     kind: 'example',
-    title: 'Illustration 3. The fifteen, re-built under the AVL law',
+    title: 'Illustration 3. The fifteen keys, re-built under the AVL law',
     steps: [
-      'Take the two builds of lesson 5.3 first: the sorted arrival built the right spine of height 14, with Kiran 47187’s search paying 11 hops; the median-first rebuild stood at height 3, with the same search costing 4 hops.',
-      'So, the AVL build: the same sorted fifteen ride the same walks, but every tipping node is repaired the moment it tips — a constant handful of pointer writes each time, never a data move (D06). The engine’s own build ends at height 4 (D05).',
-      'Now, the ceiling: the register’s bound for the fifteen reads 1.44 · log₂ 16 ≈ 5.75 — height 4 sits under it, and since a height is an integer, no AVL build of this roster can exceed 5 at all.',
-      'Check the floor: the height law reads ⌈log₂ 16⌉ − 1 = 3 — the perfect tree of height 3 holds exactly 15 nodes, and no shallower tree can. The AVL build’s 4 sits one level above that perfect minimum: the price of repairing as the keys arrive.',
-      'Hence the search census: at height 4 no search can visit more than h + 1 = 5 nodes, against Kiran’s 11 hops on the spine — the worst case itself more than halved, and the register’s honest ledger reads 14 against 4, with 3 below and 5.75 above.',
+      'Take the two builds of lesson 5.3 first. The sorted arrival built the right spine of height 14, with Kiran 47187’s search paying 11 hops. The median-first rebuild stood at height 3, with the same search costing 4 hops.',
+      'So, the AVL build. The same sorted fifteen ride the same walks, but every tipping node is repaired the moment it tips — a constant handful of pointer writes each time, never a data move (D06). The engine’s own build ends at height 4 (D05).',
+      'Now, the ceiling. The register’s bound for the fifteen reads 1.44 · log₂ 16 ≈ 5.75. Height 4 sits under it — and since a height is an integer, no AVL build of this roster can exceed 5 at all.',
+      'Check the floor. The height law reads ⌈log₂ 16⌉ − 1 = 3: the perfect tree of height 3 holds exactly 15 nodes, and no shallower tree can. The AVL build’s 4 sits one level above that perfect minimum — the price of repairing as the keys arrive.',
+      'Hence the search census. At height 4, no search can visit more than h + 1 = 5 nodes — against Kiran’s 11 hops on the spine, the worst case itself more than halved. The register’s honest ledger reads 14 against 4, with 3 below and 5.75 above.',
     ],
     answer: 'The AVL build of the sorted fifteen delivers height 4 — one above the perfect minimum 3, well under the bound 1.44 · log₂ 16 ≈ 5.75, and ten levels under the spine’s 14; no search can exceed 5 hops.',
   },
@@ -3702,38 +3702,38 @@ export const blocks54c: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'A ritual becomes an invariant',
-    text: 'The median-first rebuild was a build-time ritual: one careful pass, needing the whole roster sorted before the first graft, powerless over the sixteenth booking. The AVL law is a run-time invariant: a condition re-checked and re-repaired at every node of every path, every operation, forever. This is the first structure in the book whose power is not a layout (chapter 2’s contiguity), not a linkage trick (chapter 3’s couplings) and not a build recipe (lesson 5.3’s median) — it is a law the structure enforces on itself, and the height bound is what the law pays out: 1.44 · log₂(n + 2), guaranteed, arrival order notwithstanding.',
+    text: 'Here is the difference in one breath. The median-first rebuild was a build-time ritual: one careful pass, needing the whole roster sorted before the first graft, powerless over the sixteenth booking. The AVL law is a run-time invariant: a condition re-checked and re-repaired at every node of every path, every operation, forever. This is the first structure in the book whose power is not a layout (chapter 2’s contiguity), not a linkage trick (chapter 3’s couplings), and not a build recipe (lesson 5.3’s median). It is a law the structure enforces on itself. And the height bound is what the law pays out: 1.44 · log₂(n + 2), guaranteed, arrival order notwithstanding.',
   },
 
   {
     kind: 'para',
-    text: 'Price the whole build the way chapter 3 taught — count writes, not folklore. Through the entire fifteen-key run, every repair was the same three-write census: two links re-directed, one head changed, and the booking records never moved — not one PNR was copied, shifted or re-inserted from the first graft to the last (D06). The contrast with the two earlier fixes is the whole lesson in one line: the contiguous slab pays a ripple of shifts to seat one record mid-coach, and the median-first ritual pays foreknowledge of the entire roster; the AVL register pays three pointer writes, exactly when needed, and takes the bookings as they come. The rotation is the linked-list craft of chapter 3 doing structural maintenance — and its cost is a constant, so the register can afford the law at every node forever.',
+    text: 'Price the whole build the way chapter 3 taught: count writes, not folklore. Through the entire fifteen-key run, every repair was the same three-write census. Two links re-directed. One head changed. And the booking records never moved — not one PNR was copied, shifted or re-inserted from the first graft to the last (D06). The contrast with the two earlier fixes is the whole lesson in one line. The contiguous slab pays a ripple of shifts to seat one record mid-coach. The median-first ritual pays foreknowledge of the entire roster. The AVL register pays three pointer writes, exactly when needed, and takes the bookings as they come. The rotation is the linked-list craft of chapter 3 doing structural maintenance. Its cost is a constant — so the register can afford the law at every node, forever.',
   },
 
   { kind: 'heading', text: 'The register’s other balanced tree — the red-black hand-off' },
 
   {
     kind: 'para',
-    text: 'The GATE CSE Section 4 register lists two balanced search trees by name: the AVL and the red-black. This book’s balance story is deliberately the AVL’s — the law is local, the census is readable at a glance, and the repairs are the four cases this lesson has pinned. The red-black tree keeps a looser law: a colour band on every root-to-leaf path, with repairs that recolour as well as rotate — fewer forced repairs on the write side, a slightly taller tree on the read side. Its full mechanics belong to the Algorithms book, under the shelf’s no-duplication contract: cross-referenced here, never duplicated (D07). What this lesson owes the reader is the hand-off itself — the AVL keeps the stricter balance and the tighter height; the red-black keeps the cheaper write-time behaviour; which one a system should choose is the Algorithms book’s question, answered with its own witnesses.',
+    text: 'The GATE CSE Section 4 register lists two balanced search trees by name: the AVL and the **red-black tree**. This book’s balance story is deliberately the AVL’s. Its law is local, its census is readable at a glance, and its repairs are the four cases this lesson has pinned. The red-black tree keeps a looser law: a colour band on every root-to-leaf path, with repairs that recolour as well as rotate. Fewer forced repairs on the write side; a slightly taller tree on the read side. Its full mechanics belong to the Algorithms book, under the shelf’s no-duplication contract: cross-referenced here, never duplicated (D07). What this lesson owes you is the hand-off itself. The AVL keeps the stricter balance and the tighter height. The red-black keeps the cheaper write-time behaviour. Which one a system should choose is the Algorithms book’s question, answered with its own witnesses.',
   },
 
   {
     kind: 'callout',
     tone: 'historical',
     title: '1962 — the tree that balances itself',
-    text: 'The law is older than most of the machinery in this book’s later chapters: G. M. Adelson-Velskii and E. M. Landis, two Soviet mathematicians, published the self-balancing tree in 1962 — the first search tree reported to keep its own shape law under inserts and deletes, years before the red-black family arrived. The name AVL is simply their initials. The idea that a structure could carry an invariant and repair itself locally — that a law, not a builder, could guarantee the logarithm — is the seed of every self-balancing structure this shelf meets later, including the B-family that grows onto disk at lesson 5.6.',
+    text: 'The law is older than most of the machinery in this book’s later chapters. G. M. Adelson-Velskii and E. M. Landis, two Soviet mathematicians, published the self-balancing tree in 1962. It was the first search tree reported to keep its own shape law under inserts and deletes — years before the red-black family arrived. The name AVL is simply their initials. And the idea is the seed of everything that followed: a structure could carry an invariant and repair itself locally. A law, not a builder, could guarantee the logarithm. That idea is the seed of every self-balancing structure this shelf meets later — including the B-family that grows onto disk at lesson 5.6.',
   },
 
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The GATE S4 lens — rotation identification and after-state traces',
-    text: 'The standing families from this lesson (D08): given an arrival order or a drawn before-shape, identify the case — the two steps from the tipping node down its taller side spell LL, RR, LR or RL — and name the repair, one turn at the node or the child’s turn then the node’s. Then trace the after-state: the tree’s shape, its height, and the balance factor at every node. Both families are drills on one small census — find the tipping node, spell the two letters, count the pointer writes, read the band at every node — and the four-case table with its three-key witnesses is the register’s own worked example.',
+    text: 'The standing families from this lesson (D08). Given an arrival order, or a drawn before-shape, identify the case: the two steps from the tipping node down its taller side spell LL, RR, LR or RL. Then name the repair — one turn at the node, or the child’s turn then the node’s. Then trace the after-state: the tree’s shape, its height, and the balance factor at every node. Both families are drills on one small census. Find the tipping node. Spell the two letters. Count the pointer writes. Read the band at every node. And the four-case table with its three-key witnesses is the register’s own worked example.',
   },
 
   {
     kind: 'para',
-    text: 'The AVL tree ends this lesson still carrying a cost the register has learned to see: its null links. A binary tree with n nodes holds n + 1 of them, and the AVL build of the fifteen carries 16 null links — every one a pointer paid for and pointed at nothing. Lesson 5.5 converts that waste into work: the threaded variant, in which the null right links point at inorder successors and the null lefts at predecessors, and the inorder walk runs with no stack and no recursion. Beyond the threads, the unit’s last door opens onto disk — the B-family that fans the tree out to keep the probe count low, where the Database Management Systems book takes the story over. The balance problem’s answer stands: the law keeps the logarithm, the arrival order has lost its power, and the register can get back to the bookings.',
+    text: 'The AVL tree ends this lesson still carrying a cost the register has learned to see: its null links. A binary tree with n nodes holds n + 1 of them. The AVL build of the fifteen carries 16 null links — every one a pointer paid for and pointed at nothing. Lesson 5.5 converts that waste into work: the threaded variant, in which the null right links point at inorder successors and the null lefts at predecessors, and the inorder walk runs with no stack and no recursion. Beyond the threads, the unit’s last door opens onto disk — the B-family that fans the tree out to keep the probe count low, where the Database Management Systems book takes the story over. And the balance problem’s answer stands. The law keeps the logarithm. The arrival order has lost its power. And the register can get back to the bookings.',
   },
 
   {
@@ -3741,7 +3741,7 @@ export const blocks54c: Block[] = [
     title: 'Check yourself',
     items: [
       {
-        q: 'The bookings 41207, then 43952, then 46546 arrive at an empty AVL register in that order. Read the imbalance and the repair.',
+        q: 'The bookings 41207, then 43952, then 46546 arrive at an empty AVL register, in that order. Read the imbalance, and name the repair.',
         options: [
           'The root’s balance factor reads +2 — the taller side is the left — a Left-Left case, repaired by one right rotation at the root',
           'No imbalance fires: after the third graft the root’s balance factor reads −1, and the spine of three nodes is a legal AVL tree',
@@ -3751,7 +3751,7 @@ export const blocks54c: Block[] = [
         ],
         answer: 2,
         explain:
-          'After the third graft the tree is the right spine: the root’s left is empty (height −1) and its right subtree has height 1, so BF(41207) = (−1) − 1 = −2, and from the tipping node the taller path turns right to 43952 and right again to 46546 — RR, repaired by one left rotation at 41207 that promotes 43952 to the root with 41207 left and 46546 right, every BF 0, height 1 — option 2. Option 0 flips the sign convention: BF is left minus right, so a right-heavy tree reads negative, not +2. Option 1 misreads the arithmetic: the root’s right subtree is a chain of height 1, not a leaf, so the BF is −2 — one level too deep to be legal. Option 3 spells the wrong case: the grandchild 46546 sits on the child’s right, so the second letter is R — RR, not the zigzag RL. Option 4 invents a rebuild: the rotation is O(1) pointer craft — two links re-directed, one head change — and repairs the spine without reinserting anything (D02, D06).',
+          'Walk it graft by graft. After the third graft the tree is the right spine: the root’s left is empty (height −1) and its right subtree has height 1. So BF(41207) = (−1) − 1 = −2. From the tipping node, the taller path turns right to 43952 and right again to 46546: RR. The repair is one left rotation at 41207, which promotes 43952 to the root, with 41207 left and 46546 right — every BF 0, height 1 — option 2. Option 0 flips the sign convention. BF is left minus right, so a right-heavy tree reads negative, not +2. Option 1 misreads the arithmetic: the root’s right subtree is a chain of height 1, not a leaf, so the BF is −2 — one level too deep to be legal. Option 3 spells the wrong case: the grandchild 46546 sits on the child’s right, so the second letter is R — RR, not the zigzag RL. Option 4 invents a rebuild. The rotation is O(1) pointer craft — two links re-directed, one head change — and it repairs the spine without reinserting anything (D02, D06).',
       },
       {
         q: 'The bookings arrive 46546, then 41207, then 43952. Name the case, the repair, and the after-state.',
@@ -3764,10 +3764,10 @@ export const blocks54c: Block[] = [
         ],
         answer: 3,
         explain:
-          'The build: 46546 roots the tree, 41207 grafts at its left, and 43952 walks left, then right, grafting as 41207’s right child — the root’s BF reads height(left = 1) − height(right = −1) = +2, the taller path turning LEFT then RIGHT: LR. The repair turns the child first — a left rotation at 41207 promotes 43952 above it — and then the right rotation at 46546 lands 43952 in the root: 41207 left, 46546 right, height 1, every BF 0 — option 3. Option 0 applies the straight repair to a zigzag: the single right rotation at 46546 would end 41207 root with BF −2 at the new root — the imbalance relocated, not repaired, so “every balance factor 0” is false. Option 1 names the wrong case outright: 41207 is the left child, and a left rotation at 46546 is not even lawful without a right child to promote. Option 2 miscounts: with the 41207-subtree at height 1 and the right side empty, the root reads +2, not +1 — the band is broken. Option 4 has the right case but the wrong order: the zigzag turns inside-out — the child’s turn straightens the road first; turning the node first merely relocates the violation.',
+          'Walk the build. 46546 roots the tree, 41207 grafts at its left, and 43952 walks left, then right, grafting as 41207’s right child. The root’s BF reads height(left = 1) − height(right = −1) = +2, and the taller path turns LEFT then RIGHT: LR. The repair turns the child first — a left rotation at 41207 promotes 43952 above it — and then the right rotation at 46546 lands 43952 in the root: 41207 left, 46546 right, height 1, every BF 0 — option 3. Option 0 applies the straight repair to a zigzag. The single right rotation at 46546 would end 41207 root with BF −2 at the new root — the imbalance relocated, not repaired — so “every balance factor 0” is false. Option 1 names the wrong case outright: 41207 is the left child, and a left rotation at 46546 is not even lawful without a right child to promote. Option 2 miscounts: with the 41207-subtree at height 1 and the right side empty, the root reads +2, not +1 — the band is broken. Option 4 has the right case but the wrong order. The zigzag turns inside-out: the child’s turn straightens the road first, and turning the node first merely relocates the violation.',
       },
       {
-        q: 'The fifteen-PNR roster of lesson 5.3, inserted in sorted order into the engine’s own AVL build. What does the build deliver?',
+        q: 'The fifteen-PNR roster of lesson 5.3 goes into the engine’s own AVL build, inserted in sorted order. What does the build deliver?',
         options: [
           'Height 4 — every tipping node is repaired the moment it tips, the spine of 14 never forms, and 4 sits under the register’s bound 1.44 · log₂ 16 ≈ 5.75 and one above the perfect minimum 3',
           'Height 3 — the AVL build lands exactly on the perfect minimum ⌈log₂ 16⌉ − 1, matching the median-first rebuild of lesson 5.3',
@@ -3777,7 +3777,7 @@ export const blocks54c: Block[] = [
         ],
         answer: 0,
         explain:
-          'The engine’s own AVL build on the sorted fifteen delivers height 4 (D05): each graft that pushes some ancestor to ±2 fires its matching rotation at once, the spine never gets to form, and the final height sits one level above the perfect minimum 3 and well under the bound’s 5.75 — option 0. Option 1 confuses the guarantee with the gift: the AVL law promises the logarithmic ceiling, not the perfect minimum — repairing as the keys arrive costs the build one level over the hand-picked median-first tree. Option 2 denies the whole design: the sorted arrival cannot build the spine, because every tipping node is repaired the moment it tips, at O(1) per repair (D06). Option 3 misreads the bound as a target: 5.75 is a ceiling the height stays under — and the delivered 4 proves the build does not even need the room. Option 4 invents a rotation census found nowhere in the pins: no spine excess survives, because the law is checked at every node of every path.',
+          'The engine’s own AVL build on the sorted fifteen delivers height 4 (D05). Each graft that pushes some ancestor to ±2 fires its matching rotation at once. The spine never gets to form. And the final height sits one level above the perfect minimum 3, and well under the bound’s 5.75 — option 0. Option 1 confuses the guarantee with the gift. The AVL law promises the logarithmic ceiling, not the perfect minimum — repairing as the keys arrive costs the build one level over the hand-picked median-first tree. Option 2 denies the whole design. The sorted arrival cannot build the spine, because every tipping node is repaired the moment it tips, at O(1) per repair (D06). Option 3 misreads the bound as a target. 5.75 is a ceiling the height stays under — and the delivered 4 proves the build does not even need the room. Option 4 invents a rotation census found nowhere in the pins. No spine excess survives, because the law is checked at every node of every path.',
       },
       {
         q: 'What does one rotation cost, and what does it touch?',
@@ -3790,7 +3790,7 @@ export const blocks54c: Block[] = [
         ],
         answer: 0,
         explain:
-          'The rotation is pure pointer craft: the head change plus two link re-directions — three writes on the three-key witness, and nothing else — so its cost is O(1) whatever the register holds (D02, D06) — option 0. Option 1 charges the insert’s walk to the rotation: the walk down to the graft is the BST discipline’s cost, and the rotation is the constant repair waiting at its end. Option 2 invents a whole-tree recomputation: the heights re-read only along the path already walked, and the rotation itself touches three nodes. Option 3 imports chapter 2’s ripple — the contiguous slab’s shifting cost that the pointer craft exists to abolish; no record ever moves (D06). Option 4 is half right and then wrong: the zigzag repairs are two rotations, but two constant turns are still constant — the census does not grow with the subtree.',
+          'The rotation is pure pointer craft. The head change plus two link re-directions — three writes on the three-key witness, and nothing else. So its cost is O(1) whatever the register holds (D02, D06) — option 0. Option 1 charges the insert’s walk to the rotation. The walk down to the graft is the BST discipline’s cost; the rotation is the constant repair waiting at its end. Option 2 invents a whole-tree recomputation. The heights re-read only along the path already walked, and the rotation itself touches three nodes. Option 3 imports chapter 2’s ripple — the contiguous slab’s shifting cost, the very cost the pointer craft exists to abolish. No record ever moves (D06). Option 4 is half right and then wrong. The zigzag repairs are two rotations, but two constant turns are still constant — the census does not grow with the subtree.',
       },
       {
         q: 'The examination register lists two balanced search trees, the AVL and the red-black. Where does this book treat the red-black tree, and why?',
@@ -3803,7 +3803,7 @@ export const blocks54c: Block[] = [
         ],
         answer: 1,
         explain:
-          'The register lists both trees, but the shelf divides the labour: this book’s balance lesson is the AVL — the local band, the four cases, the bound — and the red-black lives in the Algorithms book, cross-referenced at the hand-off and never duplicated (D07) — option 1. Option 0 would duplicate what the contract keeps separate; the two trees are different designs with different laws, not two halves of one seat. Option 2 misplaces the tree: the Database Management Systems book owns the disk-scale B-family of lesson 5.6, not the red-black. Option 3 invents a retirement — both trees stand on the register; they simply live in different books. Option 4 misplaces both the tree and the proof: this lesson names the bound and deliberately declines its proof, and neither the proof nor the tree lives in the Mathematics shelf’s Discrete Mathematics book.',
+          'The register lists both trees, but the shelf divides the labour. This book’s balance lesson is the AVL — the local band, the four cases, the bound. The red-black lives in the Algorithms book, cross-referenced at the hand-off and never duplicated (D07) — option 1. Option 0 would duplicate what the contract keeps separate. The two trees are different designs with different laws, not two halves of one seat. Option 2 misplaces the tree: the Database Management Systems book owns the disk-scale B-family of lesson 5.6, not the red-black. Option 3 invents a retirement. Both trees stand on the register; they simply live in different books. Option 4 misplaces both the tree and the proof. This lesson names the bound and deliberately declines its proof, and neither the proof nor the tree lives in the Mathematics shelf’s Discrete Mathematics book.',
       },
     ],
   },
@@ -3816,13 +3816,13 @@ export const blocks54c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'The balance-factor census, both shapes. The register holds the right spine 41207 → 43952 → 46546, every node one right child. Compute the balance factor at each node, name the violation, then give the balance-factor census of the tree after the left rotation at 41207.',
+            q: 'The balance-factor census, both shapes. The register holds the right spine 41207 → 43952 → 46546, every node one right child. Compute the balance factor at each node and name the violation. Then give the balance-factor census of the tree after the left rotation at 41207.',
             solution: [
-              'Take the deepest node first: 46546 is a leaf — its left and right are both empty, so BF(46546) = (−1) − (−1) = 0, and its height is 0.',
-              'So, the middle node: 43952 has an empty left and the leaf 46546 at its right, so BF(43952) = (−1) − 0 = −1, and its height is 1.',
-              'Now, the root: 41207’s left is empty (−1) and its right subtree has height 1, so BF(41207) = (−1) − 1 = −2 — two levels of difference: the AVL violation, at the root, the tipping node.',
-              'Check the rotated tree — 43952 at the root over the leaves 41207 and 46546: each leaf reads BF 0 at height 0, and the root reads 0 − 0 = 0 at height 1.',
-              'Hence the spine breaks the law in exactly one place, the root at −2; the rotated tree breaks it nowhere — every BF 0 — and the height drops from 2 to 1.',
+              'Take the deepest node first. 46546 is a leaf: its left and right are both empty. So BF(46546) = (−1) − (−1) = 0, and its height is 0.',
+              'So, the middle node. 43952 has an empty left and the leaf 46546 at its right. So BF(43952) = (−1) − 0 = −1, and its height is 1.',
+              'Now, the root. 41207’s left is empty (−1) and its right subtree has height 1. So BF(41207) = (−1) − 1 = −2 — two levels of difference: the AVL violation, at the root, the tipping node.',
+              'Check the rotated tree: 43952 at the root over the leaves 41207 and 46546. Each leaf reads BF 0 at height 0, and the root reads 0 − 0 = 0 at height 1.',
+              'Hence the spine breaks the law in exactly one place: the root at −2. The rotated tree breaks it nowhere — every BF 0 — and the height drops from 2 to 1.',
             ],
             answer:
               'The spine reads BF −2 at 41207, −1 at 43952, 0 at 46546 — the violation at the root; after the left rotation every node reads 0 and the height falls from 2 to 1.',
@@ -3835,12 +3835,12 @@ export const blocks54c: Block[] = [
             ],
           },
           {
-            q: 'Two case reads, straight and zigzag. (a) The bookings arrive 46546, then 43952, then 41207. (b) The bookings arrive 41207, then 46546, then 43952. For each build: name the tipping node, spell the case from the two steps, name the repair, and give the after-state.',
+            q: 'Two case reads, one straight and one zigzag. (a) The bookings arrive 46546, then 43952, then 41207. (b) The bookings arrive 41207, then 46546, then 43952. For each build, name the tipping node, spell the case from the two steps, name the repair, and give the after-state.',
             solution: [
-              'Take (a): 46546 grafts as the root, 43952 walks left and grafts as its left child, and 41207 walks left, then left again — the left spine. The root’s BF reads height(left = 1) − height(right = −1) = +2: 46546 is the tipping node.',
-              'So, the two steps: 46546 → 43952 turns LEFT, and 43952 → 41207 turns LEFT again — LL, the straight left case; the repair is one right rotation at 46546, promoting 43952.',
-              'Now, (b): 41207 grafts as the root, 46546 walks right and grafts as its right child, and 43952 walks right, then left — grafting as 46546’s left child. The root’s BF reads (−1) − 1 = −2: 41207 tips.',
-              'Check the two steps: 41207 → 46546 turns RIGHT, then 46546 → 43952 turns LEFT — RL, the zigzag; the repair turns the child first, a right rotation at 46546 promoting 43952, then a left rotation at 41207 finishes.',
+              'Take (a). 46546 grafts as the root, 43952 walks left and grafts as its left child, and 41207 walks left, then left again — the left spine. The root’s BF reads height(left = 1) − height(right = −1) = +2: 46546 is the tipping node.',
+              'So, the two steps. 46546 → 43952 turns LEFT, and 43952 → 41207 turns LEFT again: LL, the straight left case. The repair is one right rotation at 46546, promoting 43952.',
+              'Now, (b). 41207 grafts as the root, 46546 walks right and grafts as its right child, and 43952 walks right, then left — grafting as 46546’s left child. The root’s BF reads (−1) − 1 = −2: 41207 tips.',
+              'Check the two steps. 41207 → 46546 turns RIGHT, then 46546 → 43952 turns LEFT: RL, the zigzag. The repair turns the child first — a right rotation at 46546 promoting 43952 — then a left rotation at 41207 finishes.',
               'Hence both after-states are the tree the RR witness ended at: 43952 root, 41207 left, 46546 right — height 1, every BF 0. Four cases, one destination.',
             ],
             answer:
@@ -3852,25 +3852,25 @@ export const blocks54c: Block[] = [
         level: 'L2',
         questions: [
           {
-            q: 'The LR walk, and why one turn will not do. The bookings arrive 46546, then 41207, then 43952. Walk the build, read the case, give both turns — and then show why a single right rotation at the root fails, by computing the balance-factor census of the tree it produces.',
+            q: 'The LR walk, and why one turn will not do. The bookings arrive 46546, then 41207, then 43952. Walk the build, read the case, and give both turns. Then show why a single right rotation at the root fails: compute the balance-factor census of the tree it produces.',
             solution: [
-              'Take the build: 46546 grafts as the root; 41207 walks left and grafts as the left child, the root reading BF = 0 − (−1) = +1, legal, at height 1.',
-              'So, the third booking: 43952 walks 46546 (too large — turn left), then 41207 (too small — turn right), and grafts as 41207’s right child. Bottom-up: BF(41207) = (−1) − 0 = −1; BF(46546) = height(left = 1) − height(right = −1) = +2 — the root tips.',
-              'Now, the case: from the tipping node 46546 the taller side turns LEFT to the child 41207, then RIGHT to the grandchild 43952 — LR. The repair: a left rotation at the child 41207 promotes 43952 above it, then the right rotation at 46546 lands 43952 in the root.',
-              'Check the single-turn failure: rotate 46546 right once, skipping the child’s turn. The result is 41207 at the root, 46546 at its right, and 43952 riding along as 46546’s left child. The census: BF(46546) = 0 − (−1) = +1, but BF(41207) = (−1) − 1 = −2 — the violation is not repaired, only relocated to the new root.',
-              'Hence the child-first rule: the left turn at 41207 straightens the zigzag into the LL shape locally, so the right turn at 46546 can land the promotion in the middle — 43952 root, 41207 left, 46546 right, height 1, every BF 0.',
+              'Take the build. 46546 grafts as the root; 41207 walks left and grafts as the left child, the root reading BF = 0 − (−1) = +1 — legal — at height 1.',
+              'So, the third booking. 43952 walks 46546 (too large — turn left), then 41207 (too small — turn right), and grafts as 41207’s right child. Bottom-up: BF(41207) = (−1) − 0 = −1; BF(46546) = height(left = 1) − height(right = −1) = +2 — the root tips.',
+              'Now, the case. From the tipping node 46546, the taller side turns LEFT to the child 41207, then RIGHT to the grandchild 43952: LR. The repair: a left rotation at the child 41207 promotes 43952 above it, then the right rotation at 46546 lands 43952 in the root.',
+              'Check the single-turn failure. Rotate 46546 right once, skipping the child’s turn. The result is 41207 at the root, 46546 at its right, and 43952 riding along as 46546’s left child. The census: BF(46546) = 0 − (−1) = +1, but BF(41207) = (−1) − 1 = −2. The violation is not repaired — only relocated to the new root.',
+              'Hence the child-first rule. The left turn at 41207 straightens the zigzag into the LL shape locally, so the right turn at 46546 can land the promotion in the middle — 43952 root, 41207 left, 46546 right, height 1, every BF 0.',
             ],
             answer:
               'LR — a left rotation at the child 41207, then a right rotation at 46546; the after-state is 43952 root, 41207 left, 46546 right, every BF 0. The single right rotation at 46546 instead leaves BF(41207) = −2 at the new root — the imbalance relocated, not repaired.',
           },
           {
-            q: 'The fence, not the treadmill — three more bookings. The repaired witness tree stands: 43952 root, 41207 left, 46546 right, height 1, every BF 0. Three more bookings arrive in order: 46000 (the cancelled booking of lesson 5.3), then 47187, then 47828. For each graft give the walk, the balance-factor census after, and whether a rotation fires; for the graft that trips the law, name the case and give the after-state.',
+            q: 'The fence, not the treadmill — three more bookings. The repaired witness tree stands: 43952 root, 41207 left, 46546 right, height 1, every BF 0. Three more bookings arrive in order: 46000 (the cancelled booking of lesson 5.3), then 47187, then 47828. For each graft, give the walk, the balance-factor census after, and whether a rotation fires. For the graft that trips the law, name the case and give the after-state.',
             solution: [
-              'Take 46000: it walks 43952 (too small — turn right), then 46546 (too large — turn left), and grafts at 46546’s null left link. The census: BF(46546) = 0 − (−1) = +1, BF(43952) = 0 − 1 = −1 — both inside the band; no rotation fires, and the tree’s height is 2.',
-              'So, 47187: it walks 43952 (too small — turn right), then 46546 (too small — turn right), and grafts as 46546’s right child. The census: BF(46546) = 0 − 0 = 0 with two leaf children, BF(43952) = 0 − 1 = −1 — legal again, no rotation; the height stays 2.',
-              'Now, 47828: it walks 43952, then 46546, then 47187 (too small at each — turn right) and grafts as 47187’s right child. Reading up the path: BF(47187) = −1; BF(46546) = 0 − 1 = −1; BF(43952) = 0 − 2 = −2 — the root tips.',
-              'Check the case: from 43952 the taller side turns RIGHT to the child 46546, and from 46546 it turns RIGHT again to the grandchild 47187 — RR. One left rotation at 43952 promotes 46546: the register’s head re-aims, 43952 drops to the left with 41207 and 46000 below it, and 47187 stays right with 47828 below it.',
-              'Hence the after-state census: 46546 root at height 2, BF 0; 43952 at height 1 with the leaves 41207 and 46000, BF 0; 47187 at height 1 with the leaf 47828, BF −1 — the law holds everywhere, and two of the three grafts cost nothing but their walks.',
+              'Take 46000. It walks 43952 (too small — turn right), then 46546 (too large — turn left), and grafts at 46546’s null left link. The census: BF(46546) = 0 − (−1) = +1, BF(43952) = 0 − 1 = −1 — both inside the band. No rotation fires, and the tree’s height is 2.',
+              'So, 47187. It walks 43952 (too small — turn right), then 46546 (too small — turn right), and grafts as 46546’s right child. The census: BF(46546) = 0 − 0 = 0 with two leaf children, BF(43952) = 0 − 1 = −1 — legal again, no rotation. The height stays 2.',
+              'Now, 47828. It walks 43952, then 46546, then 47187 (too small at each — turn right), and grafts as 47187’s right child. Reading up the path: BF(47187) = −1; BF(46546) = 0 − 1 = −1; BF(43952) = 0 − 2 = −2 — the root tips.',
+              'Check the case. From 43952 the taller side turns RIGHT to the child 46546, and from 46546 it turns RIGHT again to the grandchild 47187: RR. One left rotation at 43952 promotes 46546. The register’s head re-aims, 43952 drops to the left with 41207 and 46000 below it, and 47187 stays right with 47828 below it.',
+              'Hence the after-state census. 46546 root at height 2, BF 0. 43952 at height 1 with the leaves 41207 and 46000, BF 0. 47187 at height 1 with the leaf 47828, BF −1. The law holds everywhere — and two of the three grafts cost nothing but their walks.',
             ],
             answer:
               '46000 and 47187 are absorbed with no rotation (the BFs stay inside the band); 47828 tips the root to BF −2 — the RR case — and one left rotation at 43952 delivers 46546 as the root at height 2, every balance factor legal.',
@@ -3881,25 +3881,25 @@ export const blocks54c: Block[] = [
         level: 'L3',
         questions: [
           {
-            q: 'Six arrival orders, four cases, one destination. The three keys 41207, 43952 and 46546 arrive in each of the six possible orders. For each order, state whether the AVL law trips at the third graft, and if it does, name the case and the repair. Which orders never trip the law, and why?',
+            q: 'Six arrival orders, four cases, one destination. The three keys 41207, 43952 and 46546 arrive in each of the six possible orders. For each order, say whether the AVL law trips at the third graft — and if it does, name the case and the repair. Which orders never trip the law, and why?',
             solution: [
-              'Take the two orders that open with 43952 — the middle key: 43952, 41207, 46546 and 43952, 46546, 41207. The first graft roots 43952; the second key lands on one side, the third on the other, and the root ends with two leaf children — BF 0 at every node. Neither order trips the law, and no rotation fires.',
-              'So, the four remaining orders trip at the third graft, and each spells one case. 41207 → 43952 → 46546 builds the right spine — RR, one left rotation at 41207 (this lesson’s witness).',
-              'Now, 46546 → 43952 → 41207 builds the left spine — LL, one right rotation at 46546. Then 46546 → 41207 → 43952 builds the left zigzag — LR, a left rotation at the child 41207, then a right rotation at 46546. And 41207 → 46546 → 43952 builds the right zigzag — RL, a right rotation at the child 46546, then a left rotation at 41207.',
-              'Check the destination: all four repairs end at the same tree — 43952 root, 41207 left, 46546 right, height 1, every BF 0 — and the two no-turn orders end at that same tree directly. Six orders, one final shape.',
-              'Hence the honest census: the AVL law is order-sensitive in its repairs but order-insensitive in its outcome — the middle key ends at the root of the three whether it arrived first (no repair needed) or third (one repair fired). What the law guarantees is not one road but one band.',
+              'Take the two orders that open with 43952, the middle key: 43952, 41207, 46546 and 43952, 46546, 41207. The first graft roots 43952; the second key lands on one side, the third on the other. The root ends with two leaf children — BF 0 at every node. Neither order trips the law, and no rotation fires.',
+              'So, the four remaining orders trip at the third graft, and each spells one case. 41207 → 43952 → 46546 builds the right spine — RR, one left rotation at 41207 — this lesson’s witness.',
+              'Now, 46546 → 43952 → 41207 builds the left spine — LL, one right rotation at 46546. Then 46546 → 41207 → 43952 builds the left zigzag — LR: a left rotation at the child 41207, then a right rotation at 46546. And 41207 → 46546 → 43952 builds the right zigzag — RL: a right rotation at the child 46546, then a left rotation at 41207.',
+              'Check the destination. All four repairs end at the same tree — 43952 root, 41207 left, 46546 right, height 1, every BF 0 — and the two no-turn orders end at that same tree directly. Six orders, one final shape.',
+              'Hence the honest census. The AVL law is order-sensitive in its repairs but order-insensitive in its outcome: the middle key ends at the root of the three, whether it arrived first (no repair needed) or third (one repair fired). What the law guarantees is not one road but one band.',
             ],
             answer:
               'RR (41207 → 43952 → 46546), LL (46546 → 43952 → 41207), LR (46546 → 41207 → 43952) and RL (41207 → 46546 → 43952) trip the law; the two orders starting 43952 never trip it — the root ends with two leaf children, BF 0; every road ends 43952 root, 41207 left, 46546 right.',
           },
           {
-            q: 'The bound, read honestly. The engine’s AVL build of the sorted fifteen delivers height 4. Against it stand the spine’s 14, the perfect minimum 3, and the bound 1.44 · log₂ 16 ≈ 5.75. Place each number, say what the bound promises and what it does not, and price Kiran 47187’s search in each of the three builds.',
+            q: 'The bound, read honestly. The engine’s AVL build of the sorted fifteen delivers height 4. Against it stand the spine’s 14, the perfect minimum 3, and the bound 1.44 · log₂ 16 ≈ 5.75. Place each number. Say what the bound promises and what it does not. And price Kiran 47187’s search in each of the three builds.',
             solution: [
-              'Take the floor first: by the height law of lesson 5.2, fifteen nodes force height at least ⌈log₂ 16⌉ − 1 = 3 — the perfect tree of height 3 holds exactly 15 nodes, and no shallower tree can. The median-first build of lesson 5.3 stands exactly there, at 3.',
-              'So, the ceiling: the AVL bound reads 1.44 · log₂ 16 ≈ 5.75 for the fifteen — no AVL build of this roster can exceed height 5, since the height is an integer below 5.75. The promise is the band, not a point: the law does not guarantee the minimum, only that the height can never leave the logarithmic neighbourhood.',
-              'Now, the engine’s build: height 4 — one level above the perfect 3, well under the 5.75 ceiling. That one level is the price of repairing as the keys arrive: the AVL register never sees the sorted roster in advance, so it cannot choose medians by hand; it lands where the local law lands it.',
-              'Check the searches: on the spine of height 14, Kiran 47187’s search cost 11 hops; on the AVL build of height 4, no search can visit more than h + 1 = 5 nodes; and the median-first build’s 4 hops remain the best this roster can offer.',
-              'Hence the ledger: 14 (the naive spine, arrival-ruled), 4 (the AVL build, law-ruled), 5.75 (the bound, never crossed), 3 (the perfect minimum, foreknowledge-ruled) — the AVL law’s honest trade is one level above perfect, in exchange for never caring about the arrival order again.',
+              'Take the floor first. By the height law of lesson 5.2, fifteen nodes force height at least ⌈log₂ 16⌉ − 1 = 3 — the perfect tree of height 3 holds exactly 15 nodes, and no shallower tree can. The median-first build of lesson 5.3 stands exactly there, at 3.',
+              'So, the ceiling. The AVL bound reads 1.44 · log₂ 16 ≈ 5.75 for the fifteen: no AVL build of this roster can exceed height 5, since the height is an integer below 5.75. The promise is the band, not a point. The law does not guarantee the minimum — only that the height can never leave the logarithmic neighbourhood.',
+              'Now, the engine’s build: height 4. One level above the perfect 3, well under the 5.75 ceiling. That one level is the price of repairing as the keys arrive: the AVL register never sees the sorted roster in advance, so it cannot choose medians by hand. It lands where the local law lands it.',
+              'Check the searches. On the spine of height 14, Kiran 47187’s search cost 11 hops. On the AVL build of height 4, no search can visit more than h + 1 = 5 nodes. And the median-first build’s 4 hops remain the best this roster can offer.',
+              'Hence the ledger: 14 (the naive spine, arrival-ruled), 4 (the AVL build, law-ruled), 5.75 (the bound, never crossed), 3 (the perfect minimum, foreknowledge-ruled). The AVL law’s honest trade is one level above perfect, in exchange for never caring about the arrival order again.',
             ],
             answer:
               'Heights: spine 14, AVL 4, minimum 3, bound 5.75 — so no AVL build of the fifteen can exceed height 5. Kiran’s search: 11 hops on the spine, at most 5 on the AVL build, 4 on the median-first tree. The bound promises the logarithmic band, never the perfect minimum.',
@@ -3931,11 +3931,11 @@ const lesson54: Lesson = {
           'The red-black hand-off: the exam’s other balanced tree lives in Algorithms',
   ],
   objectives: [
-          'Read the BF census at every node of a drawn tree',
-          'Run the RR rotation: 43952 promoted, height 1, every BF 0',
-          'Identify the four cases from the node → child → grandchild directions',
-          'Price the AVL build: the sorted 15-key spine keeps height 4 (against the spine’s 14)',
-          'Price every rotation O(1): pointer re-directions, no data moves',
+          'After this lesson you can read the BF census at every node of a drawn tree',
+          'After this lesson you can run the RR rotation: 43952 promoted, height 1, every BF 0',
+          'After this lesson you can identify the four cases from the node → child → grandchild directions',
+          'After this lesson you can price the AVL build: the sorted 15-key spine keeps height 4 (against the spine’s 14)',
+          'After this lesson you can price every rotation O(1): pointer re-directions, no data moves',
   ],
   prerequisites: ['ds-bst-search-as-structure'],
   sources: ['cs-ds-clrs3e', 'cs-ds-gate-s4'],
@@ -4047,24 +4047,24 @@ function ds55NullCensusSvg(): string {
 export const blocks55a: Block[] = [
   {
     kind: 'para',
-    text: 'Lesson 5.4 closed on a number hiding in plain sight, and this lesson exists to spend it. The AVL register had done its work: the fifteen-PNR roster, inserted in sorted order — the arrival that once built a spine of height 14 — stood balanced at height 4, every balance factor inside the band, the arrival order stripped of its power over the shape. And yet the closing ledger counted what the balance had not touched: sixteen null links, every one a pointer field paid for in full and aimed at nothing. Lesson 5.2 had seen the waste first — every leaf wastes two links, it admitted, and a tree full of leaves wastes plenty — and promised that lesson 5.5 would put those wasted links to work. This is that lesson, and the work it performs is older than the AVL itself: an idea from 1960 that turns the tree’s emptiest fields into its most useful ones.',
+    text: 'Lesson 5.4 ended on a number hiding in plain sight, and this lesson exists to spend it. Picture the desk one more time. The AVL register had done its work: the fifteen-PNR roster, inserted in sorted order — the arrival that once built a spine of height 14 — now stood balanced at height 4. Every balance factor sat inside the band. The arrival order had lost its power over the shape. And yet the closing ledger counted what the balance had not touched: sixteen **null links** — pointer fields the desk pays for in full, aimed at nothing at all. A null link is an empty seat: a pointer that points nowhere. Each one is a **wasted pointer** — the register’s name for a field paid for and aimed at nothing. Lesson 5.2 saw the waste first. It admitted that every leaf wastes two links, and a tree full of leaves wastes plenty. And it promised that lesson 5.5 would put those wasted links to work. You are reading that lesson now. The work it does is older than the AVL itself: an idea from 1960, one that turns the tree’s emptiest fields into its most useful ones.',
   },
 
   {
     kind: 'para',
-    text: 'The idea deserves its own arc, because the threaded binary tree is a named structure of the register, not a footnote to balance. First the waste must be measured honestly — a census, in this book’s habit, with a law attached: a binary tree with n nodes carries exactly n + 1 null links, and the roster tree’s sixteen will be counted twice, once by arithmetic and once by looking. Then the conversion: the null links become threads, each aimed at a neighbour in the sorted roster. Then the payoff: the inorder walk — the walk that prints the roster sorted — runs with no stack and no recursion at all, because the tree now carries the answer to “what comes next?” in the very fields that used to say nothing. And then the honest bill: the tags, a small census of bits that tells a child link from a thread, and the heavier insert that threading charges. The examination register names the whole design, and this lesson closes by reading that register.',
+    text: 'The idea deserves its own arc, because the **threaded binary tree** is a named structure of the register — not a footnote to balance. Here is the arc, step by step. First, the waste must be measured honestly. This book’s habit is a census, and this census carries a law: a binary tree with n nodes carries exactly n + 1 null links. The roster tree’s sixteen will be counted twice — once by arithmetic, once by looking. Then comes the conversion: the null links become **threads**, each aimed at a neighbour in the sorted roster. A thread is a re-aimed null — a pointer that used to say nothing, now pointing at a name. Then comes the payoff. The inorder walk — the walk that prints the roster sorted — runs with no stack and no recursion at all. Why? Because the tree now carries the answer to “what comes next?” in the very fields that used to say nothing. And then comes the honest bill: the **tags** — a small census of bits that tells a child link from a thread — and the heavier insert that threading charges. The examination register names the whole design, and this lesson closes by reading that register.',
   },
 
   {
     kind: 'para',
-    text: 'Set the scene with the witness this lesson will carry throughout: the median-first roster tree of lesson 5.3, the balanced build with Harsh’s 45264 at the root, standing at the perfect height 3 — one root, two children, four grandchildren, eight leaves, the fifteen PNRs seated exactly. Lesson 5.4’s AVL build of the same roster stood one level taller at height 4, and the two trees make the coming point together: perfect or merely balanced, both carry the same sixteen null links, because the null census belongs to the node count and never to the shape. The desk’s register is about to be audited link by link, and the audit’s first finding is stark: of the thirty pointer fields the desk pays for, fourteen carry children and sixteen buy nothing at all.',
+    text: 'Set the scene with the witness this lesson will carry throughout. It is the median-first roster tree of lesson 5.3 — the balanced build, with Harsh’s 45264 at the root, standing at the perfect height 3. Count the storeys with me: one root, two children, four grandchildren, eight leaves — the fifteen PNRs seated exactly. Lesson 5.4’s AVL build of the same roster stood one level taller, at height 4. Put the two trees side by side, and the coming point arrives on its own: perfect or merely balanced, both carry the same sixteen null links, because the **null census** belongs to the node count and never to the shape. Now the desk’s register is about to be audited link by link. The audit’s first finding is stark. Of the thirty pointer fields the desk pays for, fourteen carry children — and sixteen buy nothing at all.',
   },
 
   { kind: 'heading', text: 'The wasted-pointer census — sixteen empty seats' },
 
   {
     kind: 'para',
-    text: 'Count the way the census-taker counts: by fields, not by nodes. Lesson 5.2 pinned the record — every binary-tree node carries two links, a left and a right, each either aimed at a child or null. Fifteen nodes therefore carry fifteen times two, thirty links in all: that is the whole inventory, and every question about links is a question about how these thirty are spent. The tree law of lesson 5.1 prices the children: every node except the root is the child of exactly one node, and each parent-child bond is one link — so exactly fourteen of the thirty are child links, no more and no fewer. The remaining sixteen are the null links, the fields that point at nothing, and the ledger closes itself: 30 − 14 = 16, which is n + 1 at n = 15.',
+    text: 'Count the way the census-taker counts: by fields, not by nodes. Lesson 5.2 pinned the record for us — every binary-tree node carries two links, a left and a right, each either aimed at a child or null. So fifteen nodes carry fifteen times two: thirty links in all. That is the whole inventory. Every question about links is really a question about how these thirty are spent. Now price the children. The tree law of lesson 5.1 does it: every node except the root is the child of exactly one node, and each parent-child bond is one link. So exactly fourteen of the thirty are child links — no more and no fewer. The remaining sixteen are the null links, the fields that point at nothing. And the **link ledger** closes itself: 30 − 14 = 16, which is n + 1 at n = 15. The ledger’s rule is simple: child link or null, every field is one or the other, and the two together must account for all thirty.',
   },
 
   {
@@ -4072,94 +4072,94 @@ export const blocks55a: Block[] = [
     title: 'The null census — why n + 1, exactly',
     statement: 'A binary tree with n nodes carries exactly n + 1 null links. The derivation uses only two laws this book has already pinned: the two-link record of lesson 5.2 and the tree law of lesson 5.1.',
     steps: [
-      { label: 'The field census', formula: '2n', explanation: 'Lesson 5.2’s record: every node carries a left link and a right link, used or not — n nodes own 2n link fields, and the roster tree owns 30.' },
-      { label: 'The tree law prices the children', formula: 'n - 1', explanation: 'Every node except the root is the child of exactly one node, and one bond is one link — so exactly n − 1 fields are child links. No child is pointed at twice, and no parentless node exists but the root.' },
-      { label: 'Subtract', formula: '2n - (n - 1) = n + 1', explanation: 'Each field is either a child link or a null — there is no third kind — so the nulls are the remainder: 2n − (n − 1) = n + 1, which reads 16 at n = 15.' },
-      { label: 'The leaf census confirms', formula: '8 \\times 2 = 16', explanation: 'On the perfect tree every null belongs to a leaf, and each of the eight leaves owns two — 8 × 2 = 16, the same count reached without any arithmetic at all.' },
+      { label: 'The field census', formula: '2n', explanation: 'Lesson 5.2’s record: every node carries a left link and a right link, used or not. So n nodes own 2n link fields — and the roster tree owns 30.' },
+      { label: 'The tree law prices the children', formula: 'n - 1', explanation: 'Every node except the root is the child of exactly one node, and one bond is one link. So exactly n − 1 fields are child links. No child is pointed at twice, and no parentless node exists but the root.' },
+      { label: 'Subtract', formula: '2n - (n - 1) = n + 1', explanation: 'Each field is either a child link or a null — there is no third kind. So the nulls are the remainder: 2n − (n − 1) = n + 1, which reads 16 at n = 15.' },
+      { label: 'The leaf census confirms', formula: '8 \\times 2 = 16', explanation: 'On the perfect tree, every null belongs to a leaf, and each of the eight leaves owns two. So 8 × 2 = 16 — the same count, reached this time with no arithmetic at all.' },
     ],
-    result: 'A binary tree with n nodes carries exactly n + 1 null links — the roster tree’s fifteen nodes carry sixteen, whether the tree stands perfect at height 3, AVL-balanced at 4, or degenerate at 14.',
+    result: 'A binary tree with n nodes carries exactly n + 1 null links. The roster tree’s fifteen nodes carry sixteen — whether the tree stands perfect at height 3, AVL-balanced at 4, or degenerate at 14. The count never asks about the shape.',
   },
 
   {
     kind: 'callout',
     tone: 'theorem',
     title: 'THE NULL CENSUS — n + 1 null links, whatever the shape',
-    text: 'The count is shape-blind. The perfect tree holds its sixteen nulls in eight leaves, two apiece. The AVL build of the same roster, one level taller, still holds sixteen — its internal nodes own nulls too, so the leaf census alone no longer suffices, but the link arithmetic does. Even the degenerate spine — fifteen nodes in a right-hand column — holds sixteen: fifteen null left links down the column and one null right link at the bottom. The census belongs to the node count because the two laws that derive it do: the record is two fields per node, the tree law is one parent per non-root, and neither law ever asks about the shape.',
+    text: 'The count is shape-blind. Say it plainly: change the shape, and the nulls stay the same. The perfect tree holds its sixteen nulls in eight leaves, two apiece. The AVL build of the same roster stands one level taller — and still holds sixteen. Its internal nodes own nulls too, so the leaf census alone no longer works there, but the link arithmetic does. Even the degenerate spine — fifteen nodes in a right-hand column — holds sixteen. Where exactly? Fifteen null left links down the column, and one null right link at the bottom. Why does the census ignore the shape? Because the two laws that derive it do. The record is two fields per node. The tree law is one parent per non-root. Neither law ever asks about the shape.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'null link', def: 'A link field that points at nothing — lesson 5.2’s empty seat, lesson 5.3’s gap verdict: where every failed search ends and every insert grafts.' },
-      { term: 'the null census', def: 'The law that a binary tree with n nodes carries exactly n + 1 null links: 2n fields, n − 1 of them spent on children, the remainder null.' },
-      { term: 'wasted pointer', def: 'The register’s name for a null link before this lesson converts it: a field paid for — it occupies the record like any pointer — and aimed at nothing.' },
-      { term: 'the link ledger', def: 'The accounting identity 2n = (n − 1) + (n + 1): every one of the 2n fields is either one of the n − 1 child links or one of the n + 1 nulls.' },
+      { term: 'null link', def: 'A link field that points at nothing — lesson 5.2’s empty seat, lesson 5.3’s gap verdict. It is where every failed search ends, and it is where every insert grafts.' },
+      { term: 'the null census', def: 'The law that a binary tree with n nodes carries exactly n + 1 null links. In small words: 2n fields, n − 1 of them spent on children, the rest null.' },
+      { term: 'wasted pointer', def: 'The register’s name for a null link before this lesson converts it. It is a field paid for — it occupies the record like any pointer — yet aimed at nothing.' },
+      { term: 'the link ledger', def: 'The accounting identity 2n = (n − 1) + (n + 1). It says every one of the 2n fields is either one of the n − 1 child links or one of the n + 1 nulls. Nothing is left over.' },
     ],
   },
 
   {
     kind: 'para',
-    text: 'Now look at the tree until the sixteen are visible as objects rather than a number. The figure below draws the balanced roster tree with every null link marked: each of the eight leaves sends out two short dashed stubs ending in open squares — the empty seats — and the seven internal nodes send out none, because on the perfect build every internal node owns two children. The drawing makes the waste spatial: the tree’s entire bottom storey is rimmed with empty pointers, two per leaf, more nulls than there are leaves and one more null than there are nodes. The panel beneath the tree carries the arithmetic — the field census, the tree law, the subtraction — so that the eye and the ledger tell one story.',
+    text: 'Now look at the tree until the sixteen become things you can see, not just a number. The figure below draws the balanced roster tree with every null link marked. Each of the eight leaves sends out two short dashed stubs. Each stub ends in an open square — an empty seat. And the seven internal nodes send out none. Why? Because on the perfect build, every internal node owns two children. The drawing makes the waste something your eyes can see: the tree’s whole bottom storey is rimmed with empty pointers, two per leaf. Count them against the tree itself: more nulls than there are leaves, and one more null than there are nodes. The panel beneath the tree carries the arithmetic — the field census, the tree law, the subtraction — so the eye and the ledger tell one story.',
   },
 
   {
     kind: 'figure',
-    caption: 'The wasted-pointer census: the balanced roster tree of lesson 5.3 — root 45264, height 3, eight leaves — with all sixteen null links drawn as dashed stubs ending in open squares, two in every leaf; the census panel derives 2n − (n − 1) = n + 1 = 16 from the field census and the tree law, and names the spine’s share: fifteen left nulls plus one right null, the same sixteen.',
+    caption: 'The wasted-pointer census, drawn: the balanced roster tree of lesson 5.3 — root 45264, height 3, eight leaves — with all sixteen null links drawn as dashed stubs ending in open squares, two in every leaf. Below, the census panel derives 2n − (n − 1) = n + 1 = 16 from the field census and the tree law. It also names the spine’s share: fifteen left nulls plus one right null — the same sixteen again.',
     svg: ds55NullCensusSvg(),
   },
 
   {
     kind: 'para',
-    text: 'The census rewards one more reading, because it explains where the nulls are allowed to sit — and therefore what they can mean. A null link always hangs where a child could have stood: under Indrayani’s 45905 there is a left-shaped empty seat and a right-shaped one, and lesson 5.3 already taught the desk to read them as gap verdicts — the failed search for the absent 46000 ended at her null right link, and the insert that re-registered that booking grafted at exactly that seat. So every null link names a gap in the sorted roster: the seat under 45905’s right link is the gap between her name and whatever name follows hers. Sixteen nulls, sixteen gaps — and the next paragraph counts the roster’s gaps to check that the two censuses agree.',
+    text: 'The census rewards one more reading. It explains where the nulls are allowed to sit — and therefore what they can mean. Here is the rule: a null link always hangs where a child could have stood. Look under Indrayani’s 45905. There is a left-shaped empty seat, and a right-shaped one. Lesson 5.3 already taught the desk to read them as gap verdicts. Remember? The failed search for the absent 46000 ended at her null right link. The insert that re-registered that booking grafted at exactly that seat. So every null link names a gap in the sorted roster. The seat under 45905’s right link is the gap between her name and whatever name follows hers. Sixteen nulls, sixteen gaps. The next paragraph counts the roster’s gaps, to check that the two censuses agree.',
   },
 
   {
     kind: 'para',
-    text: 'Count the gaps in a sorted list of n names. There are n − 1 gaps between adjacent names — fourteen on the roster — and two ends: the gap before the first name and the gap after the last. Fourteen plus two is sixteen, which is n + 1: the null census again, reached from the far side. The correspondence is exact, and it is the deepest sentence in this lesson: every null link sits at one gap of the sorted roster, and every gap of the sorted roster sits under exactly one null link. The tree’s emptiest fields are, position by position, the sorted order’s own landmarks — and the whole idea of threading is to make that correspondence literal by aiming each null across its gap at the name on the other side.',
+    text: 'Count the gaps in a sorted list of n names with me. There are n − 1 gaps between adjacent names — fourteen on the roster. Then there are two ends: the gap before the first name, and the gap after the last. Fourteen plus two is sixteen. And sixteen is n + 1 — the null census again, reached from the far side. The correspondence is exact. It is the deepest sentence in this lesson, so read it slowly: every null link sits at one gap of the sorted roster. And every gap of the sorted roster sits under exactly one null link. The tree’s emptiest fields are the sorted order’s own landmarks, position by position. The whole idea of threading is to make that correspondence real: aim each null across its gap, at the name on the other side.',
   },
 
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The empty seats are the sorted order’s landmarks',
-    text: 'Set the two censuses side by side. The link census: 2n fields, n − 1 children, n + 1 nulls. The order census: n names, n − 1 interior gaps, 2 ends. Both land on n + 1, and not by coincidence — each null link occupies one gap position, and each gap position is one null link. When the next section threads the tree, the thread from a null link will point across its gap at the adjacent name: fourteen threads between neighbours, and the two end threads anchored at the walk’s head. The waste and the order are the same sixteen objects, read two ways.',
+    text: 'Set the two censuses side by side and look. The link census: 2n fields, n − 1 children, n + 1 nulls. The order census: n names, n − 1 interior gaps, 2 ends. Both land on n + 1. Not by coincidence. Each null link occupies one gap position. Each gap position is one null link. When the next section threads the tree, the thread from a null link will point across its gap at the adjacent name. Fourteen threads will run between neighbours. The two end threads will anchor at the walk’s head. The waste and the order are the same sixteen objects, read two ways.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 1. Count the sixteen nulls on the balanced roster tree',
     steps: [
-      'Take the census level by level, top down: the root 45264 owns two children and no nulls; the level-1 pair, 42640 and 47828, own two children each and no nulls; the level-2 four — 41538, 43952, 46546 and 49110 — own two children each and no nulls: seven internal nodes, fourteen child links, and not one null yet.',
-      'So, the bottom storey: the eight leaves — Abhay’s 41207, the unpinned leaf beside him, the two unpinned leaves under 43952, Indrayani’s 45905, Kiran’s 47187, and the two unpinned leaves under 49110 — own no children at all, and each owns two links: two nulls apiece.',
-      'Now, multiply: 8 × 2 = 16 null links on the leaf storey, and the arithmetic agrees — 2 × 15 = 30 fields, minus the 14 child links the tree law demands, leaves 16.',
-      'Check the gap census too: the sorted roster’s fifteen names carry 14 interior gaps and 2 ends — 16 positions — and each sits under exactly one null link.',
-      'Hence the census, stated three ways and true every time: sixteen nulls by the leaf count, sixteen by the link arithmetic, sixteen by the order’s own gaps — n + 1, the perfect tree wearing its waste evenly.',
+      'Take the census level by level, top down. The root 45264 owns two children and no nulls. The level-1 pair — 42640 and 47828 — own two children each, and no nulls. The level-2 four — 41538, 43952, 46546 and 49110 — own two children each, and no nulls. That is seven internal nodes, fourteen child links — and not one null yet.',
+      'So, look at the bottom storey: the eight leaves. They are Abhay’s 41207, the unpinned leaf beside him, the two unpinned leaves under 43952, Indrayani’s 45905, Kiran’s 47187, and the two unpinned leaves under 49110. They own no children at all. Each owns two links — so two nulls apiece.',
+      'Now, multiply: 8 × 2 = 16 null links on the leaf storey. The arithmetic agrees — 2 × 15 = 30 fields, minus the 14 child links the tree law demands, leaves 16.',
+      'Check the gap census too. The sorted roster’s fifteen names carry 14 interior gaps and 2 ends — 16 positions. Each one sits under exactly one null link.',
+      'Hence the census, stated three ways and true every time: sixteen nulls by the leaf count, sixteen by the link arithmetic, sixteen by the order’s own gaps. That is n + 1 — the perfect tree wearing its waste evenly.',
     ],
     answer: 'The balanced roster tree carries 16 null links — two in each of its eight leaves — confirmed by the link ledger 30 − 14 = 16 and by the sorted roster’s 14 interior gaps plus 2 ends.',
   },
 
   {
     kind: 'para',
-    text: 'The shape-blindness deserves its own witness, because examinations love to ask the census of a drawn tree, and the drawn tree is usually not perfect. Take lesson 5.3’s degenerate spine — the fifteen PNRs inserted in sorted order, every node one right child, height 14. Every node on that column owns a left link, and none of those left links is used: fifteen null left links. The deepest node also owns a right link, and it points at nothing: one null right link. Fifteen plus one is sixteen — the same census as the perfect tree, on a shape as unlike perfection as fifteen nodes can build. The AVL build at height 4 lands somewhere between, its nulls scattered through the levels, and its census is sixteen all the same. The null count is the tree’s fingerprint of count, not of shape — which is precisely why it can be relied upon as a law.',
+    text: 'The shape-blindness deserves its own witness. Examinations love to ask the census of a drawn tree — and the drawn tree is usually not perfect. So take lesson 5.3’s degenerate spine: the fifteen PNRs inserted in sorted order, every node one right child, height 14. Walk down that column with me. Every node owns a left link. None of those left links is used. That is fifteen null left links. The deepest node also owns a right link, and it points at nothing: one null right link. Fifteen plus one is sixteen. The same census as the perfect tree — on a shape as unlike perfection as fifteen nodes can build. The AVL build at height 4 lands somewhere between. Its nulls are scattered through the levels. Its census is sixteen all the same. So the null count is the tree’s fingerprint of count, not of shape. That is exactly why you can rely on it as a law.',
   },
 
   {
     kind: 'formula',
     name: 'The null census',
     latex: '\\text{nulls} = 2n - (n - 1) = n + 1',
-    note: 'A binary tree with n nodes carries exactly n + 1 null links — sixteen on the fifteen-PNR roster, perfect, AVL-balanced or degenerate alike. The link ledger closes: 2n fields, n − 1 child links, n + 1 nulls.',
+    note: 'A binary tree with n nodes carries exactly n + 1 null links. On the fifteen-PNR roster that is sixteen — perfect, AVL-balanced or degenerate alike. The link ledger closes cleanly: 2n fields, n − 1 child links, n + 1 nulls.',
   },
 
   {
     kind: 'callout',
     tone: 'warn',
     title: 'Two classic null-census misreads',
-    text: 'First, n − 1 is not the null census — it is the child census, the tree law’s edges; the nulls are what remains after the children are subtracted, and on the roster that is 16, not 14. A candidate who answers 14 to a null-count question has priced the edges and forgotten the empties. Second, “two nulls per leaf” is a perfect-tree fact, not a law: on the spine only the deepest node is a leaf, yet the nulls are still sixteen, living up and down the column — the leaf census works only when every null belongs to a leaf, which is exactly the perfect build. The safe road is the ledger every time: two fields per node, minus one child link per non-root, equals n + 1 nulls — the shape never enters the arithmetic.',
+    text: 'Two traps, and both are classics. Here is the first: n − 1 is not the null census. It is the child census — the tree law’s edges. The nulls are what remains after the children are subtracted. On the roster that is 16, not 14. A candidate who answers 14 to a null-count question has priced the edges and forgotten the empties. Here is the second trap: “two nulls per leaf” is a perfect-tree fact, not a law. On the spine only the deepest node is a leaf. Yet the nulls are still sixteen, living up and down the column. The leaf census works only when every null belongs to a leaf — and that is exactly the perfect build. The safe road is the ledger, every time: two fields per node, minus one child link per non-root, equals n + 1 nulls. The shape never enters the arithmetic.',
   },
 
   {
     kind: 'para',
-    text: 'So the register stands at the question this lesson was named for. The desk pays for thirty link fields; fourteen carry children; sixteen point at nothing, and those sixteen sit — the gap census just proved it — at exactly the sorted roster’s sixteen gap positions. The recursive inorder walk, which prints that very roster, never consults the null links: it climbs and descends and borrows a stack to remember where it came from, while the answer it keeps re-deriving — where is the next name? — sits unasked in the empty fields. The next section performs the conversion the register has been waiting for since 1960: aim each null link across its gap, call the aim a thread, and let the tree answer its own walking questions.',
+    text: 'So the register stands at the question this lesson was named for. Look at the numbers once more. The desk pays for thirty link fields. Fourteen carry children. Sixteen point at nothing. And those sixteen sit — the gap census just proved it — at exactly the sorted roster’s sixteen gap positions. Now think about the recursive inorder walk, the walk that prints that very roster. It never consults the null links. It climbs, it descends, and it borrows a stack to remember where it came from. Meanwhile the answer it keeps re-deriving — where is the next name? — sits unasked in the empty fields. What a waste of a hiding place! The next section performs the conversion the register has been waiting for since 1960: aim each null link across its gap, call the aim a thread, and let the tree answer its own walking questions.',
   },
 ]
 
@@ -4331,36 +4331,36 @@ export const blocks55b: Block[] = [
 
   {
     kind: 'para',
-    text: 'The idea is one sentence long, and every later paragraph of this lesson is its consequence: aim each null right link at its node’s inorder successor, and aim each null left link at its inorder predecessor. The successor and predecessor are roster neighbours — the names adjacent in the sorted sequence, the very objects lesson 5.3 defined when it named the inorder successor as the right subtree’s leftmost node, the stand-in a two-child delete promotes. Threading simply refuses to let that adjacency live only in the walk’s computation: it welds the adjacency into the tree’s own fields. After threading, the tree carries two orders at once — the parent-and-child order in its child links, and the sorted-roster order in its threads — and the empty seats have become signposts.',
+    text: 'The idea is one sentence long. Every later paragraph of this lesson is its consequence. Here it is: aim each null right link at its node’s inorder successor. Aim each null left link at its inorder predecessor. Those two words deserve their glosses. The successor is the next name in the sorted roster. The predecessor is the name before it. They are roster neighbours — the names adjacent in the sorted sequence. Lesson 5.3 defined them for you already: the inorder successor is the right subtree’s leftmost node, the stand-in a two-child delete promotes. Threading simply refuses to let that adjacency live only in the walk’s computation. It welds the adjacency into the tree’s own fields. After threading, the tree carries two orders at once. In its child links: the parent-and-child order. In its threads: the sorted-roster order. And the empty seats have become signposts.',
   },
 
   {
     kind: 'callout',
     tone: 'definition',
     title: 'THE THREADED BINARY TREE — null links re-aimed at the neighbours',
-    text: 'A binary tree is threaded when its null links have been replaced by threads: every null right link points at the node’s inorder successor, and every null left link at its inorder predecessor. The full version — both sides threaded — is the doubly threaded tree, and it is this lesson’s witness; variants that thread only the right links are the single-threaded or right-threaded trees, cheaper by half and one-directional. Two special links exist because the sorted order has two ends: the first name’s left link and the last name’s right link have no neighbours to point at, and the classic design aims them at a header node that anchors the ring. Threads are drawn dashed in this book’s figures, child links solid — the drawing convention the tag field of the next section must make machine-readable.',
+    text: 'A binary tree is threaded when its null links have been replaced by threads: every null right link points at the node’s inorder successor, and every null left link at its inorder predecessor. In five-year-old words: the empty seats stop saying nothing. Each one gets a finger pointing at the next name in line — or at the name before — so the tree always knows who comes next. The full version — both sides threaded — is the **fully threaded tree** (also called the doubly threaded tree), and it is this lesson’s witness; the variants that thread only the right links are the single-threaded or **right-threaded trees**, cheaper by half and one-directional. Two special links exist, because the sorted order has two ends: the first name’s left link and the last name’s right link have no neighbours to point at. The classic design aims them at a **header node** — one extra record, seated outside the roster, that anchors the ring. In this book’s figures, threads are drawn dashed and child links solid — the drawing convention the tag field of the next section must make machine-readable.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'thread', def: 'A null link re-aimed at a sorted-roster neighbour: the threaded version of a field that used to point at nothing.' },
-      { term: 'successor thread', def: 'A null right link aimed at the node’s inorder successor — the next name in the sorted roster; drawn dashed amber in this lesson’s figures.' },
-      { term: 'predecessor thread', def: 'A null left link aimed at the node’s inorder predecessor — the previous name; drawn dashed violet.' },
-      { term: 'fully threaded tree', def: 'The doubly threaded variant: both null links threaded at every node, so the roster walks forward on the right threads and backward on the left.' },
-      { term: 'right-threaded tree', def: 'The single-threaded variant: only the null right links become threads, the left links keep their nulls — one direction of walking, half the conversion.' },
-      { term: 'header node', def: 'The one extra record the classic design seats outside the roster: the first name’s left thread and the last name’s right thread aim at it, closing the sorted order into a ring.' },
+      { term: 'thread', def: 'A null link re-aimed at a sorted-roster neighbour. It is the threaded version of a field that used to point at nothing.' },
+      { term: 'successor thread', def: 'A null right link aimed at the node’s inorder successor — the next name in the sorted roster. Drawn dashed amber in this lesson’s figures.' },
+      { term: 'predecessor thread', def: 'A null left link aimed at the node’s inorder predecessor — the name before it. Drawn dashed violet in this lesson’s figures.' },
+      { term: 'fully threaded tree', def: 'The doubly threaded variant: both null links threaded at every node. The roster walks forward on the right threads, and backward on the left.' },
+      { term: 'right-threaded tree', def: 'The single-threaded variant: only the null right links become threads, and the left links keep their nulls. One direction of walking, half the conversion.' },
+      { term: 'header node', def: 'The one extra record the classic design seats outside the roster. The first name’s left thread and the last name’s right thread aim at it, closing the sorted order into a ring.' },
     ],
   },
 
   {
     kind: 'para',
-    text: 'Count what the conversion costs, and the answer is the census-taker’s favourite: nothing was added, nothing removed, only aims changed. The roster tree carried sixteen null links before; it carries sixteen threads after — eight successor threads riding in the leaves’ right fields, eight predecessor threads in their left fields — and every one of the sixteen rides in a field the tree was already paying for. This is the thread idea’s elegance, and it deserves to be said plainly: the plain tree of lesson 5.3 and the threaded tree of this lesson hold byte-for-byte the same number of link fields. What changed is that sixteen of the thirty aims moved from “nothing” to “the neighbour” — the register was renting thirty fields and using fourteen, and now all thirty point somewhere: fourteen at children, fourteen at adjacent names, two at the head.',
+    text: 'Count what the conversion costs. The answer is the census-taker’s favourite: nothing was added, nothing removed — only the aims changed. The roster tree carried sixteen null links before. It carries sixteen threads after — eight **successor threads** riding in the leaves’ right fields, eight **predecessor threads** in their left fields. And every one of the sixteen rides in a field the tree was already paying for. This is the thread idea’s elegance, and it deserves to be said plainly. The plain tree of lesson 5.3 and the threaded tree of this lesson hold the very same number of link fields — not one more, not one fewer. What changed is that sixteen of the thirty aims moved from “nothing” to “the neighbour”. The register was renting thirty fields and using fourteen. Now all thirty point somewhere: fourteen at children, fourteen at adjacent names, and two at the head.',
   },
 
   {
     kind: 'table',
-    caption: 'The thread census of the roster tree — each of the eight leaves holds two threads, listed with the name each aims at. Fourteen threads cross the interior gaps of the sorted roster; the two end threads — 41207’s left and the last leaf’s right — anchor at the head. The pinned leaves are named; the five unpinned roster numbers stand in their sorted places.',
+    caption: 'The thread census of the roster tree, one row per leaf. Each of the eight leaves holds two threads, and the table lists the name each one aims at. Fourteen threads cross the interior gaps of the sorted roster. The two end threads — 41207’s left and the last leaf’s right — anchor at the head. The pinned leaves are named; the five unpinned roster numbers stand in their sorted places.',
     head: ['The leaf', 'Its left thread → predecessor', 'Its right thread → successor'],
     rows: [
       ['41207', 'the head', '41538'],
@@ -4376,42 +4376,42 @@ export const blocks55b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the census table for its surprises, because two of them are standing examination questions. First, a thread can point at the node’s own parent: Indrayani’s right thread aims at 46546, who is also her parent, and Kiran’s left thread aims at 46546, his parent too — parentage and adjacency are different relations that sometimes land on the same node, and only the tag field of the next section tells the machine which is which. Second, a thread can climb the whole tree: the unpinned leaf at 43952’s right holds a successor thread aimed at the root 45264, three levels up. Threads do not respect the parent-child geometry at all; they respect only the sorted roster. That is the drawing convention’s whole job — solid edges for the family, dashed curves for the order — and any dashed curve in an examination figure can be checked by exactly one test: it must aim at the adjacent name.',
+    text: 'Read the census table for its surprises — two of them are standing examination questions. Surprise one: a thread can point at the node’s own parent. Indrayani’s right thread aims at 46546 — who is also her parent. Kiran’s left thread aims at 46546, his parent too. Parentage and adjacency are different relations. Sometimes they land on the same node — and only the tag field of the next section tells the machine which is which. Surprise two: a thread can climb the whole tree. The unpinned leaf at 43952’s right holds a successor thread aimed at the root 45264 — three levels up. Threads do not respect the parent-child geometry at all. They respect only the sorted roster. That is the drawing convention’s whole job: solid edges for the family, dashed curves for the order. And any dashed curve in an examination figure can be checked by exactly one test: it must aim at the adjacent name.',
   },
 
   {
     kind: 'para',
-    text: 'The two end threads deserve their own paragraph, because the sorted order has exactly two ends and the tree must say something with them. The first name in the roster — Abhay’s 41207 — has no predecessor, so his left thread has no neighbour to aim at; the last name — the unpinned leaf at 49110’s right — has no successor. The classic answer, from the idea’s first report, is the header node: one extra record, not a booking at all, seated beside the register. The first name’s left thread aims at the head and the last name’s right thread aims at the head, so the threads close the sorted roster into a ring — start at the head, follow successors all the way around, and the walk returns to the head and stops. The header costs one record and buys the walk a starting gun and a finish line in the same field, which is why the design has kept it since 1960.',
+    text: 'The two end threads get their own paragraph, because the sorted order has exactly two ends — and the tree must say something with them. The first name in the roster is Abhay’s 41207. He has no predecessor, so his left thread has no neighbour to aim at. The last name — the unpinned leaf at 49110’s right — has no successor. What can those two threads do? The classic answer, from the idea’s first report, is the header node: one extra record, not a booking at all, seated beside the register. The first name’s left thread aims at the head. The last name’s right thread aims at the head too. Together the threads close the sorted roster into a ring. Start at the head, follow successors all the way around, and the walk returns to the head — and stops. The header costs one record. What does it buy? A starting gun and a finish line, in the same field. That is why the design has kept it since 1960.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 2. Thread the tree — the eight right links named',
     steps: [
-      'Take the leaves in sorted order, starting at the first name: 41207’s right link is null, and his successor is the roster’s second name, 41538 — who is also his parent. Thread one aims there, one storey up.',
-      'So, the unpinned leaf beside him, the roster’s third name: its successor is the fourth name, 42640, two storeys above — thread two climbs out of the leaf storey to the level-1 node.',
-      'Now, the pair under 43952, the roster’s fifth and seventh names: their successor threads aim at the sixth name 43952 — their own parent — and at the eighth name 45264, the root, three storeys up.',
-      'Check the right half the same way: 45905’s successor is 46546, her parent; 47187’s is 47828, two storeys up; and the unpinned pair under 49110 aim at 49110 and, for the roster’s last name, at the head.',
-      'Hence the eight successor threads, and the eight predecessor threads are the same census mirrored at the same leaves: sixteen threads in all — fourteen across the interior gaps, two anchored at the head — with not one field added to the register.',
+      'Take the leaves in sorted order, starting at the first name. 41207’s right link is null. His successor is the roster’s second name, 41538 — who is also his parent. Thread one aims there, one storey up.',
+      'So, the unpinned leaf beside him — the roster’s third name. Its successor is the fourth name, 42640, two storeys above. Thread two climbs out of the leaf storey, all the way to the level-1 node.',
+      'Now, the pair under 43952 — the roster’s fifth and seventh names. Their successor threads aim at the sixth name, 43952 — their own parent — and at the eighth name, 45264: the root, three storeys up.',
+      'Check the right half the same way. 45905’s successor is 46546, her parent. 47187’s is 47828, two storeys up. And the unpinned pair under 49110 aim at 49110 and — for the roster’s last name — at the head.',
+      'Hence the eight successor threads. The eight predecessor threads are the same census, mirrored at the same leaves: sixteen threads in all — fourteen across the interior gaps, two anchored at the head — and not one field added to the register.',
     ],
     answer: 'The eight successor threads: 41207 → 41538, the unpinned leaf at 41538’s right → 42640, the leaf at 43952’s left → 43952, the leaf at 43952’s right → 45264, 45905 → 46546, 47187 → 47828, the leaf at 49110’s left → 49110, and the leaf at 49110’s right → the head.',
   },
 
   {
     kind: 'para',
-    text: 'The conversion is done, and the payoff can be stated before it is walked. The inorder successor — the object lesson 5.3’s delete had to hunt for through the right subtree, and the object the recursive walk re-derives every time it climbs — is now one field away from every node whose right link is a thread. Seven of the roster’s fifteen names sit at leaves whose right links are threads, and for every one of them the question “what comes next?” is pre-computed. For the rest, the successor is still a small hunt — right, then left while the left link is a child — but even that hunt now runs on links that never say null before the answer is found. The next section walks the whole roster this way: no stack, no recursion, nothing in hand but the current node.',
+    text: 'The conversion is done, and the payoff can be stated before it is walked. Remember the inorder successor — the object lesson 5.3’s delete had to hunt for, down through the right subtree? It is also the object the recursive walk re-derives every time it climbs. Well: it is now one field away from every node whose right link is a thread. Seven of the roster’s fifteen names sit at leaves whose right links are threads. For every one of them, the question “what comes next?” is pre-computed — the answer is sitting right there. For the rest, the successor is still a small hunt — right, then left while the left link is a child. But even that hunt now runs on links that never say null before the answer is found. The next section walks the whole roster this way. No stack. No recursion. Nothing in hand but the current node.',
   },
 
   { kind: 'heading', text: 'The stackless walk — the successor one hop away' },
 
   {
     kind: 'para',
-    text: 'Price the old walk first, because the new one is priced against it. The recursive inorder of lessons 5.1 and 5.2 is three lines of beautiful brevity — walk the left subtree, visit the node, walk the right subtree — and its memory is invisible in the three lines: every call pushes a frame onto the call stack, chapter 4’s LIFO discipline, and each frame stays alive until the subtree it was called on is finished. On the roster tree the recursion stands at most four frames deep — one per level — while it works; on a tree of height h it borrows O(h) memory, frame upon frame, and the walk’s brevity is bought entirely on that credit. The threaded walk refuses the credit. It holds one node pointer, borrows nothing, and lets the tree itself remember everything the stack used to hold.',
+    text: 'Price the old walk first, because the new one is priced against it. The recursive inorder of lessons 5.1 and 5.2 is three lines of beautiful brevity: walk the left subtree, visit the node, walk the right subtree. But its memory is invisible in those three lines. Every call pushes a frame onto the call stack — chapter 4’s LIFO discipline. Each frame stays alive until the subtree it was called on is finished. On the roster tree, the recursion stands at most four frames deep while it works — one per level. On a tree of height h it borrows O(h) memory, frame upon frame. The walk’s brevity is bought entirely on that credit. The threaded walk refuses the credit. It holds one node pointer. It borrows nothing. And it lets the tree itself remember everything the stack used to hold.',
   },
 
   {
     kind: 'para',
-    text: 'The rule that replaces the stack is the successor rule, and it is lesson 5.3’s hunt in miniature. From any node, ask the right link one question: thread or child? If thread — follow it: one hop, and the walk stands on the successor, pre-paid. If child — the successor is the leftmost node of the right subtree: step right once, then follow left child links while they are child links, and the node where the left link turns thread is the answer. On the threaded roster tree both payments are visible in one breath: from 45905 the successor 46546 is one thread hop, because her right link is a thread; from the root 45264 the successor 45905 is three child hops — right to 47828, left to 46546, left to 45905 — because the root’s right link is a child. The rule never asks where the walk came from, which is the stack’s whole job; the sorted order has been welded into the links, and the links do the remembering.',
+    text: 'The rule that replaces the stack is the successor rule. It is lesson 5.3’s hunt in miniature. From any node, ask the right link one question: thread or child? If thread — follow it. One hop, and the walk stands on the successor, pre-paid. If child — the successor is the leftmost node of the right subtree. Step right once. Then follow left child links while they are child links. The node where the left link turns thread is the answer. Watch both payments happen in one breath on the threaded roster tree. From 45905, the successor 46546 is one thread hop — her right link is a thread. From the root 45264, the successor 45905 is three child hops — right to 47828, left to 46546, left to 45905 — because the root’s right link is a child. Notice what the rule never asks. It never asks where the walk came from — and that was the stack’s whole job. The sorted order has been welded into the links, and the links do the remembering.',
   },
 
   {
@@ -4430,7 +4430,7 @@ export const blocks55b: Block[] = [
 
   {
     kind: 'table',
-    caption: 'The stackless walk, hop by hop — every visit of the balanced roster tree, the kind of link the walk read, and the advance it paid. Seven advances ride threads (T, one hop each); seven ride descents (D, the hop count marked); the last thread wraps to the head and closes the walk.',
+    caption: 'The stackless walk, hop by hop. Every visit of the balanced roster tree is listed, with the kind of link the walk read and the advance it paid. Seven advances ride threads (T, one hop each). Seven ride descents (D, with the hop count marked). The last thread wraps to the head and closes the walk.',
     head: ['Visit', 'The node spoken', 'Its right link', 'The advance'],
     rows: [
       ['1', '41207', 'thread', 'T — one hop to 41538'],
@@ -4453,23 +4453,23 @@ export const blocks55b: Block[] = [
 
   {
     kind: 'figure',
-    caption: 'The threaded roster tree: the fourteen child edges solid, the sixteen threads as dashed curves — amber successor threads climbing from each leaf’s right link to the next name, violet predecessor threads from each left link back to the previous name, and the two end threads wrapping to the head that closes the ring. The lane below walks the fifteen visits in order with every advance marked: T for a one-hop thread, D with its hop count for a descent; the panel carries the census — 15 visits, 7 thread hops, 7 descents costing 11 hops, the 3-hop opening walk, zero frames.',
+    caption: 'The threaded roster tree: the fourteen child edges solid, the sixteen threads drawn as dashed curves — amber successor threads climbing from each leaf’s right link to the next name, violet predecessor threads from each leaf’s left link back to the previous name, and the two end threads wrapping to the head that closes the ring. Below, the lane walks the fifteen visits in order, with every advance marked: T for a one-hop thread, D with its hop count for a descent. The panel carries the census — 15 visits, 7 thread hops, 7 descents costing 11 hops, the 3-hop opening walk, zero frames.',
     svg: ds55ThreadWalkSvg(),
   },
 
   {
     kind: 'para',
-    text: 'Read the walk’s ledger from the table and the figure together. Fifteen visits, one per name, the sorted roster aloud. Fourteen advances between names plus the terminal hop: seven thread hops — the one-hop advances the threading bought — and seven descents costing eleven hops between them, the longest the root’s three-hop descent to 45905. Add the opening leftmost walk, three hops, and the whole walk has taken twenty-two pointer steps while consulting no memory but its own current node. Compare the recursion: the same fifteen visits, the same O(n) walking — the threads never promised to shorten the walk — but up to four live frames of borrowed memory against none. What threading bought is not speed but independence: the tree now walks itself unaided, and the stack of chapter 4 is not needed for the roster’s own census.',
+    text: 'Read the walk’s ledger from the table and the figure together. Fifteen visits, one per name — the sorted roster, aloud. Between the names sit fourteen advances, plus the terminal hop. Seven are thread hops — the one-hop advances the threading bought. Seven are descents, costing eleven hops between them; the longest is the root’s three-hop descent to 45905. Add the opening leftmost walk, three hops, and the whole walk has taken twenty-two pointer steps — while consulting no memory but its own current node. Now compare the recursion. The same fifteen visits. The same O(n) walking — the threads never promised to shorten the walk. But the recursion holds up to four live frames of borrowed memory, against none. What threading bought is not speed. It is independence: the tree now walks itself unaided, and the stack of chapter 4 is not needed for the roster’s own census.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 3. The walk around Indrayani’s seat — thread, descent, thread',
     steps: [
-      'Take the walk at visit 9: it has just spoken 45905 — Indrayani’s booking — and asks her right link the one question, thread or child. Her right link is a thread aimed at 46546: the advance is one hop, and visit 10 speaks 46546.',
-      'So, at visit 10 the question goes to 46546’s right link: a child link aimed at 47187 — the descent payment fires. Go right, then left while the left link is a child: 47187’s left link is itself a thread, so the descent ends at once — one hop, and visit 11 speaks Kiran’s 47187.',
-      'Now, at visit 11 the question goes to 47187’s right link: a thread aimed at 47828 — one hop, and visit 12 speaks 47828. Three visits, three advances, two kinds of payment, and no stack consulted at any point.',
-      'Check the same stretch on the recursion: after visiting 45905 the recursive walk must climb back through its frames — 46546’s, then 47828’s — before it can speak either of them; the threaded walk simply reads the answer from the link.',
+      'Take the walk at visit 9. It has just spoken 45905 — Indrayani’s booking. Now it asks her right link the one question: thread or child? Her right link is a thread aimed at 46546. The advance is one hop, and visit 10 speaks 46546.',
+      'So, at visit 10 the question goes to 46546’s right link. It is a child link aimed at 47187 — the descent payment fires. Go right, then left while the left link is a child. But 47187’s left link is itself a thread, so the descent ends at once: one hop, and visit 11 speaks Kiran’s 47187.',
+      'Now, at visit 11 the question goes to 47187’s right link. It is a thread aimed at 47828 — one hop, and visit 12 speaks 47828. Count what just happened: three visits, three advances, two kinds of payment — and no stack consulted at any point.',
+      'Check the same stretch on the recursion. After visiting 45905, the recursive walk must climb back through its frames — 46546’s, then 47828’s — before it can speak either of them. The threaded walk simply reads the answer from the link.',
       'Hence the stackless census on this stretch: thread, descent, thread — one hop, one hop, one hop — with the successor never more than one question away.',
     ],
     answer: 'From 45905: one thread hop to 46546, a one-hop descent to 47187, one thread hop to 47828 — three advances, three visits, no stack.',
@@ -4478,19 +4478,19 @@ export const blocks55b: Block[] = [
   {
     kind: 'equation',
     latex: '3 + 11 + 8 = 22',
-    note: 'The walk’s pointer ledger on the balanced fifteen: the 3-hop opening walk, the 7 descents costing 11 hops between them, and the 8 thread hops — 7 between names plus the terminal hop to the head — twenty-two pointer steps for fifteen visits and zero frames.',
+    note: 'The walk’s pointer ledger on the balanced fifteen, added up: the 3-hop opening walk, plus the 7 descents costing 11 hops between them, plus the 8 thread hops — 7 between names and the terminal hop to the head. That is twenty-two pointer steps, for fifteen visits and zero frames.',
   },
 
   {
     kind: 'callout',
     tone: 'insight',
     title: 'What the threads are, in one sentence',
-    text: 'The threads are the recursion’s memory, moved into the tree. Every frame the recursive inorder pushed — “I am 47828, come back to me when the left subtree is done” — existed to answer one question the walk would ask later: where do I go next? The threading answers that question permanently, in advance, in fields that were pointing at nothing: the successor from every leaf’s right link, the predecessor from every leaf’s left. Lesson 5.3’s two-child delete hunts the successor down the right subtree’s leftmost path; on the threaded tree that hunt is pre-paid at every node, and the predecessor hunt — the reverse audit the desk runs at day’s end — is pre-paid too. The doubly threaded tree walks the roster forward and backward with the same single pointer.',
+    text: 'Here is what the threads are, in one sentence: the recursion’s memory, moved into the tree. Think about what every frame of the recursive inorder really held. It held a little note — “I am 47828, come back to me when the left subtree is done.” And that note existed to answer one question the walk would ask later: where do I go next? The threading answers that question permanently, in advance, in fields that were pointing at nothing. The successor now lives in every leaf’s right link. The predecessor lives in every leaf’s left. Lesson 5.3’s two-child delete hunts the successor down the right subtree’s leftmost path; on the threaded tree that hunt is pre-paid at every node. And the predecessor hunt — the reverse audit the desk runs at day’s end — is pre-paid too. The doubly threaded tree walks the roster forward and backward with the same single pointer. That is the whole trick. Really.',
   },
 
   {
     kind: 'para',
-    text: 'One question remains before the lesson can honestly call itself complete, and it is the machine’s question rather than the mathematician’s. The walk’s one question — thread or child? — has been answered so far by looking at the drawing, where this book draws threads dashed and children solid. Memory has no dashes. A child link and a thread are both pointers aimed at nodes — 46546’s left field aims at 45905 as a parent’s child link, and 45905’s right field aims back at 46546 as a thread, identical machinery, opposite meanings — and if the machine cannot tell them apart, the successor rule fires the wrong payment and the walk leaves the sorted roster. The next section installs the smallest possible answer: one bit per link, thirty bits on the roster — the tag census.',
+    text: 'One question remains before the lesson can honestly call itself complete. It is the machine’s question, not the mathematician’s. The walk’s one question — thread or child? — has been answered so far by looking at the drawing. In this book’s figures, threads are dashed and children are solid. But memory has no dashes. Look closely: a child link and a thread are both pointers aimed at nodes. 46546’s left field aims at 45905 as a parent’s child link. 45905’s right field aims back at 46546 as a thread. Identical machinery — opposite meanings. And if the machine cannot tell them apart, the successor rule fires the wrong payment, and the walk leaves the sorted roster. So the next section installs the smallest possible answer: one bit per link, thirty bits on the roster — the tag census.',
   },
 ]
 
@@ -4688,23 +4688,23 @@ export const blocks55c: Block[] = [
 
   {
     kind: 'para',
-    text: 'The machine’s problem is indistinguishability, and it is worth seeing plainly before any bit is spent. A child link is a pointer aimed at a node; a thread is a pointer aimed at a node. On the threaded roster, 46546’s left field aims at 45905 as a parent’s child link, and 45905’s right field aims back at 46546 as a thread — identical machinery, opposite meanings, and no reading of the target can settle which is which, because sometimes adjacency and parentage coincide and sometimes a thread climbs three levels to the root. If the walk asks “thread or child?” of a field that cannot answer, the successor rule fires the wrong payment and the walk leaves the sorted roster. The threaded tree therefore tags every link with one bit: zero for a child link, one for a thread.',
+    text: 'The machine’s problem is indistinguishability — and it is worth seeing plainly before a single bit is spent. Say it simply: a child link is a pointer aimed at a node; a thread is also a pointer aimed at a node. On the threaded roster, 46546’s left field aims at 45905 as a parent’s child link. And 45905’s right field aims back at 46546 as a thread. Identical machinery, opposite meanings. Can the machine settle it by looking at the target? No. Sometimes adjacency and parentage coincide; sometimes a thread climbs three levels to the root. If the walk asks “thread or child?” of a field that cannot answer, the successor rule fires the wrong payment — and the walk leaves the sorted roster. So the threaded tree tags every link with one bit: zero for a child link, one for a thread. That one-bit mark is a **tag** — the smallest name-tag a link can wear.',
   },
 
   {
     kind: 'terms',
     items: [
       { term: 'tag', def: 'The one-bit mark that tells a child link from a thread: 0 for a child link, 1 for a thread. One tag per link — two per node.' },
-      { term: 'LT (left tag)', def: 'The tag on a node’s left link: LT = 0 means the left field aims at a child, LT = 1 means it is a thread to the predecessor.' },
-      { term: 'RT (right tag)', def: 'The tag on a node’s right link: RT = 0 means a child, RT = 1 a thread to the successor — the bit the stackless walk’s one question reads.' },
-      { term: 'the five-field record', def: 'The threaded node: PNR, LT, left link, RT, right link — lesson 5.2’s record grown two bits, nothing more.' },
-      { term: 'mixed node', def: 'A node owning one child link and one thread — the spine’s ordinary record: left thread running back up the column, right child running down it.' },
+      { term: 'LT (left tag)', def: 'The tag on a node’s left link. LT = 0 means the left field aims at a child; LT = 1 means it is a thread to the predecessor.' },
+      { term: 'RT (right tag)', def: 'The tag on a node’s right link. RT = 0 means a child; RT = 1 means a thread to the successor. This is the bit the stackless walk’s one question reads.' },
+      { term: 'the five-field record', def: 'The threaded node: PNR, LT, left link, RT, right link. It is lesson 5.2’s record grown two bits — nothing more.' },
+      { term: 'mixed node', def: 'A node owning one child link and one thread — the spine’s ordinary record. Its left thread runs back up the column, and its right child runs down it.' },
     ],
   },
 
   {
     kind: 'table',
-    caption: 'The tag census on the two fifteen-node witnesses — the perfect roster tree and the degenerate spine. Both carry thirty tag bits; only the arrangement differs, exactly as both carried the same sixteen nulls.',
+    caption: 'The tag census on the two fifteen-node witnesses: the perfect roster tree, and the degenerate spine. Both carry thirty tag bits. Only the arrangement differs — exactly as both carried the same sixteen nulls.',
     head: ['The node owns', 'LT · RT', 'On the perfect tree', 'On the spine'],
     rows: [
       ['a left child and a right child', '0 · 0', '7 nodes — every internal node', 'none'],
@@ -4715,18 +4715,18 @@ export const blocks55c: Block[] = [
 
   {
     kind: 'para',
-    text: 'The perfect tree’s census is all-or-nothing, and that is a property of the shape rather than of threading: a perfect tree’s nodes are either doubly internal — both fields children — or leaves — both fields null, and after conversion both threads. No perfect-tree node is mixed. The spine is the opposite census: fourteen of its fifteen nodes are mixed, a left thread running back up the column beside the right child that runs down it — and in the sorted direction the threaded spine is very nearly a doubly linked list, one hop each way along the column, the structure chapter 3 already owned. Fifteen nodes, two bits apiece, thirty bits in either arrangement — the tag census, like the null census before it, is a count the shape cannot change.',
+    text: 'The perfect tree’s census is all-or-nothing, and that comes from the shape, not from threading. A perfect tree’s nodes are either doubly internal — both fields children — or leaves, which held two nulls before conversion and hold two threads after. No perfect-tree node is a **mixed node**. The spine is the opposite census. Fourteen of its fifteen nodes are mixed: a left thread running back up the column, beside the right child that runs down it. And in the sorted direction, the threaded spine is very nearly a doubly linked list — one hop each way along the column, the very structure chapter 3 already owned. Now count: fifteen nodes, two bits apiece, thirty bits in either arrangement. The tag census, like the null census before it, is a count the shape cannot change.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 4. Read the tags — the perfect tree and the spine',
     steps: [
-      'Take the perfect tree’s storeys top down: the root 45264, then 42640 and 47828, then the level-2 four — seven internal records, each owning two children, each reading LT 0, RT 0.',
-      'So, the leaf storey: the eight leaves, from 41207 to the unpinned last — each owned two nulls before conversion, and each reads LT 1, RT 1 after: doubly threaded.',
-      'Now, the spine: walk the column top down — every node but the deepest owns one right child and one left thread, LT 1, RT 0, fourteen times; the deepest owns two threads, LT 1, RT 1.',
-      'Check the bit ledger both times: 15 nodes × 2 bits = 30 bits, and inside it the link ledger — 14 child links + 16 threads = 30 links, each link owning exactly the one bit that names it.',
-      'Hence the census read honestly: the perfect tree spends its thirty bits with no mixing at all, and the spine spends the same thirty the same fourteen-and-sixteen way, arranged as a column of mixed records ending in one doubly threaded node.',
+      'Take the perfect tree’s storeys, top down. The root 45264; then 42640 and 47828; then the level-2 four. That is seven internal records, each owning two children — each reading **LT (left tag)** 0, **RT (right tag)** 0.',
+      'So, the leaf storey: the eight leaves, from 41207 to the unpinned last. Each owned two nulls before conversion. Each reads LT 1, RT 1 after — doubly threaded.',
+      'Now, the spine. Walk the column top down. Every node but the deepest owns one right child and one left thread — LT 1, RT 0 — fourteen times over. The deepest owns two threads: LT 1, RT 1.',
+      'Check the bit ledger both times: 15 nodes × 2 bits = 30 bits. Inside it sits the link ledger — 14 child links + 16 threads = 30 links, each link owning exactly the one bit that names it.',
+      'Hence the census, read honestly. The perfect tree spends its thirty bits with no mixing at all. The spine spends the same thirty, the same fourteen-and-sixteen way — arranged as a column of mixed records, ending in one doubly threaded node.',
     ],
     answer: 'The perfect tree: 7 records at (0, 0) and 8 at (1, 1); the spine: 14 at (1, 0) and 1 at (1, 1) — thirty tag bits either way, one per link.',
   },
@@ -4735,17 +4735,17 @@ export const blocks55c: Block[] = [
     kind: 'callout',
     tone: 'warn',
     title: 'Two classic threaded-tree misreads',
-    text: 'First, a thread does not create a child: 45905’s right thread points at 46546, but that does not hang her under him a second time — she is already his left child by a child link, and the thread says successor, not daughter. Conversely, the unpinned leaf at 43952’s right holds a thread aimed at the root, and no one would read that as parentage. The tag, never the target, tells the kind — a figure drawn without tags is a figure that cannot be read. Second, the tag census is per link, not per threaded node: the seven internal nodes carry tags too, both reading 0, and a candidate who counts only the leaves’ tags arrives at 16 bits, not 30 — the machine asks its question at every link, so every link owns a bit.',
+    text: 'Two more traps, and both are classics. Trap one: a thread does not create a child. 45905’s right thread points at 46546 — but that does not hang her under him a second time. She is already his left child by a child link, and the thread says successor, not daughter. Flip it around: the unpinned leaf at 43952’s right holds a thread aimed at the root — and nobody would read that as parentage. The tag tells you the kind of a link; the target never does. A figure drawn without tags is a figure that cannot be read. Trap two: the tag census is per link, not per threaded node. The seven internal nodes carry tags too, both reading 0. A candidate who counts only the leaves’ tags arrives at 16 bits, not 30. The machine asks its question at every link — so every link owns a bit.',
   },
 
   {
     kind: 'para',
-    text: 'The tags also charge the write side, and the register should know the price before adopting the design. Lesson 5.3’s insert was a failed search plus one link write: the fresh booking grafts at the null link where its own search ended. But the threaded tree has no null links — the grafting seat is occupied by a thread, and that thread holds exactly the gap information this lesson built. So the threaded insert inherits: the fresh leaf’s thread on the gap side takes over the aim the old thread held, its other thread aims at its parent, the parent’s field re-aims at the fresh node, and the parent’s tag flips from thread to child. One link re-aimed has become a link re-aimed, a tag flipped and two threads set at birth — still a constant handful of writes, still O(h) once the search walk is paid, but no longer the plain tree’s single-write graft. The AVL’s rotations pay the same rent on the links they turn. The threaded tree is a structure that answers walking questions instantly and charges for every change of shape — that is the register’s honest trade.',
+    text: 'The tags also charge the write side, and the register should know the price before adopting the design. Recall lesson 5.3’s insert. It was a failed search plus one link write: the fresh booking grafts at the null link where its own search ended. But the threaded tree has no null links. The grafting seat is occupied by a thread — and that thread holds exactly the gap information this lesson built. So the threaded insert inherits work. The fresh leaf’s thread on the gap side takes over the aim the old thread held. Its other thread aims at its parent. The parent’s field re-aims at the fresh node. And the parent’s tag flips from thread to child. One link re-aimed has become a link re-aimed, a tag flipped, and two threads set at birth. Still a constant handful of writes. Still O(h) once the search walk is paid. But no longer the plain tree’s single-write graft. The AVL’s rotations pay the same rent on the links they turn. So here is the register’s honest trade: the threaded tree answers walking questions instantly, and charges for every change of shape.',
   },
 
   {
     kind: 'para',
-    text: 'The full ledger, then, so this lesson’s idea is never mis-sold. The threads themselves are free — they ride in fields already paid for, sixteen aims moved from nothing to neighbours. The tags cost two bits per node, thirty on the roster — under four bytes for the whole register — and they are not optional, because without them the walk’s one question has no answer. The insert costs a handful of writes where the plain tree spent one. And the walk gains: fifteen visits with zero frames, the successor and predecessor one hop from every leaf, the roster walkable forward and backward from any node with a single pointer in hand. The AVL build of lesson 5.4 bought logarithmic height with a law and its rotations; the threading buys stackless walking with sixteen re-aimed nulls and thirty bits — and the two ideas compose, because an AVL tree can be threaded as well: the balance law fixes the shape, the threads sew the sorted order through it.',
+    text: 'Now the full ledger, so this lesson’s idea is never mis-sold — line by line. The threads themselves are free. They ride in fields already paid for: sixteen aims moved from nothing to neighbours. The tags cost two bits per node — thirty on the roster, under four bytes for the whole register. And they are not optional, because without them the walk’s one question has no answer. The insert costs a handful of writes, where the plain tree spent one. And the walk gains: fifteen visits with zero frames. The successor and predecessor sit one hop from every leaf. The roster walks forward and backward from any node, with a single pointer in hand. Now compare the neighbours. The AVL build of lesson 5.4 bought logarithmic height with a law and its rotations. The threading buys stackless walking with sixteen re-aimed nulls and thirty bits. And the two ideas compose — an AVL tree can be threaded as well. The balance law fixes the shape; the threads sew the sorted order through it.',
   },
 
   { kind: 'heading', text: 'The register — the threaded tree, named' },
@@ -4754,34 +4754,34 @@ export const blocks55c: Block[] = [
     kind: 'callout',
     tone: 'historical',
     title: '1960 — Perlis and Thornton name the threads',
-    text: 'The threaded list arrives in 1960, in a report on symbol manipulation by Alan J. Perlis and C. Thornton — two years before Adelson-Velskii and Landis reported the AVL, which makes the thread one of the oldest named ideas in the entire data-structures register. The name is the idea: a thread is what sews a linear order through a branching shape — the sorted roster stitched through the family tree, one stitch per empty seat. The 1960 report worked the device on lists; the binary-tree form followed and settled into the survey literature, and the drawing with dashed curves climbing out of the leaves became the standard figure every examination has imitated since. When this book draws threads dashed and children solid, it is drawing a convention older than most programming languages.',
+    text: 'The threaded list arrives in 1960, in a report on symbol manipulation by Alan J. Perlis and C. Thornton. That is two years before Adelson-Velskii and Landis reported the AVL — which makes the thread one of the oldest named ideas in the entire data-structures register. The name is the idea. What does a real thread do? It sews. And a thread here is what sews a linear order through a branching shape: the sorted roster stitched through the family tree, one stitch per empty seat. The 1960 report worked the device on lists. The binary-tree form followed, and settled into the survey literature. The drawing — dashed curves climbing out of the leaves — became the standard figure every examination has imitated since. So when this book draws threads dashed and children solid, it is drawing a convention older than most programming languages.',
   },
 
   {
     kind: 'callout',
     tone: 'exam',
     title: 'THE EXAMINATION REGISTER — the 2026-11-15 audit and the identification families',
-    text: 'The project’s computer-science coverage audit of 2026-11-15 swept the seven examinations it tracks — GATE, UGC NET, IOI, CUET-UG, IB, A-Level and AP — and the threaded binary tree came out named: the UGC NET Computer Science and Applications register, code 87, lists the threaded binary tree verbatim in its data-structures unit, routed to this book, and the GATE CSE Section 4 tree family carries the threaded tree as its identification territory. The standing question families are few and sharp: which links are threads on a drawn tree; where a given thread points; the successor from a given node — one thread hop or a leftmost hunt; and the two censuses, n + 1 null links and two tag bits per node. Every one of them is answerable from this lesson’s ledger, and the drills below are the hand-walking kind.',
+    text: 'The project’s computer-science coverage audit of 2026-11-15 swept the seven examinations it tracks — GATE, UGC NET, IOI, CUET-UG, IB, A-Level and AP. And the threaded binary tree came out named. The UGC NET Computer Science and Applications register, code 87, lists the threaded binary tree verbatim in its data-structures unit, routed to this book. And the GATE CSE Section 4 tree family carries the threaded tree as its identification territory. The standing question families are few and sharp. Which links are threads, on a drawn tree? Where does a given thread point? What is the successor from a given node — one thread hop, or a leftmost hunt? And the two censuses: n + 1 null links, and two tag bits per node. Every one of them is answerable from this lesson’s ledger — and the drills below are the hand-walking kind.',
   },
 
   {
     kind: 'para',
-    text: 'The identification drill deserves its method written out, because a threaded-tree figure in an examination is a census question wearing a drawing, and the method is three questions asked in order:',
+    text: 'The identification drill deserves its method written out. Why? Because a threaded-tree figure in an examination is a census question wearing a drawing. And the method is three questions, asked in order:',
   },
 
   {
     kind: 'list',
     marker: 'decimal',
     items: [
-      'Walk the solid links first and name the parent-child shape — the family before the order: who is the root, who hangs under whom, which nodes are the leaves.',
-      'Write the inorder sequence next — the sorted roster — and number the names: every thread points along this sequence and only along it.',
-      'Read each dashed link against the sequence: a thread must aim at the adjacent name — successor from a right link, predecessor from a left — and the two end threads aim at the head. Any dashed link that violates the adjacency convicts the drawing.',
+      'Walk the solid links first, and name the parent-child shape — the family before the order. Who is the root? Who hangs under whom? Which nodes are the leaves?',
+      'Write the inorder sequence next — the sorted roster — and number the names. Every thread points along this sequence, and only along it.',
+      'Read each dashed link against the sequence. A thread must aim at the adjacent name — successor from a right link, predecessor from a left — and the two end threads aim at the head. Any dashed link that violates the adjacency convicts the drawing.',
     ],
   },
 
   {
     kind: 'para',
-    text: 'And so the tree chapter’s last invention on the pointer side stands complete, with one door left in the unit. The AVL spent the arrival order’s power; the threads spent the null links; and the desk’s register can now walk its roster sorted with nothing but its own fields — balanced, stackless, threaded. The door that remains is the disk’s: lesson 5.6 fans the tree out — nodes of many seats, short and wide, the B-family with its B+ cousin — because a disk read prices the whole node and not the single link, and the tall thin pointer tree is the wrong shape for hardware that fetches blocks. The B-family grows here in this book’s last tree lesson, and the Database Management Systems book carries the family onto the disk itself, per the shelf’s no-duplication contract, cross-referenced at the hand-off and never duplicated. The register’s balance problem is solved twice over; what is left is to seat the tree on the hardware it will actually live on.',
+    text: 'And so the tree chapter’s last invention on the pointer side stands complete — with one door left in the unit. Look at what the two lessons built together. The AVL spent the arrival order’s power. The threads spent the null links. And the desk’s register can now walk its roster sorted with nothing but its own fields — balanced, stackless, threaded. The door that remains is the disk’s. Lesson 5.6 fans the tree out: nodes of many seats, short and wide — the B-family with its B+ cousin. Why the new shape? Because a disk read prices the whole node, not the single link — and the tall thin pointer tree is the wrong shape for hardware that fetches blocks. The B-family grows here, in this book’s last tree lesson. The Database Management Systems book carries the family onto the disk itself — per the shelf’s no-duplication contract, cross-referenced at the hand-off, never duplicated. The register’s balance problem is solved twice over. What is left is to seat the tree on the hardware it will actually live on.',
   },
 
   {
@@ -4799,7 +4799,7 @@ export const blocks55c: Block[] = [
         ],
         answer: 3,
         explain:
-          'The ledger is the arithmetic of fields: fifteen nodes × two links = 30 fields; the tree law of lesson 5.1 spends n − 1 = 14 of them on children — every node but the root is one parent’s child, once each — and the remaining 30 − 14 = 16 = n + 1 are null — option 3, confirmed by the leaf census: the perfect tree’s eight leaves hold two apiece, 8 × 2 = 16. Option 0 stops at the tree law’s own count: n − 1 = 14 is the child-link census, the edges — the nulls are what the ledger has left after the children are subtracted, so answering 14 prices the edges and forgets the empties. Option 1 halves the record: every node carries two links, and on a balanced tree the internal nodes hold no nulls at all. Option 2 quotes the field total 30 and forgets the subtraction — 30 is 2n, the links in all, and fourteen of them are busy being children. Option 4 undercounts twice over: a leaf owns TWO null links, not one, and the census counts fields rather than holders — the perfect tree’s eight leaves hold sixteen nulls between them, and the AVL build at height 4 is not even the perfect tree.',
+          'The ledger is the arithmetic of fields. Fifteen nodes × two links = 30 fields. The tree law of lesson 5.1 spends n − 1 = 14 of them on children — every node but the root is one parent’s child, once each. The remaining 30 − 14 = 16 = n + 1 are null — option 3. The leaf census confirms it: the perfect tree’s eight leaves hold two apiece, 8 × 2 = 16. Option 0 stops at the tree law’s own count. n − 1 = 14 is the child-link census — the edges. The nulls are what the ledger has left after the children are subtracted. Answering 14 prices the edges and forgets the empties. Option 1 halves the record: every node carries two links, and on a balanced tree the internal nodes hold no nulls at all. Option 2 quotes the field total 30 and forgets the subtraction — 30 is 2n, the links in all, and fourteen of them are busy being children. Option 4 undercounts twice over. A leaf owns TWO null links, not one. And the census counts fields, not holders. The perfect tree’s eight leaves hold sixteen nulls between them — and the AVL build at height 4 is not even the perfect tree.',
       },
       {
         q: 'The roster tree is threaded: every null right link now aims at its node’s inorder successor, every null left link at its predecessor. Where does Kiran’s node 47187’s right link point?',
@@ -4812,7 +4812,7 @@ export const blocks55c: Block[] = [
         ],
         answer: 2,
         explain:
-          '47187 is 46546’s right child and holds no subtree of his own, so he is the last name of that whole subtree — the sorted roster’s next name after Kiran is 47828, and the threading rule aims a null right link exactly there, one hop and two storeys up — option 2, and this is the walk’s visit-11 advance. Option 0 stitches the wrong order into the links: threads carry the INORDER adjacency, never the level order, and 49110 is not even Kiran’s inorder neighbour — he stands two names later. Option 1 confuses the two relations that sometimes coincide: 46546 is indeed Kiran’s parent, but the parent sits on the LEFT thread’s side — the predecessor thread aims back at 46546, while the successor thread continues up the roster to 47828. Option 3 over-generalises the end case: only the roster’s LAST name’s right thread anchors at the head — every other leaf’s right link has a perfectly good neighbour to aim at. Option 4 describes the single-threaded variant, and backwards: that variant threads the RIGHT links precisely because they carry the forward walk, leaving the left nulls alone.',
+          '47187 is 46546’s right child, and he holds no subtree of his own. So he is the last name of that whole subtree. The sorted roster’s next name after Kiran is 47828 — and the threading rule aims a null right link exactly there, one hop and two storeys up. That is option 2, and it is the walk’s visit-11 advance. Option 0 stitches the wrong order into the links. Threads carry the INORDER adjacency, never the level order — and 49110 is not even Kiran’s inorder neighbour. He stands two names later. Option 1 confuses the two relations that sometimes coincide. 46546 is indeed Kiran’s parent. But the parent sits on the LEFT thread’s side: the predecessor thread aims back at 46546, while the successor thread continues up the roster to 47828. Option 3 over-generalises the end case. Only the roster’s LAST name’s right thread anchors at the head — every other leaf’s right link has a perfectly good neighbour to aim at. Option 4 describes the single-threaded variant, and backwards: that variant threads the RIGHT links precisely because they carry the forward walk, leaving the left nulls alone.',
       },
       {
         q: 'The stackless inorder walk has just visited Indrayani’s node 45905. How does it advance, and where does it land?',
@@ -4825,7 +4825,7 @@ export const blocks55c: Block[] = [
         ],
         answer: 4,
         explain:
-          '45905 is a leaf, so her right link was null in the plain tree and is a successor thread after conversion — the rule’s first payment fires: follow it, one hop, landing at 46546, visit 10 of the walk — option 4. Option 0 denies the whole design: the threaded walk holds one node pointer and pushes no frames — that is what stackless means, and the threads exist precisely so no return address is ever needed. Option 1 walks backwards: the left threads carry the PREDECESSOR walk, the desk’s reverse audit — and 45264 is indeed her left-thread target, but the forward walk asks the right link. Option 2 fires the wrong payment: the leftmost hunt is what a CHILD right link costs — the walk from the root pays it, three hops down to 45905 herself — and a leaf has no right child to descend. Option 3 reads the drawing’s geometry instead of the roster’s order: 47187 sits two names later on her storey, but the next name after 45905 is 46546, one storey up.',
+          '45905 is a leaf. So her right link was null in the plain tree — and after conversion it is a successor thread. The rule’s first payment fires: follow it, one hop, landing at 46546, visit 10 of the walk — option 4. Option 0 denies the whole design. The threaded walk holds one node pointer and pushes no frames — that is what stackless means. The threads exist precisely so that no return address is ever needed. Option 1 walks backwards. The left threads carry the PREDECESSOR walk — the desk’s reverse audit. And 45264 is indeed her left-thread target, but the forward walk asks the right link. Option 2 fires the wrong payment. The leftmost hunt is what a CHILD right link costs — the walk from the root pays it, three hops down to 45905 herself. And a leaf has no right child to descend. Option 3 reads the drawing’s geometry instead of the roster’s order. 47187 sits two names later on her storey, but the next name after 45905 is 46546, one storey up.',
       },
       {
         q: 'What does the threaded tree pay for its stackless walk — the representation census, named honestly?',
@@ -4838,7 +4838,7 @@ export const blocks55c: Block[] = [
         ],
         answer: 3,
         explain:
-          'A child link and a thread are indistinguishable as pointers — 46546’s left field aims at 45905 as a child link, and 45905’s right field aims back at 46546 as a thread, identical machinery, opposite meanings — so every link needs one bit to say which: two bits per node, fifteen nodes, thirty bits — option 3, the tag census. Option 0 is half right and therefore wrong: the threads ride free, but the TAGS are the rent — without them the walk’s one question, thread or child, has no answer, and the design collapses. Option 1 adds a field the record never needed: the thread replaces the null in the SAME field — the record keeps its two links and gains two bits, not a third pointer. Option 2 multiplies the head by sixteen: the classic design seats ONE header record for the whole ring, anchored by the two end threads — not one per thread. Option 4 doubles the register: nothing is copied — the same fifteen records carry the family order in their child links and the sorted order in their threads, sixteen re-aimed fields and thirty bits.',
+          'A child link and a thread are indistinguishable as pointers. 46546’s left field aims at 45905 as a child link; 45905’s right field aims back at 46546 as a thread. Identical machinery, opposite meanings. So every link needs one bit to say which: two bits per node, fifteen nodes, thirty bits — option 3, the tag census. Option 0 is half right, and therefore wrong. The threads ride free, but the TAGS are the rent. Without them the walk’s one question — thread or child — has no answer, and the design collapses. Option 1 adds a field the record never needed. The thread replaces the null in the SAME field — the record keeps its two links and gains two bits, not a third pointer. Option 2 multiplies the head by sixteen. The classic design seats ONE header record for the whole ring, anchored by the two end threads — not one per thread. Option 4 doubles the register. Nothing is copied: the same fifteen records carry the family order in their child links and the sorted order in their threads — sixteen re-aimed fields and thirty bits.',
       },
       {
         q: 'The computer-science coverage audit of 2026-11-15 swept the shelf’s examination register. Where does the threaded binary tree stand in it?',
@@ -4851,7 +4851,7 @@ export const blocks55c: Block[] = [
         ],
         answer: 1,
         explain:
-          'The 2026-11-15 audit swept the seven examinations the project tracks and routed each computer-science topic to the shelf book that owns it, and the threaded binary tree came out NAMED — the UGC NET code-87 register lists it verbatim among its data structures, routed to this book, and the GATE CSE Section 4 tree family is where its identification questions live — option 1. Option 0 invents a retirement: nothing was retired — the AVL and the red-black hold the balance seats (the red-black in the Algorithms book, cross-referenced), and the threaded tree holds this seat beside them. Option 2 misplaces the name: the CUET-UG 308 register routes its stack, queue and hashing lines to this book, but the threaded tree is not among its named lines — the verbatim listing belongs to UGC NET. Option 3 misroutes the whole family: the tree structures live in THIS book — it is the red-black alone that the no-duplication contract seats in the Algorithms book. Option 4 misroutes to the disk: the B-family is routed to this book by the audit — lesson 5.6 grows it here, with the Database Management Systems book carrying the disk-scale treatment — but the threaded tree is a pointer-side structure and stays here.',
+          'The 2026-11-15 audit swept the seven examinations the project tracks. It routed each computer-science topic to the shelf book that owns it. And the threaded binary tree came out NAMED. The UGC NET code-87 register lists it verbatim among its data structures, routed to this book. And the GATE CSE Section 4 tree family is where its identification questions live — option 1. Option 0 invents a retirement. Nothing was retired. The AVL and the red-black hold the balance seats — the red-black in the Algorithms book, cross-referenced — and the threaded tree holds this seat beside them. Option 2 misplaces the name. The CUET-UG 308 register routes its stack, queue and hashing lines to this book. But the threaded tree is not among its named lines — the verbatim listing belongs to UGC NET. Option 3 misroutes the whole family. The tree structures live in THIS book; it is the red-black alone that the no-duplication contract seats in the Algorithms book. Option 4 misroutes to the disk. The B-family is routed to this book by the audit — lesson 5.6 grows it here, with the Database Management Systems book carrying the disk-scale treatment. But the threaded tree is a pointer-side structure, and it stays here.',
       },
     ],
   },
@@ -4866,22 +4866,22 @@ export const blocks55c: Block[] = [
           {
             q: 'The null census, two shapes. (a) The median-first roster tree of lesson 5.3 — the perfect fifteen at height 3. (b) The degenerate right spine the same roster built in sorted order. Count the null links on each, naming which nodes hold them, and confirm both land on the same number.',
             solution: [
-              'Take (a) the perfect tree: its bottom storey holds eight leaves, every one a node with no children, so each holds two null links — 8 × 2 = 16 — and the seven internal nodes above them hold none.',
-              'So, the arithmetic check on the same shape: 2 × 15 = 30 fields, the tree law spends n − 1 = 14 on children, and 30 − 14 = 16 = n + 1 — the leaf census and the link ledger agree.',
-              'Now, (b) the spine: fifteen nodes stack one right child deep, and every node’s LEFT link is null — fifteen left nulls down the column — while only the deepest node’s right link is null — one right null.',
+              'Take (a) the perfect tree. Its bottom storey holds eight leaves, and every one is a node with no children. So each holds two null links — 8 × 2 = 16 — and the seven internal nodes above them hold none.',
+              'So, the arithmetic check on the same shape. 2 × 15 = 30 fields; the tree law spends n − 1 = 14 on children; and 30 − 14 = 16 = n + 1. The leaf census and the link ledger agree.',
+              'Now, (b) the spine. Fifteen nodes stack one right child deep. Every node’s LEFT link is null — fifteen left nulls down the column — while only the deepest node’s right link is null: one right null.',
               'Check the arithmetic again: 15 + 1 = 16 = n + 1, the same number the perfect tree carries, on a shape nothing like it.',
-              'Hence the shape-independence: the null census is n + 1 whatever the shape — the perfect tree spreads its sixteen over eight leaves, the spine concentrates them in a column, and the count never moves.',
+              'Hence the shape-independence. The null census is n + 1 whatever the shape. The perfect tree spreads its sixteen over eight leaves; the spine concentrates them in a column; and the count never moves.',
             ],
             answer: 'Both trees carry 16 null links: the perfect tree’s eight leaves hold two apiece; the spine holds fifteen null left links along the column plus the deepest node’s null right link — n + 1 = 16 either way.',
           },
           {
-            q: 'Name the threads. The roster tree is threaded. Say where each of these four links points after threading, and name each thread’s kind: (a) 45905’s null left link; (b) 45905’s null right link; (c) 47187’s null right link; (d) 41207’s null right link.',
+            q: 'Name the threads. The roster tree is threaded. Say where each of these four links points after threading, and name each thread’s kind. The four: (a) 45905’s null left link; (b) 45905’s null right link; (c) 47187’s null right link; (d) 41207’s null right link.',
             solution: [
-              'Take (a): 45905’s left link was null, and threading aims null left links at the inorder predecessor — the sorted roster’s name before Indrayani is Harsh’s 45264, so her left thread points at 45264.',
-              'So, (b): her right thread aims at her inorder successor — 45905 is 46546’s left child and holds no right subtree, so the next name after hers is 46546: the thread points up at her own parent.',
-              'Now, (c): 47187 is 46546’s right child, the last name of that subtree, so the next name in the sorted roster is 47828 — Kiran’s right thread points at 47828.',
-              'Check (d): 41207 is the roster’s very first name; his null right link becomes a thread to the second name, 41538 — the tree’s smallest interior gap, crossed by its smallest thread.',
-              'Hence the census of the four: one predecessor thread and three successor threads — and (b) carries the classic surprise, a successor thread that points at the node’s own parent.',
+              'Take (a). 45905’s left link was null. Threading aims null left links at the inorder predecessor — and the sorted roster’s name before Indrayani is Harsh’s 45264. So her left thread points at 45264.',
+              'So, (b): her right thread aims at her inorder successor. 45905 is 46546’s left child and holds no right subtree. The next name after hers is 46546 — the thread points up at her own parent.',
+              'Now, (c): 47187 is 46546’s right child, the last name of that subtree. So the next name in the sorted roster is 47828 — Kiran’s right thread points at 47828.',
+              'Check (d): 41207 is the roster’s very first name. His null right link becomes a thread to the second name, 41538 — the tree’s smallest interior gap, crossed by its smallest thread.',
+              'Hence the census of the four: one predecessor thread and three successor threads. And (b) carries the classic surprise — a successor thread that points at the node’s own parent.',
             ],
             answer: '(a) 45905’s left thread → 45264; (b) her right thread → 46546, her own parent; (c) 47187’s right thread → 47828; (d) 41207’s right thread → 41538 — one predecessor thread, three successor threads.',
           },
@@ -4893,17 +4893,17 @@ export const blocks55c: Block[] = [
           {
             q: 'Successor, three ways — thread or descent. The stackless walk advances from each node it visits. For each of the five pinned nodes 41207, 45264, 45905, 46546 and 47187, say whether the advance rides a thread or descends child links, and name where it lands.',
             solution: [
-              'Take 41207: his right link was null, so after threading it is a successor thread — the advance is one thread hop, landing at 41538.',
-              'So, 45264: the root’s right link is a child link, and the descent rule fires — go right to 47828, then left while the left link is a child: 47828’s left is 46546, 46546’s left is 45905, and 45905’s left is a thread — three hops, landing at 45905.',
-              'Now, 45905: her right link is a thread aimed at 46546 — one hop, landing at her own parent.',
-              'Check 46546: his right link is the child 47187, and 47187’s left link is a thread — the descent is a single hop right, landing at 47187, himself the leftmost of that one-node subtree.',
-              'Hence 47187: his right link is a thread aimed at 47828 — one hop. The census of the five: three thread hops and two descents (three hops and one hop) — the successor is one hop away whenever the right link is a thread, a leftmost hunt whenever it is a child.',
+              'Take 41207. His right link was null, so after threading it is a successor thread. The advance is one thread hop, landing at 41538.',
+              'So, 45264. The root’s right link is a child link, and the descent rule fires. Go right to 47828, then left while the left link is a child: 47828’s left is 46546; 46546’s left is 45905; and 45905’s left is a thread. Three hops, landing at 45905.',
+              'Now, 45905. Her right link is a thread aimed at 46546 — one hop, landing at her own parent.',
+              'Check 46546. His right link is the child 47187, and 47187’s left link is a thread. The descent is a single hop right, landing at 47187 — himself the leftmost of that one-node subtree.',
+              'Hence 47187: his right link is a thread aimed at 47828 — one hop. And the census of the five: three thread hops and two descents (three hops and one hop). The successor is one hop away whenever the right link is a thread, and a leftmost hunt whenever it is a child.',
             ],
             answer: '41207 → one thread hop to 41538; 45264 → a three-hop descent to 45905; 45905 → one thread hop to 46546; 46546 → a one-hop descent to 47187; 47187 → one thread hop to 47828 — three thread hops, two descents.',
             figures: [
               {
                 caption:
-                  'The successor hop plate for this solution: the thread hop from 41207 to 41538 in one hop; the root’s three-hop descent — right to 47828, left to 46546, left to 45905, the leftmost of the right subtree; and 46546’s one-hop descent to 47187, whose left link is itself a thread — with the rule strip stating the successor rule.',
+                  'The successor hop plate for this solution. It shows the thread hop from 41207 to 41538 in one hop; the root’s three-hop descent — right to 47828, left to 46546, left to 45905, the leftmost of the right subtree; and 46546’s one-hop descent to 47187, whose left link is itself a thread. The rule strip states the successor rule.',
                 svg: ds55SuccessorHopSvg(),
               },
             ],
@@ -4911,11 +4911,11 @@ export const blocks55c: Block[] = [
           {
             q: 'The predecessor walk — threading runs both ways. The roster tree is fully threaded, so the reverse inorder walk rides the left threads. Walk backward from Kiran’s 47187 until you reach Harsh’s 45264, naming each advance: thread hop or descent.',
             solution: [
-              'Take the start: 47187’s left link is a thread aimed at his predecessor 46546 — the first backward step is one thread hop, up to his own parent.',
-              'So, from 46546: his left link is a CHILD, aimed at 45905, so the predecessor rule mirrors the successor rule — go left once, then right while the right link is a child. 45905’s right link is a thread, so she is herself the rightmost of that subtree: the descent is one hop, landing at 45905.',
-              'Now, from 45905: her left link is a thread aimed at her predecessor — the roster’s name before hers is 45264 — one thread hop lands at the root.',
-              'Check the whole walk: 47187 → 46546 → 45905 → 45264 — two thread hops and one one-hop descent, three backward steps, no stack consulted at any of them.',
-              'Hence the double threading’s gift: the same tree carries the forward walk on its right threads and the backward walk on its left threads, and neither walk remembers anything the tree does not already hold.',
+              'Take the start. 47187’s left link is a thread aimed at his predecessor 46546 — the first backward step is one thread hop, up to his own parent.',
+              'So, from 46546. His left link is a CHILD, aimed at 45905 — so the predecessor rule mirrors the successor rule: go left once, then right while the right link is a child. 45905’s right link is a thread, so she is herself the rightmost of that subtree. The descent is one hop, landing at 45905.',
+              'Now, from 45905. Her left link is a thread aimed at her predecessor — the roster’s name before hers is 45264. One thread hop lands at the root.',
+              'Check the whole walk: 47187 → 46546 → 45905 → 45264. Two thread hops and one one-hop descent — three backward steps, and no stack consulted at any of them.',
+              'Hence the double threading’s gift. The same tree carries the forward walk on its right threads, and the backward walk on its left threads. And neither walk remembers anything the tree does not already hold.',
             ],
             answer: '47187 →(thread hop) 46546 →(one-hop descent: left to 45905, the rightmost of that subtree) 45905 →(thread hop) 45264 — three backward steps, no stack.',
           },
@@ -4927,29 +4927,29 @@ export const blocks55c: Block[] = [
           {
             q: 'The tag census, two shapes. (a) Read the tag pairs of the median-first tree’s fifteen nodes. (b) Read the tag pairs of the fifteen-node right spine. Give each shape’s census and count the tag bits each carries.',
             solution: [
-              'Take (a) the perfect tree: its seven internal nodes — 45264, 42640, 47828, 41538, 43952, 46546 and 49110 — each own two child links, so each reads (0, 0); its eight leaves each own two threads after conversion, so each reads (1, 1).',
-              'So, the bit count: fifteen nodes × two tag bits = 30 bits, and no node on the perfect tree is mixed — a node is either doubly internal or doubly threaded.',
-              'Now, (b) the spine: fourteen of the fifteen nodes own a right child but a null left — after threading, a left thread beside a right child, the pair (1, 0) — and the deepest node, owning no children at all, reads (1, 1).',
-              'Check the arithmetic on the spine too: 14 nodes × 2 bits + 1 node × 2 bits = 30 bits again — the tag census is n × 2 whatever the shape, exactly as the null census was n + 1 whatever the shape.',
-              'Hence the honest ledger: 30 bits buy the machine its one distinction — child or thread — at every one of the 30 links; the perfect tree spends them fourteen-and-sixteen (14 child links, 16 threads) with no mixing, and the spine spends the same fourteen-and-sixteen as a column of mixed records ending in one doubly threaded node.',
+              'Take (a) the perfect tree. Its seven internal nodes — 45264, 42640, 47828, 41538, 43952, 46546 and 49110 — each own two child links, so each reads (0, 0). Its eight leaves each own two threads after conversion, so each reads (1, 1).',
+              'So, the bit count: fifteen nodes × two tag bits = 30 bits. And no node on the perfect tree is mixed — a node is either doubly internal or doubly threaded.',
+              'Now, (b) the spine. Fourteen of the fifteen nodes own a right child but a null left — after threading, a left thread beside a right child, the pair (1, 0). And the deepest node, owning no children at all, reads (1, 1).',
+              'Check the arithmetic on the spine too: 14 nodes × 2 bits + 1 node × 2 bits = 30 bits again. The tag census is n × 2 whatever the shape — exactly as the null census was n + 1 whatever the shape.',
+              'Hence the honest ledger. 30 bits buy the machine its one distinction — child or thread — at every one of the 30 links. The perfect tree spends them fourteen-and-sixteen (14 child links, 16 threads) with no mixing. And the spine spends the same fourteen-and-sixteen as a column of mixed records, ending in one doubly threaded node.',
             ],
             answer: 'The perfect tree: 7 nodes at (0, 0) and 8 at (1, 1), no mixed node; the spine: 14 nodes at (1, 0) and 1 at (1, 1) — thirty tag bits on either shape, one bit per link.',
             figures: [
               {
                 caption:
-                  'The tag census plate for this solution: the five-field record with its one-bit LT and RT; the perfect tree’s all-or-nothing census — seven doubly internal nodes at (0, 0), eight doubly threaded leaves at (1, 1); the spine’s column of fourteen mixed records at (1, 0) with one doubly threaded end at (1, 1); and the ledger of thirty bits over thirty links.',
+                  'The tag census plate for this solution. It shows the **five-field record** with its one-bit LT and RT; the perfect tree’s all-or-nothing census — seven doubly internal nodes at (0, 0), eight doubly threaded leaves at (1, 1); the spine’s column of fourteen mixed records at (1, 0) with one doubly threaded end at (1, 1); and the ledger of thirty bits over thirty links.',
                 svg: ds55TagPlateSvg(),
               },
             ],
           },
           {
-            q: 'The memory ledger — what the threads buy. The recursive inorder walk of lesson 5.2 and the threaded walk of this lesson, both on the height-3 roster tree. Census each: the memory each consults, the visits each makes, and the threaded walk’s pointer steps in full (the opening walk, the descents, the thread hops, the terminal hop).',
+            q: 'The memory ledger — what the threads buy. Put the recursive inorder walk of lesson 5.2 and the threaded walk of this lesson on the same height-3 roster tree. Census each one: the memory each consults, the visits each makes, and the threaded walk’s pointer steps in full (the opening walk, the descents, the thread hops, the terminal hop).',
             solution: [
-              'Take the recursion first: the inorder of lesson 5.2 visits each node once — fifteen visits, the sorted roster aloud — and its live frames stack one per level: at most 4 frames while it stands deepest, since the tree’s height is 3.',
-              'So, the threaded walk on the same tree: the same fifteen visits — the identical census — but zero frames, because the walk holds nothing but its current node pointer.',
-              'Now, the pointer census of the threaded walk: the opening leftmost walk costs 3 hops (45264 → 42640 → 41538 → 41207); the seven descents cost 1 + 2 + 1 + 3 + 1 + 2 + 1 = 11 hops; the seven inter-name thread hops cost 7; and the terminal hop to the head costs 1 — 3 + 11 + 7 + 1 = 22 pointer steps in all.',
-              'Check what was bought and what was not: the stack’s memory — up to 4 frames of return addresses — is replaced by the tree’s own 16 threads riding in links already paid for, plus the 30 tag bits that tell child from thread; the walk’s own work is unchanged, O(n) visits either way.',
-              'Hence the honest ledger: the threads do not make the walk faster — fifteen visits are fifteen visits — they make the walk’s memory constant: one pointer in hand where the recursion spent O(h), and on this tree the full price of that constancy is thirty bits.',
+              'Take the recursion first. The inorder of lesson 5.2 visits each node once — fifteen visits, the sorted roster aloud. And its live frames stack one per level: at most 4 frames while it stands deepest, since the tree’s height is 3.',
+              'So, the threaded walk on the same tree. The same fifteen visits — the identical census — but zero frames, because the walk holds nothing but its current node pointer.',
+              'Now, the pointer census of the threaded walk. The opening leftmost walk costs 3 hops (45264 → 42640 → 41538 → 41207). The seven descents cost 1 + 2 + 1 + 3 + 1 + 2 + 1 = 11 hops. The seven inter-name thread hops cost 7. And the terminal hop to the head costs 1. That is 3 + 11 + 7 + 1 = 22 pointer steps in all.',
+              'Check what was bought and what was not. The stack’s memory — up to 4 frames of return addresses — is replaced by the tree’s own 16 threads, riding in links already paid for, plus the 30 tag bits that tell child from thread. The walk’s own work is unchanged: O(n) visits either way.',
+              'Hence the honest ledger. The threads do not make the walk faster — fifteen visits are fifteen visits. What they make constant is the walk’s memory: one pointer in hand, where the recursion spent O(h). And on this tree, the full price of that constancy is thirty bits.',
             ],
             answer: 'The recursion: 15 visits, up to 4 live frames at height 3. The threaded walk: the same 15 visits, 0 frames, 22 pointer steps — the 3-hop opening walk, 7 descents costing 11 hops, 7 inter-name thread hops and the terminal hop to the head — with the 30 tag bits the whole design costs beyond the plain tree.',
           },
@@ -4972,11 +4972,11 @@ const lesson55: Lesson = {
           'The representation cost named honestly: memory against the recursion’s walk cost',
   ],
   objectives: [
-          'Count the nulls on the balanced 15-node tree: 16 = 15 + 1',
-          'Convert the 16 nulls to 16 threads',
-          'Walk the threaded inorder hop by hop: the successor always one hop away',
-          'Read the tags: which links are children, which are threads',
-          'Identify threaded trees on the exam register: where each thread points',
+          'After this lesson you can count the nulls on the balanced 15-node tree: 16 = 15 + 1',
+          'After this lesson you can convert the 16 nulls to 16 threads',
+          'After this lesson you can walk the threaded inorder hop by hop, the successor always one hop away',
+          'After this lesson you can read the tags — which links are children, which are threads',
+          'After this lesson you can identify threaded trees on the exam register: where each thread points',
   ],
   prerequisites: ['ds-avl-balance-problem'],
   sources: ['cs-ds-clrs3e', 'cs-ds-gate-s4'],
@@ -5196,38 +5196,38 @@ export const blocks56a: Block[] = [
 
   {
     kind: 'para',
-    text: 'Lesson 5.5 ended with the threaded tree — a binary search tree whose empty child lanes carry threads to predecessor and successor, so a full walk across the roster needs no stack and no recursion. It was the last tree this book builds on the memory chip, and it is worth naming the assumption every tree from 5.1 to 5.5 quietly rode: to visit a child, follow a pointer. In memory that hop is among the cheapest things a processor does — the plain search tree of 5.3, the AVL rotations of 5.4 and the threads of 5.5 all spend hops the way a ledger spends ink, never counting them. This lesson takes the tree off the memory chip and puts it on the disk, and the hop — free until now — turns out to be the only cost worth counting.',
+    text: 'Lesson 5.5 gave us the threaded tree — a binary search tree whose empty child lanes carry threads to predecessor and successor, so a full walk across the roster needs no stack and no recursion. That was the last tree this book builds on the memory chip. Now pause and notice a quiet assumption. Every tree from 5.1 to 5.5 rode it without saying so: to visit a child, follow a pointer. In memory, that little hop is among the cheapest things a processor does. The plain search tree of 5.3, the AVL rotations of 5.4 and the threads of 5.5 all spent hops the way a tea-stall ledger spends ink — nobody counted them. This lesson takes the tree off the memory chip and puts it on the disk. And the hop, free until now, turns out to be the only cost worth counting. That one swap — memory chip for disk — is the whole story of this lesson.',
   },
 
   {
     kind: 'para',
-    text: 'The reason is the disk’s unit of trade. Memory answers a request for one word at a time; a disk never does. A disk reads **blocks** — the **block**, or **page**, is the fixed-size unit of transfer, and every read moves a whole block whether the query wanted one booking from it or all of it. One read also outlasts many thousands of memory hops: the arm must seek, the platter must spin, and only then does the block arrive — whole — in a small region of memory the database calls its **buffer**. So the cost unit of this lesson is not the comparison but the **disk probe**: one probe is one block read, and once a block has arrived, scanning any part of it is free. A structure for the disk is judged by a single question, asked in this currency: how many probes does a lookup pay?',
+    text: 'Here is the reason: the disk has its own unit of trade. Memory answers a request for one word at a time. A disk never does. A disk reads **blocks** — the **block**, or **page**, is the fixed-size unit of transfer, and every read moves a whole block, whether the query wanted one booking from it or all of it. Think of a thali plate: the kitchen always sends the whole plate, and you take what you like. The disk is the same. You ask for one booking. It sends the whole block. But here is the good news: once the block is home, everything inside it is yours to read for free. One read also outlasts many thousands of memory hops. The arm must seek. The platter must spin. Only then does the block arrive — whole — in a small region of memory the database calls its **buffer**. So the cost unit of this lesson is not the comparison but the **disk probe**: one probe is one block read. And once a block has arrived, scanning any part of it is free. A structure for the disk is judged by a single question, asked in this currency: how many probes does a lookup pay?',
   },
 
   {
     kind: 'para',
-    text: 'Notice what the block does to every structure this book has already built. The linked list of chapter 3, the stack and the queue of chapter 4, the search trees of this chapter — in memory they were judged by comparisons and pointer hops, both nearly free. On disk the same shapes are judged by probes: a linked-list walk across a million records is a million probes, one block at a time, and the binary spine, as the next paragraph counts, is twenty. The lesson for the designer is blunt: on disk, width is worth more than cleverness. A structure that touches fewer blocks wins, even when it does more arithmetic inside each one — because the arithmetic happens in the buffer, on a block that has already been paid for.',
+    text: 'Notice what the block does to every structure this book has already built. The linked list of chapter 3. The stack and the queue of chapter 4. The search trees of this chapter. In memory, they were judged by comparisons and pointer hops, and both were nearly free. On disk, the same shapes are judged by probes. A linked-list walk across a million records is a million probes, one block at a time. The binary spine, as the next paragraph counts, is twenty. The lesson for the designer is blunt: on disk, width is worth more than cleverness. A structure that touches fewer blocks wins — even when it does more arithmetic inside each one. Why? Because the arithmetic happens in the buffer, on a block that has already been paid for.',
   },
 
   {
     kind: 'para',
-    text: 'The valley’s reservation archive makes the question urgent. The archive holds 1,000,000 bookings — years of the Amba Valley Railway’s ticketing history — and it lives on the disk. Index it with the balanced binary search tree of 5.3 and 5.4, one node per block, and the arithmetic of the spine is unforgiving: a binary tree over 1,000,000 keys runs ⌈log₂ 1,000,001⌉ = 20 levels tall. The bounding powers show why the ceiling lands there: 2¹⁹ = 524,288 falls short of 1,000,001, and 2²⁰ = 1,048,576 covers it — nineteen levels cannot hold a million and one keys, twenty can. Every level of a worst-case descent sits in its own block, each read buys a factor of 2, and the spine pays twenty probes to find one booking. On an archive queried all day long, that is a census the railway cannot afford.',
+    text: 'The valley’s reservation archive makes the question urgent. The archive holds 1,000,000 bookings — years of the Amba Valley Railway’s ticketing history — and it lives on the disk. Now index it with the balanced binary search tree of 5.3 and 5.4, one node per block. The arithmetic of the spine is unforgiving: a binary tree over 1,000,000 keys runs ⌈log₂ 1,000,001⌉ = 20 levels tall. The bounding powers show why the ceiling lands there. 2¹⁹ = 524,288 falls short of 1,000,001. 2²⁰ = 1,048,576 covers it. Nineteen levels cannot hold a million and one keys; twenty can. Try it yourself: keep doubling from 1, and you cross a million only at the twentieth step. Every level of a worst-case descent sits in its own block. Each read buys a factor of 2. So the spine pays twenty probes to find one booking. On an archive queried all day long, that is a census the railway cannot afford.',
   },
 
   {
     kind: 'para',
-    text: 'The repair is not a cleverer balance — the binary spine is already perfectly balanced — it is the **fan-out**. A binary node spends an entire block to separate two ways down, and a block is roomy: the waste, not the balance, is the problem. Size the node to the block instead. Let one node hold not one key but a sorted run of keys, and not two children but a whole family of child lanes, and a single read buys not a factor of 2 but a factor of a hundred. The census then writes itself, and it is the census this lesson pins: the archive’s index stands three rungs tall — a root block, then 100 blocks, then 10,000 leaf blocks carrying 100 bookings each — and behind it stand 100 × 100 × 100 = 100³ = 1,000,000 booking slots. A lookup reads one block per rung: the **3-probe archive**. Twenty probes became three, and not one booking moved.',
+    text: 'The repair is not a cleverer balance. The binary spine is already perfectly balanced. The repair is the **fan-out** — how many ways down one node offers. A binary node spends an entire block to separate just two ways down. And a block is roomy. So the waste, not the balance, is the problem. Size the node to the block instead. Let one node hold not one key but a sorted run of keys. Let it hold not two children but a whole family of child lanes. Then a single read buys not a factor of 2 but a factor of a hundred. The census then writes itself, and it is the census this lesson pins. The archive’s index stands three rungs tall: a root block, then 100 blocks, then 10,000 leaf blocks carrying 100 bookings each. Read the census slowly. One block at the top. One hundred below it. Ten thousand at the bottom. Behind it stand 100 × 100 × 100 = 100³ = 1,000,000 booking slots. A lookup reads one block per rung. That is the **3-probe archive**. Twenty probes became three, and not one booking moved.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'external memory', def: 'Storage beyond the memory chip — the disk. Its unit of trade is the block, and its cost unit is the probe; every structure in this lesson is priced in probes.' },
-      { term: 'block (page)', def: 'The fixed-size unit of disk transfer. A read moves a whole block into the buffer, whether one booking or a hundred was wanted from it.' },
-      { term: 'disk probe', def: 'One block read — the census unit of external work. Scanning inside an arrived block is memory-speed and costs no further probe.' },
-      { term: 'buffer', def: 'The region of memory where an arrived block is held; all comparisons and scans happen here, on blocks already paid for.' },
-      { term: 'fan-out', def: 'The number of children a node offers a descent — 2 for the binary node, 100 for the archive’s node. Each probe buys one factor of the fan-out.' },
-      { term: 'multiway node', def: 'A node holding many sorted keys over many child lanes — the node sized to fill a block, so every probe buys a whole block’s worth of narrowing.' },
+      { term: 'external memory', def: 'Storage beyond the memory chip — the disk, where the archive lives. Its unit of trade is the block, and its cost unit is the probe; every structure in this lesson is priced in probes.' },
+      { term: 'block (page)', def: 'The fixed-size unit of disk transfer. A read moves a whole block into the buffer, whether one booking or a hundred was wanted from it. The plate always arrives full.' },
+      { term: 'disk probe', def: 'One block read — the unit that counts external work. Scanning inside an arrived block runs at memory speed and costs no further probe.' },
+      { term: 'buffer', def: 'The region of memory where an arrived block is held. All comparisons and scans happen here, on blocks already paid for.' },
+      { term: 'fan-out', def: 'The number of children a node offers a descent — 2 for the binary node, 100 for the archive’s node. Each probe buys one factor of the fan-out, like one step of the ladder.' },
+      { term: 'multiway node', def: 'A node holding many sorted keys over many child lanes. It is the node sized to fill a block, so every probe buys a whole block’s worth of narrowing.' },
     ],
   },
 
@@ -5241,18 +5241,18 @@ export const blocks56a: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'The probe census — comparisons are free, block reads are priced',
-    text: 'Balance in memory was about comparison counts: the AVL rotations of 5.4 saved comparisons by keeping the height near the logarithm of n. On disk the comparison count barely matters, because a block that has arrived is scanned in the buffer at no probe cost. What matters is the height measured in block reads — the number of rungs a descent must touch. The whole external-balance project of this lesson is one sentence: make every probe buy as much narrowing as a block can hold. The binary node buys a factor of 2 with a whole block; the archive’s node buys a factor of 100 with the same block; the tree that fits the block wins the disk.',
+    text: 'In memory, balance was about comparison counts: the AVL rotations of 5.4 saved comparisons by keeping the height near the logarithm of n. On disk, the comparison count barely matters. A block that has arrived is scanned in the buffer at no probe cost. What matters is the height measured in block reads — the number of rungs a descent must touch. So the whole external-balance project of this lesson is one sentence: make every probe buy as much narrowing as a block can hold. In five-year-old words: the trip to the disk is the only thing you pay for. Once the block is home, the comparisons inside it are free. The binary node buys a factor of 2 with a whole block. The archive’s node buys a factor of 100 with the same block. The tree that fits the block wins the disk.',
   },
 
   {
     kind: 'example',
-    title: 'Illustration 1. Walk the archive’s probe census',
+    title: 'Illustration 1. Count the archive’s probes',
     steps: [
-      'Take the binary spine first: the archive holds 1,000,000 bookings, one node per block, so the tree needs levels enough for 1,000,001 keys — and the bounding powers settle the height: 2¹⁹ = 524,288 falls short, 2²⁰ = 1,048,576 covers, so the height is ⌈log₂ 1,000,001⌉ = 20 levels, each in its own block.',
-      'So, a worst-case lookup reads one block per level — twenty probes — because every hop crosses a block boundary and the disk sells nothing smaller than a block.',
-      'Now, take the 100-way archive: rung 1 is one root block, rung 2 holds 100 blocks, rung 3 holds 10,000 leaf blocks carrying 100 bookings each — and the capacity census is 100 × 100 × 100 = 100³ = 1,000,000 booking slots.',
-      'Check the descent: read the root — one probe, a hundred ways down; read one rung-2 block — a second probe, a hundred ways down again; read one leaf block — the third probe — and its hundred bookings scan in the buffer at no further read.',
-      'Hence the census: twenty probes against three on the same million bookings — the fan-out, not the balance, is what the disk pays for.',
+      'Take the binary spine first. The archive holds 1,000,000 bookings, one node per block, so the tree needs levels enough for 1,000,001 keys. The bounding powers settle the height: 2¹⁹ = 524,288 falls short, 2²⁰ = 1,048,576 covers, so the height is ⌈log₂ 1,000,001⌉ = 20 levels, each in its own block.',
+      'So, a worst-case lookup reads one block per level — twenty probes. Every hop crosses a block boundary, and the disk sells nothing smaller than a block.',
+      'Now, take the 100-way archive. Rung 1 is one root block. Rung 2 holds 100 blocks. Rung 3 holds 10,000 leaf blocks carrying 100 bookings each. The capacity census is 100 × 100 × 100 = 100³ = 1,000,000 booking slots.',
+      'Check the descent. Read the root — one probe, a hundred ways down. Read one rung-2 block — a second probe, a hundred ways down again. Read one leaf block — the third probe — and its hundred bookings scan in the buffer at no further read.',
+      'Hence the census: twenty probes against three, on the same million bookings. The fan-out, not the balance, is what the disk pays for.',
     ],
     answer: 'Binary spine: height ⌈log₂ 1,000,001⌉ = 20 levels, one read per level — 20 probes. The 100-way archive: three rungs, one read per rung — 3 probes, with capacity census 100³ = 1,000,000.',
   },
@@ -5261,17 +5261,17 @@ export const blocks56a: Block[] = [
 
   {
     kind: 'para',
-    text: 'The structure that formalises the fan-out is the **B-tree**, and its whole discipline is a census — a band of fullness every node must live inside. Fix one number, the **minimum degree** t ≥ 2. Every node except the root holds between t − 1 and 2t − 1 keys, sorted within the node. Every internal node except the root owns between t and 2t children. The root is exempt from the floors — it may hold as little as a single key — and every leaf sits on the same rung, so every descent is the same length whatever it seeks. Between the keys sit the child lanes, one more lane than there are keys: a node holding k keys owns k + 1 lanes, and key kᵢ routes the descent — everything in the lane before it is smaller than kᵢ, everything in the lane after it is larger. The search law of 5.3 arrives intact; only the arity has changed.',
+    text: 'The structure that formalises the fan-out is the **B-tree**. Think of a station board that lists many trains, not just two. Its whole discipline is a census — a band of fullness every node must live inside. Fix one number, the **minimum degree** t ≥ 2. Now the rules. Every node except the root holds between t − 1 and 2t − 1 keys, sorted within the node. Every internal node except the root owns between t and 2t children. The root is exempt from the floors — it may hold as little as a single key. And every leaf sits on the same rung, so every descent is the same length, whatever it seeks. Between the keys sit the child lanes. There is always one more lane than there are keys: a node holding k keys owns k + 1 lanes. And key kᵢ routes the descent. Everything in the lane before it is smaller than kᵢ. Everything in the lane after it is larger. The search law of 5.3 arrives intact. Only the arity — how many children a node may own — has changed. So a B-tree is the binary search tree, taught to carry a hundred keys instead of one.',
   },
 
   {
     kind: 'para',
-    text: 'The smallest legal degree is already instructive, and the census has a name for it. At t = 2 every non-root node holds between 1 and 3 keys, and every non-root internal node owns between 2 and 4 children — the children count names the shape: the **2-3-4 tree**, whose nodes are 2-nodes, 3-nodes and 4-nodes. This is the narrowest tree the law permits, and it is already twice as wide as the binary node. The census has no t = 1: a degree-1 band would run from t − 1 = 0 keys to 2t − 1 = 1 key, letting a node go empty while buying a factor of barely two with its block — the law refuses both. At the archive’s end, t = 100: every non-root node holds between 99 and 199 keys and routes among 100 to 200 lanes. A block that can carry 199 sorted keys of routing is a roomy block, and that room is the entire design — the node is sized to fill the block, so every probe buys a whole block’s worth of narrowing.',
+    text: 'The smallest legal degree is already instructive, and the census has a name for it. At t = 2, every non-root node holds between 1 and 3 keys. Every non-root internal node owns between 2 and 4 children. The children count names the shape: the **2-3-4 tree**, whose nodes are 2-nodes, 3-nodes and 4-nodes. This is the narrowest tree the law permits. It is already twice as wide as the binary node. The census has no t = 1. A degree-1 band would run from t − 1 = 0 keys to 2t − 1 = 1 key. That would let a node go empty while buying a factor of barely two with its block — the law refuses both. A node that empty could promise nothing. At the archive’s end, t = 100: every non-root node holds between 99 and 199 keys and routes among 100 to 200 lanes. A block that can carry 199 sorted keys of routing is a roomy block. That room is the entire design. The node is sized to fill the block, so every probe buys a whole block’s worth of narrowing.',
   },
 
   {
     kind: 'para',
-    text: 'Both edges of the band are earned, and both are block arithmetic. The ceiling exists because a node must fit its block: pack a node past 2t − 1 keys and it no longer fits the page it lives on — the census simply forbids the overpacking. The floor exists because of the **split**. When a descent meets a full node — 2t − 1 keys — it splits the node before asking it to absorb anything: the median key, the t-th, moves up to the parent, and the two sides land with t − 1 keys each. Count the payout: (t − 1) + 1 + (t − 1) = 2t − 1 — the full node’s census exactly redistributed into two legal minimum nodes and one promoted key. The floor is not an arbitrary kindness; it is precisely what a split manufactures, which is why the tree can promise it forever. The full mechanics of splits, borrows and merges on insert and delete are the database’s daily business, and this lesson hands them over with the index itself — the census and the promise are ours, the maintenance schedule is not.',
+    text: 'Why does the band have edges? Both edges are earned, and both are block arithmetic. The ceiling exists because a node must fit its block. Pack a node past 2t − 1 keys and it no longer fits the page it lives on. The census simply forbids the overpacking. The floor exists because of the **split** — the move that cuts one full node in two. When a descent meets a full node — 2t − 1 keys — it splits the node before asking it to absorb anything. The median key, the t-th, moves up to the parent. The two sides land with t − 1 keys each. Now count the payout: (t − 1) + 1 + (t − 1) = 2t − 1 — the full node’s census, exactly redistributed into two legal minimum nodes and one promoted key. The floor is not an arbitrary kindness. It is precisely what a split manufactures, which is why the tree can promise it forever. The full mechanics of splits, borrows and merges on insert and delete are the database’s daily business. This lesson hands them over with the index itself. The census and the promise are ours; the maintenance schedule is not.',
   },
 
   {
@@ -5283,11 +5283,11 @@ export const blocks56a: Block[] = [
   {
     kind: 'terms',
     items: [
-      { term: 'B-tree', def: 'The multiway search tree of the census: every non-root node holds t − 1 … 2t − 1 sorted keys, every non-root internal owns t … 2t children, and every leaf sits on the same rung.' },
-      { term: 'minimum degree', def: 'The number t ≥ 2 that pins a tree’s band: floors of t − 1 keys and t children, ceilings of 2t − 1 keys and 2t children, for every node but the root.' },
-      { term: '2-3-4 tree', def: 'The B-tree at t = 2 — every non-root node holds 1 … 3 keys and every non-root internal owns 2 … 4 children; the nodes are 2-nodes, 3-nodes and 4-nodes.' },
-      { term: 'root exemption', def: 'The root owes no floor: it may hold a single key between two children while every other node obeys the band.' },
-      { term: 'split', def: 'The move that manufactures the floor: a full node’s median key moves up, and the two sides land at t − 1 keys each — (t − 1) + 1 + (t − 1) = 2t − 1.' },
+      { term: 'B-tree', def: 'The multiway search tree of the census. Every non-root node holds t − 1 … 2t − 1 sorted keys; every non-root internal owns t … 2t children; and every leaf sits on the same rung.' },
+      { term: 'minimum degree', def: 'The number t ≥ 2 that pins a tree’s band. It sets the floors — t − 1 keys and t children — and the ceilings — 2t − 1 keys and 2t children — for every node but the root.' },
+      { term: '2-3-4 tree', def: 'The B-tree at t = 2. Every non-root node holds 1 … 3 keys, and every non-root internal owns 2 … 4 children; the nodes are 2-nodes, 3-nodes and 4-nodes.' },
+      { term: 'root exemption', def: 'The root owes no floor. It may hold a single key between two children, while every other node obeys the band.' },
+      { term: 'split', def: 'The move that manufactures the floor. A full node’s median key moves up, and the two sides land at t − 1 keys each — (t − 1) + 1 + (t − 1) = 2t − 1.' },
     ],
   },
 
@@ -5295,18 +5295,18 @@ export const blocks56a: Block[] = [
     kind: 'callout',
     tone: 'definition',
     title: 'THE B-TREE CENSUS — the contract every node signs',
-    text: 'Minimum degree t ≥ 2, fixed once for the whole tree. Keys sorted within every node. Every non-root node: at least t − 1 and at most 2t − 1 keys. Every non-root internal node: at least t and at most 2t children — keys always one fewer than children. The root: exempt from the floors, as little as one key between two children. Every leaf: the same rung, so every descent pays the same probe count. And the routing law inside every node: key kᵢ stands over the boundary between lane cᵢ₋₁ and lane cᵢ — smaller keys live below it left, larger below it right. Six clauses, one contract — and the height law of the next section is the wage the contract pays.',
+    text: 'Minimum degree t ≥ 2, fixed once for the whole tree. Keys sorted within every node. Every non-root node: at least t − 1 and at most 2t − 1 keys. Every non-root internal node: at least t and at most 2t children — keys always one fewer than children. The root: exempt from the floors, as little as one key between two children. Every leaf: the same rung, so every descent pays the same probe count. And the routing law inside every node: key kᵢ stands over the boundary between lane cᵢ₋₁ and lane cᵢ — smaller keys live below it left, larger below it right. Six clauses, one contract — and the height law of the next section is the wage the contract pays. In five-year-old words: every box but the top one keeps a fair number of keys — never too empty, never too full for its block. The top box may be small. All the leaves stand on the same floor, so every search climbs the same number of steps. And each key in a box is a signpost: smaller things live to its left, bigger things to its right.',
   },
 
   {
     kind: 'example',
-    title: 'Illustration 2. Run the census at t = 2 and t = 100',
+    title: 'Illustration 2. Read the census at t = 2 and t = 100',
     steps: [
-      'Take t = 2 first: the key band runs t − 1 = 1 to 2t − 1 = 3, and the children band runs t = 2 to 2t = 4 — every non-root node holds 1 … 3 keys, every non-root internal node owns 2 … 4 children: the 2-3-4 census.',
-      'So, check the keys-children law at both edges: the minimum 1 = 2 − 1, the maximum 3 = 4 − 1 — a node holding k keys always owns k + 1 lanes.',
-      'Now, take t = 100, the archive’s degree: the key band runs 99 to 199 and the children band 100 to 200 — and again 99 = 100 − 1 and 199 = 200 − 1, the same law at the top of the band.',
-      'Check the block budget behind it: a full archive node routes among 200 lanes with 199 keys, and a block that carries 199 sorted keys of routing is the roominess the whole design spends — at the floor, even a sparse node still routes 100 ways.',
-      'Hence the census at both degrees: t = 2 — 1 … 3 keys over 2 … 4 children; t = 100 — 99 … 199 keys over 100 … 200 children; the band slides with t, the law never changes.',
+      'Take t = 2 first. The key band runs t − 1 = 1 to 2t − 1 = 3. The children band runs t = 2 to 2t = 4. So every non-root node holds 1 … 3 keys, and every non-root internal node owns 2 … 4 children: the 2-3-4 census.',
+      'So, check the keys-children law at both edges: the minimum 1 = 2 − 1, and the maximum 3 = 4 − 1. A node holding k keys always owns k + 1 lanes.',
+      'Now, take t = 100, the archive’s degree. The key band runs 99 to 199, and the children band 100 to 200. Again 99 = 100 − 1 and 199 = 200 − 1 — the same law at the top of the band.',
+      'Check the block budget behind it. A full archive node routes among 200 lanes with 199 keys. A block that carries 199 sorted keys of routing is the roominess the whole design spends. And at the floor, even a sparse node still routes 100 ways.',
+      'Hence the census at both degrees. t = 2 — 1 … 3 keys over 2 … 4 children. t = 100 — 99 … 199 keys over 100 … 200 children. The band slides with t; the law never changes.',
     ],
     answer: 'At t = 2: 1 … 3 keys, 2 … 4 children — the 2-3-4 census. At t = 100: 99 … 199 keys, 100 … 200 children. Keys = children − 1 at every edge of both bands; the root owes no floor.',
   },
@@ -5324,7 +5324,7 @@ export const blocks56a: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the census as a promise and the archive’s arithmetic begins to close by itself. A degree-100 node routes among at least 100 lanes — the sparsest legal node still buys a factor of a hundred — so even the emptiest archive the law permits fans out fast, rung after rung. The chapter’s standing question, asked now in probes, follows at once: how tall can a million-key tree of degree 100 possibly be? The answer is a closed formula — the height law — and proving it is the next section’s first work. Before that, one piece of housekeeping: the search itself, which on disk becomes the simplest possible loop — read a block, scan it in the buffer, follow one lane, repeat — and whose whole cost is the rung count.',
+    text: 'Read the census as a promise, and the archive’s arithmetic begins to close by itself. A degree-100 node routes among at least 100 lanes. Even the sparsest legal node still buys a factor of a hundred. So even the emptiest archive the law permits fans out fast, rung after rung. The chapter’s standing question, asked now in probes, follows at once: how tall can a million-key tree of degree 100 possibly be? The answer is a closed formula — the height law. Proving it is the next section’s first work. Before that, one piece of housekeeping: the search itself. On disk it becomes the simplest possible loop. Read a block. Scan it in the buffer. Follow one lane. Repeat. Its whole cost is the rung count.',
   },
 ]
 
@@ -5343,7 +5343,7 @@ export const blocks56b: Block[] = [
 
   {
     kind: 'para',
-    text: 'The search on a B-tree is the binary search of chapter 1 wearing blocks, and it is worth writing down before the law, because the law prices exactly this loop. Read the root block: it arrives whole in the buffer, and finding the first key at or past the target inside it costs no probe — memory-speed work on a block already paid for. If that key equals the target, the booking is found. If the node is a leaf, the archive holds no such booking — a miss, honestly priced. Otherwise follow the one lane the keys point to, read that block, and repeat. One probe per rung, and nothing else: the loop’s whole cost is the rung count, and the rung count is exactly what the height law bounds.',
+    text: 'The search on a B-tree is the binary search of chapter 1 wearing blocks. It is worth writing down before the law, because the law prices exactly this loop. Read the root block. It arrives whole in the buffer. Finding the first key at or past the target inside it costs no probe — memory-speed work on a block already paid for. If that key equals the target, the booking is found. If the node is a leaf, the archive holds no such booking — a miss, honestly priced. Otherwise follow the one lane the keys point to, read that block, and repeat. One probe per rung, and nothing else. Try it in your head. Read a block. Scan it. Step down. That is the whole loop. The loop’s whole cost is the rung count. And the rung count is exactly what the height law bounds.',
   },
 
   {
@@ -5362,14 +5362,14 @@ export const blocks56b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Now the law, stated plainly. A B-tree of n keys and minimum degree t stands at most ⌈logₜ((n + 1)/2)⌉ rungs tall — rungs counted in block reads, the root’s block included, which is the census this chapter has used since the zone tree of 5.1: the height is the length of the longest descent. The reservation archive evaluates the law on the spot. With n = 1,000,000 and t = 100, the law reads ⌈log₁₀₀ 500,000.5⌉, because (n + 1)/2 = 500,000.5 — and the bounding powers settle the ceiling: 100² = 10,000 falls short of 500,000.5, and 100³ = 1,000,000 covers it, so the logarithm sits strictly between 2 and 3, and its ceiling is 3. Even the emptiest legal degree-100 tree over a million keys is three reads tall. The 3-probe archive is not a lucky drawing — it is a theorem.',
+    text: 'Now the law, stated plainly. A B-tree of n keys and minimum degree t stands at most ⌈logₜ((n + 1)/2)⌉ rungs tall. Rungs are counted in block reads, the root’s block included. This is the census this chapter has used since the zone tree of 5.1: the height is the length of the longest descent. The reservation archive evaluates the law on the spot. With n = 1,000,000 and t = 100, the law reads ⌈log₁₀₀ 500,000.5⌉, because (n + 1)/2 = 500,000.5. The bounding powers settle the ceiling. 100² = 10,000 falls short of 500,000.5. 100³ = 1,000,000 covers it. So the logarithm sits strictly between 2 and 3, and its ceiling is 3. Even the emptiest legal degree-100 tree over a million keys is three reads tall. The 3-probe archive is not a lucky drawing. It is a theorem.',
   },
 
   {
     kind: 'callout',
     tone: 'theorem',
     title: 'THE HEIGHT LAW — the sparsest census pays the bound',
-    text: 'Count the sparsest tree the census allows: the root at its exempt minimum of 1 key and 2 children; every node past the root at its floor of t − 1 keys and t children. Rung 2 then holds at least 2 nodes, rung 3 at least 2t, rung i at least 2tⁱ⁻² — and the geometric sum pays out to n ≥ 2tʰ⁻¹ − 1 for a tree h rungs tall. Solve for h and take the whole-block ceiling: h ≤ ⌈logₜ((n + 1)/2)⌉. At the archive, t = 100 and n = 1,000,000: the argument (n + 1)/2 = 500,000.5 sits between 100² = 10,000 and 100³ = 1,000,000, so the law reads ⌈log₁₀₀ 500,000.5⌉ = 3 — three reads, even for the emptiest legal shape.',
+    text: 'Count the sparsest tree the census allows. The root sits at its exempt minimum of 1 key and 2 children. Every node past the root sits at its floor of t − 1 keys and t children. Rung 2 then holds at least 2 nodes. Rung 3 holds at least 2t. Rung i holds at least 2tⁱ⁻². The geometric sum pays out to n ≥ 2tʰ⁻¹ − 1 for a tree h rungs tall. Solve for h and take the whole-block ceiling: h ≤ ⌈logₜ((n + 1)/2)⌉. At the archive, t = 100 and n = 1,000,000. The argument (n + 1)/2 = 500,000.5 sits between 100² = 10,000 and 100³ = 1,000,000. So the law reads ⌈log₁₀₀ 500,000.5⌉ = 3 — three reads, even for the emptiest legal shape. In five-year-old words: even the emptiest legal tree is short, because every box on the way down offers at least t doors.',
   },
 
   {
@@ -5380,22 +5380,22 @@ export const blocks56b: Block[] = [
       {
         label: 'The sparsest census',
         formula: 'n \\ge 2t^{h-1} - 1',
-        explanation: 'The root holds its exempt minimum — 1 key, 2 children. Every node past the root holds its floor: t − 1 keys, t children. Rung 2 carries at least 2 nodes, rung 3 at least 2t, rung i at least 2tⁱ⁻² nodes, and the geometric sum of all the floors is 2tʰ⁻¹ − 1 keys even in the emptiest legal shape.',
+        explanation: 'The root holds its exempt minimum — 1 key, 2 children. Every node past the root holds its floor: t − 1 keys, t children. Rung 2 carries at least 2 nodes. Rung 3 carries at least 2t. Rung i carries at least 2tⁱ⁻² nodes. The geometric sum of all the floors is 2tʰ⁻¹ − 1 keys, even in the emptiest legal shape.',
       },
       {
         label: 'Solve for the height',
         formula: 't^{h-1} \\le \\frac{n+1}{2}',
-        explanation: 'Rearrange the sparsest census: h − 1 rungs of t-fold fan-out must reach at least (n + 1)/2 keys’ worth of room, so tʰ⁻¹ cannot exceed (n + 1)/2. The 2 that divides is the sparsest root’s two children — the census counts the tree as one key on top and two sparse families below.',
+        explanation: 'Rearrange the sparsest census. The h − 1 rungs of t-fold fan-out must reach at least (n + 1)/2 keys’ worth of room. So tʰ⁻¹ cannot exceed (n + 1)/2. The 2 that divides is the sparsest root’s two children. The census counts the tree as one key on top and two sparse families below.',
       },
       {
         label: 'The whole-block ceiling',
         formula: 'h \\le \\lceil \\log_t \\frac{n+1}{2} \\rceil',
-        explanation: 'The height is a whole number of block reads, and the tight whole-number reading of the inequality is the pinned law: take the ceiling of the logarithm. The archive’s own arithmetic below will confirm the form.',
+        explanation: 'The height is a whole number of block reads. The tight whole-number reading of the inequality is the pinned law: take the ceiling of the logarithm. The archive’s own arithmetic below will confirm the form.',
       },
       {
         label: 'The archive walked',
         formula: '\\lceil \\log_{100} 500{,}000.5 \\rceil = 3',
-        explanation: 'With (n + 1)/2 = 500,000.5: the base-100 ladder reads 100² = 10,000 below it and 100³ = 1,000,000 above it, so the logarithm sits strictly between 2 and 3 — and its ceiling is 3.',
+        explanation: 'With (n + 1)/2 = 500,000.5: the base-100 ladder reads 100² = 10,000 below it, and 100³ = 1,000,000 above it. So the logarithm sits strictly between 2 and 3 — and its ceiling is 3.',
       },
     ],
     result: 'h ≤ ⌈log₁₀₀ 500,000.5⌉ = 3 — even the sparsest degree-100 archive over 1,000,000 keys stands three reads tall: the 3-probe archive, now a theorem.',
@@ -5405,59 +5405,59 @@ export const blocks56b: Block[] = [
     kind: 'formula',
     name: 'The B-tree height law',
     latex: 'h \\le \\lceil \\log_t \\frac{n+1}{2} \\rceil',
-    note: 'A B-tree of n keys and minimum degree t ≥ 2 stands at most ⌈logₜ((n + 1)/2)⌉ rungs tall — rungs counted in block reads. The archive: ⌈log₁₀₀ 500,000.5⌉ = 3.',
+    note: 'A B-tree of n keys and minimum degree t ≥ 2 stands at most ⌈logₜ((n + 1)/2)⌉ rungs tall — rungs counted in block reads, the root’s block included. The archive: ⌈log₁₀₀ 500,000.5⌉ = 3.',
   },
 
   {
     kind: 'formula',
     name: 'The fullest census',
     latex: 'n \\le (2t)^h - 1',
-    note: 'A degree-t tree h rungs tall holds at most (2t)ʰ − 1 keys — every node packed at 2t − 1 keys, every lane filled. At t = 2, h = 2 that is 4² − 1 = 15 keys: a root of 3 over 4 leaves of 3. The archive’s million sits far under its ceiling.',
+    note: 'A degree-t tree h rungs tall holds at most (2t)ʰ − 1 keys — every node packed at 2t − 1 keys, every lane filled. At t = 2, h = 2, that is 4² − 1 = 15 keys: a root of 3 over 4 leaves of 3. The archive’s million sits far under its ceiling.',
   },
 
   {
     kind: 'example',
-    title: 'Illustration 3. The archive’s height, walked and sandwiched',
+    title: 'Illustration 3. The archive’s height, walked and checked',
     steps: [
-      'Take the law’s argument first: (n + 1)/2 = (1,000,000 + 1)/2 = 500,000.5 — the 2 divides because the sparsest root owns 2 children, so the census counts the tree as one key on top and two sparse families below, each carrying its half.',
-      'So, place the argument on the base-100 ladder: 100² = 10,000 falls short of 500,000.5, and 100³ = 1,000,000 covers it — the logarithm sits strictly between 2 and 3, so its ceiling is 3.',
-      'Now, check the sandwich from below: the sparsest 3-read tree holds at least 2 × 100² − 1 = 19,999 keys, and the archive’s 1,000,000 fits with room to spare — three reads always suffice.',
-      'Check the sandwich from above: the sparsest 4-read tree holds at least 2 × 100³ − 1 = 1,999,999 keys — more than the archive owns, so a fourth read can never be forced on a million keys.',
-      'Hence the height census closes: every degree-100 B-tree over a million bookings, the emptiest legal shape included, stands three reads tall — the valley’s archive is exactly that: the 3-probe archive, walked.',
+      'Take the law’s argument first: (n + 1)/2 = (1,000,000 + 1)/2 = 500,000.5. The 2 divides because the sparsest root owns 2 children. The census counts the tree as one key on top and two sparse families below, each carrying its half.',
+      'So, place the argument on the base-100 ladder. 100² = 10,000 falls short of 500,000.5. 100³ = 1,000,000 covers it. The logarithm sits strictly between 2 and 3, so its ceiling is 3.',
+      'Now, check the sandwich from below. The sparsest 3-read tree holds at least 2 × 100² − 1 = 19,999 keys. The archive’s 1,000,000 fits with room to spare. Three reads always suffice.',
+      'Check the sandwich from above. The sparsest 4-read tree holds at least 2 × 100³ − 1 = 1,999,999 keys. That is more than the archive owns, so a fourth read can never be forced on a million keys.',
+      'Hence the height census closes. Every degree-100 B-tree over a million bookings — the emptiest legal shape included — stands three reads tall. The valley’s archive is exactly that: the 3-probe archive, walked.',
     ],
     answer: 'h ≤ ⌈log₁₀₀ 500,000.5⌉ = 3. The sparsest 3-read tree holds at least 19,999 keys — a million fits; the sparsest 4-read tree needs at least 1,999,999 — never forceable. The archive stands three reads tall.',
   },
 
   {
     kind: 'para',
-    text: 'Two readings of the law deserve a pause, because both are examiners’ favourites. First, the bound is a worst case over the sparsest legal shape: a tree kept fuller stands only shallower, never taller, than the bound — the law prices the emptiest archive the census permits and still returns 3. Second, the dividing 2 is not decoration. The census counts the sparsest root’s two children, and that halving turns a plain logarithm of n into a logarithm of (n + 1)/2 — worth exactly one read at the narrow degrees: at t = 2 over the same million keys, the law pins 19 reads where the balanced binary spine needs 20 levels. Forget the halving and you will answer 20 where the law pins 19 — one whole read, invented from nothing.',
+    text: 'Two readings of the law deserve a pause, because both are examiners’ favourites. First, the bound is a worst case over the sparsest legal shape. A tree kept fuller stands only shallower, never taller, than the bound. The law prices the emptiest archive the census permits, and still returns 3. Second, the dividing 2 is not decoration. The census counts the sparsest root’s two children. That halving turns a plain logarithm of n into a logarithm of (n + 1)/2. It is worth exactly one read at the narrow degrees: at t = 2 over the same million keys, the law pins 19 reads, where the balanced binary spine needs 20 levels. Forget the halving and you will answer 20 where the law pins 19 — one whole read, invented from nothing.',
   },
 
   { kind: 'heading', text: 'The B+ variant — a pure index over a chain of leaves' },
 
   {
     kind: 'para',
-    text: 'The B-tree serves a single lookup perfectly, but the railway asks a second question the pure B-tree answers badly: the between-dates query. The fare archive must return every fare revision whose date falls between two given dates — not one booking but a run of them, packed leaf to leaf in date order. A plain B-tree can serve the run, but each new leaf it finds demands a fresh descent from the root: three probes, three probes, three probes again, for leaf blocks that were sitting side by side on the disk all along. The waste is structural — the tree has no way down except from the top. The **B+ tree** fixes it with two changes, and both are worth pinning precisely.',
+    text: 'The B-tree serves a single lookup perfectly. But the railway asks a second question, and the plain B-tree answers it badly: the between-dates query. The fare archive must return every fare revision whose date falls between two given dates. That is not one booking. It is a run of them, packed leaf to leaf in date order. Say the dates aloud: from April to December. The archive must fetch every fare in that window, in order, leaf by leaf. A plain B-tree can serve the run. But each new leaf it finds demands a fresh descent from the root: three probes, three probes, three probes again. And all for leaf blocks that were sitting side by side on the disk all along. The waste is structural — the tree has no way down except from the top. The **B+ tree** fixes it with two changes. Both are worth pinning precisely.',
   },
 
   {
     kind: 'para',
-    text: 'First, the internal nodes become a **pure index**. No fare record rides an internal key: the internals hold route markers only — copies of keys that also live down below — and **all the data sits in the leaves**. Second, the leaves are chained: each leaf block carries a pointer to its right neighbour, leaf to leaf in key order, so the whole bottom rung is one walkable sequence — the **leaf chain**, the database’s own name for it being the sequential set. Everything else survives from the census unchanged: the key band, the children band, the same-rung leaves, the height law as derived — the B+ tree is the B census with the data evicted from the floors above and the ground floor sewn together.',
+    text: 'First, the internal nodes become a **pure index** — a signpost store that carries no records of its own. No fare record rides an internal key. The internals hold route markers only: copies of keys that also live down below. And **all the data sits in the leaves**. Second, the leaves are chained. Each leaf block carries a pointer to its right neighbour, leaf to leaf in key order. So the whole bottom rung becomes one walkable sequence — the **leaf chain**. The database’s own name for it is the sequential set. Everything else survives from the census unchanged: the key band, the children band, the same-rung leaves, the height law as derived. The B+ tree is the B census, with the data evicted from the floors above and the ground floor sewn together.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'B+ tree', def: 'The B census rearranged: internals are a pure index, all data sits in the leaves, and the leaves are chained in key order — the database’s index of practice.' },
-      { term: 'pure index', def: 'An internal store of route markers only — keys copied from below, carrying no records; the leaves hold every record.' },
-      { term: 'leaf chain', def: 'The pointer from each leaf block to its right neighbour; the whole leaf rung becomes one walkable sequence, the sequential set.' },
-      { term: 'sequential set', def: 'The database’s name for the chained leaves: the level where records live in key order, walkable end to end in one pass.' },
+      { term: 'B+ tree', def: 'The B census rearranged. The internals are a pure index, all data sits in the leaves, and the leaves are chained in key order — the database’s index of practice.' },
+      { term: 'pure index', def: 'An internal store of route markers only. Its keys are copied from below and carry no records; the leaves hold every record.' },
+      { term: 'leaf chain', def: 'The pointer from each leaf block to its right neighbour. The whole leaf rung becomes one walkable sequence — the sequential set.' },
+      { term: 'sequential set', def: 'The database’s name for the chained leaves: the level where records live in key order, and you can walk it end to end in one pass.' },
     ],
   },
 
   {
     kind: 'para',
-    text: 'Now the between-dates walk. Descend once — three probes on the archive’s discipline — to the first leaf whose dates meet the range; scan it in the buffer; then follow the chain: each further leaf costs exactly one probe, and the walk stops at the first leaf past the upper date. A range spanning three leaf blocks costs 3 + 2 = 5 probes; a plain B-tree pays a fresh descent per leaf, 3 × 3 = 9. And the gap only grows with the range: a span of m leaves costs 3 + (m − 1) with the chain against 3m without — the chain reads each in-range leaf exactly once and never re-reads the spine above it. The walk is the algorithm block below, and its census is the whole argument for the variant.',
+    text: 'Now the between-dates walk. Descend once — three probes on the archive’s discipline — to the first leaf whose dates meet the range. Scan it in the buffer. Then follow the chain. Each further leaf costs exactly one probe. One hop per new leaf — like walking coach to coach along one platform, not climbing the stairs again. The walk stops at the first leaf past the upper date. A range spanning three leaf blocks costs 3 + 2 = 5 probes. A plain B-tree pays a fresh descent per leaf: 3 × 3 = 9. And the gap only grows with the range. A span of m leaves costs 3 + (m − 1) with the chain, against 3m without. The chain reads each in-range leaf exactly once. It never re-reads the spine above it. The walk is the algorithm block below, and its census is the whole argument for the variant.',
   },
 
   {
@@ -5475,7 +5475,7 @@ export const blocks56b: Block[] = [
 
   {
     kind: 'para',
-    text: 'The pure index has one honest cost, and it should be named. A B-tree search may stop early: the record rides the key, and a hit at an internal node ends the descent. A B+ search never stops early — every lookup runs to a leaf, because only leaves carry records. But the census prices this fairly: the leaves sit on the rung every full descent was heading for anyway, so the B+ lookup pays the same probe count as a B-tree miss, and the higher fan-out above — internal blocks freed of records pack more route keys into the same page — repays the missing shortcut with a shallower spine. The examiner’s version of the trade: the B+ gives up the early exit and buys the leaf chain; a workload of point lookups barely notices, a workload of range queries cannot live without it.',
+    text: 'The pure index has one honest cost, and it should be named. A B-tree search may stop early: the record rides the key, so a hit at an internal node ends the descent. A B+ search never stops early. Every lookup runs to a leaf, because only leaves carry records. But the census prices this fairly. The leaves sit on the rung every full descent was heading for anyway. So the B+ lookup pays the same probe count as a B-tree miss. And the higher fan-out above repays the missing shortcut with a shallower spine — internal blocks freed of records pack more route keys into the same page. The examiner’s version of the trade: the B+ gives up the early exit and buys the leaf chain. A workload of point lookups barely notices. A workload of range queries cannot live without it.',
   },
 
   {
@@ -5496,25 +5496,25 @@ export const blocks56b: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'Why the pure index earns its keep',
-    text: 'A B+ internal node that carries no records packs more route keys into the same block — a higher fan-out for the same block budget, a shallower tree for the same archive. The leaves, freed of routing duty, pack records in date order, which is exactly the order the between-dates query wants. The price is honesty about duplication: a key can appear in an index block and again in a leaf — the census calls the index keys copies, and the leaf is always the truth. One more dividend falls out for free: because the internals carry no data, the index above can be rebuilt or re-balanced without moving a single fare record below it.',
+    text: 'A B+ internal node that carries no records packs more route keys into the same block. That is a higher fan-out for the same block budget, and a shallower tree for the same archive. The leaves, freed of routing duty, pack records in date order. That is exactly the order the between-dates query wants. The price is honesty about duplication: a key can appear in an index block and again in a leaf. The census calls the index keys copies, and the leaf is always the truth. One more dividend falls out for free. Because the internals carry no data, the index above can be rebuilt or re-balanced without moving a single fare record below it.',
   },
 
   {
     kind: 'example',
-    title: 'Illustration 4. Walk the between-dates census',
+    title: 'Illustration 4. Count the between-dates probes',
     steps: [
-      'Take the query: every fare revision from April through December, on a fare archive that rides the same 100-way, 3-probe discipline — and suppose the in-range run fills three leaf blocks, L₂, L₃ and L₄ on the chain.',
-      'So, pay the descent once: root block, one index block, the first in-range leaf L₂ — three probes, and L₂ scans whole in the buffer.',
-      'Now, walk the chain: L₃ is one probe, L₄ is one more — each leaf block read exactly once, and the walk stops at L₅’s first date, which sits past the upper date: 3 + 2 = 5 probes.',
-      'Check the census against the plain B-tree on the same range: it must re-descend for each in-range leaf — L₂, L₃, L₄ at 3 probes apiece — 3 × 3 = 9 probes for the same three blocks.',
-      'Hence the arithmetic of the chain: 5 against 9 — and the wider the range, the wider the gap, for the chain pays one probe per further leaf while the re-descent pays a full spine per leaf.',
+      'Take the query: every fare revision from April through December. The fare archive rides the same 100-way, 3-probe discipline. Suppose the in-range run fills three leaf blocks, L₂, L₃ and L₄ on the chain.',
+      'So, pay the descent once: root block, one index block, the first in-range leaf L₂ — three probes. L₂ scans whole in the buffer.',
+      'Now, walk the chain: L₃ is one probe, and L₄ is one more. Each leaf block is read exactly once. The walk stops at L₅’s first date, which sits past the upper date: 3 + 2 = 5 probes.',
+      'Check the census against the plain B-tree on the same range. It must re-descend for each in-range leaf — L₂, L₃, L₄ at 3 probes apiece — 3 × 3 = 9 probes for the same three blocks.',
+      'Hence the arithmetic of the chain: 5 against 9. And the wider the range, the wider the gap. The chain pays one probe per further leaf, while the re-descent pays a full spine per leaf.',
     ],
     answer: 'The B+ walk: 3 + 2 = 5 probes for three in-range leaves. The plain B-tree: 3 × 3 = 9. The chain reads each in-range leaf exactly once, and the margin grows a leaf at a time.',
   },
 
   {
     kind: 'para',
-    text: 'The B+ tree is the disk index of practice — the database default — and it is worth saying plainly what this book owns and what it hands over. The shape, the census and the walks above are ours: the data structures book built them from the block up. The running of them at scale — page layouts, buffer management, concurrency on a hot index, bulk loading — belongs to the shelf’s Database Management Systems volume, and the hand-off is the last section’s business. First, the census has one more honesty to deliver: how full a node must be kept, and the B* answer that tightens it.',
+    text: 'The B+ tree is the disk index of practice — the database default. It is worth saying plainly what this book owns and what it hands over. The shape, the census and the walks above are ours: the data structures book built them from the block up. The running of them at scale — page layouts, buffer management, concurrency on a hot index, bulk loading — belongs to the shelf’s Database Management Systems volume. The hand-off is the last section’s business. First, the census has one more honesty to deliver: how full a node must be kept, and the B* answer that tightens it.',
   },
 ]
 
@@ -5720,27 +5720,27 @@ export const blocks56c: Block[] = [
 
   {
     kind: 'para',
-    text: 'The B-tree census pins a floor of t − 1 keys per node — and the floor reads, in the children census, as exactly half: a node owns at least t children of at most 2t, and t of 2t is 1/2. Half full, always — that is the deal the split manufactures, two legal minimum nodes from one full one, and it is the honest standing statement of B-tree occupancy. The **B* tree** tightens the deal. A B* node is kept at least 2/3 full — against the B-tree’s 1/2 — and the arithmetic of the tighter floor shows up in the split: where the B-tree splits one full node into two, the B* splits two full siblings into three. Count it at t = 2, the smallest legal degree: two full siblings hold 3 + 3 = 6 keys; the arriving key makes the working set 4t − 1 = 7; three nodes carrying 2, 2 and 3 keys hold all seven — every node at or past the 2/3 floor of a 3-key capacity, which is 2 keys. The split pays for the floor, and the floor pays for the tree.',
+    text: 'The B-tree census pins a floor of t − 1 keys per node. In the children census, that floor reads as exactly half: a node owns at least t children of at most 2t, and t of 2t is 1/2. Half full, always. That is the deal the split manufactures — two legal minimum nodes from one full one — and it is the honest standing statement of B-tree occupancy. The **B* tree** tightens the deal. A B* node is kept at least 2/3 full, against the B-tree’s 1/2. The arithmetic of the tighter floor shows up in the split. Where the B-tree splits one full node into two, the B* splits two full siblings into three. Count it at t = 2, the smallest legal degree. Two full siblings hold 3 + 3 = 6 keys. The arriving key makes the working set 4t − 1 = 7. Three nodes carrying 2, 2 and 3 keys hold all seven. Say it as one line: 3 + 3 + the arriving key = 7, shared as 2, 2 and 3. Every node sits at or past the 2/3 floor of a 3-key capacity, which is 2 keys. The split pays for the floor, and the floor pays for the tree.',
   },
 
   {
     kind: 'para',
-    text: 'Why bother? Because fill is height in disguise. A node kept two-thirds full carries, rung after rung, more keys per block than a node allowed to sink to half — the same million bookings pack into fewer blocks, fewer blocks mean fewer rungs, and fewer rungs mean fewer probes between the root and any leaf. The tree stands shallower, which is the only currency the disk respects. The price is paid at insert time: keeping nodes two-thirds full demands redistribution across siblings before any split is allowed — borrow from a neighbour, and only when two nodes together cannot absorb does the 2-into-3 split fire — so the bookkeeping is heavier precisely so the tree can be shorter. The census names the trade honestly: fuller nodes, fewer of them, costlier rebalancing to keep them full. And one candid footnote belongs here: at t = 2 the keys census would call the B floor 1 of 3 — the standing “half full” is the children census, and it is the children the descent buys.',
+    text: 'Why bother? Because fill is height in disguise. A node kept two-thirds full carries more keys per block, rung after rung, than a node allowed to sink to half. So the same million bookings pack into fewer blocks. Fewer blocks mean fewer rungs. Fewer rungs mean fewer probes between the root and any leaf. The tree stands shallower, and shallower is the only currency the disk respects. The price is paid at insert time. Keeping nodes two-thirds full demands redistribution across siblings before any split is allowed: borrow from a neighbour. Only when two nodes together cannot absorb does the 2-into-3 split fire. So the bookkeeping is heavier precisely so the tree can be shorter. The census names the trade honestly: fuller nodes, fewer of them, costlier rebalancing to keep them full. And one candid footnote belongs here. At t = 2 the keys census would call the B floor 1 of 3. The standing “half full” is the children census — and it is the children the descent buys. That is the trade in one line: pay more work at insert time, climb fewer steps forever after.',
   },
 
   {
     kind: 'callout',
     tone: 'definition',
     title: 'THE B* FLOOR — at least two-thirds full',
-    text: 'A B-tree node is at least half full — t children of a 2t maximum, a ratio of 1/2 the ordinary split manufactures. The B* floor is 2/3: nodes are kept at least two-thirds full, and the split that enforces it is 2-into-3, not 1-into-2. At t = 2 the arithmetic is small enough to hold: capacity 2t − 1 = 3 keys, B floor t − 1 = 1 key, B* floor 2/3 × 3 = 2 keys — and the 2-into-3 split of 4t − 1 = 7 keys lands 2, 2, 3, every node past the floor. Fuller nodes mean more keys per block, fewer blocks, a shallower tree — bought with heavier insert-time rebalancing.',
+    text: 'A B-tree node is at least half full — t children of a 2t maximum, a ratio of 1/2 the ordinary split manufactures. The B* floor is 2/3: nodes are kept at least two-thirds full, and the split that enforces it is 2-into-3, not 1-into-2. At t = 2 the arithmetic is small enough to hold: capacity 2t − 1 = 3 keys, B floor t − 1 = 1 key, B* floor 2/3 × 3 = 2 keys — and the 2-into-3 split of 4t − 1 = 7 keys lands 2, 2, 3, every node past the floor. Fuller nodes mean more keys per block, fewer blocks, a shallower tree — bought with heavier insert-time rebalancing. In five-year-old words: a B-tree box promises to stay at least half full; a B* box promises more — at least two-thirds full. Fuller boxes need fewer boxes in all, and fewer boxes make a shorter climb.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'B* tree', def: 'The B census with the tighter floor: nodes kept at least 2/3 full, enforced by 2-into-3 splits of two full siblings — shallower trees, heavier rebalancing.' },
-      { term: 'occupancy (fill factor)', def: 'The fraction of a node’s capacity in use. The B census holds it at 1/2 or better; the B* census holds it at 2/3 or better.' },
-      { term: 'index', def: 'The DBMS sense: a disk tree built over a table’s column so lookups and ranges need not scan the table — this chapter’s B+ tree, run by the database.' },
+      { term: 'B* tree', def: 'The B census with the tighter floor. Nodes are kept at least 2/3 full, enforced by 2-into-3 splits of two full siblings — shallower trees, heavier rebalancing.' },
+      { term: 'occupancy (fill factor)', def: 'The fraction of a node’s capacity in use — how full the box is. The B census holds it at 1/2 or better; the B* census holds it at 2/3 or better.' },
+      { term: 'index', def: 'The DBMS sense: a disk tree built over a table’s column, so lookups and ranges need not scan the whole table — this chapter’s B+ tree, run by the database.' },
     ],
   },
 
@@ -5761,7 +5761,7 @@ export const blocks56c: Block[] = [
 
   {
     kind: 'para',
-    text: 'Here the data structures book stops, deliberately. Everything above — the block-sized node, the census, the height law, the leaf chain — is the structure, and the structure ships. What a running database does with that structure is another book’s work, and this shelf owns that book: Database Management Systems. There the B+ tree returns as the index of practice, and its rooms are worth naming from the doorway so the reader knows what is being handed over and what is not. The census of this lesson — the bands, the 3-read descent over a million keys, the chained leaves — arrives complete; everything below is the database’s daily work on top of it.',
+    text: 'Here the data structures book stops, and it stops on purpose. Everything above — the block-sized node, the census, the height law, the leaf chain — is the structure. The structure ships. What a running database does with that structure is another book’s work, and this shelf owns that book: Database Management Systems. There the B+ tree returns as the index of practice. Its rooms are worth naming from the doorway, so you know what is being handed over and what is not. The census of this lesson — the bands, the 3-read descent over a million keys, the chained leaves — arrives complete. Everything below is the database’s daily work on top of it.',
   },
 
   {
@@ -5780,24 +5780,24 @@ export const blocks56c: Block[] = [
     kind: 'callout',
     tone: 'historical',
     title: 'The B in B-tree',
-    text: 'Rudolf Bayer and Edward McCreight built the tree at Boeing’s research labs and published it in 1972, and they never pinned what the B stands for — Boeing, balanced, broad, bushy, Bayer: every reading has been offered, and none was blessed by the authors. The honest census is that the letter was left open on purpose. What was not left open was the shape: the 1972 tree is recognisably today’s — block-sized nodes, the sorted key band, the same-rung leaves — and half a century of database engineering has refined rather than replaced it. The AVL of 5.4 promised its height for memory; the B-tree promises it for the disk, and both promises are the same idea: a tree that answers for its height before anyone asks.',
+    text: 'Rudolf Bayer and Edward McCreight built the tree at Boeing’s research labs and published it in 1972. They never pinned what the B stands for. Boeing, balanced, broad, bushy, Bayer — every reading has been offered, and none was blessed by the authors. The honest census is that the letter was left open on purpose. What was not left open was the shape. The 1972 tree is recognisably today’s: block-sized nodes, the sorted key band, the same-rung leaves. Half a century of database engineering has refined rather than replaced it. The AVL of 5.4 promised its height for memory. The B-tree promises it for the disk. Both promises are the same idea: a tree that answers for its height before anyone asks.',
   },
 
   {
     kind: 'para',
-    text: 'The examiner’s eye on this family is arithmetical, and its questions come in three standing shapes. The first is the order translation: an order-m B-tree is one of at most m children per node, which in the degree census is m = 2t — so order 4 is t = 2 by another name: at most 4 children and 3 keys, at least ⌈4/2⌉ = 2 children and 1 key in every non-root node — the 2-3-4 census complete. The second is the height bound: h ≤ ⌈logₜ((n + 1)/2)⌉ — at a million keys and t = 100, three reads. The third is the node-count census: the fullest degree-t tree h rungs tall holds (2t)ʰ − 1 keys — every node packed at 2t − 1, every lane filled — which at t = 2, h = 2 is 4² − 1 = 15 keys: a root of 3 keys over 4 leaves of 3. Given any two of n, t and h, the examiner asks for the third, and every version is one of the three laws above wearing a badge.',
+    text: 'The examiner’s eye on this family is arithmetical. Its questions come in three standing shapes. The first is the order translation. An order-m B-tree is one of at most m children per node, which in the degree census is m = 2t. So order 4 is t = 2 by another name: at most 4 children and 3 keys, at least ⌈4/2⌉ = 2 children and 1 key in every non-root node — the 2-3-4 census complete. The second is the height bound: h ≤ ⌈logₜ((n + 1)/2)⌉ — at a million keys and t = 100, three reads. The third is the node-count census. The fullest degree-t tree h rungs tall holds (2t)ʰ − 1 keys — every node packed at 2t − 1, every lane filled. At t = 2, h = 2, that is 4² − 1 = 15 keys: a root of 3 keys over 4 leaves of 3. Given any two of n, t and h, the examiner asks for the third. Every version is one of the three laws above wearing a badge.',
   },
 
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The GATE S4 lens — the order and height family',
-    text: 'Drill the translations until they are reflexes. Order m to degree: m = 2t, so order 4 is t = 2 — 1 … 3 keys, 2 … 4 children; order 200 is t = 100 — 99 … 199 keys, 100 … 200 children, the archive’s own census. Height bound: h ≤ ⌈logₜ((n + 1)/2)⌉ — at a million keys, t = 100 gives 3. Fullest census: (2t)ʰ − 1 keys at h rungs — 15 at t = 2, h = 2; the archive’s million sits far under its ceiling. The distractors the examination plants: plugging n where the law carries (n + 1)/2; forgetting the root’s exemption; swapping the keys band for the children band. The census above answers every one of them before the paper is turned over.',
+    text: 'Drill the translations until they are reflexes. Order m to degree: m = 2t. So order 4 is t = 2 — 1 … 3 keys, 2 … 4 children. And order 200 is t = 100 — 99 … 199 keys, 100 … 200 children, the archive’s own census. Height bound: h ≤ ⌈logₜ((n + 1)/2)⌉ — at a million keys, t = 100 gives 3. Fullest census: (2t)ʰ − 1 keys at h rungs — 15 at t = 2, h = 2. The archive’s million sits far under its ceiling. The distractors the examination plants: plugging n where the law carries (n + 1)/2; forgetting the root’s exemption; swapping the keys band for the children band. The census above answers every one of them before the paper is turned over.',
   },
 
   {
     kind: 'para',
-    text: 'This lesson ends the chapter’s journey, and the journey deserves its census. Lesson 5.1 drew the tree itself — one root, one parent each, n − 1 edges. Lesson 5.2 narrowed it to two children and named the walks. Lesson 5.3 ordered the keys into a search tree; 5.4 balanced it for memory; 5.5 threaded it; and this lesson moved it to the disk and let it fan out — the binary spine’s twenty reads against the archive’s three, the census of keys that fills a block, the height law that makes three a theorem, the leaf chain that walks a range, and the two-thirds floor that keeps the blocks full. The unit review gathers the six stations next. And the doorstep forward stays open: the shelf’s Database Management Systems volume takes the B+ index exactly where this chapter leaves it — a shape with laws, standing on the disk, waiting for a database.',
+    text: 'This lesson ends the chapter’s journey, and the journey deserves its census. Lesson 5.1 drew the tree itself — one root, one parent each, n − 1 edges. Lesson 5.2 narrowed it to two children and named the walks. Lesson 5.3 ordered the keys into a search tree. Lesson 5.4 balanced it for memory. Lesson 5.5 threaded it. And this lesson moved it to the disk and let it fan out. What did the journey give us? The binary spine’s twenty reads against the archive’s three. The census of keys that fills a block. The height law that makes three a theorem. The leaf chain that walks a range. And the two-thirds floor that keeps the blocks full. The unit review gathers the six stations next. And the doorstep forward stays open: the shelf’s Database Management Systems volume takes the B+ index exactly where this chapter leaves it — a shape with laws, standing on the disk, waiting for a database.',
   },
 
   {
@@ -5805,7 +5805,7 @@ export const blocks56c: Block[] = [
     title: 'Check yourself',
     items: [
       {
-        q: 'The reservation archive holds 1,000,000 bookings on disk, indexed by a balanced binary search tree with one node per block. What does a worst-case lookup pay, and why?',
+        q: 'The reservation archive holds 1,000,000 bookings on disk. The index is a balanced binary search tree, one node per block. What does a worst-case lookup pay, and why?',
         options: [
           'About 10 reads — every read halves what remains, and ten halvings of a million leave one booking',
           'A million reads in the worst case — a degenerate spine can lean into a linked list, and the archive must plan for the lean',
@@ -5815,7 +5815,7 @@ export const blocks56c: Block[] = [
         ],
         answer: 4,
         explain:
-          'Count the levels with the bounding powers, as the illustration walked them: 2¹⁹ = 524,288 cannot hold 1,000,001 keys, 2²⁰ = 1,048,576 can, so the balanced binary tree stands ⌈log₂ 1,000,001⌉ = 20 levels tall — and with one node per block, the worst-case descent reads one block per level: about twenty probes, option 4. Option 0 is a thousand-fold short of the arithmetic: ten halvings leave about 977 bookings standing, because 2¹⁰ = 1,024, not a million. Option 1 prices the degenerate tree, not the balanced one — the rotations of 5.4 exist precisely to forbid that lean, and this spine is balanced by hypothesis. Option 2 invents a doubling of the archive that never happens: the tree narrows as it descends; nothing doubles. Option 3 may be roughly the buffer-adjusted count, but the census of this lesson counts the spine’s levels — twenty — and the pinned arithmetic is the ceiling, not the buffer’s charity.',
+          'Count the levels with the bounding powers, as the illustration walked them. 2¹⁹ = 524,288 cannot hold 1,000,001 keys. 2²⁰ = 1,048,576 can. So the balanced binary tree stands ⌈log₂ 1,000,001⌉ = 20 levels tall. And with one node per block, the worst-case descent reads one block per level: about twenty probes, option 4. Option 0 is a thousand-fold short of the arithmetic. Ten halvings leave about 977 bookings standing, because 2¹⁰ = 1,024, not a million. Option 1 prices the degenerate tree, not the balanced one. The rotations of 5.4 exist precisely to forbid that lean, and this spine is balanced by hypothesis. Option 2 invents a doubling of the archive that never happens. The tree narrows as it descends; nothing doubles. Option 3 may be roughly the buffer-adjusted count, but the census of this lesson counts the spine’s levels — twenty. The pinned arithmetic is the ceiling, not the buffer’s charity.',
       },
       {
         q: 'The archive is re-indexed as a 100-way B-tree. How do three block reads reach any one of 1,000,000 bookings?',
@@ -5828,7 +5828,7 @@ export const blocks56c: Block[] = [
         ],
         answer: 2,
         explain:
-          'Walk the rungs: the root block routes among 100 ways down — probe 1; one rung-2 block routes among 100 more — probe 2; one leaf block carries 100 bookings and scans whole in the buffer — probe 3. The capacity census behind it: 100 × 100 × 100 = 100³ = 1,000,000 booking slots, option 2. Option 0 breaks the block law — a block is a page, and a million bookings do not fit one; the whole design exists because they do not. Option 1 invents replication the census never asked for — the archive holds each booking once, in a leaf. Option 3 invents a ten-block probe: one probe is one block, by definition — the disk sells nothing in bundles. Option 4 misplaces the census: the 3-read descent belongs to the B-tree and the B+ tree alike — the variant changes where the data sits, not the probe count of a descent — and no tree pays one probe per key compared, for comparisons happen inside arrived blocks, free.',
+          'Walk the rungs. The root block routes among 100 ways down — probe 1. One rung-2 block routes among 100 more — probe 2. One leaf block carries 100 bookings and scans whole in the buffer — probe 3. The capacity census behind it: 100 × 100 × 100 = 100³ = 1,000,000 booking slots, option 2. Option 0 breaks the block law. A block is a page, and a million bookings do not fit one; the whole design exists because they do not. Option 1 invents replication the census never asked for. The archive holds each booking once, in a leaf. Option 3 invents a ten-block probe. One probe is one block, by definition — the disk sells nothing in bundles. Option 4 misplaces the census. The 3-read descent belongs to the B-tree and the B+ tree alike — the variant changes where the data sits, not the probe count of a descent. And no tree pays one probe per key compared, for comparisons happen inside arrived blocks, free.',
       },
       {
         q: 'A B-tree of minimum degree t = 2 — the 2-3-4 tree. What does the census pin for every non-root node?',
@@ -5841,7 +5841,7 @@ export const blocks56c: Block[] = [
         ],
         answer: 3,
         explain:
-          'Substitute t = 2 into the bands: keys run t − 1 = 1 to 2t − 1 = 3, and children run t = 2 to 2t = 4 — every non-root node holds 1 … 3 keys, every non-root internal node owns 2 … 4 children: the 2-3-4 census, option 3, with keys always one fewer than children at both edges. Option 0 swaps the bands — a 4-key node would own 5 lanes, past the census ceiling; the keys band is the narrower one. Option 1 mistakes the minimum degree for a fixed degree: t is a floor, not a count — a 2-node holds a single key lawfully. Option 2 blends the bands: no legal t = 2 node holds 4 keys; the key ceiling is 3 and the children ceiling is 4, and the two are never mixed. Option 4 confuses the B* occupancy floor with the census floor — two-thirds full is the B* deal (2 of 3 keys at t = 2); the ordinary B floor is t − 1 = 1 key.',
+          'Substitute t = 2 into the bands. Keys run t − 1 = 1 to 2t − 1 = 3. Children run t = 2 to 2t = 4. So every non-root node holds 1 … 3 keys, and every non-root internal node owns 2 … 4 children: the 2-3-4 census, option 3, with keys always one fewer than children at both edges. Option 0 swaps the bands. A 4-key node would own 5 lanes, past the census ceiling; the keys band is the narrower one. Option 1 mistakes the minimum degree for a fixed degree. t is a floor, not a count — a 2-node holds a single key lawfully. Option 2 blends the bands. No legal t = 2 node holds 4 keys; the key ceiling is 3 and the children ceiling is 4, and the two are never mixed. Option 4 confuses the B* occupancy floor with the census floor. Two-thirds full is the B* deal (2 of 3 keys at t = 2); the ordinary B floor is t − 1 = 1 key.',
       },
       {
         q: 'The archive’s index: n = 1,000,000 bookings at minimum degree t = 100. What does the height law pin?',
@@ -5854,7 +5854,7 @@ export const blocks56c: Block[] = [
         ],
         answer: 1,
         explain:
-          'The law’s argument is (n + 1)/2, from the sparsest census n ≥ 2tʰ⁻¹ − 1: the 2 that divides is the sparsest root’s two children, so with n = 1,000,000 the argument is 500,000.5 — and since 100² = 10,000 falls short of it while 100³ = 1,000,000 covers it, the logarithm sits strictly between 2 and 3 and the ceiling is 3: option 1. Option 0 plugs n where the law carries (n + 1)/2 — it lands on 3 here only because 100³ = n exactly, a coincidence of this archive, not the law; on the narrow degrees the omission costs a whole read. Option 2 keeps the base of the binary spine: the law’s base is the degree t — 100 here — and the base-2 census, 19, belongs to t = 2, not t = 100. Option 3 is dimensionally lost: the height is logarithmic in n, not quadratic in t. Option 4 reads the law backwards — the bound is taken over the sparsest legal shape, so fuller trees stand only shallower, never taller.',
+          'The law’s argument is (n + 1)/2, from the sparsest census n ≥ 2tʰ⁻¹ − 1. The 2 that divides is the sparsest root’s two children. So with n = 1,000,000, the argument is 500,000.5. Since 100² = 10,000 falls short of it while 100³ = 1,000,000 covers it, the logarithm sits strictly between 2 and 3, and the ceiling is 3: option 1. Option 0 plugs n where the law carries (n + 1)/2. It lands on 3 here only because 100³ = n exactly — a coincidence of this archive, not the law. On the narrow degrees the omission costs a whole read. Option 2 keeps the base of the binary spine. The law’s base is the degree t — 100 here — and the base-2 census, 19, belongs to t = 2, not t = 100. Option 3 is dimensionally lost: the height is logarithmic in n, not quadratic in t. Option 4 reads the law backwards. The bound is taken over the sparsest legal shape, so fuller trees stand only shallower, never taller.',
       },
       {
         q: 'The fare archive’s between-dates query, and the B* floor. Which statement is honest?',
@@ -5867,7 +5867,7 @@ export const blocks56c: Block[] = [
         ],
         answer: 1,
         explain:
-          'Two changes define the B+ tree, and the walk prices them: the internals become a pure index — route markers only, every record in a leaf — and the leaves are chained in key order, so the between-dates query pays one descent (3 probes on the archive’s discipline) plus one probe per further leaf, never a re-descent: option 1. The B* census is the fill floor: at least 2/3 full, against the B-tree’s 1/2 — enforced by 2-into-3 splits. Option 0 inverts the B+: it is the internals that are emptied, not the leaves, and the B* tightens fill — it caps nothing at three reads. Option 2 chains the wrong level: chaining internals leaves the range query re-seeking leaves; the chain belongs to the ground floor. Option 3 walks back two chapters — the two-children-per-block shape is the binary spine this lesson retired, and AVL is its memory-scale answer. Option 4 abolishes the leaves — the one level that holds the data — and invents a sort: the chain imposes the order once, at build time.',
+          'Two changes define the B+ tree, and the walk prices them. The internals become a pure index — route markers only, every record in a leaf. And the leaves are chained in key order. So the between-dates query pays one descent (3 probes on the archive’s discipline) plus one probe per further leaf, never a re-descent: option 1. The B* census is the fill floor: at least 2/3 full, against the B-tree’s 1/2 — enforced by 2-into-3 splits. Option 0 inverts the B+. It is the internals that are emptied, not the leaves. And the B* tightens fill — it caps nothing at three reads. Option 2 chains the wrong level. Chaining internals leaves the range query re-seeking leaves; the chain belongs to the ground floor. Option 3 walks back two chapters. The two-children-per-block shape is the binary spine this lesson retired, and AVL is its memory-scale answer. Option 4 abolishes the leaves — the one level that holds the data — and invents a sort. The chain imposes the order once, at build time.',
       },
     ],
   },
@@ -5880,25 +5880,25 @@ export const blocks56c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'The census arithmetic. Write the key and children bands for minimum degree t = 2 and for t = 100; verify keys = children − 1 at every edge of both bands; and justify the 2-3-4 name from the children band.',
+            q: 'The census arithmetic. Write the key and children bands for minimum degree t = 2, then for t = 100. Verify keys = children − 1 at every edge of both bands. And justify the 2-3-4 name from the children band.',
             solution: [
-              'Take t = 2: the key band runs t − 1 = 1 to 2t − 1 = 3, and the children band runs t = 2 to 2t = 4 — every non-root node holds 1 … 3 keys, every non-root internal node owns 2 … 4 children.',
-              'So, check the keys-children law at both edges: the minimum 1 = 2 − 1, the maximum 3 = 4 − 1 — a node holding k keys always owns k + 1 child lanes.',
-              'Now, take t = 100, the archive’s degree: the key band runs 99 to 199 and the children band 100 to 200 — and again 99 = 100 − 1 and 199 = 200 − 1, the same law at the top of the band.',
-              'Check the name: at t = 2 the children band is 2, 3 or 4 — a 2-node, a 3-node or a 4-node — which is the census the name 2-3-4 tree carries.',
-              'Hence both bands: t = 2 — 1 … 3 keys over 2 … 4 children; t = 100 — 99 … 199 keys over 100 … 200 children; keys one fewer than children at every edge, the root exempt from the floors.',
+              'Take t = 2. The key band runs t − 1 = 1 to 2t − 1 = 3. The children band runs t = 2 to 2t = 4. So every non-root node holds 1 … 3 keys, and every non-root internal node owns 2 … 4 children.',
+              'So, check the keys-children law at both edges: the minimum 1 = 2 − 1, and the maximum 3 = 4 − 1. A node holding k keys always owns k + 1 child lanes.',
+              'Now, take t = 100, the archive’s degree. The key band runs 99 to 199, and the children band 100 to 200. Again 99 = 100 − 1 and 199 = 200 − 1 — the same law at the top of the band.',
+              'Check the name. At t = 2 the children band is 2, 3 or 4 — a 2-node, a 3-node or a 4-node. That is the census the name 2-3-4 tree carries.',
+              'Hence both bands. t = 2 — 1 … 3 keys over 2 … 4 children. t = 100 — 99 … 199 keys over 100 … 200 children. Keys are one fewer than children at every edge, and the root is exempt from the floors.',
             ],
             answer:
               't = 2: 1 … 3 keys, 2 … 4 children — the 2-3-4 census. t = 100: 99 … 199 keys, 100 … 200 children. Keys = children − 1 at every edge of both bands.',
           },
           {
-            q: 'The probe census. The archive holds 1,000,000 bookings. Show that the balanced binary spine’s worst case is 20 block reads — justify the ceiling with the bounding powers — and then show the 100-way archive’s census 100³ = 1,000,000 with its 3 probes.',
+            q: 'The probe census. The archive holds 1,000,000 bookings. Show that the balanced binary spine’s worst case is 20 block reads — justify the ceiling with the bounding powers. Then show the 100-way archive’s census 100³ = 1,000,000, with its 3 probes.',
             solution: [
-              'Take the binary spine first: one node per block, so the tree needs levels enough for 1,000,001 keys — and the bounding powers settle it: 2¹⁹ = 524,288 falls short of 1,000,001, and 2²⁰ = 1,048,576 covers it, so the height is ⌈log₂ 1,000,001⌉ = 20 levels.',
-              'So, the worst-case descent touches one block per level — twenty probes — for the disk sells nothing smaller than a block and every hop crosses one.',
-              'Now, the 100-way archive: rung 1 is the root block, rung 2 holds 100 blocks, rung 3 holds 10,000 leaf blocks carrying 100 bookings each — the capacity census 100 × 100 × 100 = 100³ = 1,000,000 booking slots.',
-              'Check the descent against it: read the root — probe 1, a hundred ways down; read one rung-2 block — probe 2, a hundred ways down again; read one leaf block — probe 3 — and its 100 bookings scan in the buffer at no further read.',
-              'Hence the census: twenty reads against three on the same million bookings — each read buys a factor of 2 on the spine, a factor of 100 on the archive.',
+              'Take the binary spine first. One node per block, so the tree needs levels enough for 1,000,001 keys. The bounding powers settle it: 2¹⁹ = 524,288 falls short of 1,000,001, and 2²⁰ = 1,048,576 covers it. So the height is ⌈log₂ 1,000,001⌉ = 20 levels.',
+              'So, the worst-case descent touches one block per level — twenty probes. The disk sells nothing smaller than a block, and every hop crosses one.',
+              'Now, the 100-way archive. Rung 1 is the root block. Rung 2 holds 100 blocks. Rung 3 holds 10,000 leaf blocks carrying 100 bookings each. The capacity census is 100 × 100 × 100 = 100³ = 1,000,000 booking slots.',
+              'Check the descent against it. Read the root — probe 1, a hundred ways down. Read one rung-2 block — probe 2, a hundred ways down again. Read one leaf block — probe 3 — and its 100 bookings scan in the buffer at no further read.',
+              'Hence the census: twenty reads against three, on the same million bookings. Each read buys a factor of 2 on the spine, a factor of 100 on the archive.',
             ],
             answer:
               'Binary spine: ⌈log₂ 1,000,001⌉ = 20 levels, one read per level — 20 probes. The 100-way archive: 100³ = 1,000,000 booking slots, one read per rung — 3 probes.',
@@ -5909,13 +5909,13 @@ export const blocks56c: Block[] = [
         level: 'L2',
         questions: [
           {
-            q: 'The height law, walked. Bound the archive’s height — n = 1,000,000 bookings at minimum degree t = 100 — by walking the sparsest census n ≥ 2tʰ⁻¹ − 1 to the law, evaluating the ceiling, and confirming the answer with the sandwich: the sparsest 3-read tree against the sparsest 4-read tree.',
+            q: 'The height law, walked. Bound the archive’s height — n = 1,000,000 bookings at minimum degree t = 100. Walk the sparsest census n ≥ 2tʰ⁻¹ − 1 to the law. Evaluate the ceiling. And confirm the answer with the sandwich: the sparsest 3-read tree against the sparsest 4-read tree.',
             solution: [
-              'Take the sparsest census: the root holds its exempt minimum — 1 key, 2 children — and every node past the root holds its floor, t − 1 = 99 keys and t = 100 children. Rung 2 carries at least 2 nodes, rung 3 at least 2t = 200, rung i at least 2tⁱ⁻² — and the geometric sum pays out to n ≥ 2tʰ⁻¹ − 1 for a tree h rungs tall.',
-              'So, solve for the height: tʰ⁻¹ ≤ (n + 1)/2, and with whole block reads the ceiling form is the law — h ≤ ⌈logₜ((n + 1)/2)⌉.',
-              'Now, evaluate at the archive: (n + 1)/2 = 500,000.5, and the base-100 ladder reads 100² = 10,000 below it and 100³ = 1,000,000 above it — the log sits strictly between 2 and 3, so ⌈log₁₀₀ 500,000.5⌉ = 3.',
-              'Check the sandwich from below: the sparsest 3-read tree holds at least 2 × 100² − 1 = 19,999 keys, and the archive’s 1,000,000 fits — three reads suffice.',
-              'Hence, check it from above: the sparsest 4-read tree needs at least 2 × 100³ − 1 = 1,999,999 keys, more than the archive owns — a fourth read can never be forced, and the height census closes at 3.',
+              'Take the sparsest census. The root holds its exempt minimum — 1 key, 2 children. Every node past the root holds its floor: t − 1 = 99 keys and t = 100 children. Rung 2 carries at least 2 nodes. Rung 3 carries at least 2t = 200. Rung i carries at least 2tⁱ⁻². The geometric sum pays out to n ≥ 2tʰ⁻¹ − 1 for a tree h rungs tall.',
+              'So, solve for the height: tʰ⁻¹ ≤ (n + 1)/2. With whole block reads, the ceiling form is the law — h ≤ ⌈logₜ((n + 1)/2)⌉.',
+              'Now, evaluate at the archive. (n + 1)/2 = 500,000.5. The base-100 ladder reads 100² = 10,000 below it, and 100³ = 1,000,000 above it. The log sits strictly between 2 and 3, so ⌈log₁₀₀ 500,000.5⌉ = 3.',
+              'Check the sandwich from below. The sparsest 3-read tree holds at least 2 × 100² − 1 = 19,999 keys. The archive’s 1,000,000 fits — three reads suffice.',
+              'Hence, check it from above. The sparsest 4-read tree needs at least 2 × 100³ − 1 = 1,999,999 keys, more than the archive owns. A fourth read can never be forced, and the height census closes at 3.',
             ],
             answer:
               'h ≤ ⌈log₁₀₀ 500,000.5⌉ = 3, for 100² = 10,000 falls short of 500,000.5 and 100³ = 1,000,000 covers it. The sparsest 3-read tree holds at least 19,999 keys — a million fits; the sparsest 4-read tree needs 1,999,999 — never forceable. The archive stands three reads tall.',
@@ -5928,13 +5928,13 @@ export const blocks56c: Block[] = [
             ],
           },
           {
-            q: 'The between-dates chain. A fare range spans 4 leaf blocks of the B+ fare archive, which rides the same 3-probe descent. Count the block reads for the B+ walk — one descent, then the chain — against a plain B-tree’s fresh descent per leaf; then give the general census for a range spanning m leaves, and say why the gap grows with the range.',
+            q: 'The between-dates chain. A fare range spans 4 leaf blocks of the B+ fare archive, which rides the same 3-probe descent. Count the block reads for the B+ walk — one descent, then the chain — against a plain B-tree’s fresh descent per leaf. Then give the general census for a range spanning m leaves, and say why the gap grows with the range.',
             solution: [
-              'Take the descent first: root block, one index block, the first in-range leaf — 3 probes, paid once, exactly the archive’s own census.',
-              'So, walk the chain: the second, third and fourth in-range leaves each cost one probe — 3 further reads — for 3 + 3 = 6 probes in all.',
-              'Now, price the plain B-tree on the same range: each of the 4 leaves demands its own descent at 3 probes apiece — 4 × 3 = 12 probes, re-reading the same spine four times.',
-              'Check the general census: m in-range leaves cost 3 + (m − 1) with the chain against 3m without — the chain pays one probe per further leaf, the re-descent a full spine per leaf.',
-              'Hence the gap grows a leaf at a time: at m = 4 it is 6 against 12, and every further leaf widens it by two probes — the chain reads each in-range leaf exactly once and never re-reads what it has already walked.',
+              'Take the descent first: root block, one index block, the first in-range leaf — 3 probes, paid once. That is exactly the archive’s own census.',
+              'So, walk the chain: the second, third and fourth in-range leaves each cost one probe — 3 further reads. That makes 3 + 3 = 6 probes in all.',
+              'Now, price the plain B-tree on the same range. Each of the 4 leaves demands its own descent at 3 probes apiece — 4 × 3 = 12 probes, re-reading the same spine four times.',
+              'Check the general census: m in-range leaves cost 3 + (m − 1) with the chain, against 3m without. The chain pays one probe per further leaf; the re-descent pays a full spine per leaf.',
+              'Hence the gap grows a leaf at a time. At m = 4 it is 6 against 12, and every further leaf widens it by two probes. The chain reads each in-range leaf exactly once, and it never re-reads what it has already walked.',
             ],
             answer:
               'The B+ walk: 3 + 3 = 6 probes. The plain B-tree: 4 × 3 = 12. General census: 3 + (m − 1) against 3m for m in-range leaves — the chain wins, and the margin grows a leaf at a time.',
@@ -5952,25 +5952,25 @@ export const blocks56c: Block[] = [
         level: 'L3',
         questions: [
           {
-            q: 'The census of fill. Show that the B-tree’s floor is exactly half by the children count — t of 2t; then the B* floor 2/3 at t = 2 — capacity 3 keys, floor 2 of them; then the 2-into-3 split census: two full siblings at 3 + 3 = 6 keys, the arriving key making 4t − 1 = 7, spread across three nodes as 2, 2 and 3; and close with why fuller nodes buy a shallower tree.',
+            q: 'The census of fill. Show that the B-tree’s floor is exactly half by the children count — t of 2t. Then find the B* floor 2/3 at t = 2: capacity 3 keys, floor 2 of them. Then run the 2-into-3 split census: two full siblings at 3 + 3 = 6 keys, the arriving key making 4t − 1 = 7, spread across three nodes as 2, 2 and 3. And close with why fuller nodes buy a shallower tree.',
             solution: [
-              'Take the B floor by the children census: a non-root internal node owns at least t children of at most 2t — and t of 2t is exactly 1/2, the half-full law the ordinary split manufactures with every 1-into-2.',
-              'So, the B* floor at t = 2: a node’s capacity is 2t − 1 = 3 keys, and two-thirds full is 2/3 × 3 = 2 keys — one key more than the B census’s floor of t − 1 = 1.',
-              'Now, the 2-into-3 split: two full siblings hold 3 + 3 = 6 keys, the arriving key makes the working set 4t − 1 = 7, and three nodes carrying 2, 2 and 3 keys hold all seven — each at or past the 2-key floor.',
-              'Check the contrast with the B-tree’s own split: one full node at 2t − 1 = 3 keys splits around its median into two nodes of 1 key each — t − 1 apiece, exactly the floor; the B* split lands every node at two-thirds or better.',
-              'Hence the shallower tree: a node kept two-thirds full carries more keys per block, rung after rung, so the same million bookings pack into fewer blocks — fewer blocks, fewer rungs, fewer probes: fill is height in disguise.',
+              'Take the B floor by the children census. A non-root internal node owns at least t children of at most 2t — and t of 2t is exactly 1/2. That is the half-full law the ordinary split manufactures with every 1-into-2.',
+              'So, the B* floor at t = 2. A node’s capacity is 2t − 1 = 3 keys, and two-thirds full is 2/3 × 3 = 2 keys. That is one key more than the B census’s floor of t − 1 = 1.',
+              'Now, the 2-into-3 split. Two full siblings hold 3 + 3 = 6 keys. The arriving key makes the working set 4t − 1 = 7. Three nodes carrying 2, 2 and 3 keys hold all seven — each at or past the 2-key floor.',
+              'Check the contrast with the B-tree’s own split. One full node at 2t − 1 = 3 keys splits around its median into two nodes of 1 key each — t − 1 apiece, exactly the floor. The B* split lands every node at two-thirds or better.',
+              'Hence the shallower tree. A node kept two-thirds full carries more keys per block, rung after rung. So the same million bookings pack into fewer blocks — fewer blocks, fewer rungs, fewer probes. Fill is height in disguise.',
             ],
             answer:
               'B floor: t of 2t = 1/2. B* floor at t = 2: 2/3 × 3 = 2 keys of a 3-key capacity, against the B floor of 1. The 2-into-3 split: 3 + 3 + the arriving key = 4t − 1 = 7 keys spread 2, 2, 3 — every node past the floor — and fuller nodes mean fewer blocks and a shallower tree.',
           },
           {
-            q: 'The examiner’s family. An examiner states: “a B-tree of order 4 over 1,000,000 records stands at most ⌈log₂ 500,000.5⌉ = 19 reads tall.” Translate order 4 into the minimum degree; verify the bound against the height law with the bounding powers; explain why the answer is 19 where the balanced binary spine needs 20 levels; and name the shelf volume that owns the disk-scale running of these indexes.',
+            q: 'The examiner’s family. An examiner states: “a B-tree of order 4 over 1,000,000 records stands at most ⌈log₂ 500,000.5⌉ = 19 reads tall.” Translate order 4 into the minimum degree. Verify the bound against the height law with the bounding powers. Explain why the answer is 19 where the balanced binary spine needs 20 levels. And name the shelf volume that owns the disk-scale running of these indexes.',
             solution: [
-              'Take the translation: order m is the maximum children count, and m = 2t in the degree census — so order 4 is t = 2: at most 4 children and 2t − 1 = 3 keys, at least ⌈4/2⌉ = 2 children and t − 1 = 1 key in every non-root node — the 2-3-4 census complete.',
-              'So, run the law at t = 2: h ≤ ⌈log₂((n + 1)/2)⌉ = ⌈log₂ 500,000.5⌉ — and the bounding powers settle it: 2¹⁸ = 262,144 falls short of 500,000.5, and 2¹⁹ = 524,288 covers it, so the logarithm sits strictly between 18 and 19 and its ceiling is 19: the examiner’s bound is right.',
-              'Now, explain the 19 against the spine’s 20: the binary node holds one key, so a read buys a factor of 2 and the spine needs ⌈log₂ 1,000,001⌉ = 20 levels — while the t = 2 census forbids the single-child lean outright (every non-root internal node owns at least 2 children), so the sparsest legal shape doubles every rung and holds 2ʰ − 1 keys at h reads: a million keys never force a twentieth.',
-              'Check the census against the archive’s own: at t = 100 the law gave 3 — the wider node buys the shallower tree, which is the whole external-balance project in one line: the degree sets the divisor, the divisor sets the height.',
-              'Hence the hand-off: the disk-scale running of these indexes — page layout, buffer pools, concurrency, bulk loading — belongs to the shelf’s Database Management Systems volume; this chapter ships the census and the law, and the database picks them up.',
+              'Take the translation. Order m is the maximum children count, and m = 2t in the degree census. So order 4 is t = 2: at most 4 children and 2t − 1 = 3 keys, at least ⌈4/2⌉ = 2 children and t − 1 = 1 key in every non-root node — the 2-3-4 census complete.',
+              'So, run the law at t = 2: h ≤ ⌈log₂((n + 1)/2)⌉ = ⌈log₂ 500,000.5⌉. The bounding powers settle it: 2¹⁸ = 262,144 falls short of 500,000.5, and 2¹⁹ = 524,288 covers it. So the logarithm sits strictly between 18 and 19, and its ceiling is 19: the examiner’s bound is right.',
+              'Now, explain the 19 against the spine’s 20. The binary node holds one key, so a read buys a factor of 2, and the spine needs ⌈log₂ 1,000,001⌉ = 20 levels. But the t = 2 census forbids the single-child lean outright — every non-root internal node owns at least 2 children. So the sparsest legal shape doubles every rung and holds 2ʰ − 1 keys at h reads: a million keys never force a twentieth.',
+              'Check the census against the archive’s own. At t = 100 the law gave 3 — the wider node buys the shallower tree. That is the whole external-balance project in one line: the degree sets the divisor, and the divisor sets the height.',
+              'Hence the hand-off. The disk-scale running of these indexes — page layout, buffer pools, concurrency, bulk loading — belongs to the shelf’s Database Management Systems volume. This chapter ships the census and the law, and the database picks them up.',
             ],
             answer:
               'Order 4 is t = 2 — the 2-3-4 census: 1 … 3 keys, 2 … 4 children per non-root node. The bound holds: ⌈log₂ 500,000.5⌉ = 19, for 2¹⁸ = 262,144 falls short and 2¹⁹ = 524,288 covers it. The 19 against the spine’s 20: the census floor forbids the single-child lean, so the sparsest legal shape doubles every rung — 2ʰ − 1 keys at h reads. The disk-scale running belongs to Database Management Systems.',
@@ -6353,26 +6353,26 @@ function ds5RRotationDrillSvg(): string {
 }
 
 export const blocks5Ra: Block[] = [
-  { kind: 'heading', text: 'The unit recited — six lessons and one capstone' },
+  { kind: 'heading', text: 'The whole unit, said out loud — six lessons and one review' },
 
   {
     kind: 'para',
-    text: 'Unit 4’s completion review closed at a signed door, and the sign read: everything shipped so far is a line. Chapter 2’s coach was a line of berths; chapter 3’s rake was a line of coupled records; chapter 4’s stack was a line with one door and its queue a line with two. The door promised that the next unit would finally let the structure branch, and chapter 5 kept the promise in the biggest way this book knows: ‘Trees’ is the longest chapter of the nine — six content lessons plus this completion review, seven seats in all — and every one of the six grows on the same branching root. The tree idea of lesson 5.1 was not a sixth structure beside the five before it; it was the shape the whole second half of the book stands on, and the five lessons that followed were one structure refining itself five times. If you have read the six in order, you already own everything this review recites. The review’s job is different: to make you recite it too, out loud, numbers first, until the witnesses answer before you think.',
+    text: 'Unit 4’s review ended at a door with a sign. The sign read: everything shipped so far is a line. Chapter 2’s coach was a line of berths. Chapter 3’s rake was a line of coupled records. Chapter 4’s stack was a line with one door. Its queue was a line with two. The door promised one thing. The next unit would finally let a structure branch. Chapter 5 kept that promise in the biggest way this book knows. ‘Trees’ is the longest chapter of the nine. It holds six content lessons plus this completion review — seven seats in all. And every one of the six grows on the same branching root. The tree idea of lesson 5.1 was not a sixth structure beside the five before it. It was the shape the whole second half of the book stands on. And the five lessons that followed were one structure refining itself five times. Have you read the six in order? Then you already own everything this review says out loud. This review has a different job. It wants you to say it too — out loud, numbers first — until the witnesses answer before you even think. That is the whole game: say it until it says itself.',
   },
 
   {
     kind: 'para',
-    text: 'The world rode the whole unit, and one paragraph can name its four carriers. The zone tree of lesson 5.1 gave the hierarchy its names — HQ at the root, the zones West, East and North one rung down, the eight stations two rungs down: twelve nodes, eleven edges, height 2. The reservation desk of lesson 5.3 gave the searching its cargo — the fifteen-PNR roster, Abhay’s 41207 through the roster’s last number, with Kiran’s 47187 the booking every walk kept pricing. The AVL register of lesson 5.4 gave the balance problem its repair — one left rotation on the three-key witness, three pointer writes, the height falling from 2 to 1. And the reservation archive behind the desk gave the unit its last lesson its scale — a million bookings on disk, any one of them reached in three probes. This is the book’s own railway throughout, the Amba Valley line, and no witness below is borrowed from any textbook; every number in this review was first walked in the valley.',
+    text: 'The railway carried the whole unit. One short paragraph can name its four carriers. The zone tree of lesson 5.1 gave the hierarchy its names. HQ sits at the root. The zones West, East and North sit one rung down. The eight stations sit two rungs down. That is twelve nodes, eleven edges, height 2. The reservation desk of lesson 5.3 gave the searching its cargo. That is the fifteen-PNR roster, Abhay’s 41207 through the roster’s last number. Kiran’s 47187 is the booking every walk kept pricing. The AVL register of lesson 5.4 gave the balance problem its repair. One left rotation on the three-key witness. Three pointer writes. The height falling from 2 to 1. And the reservation archive behind the desk gave the unit’s last lesson its scale. A million bookings on disk. Any one of them reached in three probes. All of this lives on the book’s own railway — the Amba Valley line. No witness below is borrowed from any textbook. Every number in this review was first walked in the valley. You walked them once. Now you walk them again.',
   },
 
   {
     kind: 'para',
-    text: 'Take the census before the recital, because the census is the review’s table of contents: six seats, six flagship witnesses, six one-line laws. The witnesses are the unit’s engine receipts — every number was computed, not asserted, in the seat that owns it — and this review’s third section re-walks each receipt as a drill. Read the law column as a ladder: each rung stands on the one below, and dropping any rung collapses everything above it. That is not decoration; it is the unit’s actual dependency structure, and the concept map that follows draws it.',
+    text: 'Take the census before the recital. Why first? Because the census is this review’s table of contents: six seats, six flagship witnesses, six one-line laws. The witnesses are the unit’s engine receipts — every number was computed, not asserted, in the seat that owns it. And this review’s third section re-walks each receipt as a drill. Read the law column as a ladder. Climb it slowly, one rung at a time. Each rung stands on the rung below it. Drop one rung, and everything above it collapses. That is not decoration. It is the unit’s actual shape — which lesson needs which. And the concept map that follows draws it.',
   },
 
   {
     kind: 'table',
-    caption: 'The unit census — six seats, each with its flagship witness and its one-line law. Every number reappears in this review’s witness section, re-walked.',
+    caption: 'The unit census — six seats. Each seat brings its flagship witness and its one-line law. Every number comes back in this review’s witness section, re-walked.',
     head: ['Seat', 'The seat’s name', 'Its flagship witness', 'Its one-line law'],
     rows: [
       ['5.1', 'The Tree Idea and the Traversal Census', 'the zone tree — 12 nodes, 11 edges, height 2', 'one root, one parent per node, n − 1 edges — and three walks flatten the shape into a line'],
@@ -6386,40 +6386,40 @@ export const blocks5Ra: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the table column by column once, the way an auditor would. The seat names are the chapter’s table of contents verbatim. The witnesses are concrete: not “a tree with n nodes” but twelve nodes and eleven edges; not “a balanced build” but the same fifteen keys standing at heights 14 and 3; not “a local repair” but one specific rotation promoting one specific key, 43952. And the law column is the unit’s spine in six sentences: the tree law, the level census, the order law, the balance band, the null census, the t-census. Six laws, one structure — which is the review’s first real claim, and the concept map’s whole point.',
+    text: 'Read the table once, column by column, the way an auditor would. The seat names are the chapter’s table of contents, word for word. The witnesses are concrete. You can point at every one of them. Not “a tree with n nodes” — twelve nodes and eleven edges. Not “a balanced build” — the same fifteen keys standing at heights 14 and 3. Not “a local repair” — one specific rotation promoting one specific key, 43952. And the law column is the unit’s spine in six sentences. The tree law. The level census. The order law. The balance band. The null census. The t-census. Six laws, one structure. That is the review’s first real claim, and the concept map’s whole point.',
   },
 
   {
     kind: 'callout',
     tone: 'insight',
     title: 'Why this chapter is the book’s biggest',
-    text: 'The chapter count is not an accident of scheduling; it is the subject’s shape. Trees carry this book’s search structures: the BST and the AVL are trees with laws poured in, the threaded tree is a tree with its waste recycled, and the B-family is a tree rebuilt for the disk. Chapter 6 grows the heap on the complete tree’s shoulders — the same array address lesson 5.2 pinned — and chapter 8 finally lets the loops in, because a graph is exactly a tree plus permission to cycle. Even the shelf’s neighbours lean on the unit: the Algorithms book’s red-black trees and the Database Management Systems book’s B+ trees are this unit’s two named hand-offs, cross-referenced at their doors, never duplicated here. Six seats is what the branching idea honestly costs.',
+    text: 'The chapter count is not a scheduling accident. It is the subject’s shape. Trees carry this book’s search structures. The BST and the AVL are trees with laws poured in. The threaded tree is a tree with its waste recycled. And the B-family is a tree rebuilt for the disk. Chapter 6 grows the heap on the complete tree’s shoulders — on the same array address lesson 5.2 pinned. Chapter 8 finally lets the loops in. Why? Because a graph is exactly a tree plus permission to cycle. Even the shelf’s neighbours lean on this unit. The Algorithms book’s red-black trees and the Database Management Systems book’s B+ trees are this unit’s two named hand-offs. They are cross-referenced at their doors, never copied here. Six seats is what the branching idea honestly costs. That is a fair price for the book’s biggest idea.',
   },
 
   {
     kind: 'example',
-    title: 'Illustration 1. The unit census, read aloud',
+    title: 'Illustration 1. The unit census, said out loud',
     steps: [
-      'Take 5.1 first: the zone tree owns 1 root, 3 zones and 8 stations — 12 nodes, and by the tree law exactly 12 − 1 = 11 edges, with height 2 because the longest walk HQ → zone → station crosses two edges; its three walks — preorder, postorder, level order — each visit all twelve nodes exactly once.',
-      'So, 5.2 narrows the world to two named seats per node, and the censuses turn arithmetic: level i holds at most 2ⁱ nodes — 1, 2, 4, 8 — and the perfect tree of height 3 seats the fifteen-passenger roster exactly, 1 + 2 + 4 + 8 = 15 = 2⁴ − 1.',
-      'Now, 5.3 pours the order law in — every left subtree below the key, every right subtree above — and the same fifteen keys build twice: the sorted arrival’s right spine of height 14 with Kiran 47187 found at the eleventh probe, and the median-first perfect tree of height 3 with the same search at four probes.',
-      'Check 5.4: the balance law keeps every node’s balance factor inside −1, 0, +1; the three-key witness 41207 → 43952 → 46546 tips the root to −2, and one left rotation promotes 43952 — height 1, every BF 0, three pointer writes, no data moved — while the engine’s own AVL build holds the sorted fifteen at height 4.',
-      'Now, 5.5 counts the waste: the fifteen-node tree owns 2 × 15 = 30 child links, spends n − 1 = 14 on edges, and leaves 16 = 15 + 1 null links — the threads convert them into predecessor and successor hops, and the inorder walk runs with no stack and no recursion.',
-      'Hence 5.6 moves to disk: each B-tree node holds t − 1 to 2t − 1 keys over t to 2t children, and the archive’s 100-way fan-out makes the height arithmetic 100³ = 1,000,000 — a million bookings, three node reads, against a binary tree’s twenty-ish.',
+      'Take 5.1 first: the zone tree owns 1 root, 3 zones and 8 stations — 12 nodes in all. The tree law gives it exactly 12 − 1 = 11 edges. The height is 2, because the longest walk HQ → zone → station crosses two edges. And its three walks — preorder, postorder, level order — each visit all twelve nodes exactly once.',
+      'So, 5.2 narrows the world to two named seats per node. Now the censuses turn into arithmetic. Level i holds at most 2ⁱ nodes — 1, 2, 4, 8. And the perfect tree of height 3 seats the fifteen-passenger roster exactly: 1 + 2 + 4 + 8 = 15 = 2⁴ − 1.',
+      'Now, 5.3 pours the order law in. Every left subtree sits below the key. Every right subtree sits above. And the same fifteen keys build twice. The sorted arrival grows a right spine of height 14, and Kiran 47187 is found at the eleventh probe. The median-first perfect tree stands at height 3, and the same search takes four probes.',
+      'Check 5.4: the balance law keeps every node’s balance factor inside −1, 0, +1. The three-key witness 41207 → 43952 → 46546 tips the root to −2. One left rotation promotes 43952. Height 1, every BF 0, three pointer writes, no data moved. And the engine’s own AVL build holds the sorted fifteen at height 4.',
+      'Now, 5.5 counts the waste. The fifteen-node tree owns 2 × 15 = 30 child links. It spends n − 1 = 14 of them on edges. That leaves 16 = 15 + 1 null links. The threads convert them into predecessor and successor hops. And the inorder walk runs with no stack and no recursion.',
+      'Hence 5.6 moves to disk. Each B-tree node holds t − 1 to 2t − 1 keys over t to 2t children. And the archive’s 100-way fan-out makes the height arithmetic 100³ = 1,000,000. That is a million bookings, three node reads — against a binary tree’s twenty-ish.',
     ],
     answer: 'The six laws in one breath: n − 1 edges; at most 2ⁱ per level and ⌈log₂(n + 1)⌉ − 1 forced height; order as shape with O(h) verbs; the balance band with O(1) repairs; n + 1 nulls made into threads; the t-census with the fan-out flattening the tree — 100³ = 1,000,000 in 3 probes.',
   },
 
-  { kind: 'heading', text: 'The concept map — six stations, five named edges' },
+  { kind: 'heading', text: 'The concept map — six stations joined by five named edges' },
 
   {
     kind: 'para',
-    text: 'A review’s honest map is a dependency audit, not a decoration, so fix the grammar before the drawing. A station is a lesson, and it exists in the map exactly because the station before it left a door open. An edge is the door itself: the precise, nameable reason the next lesson had to exist — the question the previous structure could receive but could not answer. Six stations, five edges: a path, not a web, because the unit is one structure refining itself six times, and each refinement is forced by a specific failure of the shape before it. Learn the five edges by name and you can reconstruct the whole chapter’s plot from an empty page.',
+    text: 'An honest review map is not a decoration. It is a check of which lesson needs which. So fix the grammar before the drawing. A station is a lesson. It sits on the map for one reason: the station before it left a door open. An edge is that door. It is the exact, nameable reason the next lesson had to exist — the question the old shape could receive but could not answer. Six stations, five edges. That is a path, not a web. Why? Because the unit is one structure refining itself six times. Each refinement is forced by a specific failure of the shape before it. Learn the five edges by name, and you can rebuild the whole chapter’s story from an empty page. Try it now: name the five edges, then read on and check.',
   },
 
   {
     kind: 'para',
-    text: 'Name the five edges now, before any drawing, because each name is a sentence of chapter history. The **narrowing** runs 5.1 → 5.2: the general tree’s many-children freedom is traded for at most two children in two named seats, left and right — and the fourth walk, the inorder, which 5.1 had to refuse, becomes definable. The **order law** runs 5.2 → 5.3: pour “smaller keys left, larger keys right, recursively” into the binary shape, and the tree becomes a searching machine — chapter 1’s binary search standing upright as a structure. The **height problem** runs 5.3 → 5.4: the order law promises order and nothing about shape, the arrival order rules the height — the spine of 14 against the perfect 3 — so the tree must be given a law that repairs its own balance, locally, at O(1) a repair. The **wasted sixteen** runs 5.4 → 5.5: even balanced, the fifteen-node tree still pays for n + 1 = 16 null links that point at nothing, and the threaded variant puts exactly that waste to work. The **memory wall** runs 5.5 → 5.6: a RAM pointer cannot ride a disk block — a block read is the unit of cost on disk, so the tree must fan out wide to keep the node reads few.',
+    text: 'Name the five edges now, before any drawing. Each name is one sentence of chapter history. The **narrowing** runs 5.1 → 5.2. Here the general tree’s many-children freedom is traded away. In return, every node gets at most two children, in two named seats, left and right — and the fourth walk, the inorder, which 5.1 had to refuse, becomes a thing you can define. The **order law** runs 5.2 → 5.3. Pour in one rule: “smaller keys left, larger keys right, recursively.” The binary shape becomes a searching machine — chapter 1’s binary search standing upright as a structure. The **height problem** runs 5.3 → 5.4. The order law promises order and nothing about shape. The arrival order rules the height — the spine of 14 against the perfect 3. So the tree needs a law that repairs its own balance, right there, at O(1) a repair. The **wasted sixteen** runs 5.4 → 5.5. Even balanced, the fifteen-node tree still pays for n + 1 = 16 null links that point at nothing. The threaded variant puts exactly that waste to work. The **memory wall** runs 5.5 → 5.6. A RAM pointer cannot ride a disk block. On disk, a block read is the unit of cost. So the tree must fan out wide to keep the node reads few. Say each edge name out loud once. The map is yours after that.',
   },
 
   {
@@ -6430,19 +6430,19 @@ export const blocks5Ra: Block[] = [
 
   {
     kind: 'para',
-    text: 'Now read the drawing edge by edge, with the numbers riding each one. The narrowing is visible in the witnesses: the zone tree’s HQ owns three children, which is lawful for a general tree and impossible for the binary world — the perfect fifteen’s every node owns at most two, named left and right. The order law is visible in the two builds: the same fifteen keys, lawful at every node in both trees, and yet the sorted build’s spine stands at 14 while the median-first stands at 3 — the law says nothing about which. The height problem is visible in the probe census: Kiran’s 47187 costs eleven hops on the spine and four on the balanced tree, and nothing in the BST contract preferred either. The wasted sixteen is visible in the link count: 30 links bought, 14 spent on edges, 16 aimed at nothing — until the threads aim them. And the memory wall is visible in the archive’s arithmetic: twenty node reads for a binary tree of a million keys, three for the 100-way fan-out, because a disk pays per block, not per byte.',
+    text: 'Now read the drawing edge by edge, with the numbers riding each one. The narrowing is visible in the witnesses. The zone tree’s HQ owns three children. That is lawful for a general tree — and impossible in the binary world. The perfect fifteen’s every node owns at most two, named left and right. The order law is visible in the two builds. The same fifteen keys are lawful at every node in both trees. And yet the sorted build’s spine stands at 14 while the median-first stands at 3. The law says nothing about which. The height problem is visible in the probe census. Kiran’s 47187 costs eleven hops on the spine and four on the balanced tree. Nothing in the BST contract preferred either. The wasted sixteen is visible in the link count: 30 links bought, 14 spent on edges, 16 aimed at nothing — until the threads aim them. And the memory wall is visible in the archive’s arithmetic. A binary tree of a million keys costs twenty node reads. The 100-way fan-out costs three. Why? A disk pays per block, not per byte. That is the whole map, read honestly: every number has a home.',
   },
 
   {
     kind: 'callout',
     tone: 'warn',
     title: 'Do not read the six seats as six structures',
-    text: 'The standing misreading of a chapter this size is to file the seats as six unrelated structures — “general trees, binary trees, BSTs, AVLs, threaded trees, B-trees” — and then to reach for the right file by memory. The map refuses the filing cabinet: there is one structure here, the rooted branching tree, and six laws added to it one at a time. The BST is a binary tree plus the order law; the AVL is a BST plus the balance band; the threaded tree is any of these plus the thread convention on the nulls; the B-tree is the whole idea rebuilt around the block instead of the pointer. Drop a middle rung and the later stations lose their meaning — an AVL question you cannot answer without the order law is a rotation you cannot check, because the inorder, not the shape, is what the rotation must preserve.',
+    text: 'Here is the classic misreading of a chapter this size. You file the seats away as six unrelated structures — “general trees, binary trees, BSTs, AVLs, threaded trees, B-trees” — and then you reach for the right file by memory. The map refuses the filing cabinet. There is one structure here, the rooted branching tree. Six laws were added to it, one at a time. The BST is a binary tree plus the order law. The AVL is a BST plus the balance band. The threaded tree is any of these plus the thread convention on the nulls. The B-tree is the whole idea rebuilt around the block instead of the pointer. Drop a middle rung, and the later stations lose their meaning. An AVL question you cannot answer without the order law is a rotation you cannot check — because the inorder, not the shape, is what the rotation must preserve. One tree, six laws — hold that, and the chapter shrinks to size.',
   },
 
   {
     kind: 'table',
-    caption: 'The five edges of the concept map, each with the exact hand-off it carries and the witness number that rides it.',
+    caption: 'The five edges of the concept map. Each row shows the exact hand-off the edge carries, and the witness number that rides it.',
     head: ['The edge', 'Runs', 'The exact hand-off', 'The number that rides it'],
     rows: [
       ['the narrowing', '5.1 → 5.2', 'at most two children, in two named seats — left and right; the inorder walk becomes definable', 'level caps 1, 2, 4, 8'],
@@ -6455,14 +6455,14 @@ export const blocks5Ra: Block[] = [
 
   {
     kind: 'example',
-    title: 'Illustration 2. Ride the map — the five hand-offs in numbers',
+    title: 'Illustration 2. Ride the map — the five hand-offs, in numbers',
     steps: [
-      'Take the first station: the zone tree stands 12 nodes tall of census — 1 root, 3 zones, 8 stations — with 11 edges by the tree law and height 2 by the two-rung walk HQ → zone → station.',
-      'So, cross the narrowing: with two named seats per node, the level caps double storey by storey — 1, 2, 4, 8 — and the fifteen-passenger roster seats exactly in the perfect tree of height 3, 1 + 2 + 4 + 8 = 15 = 2⁴ − 1.',
-      'Now, cross the order law: the same fifteen PNRs, poured into the binary shape, build the spine of height 14 when they arrive sorted and the perfect tree of height 3 when they arrive median-first — Kiran’s search pays 11 probes on the first, 4 on the second.',
-      'Check the height problem’s answer: the AVL law repairs every tipping node at O(1) — the witness 41207 → 43952 → 46546 falls from a BF of −2 to every BF 0 in three pointer writes — and the engine’s own build holds the sorted fifteen at height 4, with no search above h + 1 = 5 nodes.',
-      'Now, cross the wasted sixteen: the fifteen-node tree owns 16 null links — 15 + 1, the census — and the threads aim them at inorder predecessors and successors, so the sorted roster walks with no stack and no recursion.',
-      'Hence the last crossing, the memory wall: the archive fans out 100 ways per node, and three levels of that fan-out reach 100³ = 1,000,000 bookings — 3 node reads against the binary tree’s twenty-ish, the unit’s last receipt.',
+      'Take the first station: the zone tree’s census stands at 12 nodes — 1 root, 3 zones, 8 stations. The tree law gives it 11 edges. And the two-rung walk HQ → zone → station gives it height 2.',
+      'So, cross the narrowing: with two named seats per node, the level caps double storey by storey — 1, 2, 4, 8. And the fifteen-passenger roster seats exactly in the perfect tree of height 3: 1 + 2 + 4 + 8 = 15 = 2⁴ − 1.',
+      'Now, cross the order law: the same fifteen PNRs, poured into the binary shape, build twice. Arrive sorted, and they grow the spine of height 14. Arrive median-first, and they grow the perfect tree of height 3. Kiran’s search pays 11 probes on the first build and 4 on the second.',
+      'Check the height problem’s answer: the AVL law repairs every tipping node at O(1). The witness 41207 → 43952 → 46546 falls from a BF of −2 to every BF 0 in three pointer writes. And the engine’s own build holds the sorted fifteen at height 4, with no search above h + 1 = 5 nodes.',
+      'Now, cross the wasted sixteen: the fifteen-node tree owns 16 null links — 15 + 1, the census. The threads aim them at inorder predecessors and successors. So the sorted roster walks with no stack and no recursion.',
+      'Hence the last crossing, the memory wall: the archive fans out 100 ways per node. Three levels of that fan-out reach 100³ = 1,000,000 bookings. That is 3 node reads against the binary tree’s twenty-ish — the unit’s last receipt.',
     ],
     answer: 'The ride in one line: 12 nodes and 11 edges → caps 1, 2, 4, 8 summing to 2⁴ − 1 → heights 14 against 3 with Kiran at 11 against 4 → the AVL’s height 4 at three writes a repair → the threaded 16 = 15 + 1 → 100³ = 1,000,000 in 3 probes.',
   },
@@ -6484,17 +6484,17 @@ export const blocks5Rb: Block[] = [
 
   {
     kind: 'para',
-    text: 'A review that merely lists its numbers would be a table of contents wearing a hat, so this section re-runs the unit’s witnesses the way the seats first ran them: node by node, probe by probe, census by census. Treat each witness as a drill. Cover the paragraph beneath its name with your hand, recite what you believe the numbers were, then check — the recital you get wrong is the seat to reopen tonight, and the recital you get right costs you thirty seconds. Every number below was first computed in a content seat of this chapter; nothing new is derived here, and nothing is asserted that the seats did not walk.',
+    text: 'A review that only lists its numbers would be a table of contents wearing a hat. So this section re-runs the unit’s witnesses the way the seats first ran them. Node by node. Probe by probe. Census by census. Treat each witness as a drill. Cover the paragraph beneath its name with your hand. Say out loud what you believe the numbers were. Then check. The one you get wrong is the seat to reopen tonight. The one you get right costs you thirty seconds. Every number below was first computed in a content seat of this chapter. Nothing new is derived here. Nothing is asserted that the seats did not walk. Ready? Cover the first one now.',
   },
 
   {
     kind: 'para',
-    text: 'The witnesses are also the unit’s receipts, in the accountant’s sense: proof that the laws were not merely stated but executed against the railway’s own data. The zone tree proves the tree law on twelve named nodes. The perfect fifteen proves the level census at every cap at once. The two builds prove that the order law is silent on shape — and the AVL build proves that a law can speak where the order law would not. The null census proves the linked representation’s hidden inventory, and the archive proves the fan-out’s arithmetic at a million-bookmark scale. Six receipts, one per station of the concept map, and the review walks them in map order.',
+    text: 'The witnesses are also the unit’s receipts — in the accountant’s sense. A receipt is proof: the laws were not merely stated. They were run against the railway’s own data. The zone tree proves the tree law on twelve named nodes. The perfect fifteen proves the level census at every cap at once. The two builds prove that the order law is silent on shape. And the AVL build proves that a law can speak where the order law would not. The null census proves the linked representation’s hidden inventory. The archive proves the fan-out’s arithmetic at a million-bookmark scale. Six receipts, one per station of the concept map. The review walks them in map order. A receipt cannot lie. That is why the register trusts numbers.',
   },
 
   {
     kind: 'para',
-    text: '**Witness one — the zone tree and its three walks.** The unit’s founding witness is the Amba Valley control hierarchy: HQ at the root, the zones West, East and North at depth 1, and the eight stations — Ambavane, Bhorgiri and Cheladi under West, Dhamane and Ekveera under East, Fagane, Ghodegoan and Hadshi under North — at depth 2. Its census is three counts that agree: 12 nodes, 11 edges (one per non-root node, the tree law), height 2 (the two-rung walk HQ → zone → station). And because a report is a line, the seat’s second half was the traversal census — the three rules that flatten the shape honestly, each visiting every node exactly once. Re-run all three now, from the sibling order pinned in 5.1: West, East, North under HQ, and each zone’s stations in their listed order.',
+    text: '**Witness one — the zone tree and its three walks.** The unit’s founding witness is the Amba Valley control hierarchy. HQ sits at the root. The zones West, East and North sit at depth 1. The eight stations sit at depth 2: Ambavane, Bhorgiri and Cheladi under West; Dhamane and Ekveera under East; Fagane, Ghodegoan and Hadshi under North. Its census is three counts that agree: 12 nodes, 11 edges (one per non-root node, the tree law), height 2 (the two-rung walk HQ → zone → station). And because a report is a line, the seat’s second half was the traversal census. That is the three rules that flatten the shape honestly. Each rule visits every node exactly once. Re-run all three now, from the sibling order pinned in 5.1: West, East, North under HQ, and each zone’s stations in their listed order. Walk them slowly, and count out loud as you go.',
   },
 
   {
@@ -6517,18 +6517,18 @@ export const blocks5Rb: Block[] = [
     kind: 'example',
     title: 'Illustration 3. The three traversals, walked again',
     steps: [
-      'Take the preorder first — visit the node, then each child’s subtree in sibling order: HQ prints, then West’s family as one unbroken block — West, Ambavane, Bhorgiri, Cheladi — then East’s — East, Dhamane, Ekveera — then North’s — North, Fagane, Ghodegoan, Hadshi. The full census: HQ, West, Ambavane, Bhorgiri, Cheladi, East, Dhamane, Ekveera, North, Fagane, Ghodegoan, Hadshi.',
-      'So, the postorder — each family closed before its head: Ambavane, Bhorgiri, Cheladi print, and only then West; Dhamane, Ekveera, then East; Fagane, Ghodegoan, Hadshi, then North; and HQ, whose family is the whole tree, prints last of all — the census closes at the root.',
-      'Now, the level order — the ring at work: the ring opens holding HQ alone; serving HQ enqueues West, East and North; serving West enqueues its three stations behind North; serving East and North enqueue the remaining five stations behind those — the ring’s peak, eight residents, all stations — and the leaves drain it serve by serve.',
-      'Check the endpoints: the preorder opens at the root and closes at Hadshi, the last child of the last family; the postorder opens at Ambavane, the first child-order leaf, and closes at the root; the level order opens at the root — the ring’s first resident — and closes at Hadshi, the deepest level’s last node.',
-      'Hence the shared census: every walk visits each of the 12 nodes exactly once — twelve visits, no repeats, no omissions, O(n) apiece — and the choice between the three is never correctness. It is which question the printed line must answer: the manifest, the audit, or the muster.',
+      'Take the preorder first — visit the node, then each child’s subtree in sibling order. HQ prints. Then West’s family as one unbroken block: West, Ambavane, Bhorgiri, Cheladi. Then East’s: East, Dhamane, Ekveera. Then North’s: North, Fagane, Ghodegoan, Hadshi. The full census: HQ, West, Ambavane, Bhorgiri, Cheladi, East, Dhamane, Ekveera, North, Fagane, Ghodegoan, Hadshi. Twelve names, one line, no repeats.',
+      'So, the postorder — each family closes before its head. Ambavane, Bhorgiri, Cheladi print, and only then West. Dhamane, Ekveera, then East. Fagane, Ghodegoan, Hadshi, then North. And HQ — whose family is the whole tree — prints last of all. The census closes at the root.',
+      'Now, the level order — the ring at work. The ring opens holding HQ alone. Serving HQ enqueues West, East and North. Serving West enqueues its three stations behind North. Serving East and North enqueues the remaining five stations behind those. The ring’s peak: eight residents, all stations. And the leaves drain it serve by serve.',
+      'Check the endpoints. The preorder opens at the root and closes at Hadshi, the last child of the last family. The postorder opens at Ambavane, the first child-order leaf, and closes at the root. The level order opens at the root — the ring’s first resident — and closes at Hadshi, the deepest level’s last node.',
+      'Hence the shared census: every walk visits each of the 12 nodes exactly once. Twelve visits, no repeats, no omissions, O(n) apiece. And the choice between the three is never about correctness. It is about which question the printed line must answer: the manifest, the audit, or the muster.',
     ],
     answer: 'Preorder: HQ, West, Ambavane, Bhorgiri, Cheladi, East, Dhamane, Ekveera, North, Fagane, Ghodegoan, Hadshi. Postorder: Ambavane, Bhorgiri, Cheladi, West, Dhamane, Ekveera, East, Fagane, Ghodegoan, Hadshi, North, HQ. Level order: HQ, West, East, North, then the eight stations in sibling order.',
   },
 
   {
     kind: 'table',
-    caption: 'The three censuses of the zone tree, side by side — the same twelve names, three honest orders, each opening and closing where its rule forces.',
+    caption: 'The three censuses of the zone tree, side by side. The same twelve names, in three honest orders — each walk opens and closes exactly where its rule forces.',
     head: ['The walk', 'The twelve names, in visit order', 'Opens at', 'Closes at', 'The question it answers'],
     rows: [
       ['preorder — visit, then each child in order', 'HQ · West · Ambavane · Bhorgiri · Cheladi · East · Dhamane · Ekveera · North · Fagane · Ghodegoan · Hadshi', 'the root HQ', 'Hadshi', '“who is this unit, and what does it own?” — the manifest'],
@@ -6539,12 +6539,12 @@ export const blocks5Rb: Block[] = [
 
   {
     kind: 'para',
-    text: 'One law from this witness deserves its own sentence because the examination register loves it: subtrees are blocks. In the preorder, a zone’s name is followed immediately by its family and nothing else; in the postorder, a zone’s name closes its family. The block law is what lets you run a census backwards — find a name, and the block around it is that node’s entire subtree, unbroken — and it is the first tool for reconstructing a tree from two of its walks. Drill it on the North subtree tonight: preorder North, Fagane, Ghodegoan, Hadshi; postorder Fagane, Ghodegoan, Hadshi, North — the four names, one block, closed by their head at the census’s tail.',
+    text: 'One law from this witness deserves its own sentence, because the examination register loves it: subtrees are blocks. In the preorder, a zone’s name is followed at once by its family and nothing else. In the postorder, a zone’s name closes its family. The block law lets you run a census backwards. Find a name, and the block around it is that node’s entire subtree, unbroken. It is also the first tool for rebuilding a tree from two of its walks. Drill it on the North subtree tonight. Preorder: North, Fagane, Ghodegoan, Hadshi. Postorder: Fagane, Ghodegoan, Hadshi, North. The four names, one block, closed by their head at the census’s tail. Say it as a rule: find the name, own the block.',
   },
 
   {
     kind: 'para',
-    text: '**Witness two — the perfect fifteen and the height laws.** The binary seat’s witness was a seating: the fifteen-passenger roster, P1 through P15, seated in the perfect binary tree of height 3 — P1 alone on level 0, P2 and P3 on level 1, P4 through P7 on level 2, and the eight leaves P8 through P15 filling level 3’s every seat. The census behind the seating is the level law: level i holds at most 2ⁱ nodes — 1, 2, 4, 8 — because every node owns at most two named seats. Sum the caps and the perfect tree’s size falls out as a geometric identity the seat proved twice: each full level doubles the running total and adds one, and the total stays one short of the next power of two.',
+    text: '**Witness two — the perfect fifteen and the height laws.** The binary seat’s witness was a seating. The fifteen-passenger roster, P1 through P15, sits in the perfect binary tree of height 3. P1 sits alone on level 0. P2 and P3 sit on level 1. P4 through P7 sit on level 2. The eight leaves P8 through P15 fill every seat of level 3. The census behind the seating is the level law: level i holds at most 2ⁱ nodes — 1, 2, 4, 8 — because every node owns at most two named seats. Sum the caps, and the perfect tree’s size falls out as a geometric identity the seat proved twice. Each full level doubles the running total and adds one. The total always stays one short of the next power of two. One cap per storey — that is the whole seating chart.',
   },
 
   {
@@ -6557,12 +6557,12 @@ export const blocks5Rb: Block[] = [
     kind: 'formula',
     name: 'The height law',
     latex: 'h \\ge \\lceil \\log_2(n + 1) \\rceil - 1',
-    note: 'A binary tree with n nodes cannot stand shallower: turn the level caps around. For the roster’s fifteen, ⌈log₂ 16⌉ − 1 = 4 − 1 = 3; for the eight stations alone, ⌈log₂ 9⌉ − 1 = 3 — the same minimum, because seven berths fit in levels 0 through 2 and the eighth has nowhere lawful to sit but level 3.',
+    note: 'A binary tree with n nodes cannot stand any shallower: just turn the level caps around. For the roster’s fifteen, ⌈log₂ 16⌉ − 1 = 4 − 1 = 3. For the eight stations alone, ⌈log₂ 9⌉ − 1 = 3 — the same minimum. Why? Seven berths fit in levels 0 through 2, and the eighth has nowhere lawful to sit but level 3.',
   },
 
   {
     kind: 'table',
-    caption: 'The height law’s band around the roster — each node count’s forced minimum, and the shape that achieves or defies it.',
+    caption: 'The height law’s band around the roster. Each row gives a node count, its forced minimum height, and the shape that achieves it — or defies it.',
     head: ['Nodes n', 'The law ⌈log₂(n + 1)⌉ − 1', 'Minimum height', 'The witness'],
     rows: [
       ['7', '⌈log₂ 8⌉ − 1 = 3 − 1 = 2', '2', 'the perfect tree 1 + 2 + 4 achieves it exactly'],
@@ -6577,35 +6577,35 @@ export const blocks5Rb: Block[] = [
     kind: 'callout',
     tone: 'theorem',
     title: 'The two height laws — the floor and the AVL’s ceiling',
-    text: 'The binary height law is a floor: n nodes force height at least ⌈log₂(n + 1)⌉ − 1, and nothing in the binary tree’s definition stops the height from running all the way to n − 1 — the skew witness, a chain of fifteen nodes standing fourteen levels tall, is a perfectly legal binary tree. The AVL law installs the ceiling: keep the balance factor — height(left) − height(right) — inside −1, 0, +1 at every node, and the height can never cross about 1.44 · log₂(n + 2). For the fifteen that bound reads 1.44 · log₂ 16 ≈ 5.75 — and the engine’s own AVL build of the sorted fifteen delivered height 4, one level above the perfect minimum 3 and two under the bound. The whole balance story in one line: the floor is arithmetic, the ceiling is law.',
+    text: 'The binary height law is a floor. n nodes force height at least ⌈log₂(n + 1)⌉ − 1. And nothing in the binary tree’s definition stops the height from running all the way to n − 1. The skew witness — a chain of fifteen nodes standing fourteen levels tall — is a perfectly legal binary tree. The AVL law installs the ceiling. Keep the balance factor — height(left) − height(right) — inside −1, 0, +1 at every node, and the height can never cross about 1.44 · log₂(n + 2). For the fifteen, that bound reads 1.44 · log₂ 16 ≈ 5.75. The engine’s own AVL build of the sorted fifteen delivered height 4. That is one level above the perfect minimum 3, and two under the bound. The whole balance story in one line: the floor is arithmetic, the ceiling is law. Floors come free. Ceilings are built.',
   },
 
   {
     kind: 'para',
-    text: '**Witness three — the two builds, and the walks that price them.** The searching seat’s witness was a tale of two builds, and its law was one sentence: at every node, every key in the left subtree is smaller than the node’s key and every key in the right subtree is larger — recursively, all the way down. Poured into the fifteen-PNR roster, that order law is silent about exactly one thing: shape. Insert the roster sorted — the way manifests print — and every arriving key is the largest so far, every verdict says too small, every graft lands at the tail: the right spine, fifteen nodes, height n − 1 = 14, a linked list wearing a tree’s clothes. Insert the same keys median-first — 45264, then 42640, then 47828, then the middles of the quarters — and the build lands exactly on the height law’s floor: the perfect tree, height 3.',
+    text: '**Witness three — the two builds, and the walks that price them.** The searching seat’s witness was a tale of two builds. Its law was one sentence: at every node, every key in the left subtree is smaller than the node’s key, and every key in the right subtree is larger — recursively, all the way down. Poured into the fifteen-PNR roster, that order law is silent about exactly one thing: shape. Insert the roster sorted — the way manifests print — and every arriving key is the largest so far. Every verdict says too small. Every graft lands at the tail. That is the right spine: fifteen nodes, height n − 1 = 14 — a linked list wearing a tree’s clothes. Insert the same keys median-first — 45264, then 42640, then 47828, then the middles of the quarters — and the build lands exactly on the height law’s floor: the perfect tree, height 3. Same keys, two shapes — that is the whole lesson in four words.',
   },
 
   {
     kind: 'para',
-    text: 'The walks price the difference, and the desk’s favourite booking is Kiran’s 47187. Down the spine the search reads the roster in rank order — a linear scan standing upright. On the median-first tree the search halves: fifteen candidates, then the right subtree’s seven, then three, then one — the found booking at the fourth probe. And the walks cost the same when they fail: the absent PNR 46000 shares Kiran’s first three hops, parts left at 46546 where Kiran turns right, and ends at Indrayani’s 45905 with her null right link saying not found — four probes, and the gap verdict for free: 46000 belongs between 45905 and 46546, exactly where an insert would graft.',
+    text: 'The walks price the difference. The desk’s favourite booking is Kiran’s 47187. Down the spine, the search reads the roster in rank order — a linear scan standing upright. On the median-first tree, the search halves. Fifteen candidates, then the right subtree’s seven, then three, then one. The found booking arrives at the fourth probe. And the walks cost the same when they fail. The absent PNR 46000 shares Kiran’s first three hops. It parts left at 46546, where Kiran turns right. It ends at Indrayani’s 45905, with her null right link saying not found. Four probes — and the gap verdict for free: 46000 belongs between 45905 and 46546, exactly where an insert would graft. Count the probes yourself if you doubt it.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 4. Kiran’s walk on both trees — and the gap',
     steps: [
-      'Take the spine first: the search for Kiran 47187 begins at the root 41207 — too small, right — and walks the roster in rank order: probe 2 at 41538, probe 3 at the roster’s third number, probe 4 at 42640, probe 5 at the fifth, probe 6 at 43952, probe 7 at the seventh, probe 8 at Harsh’s 45264, probe 9 at Indrayani’s 45905, probe 10 at 46546 — every verdict too small, every step right.',
-      'So, probe 11 lands on 47187 itself: found — eleven probes, the roster’s first eleven keys read in order, nothing ever discarded because the spine offers only one side to discard from.',
-      'Now, the median-first tree: probe 1 at the root 45264 — 47187 is larger, too small, go right, and the left subtree’s seven bookings are discarded; probe 2 at 47828 — too large, left; probe 3 at 46546 — too small, right; probe 4 at 47187 — found. The candidate count falls 15 → 7 → 3 → 1, exactly the halving of chapter 1’s binary search.',
-      'Check the absent walk of 46000 on the same tree: probes 1, 2 and 3 are identical — 45264, 47828, 46546 — but 46000 is smaller than 46546, so the walk turns left to 45905, and probe 4 finds 46000 larger than her: the right link is null, and the verdict is not found, in the gap between 45905 and 46546.',
-      'Hence the ledger: found at 4, refused at 4 — the search pays for the levels it descends, not for its success — and on the spine both walks would merely read the roster: found at the eleventh probe, and the same absent booking refused at the tenth, at 46546’s null left link.',
+      'Take the spine first: the search for Kiran 47187 begins at the root 41207 — too small, right — and walks the roster in rank order. Probe 2 lands at 41538, probe 3 at the roster’s third number, probe 4 at 42640, probe 5 at the fifth, probe 6 at 43952, probe 7 at the seventh, probe 8 at Harsh’s 45264, probe 9 at Indrayani’s 45905, probe 10 at 46546. Every verdict: too small. Every step: right.',
+      'So, probe 11 lands on 47187 itself: found. Eleven probes. The roster’s first eleven keys, read in order. Nothing was ever discarded, because the spine offers only one side to discard from.',
+      'Now, the median-first tree. Probe 1 at the root 45264: 47187 is larger — too small, go right — and the left subtree’s seven bookings are discarded. Probe 2 at 47828: too large, left. Probe 3 at 46546: too small, right. Probe 4 at 47187: found. The candidate count falls 15 → 7 → 3 → 1 — exactly the halving of chapter 1’s binary search.',
+      'Check the absent walk of 46000 on the same tree. Probes 1, 2 and 3 are identical — 45264, 47828, 46546. But 46000 is smaller than 46546, so the walk turns left to 45905. Probe 4 finds 46000 larger than her: the right link is null. The verdict is not found, in the gap between 45905 and 46546.',
+      'Hence the ledger: found at 4, refused at 4. The search pays for the levels it descends, not for its success. And on the spine, both walks would merely read the roster: found at the eleventh probe, and the same absent booking refused at the tenth, at 46546’s null left link.',
     ],
     answer: 'Kiran 47187: found at probe 11 on the spine (reading ranks 1 through 11), at probe 4 on the balanced tree (45264 → 47828 → 46546 → 47187). The absent 46000: refused at probe 4 at 45905’s null right link on the balanced tree, and at probe 10 at 46546’s null left link on the spine.',
   },
 
   {
     kind: 'table',
-    caption: 'The search ledger — the same fifteen keys, three builds, and what fixes each price. The AVL row is the seat 5.4 engine run on the same sorted arrival.',
+    caption: 'The search ledger — the same fifteen keys in three builds, and what fixes each price. The AVL row is the seat 5.4 engine, run on the same sorted arrival.',
     head: ['The tree', 'Height', 'Kiran 47187', 'The absent 46000', 'What fixes the price'],
     rows: [
       ['the degenerate spine — the sorted build', '14', 'found at probe 11', 'refused at probe 10 — 46546’s null left link', 'nothing: the arrival order rules'],
@@ -6618,28 +6618,28 @@ export const blocks5Rb: Block[] = [
     kind: 'callout',
     tone: 'theorem',
     title: 'The inorder law — the unit’s most-loved theorem',
-    text: 'A binary tree is a BST if and only if its inorder walk lists the keys in ascending order. The forward direction is the order law unrolled: everything printed before a node comes from its left subtree and is smaller, everything after comes from the right and is larger. The reverse is the examiner’s working test: walk the tree inorder, and the first descent in the printed sequence convicts the tree of breaking the order law somewhere — one O(n) traversal, complete where edge-by-edge checking is not. Both builds of the witness obey it identically: the spine’s inorder walks straight down the chain — every left link in a spine is null — and the balanced tree’s inorder threads its shape, and both print the same sorted fifteen.',
+    text: 'A binary tree is a BST if and only if its inorder walk lists the keys in ascending order. The forward direction is the order law unrolled. Everything printed before a node comes from its left subtree, and is smaller. Everything after comes from the right, and is larger. The reverse is the examiner’s working test. Walk the tree inorder, and the first descent in the printed sequence convicts the tree of breaking the order law somewhere. That is one O(n) traversal — complete, where edge-by-edge checking is not. Both builds of the witness obey it identically. The spine’s inorder walks straight down the chain — every left link in a spine is null. The balanced tree’s inorder threads its shape. And both print the same sorted fifteen. One walk, one read, and the tree confesses.',
   },
 
   {
     kind: 'para',
-    text: '**Witness four — the rotation, read as a census.** The balance seat’s witness was three bookings and one turn. The PNRs 41207, then 43952, then 46546 arrive in sorted order — the spine’s poison in a three-key dose — and the build is walked graft by graft: 41207 roots the register, 43952 grafts at its right link, 46546 at 43952’s right link. Read the balance factors bottom-up and the law’s refusal appears at the top: BF(46546) = 0, BF(43952) = −1, and BF(41207) = (−1) − 1 = −2 — two levels of difference, the AVL violation, at the root, the tipping node. The two steps down the taller side spell RIGHT, then RIGHT: the RR case, and the repair is one left rotation at 41207.',
+    text: '**Witness four — the rotation, read as a census.** The balance seat’s witness was three bookings and one turn. The PNRs 41207, then 43952, then 46546 arrive in sorted order — the spine’s poison in a three-key dose. Walk the build graft by graft. 41207 roots the register. 43952 grafts at its right link. 46546 grafts at 43952’s right link. Now read the balance factors bottom-up, and the law’s refusal appears at the top. BF(46546) = 0. BF(43952) = −1. And BF(41207) = (−1) − 1 = −2 — two levels of difference, the AVL violation, at the root, the tipping node. The two steps down the taller side spell RIGHT, then RIGHT: the RR case. The repair is one left rotation at 41207. Watch it happen twice more in the drills.',
   },
 
   {
     kind: 'para',
-    text: 'The rotation is safe because it is a re-shape, never a re-sort: 43952 rises to the root, 41207 drops to its left, 46546 stays on the right — and the inorder walk prints 41207 · 43952 · 46546 before and after, the sorted sequence the order law demands. The census of writes is the repair’s whole cost: the head link re-aimed from 41207 to 43952 — one head change; 43952’s left link, null before, now aimed at 41207 — one re-direction; 41207’s right link released to the null — the second re-direction. Three pointer writes, no data moved, height 2 fallen to 1, every balance factor 0 — the AVL law restored, at O(1), whatever the register holds.',
+    text: 'Why is the rotation safe? Because it is a re-shape, never a re-sort. 43952 rises to the root. 41207 drops to its left. 46546 stays on the right. And the inorder walk prints 41207 · 43952 · 46546 before and after — the sorted sequence the order law demands. The census of writes is the repair’s whole cost. The head link is re-aimed from 41207 to 43952 — one head change. 43952’s left link, null before, is now aimed at 41207 — one re-direction. 41207’s right link is released to the null — the second re-direction. Three pointer writes. No data moved. Height 2 fallen to 1. Every balance factor 0. The AVL law is restored, at O(1), whatever the register holds. Nothing else was touched. That is what O(1) means here.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 5. The rotation census — and the AVL’s own build',
     steps: [
-      'Take the before-state: the three-key right spine, height 2, the root’s badge reading BF −2 in warning red — the taller path turning right, then right, the RR case named from the two steps alone.',
-      'So, fire the repair: one left rotation at 41207 — 43952 rises, 41207 drops to the left, 46546 keeps the right — and re-read the census: height 1, every node’s balance factor 0, the inorder unchanged at 41207 · 43952 · 46546.',
-      'Now, count the cost as the register counts it: one head change, two link re-directions — three pointer writes, zero data moves — the linked list’s two-write craft promoted one level up to heal a tree.',
-      'Check the engine’s own run: the same fifteen PNRs, inserted in sorted order into the AVL build, keep the height at 4 — every tipping node repaired the moment it tips, the spine of 14 never forms — and no search can visit more than h + 1 = 5 nodes, against Kiran’s eleven hops down the naive spine.',
-      'Hence the ledger of three builds on one roster of keys: 14 against 3 against 4, with 11 against 4 against at-most-5 — and only the AVL column is a promise about the sixteenth booking, which is the column a register actually needs.',
+      'Take the before-state: the three-key right spine, height 2, the root’s badge reading BF −2 in warning red. The taller path turns right, then right — the RR case, named from the two steps alone.',
+      'So, fire the repair: one left rotation at 41207. 43952 rises. 41207 drops to the left. 46546 keeps the right. Now re-read the census: height 1, every node’s balance factor 0, the inorder unchanged at 41207 · 43952 · 46546.',
+      'Now, count the cost as the register counts it: one head change, two link re-directions — three pointer writes, zero data moves. The linked list’s two-write craft, promoted one level up to heal a tree.',
+      'Check the engine’s own run: the same fifteen PNRs, inserted in sorted order into the AVL build, keep the height at 4. Every tipping node is repaired the moment it tips. The spine of 14 never forms. And no search can visit more than h + 1 = 5 nodes — against Kiran’s eleven hops down the naive spine.',
+      'Hence the ledger of three builds on one roster of keys: 14 against 3 against 4, with 11 against 4 against at-most-5. Only the AVL column is a promise about the sixteenth booking. And that is the column a register actually needs.',
     ],
     answer: 'The RR witness: BF −2 at the root, one left rotation at 41207 promoting 43952, three pointer writes, height 1, every BF 0. The AVL build of the sorted fifteen: height 4, under the bound 1.44 · log₂ 16 ≈ 5.75, one level above the perfect minimum 3.',
   },
@@ -6657,48 +6657,48 @@ export const blocks5Rb: Block[] = [
 
   {
     kind: 'para',
-    text: '**Witness five — the null census, and the threads that inherit it.** The threaded seat’s witness was an inventory of waste. A binary tree node owns two child links, and on the roster’s fifteen nodes that is 2 × 15 = 30 links bought — but the tree law spends only n − 1 = 14 of them on edges. The remaining 30 − 14 = 16 point at nothing: the null census, n + 1 null links, one more than the node count. Lesson 5.5’s move was to refuse the waste: in the threaded variant, the null right links become threads aimed at inorder successors and the null lefts at predecessors, and the inorder walk — the walk the BST seat proved is the sorted roster — runs with no stack and no recursion, following child links down and threads across.',
+    text: '**Witness five — the null census, and the threads that inherit it.** The threaded seat’s witness was an inventory of waste. A binary tree node owns two child links. On the roster’s fifteen nodes, that is 2 × 15 = 30 links bought. But the tree law spends only n − 1 = 14 of them on edges. The remaining 30 − 14 = 16 point at nothing. That is the null census: n + 1 null links, one more than the node count. Lesson 5.5’s move was to refuse the waste. In the threaded variant, the null right links become threads aimed at inorder successors, and the null lefts at predecessors. And the inorder walk — the walk the BST seat proved is the sorted roster — runs with no stack and no recursion. It follows child links down, and threads across. Sixteen links aimed at nothing on a fifteen-node tree — count them twice.',
   },
 
   {
     kind: 'derivation',
     title: 'The null census — why a fifteen-node tree owns exactly 16 null links',
-    statement: 'The threaded variant of lesson 5.5 is built on an exact count of the waste a binary tree carries. Derive it for the roster’s fifteen nodes.',
+    statement: 'The threaded variant of lesson 5.5 is built on an exact count of the waste a binary tree carries. Derive that count for the roster’s fifteen nodes.',
     steps: [
-      { label: 'Count the links', explanation: 'Each of the n = 15 nodes owns two child links — a left and a right — so the whole tree pays for 2 × 15 = 30 links, whatever the shape.' },
-      { label: 'Count the edges', formula: 'n - 1 = 15 - 1 = 14', explanation: 'The tree law of lesson 5.1 prices any tree at exactly n − 1 edges, and every edge is one link doing parent-child work — the same count the zone tree witnessed at 12 − 1 = 11.' },
-      { label: 'Subtract', formula: '2n - (n - 1) = n + 1 = 16', explanation: 'The links that point at nothing number 30 − 14 = 16: the null census, n + 1 — one more than the node count, whatever the shape.' },
-      { label: 'Check the small cases', explanation: 'A single node owns 2 links and 0 edges, hence 2 nulls = 1 + 1; a two-node tree owns 4 links and 1 edge, hence 3 nulls = 2 + 1 — the law holds at every size, and the perfect fifteen waste exactly 16.' },
+      { label: 'Count the links', explanation: 'Each of the n = 15 nodes owns two child links — a left and a right. So the whole tree pays for 2 × 15 = 30 links, whatever the shape.' },
+      { label: 'Count the edges', formula: 'n - 1 = 15 - 1 = 14', explanation: 'The tree law of lesson 5.1 prices any tree at exactly n − 1 edges. Every edge is one link doing parent-child work — the same count the zone tree witnessed at 12 − 1 = 11.' },
+      { label: 'Subtract', formula: '2n - (n - 1) = n + 1 = 16', explanation: 'The links that point at nothing number 30 − 14 = 16. That is the null census, n + 1 — one more than the node count, whatever the shape.' },
+      { label: 'Check the small cases', explanation: 'A single node owns 2 links and 0 edges, hence 2 nulls = 1 + 1. A two-node tree owns 4 links and 1 edge, hence 3 nulls = 2 + 1. The law holds at every size, and the perfect fifteen waste exactly 16.' },
     ],
     result: 'A binary tree with n nodes owns exactly n + 1 null links — 16 = 15 + 1 on the roster — the inventory the threads inherit and convert into predecessor and successor hops.',
   },
 
   {
     kind: 'para',
-    text: 'Say precisely what the conversion buys, because the register asks it in one line. The inorder walk of a plain tree needs either recursion — a call stack of frames, one per open ancestor — or an explicit stack of paused nodes; the threaded tree needs neither, because every null the walk would fall into is now a thread aimed at the next name in the sorted sequence. Walk down child links until a leaf, take the thread up to the successor, and repeat: the sorted roster prints with no stack at all, and the successor of any node is one hop away. The waste was 16 links; the gift is the walk they were wasted on.',
+    text: 'Say exactly what the conversion buys, because the register asks it in one line. The inorder walk of a plain tree needs recursion — a call stack of frames, one per open ancestor. Or it needs an explicit stack of paused nodes. The threaded tree needs neither. Why? Every null the walk would fall into is now a thread aimed at the next name in the sorted sequence. Walk down child links until a leaf. Take the thread up to the successor. Repeat. The sorted roster prints with no stack at all, and the successor of any node is one hop away. The waste was 16 links. The gift is the walk they were wasted on. Hold that sentence: it is a favourite exam line.',
   },
 
   {
     kind: 'para',
-    text: '**Witness six — the archive, and the t-census.** The disk seat’s witness was the reservation archive: 1,000,000 bookings, and the desk’s question — how many node reads does one search pay? The unit of cost changed: on disk you pay per block read, not per pointer followed, and a binary tree of a million keys stands about twenty levels tall — 2²⁰ = 1,048,576 is the first power of two past a million — so the binary archive pays twenty-ish reads per search. The B-family’s answer is the fan-out: widen the node until a block holds many keys and many children, and the height collapses. The archive’s nodes are 100-way — up to 100 children each — and three levels of that fan-out reach 100 × 100 × 100 = 1,000,000 bookings exactly: the height-3 archive, three probes per search.',
+    text: '**Witness six — the archive, and the t-census.** The disk seat’s witness was the reservation archive: 1,000,000 bookings, and the desk’s question — how many node reads does one search pay? The unit of cost changed. On disk you pay per block read, not per pointer followed. A binary tree of a million keys stands about twenty levels tall — 2²⁰ = 1,048,576 is the first power of two past a million — so the binary archive pays twenty-ish reads per search. The B-family’s answer is the fan-out. Widen the node until a block holds many keys and many children, and the height collapses. The archive’s nodes are 100-way — up to 100 children each. Three levels of that fan-out reach 100 × 100 × 100 = 1,000,000 bookings exactly. The height-3 archive: three probes per search. Three reads, any booking — that is the archive’s whole boast.',
   },
 
   {
     kind: 'formula',
     name: 'The t-census of a B-tree node',
     latex: 't - 1 \\le \\text{keys} \\le 2t - 1, \\quad t \\le \\text{children} \\le 2t',
-    note: 'Every node holds between t − 1 and 2t − 1 keys over between t and 2t children. At t = 2 the census reads 1 to 3 keys over 2 to 4 children — the 2-3-4 tree; the archive’s 100-way fan-out reads t = 50: 49 to 99 keys over 50 to 100 children.',
+    note: 'Every node holds between t − 1 and 2t − 1 keys, over between t and 2t children. At t = 2 the census reads 1 to 3 keys over 2 to 4 children — the 2-3-4 tree. The archive’s 100-way fan-out reads t = 50: 49 to 99 keys over 50 to 100 children.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 6. The archive’s three probes',
     steps: [
-      'Take the opening read: the search begins at the root — one disk block, one read — and the root’s keys steer the walk to exactly one of up to 100 children; ninety-nine ways down are discarded at a stroke, the verdict doing for the fan-out what it did for the BST’s two ways.',
-      'So, the second read: the chosen child steers again — one read, one child chosen, ninety-nine ways discarded — and the walk is one level from the bookings.',
-      'Now, the third read: the chosen node holds the bookings, and the census the fan-out bought stands revealed: three levels of 100-way branching cover 100 × 100 × 100 = 1,000,000 of them, exactly the archive’s size.',
-      'Check the minimum: two levels cover only 100 × 100 = 10,000 — short of a million by two orders — so height 3 is forced, exactly as the binary height law forced level 3 to open for the fifteenth booking: the same law, read in base 100.',
-      'Hence the price: three node reads, one per level, against the binary tree’s twenty-ish — the fan-out is the only difference between the two archives, and the t-census is what keeps every node fat enough for the arithmetic to hold.',
+      'Take the opening read: the search begins at the root — one disk block, one read. The root’s keys steer the walk to exactly one of up to 100 children. Ninety-nine ways down are discarded at a stroke. The verdict does for the fan-out what it did for the BST’s two ways.',
+      'So, the second read: the chosen child steers again — one read, one child chosen, ninety-nine ways discarded. The walk is now one level from the bookings.',
+      'Now, the third read: the chosen node holds the bookings, and the census the fan-out bought stands revealed. Three levels of 100-way branching cover 100 × 100 × 100 = 1,000,000 of them — exactly the archive’s size.',
+      'Check the minimum: two levels cover only 100 × 100 = 10,000 — short of a million by two orders. So height 3 is forced, exactly as the binary height law forced level 3 to open for the fifteenth booking. It is the same law, read in base 100.',
+      'Hence the price: three node reads, one per level, against the binary tree’s twenty-ish. The fan-out is the only difference between the two archives. And the t-census is what keeps every node fat enough for the arithmetic to hold.',
     ],
     answer: 'Height 3 is exact — 100² = 10,000 falls short, 100³ = 1,000,000 does not — and the search reads one node per level: 3 probes, against the binary tree’s ≈ 20 reads (2²⁰ = 1,048,576 first passes a million).',
   },
@@ -6707,7 +6707,7 @@ export const blocks5Rb: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'The height law’s two homes — RAM and disk',
-    text: 'Stand back and the unit’s two height laws are one law wearing two bases. In RAM, the binary fan-out is 2 and fifteen keys need ⌈log₂ 16⌉ − 1 = 3 levels; on disk, the block pays per read, so the fan-out is widened to 100 and a million bookings need ⌈log₁₀₀ 1,000,000⌉ = 3 levels — the same logarithm, a different base, and the same engineering move underneath both: buy balance once, in the medium’s own currency. The AVL buys it in pointer writes; the B-tree buys it in node width. That is the unit’s final lesson and the door to the Database Management Systems book, where the disk family is grown in full — B+, B*, and their kin — on exactly this arithmetic.',
+    text: 'Stand back, and the unit’s two height laws are one law wearing two bases. In RAM, the binary fan-out is 2, and fifteen keys need ⌈log₂ 16⌉ − 1 = 3 levels. On disk, the block pays per read, so the fan-out is widened to 100, and a million bookings need ⌈log₁₀₀ 1,000,000⌉ = 3 levels. The same logarithm, a different base — and the same engineering move underneath both. Buy balance once, in the medium’s own currency. The AVL buys it in pointer writes. The B-tree buys it in node width. That is the unit’s final lesson, and the door to the Database Management Systems book. There the disk family is grown in full — B+, B*, and their kin — on exactly this arithmetic. Same law, two homes — that is the unit’s last surprise.',
   },
 ]
 
@@ -6723,11 +6723,11 @@ export const blocks5Rb: Block[] = [
    and ds5RRotationDrillSvg() are defined in part A and called here. */
 
 export const blocks5Rc: Block[] = [
-  { kind: 'heading', text: 'The craft census — the register’s four families, and the cost table' },
+  { kind: 'heading', text: 'The craft census — the register’s four families of questions, and the cost table' },
 
   {
     kind: 'para',
-    text: 'The GATE CSE Section 4 register does not examine this unit as history; it examines it as craft, and the craft arrives in four families of trace questions. Every one of them is answered by a witness this review has already re-run, which is the point of re-running them: the register’s questions are the witnesses with the names changed. Learn the family, recognise the question, and reach for the matching drill — the four families, with the drill that owns each, are the census below.',
+    text: 'The GATE CSE Section 4 register does not examine this unit as history. It examines it as craft. And the craft arrives in four families of trace questions. Every one of them is answered by a witness this review has already re-run. That is the whole point of re-running them. The register’s questions are the witnesses with the names changed. Learn the family. Recognise the question. Reach for the matching drill. The four families, with the drill that owns each, are the census below. Treat it as your menu of drills.',
   },
 
   {
@@ -6743,7 +6743,7 @@ export const blocks5Rc: Block[] = [
 
   {
     kind: 'para',
-    text: 'The second half of the craft census is the unit’s one-page ledger of prices. Every structure this book has shipped so far is in it — the linear chapters’ three, the stack-and-queue family, and the unit’s four tree seats — each priced on its search, its insert or serve, and named with the law behind the price. Read it the way an engineer reads a catalogue: not as a ranking, but as a menu whose columns are questions. The structure you want is the one whose cheap column is the verb you actually perform — and the waitlist row is printed in this table for exactly one reason: its serve price is the debt chapter 6 was waiting to collect.',
+    text: 'The second half of the craft census is the unit’s one-page ledger of prices. Every structure this book has shipped so far is in it. The linear chapters’ three. The stack-and-queue family. The unit’s four tree seats. Each is priced on its search, its insert or serve, and named with the law behind the price. Read it the way an engineer reads a catalogue — not as a ranking, but as a menu whose columns are questions. The structure you want is the one whose cheap column is the verb you actually perform. And the waitlist row is printed in this table for exactly one reason: its serve price is the debt chapter 6 was waiting to collect. Read the columns as questions, and the table reads itself.',
   },
 
   {
@@ -6754,12 +6754,12 @@ export const blocks5Rc: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the table row by row and each row is a chapter’s honest confession. The array confesses that computed addresses and the mid-coach ripple are one contract, not two gifts. The linked list confesses the mirror: cheap writes, expensive walks. The stack and the ring confess nothing — their disciplines are their speeds, and O(1) at one end or two is the whole story. The waitlist confesses the unit’s outstanding debt: insert O(1), serve O(n) — cheap to join, expensive to judge. And the four tree rows confess, together, that the unit was never about trees for their own sake: each row is a search price, and the price falls from O(h) to a guaranteed O(log n) to a no-stack O(n) walk to 3 reads at a million, exactly as the laws were added one at a time.',
+    text: 'Read the table row by row. Each row is a chapter’s honest confession. The array confesses that computed addresses and the mid-coach ripple are one contract, not two gifts. The linked list confesses the mirror: cheap writes, expensive walks. The stack and the ring confess nothing. Their disciplines are their speeds, and O(1) at one end or two is the whole story. The waitlist confesses the unit’s outstanding debt: insert O(1), serve O(n) — cheap to join, expensive to judge. And the four tree rows confess together that the unit was never about trees for their own sake. Each row is a search price. The price falls from O(h) to a guaranteed O(log n), to a no-stack O(n) walk, to 3 reads at a million — exactly as the laws were added one at a time. Every price on the page has a reason.',
   },
 
   {
     kind: 'para',
-    text: 'A review owes you one honest forecast besides: nothing in this unit decays at the same rate, so the re-practice plan should not treat it as one subject. The census-shaped laws — the tree law, the level caps, the height law, the t-census — are single-glance sentences with receipts, and they keep themselves. The two skills that decay fastest are the procedures: tracing a traversal and identifying a rotation, both of which must run under pressure with no intermediate receipt until the last line lands. Schedule the procedures, not the laws.',
+    text: 'A review owes you one honest forecast besides. Nothing in this unit decays at the same rate. So the re-practice plan should not treat it as one subject. The census-shaped laws — the tree law, the level caps, the height law, the t-census — are single-glance sentences with receipts. They keep themselves. The two skills that decay fastest are the procedures: tracing a traversal and identifying a rotation. Both must run under pressure, with no intermediate receipt, until the last line lands. Schedule the procedures, not the laws. Your calendar is a structure too.',
   },
 
   {
@@ -6776,44 +6776,44 @@ export const blocks5Rc: Block[] = [
     kind: 'callout',
     tone: 'exam',
     title: 'The register’s favourites, named',
-    text: 'Two of the four families dominate the tree questions the register asks, and both are procedures. The traversal trace appears as “give the postorder of this tree” or, harder, “which of these sequences can be a preorder” — answered by the endpoints law and the block law together. The rotation identification appears as “the keys arrive in this order; give the tree after the repair” — answered by the tipping node, the two steps, and the after-state census with every balance factor. The B-tree arithmetic appears as a number: the maximum keys a tree of given height and t holds, or the minimum height for a given count — pure t-census and fan-out work. Practise what decays; the laws will keep themselves.',
+    text: 'Two of the four families dominate the tree questions the register asks. Both are procedures. The traversal trace appears as “give the postorder of this tree” — or, harder, “which of these sequences can be a preorder.” It is answered by the endpoints law and the block law together. The rotation identification appears as “the keys arrive in this order; give the tree after the repair.” It is answered by the tipping node, the two steps, and the after-state census with every balance factor. The B-tree arithmetic appears as a number: the maximum keys a tree of given height and t holds, or the minimum height for a given count. That is pure t-census and fan-out work. Practise what decays. The laws will keep themselves. Name the family, and the drill picks itself.',
   },
 
-  { kind: 'heading', text: 'The doorstep to chapter 6 — the heap’s address' },
+  { kind: 'heading', text: 'The doorstep to chapter 6 — the heap’s home address' },
 
   {
     kind: 'para',
-    text: 'Stand on the doorstep and look back at the debt one last time. Lesson 4.2 shipped the priority queue as the queue family’s honest confession: a waitlist that inserts in O(1) but serves the most urgent passenger only by scanning all n names — insert cheap, judge expensive. Nothing in chapters 2 through 4 could collect that debt, because nothing shipped so far keeps its extreme at a fixed address. The heap, chapter 6’s first structure, collects it — and the unit you have just reviewed already owns its entire address system, which is why this section is a doorstep and not a cliff.',
+    text: 'Stand on the doorstep, and look back at the debt one last time. Lesson 4.2 shipped the priority queue as the queue family’s honest confession. It is a waitlist that inserts in O(1). But it serves the most urgent passenger only by scanning all n names. Insert cheap. Judge expensive. Nothing in chapters 2 through 4 could collect that debt. Why? Nothing shipped so far keeps its extreme at a fixed address. The heap — chapter 6’s first structure — collects it. And the unit you have just reviewed already owns its entire address system. That is why this section is a doorstep, not a cliff. A doorstep is still your own floor.',
   },
 
   {
     kind: 'para',
-    text: 'The heap’s shape is lesson 5.2’s complete tree: every level filled except possibly the last, which fills strictly left to right — the gap-free packing that seats into array cells 1 through n with no holes. The heap’s law is one sentence added inside each node: a parent’s payload outranks its children’s. Together they put the most urgent passenger permanently in cell 1 — the root — so serving the waitlist is no longer a search at all: read cell 1, and the answer is standing there. What remains after a serve is the repair — move the last leaf to the root and sift it down along at most the height’s edges — and on the fifteen-name waitlist that height is 3, the perfect tree’s own height: O(log n), against the scan of all fifteen. The address arithmetic is the doorstep’s gift: node i’s parent sits at ⌊i/2⌋ and its children at 2i and 2i + 1 — no pointers, no links, kinship as multiplication and halving.',
+    text: 'The heap’s shape is lesson 5.2’s complete tree. Every level is filled except possibly the last. The last fills strictly left to right — gap-free packing that seats into array cells 1 through n, with no holes. The heap’s law is one sentence added inside each node: a parent’s payload outranks its children’s. Together they put the most urgent passenger permanently in cell 1 — the root. So serving the waitlist is no longer a search at all. Read cell 1, and the answer is standing there. What remains after a serve is the repair. Move the last leaf to the root, and sift it down along at most the height’s edges. On the fifteen-name waitlist that height is 3 — the perfect tree’s own height. That is O(log n), against the scan of all fifteen. And the address arithmetic is the doorstep’s gift. Node i’s parent sits at ⌊i/2⌋. Its children sit at 2i and 2i + 1. No pointers, no links — kinship as multiplication and halving. Multiply to go down, halve to climb up.',
   },
 
   {
     kind: 'formula',
     name: 'The heap’s address — the complete tree’s array arithmetic',
     latex: 'parent(i) = \\lfloor i/2 \\rfloor, \\quad left(i) = 2i, \\quad right(i) = 2i + 1',
-    note: 'Lesson 5.2’s array representation, re-hired entire: node 4’s children sit at cells 8 and 9; node 9’s parent at cell 4. The sift that restores the heap law walks these addresses, one level per step — O(log n) on a complete tree of n nodes.',
+    note: 'Lesson 5.2’s array representation, re-hired entire. Node 4’s children sit at cells 8 and 9; node 9’s parent at cell 4. The sift that restores the heap law walks these addresses, one level per step — O(log n) on a complete tree of n nodes.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 7. The waitlist’s new shape',
     steps: [
-      'Take the fifteen-name waitlist stored as the complete tree: the names seat level by level, left to right, into cells 1 through 15 — and the census is the perfect tree itself, 1 + 2 + 4 + 8 = 15, height 3.',
-      'So, walk the address laws on it: node 4’s children sit at cells 2 · 4 = 8 and 2 · 4 + 1 = 9; node 9’s parent sits at ⌊9/2⌋ = 4 — and the arithmetic is its own check, since 9 = 2 · 4 + 1 names node 9 the right child of node 4.',
-      'Now, walk to the right edge: node 7’s children sit at cells 14 and 15, both present since n = 15 — but node 8’s would sit at 16 and 17, beyond the count: the leaves of the bottom storey, identified by arithmetic alone, no drawing consulted.',
-      'Check the serve: the root — cell 1, the most urgent name — leaves; the last leaf, cell 15, moves to the root and sifts down, comparing at most one parent against its children per level — at most the height, three edges, of comparisons — where 4.2’s list scanned all fifteen names every serve.',
-      'Hence the debt collected: O(log n) serves on the same array chapter 2 taught, with the tree that chapter 5 spent six lessons sharpening — the doorstep is not a new world but this one, re-addressed.',
+      'Take the fifteen-name waitlist stored as the complete tree. The names seat level by level, left to right, into cells 1 through 15. The census is the perfect tree itself: 1 + 2 + 4 + 8 = 15, height 3.',
+      'So, walk the address laws on it. Node 4’s children sit at cells 2 · 4 = 8 and 2 · 4 + 1 = 9. Node 9’s parent sits at ⌊9/2⌋ = 4. And the arithmetic checks itself: 9 = 2 · 4 + 1 names node 9 the right child of node 4.',
+      'Now, walk to the right edge. Node 7’s children sit at cells 14 and 15 — both present, since n = 15. But node 8’s would sit at 16 and 17, beyond the count. Those are the leaves of the bottom storey, identified by arithmetic alone. No drawing consulted.',
+      'Check the serve. The root — cell 1, the most urgent name — leaves. The last leaf, cell 15, moves to the root and sifts down. It compares at most one parent against its children per level — at most the height, three edges, of comparisons. Lesson 4.2’s list scanned all fifteen names every serve.',
+      'Hence the debt collected: O(log n) serves, on the same array chapter 2 taught, with the tree that chapter 5 spent six lessons sharpening. The doorstep is not a new world. It is this one, re-addressed.',
     ],
     answer: 'The fifteen-name waitlist is the perfect tree of height 3 in cells 1 through 15: node 4 → children 8 and 9; node 9 → parent 4; node 7 → children 14 and 15; node 8 → none (16 and 17 lie beyond n). The serve reads cell 1 and sifts down at most 3 edges — O(log n) against 4.2’s O(n) scan.',
   },
 
   {
     kind: 'para',
-    text: 'That is the unit, complete: one branching idea, refined six times — narrowed, ordered, balanced, threaded, and finally re-built for the disk — with every refinement witnessed on the railway’s own numbers and priced on the cost table you can now draw from memory. Chapter 6 grows the heap and the priority queue on the address you have just walked, and hands heapsort onward to the Algorithms book; chapter 7 refuses trees outright for the direct-address idea; chapter 8 lets the loops in at last. The review’s own last act is below: five questions to check yourself against, and thirteen drills — the census — to take cold. The valley’s trees are yours; go prove it.',
+    text: 'That is the unit, complete. One branching idea, refined six times — narrowed, ordered, balanced, threaded, and finally re-built for the disk. Every refinement was witnessed on the railway’s own numbers. Every one is priced on the cost table you can now draw from memory. Chapter 6 grows the heap and the priority queue on the address you have just walked, and hands heapsort onward to the Algorithms book. Chapter 7 refuses trees outright for the direct-address idea. Chapter 8 lets the loops in at last. The review’s own last act is below. Five questions to check yourself against. Thirteen drills — the census — to take cold. The valley’s trees are yours. Go prove it. Say the numbers once more tonight, and let them sleep.',
   },
 
   {
@@ -6821,20 +6821,20 @@ export const blocks5Rc: Block[] = [
     title: 'Check yourself',
     items: [
       {
-        q: 'The night supervisor wants the valley mustered rank by rank — every node of depth 0, then every node of depth 1, then the whole of depth 2 — and she wants it from the machine that runs on chapter 4’s ring. Which census does the desk print, and what is the law that produces it?',
+        q: 'The night supervisor wants the valley mustered rank by rank. First every node of depth 0, then every node of depth 1, then the whole of depth 2. And she wants it from the machine that runs on chapter 4’s ring. Which census does the desk print, and what is the law that produces it?',
         options: [
-          'HQ, West, Ambavane, Bhorgiri, Cheladi, East, Dhamane, Ekveera, North, Fagane, Ghodegoan, Hadshi — the walk that commits to each family block before the next begins, opening at the root and closing at the last leaf',
-          'Ambavane, Bhorgiri, Cheladi, West, Dhamane, Ekveera, East, Fagane, Ghodegoan, Hadshi, North, HQ — the roll-up that closes each family before its head, opening at a leaf and closing at the root',
-          'HQ, West, East, North, Ambavane, Bhorgiri, Cheladi, Dhamane, Ekveera, Fagane, Ghodegoan, Hadshi — because the recursion visits the root first, then runs over each child’s subtree in sibling order',
-          'HQ, West, East, North, Ambavane, Bhorgiri, Cheladi, Dhamane, Ekveera, Fagane, Ghodegoan, Hadshi — because every zone’s subtree is traversed as one unbroken block before the next zone’s begins',
-          'HQ, West, East, North, Ambavane, Bhorgiri, Cheladi, Dhamane, Ekveera, Fagane, Ghodegoan, Hadshi — the ring serves the zones before any station because the zones entered the ring first: first in, first served is the breadth law itself',
+          'HQ, West, Ambavane, Bhorgiri, Cheladi, East, Dhamane, Ekveera, North, Fagane, Ghodegoan, Hadshi — the walk that finishes each family block before the next one begins, opening at the root and closing at the last leaf',
+          'Ambavane, Bhorgiri, Cheladi, West, Dhamane, Ekveera, East, Fagane, Ghodegoan, Hadshi, North, HQ — the roll-up that closes each family before naming its head, opening at a leaf and closing at the root',
+          'HQ, West, East, North, Ambavane, Bhorgiri, Cheladi, Dhamane, Ekveera, Fagane, Ghodegoan, Hadshi — because the recursion visits the root first, then runs through each child’s subtree in sibling order',
+          'HQ, West, East, North, Ambavane, Bhorgiri, Cheladi, Dhamane, Ekveera, Fagane, Ghodegoan, Hadshi — because every zone’s subtree is walked as one unbroken block before the next zone’s begins',
+          'HQ, West, East, North, Ambavane, Bhorgiri, Cheladi, Dhamane, Ekveera, Fagane, Ghodegoan, Hadshi — the ring serves the zones before any station, because the zones entered the ring first: first in, first served is the breadth law itself',
         ],
         answer: 4,
         explain:
-          'The muster is the level-order census, and its machine is the queue: serve the node at the front, enqueue its children at the back in sibling order, and the prints happen as the serves happen — HQ is served first, the zones enter the ring before any station can, and FIFO is the breadth law made structural, so the sequence is HQ, then West, East, North, then the eight stations in sibling order — option 4. Option 0 prints the preorder, the manifest read: it does open at the root, but it commits to West’s whole family before East is ever seen — Ambavane prints before East, which no rank-by-rank muster allows. Option 1 prints the postorder, the audit read: it opens at a leaf — children before parents — and closes at the root, the opposite of a muster’s shape. Options 2 and 3 print the right twelve names for the wrong reason — the classic half-mark trap: option 2 credits the depth-first recursion, which cannot produce a level-by-level census because it finishes each subtree as a block before the next begins; option 3 cites the block law, which is precisely the preorder’s family-block property — the reason the preorder dives family-first, not the reason a census reads rank by rank. Only the ring’s law explains why no station overtakes a zone: the zones queued first, so they are served first.',
+          'The muster is the level-order census, and its machine is the queue. Serve the node at the front. Enqueue its children at the back, in sibling order. The prints happen as the serves happen. HQ is served first. The zones enter the ring before any station can. FIFO is the breadth law made structural. So the sequence is HQ, then West, East, North, then the eight stations in sibling order — option 4. Option 0 prints the preorder, the manifest read. It does open at the root. But it commits to West’s whole family before East is ever seen — Ambavane prints before East, which no rank-by-rank muster allows. Option 1 prints the postorder, the audit read. It opens at a leaf — children before parents — and closes at the root, the opposite of a muster’s shape. Options 2 and 3 print the right twelve names for the wrong reason. That is the classic half-mark trap. Option 2 credits the depth-first recursion, which cannot produce a level-by-level census, because it finishes each subtree as a block before the next begins. Option 3 cites the block law, which is precisely the preorder’s family-block property — the reason the preorder dives family-first, not the reason a census reads rank by rank. Only the ring’s law explains why no station overtakes a zone: the zones queued first, so they are served first. The machine and the law are the same story.',
       },
       {
-        q: 'Kiran’s booking, PNR 47187, was priced on both of lesson 5.3’s builds of the same fifteen keys. What does her search cost on each, and what fixes the price?',
+        q: 'Kiran’s booking, PNR 47187, was priced on both of lesson 5.3’s builds of the same fifteen keys. What does her search cost on each build? And what fixes the price?',
         options: [
           '4 probes on both builds — the order law halves the world at every verdict, whatever the shape',
           '11 hops on both builds — a BST search always reads the roster in rank order',
@@ -6844,7 +6844,7 @@ export const blocks5Rc: Block[] = [
         ],
         answer: 4,
         explain:
-          'Walk both trees. Down the spine the search reads the roster in rank order — the walk visits 41207, 41538 and onward, every verdict too small, every step right — and finds 47187, the roster’s eleventh key, at the eleventh probe. On the median-first tree the walk is 45264 → 47828 → 46546 → 47187 — found at the fourth probe — and the price-setter is the height: a search walks one edge per verdict, so it pays the levels it descends, 14 versus 3 — option 4. Option 0 awards the halving to the law instead of the shape: the order law permits discarding, but on the spine every verdict discards only a null left side, and the candidate set never shrinks. Option 1 inverts the witness: only the degenerate spine reads the roster in rank order; the balanced tree’s first probe discards seven bookings at a stroke. Option 2 swaps the two prices — and with them the whole moral, since the height-14 spine is the expensive build and the perfect tree the cheap one. Option 3 has both numbers but the wrong law: fifteen keys do not cost fifteen-ish probes — the same fifteen cost 11 on one tree and 4 on the other, which is the proof that the height, set by the arrival order, is the entire price.',
+          'Walk both trees. Down the spine, the search reads the roster in rank order. It visits 41207, 41538 and onward. Every verdict: too small. Every step: right. It finds 47187, the roster’s eleventh key, at the eleventh probe. On the median-first tree, the walk is 45264 → 47828 → 46546 → 47187 — found at the fourth probe. The price-setter is the height. A search walks one edge per verdict, so it pays the levels it descends: 14 versus 3 — option 4. Option 0 awards the halving to the law instead of the shape. The order law permits discarding, but on the spine every verdict discards only a null left side. The candidate set never shrinks. Option 1 inverts the witness. Only the degenerate spine reads the roster in rank order. The balanced tree’s first probe discards seven bookings at a stroke. Option 2 swaps the two prices — and with them the whole moral. The height-14 spine is the expensive build, and the perfect tree the cheap one. Option 3 has both numbers but the wrong law. Fifteen keys do not cost fifteen-ish probes. The same fifteen cost 11 on one tree and 4 on the other. That is the proof that the height, set by the arrival order, is the entire price.',
       },
       {
         q: 'The bookings arrive 43952, then 41207, then 46546. The junior clerk reaches for the rotation table before reading the tree. What actually fires?',
@@ -6857,10 +6857,10 @@ export const blocks5Rc: Block[] = [
         ],
         answer: 1,
         explain:
-          'Walk the build before the table. 43952 roots the empty register; 41207 is smaller, walks one probe, turns left and grafts as the left child; 46546 is larger, walks one probe, turns right and grafts as the right child. The finished tree is 43952 over two leaves — height 1, and at the root height(left) − height(right) = 0 − 0 = 0, with both leaves reading 0 as well: no balance factor even leaves the band’s centre, so no violation exists and no rotation fires — option 1. The AVL law is a fence, not a treadmill: it demands a repair when a factor reaches ±2, and nothing here comes close. Option 0 invents a spine — the arrival is not sorted, since 41207 turns left before 46546 ever arrives — and then errs mechanically: a left rotation at 43952 promotes the right child, so it would raise 46546, never 41207. Option 2 makes the mirror error: a right rotation at 43952 would indeed promote 41207, the left child — but there is nothing to repair, and rotating a balanced tree is vandalism, not maintenance. Options 3 and 4 name zigzags that need a grandchild on the child’s far side — LR wants the left child to own a right child, RL the right child a left — and this tree has no grandchild at all: both are answers to a different arrival, the kind the drills below supply.',
+          'Walk the build before the table. 43952 roots the empty register. 41207 is smaller: it walks one probe, turns left, and grafts as the left child. 46546 is larger: it walks one probe, turns right, and grafts as the right child. The finished tree is 43952 over two leaves — height 1. At the root, height(left) − height(right) = 0 − 0 = 0, and both leaves read 0 as well. No balance factor even leaves the band’s centre. So no violation exists, and no rotation fires — option 1. The AVL law is a fence, not a treadmill. It demands a repair when a factor reaches ±2, and nothing here comes close. Option 0 invents a spine. The arrival is not sorted — 41207 turns left before 46546 ever arrives. And then it errs mechanically: a left rotation at 43952 promotes the right child, so it would raise 46546, never 41207. Option 2 makes the mirror error. A right rotation at 43952 would indeed promote 41207, the left child. But there is nothing to repair — and rotating a balanced tree is vandalism, not maintenance. Options 3 and 4 name zigzags that need a grandchild on the child’s far side. LR wants the left child to own a right child. RL wants the right child a left one. This tree has no grandchild at all. Both are answers to a different arrival — the kind the drills below supply.',
       },
       {
-        q: 'The reservation archive holds 1,000,000 bookings in a 100-way B-tree — every node fans out to as many as 100 children. What does one search cost, and what would the same archive cost on a binary search tree?',
+        q: 'The reservation archive holds 1,000,000 bookings in a 100-way B-tree — every node fans out to as many as 100 children. What does one search cost there? And what would the same archive cost on a binary search tree?',
         options: [
           '3 node reads on the B-tree — the height-3 fan-out reaches any booking, because 100 × 100 × 100 = 1,000,000 exactly — against about 20 reads on a binary tree, since 2²⁰ = 1,048,576 is the first power of two past a million',
           '3 node reads on the B-tree, because the t-census forces every node to hold exactly 99 keys and exactly 100 children, full at every level',
@@ -6870,7 +6870,7 @@ export const blocks5Rc: Block[] = [
         ],
         answer: 0,
         explain:
-          'The archive’s arithmetic is the height law in base 100: three levels of 100-way branching cover 100 × 100 × 100 = 1,000,000 bookings, a search reads one node per level — three probes — and two levels would cover only 100 × 100 = 10,000, so height 3 is the exact minimum. The binary tree of the same million keys stands about twenty levels tall, because 2²⁰ = 1,048,576 is the first power of two past a million — option 0. Option 1 misreads the t-census: the census is a band — t − 1 to 2t − 1 keys and t to 2t children, 49 to 99 keys at t = 50 — not a demand for exactly full nodes; the root may hold a single key and the height arithmetic still holds. Option 2 inverts the prices: the wide node is exactly what makes the read cheap, because one read buys a factor-100 discard, and the binary tree pays per level precisely because each read discards only a factor of 2. Option 3 declares defeat against a scan that the fan-out beats by chapter 1’s own halving logic, base 100 instead of base 2 — and hashing is chapter 7’s door, named here only to be postponed. Option 4 charges one probe per way of the fan-out, as if the search tried every child: the keys inside the node steer the walk to one child and discard the other ninety-nine, which is the entire point of carrying 99 keys in one block.',
+          'The archive’s arithmetic is the height law in base 100. Three levels of 100-way branching cover 100 × 100 × 100 = 1,000,000 bookings. A search reads one node per level — three probes. Two levels would cover only 100 × 100 = 10,000, so height 3 is the exact minimum. The binary tree of the same million keys stands about twenty levels tall, because 2²⁰ = 1,048,576 is the first power of two past a million — option 0. Option 1 misreads the t-census. The census is a band — t − 1 to 2t − 1 keys, and t to 2t children, 49 to 99 keys at t = 50 — not a demand for exactly full nodes. The root may hold a single key, and the height arithmetic still holds. Option 2 inverts the prices. The wide node is exactly what makes the read cheap, because one read buys a factor-100 discard. The binary tree pays per level precisely because each read discards only a factor of 2. Option 3 declares defeat against a scan the fan-out beats by chapter 1’s own halving logic — base 100 instead of base 2. And hashing is chapter 7’s door, named here only to be postponed. Option 4 charges one probe per way of the fan-out, as if the search tried every child. The keys inside the node steer the walk to one child and discard the other ninety-nine. That is the entire point of carrying 99 keys in one block. Wide nodes, few reads — that is the whole trade.',
       },
       {
         q: 'Lesson 4.2’s priority waitlist inserts in O(1) but serves the most urgent passenger with an O(n) scan. Which structure finally collects the debt, and what is its address?',
@@ -6883,7 +6883,7 @@ export const blocks5Rc: Block[] = [
         ],
         answer: 3,
         explain:
-          'The debt is the serve: finding the extreme. The heap collects it — a complete binary tree stored in the array with one law inside each node, a parent’s payload outranks its children’s — so the most urgent passenger sits permanently in cell 1, serving is reading the root rather than searching, and the sift that repairs the law afterwards walks at most the height, on the address lesson 5.2 already pinned: parent ⌊i/2⌋, children 2i and 2i + 1 — option 3. Option 0 hands the job to the wrong law: the balance factor keeps two subtrees equal in height, not urgent payloads at the top — nothing in a BF knows which passenger matters. Option 1 reaches for the inorder, but that is a full O(n) pass to reach the smallest key; even a BST keyed by urgency makes you descend from the root to the minimum, paying the height to find what the heap simply stores at cell 1. Option 2 half-remembers 5.5: the threads hand over successors in key order from any node, but the waitlist’s head is the minimum, and no thread leads there — reaching the minimum still costs the root-to-leftmost walk. Option 4 imports the disk family into memory: the B-tree’s arithmetic buys few block reads on disk, but the waitlist lives in RAM and pays in comparisons — and a 100-way node would ask for a 99-key scan inside every read, the very scan the heap abolishes.',
+          'The debt is the serve: finding the extreme. The heap collects it. A heap is a complete binary tree stored in the array, with one law inside each node: a parent’s payload outranks its children’s. So the most urgent passenger sits permanently in cell 1. Serving is reading the root, rather than searching. And the sift that repairs the law afterwards walks at most the height, on the address lesson 5.2 already pinned: parent ⌊i/2⌋, children 2i and 2i + 1 — option 3. Option 0 hands the job to the wrong law. The balance factor keeps two subtrees equal in height — it does not keep urgent payloads at the top. Nothing in a BF knows which passenger matters. Option 1 reaches for the inorder. But that is a full O(n) pass to reach the smallest key. Even a BST keyed by urgency makes you descend from the root to the minimum, paying the height to find what the heap simply stores at cell 1. Option 2 half-remembers 5.5. The threads hand over successors in key order from any node. But the waitlist’s head is the minimum, and no thread leads there. Reaching the minimum still costs the root-to-leftmost walk. Option 4 imports the disk family into memory. The B-tree’s arithmetic buys few block reads on disk. But the waitlist lives in RAM, and pays in comparisons — and a 100-way node would ask for a 99-key scan inside every read, the very scan the heap abolishes.',
       },
     ],
   },
@@ -6896,13 +6896,13 @@ export const blocks5Rc: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'R1 (5.1). The three censuses, cold. Recite the zone tree’s preorder, postorder and level-order walks, name each walk’s opening and closing node, and state the census every walk shares.',
+            q: 'R1 (5.1). The three censuses, cold. Say the zone tree’s preorder, postorder and level-order walks out loud. Name each walk’s opening and closing node. Then state the census every walk shares.',
             solution: [
-              'Take the preorder first — visit the node, then each child’s subtree in sibling order: HQ, West, Ambavane, Bhorgiri, Cheladi, East, Dhamane, Ekveera, North, Fagane, Ghodegoan, Hadshi — it opens at the root and closes at Hadshi, the last child of the last family.',
-              'So, the postorder — each family closed before its head: Ambavane, Bhorgiri, Cheladi, West, Dhamane, Ekveera, East, Fagane, Ghodegoan, Hadshi, North, HQ — it opens at Ambavane, the first child-order leaf, and closes at the root, whose family is the whole tree.',
-              'Now, the level order — the ring’s census: HQ, West, East, North, Ambavane, Bhorgiri, Cheladi, Dhamane, Ekveera, Fagane, Ghodegoan, Hadshi — the zones are served before any station because they entered the ring first, and the eight stations follow in sibling order.',
-              'Check the endpoints law: two walks open at the root — the preorder and the level order, one diving, one spreading — and only the postorder closes there; the level order closes at Hadshi because the deepest level’s last node is the last to enter the ring.',
-              'Hence the shared census: every walk visits each of the 12 nodes exactly once — twelve visits, no repeats, no omissions, O(n) apiece — and the choice between the three is which question the printed line must answer: manifest, audit or muster.',
+              'Take the preorder first — visit the node, then each child’s subtree in sibling order: HQ, West, Ambavane, Bhorgiri, Cheladi, East, Dhamane, Ekveera, North, Fagane, Ghodegoan, Hadshi. It opens at the root and closes at Hadshi, the last child of the last family.',
+              'So, the postorder — each family closed before its head: Ambavane, Bhorgiri, Cheladi, West, Dhamane, Ekveera, East, Fagane, Ghodegoan, Hadshi, North, HQ. It opens at Ambavane, the first child-order leaf, and closes at the root, whose family is the whole tree.',
+              'Now, the level order — the ring’s census: HQ, West, East, North, Ambavane, Bhorgiri, Cheladi, Dhamane, Ekveera, Fagane, Ghodegoan, Hadshi. The zones are served before any station, because they entered the ring first. The eight stations follow in sibling order.',
+              'Check the endpoints law. Two walks open at the root — the preorder and the level order, one diving, one spreading. Only the postorder closes there. The level order closes at Hadshi, because the deepest level’s last node is the last to enter the ring.',
+              'Hence the shared census: every walk visits each of the 12 nodes exactly once — twelve visits, no repeats, no omissions, O(n) apiece. And the choice between the three is which question the printed line must answer: manifest, audit or muster. Twelve names, three honest orders.',
             ],
             answer:
               'Preorder HQ, West, Ambavane, Bhorgiri, Cheladi, East, Dhamane, Ekveera, North, Fagane, Ghodegoan, Hadshi; postorder Ambavane, Bhorgiri, Cheladi, West, Dhamane, Ekveera, East, Fagane, Ghodegoan, Hadshi, North, HQ; level order HQ, West, East, North, then the eight stations. Endpoints: preorder HQ … Hadshi, postorder Ambavane … HQ, level order HQ … Hadshi. Every walk: 12 visits, exactly once each.',
@@ -6915,37 +6915,37 @@ export const blocks5Rc: Block[] = [
             ],
           },
           {
-            q: 'R2 (5.2). The perfect fifteen, and the height law twice. Seat the roster P1 through P15 in the perfect binary tree, give the level census and its sum, then apply the height law to the fifteen and to the eight stations alone.',
+            q: 'R2 (5.2). The perfect fifteen, and the height law twice. Seat the roster P1 through P15 in the perfect binary tree. Give the level census and its sum. Then apply the height law to the fifteen, and to the eight stations alone.',
             solution: [
-              'Take the seating level by level: level 0 holds P1 alone; level 1 holds P2 left and P3 right; level 2 holds P4 through P7; level 3 holds the eight leaves P8 through P15, left to right.',
-              'So, the census: level i holds at most 2ⁱ nodes — 1, 2, 4, 8 — and the perfect fill achieves every cap at once, summing 1 + 2 + 4 + 8 = 15 = 2⁴ − 1, with all eight leaves on the bottom storey.',
-              'Now, apply the height law to the fifteen: h ≥ ⌈log₂(15 + 1)⌉ − 1 = ⌈log₂ 16⌉ − 1 = 4 − 1 = 3 — and the perfect tree achieves the floor exactly, so 3 is not just a bound but the minimum.',
-              'Check the eight stations alone: ⌈log₂(8 + 1)⌉ − 1 = ⌈log₂ 9⌉ − 1, and 8 < 9 ≤ 16 means 3 < log₂ 9 ≤ 4, so the ceiling is 4 and the demand is again 4 − 1 = 3 — the eighth node opens level 3, exactly as the eighth station does.',
-              'Hence both counts share the minimum height 3 — seven berths fit in levels 0 through 2, and the eighth has nowhere lawful to sit but level 3 — while the sorted build’s spine at 14 shows the law’s other face: it is a floor, never a ceiling.',
+              'Take the seating level by level. Level 0 holds P1 alone. Level 1 holds P2 left and P3 right. Level 2 holds P4 through P7. Level 3 holds the eight leaves P8 through P15, left to right.',
+              'So, the census: level i holds at most 2ⁱ nodes — 1, 2, 4, 8. The perfect fill achieves every cap at once, summing 1 + 2 + 4 + 8 = 15 = 2⁴ − 1, with all eight leaves on the bottom storey.',
+              'Now, apply the height law to the fifteen: h ≥ ⌈log₂(15 + 1)⌉ − 1 = ⌈log₂ 16⌉ − 1 = 4 − 1 = 3. The perfect tree achieves the floor exactly. So 3 is not just a bound — it is the minimum.',
+              'Check the eight stations alone: ⌈log₂(8 + 1)⌉ − 1 = ⌈log₂ 9⌉ − 1. And 8 < 9 ≤ 16 means 3 < log₂ 9 ≤ 4, so the ceiling is 4, and the demand is again 4 − 1 = 3. The eighth node opens level 3, exactly as the eighth station does.',
+              'Hence both counts share the minimum height 3. Seven berths fit in levels 0 through 2, and the eighth has nowhere lawful to sit but level 3. Meanwhile the sorted build’s spine at 14 shows the law’s other face: it is a floor, never a ceiling. The law speaks loudest at the thresholds.',
             ],
             answer:
               'Levels: 1, 2, 4, 8 seats, filled exactly — 1 + 2 + 4 + 8 = 15 = 2⁴ − 1. The fifteen force height ⌈log₂ 16⌉ − 1 = 3; the eight stations force ⌈log₂ 9⌉ − 1 = 3 — the same minimum, because 8 opens level 3 and 15 fills it.',
           },
           {
-            q: 'R3 (5.3). Kiran on both trees. Walk the search for Kiran’s 47187 on the degenerate spine and on the median-first tree, probe by probe, and give each price with its cause.',
+            q: 'R3 (5.3). Kiran on both trees. Walk the search for Kiran’s 47187 on the degenerate spine and on the median-first tree, probe by probe. Give each price with its cause.',
             solution: [
-              'Take the spine: the search begins at the root 41207 — too small, right — and reads the roster in rank order: probe 2 at 41538, probe 3 at the roster’s third number, probe 4 at 42640, probe 5 at the fifth, probe 6 at 43952, probe 7 at the seventh, probe 8 at Harsh’s 45264, probe 9 at Indrayani’s 45905, probe 10 at 46546 — every verdict too small, every step right.',
-              'So, probe 11 lands on 47187 itself: found — the roster’s first eleven keys read in order, a linear scan standing upright, nothing discarded because the spine offers only a null left side at every probe.',
-              'Now, the median-first tree: probe 1 at the root 45264 — 47187 is larger, too small, right, and the left subtree’s seven bookings are discarded; probe 2 at 47828 — too large, left; probe 3 at 46546 — too small, right; probe 4 at 47187 — found.',
-              'Check the halving census: fifteen candidates, then the right subtree’s seven, then three, then one — each verdict discards the larger share, exactly as chapter 1’s binary search did on the sorted coach.',
-              'Hence the prices: 11 probes on the height-14 spine against 4 on the height-3 balanced tree — the height, and never the key count, fixes the walk, because a search pays one edge per verdict.',
+              'Take the spine: the search begins at the root 41207 — too small, right — and reads the roster in rank order. Probe 2 at 41538. Probe 3 at the roster’s third number. Probe 4 at 42640. Probe 5 at the fifth. Probe 6 at 43952. Probe 7 at the seventh. Probe 8 at Harsh’s 45264. Probe 9 at Indrayani’s 45905. Probe 10 at 46546. Every verdict too small. Every step right.',
+              'So, probe 11 lands on 47187 itself: found. The roster’s first eleven keys, read in order — a linear scan standing upright. Nothing was discarded, because the spine offers only a null left side at every probe.',
+              'Now, the median-first tree. Probe 1 at the root 45264: 47187 is larger — too small, right — and the left subtree’s seven bookings are discarded. Probe 2 at 47828: too large, left. Probe 3 at 46546: too small, right. Probe 4 at 47187: found.',
+              'Check the halving census: fifteen candidates, then the right subtree’s seven, then three, then one. Each verdict discards the larger share — exactly as chapter 1’s binary search did on the sorted coach.',
+              'Hence the prices: 11 probes on the height-14 spine against 4 on the height-3 balanced tree. The height — and never the key count — fixes the walk, because a search pays one edge per verdict.',
             ],
             answer:
               'On the spine: found at the eleventh probe, having read ranks 1 through 11 in order. On the balanced tree: found at the fourth probe along 45264 → 47828 → 46546 → 47187, the candidates halving 15 → 7 → 3 → 1. The height sets the price: 14 against 3.',
           },
           {
-            q: 'R4 (5.5). The null census. Count the null links on the fifteen-node roster tree, derive the general law, and say what the threaded variant does with every one of them.',
+            q: 'R4 (5.5). The null census. Count the null links on the fifteen-node roster tree. Derive the general law. Then say what the threaded variant does with every one of them.',
             solution: [
-              'Take the link census first: each of the 15 nodes owns exactly two child links — a left and a right — so the tree pays for 2 × 15 = 30 links, whatever the shape.',
-              'So, count the edges: the tree law of lesson 5.1 prices any tree at n − 1 edges, and 15 − 1 = 14 of the links are real parent-child bonds.',
-              'Now, subtract: 30 − 14 = 16 links point at nothing — the null census, n + 1 = 15 + 1 = 16, one more than the node count.',
-              'Check the law on the small cases: a single node owns 2 links and 0 edges, hence 2 = 1 + 1 nulls; a two-node tree owns 4 links and 1 edge, hence 3 = 2 + 1 — the law n + 1 holds at every size.',
-              'Hence the threads’ inheritance: the null right links become threads aimed at inorder successors, the null lefts at predecessors — and the inorder walk, the sorted roster itself, runs with no stack and no recursion, the successor always one hop away.',
+              'Take the link census first: each of the 15 nodes owns exactly two child links — a left and a right. So the tree pays for 2 × 15 = 30 links, whatever the shape.',
+              'So, count the edges: the tree law of lesson 5.1 prices any tree at n − 1 edges. And 15 − 1 = 14 of the links are real parent-child bonds.',
+              'Now, subtract: 30 − 14 = 16 links point at nothing. That is the null census, n + 1 = 15 + 1 = 16 — one more than the node count.',
+              'Check the law on the small cases. A single node owns 2 links and 0 edges, hence 2 = 1 + 1 nulls. A two-node tree owns 4 links and 1 edge, hence 3 = 2 + 1. The law n + 1 holds at every size.',
+              'Hence the threads’ inheritance: the null right links become threads aimed at inorder successors, and the null lefts at predecessors. And the inorder walk — the sorted roster itself — runs with no stack and no recursion, the successor always one hop away.',
             ],
             answer:
               '2 × 15 = 30 links bought, 14 spent on edges, 16 = 15 + 1 null links — the census n + 1. The threads convert them: right nulls to inorder successors, left nulls to predecessors, and the inorder walk needs no stack and no recursion.',
@@ -6956,37 +6956,37 @@ export const blocks5Rc: Block[] = [
         level: 'L2',
         questions: [
           {
-            q: 'R5 (5.1 + 5.3). The two rulers, on the search tree. Take the median-first roster tree: give the depth of every pinned node, the tree’s height, and the height of 46546’s subtree; then say which nodes’ depths equal the tree’s height, and why.',
+            q: 'R5 (5.1 + 5.3). The two rulers, on the search tree. Take the median-first roster tree. Give the depth of every pinned node, the tree’s height, and the height of 46546’s subtree. Then say which nodes’ depths equal the tree’s height — and why.',
             solution: [
               'Take the root: Harsh’s 45264 sits alone at depth 0 — the tree’s one parentless node.',
-              'So, level 1 holds the two single-probe grafts, 42640 left and 47828 right — both at depth 1; level 2 holds the middles of the quarters — 41538, 43952, 46546 and 49110 — all at depth 2.',
-              'Now, level 3 holds the last eight, among them the pinned 41207 (41538’s left child) and 45905 and 47187 (46546’s left and right children) — depth 3, with the roster’s five unpinned numbers in their sorted slots beside them.',
-              'Check the height: the deepest rung is the three-edge walk 45264 → 47828 → 46546 → 47187, so the tree’s height is 3; and 46546’s own subtree — 45905 and 47187 beneath him — owns height 1, while a lone leaf’s subtree owns 0.',
-              'Hence the nodes whose depth equals the height are exactly the eight leaves of level 3 — and that equality is the perfect tree’s signature, not the rulers’ law: in the zone tree the stations’ depth 2 equalled the height 2 only because every leaf sat on the bottom storey, and the same shape-dependent coincidence holds here.',
+              'So, level 1 holds the two single-probe grafts — 42640 left and 47828 right — both at depth 1. Level 2 holds the middles of the quarters — 41538, 43952, 46546 and 49110 — all at depth 2.',
+              'Now, level 3 holds the last eight. Among them are the pinned 41207 (41538’s left child) and 45905 and 47187 (46546’s left and right children) — depth 3, with the roster’s five unpinned numbers in their sorted slots beside them.',
+              'Check the height: the deepest rung is the three-edge walk 45264 → 47828 → 46546 → 47187. So the tree’s height is 3. And 46546’s own subtree — 45905 and 47187 beneath him — owns height 1, while a lone leaf’s subtree owns 0.',
+              'Hence the nodes whose depth equals the height are exactly the eight leaves of level 3. That equality is the perfect tree’s signature, not the rulers’ law. In the zone tree, the stations’ depth 2 equalled the height 2 only because every leaf sat on the bottom storey. The same shape-dependent coincidence holds here.',
             ],
             answer:
               '45264 depth 0; 42640 and 47828 depth 1; 41538, 43952, 46546 and 49110 depth 2; 41207, 45905 and 47187 depth 3. The tree’s height is 3; 46546’s subtree has height 1. The eight leaves of level 3 — and only they — have depth equal to the height.',
           },
           {
-            q: 'R6 (5.3). The absent booking and the gap. PNR 46000 is asked of both builds. Walk both refusals, and say exactly where an insert of 46000 would graft on the balanced tree.',
+            q: 'R6 (5.3). The absent booking and the gap. PNR 46000 is asked of both builds. Walk both refusals. Then say exactly where an insert of 46000 would graft on the balanced tree.',
             solution: [
-              'Take the balanced walk first: probe 1 at 45264 — 46000 is larger, too small, right; probe 2 at 47828 — too large, left; probe 3 at 46546 — too large, left — and probe 4 arrives at Indrayani’s 45905: 46000 is larger, too small, right, and the right link of 45905 is null — not found, four probes.',
-              'So, the spine walk: 46000 reads the rank order exactly as Kiran’s search did — probes 1 through 9 at 41207, 41538, the third number, 42640, the fifth, 43952, the seventh, 45264 and 45905 — and at probe 10 reaches 46546, where 46000 is smaller: the verdict turns left, into 46546’s null left link — refused, at the tenth probe.',
-              'Now, the gap verdict on the balanced tree: the walk ended between 45905 and 46546, so the failed search has computed the insertion point for free — the tree said no, and also said where.',
-              'Check the insert: a booking numbered 46000 rides the same four probes and grafts at 45905’s null right link — one pointer write, nothing moves, the failed search plus a single write that lesson 5.3 named the insert discipline.',
-              'Hence the two refusals are priced by the same law as the finds: four probes on the height-3 tree, ten on the height-14 spine — the search pays the levels it descends, success or failure notwithstanding.',
+              'Take the balanced walk first. Probe 1 at 45264: 46000 is larger — too small, right. Probe 2 at 47828: too large, left. Probe 3 at 46546: too large, left. Probe 4 arrives at Indrayani’s 45905: 46000 is larger — too small, right — and the right link of 45905 is null. Not found, four probes.',
+              'So, the spine walk: 46000 reads the rank order exactly as Kiran’s search did. Probes 1 through 9 land at 41207, 41538, the third number, 42640, the fifth, 43952, the seventh, 45264 and 45905. At probe 10 it reaches 46546, where 46000 is smaller. The verdict turns left, into 46546’s null left link — refused, at the tenth probe.',
+              'Now, the gap verdict on the balanced tree. The walk ended between 45905 and 46546. So the failed search has computed the insertion point for free. The tree said no — and also said where.',
+              'Check the insert: a booking numbered 46000 rides the same four probes and grafts at 45905’s null right link. One pointer write, nothing moves — the failed search plus a single write, the discipline lesson 5.3 named the insert.',
+              'Hence the two refusals are priced by the same law as the finds: four probes on the height-3 tree, ten on the height-14 spine. The search pays the levels it descends — success or failure notwithstanding.',
             ],
             answer:
               'Balanced tree: not found in 4 probes, ending at 45905’s null right link — the gap between 45905 and 46546, exactly where an insert of 46000 grafts. Spine: refused at the tenth probe, at 46546’s null left link.',
           },
           {
-            q: 'R7 (5.4). Two fresh arrivals at the AVL register. (a) 46546, then 47187, then 47828. (b) 47828, then 46546, then 47187. For each build: read the tipping node’s balance factor, spell the case from the two steps, name the repair, and give the after-state.',
+            q: 'R7 (5.4). Two fresh arrivals at the AVL register. (a) 46546, then 47187, then 47828. (b) 47828, then 46546, then 47187. For each build: read the tipping node’s balance factor. Spell the case from the two steps. Name the repair. Give the after-state.',
             solution: [
-              'Take (a): 46546 roots the register; 47187 is larger, walks right and grafts; 47828 is larger again, walks right then right — the right spine of three nodes, and the root’s balance factor reads (−1) − 1 = −2: 46546 is the tipping node.',
-              'So, spell the case: from 46546 the taller path turns RIGHT to 47187, then RIGHT to 47828 — RR — and the repair is one left rotation at 46546, promoting 47187: 46546 drops to the left, 47828 stays on the right.',
-              'Now, (b): 47828 roots the register; 46546 walks left and grafts; 47187 walks left, then right, grafting as 46546’s right child — the zigzag — and the root’s balance factor reads 1 − (−1) = +2: 47828 tips.',
-              'Check the case and repair: the two steps spell LEFT, then RIGHT — LR — so the child turns first, a left rotation at 46546 promoting 47187 above it, and then the right rotation at 47828 lands 47187 in the root.',
-              'Hence both roads end at the same destination: 47187 at the root, 46546 at its left, 47828 at its right — height 1, every balance factor 0, and the inorder 46546 · 47187 · 47828 printed identically before and after both repairs: rotations re-shape, never re-sort.',
+              'Take (a): 46546 roots the register. 47187 is larger: it walks right and grafts. 47828 is larger again: it walks right then right — the right spine of three nodes. The root’s balance factor reads (−1) − 1 = −2. 46546 is the tipping node.',
+              'So, spell the case: from 46546, the taller path turns RIGHT to 47187, then RIGHT to 47828 — RR. The repair is one left rotation at 46546, promoting 47187. 46546 drops to the left. 47828 stays on the right.',
+              'Now, (b): 47828 roots the register. 46546 walks left and grafts. 47187 walks left, then right, grafting as 46546’s right child — the zigzag. The root’s balance factor reads 1 − (−1) = +2: 47828 tips.',
+              'Check the case and repair: the two steps spell LEFT, then RIGHT — LR. So the child turns first: a left rotation at 46546 promotes 47187 above it. Then the right rotation at 47828 lands 47187 in the root.',
+              'Hence both roads end at the same destination: 47187 at the root, 46546 at its left, 47828 at its right — height 1, every balance factor 0. And the inorder 46546 · 47187 · 47828 prints identically before and after both repairs. Rotations re-shape, never re-sort. Two roads, one destination — say it twice, it helps.',
             ],
             answer:
               '(a) BF −2 at 46546, the steps RIGHT then RIGHT — RR; one left rotation at 46546. (b) BF +2 at 47828, the steps LEFT then RIGHT — LR; left rotation at the child 46546, then right rotation at 47828. Both end: 47187 root, 46546 left, 47828 right, height 1, every BF 0.',
@@ -6999,25 +6999,25 @@ export const blocks5Rc: Block[] = [
             ],
           },
           {
-            q: 'R8 (5.6). The archive’s arithmetic. Show that height 3 is the exact minimum for the 1,000,000-booking archive at 100-way, price the same archive on a binary search tree, and read the node census the t-census demands.',
+            q: 'R8 (5.6). The archive’s arithmetic. Show that height 3 is the exact minimum for the 1,000,000-booking archive at 100-way. Price the same archive on a binary search tree. Then read the node census the t-census demands.',
             solution: [
-              'Take the capacity ladder: one level of the 100-way fan-out opens 100 ways down; two levels open 100 × 100 = 10,000; three levels open 100 × 100 × 100 = 1,000,000.',
-              'So, the demand: 10,000 falls short of the archive by two orders, and 1,000,000 is reached exactly at three levels — height 3 is the exact minimum, the height law read in base 100.',
-              'Now, the binary price: a binary tree of a million keys needs 2²⁰ = 1,048,576 leaves to cover the count — the first power of two past a million — so the binary archive stands about twenty levels tall and pays twenty-ish node reads where the 100-way pays three.',
-              'Check the node census: 100-way means up to 2t = 100 children, hence t = 50 — each node holds between t − 1 = 49 and 2t − 1 = 99 keys over between t = 50 and 2t = 100 children.',
-              'Hence the fan-out is the whole trick: the same logarithm that prices the binary tree, with base 100 instead of base 2 — three reads instead of twenty, and the t-census is what keeps every node fat enough for the arithmetic to hold.',
+              'Take the capacity ladder. One level of the 100-way fan-out opens 100 ways down. Two levels open 100 × 100 = 10,000. Three levels open 100 × 100 × 100 = 1,000,000.',
+              'So, the demand: 10,000 falls short of the archive by two orders, and 1,000,000 is reached exactly at three levels. Height 3 is the exact minimum — the height law read in base 100.',
+              'Now, the binary price: a binary tree of a million keys needs 2²⁰ = 1,048,576 leaves to cover the count — the first power of two past a million. So the binary archive stands about twenty levels tall. It pays twenty-ish node reads where the 100-way pays three.',
+              'Check the node census: 100-way means up to 2t = 100 children, hence t = 50. Each node holds between t − 1 = 49 and 2t − 1 = 99 keys, over between t = 50 and 2t = 100 children.',
+              'Hence the fan-out is the whole trick: the same logarithm that prices the binary tree, with base 100 instead of base 2. Three reads instead of twenty. And the t-census is what keeps every node fat enough for the arithmetic to hold.',
             ],
             answer:
               'Height 3 is exact: 100² = 10,000 < 1,000,000 = 100³. The binary archive pays ≈ 20 reads (2²⁰ = 1,048,576 first passes a million). The nodes hold 49 to 99 keys over 50 to 100 children — t = 50.',
           },
           {
-            q: 'R9 (5.2). The band, and one more booking. Prove that fourteen nodes still force height 3, then give the minimum height for the desk’s roster grown to thirty-one bookings — and say what changes at thirty-two.',
+            q: 'R9 (5.2). The band, and one more booking. Prove that fourteen nodes still force height 3. Then give the minimum height for the desk’s roster grown to thirty-one bookings — and say what changes at thirty-two.',
             solution: [
-              'Take the cumulative caps: levels 0 through 2 hold at most 1 + 2 + 4 = 7 berths, and 7 < 14 — so height 2 cannot seat fourteen, no matter the arrangement.',
-              'So, levels 0 through 3 hold at most 7 + 8 = 15, and 14 ≤ 15 — height 3 suffices: the minimum-height witness 7 < 14 ≤ 15 = 7 + 8 in one line, and level 3 opens even one passenger short of the roster.',
-              'Now, thirty-one bookings: the law demands ⌈log₂(31 + 1)⌉ − 1 = ⌈log₂ 32⌉ − 1 = 5 − 1 = 4 — and 31 = 2⁵ − 1 is exactly the perfect tree of height 4, so the minimum is achieved, not merely approached.',
-              'Check thirty-two: ⌈log₂ 33⌉ − 1, and 32 < 33 ≤ 64 gives 5 < log₂ 33 ≤ 6, so the demand rises to 6 − 1 = 5 — the thirty-second booking opens level 5.',
-              'Hence the band’s pattern: every power of two is a threshold — 8 opened level 3, 16 opens level 4, 32 opens level 5 — and the desk’s roster can double twice, from 15 to 31, before a new storey is forced.',
+              'Take the cumulative caps: levels 0 through 2 hold at most 1 + 2 + 4 = 7 berths. And 7 < 14. So height 2 cannot seat fourteen, no matter the arrangement.',
+              'So, levels 0 through 3 hold at most 7 + 8 = 15, and 14 ≤ 15 — height 3 suffices. That is the minimum-height witness 7 < 14 ≤ 15 = 7 + 8, in one line. Level 3 opens even one passenger short of the roster.',
+              'Now, thirty-one bookings: the law demands ⌈log₂(31 + 1)⌉ − 1 = ⌈log₂ 32⌉ − 1 = 5 − 1 = 4. And 31 = 2⁵ − 1 is exactly the perfect tree of height 4. So the minimum is achieved, not merely approached.',
+              'Check thirty-two: ⌈log₂ 33⌉ − 1, and 32 < 33 ≤ 64 gives 5 < log₂ 33 ≤ 6. So the demand rises to 6 − 1 = 5 — the thirty-second booking opens level 5.',
+              'Hence the band’s pattern: every power of two is a threshold. 8 opened level 3. 16 opens level 4. 32 opens level 5. And the desk’s roster can double twice, from 15 to 31, before a new storey is forced.',
             ],
             answer:
               'Fourteen: 7 < 14 ≤ 15 forces height 3. Thirty-one: ⌈log₂ 32⌉ − 1 = 4 — the perfect tree 2⁵ − 1 = 31 achieves it. Thirty-two: ⌈log₂ 33⌉ − 1 = 5 — the thirty-second booking opens level 5, as the sixteenth opened level 4 and the eighth level 3.',
@@ -7028,49 +7028,49 @@ export const blocks5Rc: Block[] = [
         level: 'L3',
         questions: [
           {
-            q: 'R10 (5.3 + 5.4). The register’s ledger, rebuilt from cold. The same fifteen PNRs arrive in sorted order. Give the height and Kiran’s search price under (a) the naive BST build, (b) the median-first rebuild, (c) the AVL build — and for each, name in one clause what fixes the height.',
+            q: 'R10 (5.3 + 5.4). The register’s ledger, rebuilt from cold. The same fifteen PNRs arrive in sorted order. Give the height and Kiran’s search price under (a) the naive BST build, (b) the median-first rebuild, (c) the AVL build. For each, name in one clause what fixes the height.',
             solution: [
-              'Take (a): sorted arrival grows the right spine — every arriving key is the largest so far, every verdict too small, every graft at the tail — so the build lands at height n − 1 = 14, and Kiran’s 47187, the roster’s eleventh key, is found at the eleventh probe: nothing fixes this height; the arrival order rules it.',
-              'So, (b): the median-first rebuild — 45264 first, then 42640 and 47828, then the middles of the quarters, then the last eight — lands on the height law’s floor, the perfect tree of height 3, and the same search costs 4 probes: the builder’s care fixes it, spent once, on the whole sorted roster, before the first graft of the second phase.',
-              'Now, (c): the AVL build takes the bookings exactly as they arrive and repairs every tipping node the moment it tips — three pointer writes a repair, no data moved — and the engine’s own run delivers height 4: the structural law fixes it, at every graft, forever.',
-              'Check the search prices against the heights: 11 probes on the height-14 spine, 4 on the height-3 perfect tree, and at height 4 no search can visit more than h + 1 = 5 nodes — the worst case more than halved against the spine, with no care spent at all.',
-              'Hence the ledger reads 14 / 3 / 4 against 11 / 4 / at most 5 — and only the AVL row is a promise about the sixteenth booking, which no arrival order can break: the median-first row was a gift, and the spine row a warning.',
+              'Take (a): sorted arrival grows the right spine. Every arriving key is the largest so far. Every verdict too small. Every graft at the tail. So the build lands at height n − 1 = 14. And Kiran’s 47187, the roster’s eleventh key, is found at the eleventh probe. Nothing fixes this height — the arrival order rules it.',
+              'So, (b): the median-first rebuild — 45264 first, then 42640 and 47828, then the middles of the quarters, then the last eight — lands on the height law’s floor: the perfect tree of height 3. The same search costs 4 probes. The builder’s care fixes it — spent once, on the whole sorted roster, before the first graft of the second phase.',
+              'Now, (c): the AVL build takes the bookings exactly as they arrive. It repairs every tipping node the moment it tips — three pointer writes a repair, no data moved. The engine’s own run delivers height 4. The structural law fixes it — at every graft, forever.',
+              'Check the search prices against the heights. 11 probes on the height-14 spine. 4 on the height-3 perfect tree. And at height 4, no search can visit more than h + 1 = 5 nodes. The worst case is more than halved against the spine, with no care spent at all.',
+              'Hence the ledger reads 14 / 3 / 4 against 11 / 4 / at most 5. Only the AVL row is a promise about the sixteenth booking — a promise no arrival order can break. The median-first row was a gift. The spine row was a warning.',
             ],
             answer:
               '(a) Height 14, Kiran at 11 probes — the arrival order rules. (b) Height 3, Kiran at 4 probes — the builder’s one-time care. (c) Height 4, Kiran at at most 5 hops — the law at every graft, O(1) a repair.',
           },
           {
-            q: 'R11 (5.5). Thread identification. On the median-first roster tree, say where the threads from 45905’s two null links aim, where 47187’s right thread aims, and what the leftmost node’s left thread does — then give the walk these threads make possible.',
+            q: 'R11 (5.5). Thread identification. On the median-first roster tree: say where the threads from 45905’s two null links aim. Say where 47187’s right thread aims. Say what the leftmost node’s left thread does. Then give the walk these threads make possible.',
             solution: [
               'Take the inorder law first — the walk prints the sorted roster: 41207 · 41538 · … · 42640 · … · 43952 · … · 45264 · … · 45905 · 46546 · 47187 · 47828 · … · 49110 · … — the sequence every thread must respect.',
-              'So, 45905: her right null link aims at her inorder successor, the next name in the sequence — 46546; her left null link aims at her predecessor — 45264, the root, whose right subtree she hangs in.',
-              'Now, Kiran’s 47187: he is a leaf — both links null — so his right thread aims at his successor 47828, and his left thread at his predecessor 46546, the parent he hangs from.',
-              'Check the leftmost node, 41207: he is the sequence’s first name, so no inorder predecessor exists — his left thread has nowhere to aim, and the walk that follows threads starts precisely there, at the roster’s smallest key.',
-              'Hence the walk the threads buy: start at the leftmost node, print it, and follow — child links down, threads across to successors — and the whole sorted roster prints with no stack and no recursion, every successor exactly one hop away.',
+              'So, 45905: her right null link aims at her inorder successor — the next name in the sequence, 46546. Her left null link aims at her predecessor — 45264, the root, whose right subtree she hangs in.',
+              'Now, Kiran’s 47187: he is a leaf — both links null. So his right thread aims at his successor 47828, and his left thread at his predecessor 46546, the parent he hangs from.',
+              'Check the leftmost node, 41207: he is the sequence’s first name, so no inorder predecessor exists. His left thread has nowhere to aim. And the walk that follows threads starts precisely there — at the roster’s smallest key.',
+              'Hence the walk the threads buy. Start at the leftmost node. Print it. Then follow — child links down, threads across to successors. The whole sorted roster prints with no stack and no recursion, every successor exactly one hop away.',
             ],
             answer:
               '45905: right thread → 46546, left thread → 45264. 47187: right thread → 47828 (left thread → 46546). 41207, the leftmost node: his left thread aims nowhere — no predecessor exists; the walk starts there. The threaded inorder walk needs no stack and no recursion.',
           },
           {
-            q: 'R12 (5.2 + chapter 6’s doorstep). The waitlist’s new address. The fifteen-name waitlist is stored as a complete binary tree in an array, cells 1 through 15. Give the parent of node 9, the children of node 7, the children of node 8, and the tree’s height — then price one serve-and-sift against 4.2’s scan.',
+            q: 'R12 (5.2 + chapter 6’s doorstep). The waitlist’s new address. The fifteen-name waitlist is stored as a complete binary tree in an array, cells 1 through 15. Give the parent of node 9. Give the children of node 7. Give the children of node 8. Give the tree’s height. Then price one serve-and-sift against 4.2’s scan.',
             solution: [
-              'Take the address laws: parent(i) = ⌊i/2⌋, left(i) = 2i, right(i) = 2i + 1 — the arithmetic lesson 5.2 pinned and chapter 6 re-hires as the heap’s entire navigation system.',
-              'So, node 9’s parent: ⌊9/2⌋ = 4 — and the arithmetic checks itself, since 9 = 2 · 4 + 1 names node 9 the right child of node 4.',
-              'Now, node 7’s children: 2 · 7 = 14 and 2 · 7 + 1 = 15, both present since n = 15 — node 7 owns the waitlist’s last two names.',
-              'Check node 8: its children would sit at 16 and 17, both beyond n = 15 — node 8 is a leaf of the bottom storey, identified by arithmetic alone, no drawing consulted; and the height is 3, the census 1 + 2 + 4 + 8 = 15 filling levels 0 through 3 exactly.',
-              'Hence the serve: read cell 1 — the most urgent name, no search at all — then move the last leaf to the root and sift down, at most one comparison per level against the height’s three edges: O(log n) against 4.2’s scan of all fifteen, the debt collected on an address the unit already owned.',
+              'Take the address laws: parent(i) = ⌊i/2⌋, left(i) = 2i, right(i) = 2i + 1. That is the arithmetic lesson 5.2 pinned, and chapter 6 re-hires it as the heap’s entire navigation system.',
+              'So, node 9’s parent: ⌊9/2⌋ = 4. And the arithmetic checks itself — 9 = 2 · 4 + 1 names node 9 the right child of node 4.',
+              'Now, node 7’s children: 2 · 7 = 14 and 2 · 7 + 1 = 15 — both present, since n = 15. Node 7 owns the waitlist’s last two names.',
+              'Check node 8: its children would sit at 16 and 17, both beyond n = 15. So node 8 is a leaf of the bottom storey, identified by arithmetic alone — no drawing consulted. And the height is 3, the census 1 + 2 + 4 + 8 = 15 filling levels 0 through 3 exactly.',
+              'Hence the serve: read cell 1 — the most urgent name, no search at all. Then move the last leaf to the root and sift down — at most one comparison per level, against the height’s three edges. That is O(log n), against 4.2’s scan of all fifteen: the debt collected, on an address the unit already owned.',
             ],
             answer:
               'Node 9 → parent ⌊9/2⌋ = 4. Node 7 → children 14 and 15. Node 8 → none (16 and 17 lie beyond n = 15). Height 3 — the perfect tree 1 + 2 + 4 + 8 = 15. The serve reads cell 1 and sifts at most 3 edges — O(log n) against the O(n) scan.',
           },
           {
-            q: 'R13 (5.6). The disk sibling of the height law. State the minimum height the 100-way archive needs for 1,000,000 bookings, prove it is the minimum, and extend: how many bookings would force a fourth level?',
+            q: 'R13 (5.6). The disk sibling of the height law. State the minimum height the 100-way archive needs for 1,000,000 bookings. Prove it is the minimum. Then extend: how many bookings would force a fourth level?',
             solution: [
-              'Take the capacity ladder again, this time as a law: a 100-way tree of height h covers at most 100 multiplied by itself h times bookings — 100 at height 1, 10,000 at height 2, 1,000,000 at height 3.',
-              'So, the demand: 1,000,000 bookings need height at least 3, because height 2 tops out at 100 × 100 = 10,000 — two orders short — and height 3 achieves the count exactly: the minimum is 3, the logarithm base 100 of a million.',
-              'Now, the fourth level: it is forced the moment the bookings exceed 1,000,000 — the million-and-first booking opens level 4, whose own ceiling is 100 × 100 × 100 × 100 = 100,000,000.',
-              'Check the parallel with the binary world: the sixteenth booking opened level 4 there (⌈log₂ 17⌉ − 1 = 4), and the million-and-first opens it here — the same threshold law, one base 2 and one base 100, because both are the height law’s turning of the level caps around.',
-              'Hence the disk sibling stated honestly: n bookings need height ⌈log₁₀₀ n⌉ in the 100-way family, exactly as they need ⌈log₂(n + 1)⌉ − 1 in the binary family — the same logarithm, a wider base, bought by widening the node to the block.',
+              'Take the capacity ladder again, this time as a law: a 100-way tree of height h covers at most 100 multiplied by itself h times bookings. That is 100 at height 1, 10,000 at height 2, 1,000,000 at height 3.',
+              'So, the demand: 1,000,000 bookings need height at least 3, because height 2 tops out at 100 × 100 = 10,000 — two orders short. And height 3 achieves the count exactly. The minimum is 3: the logarithm base 100 of a million.',
+              'Now, the fourth level: it is forced the moment the bookings exceed 1,000,000. The million-and-first booking opens level 4, whose own ceiling is 100 × 100 × 100 × 100 = 100,000,000.',
+              'Check the parallel with the binary world: the sixteenth booking opened level 4 there (⌈log₂ 17⌉ − 1 = 4), and the million-and-first opens it here. It is the same threshold law — one base 2, one base 100 — because both are the height law’s turning of the level caps around.',
+              'Hence the disk sibling, stated honestly: n bookings need height ⌈log₁₀₀ n⌉ in the 100-way family, exactly as they need ⌈log₂(n + 1)⌉ − 1 in the binary family. The same logarithm, a wider base — bought by widening the node to the block. Same law, wider base, bigger world.',
             ],
             answer:
               'Minimum height 3: 100² = 10,000 < 1,000,000 = 100³, achieved exactly. The fourth level opens at the million-and-first booking — 1,000,001 — with a ceiling of 100⁴ = 100,000,000; the binary parallel opens level 4 at its own sixteenth node.',
@@ -7094,12 +7094,12 @@ const lesson5R: Lesson = {
           'The cost table: every structure priced so far',
   ],
   objectives: [
-          'Re-run the zone tree’s three traversals',
-          'Re-run the height laws: the perfect 15 and the 8 stations at 3',
-          'Re-run the two BST builds: Kiran at 11 hops against 4',
-          'Re-run the RR rotation and the null census 16 = 15 + 1',
-          'Re-run the 3-probe archive and the t-census',
-          'Name the ch.6 doorstep: heaps — the waitlist’s O(n) scan improved to O(log n)',
+          'You can re-run the zone tree’s three traversals',
+          'You can re-run the height laws: the perfect 15 and the 8 stations at 3',
+          'You can re-run the two BST builds: Kiran at 11 hops against 4',
+          'You can re-run the RR rotation and the null census 16 = 15 + 1',
+          'You can re-run the 3-probe archive and the t-census',
+          'You can name the ch.6 doorstep: heaps — the waitlist’s O(n) scan improved to O(log n)',
   ],
   prerequisites: ['ds-tree-idea-traversal-census', 'ds-binary-trees-properties', 'ds-bst-search-as-structure', 'ds-avl-balance-problem', 'ds-threaded-binary-tree', 'ds-external-balance-b-trees'],
   sources: ['cs-ds-clrs3e', 'cs-ds-gate-s4'],
@@ -7114,7 +7114,7 @@ export const chapter5: Chapter = {
   number: 5,
   slug: 'trees',
   title: 'Trees',
-  summary: 'The tree idea and its vocabulary (root, height, depth, the traversal census pre/in/post/level), binary trees and their properties (the threaded variant named — threads replacing null pointers for predecessor/successor walks), the binary search tree — search organised as structure with the deletion craft, the balance problem that AVL answers (red-black hands off to Algorithms), and the external balance the disk demands — B, B+ and B* trees (Database Management Systems grows them onto disk).',
+  summary: 'Trees branch. One root, many children, no loops. The chapter learns their words: root, height, depth, and the four walks — preorder, inorder, postorder, level order. Then binary trees: two children each, counted level by level. The BST turns search into a shape. AVL keeps that shape standing straight with rotations. Threads replace empty links so walks need no stack. And when the disk reads whole blocks, the tree fans out into B, B+ and B* trees.',
   status: 'complete',
   lessons: [
   lesson51,

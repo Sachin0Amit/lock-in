@@ -148,32 +148,32 @@ export const blocks53a: Block[] = [
 
   {
     kind: 'para',
-    text: 'Lesson 5.2 closed on a warning. The binary tree, we proved there, is a shape with a floor and no ceiling: fifteen nodes can stand as the perfect tree of height 3 — one root, two children, four grandchildren, eight leaves — or as a chain of height 14, every node clinging to a single child, and both are perfectly legal binary trees. The census gave us the bounds; it could not say why anyone would build such a thing. This lesson supplies the reason. A binary tree becomes a searching machine the moment one law is poured into it, and the law is an old acquaintance: it is chapter 1’s binary search, which walked a sorted manifest probe by probe and verdict by verdict, standing upright as a structure. Lesson 5.2 asked what a binary tree is; this lesson asks what it is for.',
+    text: 'Lesson 5.2 ended with a warning. We proved it together: a binary tree has a floor and no ceiling. Fifteen nodes can stand as the perfect tree of height 3 — one root, two children, four grandchildren, eight leaves. Or they can stand as a chain of height 14, every node clinging to a single child. Both are perfectly legal binary trees. The census gave us the bounds. It could not say why anyone would build such a thing. This lesson supplies the reason. Pour one law into a binary tree, and it becomes a searching machine. The law is an old acquaintance. It is chapter 1’s binary search — the walk that read a sorted manifest probe by probe and verdict by verdict — standing upright as a structure. Lesson 5.2 asked what a binary tree is. This lesson asks what it is for. Stay close: the answer is one small law.',
   },
 
   {
     kind: 'para',
-    text: 'The railway world gives the machine its cargo. The Amba Valley Railway’s reservation desk holds a roster of fifteen bookings, each carried by its PNR — the Passenger Name Record, the unique number the booking system stamps on every reservation it opens. Among the fifteen this lesson will walk with: Abhay 41207, Kiran 47187, Harsh 45264 and Indrayani 45905, with 41538, 42640, 43952, 46546, 47828 and 49110 joining them as the walks need them, and the roster’s remaining five numbers standing in their sorted places whenever the whole fifteen must be read. The desk’s verbs are three: find a booking, add a booking, cancel a booking. Chapter 2 knew this roster as a sorted array — four probes to any PNR, but every arrival rippling the coach behind it. Chapter 3 knew it as a linked list — a two-write insert anywhere, but a search that walks node after node. The desk wants both gifts at once, and the binary search tree is the attempt to buy them: search priced like the sorted array, insert priced like the list.',
+    text: 'The railway world gives the machine its cargo. The Amba Valley Railway’s reservation desk holds a roster of fifteen bookings. Each booking is carried by its PNR — the Passenger Name Record, the unique number the booking system stamps on every reservation it opens. Among the fifteen this lesson will walk with: Abhay 41207, Kiran 47187, Harsh 45264 and Indrayani 45905. Joining them as the walks need them: 41538, 42640, 43952, 46546, 47828 and 49110. The roster’s remaining five numbers stand in their sorted places whenever the whole fifteen must be read. The desk’s verbs are three: find a booking, add a booking, cancel a booking. Chapter 2 knew this roster as a sorted array — four probes to any PNR, but every arrival rippling the coach behind it. Chapter 3 knew it as a linked list — a two-write insert anywhere, but a search that walks node after node. The desk wants both gifts at once. Can one shape really hold both? The binary search tree is the attempt to buy them: search priced like the sorted array, insert priced like the list. And whether the price stays honest — that question is this lesson’s whole story.',
   },
 
   {
     kind: 'para',
-    text: 'Define the structure precisely, because the definition is one sentence and the whole lesson grows out of it. A **binary search tree** is a binary tree obeying the **order law**: at every node, every key in the node’s left subtree is smaller than the node’s key, and every key in the node’s right subtree is larger — and the same law holds recursively inside both subtrees. The emphasis falls on the word subtree. The law does not merely compare a node with its two children; it compares the node with everything below it on each side. That single sentence is the entire structure — no arrays, no offsets, no address arithmetic — and it is the second time in this book that a structure’s power has been a rule rather than a layout: the stack bought its speed by promising to touch one end only, and the BST buys its speed by promising to keep one order everywhere.',
+    text: 'Let us define the structure precisely. The definition is one sentence, and the whole lesson grows out of it. A **binary search tree** is a binary tree obeying the **order law**. The law says: at every node, every key in the node’s left subtree is smaller than the node’s key, and every key in the node’s right subtree is larger — and the same law holds recursively inside both subtrees. Put the weight on the word subtree. The law does not merely compare a node with its two children. It compares the node with everything below it, on each side. That single sentence is the entire structure — no arrays, no offsets, no address arithmetic. And it is the second time in this book that a structure’s power has been a rule rather than a layout. The stack bought its speed by promising to touch one end only. The BST buys its speed by promising to keep one order everywhere.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'binary search tree (BST)', def: 'A binary tree in which, at every node, every key in the left subtree is smaller than the node’s key and every key in the right subtree is larger — the law holding recursively at every level below.' },
-      { term: 'the order law', def: 'left < node < right, understood over whole subtrees and applied recursively — the one rule that turns a binary tree into a searching machine.' },
-      { term: 'PNR', def: 'Passenger Name Record — the unique number the booking system stamps on every reservation; the roster’s fifteen PNRs are this lesson’s keys.' },
+      { term: 'binary search tree (BST)', def: 'A binary tree where, at every node, every key in the left subtree is smaller than the node’s key and every key in the right subtree is larger — the law holding recursively at every level below.' },
+      { term: 'the order law', def: 'left < node < right, understood over whole subtrees and applied recursively — the one rule that turns a plain binary tree into a searching machine.' },
+      { term: 'PNR', def: 'Passenger Name Record — the unique number the booking system stamps on every reservation it opens; the roster’s fifteen PNRs are this lesson’s keys.' },
       { term: 'probe (hop)', def: 'One comparison on a search walk: the sought key measured against one node’s key, beginning at the root.' },
-      { term: 'verdict', def: 'The probe’s three-part answer: too small (the sought key is larger — step right), too large (smaller — step left), or found.' },
+      { term: 'verdict', def: 'The probe’s three-part answer: too small (the sought key is larger — step right), too large (the sought key is smaller — step left), or found.' },
       { term: 'right spine', def: 'The degenerate shape a sorted build produces: a chain in which every node is its parent’s right child — the linked list wearing a tree’s clothes.' },
       { term: 'degenerate tree', def: 'A BST of height n − 1 on n keys — lawful at every node, but priced like a list: every search walks it end to end.' },
       { term: 'graft', def: 'The insert’s single write: a fresh node attached at the null link where its own search walk ended.' },
       { term: 'inorder successor', def: 'The node that follows a given node in the inorder walk — in a BST, the right subtree’s leftmost node; the stand-in a two-child delete promotes.' },
-      { term: 'null link (NIL)', def: 'A child pointer that points at nothing — where every failed search ends, and therefore where every insert grafts.' },
+      { term: 'null link (NIL)', def: 'A child pointer that points at nothing — where every failed search ends, and therefore exactly where every insert grafts.' },
     ],
   },
 
@@ -181,42 +181,42 @@ export const blocks53a: Block[] = [
     kind: 'callout',
     tone: 'definition',
     title: 'The BST contract — order as shape',
-    text: 'At every node: the whole left subtree below the key, the whole right subtree above it, the same law inside both, all the way down. That is all the contract says. It says not one word about height, balance or shape — and this silence is the lesson’s whole plot. The same fifteen keys can keep the law as a perfect tree of height 3 or as a spine of height 14, and every verb the desk performs will pay the difference. The stack disciplined its operations to one address; the BST disciplines its data to one order. Both structures teach the same lesson from opposite ends: choose the promise carefully, because the machinery will keep exactly that promise and nothing more.',
+    text: 'A binary tree is said to be a binary search tree if, at every node, the whole left subtree falls below the node’s key, the whole right subtree rises above it, and the same law holds inside both, all the way down. That is all the contract says. In five-year-old words: everything smaller sits on the left, everything bigger sits on the right, and the same rule is kept in every little tree below. Now notice what the contract does not say. It says not one word about height, balance or shape — and this silence is the lesson’s whole plot. The same fifteen keys can keep the law as a perfect tree of height 3 or as a spine of height 14, and every verb the desk performs will pay the difference. The stack disciplined its operations to one address; the BST disciplines its data to one order. Both structures teach the same lesson from opposite ends: choose the promise carefully, because the machinery will keep exactly that promise and nothing more.',
   },
 
   {
     kind: 'para',
-    text: 'Because the law is recursive, it must be checked along whole ancestor chains, not single edges. In the balanced tree this lesson builds, Indrayani’s 45905 is 46546’s left child, and the law binds her from three directions at once: 45905 < 46546, because she is his left child; 45905 > 45264, because she stands in the root’s right subtree; and 45905 < 47828, because she hangs below 47828’s left link. The local edge test alone is too weak, and it is worth seeing the failure plainly: hang Abhay’s 41207 as the left child of 46546 and every parent-child comparison on that new edge passes — 41207 < 46546 — yet the placement is an outlaw, because 41207 would now stand in the root’s right subtree while being smaller than the root’s 45264. The ancestor chain catches what the single edge forgives; that is what the word recursively buys, and why a BST’s law is a treaty over the whole tree rather than a habit of its edges.',
+    text: 'Because the law is recursive, it must be checked along whole ancestor chains, not single edges. In the balanced tree this lesson builds, Indrayani’s 45905 is 46546’s left child. The law binds her from three directions at once. 45905 < 46546, because she is his left child. 45905 > 45264, because she stands in the root’s right subtree. And 45905 < 47828, because she hangs below 47828’s left link. Can a small edge test do this job alone? No — and it is worth seeing the failure plainly. Hang Abhay’s 41207 as the left child of 46546. Every parent-child comparison on that new edge passes: 41207 < 46546. Yet the placement is an outlaw. Why? 41207 would now stand in the root’s right subtree while being smaller than the root’s 45264. The ancestor chain catches what the single edge forgives. That is what the word recursively buys — and why a BST’s law is a treaty over the whole tree rather than a habit of its edges.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 1. Read the law at three nodes',
     steps: [
-      'Take the root, Harsh’s 45264: the seven roster PNRs of the left subtree — Abhay’s 41207 among them — must all be smaller than 45264, and the seven of the right — Indrayani’s 45905 and Kiran’s 47187 among them — must all be larger. The root sits exactly at the roster’s middle: the eighth of the fifteen, the median.',
-      'So, check the node 42640, the root’s left child: its left side holds 41538 and everything below — all below 42640; its right side holds 43952 and everything below — all above 42640; and both sides must also stay below the root’s 45264, which the ancestor law demands of everything on the root’s left.',
-      'Now, check the node 46546, deep in the root’s right subtree: its left child is 45905 and its right child 47187, so 45905 < 46546 < 47187 — and the chain above adds two more bindings, 46546 > 45264 and 46546 < 47828.',
-      'Check the corner the chain forbids: 45905 must exceed the root 45264 (she is in the right subtree), stay below 46546 (she is a left child), and stay below 47828 (she hangs under its left link) — three comparisons on one small key, all true at once.',
-      'Hence the law is global: a BST is not a tree of local agreements but one tree-wide treaty — every key simultaneously above every key on its left chain and below every key on its right chain, all the way to the root.',
+      'Take the root, Harsh’s 45264. The left subtree holds the seven roster PNRs — Abhay’s 41207 among them — and every one must be smaller than 45264. The right side holds seven too — Indrayani’s 45905 and Kiran’s 47187 among them — and every one must be larger. So the root sits exactly at the roster’s middle: the eighth of the fifteen, the median.',
+      'So, check the node 42640, the root’s left child. Its left side holds 41538 and everything below — all below 42640. Its right side holds 43952 and everything below — all above 42640. And both sides must also stay below the root’s 45264 — the ancestor law demands that of everything on the root’s left.',
+      'Now, check the node 46546, deep in the root’s right subtree. Its left child is 45905 and its right child 47187, so 45905 < 46546 < 47187. The chain above adds two more bindings: 46546 > 45264 and 46546 < 47828.',
+      'Check the corner the chain forbids. 45905 must exceed the root 45264, because she is in the right subtree. She must stay below 46546, because she is a left child. And she must stay below 47828, because she hangs under its left link. Three comparisons on one small key, all true at once.',
+      'Hence the law is global: a BST is not a tree of local agreements but one tree-wide treaty — every key above every key on its left chain and below every key on its right chain, all the way to the root.',
     ],
     answer: 'The law holds at every node checked — 45264 the median root, 42640 with 41538 below and 43952 above, 46546 with 45905 and 47187 bracketing him — as one tree-wide order, not a set of edge agreements.',
   },
 
   {
     kind: 'para',
-    text: 'What does the desk get for its treaty? A search that throws away half the world at every step. To find Kiran’s 47187, stand at the root and compare: 47187 is larger than 45264 — too small, says the verdict — and with one comparison the entire left subtree, seven bookings, is out of the question; not deferred, discarded. Step right and repeat: at 47828 the verdict is too large, and that subtree goes; at 46546, too small again, and the left branch with it. Each probe on a balanced tree cuts the remaining candidates the way chapter 1’s binary search cut the sorted manifest: fifteen, then seven, then three, then one — and the one that remains is Kiran’s booking, found at the fourth probe. The verdict is the machine: the structure remembers, in its very shape, which half of the world every comparison has already ruled out, so the walk never has to look back.',
+    text: 'What does the desk get for its treaty? A search that throws away half the world at every step. Watch. To find Kiran’s 47187, stand at the root and compare. 47187 is larger than 45264 — too small, says the verdict — and with one comparison the entire left subtree, seven bookings, is out of the question. Not deferred. Discarded. Step right and repeat. At 47828 the verdict is too large, and that subtree goes. At 46546 it is too small again, and the left branch goes with it. Each probe on a balanced tree cuts the remaining candidates the way chapter 1’s binary search cut the sorted manifest: fifteen, then seven, then three, then one. The one that remains is Kiran’s booking, found at the fourth probe. Four probes, and seven bookings were never even glanced at. That is the whole trick. The verdict is the machine. The structure remembers, in its very shape, which half of the world every comparison has already ruled out — so the walk never has to look back.',
   },
 
   {
     kind: 'para',
-    text: 'Now the honesty that gives this lesson its plot: the order law promises order, and nothing else. It promises no height, no balance, no shape. The same fifteen PNRs can keep the treaty as the perfect tree of height 3 or as a chain of height 14, and every node in both shapes can be fully lawful — a fact lesson 5.2’s census already prepared us for, since the height of a binary tree with n nodes ranges from the logarithm’s floor to n − 1. What decides between the shapes is not the law but the arrival order of the inserts: the one thing the desk does not control. This lesson builds the same roster twice, with the same insert discipline, and watches the two builds part. In the first, the fifteen arrive sorted — which is exactly how a printed manifest reads. In the second, they arrive median-first — 45264 before 42640 before 47828, and so on — which is how a careful builder would seed the tree. The discipline is innocent in both builds; only the input differs; the price differs by eleven probes.',
+    text: 'Now for the honesty that gives this lesson its plot. The order law promises order, and nothing else. It promises no height. It promises no balance. It promises no shape. The same fifteen PNRs can keep the treaty as the perfect tree of height 3 or as a chain of height 14 — and every node in both shapes can be fully lawful. Lesson 5.2’s census already prepared us for this: the height of a binary tree with n nodes ranges from the logarithm’s floor to n − 1. So what decides between the shapes? Not the law. The arrival order of the inserts — the one thing the desk does not control. This lesson builds the same roster twice, with the same insert discipline, and watches the two builds part. In the first build the fifteen arrive sorted — exactly how a printed manifest reads. In the second they arrive median-first — 45264 before 42640 before 47828, and so on — which is how a careful builder would seed the tree. The discipline is innocent in both builds. Only the input differs. The price differs by eleven probes. Eleven probes: that gap is the lesson’s whole drama.',
   },
 
   { kind: 'heading', text: 'The degenerate witness — the naive build’s honest failure' },
 
   {
     kind: 'para',
-    text: 'Begin with the build nobody plans and everybody meets. The desk’s manifest prints the roster sorted — of course it does; sorted is how rosters print — and a clerk with a newly emptied tree enters the bookings in manifest order. The first PNR, Abhay’s 41207, meets an empty tree and becomes the root: an insert into nothing, zero probes. The second, 41538, is larger; it walks one probe at the root, hears the verdict too small, steps to the root’s right link, finds it null, and grafts there — 41207’s right child. The roster’s third number is larger still; it walks past the root, past 41538, and grafts at the chain’s tail. Every arriving key is the largest key the tree has ever seen, and a largest-so-far key never once steps left. The tree is not being careless; it is being perfectly obedient to a hostile caller.',
+    text: 'Begin with the build nobody plans and everybody meets. The desk’s manifest prints the roster sorted. Of course it does — sorted is how rosters print. A clerk with a newly emptied tree enters the bookings in manifest order. The first PNR, Abhay’s 41207, meets an empty tree and becomes the root. An insert into nothing: zero probes. The second, 41538, is larger. It walks one probe at the root, hears the verdict too small, steps to the root’s right link, finds it null, and grafts there — 41207’s right child. The roster’s third number is larger still. It walks past the root, past 41538, and grafts at the chain’s tail. Do you see the pattern forming? Every arriving key is the largest key the tree has ever seen. And a largest-so-far key never once steps left. The tree is not being careless. It is being perfectly obedient to a hostile caller. Nobody broke any rule. The rules themselves were not enough.',
   },
 
   {
@@ -240,21 +240,21 @@ export const blocks53a: Block[] = [
     steps: [
       {
         label: 'The base',
-        explanation: 'The first key, 41207, meets an empty tree and becomes the root — one node, two null links, height 0.',
+        explanation: 'The first key, 41207, meets an empty tree and becomes the root. One node, two null links, height 0.',
       },
       {
         label: 'The inductive step',
         formula: 'k_{\\text{new}} > k_{\\text{old}} \\text{ for every stored } k_{\\text{old}}',
-        explanation: 'Each arriving key exceeds every key already stored — that is what sorted arrival means. So every probe’s verdict is too small, every step goes right, and the walk cannot stop until it reaches the current tail’s null right link. The graft extends the tail by one right child.',
+        explanation: 'Each arriving key exceeds every key already stored — that is what sorted arrival means. So every probe’s verdict is too small, and every step goes right. The walk cannot stop until it reaches the current tail’s null right link. The graft extends the tail by one right child.',
       },
       {
         label: 'The shape',
-        explanation: 'After all fifteen inserts, every node except the last has exactly one child, and that child is a right child: the right spine. No node anywhere in the tree has a left child, so every left link in the tree is null.',
+        explanation: 'After all fifteen inserts, every node except the last has exactly one child, and that child is a right child: the right spine. No node anywhere in the tree has a left child. So every left link in the tree is null.',
       },
       {
         label: 'The census',
         formula: 'h = n - 1 = 15 - 1 = 14',
-        explanation: 'A chain of n nodes has height n − 1 — lesson 5.2’s skew witness, arrived at by honest means: for the roster’s fifteen keys, height 14.',
+        explanation: 'A chain of n nodes has height n − 1. That is lesson 5.2’s skew witness, arrived at by honest means. For the roster’s fifteen keys: height 14.',
       },
     ],
     result: 'Sorted arrival builds the right spine: fifteen nodes, every node one right child, height 14 — the binary tree’s worst case, wearing chapter 3’s linked list.',
@@ -262,18 +262,18 @@ export const blocks53a: Block[] = [
 
   {
     kind: 'para',
-    text: 'The census is merciless. The spine is a legal BST — the order law holds at every node, and its inorder walk returns the sorted roster, as the next section proves — and it is useless as a search structure, because its height is 14 and every verb this lesson prices pays the height. Searching Kiran’s 47187 down the spine costs eleven probes: the walk visits the roster in rank order — 41207, 41538, the third number, 42640, and so on — hearing too small at every node and turning right at every answer. Nothing is ever discarded, because the spine offers the same single subtree at every node: a null left side. The roster’s own last number would cost all fifteen probes, and the fourteenth would cost fourteen. The search that should halve merely scans, and the BST has degenerated into chapter 3’s linked list with one extra null pointer stored at every node.',
+    text: 'The census is merciless. The spine is a legal BST — the order law holds at every node, and its inorder walk returns the sorted roster, as the next section proves. And it is useless as a search structure. Why? Its height is 14, and every verb this lesson prices pays the height. Searching Kiran’s 47187 down the spine costs eleven probes. The walk visits the roster in rank order — 41207, 41538, the third number, 42640, and so on — hearing too small at every node and turning right at every answer. Nothing is ever discarded. The spine offers the same single subtree at every node: a null left side. The roster’s own last number would cost all fifteen probes. The fourteenth would cost fourteen. The search that should halve merely scans, and the BST has degenerated into chapter 3’s linked list with one extra null pointer stored at every node.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 2. Kiran’s walk down the spine',
     steps: [
-      'Take the spine as built: the root 41207 — the roster’s smallest PNR — and below it the right chain, one node per rank, the leaf at rank 15 standing fourteen levels down.',
-      'So, the search for Kiran 47187 begins at the root: probe 1 at 41207 — 47187 is larger — the verdict too small, go right.',
-      'Now, the walk reads the roster aloud: probe 2 at 41538, too small, right; probe 3 at the roster’s third number, too small, right; probe 4 at 42640, right; probe 5 at the roster’s fifth number, right; probe 6 at 43952, right; probe 7 at the roster’s seventh number, right; probe 8 at 45264 — Harsh’s key, still too small — right; probe 9 at 45905 — Indrayani’s key, too small — right; probe 10 at 46546, right.',
-      'Check the eleventh node: 47187 — Kiran’s own PNR. The comparison answers equal: found, at probe 11.',
-      'Hence the spine’s price: the search visited every roster PNR from the smallest up to Kiran’s — the first eleven keys in order — a linear scan of the manifest standing upright as a tree. The verdict never once said too large; there was never a left turn available to take.',
+      'Take the spine as built. The root is 41207, the roster’s smallest PNR. Below it runs the right chain, one node per rank, with the leaf at rank 15 standing fourteen levels down.',
+      'So, the search for Kiran 47187 begins at the root. Probe 1 at 41207: 47187 is larger, the verdict too small, go right.',
+      'Now, the walk reads the roster aloud. Probe 2 at 41538: too small, right. Probe 3 at the roster’s third number: too small, right. Probe 4 at 42640: right. Probe 5 at the roster’s fifth number: right. Probe 6 at 43952: right. Probe 7 at the roster’s seventh number: right. Probe 8 at 45264 — Harsh’s key, still too small — right. Probe 9 at 45905 — Indrayani’s key, too small — right. Probe 10 at 46546: right.',
+      'Check the eleventh node: 47187 — Kiran’s own PNR. The comparison answers equal. Found, at probe 11.',
+      'Hence the spine’s price. The search visited every roster PNR from the smallest up to Kiran’s — the first eleven keys in order. It was a linear scan of the manifest standing upright as a tree. The verdict never once said too large; there was never a left turn available to take.',
     ],
     answer: 'Found at the eleventh probe, after walking the roster’s first eleven keys in order — the linear scan of chapter 3 disguised as a tree search.',
   },
@@ -282,17 +282,17 @@ export const blocks53a: Block[] = [
     kind: 'callout',
     tone: 'warn',
     title: 'The naive build’s honest failure',
-    text: 'Sorted input does not break the BST — it embarrasses it. The insert discipline is faithful at every step; the tree that results is lawful at every node; and the structure is a linked list all the same, height n − 1, searches O(n), every walk reading the roster in order. This is the honest reading the examination register expects: the BST’s worst case is the sorted arrival, its shape the right spine, its search a linear scan. The cure is not a better insert walk — the walk is already minimal — but a tree that repairs its own balance, and that is lesson 5.4’s AVL discipline, which keeps this very roster at height 4 even when all fifteen arrive sorted.',
+    text: 'Sorted input does not break the BST — it embarrasses it. The insert discipline is faithful at every step. The tree that results is lawful at every node. And the structure is a linked list all the same: height n − 1, searches O(n), every walk reading the roster in order. This is the honest reading the examination register expects. The BST’s worst case is the sorted arrival. Its shape is the right spine. Its search is a linear scan. Say it plainly: the tree is fine, and the shape is the problem. What is the cure? Not a better insert walk — the walk is already minimal. The cure is a tree that repairs its own balance, and that is lesson 5.4’s AVL discipline, which keeps this very roster at height 4 even when all fifteen arrive sorted.',
   },
 
   {
     kind: 'para',
-    text: 'It is worth one slow paragraph on what the spine actually is, because the identification is exact and the register expects it. A node in the spine holds a key, a left link and a right link; at every node the left link is null and the right link continues the chain. Chapter 3’s singly linked rake held a record and one useful link; the spine holds a record, one useful link, and one dead null on the other side. The search down the spine is the list’s search; the graft at the spine’s tail is the list’s tail insert; the costs are the list’s costs. The lesson of the degenerate witness is that a BST is a linked list plus a promise — and the promise, the order law, is exactly the part the sorted arrival never exercises. Order the input, and no verdict ever gets to discard anything, because there is only ever one side to discard from.',
+    text: 'It is worth one slow paragraph on what the spine actually is, because the identification is exact and the register expects it. A node in the spine holds a key, a left link and a right link. At every node the left link is null and the right link continues the chain. Chapter 3’s singly linked rake held a record and one useful link. The spine holds a record, one useful link, and one dead null on the other side. That is the whole difference. The search down the spine is the list’s search. The graft at the spine’s tail is the list’s tail insert. The costs are the list’s costs. The lesson of the degenerate witness: a BST is a linked list plus a promise — and the promise, the order law, is exactly the part the sorted arrival never exercises. Order the input, and no verdict ever gets to discard anything. Why? Because there is only ever one side to discard from.',
   },
 
   {
     kind: 'para',
-    text: 'The build that puts the promise to work is the same discipline with a different arrival order. Insert the roster’s middle first — 45264, the eighth of the fifteen — then the middle of each half — 42640, then 47828 — then the middles of the quarters: 41538, 43952, 46546, 49110 — and onward through the remaining eight. The next section walks that build probe by probe and shows why it lands at the minimum height the key count permits; the figure below draws the two witnesses side by side so the failure and the cure can be taken in at one look — the same fifteen keys, the same insert discipline, two shapes fourteen and three levels tall, one search priced at eleven probes and at four.',
+    text: 'The build that puts the promise to work is the same discipline with a different arrival order. Insert the roster’s middle first — 45264, the eighth of the fifteen. Then the middle of each half — 42640, then 47828. Then the middles of the quarters: 41538, 43952, 46546, 49110. And onward through the remaining eight. The next section walks that build probe by probe and shows why it lands at the minimum height the key count permits. The figure below draws the two witnesses side by side, so the failure and the cure can be taken in at one look: the same fifteen keys, the same insert discipline, two shapes fourteen and three levels tall, one search priced at eleven probes and at four.',
   },
 
   {
@@ -303,7 +303,7 @@ export const blocks53a: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the two panels against each other, because they hold the same keys and obey the same law. Both trees contain exactly the roster’s fifteen PNRs — the labels are the same numbers in both drawings — and both pass the order law at every node; the difference is entirely in the height: fourteen levels against three. The right panel’s census is the one lesson 5.2 proved inevitable: fifteen nodes cannot fit in the first three levels, whose seven seats fall short at 1 + 2 + 4 = 7 < 14, so a third level is forced, and a tree that fills levels 0 through 3 exactly — 1 + 2 + 4 + 8 = 15 — is the perfect tree, the minimum height the key count permits. The median-first build is not luck; it is arithmetic, and the next section shows the arithmetic at work insert by insert, then walks the searches that make the whole enterprise worth building.',
+    text: 'Read the two panels against each other. They hold the same keys and obey the same law. Both trees contain exactly the roster’s fifteen PNRs — the labels are the same numbers in both drawings — and both pass the order law at every node. The difference is entirely in the height: fourteen levels against three. The right panel’s census is the one lesson 5.2 proved inevitable. Fifteen nodes cannot fit in the first three levels, whose seven seats fall short at 1 + 2 + 4 = 7 < 14, so a third level is forced. A tree that fills levels 0 through 3 exactly — 1 + 2 + 4 + 8 = 15 — is the perfect tree, the minimum height the key count permits. The median-first build is not luck. It is arithmetic. The next section shows the arithmetic at work insert by insert, then walks the searches that make the whole enterprise worth building.',
   },
 ]
 
@@ -411,7 +411,7 @@ export const blocks53b: Block[] = [
 
   {
     kind: 'para',
-    text: 'The median-first discipline is one sentence: whenever you control the order, insert the middle of what remains. The desk can do this with a printed manifest because the manifest is already sorted — the middle line is directly readable, and so is the middle of every half after that. Watch the first three inserts buy the tree’s whole upper frame. The roster’s middle, 45264, roots the tree. The left half’s middle, 42640, walks one probe — too small at the root, go left — and grafts as the root’s left child. The right half’s middle, 47828, walks one probe the other way — too small at the root, go right — and grafts as the root’s right child. Three inserts, three probes in total, and both level-1 slots are already filled by the middles of their sides.',
+    text: 'The median-first discipline is one sentence: whenever you control the order, insert the middle of what remains. The desk can do this with a printed manifest, because the manifest is already sorted. The middle line is directly readable — and so is the middle of every half after that. Now watch the first three inserts buy the tree’s whole upper frame. The roster’s middle, 45264, roots the tree. The left half’s middle, 42640, walks one probe — too small at the root, go left — and grafts as the root’s left child. The right half’s middle, 47828, walks one probe the other way — too small at the root, go right — and grafts as the root’s right child. Three inserts, three probes in total — and both level-1 slots are already filled by the middles of their sides. The frame fills before the crowd arrives. Neat, is it not?',
   },
 
   {
@@ -431,23 +431,23 @@ export const blocks53b: Block[] = [
 
   {
     kind: 'para',
-    text: 'After those seven inserts the tree is the perfect seven: one root, two children, four grandchildren, every level full, height 2. The remaining eight roster numbers — Abhay’s 41207, Indrayani’s 45905, Kiran’s 47187 and the five unpinned — each walk exactly three probes and graft into one of the eight open third-level slots: 41207 becomes 41538’s left child, 45905 becomes 46546’s left child, 47187 becomes 46546’s right child, and the five unpinned fill the rest. The finished census: levels holding 1, 2, 4 and 8 nodes — 1 + 2 + 4 + 8 = 15 — height 3, every leaf standing on the same level. The build ends exactly at the floor the key count permits, and the reason is visible in the trace: each insert lands in the middle of an open gap, so no gap ever grows lopsided.',
+    text: 'After those seven inserts the tree is the perfect seven: one root, two children, four grandchildren, every level full, height 2. The remaining eight roster numbers — Abhay’s 41207, Indrayani’s 45905, Kiran’s 47187 and the five unpinned — each walk exactly three probes. Each grafts into one of the eight open third-level slots. 41207 becomes 41538’s left child. 45905 becomes 46546’s left child. 47187 becomes 46546’s right child. The five unpinned fill the rest. And the finished census: levels holding 1, 2, 4 and 8 nodes — 1 + 2 + 4 + 8 = 15 — height 3, every leaf standing on the same level. The build ends exactly at the floor the key count permits. The reason is visible in the trace: each insert lands in the middle of an open gap, so no gap ever grows lopsided. Half by half, quarter by quarter — the tree fills the way water finds its level.',
   },
 
   {
     kind: 'para',
-    text: 'The level census from lesson 5.2 explains why median-first is the right order, and it is worth reading as a price list. Level i of a binary tree holds at most 2ⁱ nodes — 1, 2, 4, 8 — and fifteen keys need the first four levels exactly. The median-first order fills those levels in the order the tree offers them: the first insert takes level 0, the next two fill level 1, the next four fill level 2, the last eight fill level 3. Each insert’s walk ends at the topmost open slot on its side, so each insert walks exactly the level it lands on — zero probes for the root, one apiece for level 1, two apiece for level 2, three apiece for level 3. The whole build costs 0 + 2·1 + 4·2 + 8·3 = 34 probes, against the sorted build’s 0 + 1 + 2 + … + 14 = 105 — the same fifteen keys, the same discipline, a third of the work and a third of the height.',
+    text: 'The level census from lesson 5.2 explains why median-first is the right order. Read it as a price list. Level i of a binary tree holds at most 2ⁱ nodes — 1, 2, 4, 8 — and fifteen keys need the first four levels exactly. The median-first order fills those levels in the order the tree offers them. The first insert takes level 0. The next two fill level 1. The next four fill level 2. The last eight fill level 3. Each insert’s walk ends at the topmost open slot on its side, so each insert walks exactly the level it lands on — zero probes for the root, one apiece for level 1, two apiece for level 2, three apiece for level 3. Now add it up. The whole build costs 0 + 2·1 + 4·2 + 8·3 = 34 probes, against the sorted build’s 0 + 1 + 2 + … + 14 = 105. Thirty-four against one hundred and five — read that pair twice, because the whole lesson lives between those two numbers. The same fifteen keys. The same discipline. A third of the work and a third of the height.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 3. The median-first build, level by level',
     steps: [
-      'Take the roster printed sorted — the very manifest the naive clerk used — and read its middle line: 45264, the eighth of the fifteen. Insert: the root, at zero probes.',
-      'So, the middles of the halves: 42640 grafts left of the root after one probe, and 47828 grafts right after one probe — the level-1 frame is filled with two single-probe inserts.',
-      'Now, the middles of the quarters: 41538 and 43952 walk two probes each under 42640, and 46546 and 49110 walk two probes each under 47828 — level 2 is filled with four two-probe inserts, and the tree stands as the perfect seven of height 2.',
-      'Check the last eight: each walks three probes into the third level — 41207 to 41538’s left, 45905 to 46546’s left, 47187 to 46546’s right, and the five unpinned roster numbers to the remaining slots — so no insert in the entire build ever walks more than three probes.',
-      'Hence the finished census: fifteen nodes, height 3, every leaf at level 3 — the perfect tree, the minimum height lesson 5.2’s counting proved fifteen keys must occupy.',
+      'Take the roster printed sorted — the very manifest the naive clerk used — and read its middle line: 45264, the eighth of the fifteen. Insert: it becomes the root, at zero probes.',
+      'So, the middles of the halves: 42640 grafts left of the root after one probe, and 47828 grafts right after one probe. The level-1 frame is filled with two single-probe inserts.',
+      'Now, the middles of the quarters: 41538 and 43952 walk two probes each under 42640, and 46546 and 49110 walk two probes each under 47828. Level 2 is filled with four two-probe inserts, and the tree stands as the perfect seven of height 2.',
+      'Check the last eight: each walks three probes into the third level — 41207 to 41538’s left, 45905 to 46546’s left, 47187 to 46546’s right, and the five unpinned roster numbers to the remaining slots. No insert in the entire build ever walks more than three probes.',
+      'Hence the finished census: fifteen nodes, height 3, every leaf at level 3. That is the perfect tree — the minimum height lesson 5.2’s counting proved fifteen keys must occupy.',
     ],
     answer: 'The median-first build ends at the perfect tree — levels of 1, 2, 4 and 8 nodes, fifteen in all, height 3 — with every insert costing at most three probes.',
   },
@@ -456,12 +456,12 @@ export const blocks53b: Block[] = [
     kind: 'formula',
     name: 'The minimum-height law',
     latex: 'h \\ge \\lceil \\log_2(n + 1) \\rceil - 1',
-    note: 'A binary tree with n nodes cannot be shallower than this. For the roster’s n = 15 the law reads ⌈log₂ 16⌉ − 1 = 4 − 1 = 3: the median-first build ends exactly at the floor, while the sorted build’s spine stands at 14 — eleven levels above the minimum the same fifteen keys permit.',
+    note: 'A binary tree with n nodes cannot be shallower than this — it is the floor. For the roster’s n = 15 the law reads ⌈log₂ 16⌉ − 1 = 4 − 1 = 3. The median-first build ends exactly at the floor. The sorted build’s spine stands at 14 — eleven levels above the minimum the same fifteen keys permit. Same keys, same law, very different trees.',
   },
 
   {
     kind: 'para',
-    text: 'THE SEARCH PATH. Kiran’s booking, PNR 47187, is in the desk’s tree — the question every walk answers is where, and at what price. The search begins at the root, and each probe both narrows the world and names the next node. The walk that follows is the whole point of the structure — chapter 1’s probe walk, upright — so it deserves to be traced verdict by verdict, in a table the register would accept as a complete answer, and then drawn on the tree itself.',
+    text: 'THE SEARCH PATH. Kiran’s booking, PNR 47187, is in the desk’s tree. The question every walk answers is: where, and at what price? The search begins at the root. Each probe does two things at once — it narrows the world, and it names the next node. The walk that follows is the whole point of the structure: chapter 1’s probe walk, upright. So it deserves to be traced verdict by verdict — first in a table the register would accept as a complete answer, then drawn on the tree itself. Can you guess the price before the table answers? Count the levels, and you have it.',
   },
 
   {
@@ -490,18 +490,18 @@ export const blocks53b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the figure’s two walks together, because they share their first three probes — right at the root, left at 47828, arrival at 46546 — and then part company exactly where the keys part: Kiran’s 47187 is larger than 46546 and turns right into his own slot; the absent 46000 is smaller and turns left toward Indrayani. Both walks cost four probes. That equality is not a coincidence, and it is worth staring at: the found walk and the failed walk pay the same price, because the search pays for the levels it descends, not for its success. A search is a question with a route, and the route’s length is governed by the tree’s height — which is why the height, and not the key count, is the number this whole lesson keeps pricing.',
+    text: 'Read the figure’s two walks together. They share their first three probes — right at the root, left at 47828, arrival at 46546 — and then part company exactly where the keys part. Kiran’s 47187 is larger than 46546, so it turns right into his own slot. The absent 46000 is smaller, so it turns left toward Indrayani. Both walks cost four probes. That equality is not a coincidence — it is worth staring at. The found walk and the failed walk pay the same price, because the search pays for the levels it descends, not for its success. A search is a question with a route. The route’s length is governed by the tree’s height. That is why the height — and not the key count — is the number this whole lesson keeps pricing. Hold that line: it is the lesson’s one-sentence summary.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 4. The absent walk — PNR 46000',
     steps: [
-      'Take the PNR 46000 — a booking the roster does not hold; the desk’s ledger calls it a cancelled booking, and the question is what the tree says when it is asked for a key it does not store.',
-      'So, the walk starts identically to Kiran’s: probe 1 at the root 45264 — 46000 > 45264, too small, go right; probe 2 at 47828 — 46000 < 47828, too large, go left; both walks arrive together at 46546.',
+      'Take the PNR 46000 — a booking the roster does not hold. The desk’s ledger calls it a cancelled booking. The question is: what does the tree say when it is asked for a key it does not store?',
+      'So, the walk starts identically to Kiran’s. Probe 1 at the root 45264: 46000 > 45264, too small, go right. Probe 2 at 47828: 46000 < 47828, too large, go left. Both walks arrive together at 46546.',
       'Now, the parting: 46000 < 46546 — too large, the verdict says — so this walk turns left to 45905, where Kiran’s turned right. Probe 4 at Indrayani’s 45905: 46000 > 45905 — too small, go right.',
-      'Check the right link of 45905: it is null — the walk has run out of tree. Four probes, and the verdict is not found.',
-      'Hence the gap verdict, chapter 1’s name for the same report: the tree does not merely say no, it says where — 46000 belongs between 45905 and 46546, in the one gap the walk landed in. The failed search has, for free, computed the exact insertion point.',
+      'Check the right link of 45905: it is null. The walk has run out of tree. Four probes, and the verdict is not found.',
+      'Hence the gap verdict — chapter 1’s name for the same report. The tree does not merely say no. It says where: 46000 belongs between 45905 and 46546, in the one gap the walk landed in. The failed search has, for free, computed the exact insertion point.',
     ],
     answer: 'Not found in four probes, the walk ending at 45905’s null right link — the gap between Indrayani’s 45905 and 46546, which is exactly where an insert of 46000 would graft.',
   },
@@ -522,28 +522,28 @@ export const blocks53b: Block[] = [
 
   {
     kind: 'para',
-    text: 'The census of the verbs can now be stated, and the statement is one line repeated: every verb costs the height. Search walks from the root to its answer — O(h). Insert, as the next section shows, walks a failed search and then adds one link write — O(h). Delete walks a search and then a successor hunt, both descents — O(h). The entire BST contract is priced by one number, and that number is the one thing the contract does not promise: the height belongs to the arrival order. The best case is the perfect tree, where the height sits at the logarithm’s floor and every verb costs O(log n); the worst case is the spine of height n − 1, where every verb costs O(n); and the two witnesses built the same fifteen keys into both. Between the poles, an arbitrary arrival order usually lands somewhere moderate — and lesson 5.4 will refuse to trust usually, which is the whole reason the AVL exists.',
+    text: 'The census of the verbs can now be stated, and the statement is one line repeated: every verb costs the height. One number prices all three verbs — hold that thought to the end of the lesson. Search walks from the root to its answer — O(h). Insert, as the next section shows, walks a failed search and then adds one link write — O(h). Delete walks a search and then a successor hunt, both descents — O(h). So the entire BST contract is priced by one number. And that number is the one thing the contract does not promise: the height belongs to the arrival order. The best case is the perfect tree. There the height sits at the logarithm’s floor, and every verb costs O(log n). The worst case is the spine of height n − 1. There every verb costs O(n). And the two witnesses built the same fifteen keys into both. Between the poles, an arbitrary arrival order usually lands somewhere moderate. Lesson 5.4 will refuse to trust usually — and that refusal is the whole reason the AVL exists.',
   },
 
   {
     kind: 'callout',
     tone: 'insight',
     title: 'Chapter 1, standing upright',
-    text: 'Set the two bodies of the same algorithm side by side and the correspondence is exact. The sorted array’s mid-element and the tree’s root play the same role: the one comparison whose verdict discards half the world. The array’s discarded half and the subtree never entered are the same discard. The array’s report that a missing key falls in the gap between cells j and j + 1, and the tree’s null link, are the same gap verdict. What changed is the machinery underneath: the array computes where to go next — the address arithmetic of chapter 2 — while the tree remembers where to go next, in a pointer. One algorithm, two bodies; and the tree’s body is the one that lets the desk add a booking without moving anybody else.',
+    text: 'Set the two bodies of the same algorithm side by side, and the correspondence is exact. The sorted array’s mid-element and the tree’s root play the same role: the one comparison whose verdict discards half the world. The array’s discarded half and the subtree never entered are the same discard. The array’s report that a missing key falls in the gap between cells j and j + 1, and the tree’s null link, are the same gap verdict. So what changed? Only the machinery underneath. The array computes where to go next — the address arithmetic of chapter 2. The tree remembers where to go next, in a pointer. One algorithm, two bodies. And the tree’s body is the one that lets the desk add a booking without moving anybody else.',
   },
 
   { kind: 'heading', text: 'The inorder law and the insert discipline' },
 
   {
     kind: 'para',
-    text: 'The order law has a second reading, and it is the reading the examinations love. Lesson 5.2 defined the inorder walk — left subtree, then the node, then the right subtree, recursively — and on a BST that walk performs the sort. The proof is the law itself, read once per node: everything the walk prints before a node comes from that node’s left subtree, and all of it is smaller; everything it prints after comes from the right subtree, and all of it is larger; so the printed sequence ascends through the node — and the same argument, unrolled recursively, is the whole induction, from the root down to the leaves.',
+    text: 'The order law has a second reading, and it is the reading the examinations love. Lesson 5.2 defined the inorder walk: left subtree, then the node, then the right subtree, recursively. On a BST, that walk performs the sort. The proof is the law itself, read once per node. Everything the walk prints before a node comes from that node’s left subtree, and all of it is smaller. Everything it prints after comes from the right subtree, and all of it is larger. So the printed sequence ascends through the node. And the same argument, unrolled recursively, is the whole induction — from the root down to the leaves.',
   },
 
   {
     kind: 'callout',
     tone: 'theorem',
     title: 'The inorder law',
-    text: 'A binary tree is a BST if and only if its inorder walk lists the keys in ascending order. The forward direction is the order law unrolled; the reverse is the working test — walk the tree inorder, and the first descent in the printed sequence convicts the tree of breaking the order law somewhere. Both witnesses of this lesson obey it: the spine’s inorder walks straight down the chain, since every left link in a spine is null, and the balanced tree’s inorder threads its shape — and both print the identical sorted fifteen.',
+    text: 'A binary tree is a BST if and only if its inorder walk lists the keys in ascending order. In five-year-old words: walk the tree the gentle way — everything on the left first, then the node, then everything on the right — and the numbers must come out small to big, every time. The forward direction is the order law unrolled; the reverse is the working test — walk the tree inorder, and the first descent in the printed sequence convicts the tree of breaking the order law somewhere. Both witnesses of this lesson obey it: the spine’s inorder walks straight down the chain, since every left link in a spine is null, and the balanced tree’s inorder threads its shape — and both print the identical sorted fifteen.',
   },
 
   {
@@ -558,12 +558,12 @@ export const blocks53b: Block[] = [
 
   {
     kind: 'para',
-    text: 'The reverse direction of the law is the examiner’s working tool, so it deserves its own sentence of method. Handed a drawn tree and asked whether it is a BST, do not test edges one by one — walk it. Print the inorder sequence in your head, left to right; if the sequence never descends, the tree is lawful, and the first descent names the outlaw node together with the ancestor it betrayed. The test costs one traversal, O(n), and it is complete where the edge test is not: the outlaw placement of 41207 under 46546 from earlier in this lesson passes every edge test on its own edge and is caught instantly by the inorder descent. The sorted-walk test, in other words, is the order law read as a single sentence instead of fifteen comparisons — which is exactly why the register likes it.',
+    text: 'The reverse direction of the law is the examiner’s working tool, so it deserves its own sentence of method. Handed a drawn tree and asked whether it is a BST — what do you do? Do not test edges one by one. Walk it. Print the inorder sequence in your head, left to right. If the sequence never descends, the tree is lawful. If it does descend, the first descent names the outlaw node together with the ancestor it betrayed. The test costs one traversal, O(n), and it is complete where the edge test is not. Remember the outlaw placement of 41207 under 46546 from earlier in this lesson? It passes every edge test on its own edge, and the inorder descent catches it instantly. The sorted-walk test is the order law read as a single sentence instead of fifteen comparisons. That is exactly why the register likes it. One gentle walk, and the whole question is answered.',
   },
 
   {
     kind: 'para',
-    text: 'The insert discipline is now almost a corollary, and it is the discipline both builds of this lesson have been obeying all along. A new booking walks the tree exactly as a search for its own PNR would — the same probes, the same verdicts, the same path down — and where the search ends at a null link, the insert writes one pointer: the fresh node becomes that null link’s child. The insert is a failed search plus a single link write. Nothing moves: no key shifts and no node is re-seated — compare chapter 2’s sorted array, where the same arrival rippled sixty-seven berths down the coach. The walk costs what a search costs, O(h), and the desk’s two verbs, find and add, turn out to be one verb walked twice — the next section watches the re-registered booking 46000 walk the very path Illustration 4 traced, and graft.',
+    text: 'The insert discipline is now almost a corollary. And it is the discipline both builds of this lesson have been obeying all along. A new booking walks the tree exactly as a search for its own PNR would — the same probes, the same verdicts, the same path down. And where the search ends at a null link, the insert writes one pointer: the fresh node becomes that null link’s child. The insert is a failed search plus a single link write. Nothing moves. No key shifts, and no node is re-seated. Compare chapter 2’s sorted array, where the same arrival rippled sixty-seven berths down the coach. The walk costs what a search costs, O(h), and the desk’s two verbs — find and add — turn out to be one verb walked twice. The next section watches the re-registered booking 46000 walk the very path Illustration 4 traced, and graft.',
   },
 ]
 
@@ -812,7 +812,7 @@ export const blocks53c: Block[] = [
 
   {
     kind: 'para',
-    text: 'The ledger’s morning note reads: the cancelled booking 46000 is re-registered — the passenger is back, and the desk’s tree has never heard of her. The insert discipline, promised a section ago, is one sentence long: a new key walks the tree exactly as a search for that same key would — the same probes, the same verdicts, the same lefts and rights — and where the search ended at a null link and reported a gap, the insert writes one pointer and grafts the fresh node there. The insert is a failed search plus one link write. No key shifts, no node is re-seated, nothing moves: the arrival that rippled sixty-seven berths down chapter 2’s coach costs the pointer tree one walk and one write.',
+    text: 'The ledger’s morning note reads: the cancelled booking 46000 is re-registered. The passenger is back — and the desk’s tree has never heard of her. The insert discipline, promised a section ago, is one sentence long. A new key walks the tree exactly as a search for that same key would — the same probes, the same verdicts, the same lefts and rights. And where the search ended at a null link and reported a gap, the insert writes one pointer and grafts the fresh node there. The insert is a failed search plus one link write. No key shifts. No node is re-seated. Nothing moves. The arrival that rippled sixty-seven berths down chapter 2’s coach costs the pointer tree one walk and one write. One walk, one write — that is the whole verb.',
   },
 
   {
@@ -852,42 +852,42 @@ export const blocks53c: Block[] = [
     title: 'Illustration 5. The re-registered booking grafts',
     steps: [
       'Take the tree as the median-first build left it — fifteen bookings, height 3, every leaf at level 3 — and the ledger’s note that the cancelled booking 46000 is re-registered.',
-      'So, the walk: probe 1 at the root 45264 — 46000 is larger, the verdict too small, go right; probe 2 at 47828 — too large, go left; probe 3 at 46546 — too large, go left; probe 4 at Indrayani’s 45905 — too small, go right. Four probes, and the walk stands at the null link it has walked itself to.',
-      'Now, the graft: one pointer written into 45905’s null right link, and 46000 stands at level 4 — the tree’s sixteenth booking, a leaf by construction, both links null.',
-      'Check the census after: sixteen bookings, and the height has risen from 3 to 4 — necessarily, because levels 0 through 3 hold 1 + 2 + 4 + 8 = 15 seats, one short of sixteen. The floor itself moved, and the graft lands exactly on the new floor, ⌈log₂ 17⌉ − 1 = 4, with the root-to-46000 path the tree’s only level-4 path.',
-      'Hence the insert’s whole bill: four probes, one write, O(h) — and no other booking moved, against the sixty-seven-berth ripple the same arrival cost the sorted array.',
+      'So, the walk: probe 1 at the root 45264 — 46000 is larger, the verdict too small, go right. Probe 2 at 47828 — too large, go left. Probe 3 at 46546 — too large, go left. Probe 4 at Indrayani’s 45905 — too small, go right. Four probes, and the walk stands at the null link it has walked itself to.',
+      'Now, the graft: one pointer written into 45905’s null right link, and 46000 stands at level 4 — the tree’s sixteenth booking. A leaf by construction, both links null.',
+      'Check the census after: sixteen bookings, and the height has risen from 3 to 4. Necessarily — because levels 0 through 3 hold 1 + 2 + 4 + 8 = 15 seats, one short of sixteen. The floor itself moved. And the graft lands exactly on the new floor, ⌈log₂ 17⌉ − 1 = 4, with the root-to-46000 path the tree’s only level-4 path.',
+      'Hence the insert’s whole bill: four probes, one write, O(h). And no other booking moved — against the sixty-seven-berth ripple the same arrival cost the sorted array.',
     ],
     answer: '46000 grafts as 45905’s right child at level 4 after a four-probe walk — sixteen bookings, height 4, the census’s own floor for sixteen keys; the insert is the failed search plus one pointer write.',
   },
 
   {
     kind: 'para',
-    text: 'The same insert prices differently on the two witnesses, and the difference is this lesson’s whole arithmetic. On the balanced tree the re-registration cost four probes. On the spine it would cost ten: the walk reads the roster in rank order — 41207, 41538, the third, 42640, the fifth, 43952, the seventh, 45264, 45905 — hearing too small nine times, and at the tenth probe, 46546, the first too large of its life turns it left, where the sorted build has never once turned, and it grafts as 46546’s left child — the first left link the spine ever grew. Same key, same discipline, two trees: the verb pays the height, and the height belongs to the arrival order.',
+    text: 'The same insert prices differently on the two witnesses, and the difference is this lesson’s whole arithmetic. On the balanced tree the re-registration cost four probes. On the spine it would cost ten. The walk reads the roster in rank order — 41207, 41538, the third, 42640, the fifth, 43952, the seventh, 45264, 45905 — hearing too small nine times. At the tenth probe, 46546, the first too large of its life turns it left — where the sorted build has never once turned — and it grafts as 46546’s left child: the first left link the spine ever grew. Same key. Same discipline. Two trees. The verb pays the height, and the height belongs to the arrival order.',
   },
 
   {
     kind: 'formula',
     name: 'The verbs’ price',
     latex: '\\text{search} = \\text{insert} = \\text{delete} = O(h)',
-    note: 'Every desk verb is a root-to-answer walk: the search descends to its verdict, the insert descends to its null link, the delete descends to its node and then hunts the successor. On the median-first fifteen, h = 3 and the worst walk pays four probes; on the spine, h = 14, Kiran’s search pays eleven, and the roster’s last number would pay all fifteen — O(n), the list’s bill.',
+    note: 'Every desk verb is a root-to-answer walk. The search descends to its verdict. The insert descends to its null link. The delete descends to its node and then hunts the successor. On the median-first fifteen, h = 3 and the worst walk pays four probes. On the spine, h = 14: Kiran’s search pays eleven, and the roster’s last number would pay all fifteen — O(n), the list’s bill.',
   },
 
   { kind: 'heading', text: 'The definition itself — both walks print one roster' },
 
   {
     kind: 'para',
-    text: 'Did the graft keep the treaty? The order law must still hold at every node, and checking it node by node would be tedious — but the inorder law turns the check into a reading. Walk the tree inorder — left subtree, node, right subtree, recursively — and the walk performs the sort: every key printed before a node comes from that node’s left subtree and is smaller; every key printed after comes from the right subtree and is larger. So the desk’s sixteenth booking must appear in the printed walk exactly where it belongs in the roster’s order — between 45905 and 46546 — or the tree was never lawful to begin with.',
+    text: 'Did the graft keep the treaty? The order law must still hold at every node, and checking it node by node would be tedious. But the inorder law turns the check into a reading. Walk the tree inorder — left subtree, node, right subtree, recursively — and the walk performs the sort. Every key printed before a node comes from that node’s left subtree and is smaller. Every key printed after comes from the right subtree and is larger. So the desk’s sixteenth booking must appear in the printed walk exactly where it belongs in the roster’s order — between 45905 and 46546 — or the tree was never lawful to begin with.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 6. The inorder of both witnesses — one roster',
     steps: [
-      'Take the median-first tree as the graft left it — sixteen bookings — and walk it inorder: descend left as far as the tree allows, print on the way back up, then walk right.',
-      'So, the left subtree prints first: 41207 · 41538 · the third · 42640 · the fifth · 43952 · the seventh — seven keys ascending, the roster’s smaller half; then the root 45264 prints eighth, the roster’s median, exactly where the median-first build seated him.',
-      'Now, the right subtree: 45905 · 46000 · 46546 · 47187 · 47828 · the thirteenth · 49110 · the fifteenth — eight keys ascending, and the re-registered 46000 slots precisely between Indrayani’s 45905 and 46546, in the very gap Illustration 4 named.',
-      'Check the spine’s walk: every left link in the spine is null, so the recursion’s left call returns at once at every node — the walk simply descends the chain, printing 41207 first and the roster’s largest last, the roster in rank order.',
-      'Hence both witnesses print the identical sorted roster — the spine as built and the balanced tree as built, fifteen keys apiece, the same sequence character for character — and the grafted tree prints the same sequence with one key added in its sorted place. The law is kept, and the keeping was free.',
+      'Take the median-first tree as the graft left it — sixteen bookings — and walk it inorder. The rule: descend left as far as the tree allows, print on the way back up, then walk right.',
+      'So, the left subtree prints first: 41207 · 41538 · the third · 42640 · the fifth · 43952 · the seventh — seven keys ascending, the roster’s smaller half. Then the root 45264 prints eighth — the roster’s median, exactly where the median-first build seated him.',
+      'Now, the right subtree: 45905 · 46000 · 46546 · 47187 · 47828 · the thirteenth · 49110 · the fifteenth — eight keys ascending. And the re-registered 46000 slots precisely between Indrayani’s 45905 and 46546, in the very gap Illustration 4 named.',
+      'Check the spine’s walk: every left link in the spine is null, so the recursion’s left call returns at once at every node. The walk simply descends the chain, printing 41207 first and the roster’s largest last — the roster in rank order.',
+      'Hence both witnesses print the identical sorted roster — the spine as built and the balanced tree as built, fifteen keys apiece, the same sequence character for character. And the grafted tree prints the same sequence with one key added in its sorted place. The law is kept, and the keeping was free.',
     ],
     answer: 'Both trees’ inorder walks return the identical sorted fifteen — the spine descending its chain, the balanced tree threading its shape; after the graft, the same walk prints the sorted sixteen, with 46000 in her slot between 45905 and 46546.',
   },
@@ -900,14 +900,14 @@ export const blocks53c: Block[] = [
 
   {
     kind: 'para',
-    text: 'This is why the register treats the inorder law as the definition itself. The order law at every node and the ascending inorder are not two facts but one fact read two ways, so “is this tree a BST?” and “does its inorder ascend?” are the same question — and the second is the one a hand can check in a single pass. Both witnesses of this lesson pass it: the spine, shameful in height, is fully lawful in order; the balanced tree passes with the same printed sequence. And the delete, which must remove a key without breaking the treaty, will be judged by this same reading — the inorder after a delete must be the sorted roster with exactly the deleted key struck out, and nothing else changed.',
+    text: 'This is why the register treats the inorder law as the definition itself. The order law at every node and the ascending inorder are not two facts. They are one fact read two ways. So “is this tree a BST?” and “does its inorder ascend?” are the same question — and the second is the one a hand can check in a single pass. Both witnesses of this lesson pass it. The spine, shameful in height, is fully lawful in order. The balanced tree passes with the same printed sequence. And the delete, which must remove a key without breaking the treaty, will be judged by this same reading: the inorder after a delete must be the sorted roster with exactly the deleted key struck out, and nothing else changed.',
   },
 
   { kind: 'heading', text: 'The delete census — three cases, one invariant' },
 
   {
     kind: 'para',
-    text: 'The desk’s third verb is the hard one, because an insert only ever adds a leaf, while a delete can be asked to remove any node whatever — a leaf, a branch, the root itself. The hole must close without breaking the treaty, and the treaty’s reading is fixed in advance: the inorder walk after the delete must be the sorted roster minus the deleted key, every other booking in its place. What the repair looks like depends on the deleted node’s shape, and the census of shapes is short — a node has a left link and a right link, and each is either a child or null: three cases, counted by the children present.',
+    text: 'The desk’s third verb is the hard one. An insert only ever adds a leaf. A delete can be asked to remove any node whatever — a leaf, a branch, the root itself. The hole must close without breaking the treaty. And the treaty’s reading is fixed in advance: the inorder walk after the delete must be the sorted roster minus the deleted key, every other booking in its place. What the repair looks like depends on the deleted node’s shape. The census of shapes is short: a node has a left link and a right link, and each is either a child or null. Three cases, counted by the children present. Count them with me: no children, one child, two children — the list below walks all three.',
   },
 
   {
@@ -970,14 +970,14 @@ export const blocks53c: Block[] = [
 
   {
     kind: 'para',
-    text: 'Why the successor, and why from the right subtree? Because the seat has two constituencies and only one key satisfies both. The stand-in must be larger than every key of the left subtree — so it must come from the right side — and smaller than every other key of the right subtree — so it must be the right side’s leftmost. The inorder successor is the unique key meeting both demands at once. The mirror image works equally: the left subtree’s rightmost, the inorder predecessor, and the register accepts either — an examination answer naming the predecessor with a correct hunt is as right as this book’s pinned successor.',
+    text: 'Why the successor, and why from the right subtree? Because the seat has two constituencies, and only one key satisfies both. The stand-in must be larger than every key of the left subtree — so it must come from the right side. And it must be smaller than every other key of the right subtree — so it must be the right side’s leftmost. The inorder successor is the unique key meeting both demands at once. Two promises, one key — and the hunt finds her in a few short hops. The mirror image works equally: the left subtree’s rightmost, the inorder predecessor. The register accepts either — an examination answer naming the predecessor with a correct hunt is as right as this book’s pinned successor.',
   },
 
   { kind: 'heading', text: 'The delete witness — the root cancels' },
 
   {
     kind: 'para',
-    text: 'The ledger’s afternoon note: Harsh’s booking 45264 cancels — and Harsh’s node is the root of the desk’s tree, both subtrees present, the hard case in its hardest seat. The delete begins where the search ends, and the search ends at once: one probe, and the walk is standing on the target. The census reads two children, so the successor hunt opens — the delete’s second walk, named hop by hop in the table below, with the verdict at each hop.',
+    text: 'The ledger’s afternoon note: Harsh’s booking 45264 cancels. And Harsh’s node is the root of the desk’s tree — both subtrees present, the hard case in its hardest seat. The delete begins where the search ends, and the search ends at once: one probe, and the walk is standing on the target. The census reads two children, so the successor hunt opens. It is the delete’s second walk, named hop by hop in the table below, with the verdict at each hop. Only three hops long — but every hop matters.',
   },
 
   {
@@ -997,30 +997,30 @@ export const blocks53c: Block[] = [
     kind: 'example',
     title: 'Illustration 7. The root cancels — the successor takes the seat',
     steps: [
-      'Take the desk’s tree after the re-registration — sixteen bookings, 45264 at the root — and the cancellation: Harsh’s node holds the left subtree’s seven bookings below its left link and the right subtree’s eight below its right, so the census opens case 3.',
-      'So, the hunt: right from the root to 47828 — hop 1, because the successor must come from the right side; left to 46546 — hop 2, his left link is occupied; left again to 45905 — hop 3, and her left link is null: Indrayani’s node is the right subtree’s leftmost, the inorder successor.',
-      'Now, the swap: 45905’s record takes the root seat — lawful by construction, since she is larger than every key of the left subtree and smaller than every other key of the right.',
-      'Check her old node: it holds exactly one child, 46000 on the right — case 2 — so the splice lifts the child: 46546’s left link re-aims from 45905 to 46000, and the delete ends inside the easy cases, exactly as the census promised.',
-      'Hence the after-tree: fifteen bookings, Indrayani’s 45905 at the root over 42640’s seven and 47828’s eight; the level census full again — 1 + 2 + 4 + 8 = 15, every leaf at level 3 — and the height settled back to 3. The desk’s day ends where its arithmetic began.',
+      'Take the desk’s tree after the re-registration — sixteen bookings, 45264 at the root — and the cancellation. Harsh’s node holds the left subtree’s seven bookings below its left link and the right subtree’s eight below its right. So the census opens case 3.',
+      'So, the hunt: right from the root to 47828 — hop 1, because the successor must come from the right side. Left to 46546 — hop 2, his left link is occupied. Left again to 45905 — hop 3, and her left link is null. Indrayani’s node is the right subtree’s leftmost, the inorder successor.',
+      'Now, the swap: 45905’s record takes the root seat. Lawful by construction — she is larger than every key of the left subtree and smaller than every other key of the right.',
+      'Check her old node: it holds exactly one child, 46000 on the right — case 2. So the splice lifts the child: 46546’s left link re-aims from 45905 to 46000, and the delete ends inside the easy cases, exactly as the census promised.',
+      'Hence the after-tree: fifteen bookings, Indrayani’s 45905 at the root over 42640’s seven and 47828’s eight. The level census full again — 1 + 2 + 4 + 8 = 15, every leaf at level 3 — and the height settled back to 3. The desk’s day ends where its arithmetic began.',
     ],
     answer: 'The hunt walks 47828, then 46546, then 45905 — the leftmost; she takes the root seat, and her old node splices 46000 up: fifteen bookings at height 3, the inorder reading the sorted roster with 45264 struck out.',
   },
 
   {
     kind: 'para',
-    text: 'The invariant reading settles the day. Walk the after-tree inorder: the left subtree prints its seven as before; the new root 45905 prints eighth — she is, after the swap, the median of what remains; and the right subtree prints 46000 · 46546 · 47187 · 47828 · the thirteenth · 49110 · the fifteenth, ascending. The whole reads the sorted roster with Harsh’s number struck out — one key removed, every other booking in its place, and the re-registered 46000 still between the root and 46546, still ascending. The delete cost one probe, three hunt hops, one swap and one splice — and the treaty never noticed the day happened.',
+    text: 'The invariant reading settles the day. Walk the after-tree inorder. The left subtree prints its seven as before. The new root 45905 prints eighth — she is, after the swap, the median of what remains. And the right subtree prints 46000 · 46546 · 47187 · 47828 · the thirteenth · 49110 · the fifteenth, ascending. The whole reads the sorted roster with Harsh’s number struck out. One key removed, every other booking in its place, and the re-registered 46000 still between the root and 46546, still ascending. The delete cost one probe, three hunt hops, one swap and one splice — and the treaty never noticed the day happened. That is the mark of a good repair: the ledger stays clean, and the law stays whole.',
   },
 
   {
     kind: 'callout',
     tone: 'exam',
     title: 'THE GATE S4 LENS — the standing families',
-    text: 'This lesson’s register families are three. The traces: given a drawn BST and a key, produce the search, insert or delete walk hop by hop with the verdict at each hop — Kiran’s four probes, 46000’s four, the hunt’s three — or read a finished walk back into the tree that produced it. The cases: name the delete case from the node’s shape, give the repair, and know that the two-child case always ends inside the other two. The degenerate honesty: sorted arrival builds the spine of height n − 1, and every verb pays O(n) — the register’s own trap asks hopefully whether the BST’s worst case is logarithmic; it is not, and the fifteen-key spine standing at 14 against the floor of 3 is the witness to cite. The inorder test — walk the tree and read for the first descent — completes the set.',
+    text: 'This lesson’s register families are three. The traces: given a drawn BST and a key, produce the search, insert or delete walk hop by hop, with the verdict at each hop — Kiran’s four probes, 46000’s four, the hunt’s three — or read a finished walk back into the tree that produced it. The cases: name the delete case from the node’s shape, give the repair, and know that the two-child case always ends inside the other two. The degenerate honesty: sorted arrival builds the spine of height n − 1, and every verb pays O(n). The register’s own trap asks hopefully whether the BST’s worst case is logarithmic. It is not — and the fifteen-key spine standing at 14 against the floor of 3 is the witness to cite. The inorder test — walk the tree and read for the first descent — completes the set.',
   },
 
   {
     kind: 'para',
-    text: 'And so the desk’s day closes with the confession this lesson was always building toward. The tree that served it so well — four probes for Kiran, one walk and one write for the re-registration, a lawful delete for the cancellation — stands at height 3 because the build was median-first, and the median-first ritual is a luxury the desk will not always have: it needed the whole roster printed sorted before the first graft, and the sixteenth booking walked in unannounced. The BST keeps whatever shape the arrival order builds — lawful at every node, priced by whatever height results, spine or perfection. What the desk needs is a tree that repairs its own balance at every operation, and that is lesson 5.4’s AVL: a law checked on every path after every graft, which holds the sorted fifteen at height 4 and keeps every verb inside the logarithmic band. The balance problem has been stated honestly; the next lesson solves it.',
+    text: 'And so the desk’s day closes with the confession this lesson was always building toward. The tree that served it so well — four probes for Kiran, one walk and one write for the re-registration, a lawful delete for the cancellation — stands at height 3 because the build was median-first. And the median-first ritual is a luxury the desk will not always have. It needed the whole roster printed sorted before the first graft. The sixteenth booking walked in unannounced. Real desks do not get to choose their arrival order. The BST keeps whatever shape the arrival order builds — lawful at every node, priced by whatever height results, spine or perfection. What the desk needs is a tree that repairs its own balance at every operation. That is lesson 5.4’s AVL: a law checked on every path after every graft, which holds the sorted fifteen at height 4 and keeps every verb inside the logarithmic band. The balance problem has been stated honestly. The next lesson solves it.',
   },
 
   {
@@ -1028,7 +1028,7 @@ export const blocks53c: Block[] = [
     title: 'Check yourself',
     items: [
       {
-        q: 'The desk’s tree stands as the median-first build left it — fifteen bookings, height 3 — and the cancelled booking 46000 re-registers. Where does the insert graft, and what does the walk cost?',
+        q: 'The desk’s tree stands as the median-first build left it — fifteen bookings, height 3. The cancelled booking 46000 re-registers. Where does the insert graft, and what does the walk cost?',
         options: [
           'At 46546’s null left link, after two probes — the walk stops at its first left turn.',
           'At 45905’s null right link, after four probes — too small at 45264, too large at 47828, too large at 46546, too small at 45905 — and one pointer write seats the sixteenth booking.',
@@ -1038,7 +1038,7 @@ export const blocks53c: Block[] = [
         ],
         answer: 1,
         explain:
-          'The insert is a failed search for its own key: the walk runs 45264 (too small, go right), 47828 (too large, go left), 46546 (too large, go left), 45905 (too small, go right), and 45905’s null right link is the graft point — four probes, one write, O(h) — option 1. Option 0 stops the walk early at the wrong node: 46546’s left link is not null, it holds 45905, and no walk may stop at an occupied link. Option 2 charges the degenerate tree’s price: eleven probes is Kiran’s walk down the spine of height 14, while the median-first tree is height 3 and no walk on it can exceed four probes. Option 3 misplaces the graft twice over: the root’s right link is occupied by 47828, and 46000 is not the roster’s largest — the maximum sits on 49110’s side. Option 4 imports chapter 2’s ripple — the sixty-seven-berth shift of the sorted array — which the pointer tree exists to abolish: nothing moves but the one written link.',
+          'The insert is a failed search for its own key. The walk runs 45264 (too small, go right), 47828 (too large, go left), 46546 (too large, go left), 45905 (too small, go right), and 45905’s null right link is the graft point — four probes, one write, O(h) — option 1. Option 0 stops the walk early at the wrong node: 46546’s left link is not null, it holds 45905, and no walk may stop at an occupied link. Option 2 charges the degenerate tree’s price: eleven probes is Kiran’s walk down the spine of height 14, while the median-first tree is height 3 and no walk on it can exceed four probes. Option 3 misplaces the graft twice over: the root’s right link is occupied by 47828, and 46000 is not the roster’s largest — the maximum sits on 49110’s side. Option 4 imports chapter 2’s ripple — the sixty-seven-berth shift of the sorted array — which the pointer tree exists to abolish. In a pointer tree, nothing moves but the one written link.',
       },
       {
         q: 'Harsh’s booking 45264 — the root, with both subtrees present — cancels. Which stand-in takes the root seat, and why that one?',
@@ -1051,7 +1051,7 @@ export const blocks53c: Block[] = [
         ],
         answer: 2,
         explain:
-          'The stand-in must satisfy both constituencies at once: larger than the whole left subtree, so it must come from the right side, and smaller than every other key of the right subtree, so it must be the right side’s leftmost — the inorder successor, 45905, the unique key that fits, and the one whose own node is at worst a one-child splice afterwards — option 2. Options 0 and 1 both promote a child that already rules its own subtree and leave the sibling subtree homeless — re-hanging a whole subtree under a promoted child is the re-shape the successor rule exists to avoid, and neither is the census’s repair. Option 3 invents a rebuild: the delete is local — one swap plus one splice — and no median is recomputed; the median-first ritual belongs to the build, never the delete. Option 4 is unlawful in general: any right-subtree leaf except the leftmost exceeds some key it would then sit above — the roster’s largest leaf would rule 47828’s whole family from the root seat.',
+          'The stand-in must satisfy both constituencies at once. It must be larger than the whole left subtree, so it must come from the right side. And it must be smaller than every other key of the right subtree, so it must be the right side’s leftmost — the inorder successor, 45905, the unique key that fits, and the one whose own node is at worst a one-child splice afterwards — option 2. Options 0 and 1 both promote a child that already rules its own subtree and leave the sibling subtree homeless. Re-hanging a whole subtree under a promoted child is the re-shape the successor rule exists to avoid, and neither is the census’s repair. Option 3 invents a rebuild: the delete is local — one swap plus one splice — and no median is recomputed; the median-first ritual belongs to the build, never the delete. Option 4 is unlawful in general: any right-subtree leaf except the leftmost exceeds some key it would then sit above — the roster’s largest leaf would rule 47828’s whole family from the root seat.',
       },
       {
         q: 'The desk’s fifteen PNRs arrive in manifest order — sorted. What does the insert discipline build, and what does searching Kiran 47187 pay?',
@@ -1064,7 +1064,7 @@ export const blocks53c: Block[] = [
         ],
         answer: 0,
         explain:
-          'Sorted arrival makes every arriving key the largest so far, so every verdict is too small and every graft extends the chain’s tail: the right spine, fifteen nodes, height n − 1 = 14, and Kiran — the roster’s eleventh key — is found at the eleventh probe after walking the first ten in order — option 0. Option 1 is the off-by-one: a chain of n nodes has height n − 1, not n; fifteen keys give fourteen edges. Option 2 credits a repair the BST does not perform: the insert discipline inherits shape, never re-balances it — only a median-first arrival order or lesson 5.4’s AVL law repairs balance. Option 3 confuses the floor with a guarantee: ⌈log₂ 16⌉ − 1 = 3 is the minimum fifteen keys permit, and height 4 is what the AVL build delivers on the sorted fifteen — the naive build stands at 14. Option 4 libels the spine: every node is lawful and the inorder still prints the sorted roster — sorted arrival embarrasses the BST, it does not break it.',
+          'Sorted arrival makes every arriving key the largest so far. So every verdict is too small, and every graft extends the chain’s tail: the right spine, fifteen nodes, height n − 1 = 14. And Kiran — the roster’s eleventh key — is found at the eleventh probe after walking the first ten in order — option 0. Option 1 is the off-by-one: a chain of n nodes has height n − 1, not n; fifteen keys give fourteen edges. Option 2 credits a repair the BST does not perform: the insert discipline inherits shape, never re-balances it — only a median-first arrival order or lesson 5.4’s AVL law repairs balance. Option 3 confuses the floor with a guarantee: ⌈log₂ 16⌉ − 1 = 3 is the minimum fifteen keys permit, and height 4 is what the AVL build delivers on the sorted fifteen — the naive build stands at 14. Option 4 libels the spine: every node is lawful and the inorder still prints the sorted roster — sorted arrival embarrasses the BST, it does not break it.',
       },
       {
         q: 'The register hands you a drawn binary tree and asks whether it is a BST. The working test is:',
@@ -1077,7 +1077,7 @@ export const blocks53c: Block[] = [
         ],
         answer: 2,
         explain:
-          'The inorder law is the definition itself: a binary tree is a BST if and only if its inorder walk ascends, so one O(n) traversal decides the question, and the first descent in the printed sequence names the outlaw — option 2. Option 0 is the edge test, which the ancestor chain defeats: 41207 re-hung as 46546’s left child passes his own edge — 41207 < 46546 — while breaking the treaty, sitting smaller than the root’s 45264 inside the root’s right subtree. Option 1 is doubly wrong: a lawful BST need not root at any roster’s median, and a root-only check says nothing about the nodes below. Option 3 tests hierarchy, not order — preorder proves parents precede children, which every binary tree’s preorder does, lawful or not. Option 4 confuses the order law with a shape law: the BST contract says nothing about height, and the spine of height 14 on fifteen keys is a fully legal BST.',
+          'The inorder law is the definition itself: a binary tree is a BST if and only if its inorder walk ascends. So one O(n) traversal decides the question, and the first descent in the printed sequence names the outlaw — option 2. Option 0 is the edge test, which the ancestor chain defeats: 41207 re-hung as 46546’s left child passes his own edge — 41207 < 46546 — while breaking the treaty, sitting smaller than the root’s 45264 inside the root’s right subtree. Option 1 is doubly wrong: a lawful BST need not root at any roster’s median, and a root-only check says nothing about the nodes below. Option 3 tests hierarchy, not order — preorder proves parents precede children, which every binary tree’s preorder does, lawful or not. Option 4 confuses the order law with a shape law: the BST contract says nothing about height, and the spine of height 14 on fifteen keys is a fully legal BST.',
       },
       {
         q: 'After the re-registered 46000’s graft, Harsh 45264 cancels — the root, two children. Trace the delete: what does the desk end with?',
@@ -1090,7 +1090,7 @@ export const blocks53c: Block[] = [
         ],
         answer: 3,
         explain:
-          'The search finds the root in one probe; the hunt steps right to 47828, left to 46546, left to 45905, whose left link is null — the right subtree’s leftmost, the inorder successor; her record takes the root seat, and her old node, holding only 46000, splices the child up — leaving fifteen bookings, the height settled back to 3 with the level census full again, and the inorder reading the sorted roster with 45264 struck out — option 3. Option 0 leaves a hole the census never permits: the successor fills the seat at once. Option 1 misapplies the splice — that is the one-child repair, and the root has two children; re-hanging the left family under 47828 is exactly the re-shape the successor rule avoids. Option 2 names the wrong successor: 46546 has a left child, 45905, so he is not the leftmost — the hunt must continue to the null left link. Option 4 invents a rebuild: the delete is local — one swap plus one splice — and the median-first ritual is a build-time luxury the delete neither needs nor has.',
+          'The search finds the root in one probe. The hunt steps right to 47828, left to 46546, left to 45905, whose left link is null — the right subtree’s leftmost, the inorder successor. Her record takes the root seat, and her old node, holding only 46000, splices the child up. The desk is left with fifteen bookings, the height settled back to 3 with the level census full again, and the inorder reading the sorted roster with 45264 struck out — option 3. Option 0 leaves a hole the census never permits: the successor fills the seat at once. Option 1 misapplies the splice — that is the one-child repair, and the root has two children; re-hanging the left family under 47828 is exactly the re-shape the successor rule avoids. Option 2 names the wrong successor: 46546 has a left child, 45905, so he is not the leftmost — the hunt must continue to the null left link. Option 4 invents a rebuild: the delete is local — one swap plus one splice — and the median-first ritual is a build-time luxury the delete neither needs nor has.',
       },
     ],
   },
@@ -1103,11 +1103,11 @@ export const blocks53c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'The re-registered booking, walked and priced. The desk’s tree stands as the median-first build left it — fifteen bookings, height 3 — and the cancelled booking 46000 re-registers. Give the walk verdict by verdict, name the graft point, and give the after-census: bookings, height, and why the height moved.',
+            q: 'The re-registered booking, walked and priced. The desk’s tree stands as the median-first build left it — fifteen bookings, height 3 — and the cancelled booking 46000 re-registers. Give the walk verdict by verdict. Name the graft point. And give the after-census: bookings, height, and why the height moved.',
             solution: [
               'Take the walk from the root: probe 1 at 45264 — 46000 > 45264, too small, go right; probe 2 at 47828 — too large, go left; probe 3 at 46546 — too large, go left; probe 4 at 45905 — too small, go right.',
               'So, the walk ends at 45905’s null right link — the very gap Illustration 4’s absent walk reported — and the graft writes one pointer: 46000 becomes 45905’s right child, a leaf by construction.',
-              'Now, the census after: sixteen bookings, and the height has moved from 3 to 4 — necessarily, because levels 0 through 3 hold 1 + 2 + 4 + 8 = 15 seats, one short of sixteen.',
+              'Now, the census after: sixteen bookings, and the height has moved from 3 to 4. Necessarily — because levels 0 through 3 hold 1 + 2 + 4 + 8 = 15 seats, one short of sixteen.',
               'Check the floor the new count permits: ⌈log₂ 17⌉ − 1 = 5 − 1 = 4, so the graft lands the tree exactly on the floor, with the root-to-46000 path its only level-4 path.',
               'Hence the insert’s bill: four probes, one write, O(h) — and no other booking moved.',
             ],
@@ -1115,7 +1115,7 @@ export const blocks53c: Block[] = [
               'The walk: 45264 too small → right, 47828 too large → left, 46546 too large → left, 45905 too small → right; the graft at 45905’s null right link — sixteen bookings at height 4, the census’s floor for sixteen keys.',
           },
           {
-            q: 'The working test convicts an outlaw. Take the median-first tree, remove 41207 from 41538’s left link, and re-hang him as 46546’s left child instead. Show that the edge test passes on the new edge, and convict the tree with the inorder walk.',
+            q: 'The working test convicts an outlaw. Take the median-first tree, remove 41207 from 41538’s left link, and re-hang him as 46546’s left child instead. Show that the edge test passes on the new edge. Then convict the tree with the inorder walk.',
             solution: [
               'Take the new edge alone: 41207 < 46546, so the parent-child comparison passes — the edge test has nothing to complain of on this edge.',
               'So, ask the ancestor question the edge test never asks: 41207 now stands in the root’s right subtree while being smaller than the root’s 45264 — the tree-wide treaty is broken, and no single edge shows it.',
@@ -1132,10 +1132,10 @@ export const blocks53c: Block[] = [
         level: 'L2',
         questions: [
           {
-            q: 'The three cases on the desk’s own bookings. After 46000’s graft, three cancellations are considered one at a time, each from the same tree: (a) Kiran 47187; (b) Indrayani 45905; (c) Harsh 45264. Name each node’s case, give the repair and its writes, and give the inorder after each.',
+            q: 'The three cases on the desk’s own bookings. After 46000’s graft, three cancellations are considered one at a time, each from the same tree: (a) Kiran 47187; (b) Indrayani 45905; (c) Harsh 45264. Name each node’s case. Give the repair and its writes. And give the inorder after each.',
             solution: [
               'Take (a): Kiran’s node stands at level 3 with both links null — the leaf; the repair is the detach: 46546’s right link becomes null, one pointer write, and the inorder loses 47187 alone.',
-              'So, (b): Indrayani’s node holds exactly one child — 46000 on the right, null on the left; the repair is the splice: 46546’s left link re-aims from 45905 to 46000, the child taking the node’s seat, one link re-aimed, and the inorder loses 45905 alone — 46000 already prints after her.',
+              'So, (b): Indrayani’s node holds exactly one child — 46000 on the right, null on the left. The repair is the splice: 46546’s left link re-aims from 45905 to 46000, the child taking the node’s seat. One link re-aimed, and the inorder loses 45905 alone — 46000 already prints after her.',
               'Now, (c): the root holds both subtrees — the successor swap: the hunt walks right to 47828, left to 46546, left to 45905, the right subtree’s leftmost; her record takes the seat, and her old node — exactly case (b)’s shape — splices 46000 up.',
               'Check the writes: (a) one pointer, (b) one link re-aimed, (c) one record swap plus one splice — and the hard case borrows the easy ones, because the successor has no left child by construction.',
               'Hence the three inorders: (a) the sorted sixteen minus 47187; (b) the sorted sixteen minus 45905, with 46000 keeping the gap; (c) the sorted roster with 45264 struck out — every walk ascending, the treaty unbroken in all three.',
@@ -1151,9 +1151,9 @@ export const blocks53c: Block[] = [
             ],
           },
           {
-            q: 'Both witnesses, one walk. Walk the inorder of the two witnesses — the degenerate spine and the median-first tree, fifteen keys apiece — and show that both print the identical sorted roster; then say why the spine’s walk needs no left turns at all.',
+            q: 'Both witnesses, one walk. Walk the inorder of the two witnesses — the degenerate spine and the median-first tree, fifteen keys apiece — and show that both print the identical sorted roster. Then say why the spine’s walk needs no left turns at all.',
             solution: [
-              'Take the spine first: every left link is null, so at every node the walk’s left call returns at once, the visit prints the node, and the walk continues right — the chain read top to bottom: 41207, 41538, the third, 42640, and so on to the fifteenth.',
+              'Take the spine first: every left link is null, so at every node the walk’s left call returns at once, the visit prints the node, and the walk continues right. The chain is read top to bottom: 41207, 41538, the third, 42640, and so on to the fifteenth.',
               'So, the median-first tree: the walk opens at the leftmost leaf — 41207, rank 1 — climbs to 41538, threads the unpinned third, climbs to 42640, and so threads the whole shape, each node printed between its left subtree and its right.',
               'Now, read the two printed sequences side by side: both begin 41207 · 41538, both park 45264 in the eighth seat — the roster’s median — and both close on the roster’s largest; they are identical, character for character, all fifteen keys.',
               'Check the reason: the spine prints the keys in arrival order and the balanced tree prints them in tree order, but the order law forces both orders to be the same sorted order — the shape differs, the walk’s output cannot.',
@@ -1175,10 +1175,10 @@ export const blocks53c: Block[] = [
         level: 'L3',
         questions: [
           {
-            q: 'The honest price table, both witnesses. Price the desk’s three verbs — search, insert, delete — at their worst on the two witnesses: the median-first fifteen and the sorted-arrival spine. Give the worst-case probe counts and the O-classes, and explain in one line why the same discipline bills so differently.',
+            q: 'The honest price table, both witnesses. Price the desk’s three verbs — search, insert, delete — at their worst on the two witnesses: the median-first fifteen and the sorted-arrival spine. Give the worst-case probe counts and the O-classes. And explain in one line why the same discipline bills so differently.',
             solution: [
-              'Take the median-first fifteen first: height 3 with every leaf at level 3, so every search — found or absent — visits at most four nodes: the worst search costs four probes, and the worst insert walk the same four probes plus one pointer write.',
-              'So, the spine: height 14, one node per level. The worst search — the roster’s last number — walks all fifteen nodes, and Kiran’s own search pays eleven; the worst insert, the next key larger than the roster’s own, walks all fifteen probes and grafts at the tail’s right link.',
+              'Take the median-first fifteen first: height 3 with every leaf at level 3, so every search — found or absent — visits at most four nodes. The worst search costs four probes, and the worst insert walk the same four probes plus one pointer write.',
+              'So, the spine: height 14, one node per level. The worst search — the roster’s last number — walks all fifteen nodes, and Kiran’s own search pays eleven. The worst insert, the next key larger than the roster’s own, walks all fifteen probes and grafts at the tail’s right link.',
               'Now, the deletes: on the balanced tree a delete costs its search — at most four probes — plus the hunt, itself at most three hops; on the spine, deleting the tail costs the full fifteen-probe walk and repairs nothing, since the tail is a leaf — the detach.',
               'Check the classes: four probes on fifteen keys is the halving census 15 → 7 → 3 → 1 — O(log n); fifteen probes on fifteen keys is chapter 3’s linear scan — O(n).',
               'Hence the honest table: one discipline, two bills — the verbs are priced by the height, the height is priced by the arrival order, and the contract is silent on the arrival order. That silence is lesson 5.4’s whole agenda.',
@@ -1190,9 +1190,9 @@ export const blocks53c: Block[] = [
             q: 'The desk’s day, end to end. The desk opens with the median-first fifteen — height 3 — and through the day: 46000 re-registers, then Harsh 45264 cancels. Price every walk of the day, give the closing census — bookings, root, height, level fill — and say in one sentence what the day proves about the BST contract.',
             solution: [
               'Take the opening census: fifteen bookings, height 3, the level census full — 1 + 2 + 4 + 8 = 15, every leaf at level 3.',
-              'So, the re-registration: 46000 walks four probes — too small at 45264, too large at 47828, too large at 46546, too small at 45905 — and grafts at her null right link, one write; the midday census: sixteen bookings, height 4, the floor the new count forces, since 15 < 16.',
+              'So, the re-registration: 46000 walks four probes — too small at 45264, too large at 47828, too large at 46546, too small at 45905 — and grafts at her null right link, one write. The midday census: sixteen bookings, height 4, the floor the new count forces, since 15 < 16.',
               'Now, the cancellation: the search finds the root in one probe; the hunt pays three hops — right to 47828, left to 46546, left to 45905; the swap seats Indrayani at the root; the splice lifts 46000 into her old seat.',
-              'Check the closing census: fifteen bookings, 45905 at the root, the level census full again, every leaf at level 3, the height settled back to 3 — the two verbs have cancelled each other’s count exactly, and the tree never left the floor the key count permits.',
+              'Check the closing census: fifteen bookings, 45905 at the root, the level census full again, every leaf at level 3, the height settled back to 3. The two verbs have cancelled each other’s count exactly, and the tree never left the floor the key count permits.',
               'Hence what the day proves: the BST contract prices every verb by the height and promises nothing about the height — the day went well because the build was median-first, and the contract would have said nothing at all had the day gone otherwise.',
             ],
             answer:

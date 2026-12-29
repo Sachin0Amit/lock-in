@@ -209,38 +209,38 @@ export const blocks56a: Block[] = [
 
   {
     kind: 'para',
-    text: 'Lesson 5.5 ended with the threaded tree — a binary search tree whose empty child lanes carry threads to predecessor and successor, so a full walk across the roster needs no stack and no recursion. It was the last tree this book builds on the memory chip, and it is worth naming the assumption every tree from 5.1 to 5.5 quietly rode: to visit a child, follow a pointer. In memory that hop is among the cheapest things a processor does — the plain search tree of 5.3, the AVL rotations of 5.4 and the threads of 5.5 all spend hops the way a ledger spends ink, never counting them. This lesson takes the tree off the memory chip and puts it on the disk, and the hop — free until now — turns out to be the only cost worth counting.',
+    text: 'Lesson 5.5 gave us the threaded tree — a binary search tree whose empty child lanes carry threads to predecessor and successor, so a full walk across the roster needs no stack and no recursion. That was the last tree this book builds on the memory chip. Now pause and notice a quiet assumption. Every tree from 5.1 to 5.5 rode it without saying so: to visit a child, follow a pointer. In memory, that little hop is among the cheapest things a processor does. The plain search tree of 5.3, the AVL rotations of 5.4 and the threads of 5.5 all spent hops the way a tea-stall ledger spends ink — nobody counted them. This lesson takes the tree off the memory chip and puts it on the disk. And the hop, free until now, turns out to be the only cost worth counting. That one swap — memory chip for disk — is the whole story of this lesson.',
   },
 
   {
     kind: 'para',
-    text: 'The reason is the disk’s unit of trade. Memory answers a request for one word at a time; a disk never does. A disk reads **blocks** — the **block**, or **page**, is the fixed-size unit of transfer, and every read moves a whole block whether the query wanted one booking from it or all of it. One read also outlasts many thousands of memory hops: the arm must seek, the platter must spin, and only then does the block arrive — whole — in a small region of memory the database calls its **buffer**. So the cost unit of this lesson is not the comparison but the **disk probe**: one probe is one block read, and once a block has arrived, scanning any part of it is free. A structure for the disk is judged by a single question, asked in this currency: how many probes does a lookup pay?',
+    text: 'Here is the reason: the disk has its own unit of trade. Memory answers a request for one word at a time. A disk never does. A disk reads **blocks** — the **block**, or **page**, is the fixed-size unit of transfer, and every read moves a whole block, whether the query wanted one booking from it or all of it. Think of a thali plate: the kitchen always sends the whole plate, and you take what you like. The disk is the same. You ask for one booking. It sends the whole block. But here is the good news: once the block is home, everything inside it is yours to read for free. One read also outlasts many thousands of memory hops. The arm must seek. The platter must spin. Only then does the block arrive — whole — in a small region of memory the database calls its **buffer**. So the cost unit of this lesson is not the comparison but the **disk probe**: one probe is one block read. And once a block has arrived, scanning any part of it is free. A structure for the disk is judged by a single question, asked in this currency: how many probes does a lookup pay?',
   },
 
   {
     kind: 'para',
-    text: 'Notice what the block does to every structure this book has already built. The linked list of chapter 3, the stack and the queue of chapter 4, the search trees of this chapter — in memory they were judged by comparisons and pointer hops, both nearly free. On disk the same shapes are judged by probes: a linked-list walk across a million records is a million probes, one block at a time, and the binary spine, as the next paragraph counts, is twenty. The lesson for the designer is blunt: on disk, width is worth more than cleverness. A structure that touches fewer blocks wins, even when it does more arithmetic inside each one — because the arithmetic happens in the buffer, on a block that has already been paid for.',
+    text: 'Notice what the block does to every structure this book has already built. The linked list of chapter 3. The stack and the queue of chapter 4. The search trees of this chapter. In memory, they were judged by comparisons and pointer hops, and both were nearly free. On disk, the same shapes are judged by probes. A linked-list walk across a million records is a million probes, one block at a time. The binary spine, as the next paragraph counts, is twenty. The lesson for the designer is blunt: on disk, width is worth more than cleverness. A structure that touches fewer blocks wins — even when it does more arithmetic inside each one. Why? Because the arithmetic happens in the buffer, on a block that has already been paid for.',
   },
 
   {
     kind: 'para',
-    text: 'The valley’s reservation archive makes the question urgent. The archive holds 1,000,000 bookings — years of the Amba Valley Railway’s ticketing history — and it lives on the disk. Index it with the balanced binary search tree of 5.3 and 5.4, one node per block, and the arithmetic of the spine is unforgiving: a binary tree over 1,000,000 keys runs ⌈log₂ 1,000,001⌉ = 20 levels tall. The bounding powers show why the ceiling lands there: 2¹⁹ = 524,288 falls short of 1,000,001, and 2²⁰ = 1,048,576 covers it — nineteen levels cannot hold a million and one keys, twenty can. Every level of a worst-case descent sits in its own block, each read buys a factor of 2, and the spine pays twenty probes to find one booking. On an archive queried all day long, that is a census the railway cannot afford.',
+    text: 'The valley’s reservation archive makes the question urgent. The archive holds 1,000,000 bookings — years of the Amba Valley Railway’s ticketing history — and it lives on the disk. Now index it with the balanced binary search tree of 5.3 and 5.4, one node per block. The arithmetic of the spine is unforgiving: a binary tree over 1,000,000 keys runs ⌈log₂ 1,000,001⌉ = 20 levels tall. The bounding powers show why the ceiling lands there. 2¹⁹ = 524,288 falls short of 1,000,001. 2²⁰ = 1,048,576 covers it. Nineteen levels cannot hold a million and one keys; twenty can. Try it yourself: keep doubling from 1, and you cross a million only at the twentieth step. Every level of a worst-case descent sits in its own block. Each read buys a factor of 2. So the spine pays twenty probes to find one booking. On an archive queried all day long, that is a census the railway cannot afford.',
   },
 
   {
     kind: 'para',
-    text: 'The repair is not a cleverer balance — the binary spine is already perfectly balanced — it is the **fan-out**. A binary node spends an entire block to separate two ways down, and a block is roomy: the waste, not the balance, is the problem. Size the node to the block instead. Let one node hold not one key but a sorted run of keys, and not two children but a whole family of child lanes, and a single read buys not a factor of 2 but a factor of a hundred. The census then writes itself, and it is the census this lesson pins: the archive’s index stands three rungs tall — a root block, then 100 blocks, then 10,000 leaf blocks carrying 100 bookings each — and behind it stand 100 × 100 × 100 = 100³ = 1,000,000 booking slots. A lookup reads one block per rung: the **3-probe archive**. Twenty probes became three, and not one booking moved.',
+    text: 'The repair is not a cleverer balance. The binary spine is already perfectly balanced. The repair is the **fan-out** — how many ways down one node offers. A binary node spends an entire block to separate just two ways down. And a block is roomy. So the waste, not the balance, is the problem. Size the node to the block instead. Let one node hold not one key but a sorted run of keys. Let it hold not two children but a whole family of child lanes. Then a single read buys not a factor of 2 but a factor of a hundred. The census then writes itself, and it is the census this lesson pins. The archive’s index stands three rungs tall: a root block, then 100 blocks, then 10,000 leaf blocks carrying 100 bookings each. Read the census slowly. One block at the top. One hundred below it. Ten thousand at the bottom. Behind it stand 100 × 100 × 100 = 100³ = 1,000,000 booking slots. A lookup reads one block per rung. That is the **3-probe archive**. Twenty probes became three, and not one booking moved.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'external memory', def: 'Storage beyond the memory chip — the disk. Its unit of trade is the block, and its cost unit is the probe; every structure in this lesson is priced in probes.' },
-      { term: 'block (page)', def: 'The fixed-size unit of disk transfer. A read moves a whole block into the buffer, whether one booking or a hundred was wanted from it.' },
-      { term: 'disk probe', def: 'One block read — the census unit of external work. Scanning inside an arrived block is memory-speed and costs no further probe.' },
-      { term: 'buffer', def: 'The region of memory where an arrived block is held; all comparisons and scans happen here, on blocks already paid for.' },
-      { term: 'fan-out', def: 'The number of children a node offers a descent — 2 for the binary node, 100 for the archive’s node. Each probe buys one factor of the fan-out.' },
-      { term: 'multiway node', def: 'A node holding many sorted keys over many child lanes — the node sized to fill a block, so every probe buys a whole block’s worth of narrowing.' },
+      { term: 'external memory', def: 'Storage beyond the memory chip — the disk, where the archive lives. Its unit of trade is the block, and its cost unit is the probe; every structure in this lesson is priced in probes.' },
+      { term: 'block (page)', def: 'The fixed-size unit of disk transfer. A read moves a whole block into the buffer, whether one booking or a hundred was wanted from it. The plate always arrives full.' },
+      { term: 'disk probe', def: 'One block read — the unit that counts external work. Scanning inside an arrived block runs at memory speed and costs no further probe.' },
+      { term: 'buffer', def: 'The region of memory where an arrived block is held. All comparisons and scans happen here, on blocks already paid for.' },
+      { term: 'fan-out', def: 'The number of children a node offers a descent — 2 for the binary node, 100 for the archive’s node. Each probe buys one factor of the fan-out, like one step of the ladder.' },
+      { term: 'multiway node', def: 'A node holding many sorted keys over many child lanes. It is the node sized to fill a block, so every probe buys a whole block’s worth of narrowing.' },
     ],
   },
 
@@ -254,18 +254,18 @@ export const blocks56a: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'The probe census — comparisons are free, block reads are priced',
-    text: 'Balance in memory was about comparison counts: the AVL rotations of 5.4 saved comparisons by keeping the height near the logarithm of n. On disk the comparison count barely matters, because a block that has arrived is scanned in the buffer at no probe cost. What matters is the height measured in block reads — the number of rungs a descent must touch. The whole external-balance project of this lesson is one sentence: make every probe buy as much narrowing as a block can hold. The binary node buys a factor of 2 with a whole block; the archive’s node buys a factor of 100 with the same block; the tree that fits the block wins the disk.',
+    text: 'In memory, balance was about comparison counts: the AVL rotations of 5.4 saved comparisons by keeping the height near the logarithm of n. On disk, the comparison count barely matters. A block that has arrived is scanned in the buffer at no probe cost. What matters is the height measured in block reads — the number of rungs a descent must touch. So the whole external-balance project of this lesson is one sentence: make every probe buy as much narrowing as a block can hold. In five-year-old words: the trip to the disk is the only thing you pay for. Once the block is home, the comparisons inside it are free. The binary node buys a factor of 2 with a whole block. The archive’s node buys a factor of 100 with the same block. The tree that fits the block wins the disk.',
   },
 
   {
     kind: 'example',
-    title: 'Illustration 1. Walk the archive’s probe census',
+    title: 'Illustration 1. Count the archive’s probes',
     steps: [
-      'Take the binary spine first: the archive holds 1,000,000 bookings, one node per block, so the tree needs levels enough for 1,000,001 keys — and the bounding powers settle the height: 2¹⁹ = 524,288 falls short, 2²⁰ = 1,048,576 covers, so the height is ⌈log₂ 1,000,001⌉ = 20 levels, each in its own block.',
-      'So, a worst-case lookup reads one block per level — twenty probes — because every hop crosses a block boundary and the disk sells nothing smaller than a block.',
-      'Now, take the 100-way archive: rung 1 is one root block, rung 2 holds 100 blocks, rung 3 holds 10,000 leaf blocks carrying 100 bookings each — and the capacity census is 100 × 100 × 100 = 100³ = 1,000,000 booking slots.',
-      'Check the descent: read the root — one probe, a hundred ways down; read one rung-2 block — a second probe, a hundred ways down again; read one leaf block — the third probe — and its hundred bookings scan in the buffer at no further read.',
-      'Hence the census: twenty probes against three on the same million bookings — the fan-out, not the balance, is what the disk pays for.',
+      'Take the binary spine first. The archive holds 1,000,000 bookings, one node per block, so the tree needs levels enough for 1,000,001 keys. The bounding powers settle the height: 2¹⁹ = 524,288 falls short, 2²⁰ = 1,048,576 covers, so the height is ⌈log₂ 1,000,001⌉ = 20 levels, each in its own block.',
+      'So, a worst-case lookup reads one block per level — twenty probes. Every hop crosses a block boundary, and the disk sells nothing smaller than a block.',
+      'Now, take the 100-way archive. Rung 1 is one root block. Rung 2 holds 100 blocks. Rung 3 holds 10,000 leaf blocks carrying 100 bookings each. The capacity census is 100 × 100 × 100 = 100³ = 1,000,000 booking slots.',
+      'Check the descent. Read the root — one probe, a hundred ways down. Read one rung-2 block — a second probe, a hundred ways down again. Read one leaf block — the third probe — and its hundred bookings scan in the buffer at no further read.',
+      'Hence the census: twenty probes against three, on the same million bookings. The fan-out, not the balance, is what the disk pays for.',
     ],
     answer: 'Binary spine: height ⌈log₂ 1,000,001⌉ = 20 levels, one read per level — 20 probes. The 100-way archive: three rungs, one read per rung — 3 probes, with capacity census 100³ = 1,000,000.',
   },
@@ -274,17 +274,17 @@ export const blocks56a: Block[] = [
 
   {
     kind: 'para',
-    text: 'The structure that formalises the fan-out is the **B-tree**, and its whole discipline is a census — a band of fullness every node must live inside. Fix one number, the **minimum degree** t ≥ 2. Every node except the root holds between t − 1 and 2t − 1 keys, sorted within the node. Every internal node except the root owns between t and 2t children. The root is exempt from the floors — it may hold as little as a single key — and every leaf sits on the same rung, so every descent is the same length whatever it seeks. Between the keys sit the child lanes, one more lane than there are keys: a node holding k keys owns k + 1 lanes, and key kᵢ routes the descent — everything in the lane before it is smaller than kᵢ, everything in the lane after it is larger. The search law of 5.3 arrives intact; only the arity has changed.',
+    text: 'The structure that formalises the fan-out is the **B-tree**. Think of a station board that lists many trains, not just two. Its whole discipline is a census — a band of fullness every node must live inside. Fix one number, the **minimum degree** t ≥ 2. Now the rules. Every node except the root holds between t − 1 and 2t − 1 keys, sorted within the node. Every internal node except the root owns between t and 2t children. The root is exempt from the floors — it may hold as little as a single key. And every leaf sits on the same rung, so every descent is the same length, whatever it seeks. Between the keys sit the child lanes. There is always one more lane than there are keys: a node holding k keys owns k + 1 lanes. And key kᵢ routes the descent. Everything in the lane before it is smaller than kᵢ. Everything in the lane after it is larger. The search law of 5.3 arrives intact. Only the arity — how many children a node may own — has changed. So a B-tree is the binary search tree, taught to carry a hundred keys instead of one.',
   },
 
   {
     kind: 'para',
-    text: 'The smallest legal degree is already instructive, and the census has a name for it. At t = 2 every non-root node holds between 1 and 3 keys, and every non-root internal node owns between 2 and 4 children — the children count names the shape: the **2-3-4 tree**, whose nodes are 2-nodes, 3-nodes and 4-nodes. This is the narrowest tree the law permits, and it is already twice as wide as the binary node. The census has no t = 1: a degree-1 band would run from t − 1 = 0 keys to 2t − 1 = 1 key, letting a node go empty while buying a factor of barely two with its block — the law refuses both. At the archive’s end, t = 100: every non-root node holds between 99 and 199 keys and routes among 100 to 200 lanes. A block that can carry 199 sorted keys of routing is a roomy block, and that room is the entire design — the node is sized to fill the block, so every probe buys a whole block’s worth of narrowing.',
+    text: 'The smallest legal degree is already instructive, and the census has a name for it. At t = 2, every non-root node holds between 1 and 3 keys. Every non-root internal node owns between 2 and 4 children. The children count names the shape: the **2-3-4 tree**, whose nodes are 2-nodes, 3-nodes and 4-nodes. This is the narrowest tree the law permits. It is already twice as wide as the binary node. The census has no t = 1. A degree-1 band would run from t − 1 = 0 keys to 2t − 1 = 1 key. That would let a node go empty while buying a factor of barely two with its block — the law refuses both. A node that empty could promise nothing. At the archive’s end, t = 100: every non-root node holds between 99 and 199 keys and routes among 100 to 200 lanes. A block that can carry 199 sorted keys of routing is a roomy block. That room is the entire design. The node is sized to fill the block, so every probe buys a whole block’s worth of narrowing.',
   },
 
   {
     kind: 'para',
-    text: 'Both edges of the band are earned, and both are block arithmetic. The ceiling exists because a node must fit its block: pack a node past 2t − 1 keys and it no longer fits the page it lives on — the census simply forbids the overpacking. The floor exists because of the **split**. When a descent meets a full node — 2t − 1 keys — it splits the node before asking it to absorb anything: the median key, the t-th, moves up to the parent, and the two sides land with t − 1 keys each. Count the payout: (t − 1) + 1 + (t − 1) = 2t − 1 — the full node’s census exactly redistributed into two legal minimum nodes and one promoted key. The floor is not an arbitrary kindness; it is precisely what a split manufactures, which is why the tree can promise it forever. The full mechanics of splits, borrows and merges on insert and delete are the database’s daily business, and this lesson hands them over with the index itself — the census and the promise are ours, the maintenance schedule is not.',
+    text: 'Why does the band have edges? Both edges are earned, and both are block arithmetic. The ceiling exists because a node must fit its block. Pack a node past 2t − 1 keys and it no longer fits the page it lives on. The census simply forbids the overpacking. The floor exists because of the **split** — the move that cuts one full node in two. When a descent meets a full node — 2t − 1 keys — it splits the node before asking it to absorb anything. The median key, the t-th, moves up to the parent. The two sides land with t − 1 keys each. Now count the payout: (t − 1) + 1 + (t − 1) = 2t − 1 — the full node’s census, exactly redistributed into two legal minimum nodes and one promoted key. The floor is not an arbitrary kindness. It is precisely what a split manufactures, which is why the tree can promise it forever. The full mechanics of splits, borrows and merges on insert and delete are the database’s daily business. This lesson hands them over with the index itself. The census and the promise are ours; the maintenance schedule is not.',
   },
 
   {
@@ -296,11 +296,11 @@ export const blocks56a: Block[] = [
   {
     kind: 'terms',
     items: [
-      { term: 'B-tree', def: 'The multiway search tree of the census: every non-root node holds t − 1 … 2t − 1 sorted keys, every non-root internal owns t … 2t children, and every leaf sits on the same rung.' },
-      { term: 'minimum degree', def: 'The number t ≥ 2 that pins a tree’s band: floors of t − 1 keys and t children, ceilings of 2t − 1 keys and 2t children, for every node but the root.' },
-      { term: '2-3-4 tree', def: 'The B-tree at t = 2 — every non-root node holds 1 … 3 keys and every non-root internal owns 2 … 4 children; the nodes are 2-nodes, 3-nodes and 4-nodes.' },
-      { term: 'root exemption', def: 'The root owes no floor: it may hold a single key between two children while every other node obeys the band.' },
-      { term: 'split', def: 'The move that manufactures the floor: a full node’s median key moves up, and the two sides land at t − 1 keys each — (t − 1) + 1 + (t − 1) = 2t − 1.' },
+      { term: 'B-tree', def: 'The multiway search tree of the census. Every non-root node holds t − 1 … 2t − 1 sorted keys; every non-root internal owns t … 2t children; and every leaf sits on the same rung.' },
+      { term: 'minimum degree', def: 'The number t ≥ 2 that pins a tree’s band. It sets the floors — t − 1 keys and t children — and the ceilings — 2t − 1 keys and 2t children — for every node but the root.' },
+      { term: '2-3-4 tree', def: 'The B-tree at t = 2. Every non-root node holds 1 … 3 keys, and every non-root internal owns 2 … 4 children; the nodes are 2-nodes, 3-nodes and 4-nodes.' },
+      { term: 'root exemption', def: 'The root owes no floor. It may hold a single key between two children, while every other node obeys the band.' },
+      { term: 'split', def: 'The move that manufactures the floor. A full node’s median key moves up, and the two sides land at t − 1 keys each — (t − 1) + 1 + (t − 1) = 2t − 1.' },
     ],
   },
 
@@ -308,18 +308,18 @@ export const blocks56a: Block[] = [
     kind: 'callout',
     tone: 'definition',
     title: 'THE B-TREE CENSUS — the contract every node signs',
-    text: 'Minimum degree t ≥ 2, fixed once for the whole tree. Keys sorted within every node. Every non-root node: at least t − 1 and at most 2t − 1 keys. Every non-root internal node: at least t and at most 2t children — keys always one fewer than children. The root: exempt from the floors, as little as one key between two children. Every leaf: the same rung, so every descent pays the same probe count. And the routing law inside every node: key kᵢ stands over the boundary between lane cᵢ₋₁ and lane cᵢ — smaller keys live below it left, larger below it right. Six clauses, one contract — and the height law of the next section is the wage the contract pays.',
+    text: 'Minimum degree t ≥ 2, fixed once for the whole tree. Keys sorted within every node. Every non-root node: at least t − 1 and at most 2t − 1 keys. Every non-root internal node: at least t and at most 2t children — keys always one fewer than children. The root: exempt from the floors, as little as one key between two children. Every leaf: the same rung, so every descent pays the same probe count. And the routing law inside every node: key kᵢ stands over the boundary between lane cᵢ₋₁ and lane cᵢ — smaller keys live below it left, larger below it right. Six clauses, one contract — and the height law of the next section is the wage the contract pays. In five-year-old words: every box but the top one keeps a fair number of keys — never too empty, never too full for its block. The top box may be small. All the leaves stand on the same floor, so every search climbs the same number of steps. And each key in a box is a signpost: smaller things live to its left, bigger things to its right.',
   },
 
   {
     kind: 'example',
-    title: 'Illustration 2. Run the census at t = 2 and t = 100',
+    title: 'Illustration 2. Read the census at t = 2 and t = 100',
     steps: [
-      'Take t = 2 first: the key band runs t − 1 = 1 to 2t − 1 = 3, and the children band runs t = 2 to 2t = 4 — every non-root node holds 1 … 3 keys, every non-root internal node owns 2 … 4 children: the 2-3-4 census.',
-      'So, check the keys-children law at both edges: the minimum 1 = 2 − 1, the maximum 3 = 4 − 1 — a node holding k keys always owns k + 1 lanes.',
-      'Now, take t = 100, the archive’s degree: the key band runs 99 to 199 and the children band 100 to 200 — and again 99 = 100 − 1 and 199 = 200 − 1, the same law at the top of the band.',
-      'Check the block budget behind it: a full archive node routes among 200 lanes with 199 keys, and a block that carries 199 sorted keys of routing is the roominess the whole design spends — at the floor, even a sparse node still routes 100 ways.',
-      'Hence the census at both degrees: t = 2 — 1 … 3 keys over 2 … 4 children; t = 100 — 99 … 199 keys over 100 … 200 children; the band slides with t, the law never changes.',
+      'Take t = 2 first. The key band runs t − 1 = 1 to 2t − 1 = 3. The children band runs t = 2 to 2t = 4. So every non-root node holds 1 … 3 keys, and every non-root internal node owns 2 … 4 children: the 2-3-4 census.',
+      'So, check the keys-children law at both edges: the minimum 1 = 2 − 1, and the maximum 3 = 4 − 1. A node holding k keys always owns k + 1 lanes.',
+      'Now, take t = 100, the archive’s degree. The key band runs 99 to 199, and the children band 100 to 200. Again 99 = 100 − 1 and 199 = 200 − 1 — the same law at the top of the band.',
+      'Check the block budget behind it. A full archive node routes among 200 lanes with 199 keys. A block that carries 199 sorted keys of routing is the roominess the whole design spends. And at the floor, even a sparse node still routes 100 ways.',
+      'Hence the census at both degrees. t = 2 — 1 … 3 keys over 2 … 4 children. t = 100 — 99 … 199 keys over 100 … 200 children. The band slides with t; the law never changes.',
     ],
     answer: 'At t = 2: 1 … 3 keys, 2 … 4 children — the 2-3-4 census. At t = 100: 99 … 199 keys, 100 … 200 children. Keys = children − 1 at every edge of both bands; the root owes no floor.',
   },
@@ -337,7 +337,7 @@ export const blocks56a: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the census as a promise and the archive’s arithmetic begins to close by itself. A degree-100 node routes among at least 100 lanes — the sparsest legal node still buys a factor of a hundred — so even the emptiest archive the law permits fans out fast, rung after rung. The chapter’s standing question, asked now in probes, follows at once: how tall can a million-key tree of degree 100 possibly be? The answer is a closed formula — the height law — and proving it is the next section’s first work. Before that, one piece of housekeeping: the search itself, which on disk becomes the simplest possible loop — read a block, scan it in the buffer, follow one lane, repeat — and whose whole cost is the rung count.',
+    text: 'Read the census as a promise, and the archive’s arithmetic begins to close by itself. A degree-100 node routes among at least 100 lanes. Even the sparsest legal node still buys a factor of a hundred. So even the emptiest archive the law permits fans out fast, rung after rung. The chapter’s standing question, asked now in probes, follows at once: how tall can a million-key tree of degree 100 possibly be? The answer is a closed formula — the height law. Proving it is the next section’s first work. Before that, one piece of housekeeping: the search itself. On disk it becomes the simplest possible loop. Read a block. Scan it in the buffer. Follow one lane. Repeat. Its whole cost is the rung count.',
   },
 ]
 
@@ -356,7 +356,7 @@ export const blocks56b: Block[] = [
 
   {
     kind: 'para',
-    text: 'The search on a B-tree is the binary search of chapter 1 wearing blocks, and it is worth writing down before the law, because the law prices exactly this loop. Read the root block: it arrives whole in the buffer, and finding the first key at or past the target inside it costs no probe — memory-speed work on a block already paid for. If that key equals the target, the booking is found. If the node is a leaf, the archive holds no such booking — a miss, honestly priced. Otherwise follow the one lane the keys point to, read that block, and repeat. One probe per rung, and nothing else: the loop’s whole cost is the rung count, and the rung count is exactly what the height law bounds.',
+    text: 'The search on a B-tree is the binary search of chapter 1 wearing blocks. It is worth writing down before the law, because the law prices exactly this loop. Read the root block. It arrives whole in the buffer. Finding the first key at or past the target inside it costs no probe — memory-speed work on a block already paid for. If that key equals the target, the booking is found. If the node is a leaf, the archive holds no such booking — a miss, honestly priced. Otherwise follow the one lane the keys point to, read that block, and repeat. One probe per rung, and nothing else. Try it in your head. Read a block. Scan it. Step down. That is the whole loop. The loop’s whole cost is the rung count. And the rung count is exactly what the height law bounds.',
   },
 
   {
@@ -375,14 +375,14 @@ export const blocks56b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Now the law, stated plainly. A B-tree of n keys and minimum degree t stands at most ⌈logₜ((n + 1)/2)⌉ rungs tall — rungs counted in block reads, the root’s block included, which is the census this chapter has used since the zone tree of 5.1: the height is the length of the longest descent. The reservation archive evaluates the law on the spot. With n = 1,000,000 and t = 100, the law reads ⌈log₁₀₀ 500,000.5⌉, because (n + 1)/2 = 500,000.5 — and the bounding powers settle the ceiling: 100² = 10,000 falls short of 500,000.5, and 100³ = 1,000,000 covers it, so the logarithm sits strictly between 2 and 3, and its ceiling is 3. Even the emptiest legal degree-100 tree over a million keys is three reads tall. The 3-probe archive is not a lucky drawing — it is a theorem.',
+    text: 'Now the law, stated plainly. A B-tree of n keys and minimum degree t stands at most ⌈logₜ((n + 1)/2)⌉ rungs tall. Rungs are counted in block reads, the root’s block included. This is the census this chapter has used since the zone tree of 5.1: the height is the length of the longest descent. The reservation archive evaluates the law on the spot. With n = 1,000,000 and t = 100, the law reads ⌈log₁₀₀ 500,000.5⌉, because (n + 1)/2 = 500,000.5. The bounding powers settle the ceiling. 100² = 10,000 falls short of 500,000.5. 100³ = 1,000,000 covers it. So the logarithm sits strictly between 2 and 3, and its ceiling is 3. Even the emptiest legal degree-100 tree over a million keys is three reads tall. The 3-probe archive is not a lucky drawing. It is a theorem.',
   },
 
   {
     kind: 'callout',
     tone: 'theorem',
     title: 'THE HEIGHT LAW — the sparsest census pays the bound',
-    text: 'Count the sparsest tree the census allows: the root at its exempt minimum of 1 key and 2 children; every node past the root at its floor of t − 1 keys and t children. Rung 2 then holds at least 2 nodes, rung 3 at least 2t, rung i at least 2tⁱ⁻² — and the geometric sum pays out to n ≥ 2tʰ⁻¹ − 1 for a tree h rungs tall. Solve for h and take the whole-block ceiling: h ≤ ⌈logₜ((n + 1)/2)⌉. At the archive, t = 100 and n = 1,000,000: the argument (n + 1)/2 = 500,000.5 sits between 100² = 10,000 and 100³ = 1,000,000, so the law reads ⌈log₁₀₀ 500,000.5⌉ = 3 — three reads, even for the emptiest legal shape.',
+    text: 'Count the sparsest tree the census allows. The root sits at its exempt minimum of 1 key and 2 children. Every node past the root sits at its floor of t − 1 keys and t children. Rung 2 then holds at least 2 nodes. Rung 3 holds at least 2t. Rung i holds at least 2tⁱ⁻². The geometric sum pays out to n ≥ 2tʰ⁻¹ − 1 for a tree h rungs tall. Solve for h and take the whole-block ceiling: h ≤ ⌈logₜ((n + 1)/2)⌉. At the archive, t = 100 and n = 1,000,000. The argument (n + 1)/2 = 500,000.5 sits between 100² = 10,000 and 100³ = 1,000,000. So the law reads ⌈log₁₀₀ 500,000.5⌉ = 3 — three reads, even for the emptiest legal shape. In five-year-old words: even the emptiest legal tree is short, because every box on the way down offers at least t doors.',
   },
 
   {
@@ -393,22 +393,22 @@ export const blocks56b: Block[] = [
       {
         label: 'The sparsest census',
         formula: 'n \\ge 2t^{h-1} - 1',
-        explanation: 'The root holds its exempt minimum — 1 key, 2 children. Every node past the root holds its floor: t − 1 keys, t children. Rung 2 carries at least 2 nodes, rung 3 at least 2t, rung i at least 2tⁱ⁻² nodes, and the geometric sum of all the floors is 2tʰ⁻¹ − 1 keys even in the emptiest legal shape.',
+        explanation: 'The root holds its exempt minimum — 1 key, 2 children. Every node past the root holds its floor: t − 1 keys, t children. Rung 2 carries at least 2 nodes. Rung 3 carries at least 2t. Rung i carries at least 2tⁱ⁻² nodes. The geometric sum of all the floors is 2tʰ⁻¹ − 1 keys, even in the emptiest legal shape.',
       },
       {
         label: 'Solve for the height',
         formula: 't^{h-1} \\le \\frac{n+1}{2}',
-        explanation: 'Rearrange the sparsest census: h − 1 rungs of t-fold fan-out must reach at least (n + 1)/2 keys’ worth of room, so tʰ⁻¹ cannot exceed (n + 1)/2. The 2 that divides is the sparsest root’s two children — the census counts the tree as one key on top and two sparse families below.',
+        explanation: 'Rearrange the sparsest census. The h − 1 rungs of t-fold fan-out must reach at least (n + 1)/2 keys’ worth of room. So tʰ⁻¹ cannot exceed (n + 1)/2. The 2 that divides is the sparsest root’s two children. The census counts the tree as one key on top and two sparse families below.',
       },
       {
         label: 'The whole-block ceiling',
         formula: 'h \\le \\lceil \\log_t \\frac{n+1}{2} \\rceil',
-        explanation: 'The height is a whole number of block reads, and the tight whole-number reading of the inequality is the pinned law: take the ceiling of the logarithm. The archive’s own arithmetic below will confirm the form.',
+        explanation: 'The height is a whole number of block reads. The tight whole-number reading of the inequality is the pinned law: take the ceiling of the logarithm. The archive’s own arithmetic below will confirm the form.',
       },
       {
         label: 'The archive walked',
         formula: '\\lceil \\log_{100} 500{,}000.5 \\rceil = 3',
-        explanation: 'With (n + 1)/2 = 500,000.5: the base-100 ladder reads 100² = 10,000 below it and 100³ = 1,000,000 above it, so the logarithm sits strictly between 2 and 3 — and its ceiling is 3.',
+        explanation: 'With (n + 1)/2 = 500,000.5: the base-100 ladder reads 100² = 10,000 below it, and 100³ = 1,000,000 above it. So the logarithm sits strictly between 2 and 3 — and its ceiling is 3.',
       },
     ],
     result: 'h ≤ ⌈log₁₀₀ 500,000.5⌉ = 3 — even the sparsest degree-100 archive over 1,000,000 keys stands three reads tall: the 3-probe archive, now a theorem.',
@@ -418,59 +418,59 @@ export const blocks56b: Block[] = [
     kind: 'formula',
     name: 'The B-tree height law',
     latex: 'h \\le \\lceil \\log_t \\frac{n+1}{2} \\rceil',
-    note: 'A B-tree of n keys and minimum degree t ≥ 2 stands at most ⌈logₜ((n + 1)/2)⌉ rungs tall — rungs counted in block reads. The archive: ⌈log₁₀₀ 500,000.5⌉ = 3.',
+    note: 'A B-tree of n keys and minimum degree t ≥ 2 stands at most ⌈logₜ((n + 1)/2)⌉ rungs tall — rungs counted in block reads, the root’s block included. The archive: ⌈log₁₀₀ 500,000.5⌉ = 3.',
   },
 
   {
     kind: 'formula',
     name: 'The fullest census',
     latex: 'n \\le (2t)^h - 1',
-    note: 'A degree-t tree h rungs tall holds at most (2t)ʰ − 1 keys — every node packed at 2t − 1 keys, every lane filled. At t = 2, h = 2 that is 4² − 1 = 15 keys: a root of 3 over 4 leaves of 3. The archive’s million sits far under its ceiling.',
+    note: 'A degree-t tree h rungs tall holds at most (2t)ʰ − 1 keys — every node packed at 2t − 1 keys, every lane filled. At t = 2, h = 2, that is 4² − 1 = 15 keys: a root of 3 over 4 leaves of 3. The archive’s million sits far under its ceiling.',
   },
 
   {
     kind: 'example',
-    title: 'Illustration 3. The archive’s height, walked and sandwiched',
+    title: 'Illustration 3. The archive’s height, walked and checked',
     steps: [
-      'Take the law’s argument first: (n + 1)/2 = (1,000,000 + 1)/2 = 500,000.5 — the 2 divides because the sparsest root owns 2 children, so the census counts the tree as one key on top and two sparse families below, each carrying its half.',
-      'So, place the argument on the base-100 ladder: 100² = 10,000 falls short of 500,000.5, and 100³ = 1,000,000 covers it — the logarithm sits strictly between 2 and 3, so its ceiling is 3.',
-      'Now, check the sandwich from below: the sparsest 3-read tree holds at least 2 × 100² − 1 = 19,999 keys, and the archive’s 1,000,000 fits with room to spare — three reads always suffice.',
-      'Check the sandwich from above: the sparsest 4-read tree holds at least 2 × 100³ − 1 = 1,999,999 keys — more than the archive owns, so a fourth read can never be forced on a million keys.',
-      'Hence the height census closes: every degree-100 B-tree over a million bookings, the emptiest legal shape included, stands three reads tall — the valley’s archive is exactly that: the 3-probe archive, walked.',
+      'Take the law’s argument first: (n + 1)/2 = (1,000,000 + 1)/2 = 500,000.5. The 2 divides because the sparsest root owns 2 children. The census counts the tree as one key on top and two sparse families below, each carrying its half.',
+      'So, place the argument on the base-100 ladder. 100² = 10,000 falls short of 500,000.5. 100³ = 1,000,000 covers it. The logarithm sits strictly between 2 and 3, so its ceiling is 3.',
+      'Now, check the sandwich from below. The sparsest 3-read tree holds at least 2 × 100² − 1 = 19,999 keys. The archive’s 1,000,000 fits with room to spare. Three reads always suffice.',
+      'Check the sandwich from above. The sparsest 4-read tree holds at least 2 × 100³ − 1 = 1,999,999 keys. That is more than the archive owns, so a fourth read can never be forced on a million keys.',
+      'Hence the height census closes. Every degree-100 B-tree over a million bookings — the emptiest legal shape included — stands three reads tall. The valley’s archive is exactly that: the 3-probe archive, walked.',
     ],
     answer: 'h ≤ ⌈log₁₀₀ 500,000.5⌉ = 3. The sparsest 3-read tree holds at least 19,999 keys — a million fits; the sparsest 4-read tree needs at least 1,999,999 — never forceable. The archive stands three reads tall.',
   },
 
   {
     kind: 'para',
-    text: 'Two readings of the law deserve a pause, because both are examiners’ favourites. First, the bound is a worst case over the sparsest legal shape: a tree kept fuller stands only shallower, never taller, than the bound — the law prices the emptiest archive the census permits and still returns 3. Second, the dividing 2 is not decoration. The census counts the sparsest root’s two children, and that halving turns a plain logarithm of n into a logarithm of (n + 1)/2 — worth exactly one read at the narrow degrees: at t = 2 over the same million keys, the law pins 19 reads where the balanced binary spine needs 20 levels. Forget the halving and you will answer 20 where the law pins 19 — one whole read, invented from nothing.',
+    text: 'Two readings of the law deserve a pause, because both are examiners’ favourites. First, the bound is a worst case over the sparsest legal shape. A tree kept fuller stands only shallower, never taller, than the bound. The law prices the emptiest archive the census permits, and still returns 3. Second, the dividing 2 is not decoration. The census counts the sparsest root’s two children. That halving turns a plain logarithm of n into a logarithm of (n + 1)/2. It is worth exactly one read at the narrow degrees: at t = 2 over the same million keys, the law pins 19 reads, where the balanced binary spine needs 20 levels. Forget the halving and you will answer 20 where the law pins 19 — one whole read, invented from nothing.',
   },
 
   { kind: 'heading', text: 'The B+ variant — a pure index over a chain of leaves' },
 
   {
     kind: 'para',
-    text: 'The B-tree serves a single lookup perfectly, but the railway asks a second question the pure B-tree answers badly: the between-dates query. The fare archive must return every fare revision whose date falls between two given dates — not one booking but a run of them, packed leaf to leaf in date order. A plain B-tree can serve the run, but each new leaf it finds demands a fresh descent from the root: three probes, three probes, three probes again, for leaf blocks that were sitting side by side on the disk all along. The waste is structural — the tree has no way down except from the top. The **B+ tree** fixes it with two changes, and both are worth pinning precisely.',
+    text: 'The B-tree serves a single lookup perfectly. But the railway asks a second question, and the plain B-tree answers it badly: the between-dates query. The fare archive must return every fare revision whose date falls between two given dates. That is not one booking. It is a run of them, packed leaf to leaf in date order. Say the dates aloud: from April to December. The archive must fetch every fare in that window, in order, leaf by leaf. A plain B-tree can serve the run. But each new leaf it finds demands a fresh descent from the root: three probes, three probes, three probes again. And all for leaf blocks that were sitting side by side on the disk all along. The waste is structural — the tree has no way down except from the top. The **B+ tree** fixes it with two changes. Both are worth pinning precisely.',
   },
 
   {
     kind: 'para',
-    text: 'First, the internal nodes become a **pure index**. No fare record rides an internal key: the internals hold route markers only — copies of keys that also live down below — and **all the data sits in the leaves**. Second, the leaves are chained: each leaf block carries a pointer to its right neighbour, leaf to leaf in key order, so the whole bottom rung is one walkable sequence — the **leaf chain**, the database’s own name for it being the sequential set. Everything else survives from the census unchanged: the key band, the children band, the same-rung leaves, the height law as derived — the B+ tree is the B census with the data evicted from the floors above and the ground floor sewn together.',
+    text: 'First, the internal nodes become a **pure index** — a signpost store that carries no records of its own. No fare record rides an internal key. The internals hold route markers only: copies of keys that also live down below. And **all the data sits in the leaves**. Second, the leaves are chained. Each leaf block carries a pointer to its right neighbour, leaf to leaf in key order. So the whole bottom rung becomes one walkable sequence — the **leaf chain**. The database’s own name for it is the sequential set. Everything else survives from the census unchanged: the key band, the children band, the same-rung leaves, the height law as derived. The B+ tree is the B census, with the data evicted from the floors above and the ground floor sewn together.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'B+ tree', def: 'The B census rearranged: internals are a pure index, all data sits in the leaves, and the leaves are chained in key order — the database’s index of practice.' },
-      { term: 'pure index', def: 'An internal store of route markers only — keys copied from below, carrying no records; the leaves hold every record.' },
-      { term: 'leaf chain', def: 'The pointer from each leaf block to its right neighbour; the whole leaf rung becomes one walkable sequence, the sequential set.' },
-      { term: 'sequential set', def: 'The database’s name for the chained leaves: the level where records live in key order, walkable end to end in one pass.' },
+      { term: 'B+ tree', def: 'The B census rearranged. The internals are a pure index, all data sits in the leaves, and the leaves are chained in key order — the database’s index of practice.' },
+      { term: 'pure index', def: 'An internal store of route markers only. Its keys are copied from below and carry no records; the leaves hold every record.' },
+      { term: 'leaf chain', def: 'The pointer from each leaf block to its right neighbour. The whole leaf rung becomes one walkable sequence — the sequential set.' },
+      { term: 'sequential set', def: 'The database’s name for the chained leaves: the level where records live in key order, and you can walk it end to end in one pass.' },
     ],
   },
 
   {
     kind: 'para',
-    text: 'Now the between-dates walk. Descend once — three probes on the archive’s discipline — to the first leaf whose dates meet the range; scan it in the buffer; then follow the chain: each further leaf costs exactly one probe, and the walk stops at the first leaf past the upper date. A range spanning three leaf blocks costs 3 + 2 = 5 probes; a plain B-tree pays a fresh descent per leaf, 3 × 3 = 9. And the gap only grows with the range: a span of m leaves costs 3 + (m − 1) with the chain against 3m without — the chain reads each in-range leaf exactly once and never re-reads the spine above it. The walk is the algorithm block below, and its census is the whole argument for the variant.',
+    text: 'Now the between-dates walk. Descend once — three probes on the archive’s discipline — to the first leaf whose dates meet the range. Scan it in the buffer. Then follow the chain. Each further leaf costs exactly one probe. One hop per new leaf — like walking coach to coach along one platform, not climbing the stairs again. The walk stops at the first leaf past the upper date. A range spanning three leaf blocks costs 3 + 2 = 5 probes. A plain B-tree pays a fresh descent per leaf: 3 × 3 = 9. And the gap only grows with the range. A span of m leaves costs 3 + (m − 1) with the chain, against 3m without. The chain reads each in-range leaf exactly once. It never re-reads the spine above it. The walk is the algorithm block below, and its census is the whole argument for the variant.',
   },
 
   {
@@ -488,7 +488,7 @@ export const blocks56b: Block[] = [
 
   {
     kind: 'para',
-    text: 'The pure index has one honest cost, and it should be named. A B-tree search may stop early: the record rides the key, and a hit at an internal node ends the descent. A B+ search never stops early — every lookup runs to a leaf, because only leaves carry records. But the census prices this fairly: the leaves sit on the rung every full descent was heading for anyway, so the B+ lookup pays the same probe count as a B-tree miss, and the higher fan-out above — internal blocks freed of records pack more route keys into the same page — repays the missing shortcut with a shallower spine. The examiner’s version of the trade: the B+ gives up the early exit and buys the leaf chain; a workload of point lookups barely notices, a workload of range queries cannot live without it.',
+    text: 'The pure index has one honest cost, and it should be named. A B-tree search may stop early: the record rides the key, so a hit at an internal node ends the descent. A B+ search never stops early. Every lookup runs to a leaf, because only leaves carry records. But the census prices this fairly. The leaves sit on the rung every full descent was heading for anyway. So the B+ lookup pays the same probe count as a B-tree miss. And the higher fan-out above repays the missing shortcut with a shallower spine — internal blocks freed of records pack more route keys into the same page. The examiner’s version of the trade: the B+ gives up the early exit and buys the leaf chain. A workload of point lookups barely notices. A workload of range queries cannot live without it.',
   },
 
   {
@@ -509,25 +509,25 @@ export const blocks56b: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'Why the pure index earns its keep',
-    text: 'A B+ internal node that carries no records packs more route keys into the same block — a higher fan-out for the same block budget, a shallower tree for the same archive. The leaves, freed of routing duty, pack records in date order, which is exactly the order the between-dates query wants. The price is honesty about duplication: a key can appear in an index block and again in a leaf — the census calls the index keys copies, and the leaf is always the truth. One more dividend falls out for free: because the internals carry no data, the index above can be rebuilt or re-balanced without moving a single fare record below it.',
+    text: 'A B+ internal node that carries no records packs more route keys into the same block. That is a higher fan-out for the same block budget, and a shallower tree for the same archive. The leaves, freed of routing duty, pack records in date order. That is exactly the order the between-dates query wants. The price is honesty about duplication: a key can appear in an index block and again in a leaf. The census calls the index keys copies, and the leaf is always the truth. One more dividend falls out for free. Because the internals carry no data, the index above can be rebuilt or re-balanced without moving a single fare record below it.',
   },
 
   {
     kind: 'example',
-    title: 'Illustration 4. Walk the between-dates census',
+    title: 'Illustration 4. Count the between-dates probes',
     steps: [
-      'Take the query: every fare revision from April through December, on a fare archive that rides the same 100-way, 3-probe discipline — and suppose the in-range run fills three leaf blocks, L₂, L₃ and L₄ on the chain.',
-      'So, pay the descent once: root block, one index block, the first in-range leaf L₂ — three probes, and L₂ scans whole in the buffer.',
-      'Now, walk the chain: L₃ is one probe, L₄ is one more — each leaf block read exactly once, and the walk stops at L₅’s first date, which sits past the upper date: 3 + 2 = 5 probes.',
-      'Check the census against the plain B-tree on the same range: it must re-descend for each in-range leaf — L₂, L₃, L₄ at 3 probes apiece — 3 × 3 = 9 probes for the same three blocks.',
-      'Hence the arithmetic of the chain: 5 against 9 — and the wider the range, the wider the gap, for the chain pays one probe per further leaf while the re-descent pays a full spine per leaf.',
+      'Take the query: every fare revision from April through December. The fare archive rides the same 100-way, 3-probe discipline. Suppose the in-range run fills three leaf blocks, L₂, L₃ and L₄ on the chain.',
+      'So, pay the descent once: root block, one index block, the first in-range leaf L₂ — three probes. L₂ scans whole in the buffer.',
+      'Now, walk the chain: L₃ is one probe, and L₄ is one more. Each leaf block is read exactly once. The walk stops at L₅’s first date, which sits past the upper date: 3 + 2 = 5 probes.',
+      'Check the census against the plain B-tree on the same range. It must re-descend for each in-range leaf — L₂, L₃, L₄ at 3 probes apiece — 3 × 3 = 9 probes for the same three blocks.',
+      'Hence the arithmetic of the chain: 5 against 9. And the wider the range, the wider the gap. The chain pays one probe per further leaf, while the re-descent pays a full spine per leaf.',
     ],
     answer: 'The B+ walk: 3 + 2 = 5 probes for three in-range leaves. The plain B-tree: 3 × 3 = 9. The chain reads each in-range leaf exactly once, and the margin grows a leaf at a time.',
   },
 
   {
     kind: 'para',
-    text: 'The B+ tree is the disk index of practice — the database default — and it is worth saying plainly what this book owns and what it hands over. The shape, the census and the walks above are ours: the data structures book built them from the block up. The running of them at scale — page layouts, buffer management, concurrency on a hot index, bulk loading — belongs to the shelf’s Database Management Systems volume, and the hand-off is the last section’s business. First, the census has one more honesty to deliver: how full a node must be kept, and the B* answer that tightens it.',
+    text: 'The B+ tree is the disk index of practice — the database default. It is worth saying plainly what this book owns and what it hands over. The shape, the census and the walks above are ours: the data structures book built them from the block up. The running of them at scale — page layouts, buffer management, concurrency on a hot index, bulk loading — belongs to the shelf’s Database Management Systems volume. The hand-off is the last section’s business. First, the census has one more honesty to deliver: how full a node must be kept, and the B* answer that tightens it.',
   },
 ]
 
@@ -733,27 +733,27 @@ export const blocks56c: Block[] = [
 
   {
     kind: 'para',
-    text: 'The B-tree census pins a floor of t − 1 keys per node — and the floor reads, in the children census, as exactly half: a node owns at least t children of at most 2t, and t of 2t is 1/2. Half full, always — that is the deal the split manufactures, two legal minimum nodes from one full one, and it is the honest standing statement of B-tree occupancy. The **B* tree** tightens the deal. A B* node is kept at least 2/3 full — against the B-tree’s 1/2 — and the arithmetic of the tighter floor shows up in the split: where the B-tree splits one full node into two, the B* splits two full siblings into three. Count it at t = 2, the smallest legal degree: two full siblings hold 3 + 3 = 6 keys; the arriving key makes the working set 4t − 1 = 7; three nodes carrying 2, 2 and 3 keys hold all seven — every node at or past the 2/3 floor of a 3-key capacity, which is 2 keys. The split pays for the floor, and the floor pays for the tree.',
+    text: 'The B-tree census pins a floor of t − 1 keys per node. In the children census, that floor reads as exactly half: a node owns at least t children of at most 2t, and t of 2t is 1/2. Half full, always. That is the deal the split manufactures — two legal minimum nodes from one full one — and it is the honest standing statement of B-tree occupancy. The **B* tree** tightens the deal. A B* node is kept at least 2/3 full, against the B-tree’s 1/2. The arithmetic of the tighter floor shows up in the split. Where the B-tree splits one full node into two, the B* splits two full siblings into three. Count it at t = 2, the smallest legal degree. Two full siblings hold 3 + 3 = 6 keys. The arriving key makes the working set 4t − 1 = 7. Three nodes carrying 2, 2 and 3 keys hold all seven. Say it as one line: 3 + 3 + the arriving key = 7, shared as 2, 2 and 3. Every node sits at or past the 2/3 floor of a 3-key capacity, which is 2 keys. The split pays for the floor, and the floor pays for the tree.',
   },
 
   {
     kind: 'para',
-    text: 'Why bother? Because fill is height in disguise. A node kept two-thirds full carries, rung after rung, more keys per block than a node allowed to sink to half — the same million bookings pack into fewer blocks, fewer blocks mean fewer rungs, and fewer rungs mean fewer probes between the root and any leaf. The tree stands shallower, which is the only currency the disk respects. The price is paid at insert time: keeping nodes two-thirds full demands redistribution across siblings before any split is allowed — borrow from a neighbour, and only when two nodes together cannot absorb does the 2-into-3 split fire — so the bookkeeping is heavier precisely so the tree can be shorter. The census names the trade honestly: fuller nodes, fewer of them, costlier rebalancing to keep them full. And one candid footnote belongs here: at t = 2 the keys census would call the B floor 1 of 3 — the standing “half full” is the children census, and it is the children the descent buys.',
+    text: 'Why bother? Because fill is height in disguise. A node kept two-thirds full carries more keys per block, rung after rung, than a node allowed to sink to half. So the same million bookings pack into fewer blocks. Fewer blocks mean fewer rungs. Fewer rungs mean fewer probes between the root and any leaf. The tree stands shallower, and shallower is the only currency the disk respects. The price is paid at insert time. Keeping nodes two-thirds full demands redistribution across siblings before any split is allowed: borrow from a neighbour. Only when two nodes together cannot absorb does the 2-into-3 split fire. So the bookkeeping is heavier precisely so the tree can be shorter. The census names the trade honestly: fuller nodes, fewer of them, costlier rebalancing to keep them full. And one candid footnote belongs here. At t = 2 the keys census would call the B floor 1 of 3. The standing “half full” is the children census — and it is the children the descent buys. That is the trade in one line: pay more work at insert time, climb fewer steps forever after.',
   },
 
   {
     kind: 'callout',
     tone: 'definition',
     title: 'THE B* FLOOR — at least two-thirds full',
-    text: 'A B-tree node is at least half full — t children of a 2t maximum, a ratio of 1/2 the ordinary split manufactures. The B* floor is 2/3: nodes are kept at least two-thirds full, and the split that enforces it is 2-into-3, not 1-into-2. At t = 2 the arithmetic is small enough to hold: capacity 2t − 1 = 3 keys, B floor t − 1 = 1 key, B* floor 2/3 × 3 = 2 keys — and the 2-into-3 split of 4t − 1 = 7 keys lands 2, 2, 3, every node past the floor. Fuller nodes mean more keys per block, fewer blocks, a shallower tree — bought with heavier insert-time rebalancing.',
+    text: 'A B-tree node is at least half full — t children of a 2t maximum, a ratio of 1/2 the ordinary split manufactures. The B* floor is 2/3: nodes are kept at least two-thirds full, and the split that enforces it is 2-into-3, not 1-into-2. At t = 2 the arithmetic is small enough to hold: capacity 2t − 1 = 3 keys, B floor t − 1 = 1 key, B* floor 2/3 × 3 = 2 keys — and the 2-into-3 split of 4t − 1 = 7 keys lands 2, 2, 3, every node past the floor. Fuller nodes mean more keys per block, fewer blocks, a shallower tree — bought with heavier insert-time rebalancing. In five-year-old words: a B-tree box promises to stay at least half full; a B* box promises more — at least two-thirds full. Fuller boxes need fewer boxes in all, and fewer boxes make a shorter climb.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'B* tree', def: 'The B census with the tighter floor: nodes kept at least 2/3 full, enforced by 2-into-3 splits of two full siblings — shallower trees, heavier rebalancing.' },
-      { term: 'occupancy (fill factor)', def: 'The fraction of a node’s capacity in use. The B census holds it at 1/2 or better; the B* census holds it at 2/3 or better.' },
-      { term: 'index', def: 'The DBMS sense: a disk tree built over a table’s column so lookups and ranges need not scan the table — this chapter’s B+ tree, run by the database.' },
+      { term: 'B* tree', def: 'The B census with the tighter floor. Nodes are kept at least 2/3 full, enforced by 2-into-3 splits of two full siblings — shallower trees, heavier rebalancing.' },
+      { term: 'occupancy (fill factor)', def: 'The fraction of a node’s capacity in use — how full the box is. The B census holds it at 1/2 or better; the B* census holds it at 2/3 or better.' },
+      { term: 'index', def: 'The DBMS sense: a disk tree built over a table’s column, so lookups and ranges need not scan the whole table — this chapter’s B+ tree, run by the database.' },
     ],
   },
 
@@ -774,7 +774,7 @@ export const blocks56c: Block[] = [
 
   {
     kind: 'para',
-    text: 'Here the data structures book stops, deliberately. Everything above — the block-sized node, the census, the height law, the leaf chain — is the structure, and the structure ships. What a running database does with that structure is another book’s work, and this shelf owns that book: Database Management Systems. There the B+ tree returns as the index of practice, and its rooms are worth naming from the doorway so the reader knows what is being handed over and what is not. The census of this lesson — the bands, the 3-read descent over a million keys, the chained leaves — arrives complete; everything below is the database’s daily work on top of it.',
+    text: 'Here the data structures book stops, and it stops on purpose. Everything above — the block-sized node, the census, the height law, the leaf chain — is the structure. The structure ships. What a running database does with that structure is another book’s work, and this shelf owns that book: Database Management Systems. There the B+ tree returns as the index of practice. Its rooms are worth naming from the doorway, so you know what is being handed over and what is not. The census of this lesson — the bands, the 3-read descent over a million keys, the chained leaves — arrives complete. Everything below is the database’s daily work on top of it.',
   },
 
   {
@@ -793,24 +793,24 @@ export const blocks56c: Block[] = [
     kind: 'callout',
     tone: 'historical',
     title: 'The B in B-tree',
-    text: 'Rudolf Bayer and Edward McCreight built the tree at Boeing’s research labs and published it in 1972, and they never pinned what the B stands for — Boeing, balanced, broad, bushy, Bayer: every reading has been offered, and none was blessed by the authors. The honest census is that the letter was left open on purpose. What was not left open was the shape: the 1972 tree is recognisably today’s — block-sized nodes, the sorted key band, the same-rung leaves — and half a century of database engineering has refined rather than replaced it. The AVL of 5.4 promised its height for memory; the B-tree promises it for the disk, and both promises are the same idea: a tree that answers for its height before anyone asks.',
+    text: 'Rudolf Bayer and Edward McCreight built the tree at Boeing’s research labs and published it in 1972. They never pinned what the B stands for. Boeing, balanced, broad, bushy, Bayer — every reading has been offered, and none was blessed by the authors. The honest census is that the letter was left open on purpose. What was not left open was the shape. The 1972 tree is recognisably today’s: block-sized nodes, the sorted key band, the same-rung leaves. Half a century of database engineering has refined rather than replaced it. The AVL of 5.4 promised its height for memory. The B-tree promises it for the disk. Both promises are the same idea: a tree that answers for its height before anyone asks.',
   },
 
   {
     kind: 'para',
-    text: 'The examiner’s eye on this family is arithmetical, and its questions come in three standing shapes. The first is the order translation: an order-m B-tree is one of at most m children per node, which in the degree census is m = 2t — so order 4 is t = 2 by another name: at most 4 children and 3 keys, at least ⌈4/2⌉ = 2 children and 1 key in every non-root node — the 2-3-4 census complete. The second is the height bound: h ≤ ⌈logₜ((n + 1)/2)⌉ — at a million keys and t = 100, three reads. The third is the node-count census: the fullest degree-t tree h rungs tall holds (2t)ʰ − 1 keys — every node packed at 2t − 1, every lane filled — which at t = 2, h = 2 is 4² − 1 = 15 keys: a root of 3 keys over 4 leaves of 3. Given any two of n, t and h, the examiner asks for the third, and every version is one of the three laws above wearing a badge.',
+    text: 'The examiner’s eye on this family is arithmetical. Its questions come in three standing shapes. The first is the order translation. An order-m B-tree is one of at most m children per node, which in the degree census is m = 2t. So order 4 is t = 2 by another name: at most 4 children and 3 keys, at least ⌈4/2⌉ = 2 children and 1 key in every non-root node — the 2-3-4 census complete. The second is the height bound: h ≤ ⌈logₜ((n + 1)/2)⌉ — at a million keys and t = 100, three reads. The third is the node-count census. The fullest degree-t tree h rungs tall holds (2t)ʰ − 1 keys — every node packed at 2t − 1, every lane filled. At t = 2, h = 2, that is 4² − 1 = 15 keys: a root of 3 keys over 4 leaves of 3. Given any two of n, t and h, the examiner asks for the third. Every version is one of the three laws above wearing a badge.',
   },
 
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The GATE S4 lens — the order and height family',
-    text: 'Drill the translations until they are reflexes. Order m to degree: m = 2t, so order 4 is t = 2 — 1 … 3 keys, 2 … 4 children; order 200 is t = 100 — 99 … 199 keys, 100 … 200 children, the archive’s own census. Height bound: h ≤ ⌈logₜ((n + 1)/2)⌉ — at a million keys, t = 100 gives 3. Fullest census: (2t)ʰ − 1 keys at h rungs — 15 at t = 2, h = 2; the archive’s million sits far under its ceiling. The distractors the examination plants: plugging n where the law carries (n + 1)/2; forgetting the root’s exemption; swapping the keys band for the children band. The census above answers every one of them before the paper is turned over.',
+    text: 'Drill the translations until they are reflexes. Order m to degree: m = 2t. So order 4 is t = 2 — 1 … 3 keys, 2 … 4 children. And order 200 is t = 100 — 99 … 199 keys, 100 … 200 children, the archive’s own census. Height bound: h ≤ ⌈logₜ((n + 1)/2)⌉ — at a million keys, t = 100 gives 3. Fullest census: (2t)ʰ − 1 keys at h rungs — 15 at t = 2, h = 2. The archive’s million sits far under its ceiling. The distractors the examination plants: plugging n where the law carries (n + 1)/2; forgetting the root’s exemption; swapping the keys band for the children band. The census above answers every one of them before the paper is turned over.',
   },
 
   {
     kind: 'para',
-    text: 'This lesson ends the chapter’s journey, and the journey deserves its census. Lesson 5.1 drew the tree itself — one root, one parent each, n − 1 edges. Lesson 5.2 narrowed it to two children and named the walks. Lesson 5.3 ordered the keys into a search tree; 5.4 balanced it for memory; 5.5 threaded it; and this lesson moved it to the disk and let it fan out — the binary spine’s twenty reads against the archive’s three, the census of keys that fills a block, the height law that makes three a theorem, the leaf chain that walks a range, and the two-thirds floor that keeps the blocks full. The unit review gathers the six stations next. And the doorstep forward stays open: the shelf’s Database Management Systems volume takes the B+ index exactly where this chapter leaves it — a shape with laws, standing on the disk, waiting for a database.',
+    text: 'This lesson ends the chapter’s journey, and the journey deserves its census. Lesson 5.1 drew the tree itself — one root, one parent each, n − 1 edges. Lesson 5.2 narrowed it to two children and named the walks. Lesson 5.3 ordered the keys into a search tree. Lesson 5.4 balanced it for memory. Lesson 5.5 threaded it. And this lesson moved it to the disk and let it fan out. What did the journey give us? The binary spine’s twenty reads against the archive’s three. The census of keys that fills a block. The height law that makes three a theorem. The leaf chain that walks a range. And the two-thirds floor that keeps the blocks full. The unit review gathers the six stations next. And the doorstep forward stays open: the shelf’s Database Management Systems volume takes the B+ index exactly where this chapter leaves it — a shape with laws, standing on the disk, waiting for a database.',
   },
 
   {
@@ -818,7 +818,7 @@ export const blocks56c: Block[] = [
     title: 'Check yourself',
     items: [
       {
-        q: 'The reservation archive holds 1,000,000 bookings on disk, indexed by a balanced binary search tree with one node per block. What does a worst-case lookup pay, and why?',
+        q: 'The reservation archive holds 1,000,000 bookings on disk. The index is a balanced binary search tree, one node per block. What does a worst-case lookup pay, and why?',
         options: [
           'About 10 reads — every read halves what remains, and ten halvings of a million leave one booking',
           'A million reads in the worst case — a degenerate spine can lean into a linked list, and the archive must plan for the lean',
@@ -828,7 +828,7 @@ export const blocks56c: Block[] = [
         ],
         answer: 4,
         explain:
-          'Count the levels with the bounding powers, as the illustration walked them: 2¹⁹ = 524,288 cannot hold 1,000,001 keys, 2²⁰ = 1,048,576 can, so the balanced binary tree stands ⌈log₂ 1,000,001⌉ = 20 levels tall — and with one node per block, the worst-case descent reads one block per level: about twenty probes, option 4. Option 0 is a thousand-fold short of the arithmetic: ten halvings leave about 977 bookings standing, because 2¹⁰ = 1,024, not a million. Option 1 prices the degenerate tree, not the balanced one — the rotations of 5.4 exist precisely to forbid that lean, and this spine is balanced by hypothesis. Option 2 invents a doubling of the archive that never happens: the tree narrows as it descends; nothing doubles. Option 3 may be roughly the buffer-adjusted count, but the census of this lesson counts the spine’s levels — twenty — and the pinned arithmetic is the ceiling, not the buffer’s charity.',
+          'Count the levels with the bounding powers, as the illustration walked them. 2¹⁹ = 524,288 cannot hold 1,000,001 keys. 2²⁰ = 1,048,576 can. So the balanced binary tree stands ⌈log₂ 1,000,001⌉ = 20 levels tall. And with one node per block, the worst-case descent reads one block per level: about twenty probes, option 4. Option 0 is a thousand-fold short of the arithmetic. Ten halvings leave about 977 bookings standing, because 2¹⁰ = 1,024, not a million. Option 1 prices the degenerate tree, not the balanced one. The rotations of 5.4 exist precisely to forbid that lean, and this spine is balanced by hypothesis. Option 2 invents a doubling of the archive that never happens. The tree narrows as it descends; nothing doubles. Option 3 may be roughly the buffer-adjusted count, but the census of this lesson counts the spine’s levels — twenty. The pinned arithmetic is the ceiling, not the buffer’s charity.',
       },
       {
         q: 'The archive is re-indexed as a 100-way B-tree. How do three block reads reach any one of 1,000,000 bookings?',
@@ -841,7 +841,7 @@ export const blocks56c: Block[] = [
         ],
         answer: 2,
         explain:
-          'Walk the rungs: the root block routes among 100 ways down — probe 1; one rung-2 block routes among 100 more — probe 2; one leaf block carries 100 bookings and scans whole in the buffer — probe 3. The capacity census behind it: 100 × 100 × 100 = 100³ = 1,000,000 booking slots, option 2. Option 0 breaks the block law — a block is a page, and a million bookings do not fit one; the whole design exists because they do not. Option 1 invents replication the census never asked for — the archive holds each booking once, in a leaf. Option 3 invents a ten-block probe: one probe is one block, by definition — the disk sells nothing in bundles. Option 4 misplaces the census: the 3-read descent belongs to the B-tree and the B+ tree alike — the variant changes where the data sits, not the probe count of a descent — and no tree pays one probe per key compared, for comparisons happen inside arrived blocks, free.',
+          'Walk the rungs. The root block routes among 100 ways down — probe 1. One rung-2 block routes among 100 more — probe 2. One leaf block carries 100 bookings and scans whole in the buffer — probe 3. The capacity census behind it: 100 × 100 × 100 = 100³ = 1,000,000 booking slots, option 2. Option 0 breaks the block law. A block is a page, and a million bookings do not fit one; the whole design exists because they do not. Option 1 invents replication the census never asked for. The archive holds each booking once, in a leaf. Option 3 invents a ten-block probe. One probe is one block, by definition — the disk sells nothing in bundles. Option 4 misplaces the census. The 3-read descent belongs to the B-tree and the B+ tree alike — the variant changes where the data sits, not the probe count of a descent. And no tree pays one probe per key compared, for comparisons happen inside arrived blocks, free.',
       },
       {
         q: 'A B-tree of minimum degree t = 2 — the 2-3-4 tree. What does the census pin for every non-root node?',
@@ -854,7 +854,7 @@ export const blocks56c: Block[] = [
         ],
         answer: 3,
         explain:
-          'Substitute t = 2 into the bands: keys run t − 1 = 1 to 2t − 1 = 3, and children run t = 2 to 2t = 4 — every non-root node holds 1 … 3 keys, every non-root internal node owns 2 … 4 children: the 2-3-4 census, option 3, with keys always one fewer than children at both edges. Option 0 swaps the bands — a 4-key node would own 5 lanes, past the census ceiling; the keys band is the narrower one. Option 1 mistakes the minimum degree for a fixed degree: t is a floor, not a count — a 2-node holds a single key lawfully. Option 2 blends the bands: no legal t = 2 node holds 4 keys; the key ceiling is 3 and the children ceiling is 4, and the two are never mixed. Option 4 confuses the B* occupancy floor with the census floor — two-thirds full is the B* deal (2 of 3 keys at t = 2); the ordinary B floor is t − 1 = 1 key.',
+          'Substitute t = 2 into the bands. Keys run t − 1 = 1 to 2t − 1 = 3. Children run t = 2 to 2t = 4. So every non-root node holds 1 … 3 keys, and every non-root internal node owns 2 … 4 children: the 2-3-4 census, option 3, with keys always one fewer than children at both edges. Option 0 swaps the bands. A 4-key node would own 5 lanes, past the census ceiling; the keys band is the narrower one. Option 1 mistakes the minimum degree for a fixed degree. t is a floor, not a count — a 2-node holds a single key lawfully. Option 2 blends the bands. No legal t = 2 node holds 4 keys; the key ceiling is 3 and the children ceiling is 4, and the two are never mixed. Option 4 confuses the B* occupancy floor with the census floor. Two-thirds full is the B* deal (2 of 3 keys at t = 2); the ordinary B floor is t − 1 = 1 key.',
       },
       {
         q: 'The archive’s index: n = 1,000,000 bookings at minimum degree t = 100. What does the height law pin?',
@@ -867,7 +867,7 @@ export const blocks56c: Block[] = [
         ],
         answer: 1,
         explain:
-          'The law’s argument is (n + 1)/2, from the sparsest census n ≥ 2tʰ⁻¹ − 1: the 2 that divides is the sparsest root’s two children, so with n = 1,000,000 the argument is 500,000.5 — and since 100² = 10,000 falls short of it while 100³ = 1,000,000 covers it, the logarithm sits strictly between 2 and 3 and the ceiling is 3: option 1. Option 0 plugs n where the law carries (n + 1)/2 — it lands on 3 here only because 100³ = n exactly, a coincidence of this archive, not the law; on the narrow degrees the omission costs a whole read. Option 2 keeps the base of the binary spine: the law’s base is the degree t — 100 here — and the base-2 census, 19, belongs to t = 2, not t = 100. Option 3 is dimensionally lost: the height is logarithmic in n, not quadratic in t. Option 4 reads the law backwards — the bound is taken over the sparsest legal shape, so fuller trees stand only shallower, never taller.',
+          'The law’s argument is (n + 1)/2, from the sparsest census n ≥ 2tʰ⁻¹ − 1. The 2 that divides is the sparsest root’s two children. So with n = 1,000,000, the argument is 500,000.5. Since 100² = 10,000 falls short of it while 100³ = 1,000,000 covers it, the logarithm sits strictly between 2 and 3, and the ceiling is 3: option 1. Option 0 plugs n where the law carries (n + 1)/2. It lands on 3 here only because 100³ = n exactly — a coincidence of this archive, not the law. On the narrow degrees the omission costs a whole read. Option 2 keeps the base of the binary spine. The law’s base is the degree t — 100 here — and the base-2 census, 19, belongs to t = 2, not t = 100. Option 3 is dimensionally lost: the height is logarithmic in n, not quadratic in t. Option 4 reads the law backwards. The bound is taken over the sparsest legal shape, so fuller trees stand only shallower, never taller.',
       },
       {
         q: 'The fare archive’s between-dates query, and the B* floor. Which statement is honest?',
@@ -880,7 +880,7 @@ export const blocks56c: Block[] = [
         ],
         answer: 1,
         explain:
-          'Two changes define the B+ tree, and the walk prices them: the internals become a pure index — route markers only, every record in a leaf — and the leaves are chained in key order, so the between-dates query pays one descent (3 probes on the archive’s discipline) plus one probe per further leaf, never a re-descent: option 1. The B* census is the fill floor: at least 2/3 full, against the B-tree’s 1/2 — enforced by 2-into-3 splits. Option 0 inverts the B+: it is the internals that are emptied, not the leaves, and the B* tightens fill — it caps nothing at three reads. Option 2 chains the wrong level: chaining internals leaves the range query re-seeking leaves; the chain belongs to the ground floor. Option 3 walks back two chapters — the two-children-per-block shape is the binary spine this lesson retired, and AVL is its memory-scale answer. Option 4 abolishes the leaves — the one level that holds the data — and invents a sort: the chain imposes the order once, at build time.',
+          'Two changes define the B+ tree, and the walk prices them. The internals become a pure index — route markers only, every record in a leaf. And the leaves are chained in key order. So the between-dates query pays one descent (3 probes on the archive’s discipline) plus one probe per further leaf, never a re-descent: option 1. The B* census is the fill floor: at least 2/3 full, against the B-tree’s 1/2 — enforced by 2-into-3 splits. Option 0 inverts the B+. It is the internals that are emptied, not the leaves. And the B* tightens fill — it caps nothing at three reads. Option 2 chains the wrong level. Chaining internals leaves the range query re-seeking leaves; the chain belongs to the ground floor. Option 3 walks back two chapters. The two-children-per-block shape is the binary spine this lesson retired, and AVL is its memory-scale answer. Option 4 abolishes the leaves — the one level that holds the data — and invents a sort. The chain imposes the order once, at build time.',
       },
     ],
   },
@@ -893,25 +893,25 @@ export const blocks56c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'The census arithmetic. Write the key and children bands for minimum degree t = 2 and for t = 100; verify keys = children − 1 at every edge of both bands; and justify the 2-3-4 name from the children band.',
+            q: 'The census arithmetic. Write the key and children bands for minimum degree t = 2, then for t = 100. Verify keys = children − 1 at every edge of both bands. And justify the 2-3-4 name from the children band.',
             solution: [
-              'Take t = 2: the key band runs t − 1 = 1 to 2t − 1 = 3, and the children band runs t = 2 to 2t = 4 — every non-root node holds 1 … 3 keys, every non-root internal node owns 2 … 4 children.',
-              'So, check the keys-children law at both edges: the minimum 1 = 2 − 1, the maximum 3 = 4 − 1 — a node holding k keys always owns k + 1 child lanes.',
-              'Now, take t = 100, the archive’s degree: the key band runs 99 to 199 and the children band 100 to 200 — and again 99 = 100 − 1 and 199 = 200 − 1, the same law at the top of the band.',
-              'Check the name: at t = 2 the children band is 2, 3 or 4 — a 2-node, a 3-node or a 4-node — which is the census the name 2-3-4 tree carries.',
-              'Hence both bands: t = 2 — 1 … 3 keys over 2 … 4 children; t = 100 — 99 … 199 keys over 100 … 200 children; keys one fewer than children at every edge, the root exempt from the floors.',
+              'Take t = 2. The key band runs t − 1 = 1 to 2t − 1 = 3. The children band runs t = 2 to 2t = 4. So every non-root node holds 1 … 3 keys, and every non-root internal node owns 2 … 4 children.',
+              'So, check the keys-children law at both edges: the minimum 1 = 2 − 1, and the maximum 3 = 4 − 1. A node holding k keys always owns k + 1 child lanes.',
+              'Now, take t = 100, the archive’s degree. The key band runs 99 to 199, and the children band 100 to 200. Again 99 = 100 − 1 and 199 = 200 − 1 — the same law at the top of the band.',
+              'Check the name. At t = 2 the children band is 2, 3 or 4 — a 2-node, a 3-node or a 4-node. That is the census the name 2-3-4 tree carries.',
+              'Hence both bands. t = 2 — 1 … 3 keys over 2 … 4 children. t = 100 — 99 … 199 keys over 100 … 200 children. Keys are one fewer than children at every edge, and the root is exempt from the floors.',
             ],
             answer:
               't = 2: 1 … 3 keys, 2 … 4 children — the 2-3-4 census. t = 100: 99 … 199 keys, 100 … 200 children. Keys = children − 1 at every edge of both bands.',
           },
           {
-            q: 'The probe census. The archive holds 1,000,000 bookings. Show that the balanced binary spine’s worst case is 20 block reads — justify the ceiling with the bounding powers — and then show the 100-way archive’s census 100³ = 1,000,000 with its 3 probes.',
+            q: 'The probe census. The archive holds 1,000,000 bookings. Show that the balanced binary spine’s worst case is 20 block reads — justify the ceiling with the bounding powers. Then show the 100-way archive’s census 100³ = 1,000,000, with its 3 probes.',
             solution: [
-              'Take the binary spine first: one node per block, so the tree needs levels enough for 1,000,001 keys — and the bounding powers settle it: 2¹⁹ = 524,288 falls short of 1,000,001, and 2²⁰ = 1,048,576 covers it, so the height is ⌈log₂ 1,000,001⌉ = 20 levels.',
-              'So, the worst-case descent touches one block per level — twenty probes — for the disk sells nothing smaller than a block and every hop crosses one.',
-              'Now, the 100-way archive: rung 1 is the root block, rung 2 holds 100 blocks, rung 3 holds 10,000 leaf blocks carrying 100 bookings each — the capacity census 100 × 100 × 100 = 100³ = 1,000,000 booking slots.',
-              'Check the descent against it: read the root — probe 1, a hundred ways down; read one rung-2 block — probe 2, a hundred ways down again; read one leaf block — probe 3 — and its 100 bookings scan in the buffer at no further read.',
-              'Hence the census: twenty reads against three on the same million bookings — each read buys a factor of 2 on the spine, a factor of 100 on the archive.',
+              'Take the binary spine first. One node per block, so the tree needs levels enough for 1,000,001 keys. The bounding powers settle it: 2¹⁹ = 524,288 falls short of 1,000,001, and 2²⁰ = 1,048,576 covers it. So the height is ⌈log₂ 1,000,001⌉ = 20 levels.',
+              'So, the worst-case descent touches one block per level — twenty probes. The disk sells nothing smaller than a block, and every hop crosses one.',
+              'Now, the 100-way archive. Rung 1 is the root block. Rung 2 holds 100 blocks. Rung 3 holds 10,000 leaf blocks carrying 100 bookings each. The capacity census is 100 × 100 × 100 = 100³ = 1,000,000 booking slots.',
+              'Check the descent against it. Read the root — probe 1, a hundred ways down. Read one rung-2 block — probe 2, a hundred ways down again. Read one leaf block — probe 3 — and its 100 bookings scan in the buffer at no further read.',
+              'Hence the census: twenty reads against three, on the same million bookings. Each read buys a factor of 2 on the spine, a factor of 100 on the archive.',
             ],
             answer:
               'Binary spine: ⌈log₂ 1,000,001⌉ = 20 levels, one read per level — 20 probes. The 100-way archive: 100³ = 1,000,000 booking slots, one read per rung — 3 probes.',
@@ -922,13 +922,13 @@ export const blocks56c: Block[] = [
         level: 'L2',
         questions: [
           {
-            q: 'The height law, walked. Bound the archive’s height — n = 1,000,000 bookings at minimum degree t = 100 — by walking the sparsest census n ≥ 2tʰ⁻¹ − 1 to the law, evaluating the ceiling, and confirming the answer with the sandwich: the sparsest 3-read tree against the sparsest 4-read tree.',
+            q: 'The height law, walked. Bound the archive’s height — n = 1,000,000 bookings at minimum degree t = 100. Walk the sparsest census n ≥ 2tʰ⁻¹ − 1 to the law. Evaluate the ceiling. And confirm the answer with the sandwich: the sparsest 3-read tree against the sparsest 4-read tree.',
             solution: [
-              'Take the sparsest census: the root holds its exempt minimum — 1 key, 2 children — and every node past the root holds its floor, t − 1 = 99 keys and t = 100 children. Rung 2 carries at least 2 nodes, rung 3 at least 2t = 200, rung i at least 2tⁱ⁻² — and the geometric sum pays out to n ≥ 2tʰ⁻¹ − 1 for a tree h rungs tall.',
-              'So, solve for the height: tʰ⁻¹ ≤ (n + 1)/2, and with whole block reads the ceiling form is the law — h ≤ ⌈logₜ((n + 1)/2)⌉.',
-              'Now, evaluate at the archive: (n + 1)/2 = 500,000.5, and the base-100 ladder reads 100² = 10,000 below it and 100³ = 1,000,000 above it — the log sits strictly between 2 and 3, so ⌈log₁₀₀ 500,000.5⌉ = 3.',
-              'Check the sandwich from below: the sparsest 3-read tree holds at least 2 × 100² − 1 = 19,999 keys, and the archive’s 1,000,000 fits — three reads suffice.',
-              'Hence, check it from above: the sparsest 4-read tree needs at least 2 × 100³ − 1 = 1,999,999 keys, more than the archive owns — a fourth read can never be forced, and the height census closes at 3.',
+              'Take the sparsest census. The root holds its exempt minimum — 1 key, 2 children. Every node past the root holds its floor: t − 1 = 99 keys and t = 100 children. Rung 2 carries at least 2 nodes. Rung 3 carries at least 2t = 200. Rung i carries at least 2tⁱ⁻². The geometric sum pays out to n ≥ 2tʰ⁻¹ − 1 for a tree h rungs tall.',
+              'So, solve for the height: tʰ⁻¹ ≤ (n + 1)/2. With whole block reads, the ceiling form is the law — h ≤ ⌈logₜ((n + 1)/2)⌉.',
+              'Now, evaluate at the archive. (n + 1)/2 = 500,000.5. The base-100 ladder reads 100² = 10,000 below it, and 100³ = 1,000,000 above it. The log sits strictly between 2 and 3, so ⌈log₁₀₀ 500,000.5⌉ = 3.',
+              'Check the sandwich from below. The sparsest 3-read tree holds at least 2 × 100² − 1 = 19,999 keys. The archive’s 1,000,000 fits — three reads suffice.',
+              'Hence, check it from above. The sparsest 4-read tree needs at least 2 × 100³ − 1 = 1,999,999 keys, more than the archive owns. A fourth read can never be forced, and the height census closes at 3.',
             ],
             answer:
               'h ≤ ⌈log₁₀₀ 500,000.5⌉ = 3, for 100² = 10,000 falls short of 500,000.5 and 100³ = 1,000,000 covers it. The sparsest 3-read tree holds at least 19,999 keys — a million fits; the sparsest 4-read tree needs 1,999,999 — never forceable. The archive stands three reads tall.',
@@ -941,13 +941,13 @@ export const blocks56c: Block[] = [
             ],
           },
           {
-            q: 'The between-dates chain. A fare range spans 4 leaf blocks of the B+ fare archive, which rides the same 3-probe descent. Count the block reads for the B+ walk — one descent, then the chain — against a plain B-tree’s fresh descent per leaf; then give the general census for a range spanning m leaves, and say why the gap grows with the range.',
+            q: 'The between-dates chain. A fare range spans 4 leaf blocks of the B+ fare archive, which rides the same 3-probe descent. Count the block reads for the B+ walk — one descent, then the chain — against a plain B-tree’s fresh descent per leaf. Then give the general census for a range spanning m leaves, and say why the gap grows with the range.',
             solution: [
-              'Take the descent first: root block, one index block, the first in-range leaf — 3 probes, paid once, exactly the archive’s own census.',
-              'So, walk the chain: the second, third and fourth in-range leaves each cost one probe — 3 further reads — for 3 + 3 = 6 probes in all.',
-              'Now, price the plain B-tree on the same range: each of the 4 leaves demands its own descent at 3 probes apiece — 4 × 3 = 12 probes, re-reading the same spine four times.',
-              'Check the general census: m in-range leaves cost 3 + (m − 1) with the chain against 3m without — the chain pays one probe per further leaf, the re-descent a full spine per leaf.',
-              'Hence the gap grows a leaf at a time: at m = 4 it is 6 against 12, and every further leaf widens it by two probes — the chain reads each in-range leaf exactly once and never re-reads what it has already walked.',
+              'Take the descent first: root block, one index block, the first in-range leaf — 3 probes, paid once. That is exactly the archive’s own census.',
+              'So, walk the chain: the second, third and fourth in-range leaves each cost one probe — 3 further reads. That makes 3 + 3 = 6 probes in all.',
+              'Now, price the plain B-tree on the same range. Each of the 4 leaves demands its own descent at 3 probes apiece — 4 × 3 = 12 probes, re-reading the same spine four times.',
+              'Check the general census: m in-range leaves cost 3 + (m − 1) with the chain, against 3m without. The chain pays one probe per further leaf; the re-descent pays a full spine per leaf.',
+              'Hence the gap grows a leaf at a time. At m = 4 it is 6 against 12, and every further leaf widens it by two probes. The chain reads each in-range leaf exactly once, and it never re-reads what it has already walked.',
             ],
             answer:
               'The B+ walk: 3 + 3 = 6 probes. The plain B-tree: 4 × 3 = 12. General census: 3 + (m − 1) against 3m for m in-range leaves — the chain wins, and the margin grows a leaf at a time.',
@@ -965,25 +965,25 @@ export const blocks56c: Block[] = [
         level: 'L3',
         questions: [
           {
-            q: 'The census of fill. Show that the B-tree’s floor is exactly half by the children count — t of 2t; then the B* floor 2/3 at t = 2 — capacity 3 keys, floor 2 of them; then the 2-into-3 split census: two full siblings at 3 + 3 = 6 keys, the arriving key making 4t − 1 = 7, spread across three nodes as 2, 2 and 3; and close with why fuller nodes buy a shallower tree.',
+            q: 'The census of fill. Show that the B-tree’s floor is exactly half by the children count — t of 2t. Then find the B* floor 2/3 at t = 2: capacity 3 keys, floor 2 of them. Then run the 2-into-3 split census: two full siblings at 3 + 3 = 6 keys, the arriving key making 4t − 1 = 7, spread across three nodes as 2, 2 and 3. And close with why fuller nodes buy a shallower tree.',
             solution: [
-              'Take the B floor by the children census: a non-root internal node owns at least t children of at most 2t — and t of 2t is exactly 1/2, the half-full law the ordinary split manufactures with every 1-into-2.',
-              'So, the B* floor at t = 2: a node’s capacity is 2t − 1 = 3 keys, and two-thirds full is 2/3 × 3 = 2 keys — one key more than the B census’s floor of t − 1 = 1.',
-              'Now, the 2-into-3 split: two full siblings hold 3 + 3 = 6 keys, the arriving key makes the working set 4t − 1 = 7, and three nodes carrying 2, 2 and 3 keys hold all seven — each at or past the 2-key floor.',
-              'Check the contrast with the B-tree’s own split: one full node at 2t − 1 = 3 keys splits around its median into two nodes of 1 key each — t − 1 apiece, exactly the floor; the B* split lands every node at two-thirds or better.',
-              'Hence the shallower tree: a node kept two-thirds full carries more keys per block, rung after rung, so the same million bookings pack into fewer blocks — fewer blocks, fewer rungs, fewer probes: fill is height in disguise.',
+              'Take the B floor by the children census. A non-root internal node owns at least t children of at most 2t — and t of 2t is exactly 1/2. That is the half-full law the ordinary split manufactures with every 1-into-2.',
+              'So, the B* floor at t = 2. A node’s capacity is 2t − 1 = 3 keys, and two-thirds full is 2/3 × 3 = 2 keys. That is one key more than the B census’s floor of t − 1 = 1.',
+              'Now, the 2-into-3 split. Two full siblings hold 3 + 3 = 6 keys. The arriving key makes the working set 4t − 1 = 7. Three nodes carrying 2, 2 and 3 keys hold all seven — each at or past the 2-key floor.',
+              'Check the contrast with the B-tree’s own split. One full node at 2t − 1 = 3 keys splits around its median into two nodes of 1 key each — t − 1 apiece, exactly the floor. The B* split lands every node at two-thirds or better.',
+              'Hence the shallower tree. A node kept two-thirds full carries more keys per block, rung after rung. So the same million bookings pack into fewer blocks — fewer blocks, fewer rungs, fewer probes. Fill is height in disguise.',
             ],
             answer:
               'B floor: t of 2t = 1/2. B* floor at t = 2: 2/3 × 3 = 2 keys of a 3-key capacity, against the B floor of 1. The 2-into-3 split: 3 + 3 + the arriving key = 4t − 1 = 7 keys spread 2, 2, 3 — every node past the floor — and fuller nodes mean fewer blocks and a shallower tree.',
           },
           {
-            q: 'The examiner’s family. An examiner states: “a B-tree of order 4 over 1,000,000 records stands at most ⌈log₂ 500,000.5⌉ = 19 reads tall.” Translate order 4 into the minimum degree; verify the bound against the height law with the bounding powers; explain why the answer is 19 where the balanced binary spine needs 20 levels; and name the shelf volume that owns the disk-scale running of these indexes.',
+            q: 'The examiner’s family. An examiner states: “a B-tree of order 4 over 1,000,000 records stands at most ⌈log₂ 500,000.5⌉ = 19 reads tall.” Translate order 4 into the minimum degree. Verify the bound against the height law with the bounding powers. Explain why the answer is 19 where the balanced binary spine needs 20 levels. And name the shelf volume that owns the disk-scale running of these indexes.',
             solution: [
-              'Take the translation: order m is the maximum children count, and m = 2t in the degree census — so order 4 is t = 2: at most 4 children and 2t − 1 = 3 keys, at least ⌈4/2⌉ = 2 children and t − 1 = 1 key in every non-root node — the 2-3-4 census complete.',
-              'So, run the law at t = 2: h ≤ ⌈log₂((n + 1)/2)⌉ = ⌈log₂ 500,000.5⌉ — and the bounding powers settle it: 2¹⁸ = 262,144 falls short of 500,000.5, and 2¹⁹ = 524,288 covers it, so the logarithm sits strictly between 18 and 19 and its ceiling is 19: the examiner’s bound is right.',
-              'Now, explain the 19 against the spine’s 20: the binary node holds one key, so a read buys a factor of 2 and the spine needs ⌈log₂ 1,000,001⌉ = 20 levels — while the t = 2 census forbids the single-child lean outright (every non-root internal node owns at least 2 children), so the sparsest legal shape doubles every rung and holds 2ʰ − 1 keys at h reads: a million keys never force a twentieth.',
-              'Check the census against the archive’s own: at t = 100 the law gave 3 — the wider node buys the shallower tree, which is the whole external-balance project in one line: the degree sets the divisor, the divisor sets the height.',
-              'Hence the hand-off: the disk-scale running of these indexes — page layout, buffer pools, concurrency, bulk loading — belongs to the shelf’s Database Management Systems volume; this chapter ships the census and the law, and the database picks them up.',
+              'Take the translation. Order m is the maximum children count, and m = 2t in the degree census. So order 4 is t = 2: at most 4 children and 2t − 1 = 3 keys, at least ⌈4/2⌉ = 2 children and t − 1 = 1 key in every non-root node — the 2-3-4 census complete.',
+              'So, run the law at t = 2: h ≤ ⌈log₂((n + 1)/2)⌉ = ⌈log₂ 500,000.5⌉. The bounding powers settle it: 2¹⁸ = 262,144 falls short of 500,000.5, and 2¹⁹ = 524,288 covers it. So the logarithm sits strictly between 18 and 19, and its ceiling is 19: the examiner’s bound is right.',
+              'Now, explain the 19 against the spine’s 20. The binary node holds one key, so a read buys a factor of 2, and the spine needs ⌈log₂ 1,000,001⌉ = 20 levels. But the t = 2 census forbids the single-child lean outright — every non-root internal node owns at least 2 children. So the sparsest legal shape doubles every rung and holds 2ʰ − 1 keys at h reads: a million keys never force a twentieth.',
+              'Check the census against the archive’s own. At t = 100 the law gave 3 — the wider node buys the shallower tree. That is the whole external-balance project in one line: the degree sets the divisor, and the divisor sets the height.',
+              'Hence the hand-off. The disk-scale running of these indexes — page layout, buffer pools, concurrency, bulk loading — belongs to the shelf’s Database Management Systems volume. This chapter ships the census and the law, and the database picks them up.',
             ],
             answer:
               'Order 4 is t = 2 — the 2-3-4 census: 1 … 3 keys, 2 … 4 children per non-root node. The bound holds: ⌈log₂ 500,000.5⌉ = 19, for 2¹⁸ = 262,144 falls short and 2¹⁹ = 524,288 covers it. The 19 against the spine’s 20: the census floor forbids the single-child lean, so the sparsest legal shape doubles every rung — 2ʰ − 1 keys at h reads. The disk-scale running belongs to Database Management Systems.',
