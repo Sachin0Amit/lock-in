@@ -117,7 +117,7 @@ function f73Fig1(): string {
 function f73Fig2(): string {
   const parts: string[] = []
   parts.push(f73Txt(220, 24, 'The skeletal drop of each arch', { size: 15, fill: a73.ink, anchor: 'middle', bold: true }))
-  const drops: [string, string, number][] = [
+  const drops: [string, string, string][] = [
     ['arch 1 (Meckel)', 'malleus, incus, mandible, sphenomandibular lig.', a73.conn],
     ['arch 2 (Reichert)', 'stapes, styloid, stylohyoid lig., lesser horn + upper hyoid', a73.accent],
     ['arch 3', 'greater horn + lower body of the hyoid', a73.teal],
@@ -405,6 +405,7 @@ export const lessonAnat703: Lesson = {
           ] },
       ] },
     { kind: 'para', text: 'Close the craft with its ledger restated. Five bars contributed (the fifth never formed) with five nerve pairs — V, VII, IX, and X’s two branches for arches four and six. The skeletal drops: Meckel to malleus, incus and mandible; Reichert to stapes, styloid and the hyoid’s upper part; arch three to the hyoid’s lower part; arches four and six to the laryngeal cartilages. Four pockets worked: ear and tube, tonsil, inferior parathyroids with the thymus, superior parathyroids with the C-cell body — and the thymus’s drag inverted the gland names. The failures have addresses: first-arch syndromes on the bar, DiGeorge on the pockets with 22q11.2, a buried groove leaving its cyst. Every line is pinned; the throat’s whole adult map now reads as one receipt.' },
-    { kind: 'para', text: 'And the hand-off to 7.4. This lesson followed pieces as they DROPPED and DRAGGED; the last lesson of the chapter asks the doctor’s two remaining questions — how twins come to share (or not share) the same house, and WHEN the whole build is fragile enough that one bad exposure rewrites the receipts. The critical period you will meet sits inside the same weeks this chapter has been walking; the split ladder repeats the lesson’s oldest rule — timing decides the outcome. Bring the census discipline; the receipt page closes the chapter.' },
+        { kind: 'para', text: 'One last walk before the hand-off, the whole ladder in a breath. Six numbered, five built, five wired, four pockets working; malleus and incus from Meckel, stapes from Reichert, the hyoid split at its waist, the larynx split between bar four and bar six; pouches to ear, tonsil, thymus and glands, the drag inverting the gland names; groove one surviving as the ear canal, its floor the eardrum; DiGeorge at the one address, first-arch syndromes on their bar. If you can say that breath back, you own the craft — and the exam can only ask you for pieces of it.' },
+{ kind: 'para', text: 'And the hand-off to 7.4. This lesson followed pieces as they DROPPED and DRAGGED; the last lesson of the chapter asks the doctor’s two remaining questions — how twins come to share (or not share) the same house, and WHEN the whole build is fragile enough that one bad exposure rewrites the receipts. The critical period you will meet sits inside the same weeks this chapter has been walking; the split ladder repeats the lesson’s oldest rule — timing decides the outcome. Bring the census discipline; the receipt page closes the chapter.' },
   ],
 }
