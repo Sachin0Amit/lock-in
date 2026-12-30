@@ -304,7 +304,7 @@ export function ReaderView() {
         <Link href={`/my-books/${book.id}`} className="text-xs text-muted-foreground hover:text-foreground hover:underline">
           ← Book details
         </Link>
-        <h2 className="mt-1 font-reading text-base font-bold leading-snug">{book.title}</h2>
+        <h2 className="mt-1 text-base font-semibold tracking-tight leading-snug">{book.title}</h2>
         <div className="mt-2.5 space-y-1.5">
           <div className="flex items-center justify-between text-[11px] text-muted-foreground">
             <span>Reading progress</span>

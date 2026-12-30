@@ -88,7 +88,7 @@ export function MistakesZone() {
         <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
           <Inbox className="h-6 w-6" aria-hidden />
         </span>
-        <p className="font-reading text-xl font-bold">No mistakes banked yet</p>
+        <p className="text-xl font-semibold tracking-tight">No mistakes banked yet</p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
           Wrong answers in lesson quizzes, drills and mock exams land here automatically as
           spaced-repetition cards. Miss an exercise? Self-report it with &ldquo;I missed it&rdquo;.
@@ -121,7 +121,7 @@ export function MistakesZone() {
 
       {/* due cards */}
       <section aria-label="Due for review">
-        <h2 className="mb-3 font-reading text-lg font-bold">
+        <h2 className="mb-3 text-lg font-semibold tracking-tight">
           Due for review{' '}
           <span className="text-sm font-normal text-muted-foreground">
             ({due.length} card{due.length === 1 ? '' : 's'})
@@ -143,7 +143,7 @@ export function MistakesZone() {
       {/* upcoming */}
       {upcoming.length > 0 && (
         <section aria-label="Upcoming reviews">
-          <h2 className="mb-3 font-reading text-lg font-bold">
+          <h2 className="mb-3 text-lg font-semibold tracking-tight">
             Upcoming{' '}
             <span className="text-sm font-normal text-muted-foreground">({upcoming.length})</span>
           </h2>
@@ -173,7 +173,7 @@ export function MistakesZone() {
       {resolved.length > 0 && (
         <section aria-label="Resolved mistakes">
           <Collapsible>
-            <CollapsibleTrigger className="group flex w-full items-center gap-2 font-reading text-lg font-bold">
+            <CollapsibleTrigger className="group flex w-full items-center gap-2 text-lg font-semibold tracking-tight">
               <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-data-[state=open]:rotate-180" aria-hidden />
               Retired ({stats.resolved})
             </CollapsibleTrigger>
@@ -220,7 +220,7 @@ function StatTile({
       <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
         {icon} {label}
       </p>
-      <p className="mt-1 font-reading text-2xl font-bold tabular-nums">{value}</p>
+      <p className="mt-1 text-2xl font-bold tabular-nums tracking-tight">{value}</p>
     </div>
   )
 }
@@ -235,7 +235,7 @@ function MistakeCard({
   onRate: (m: MistakeView, quality: number) => void
 }) {
   return (
-    <div className="rounded-xl border bg-card p-5 shadow-sm">
+    <div className="lg rounded-[1.25rem] p-5 shadow-sm">
       <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
         <Badge variant="outline" className="font-normal">
           {m.source === 'quiz' ? 'Quiz' : 'Exercise'}

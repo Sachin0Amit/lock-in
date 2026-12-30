@@ -130,7 +130,7 @@ export function PracticeHub() {
             <Target className="h-5 w-5" aria-hidden />
           </span>
           <div>
-            <h1 className="font-reading text-2xl font-bold tracking-tight sm:text-3xl">Practice</h1>
+            <h1 className="text-2xl font-bold tracking-[-0.02em] sm:text-3xl">Practice</h1>
             <p className="text-sm text-muted-foreground">
               One deck to build any practice — drills, timed papers, exam compositions — plus your
               Mistake Bank and honest readiness, all from the library&apos;s own questions.

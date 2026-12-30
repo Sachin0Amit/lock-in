@@ -35,7 +35,7 @@ export function GlossaryView({ book }: { book: Book }) {
       </Link>
 
       <header className="mt-4 mb-8">
-        <h1 className="font-reading text-3xl font-bold tracking-tight">
+        <h1 className="text-3xl font-bold tracking-[-0.02em]">
           Glossary — {book.title}
         </h1>
         <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
@@ -65,7 +65,7 @@ export function GlossaryView({ book }: { book: Book }) {
               <a
                 key={l}
                 href={`#letter-${l}`}
-                className="flex h-7 w-7 items-center justify-center rounded-md border text-xs font-semibold text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
+                className="lg-thin flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold text-muted-foreground transition-all hover:border-[var(--lg-line-strong)] hover:text-primary active:scale-[0.95]"
               >
                 {l}
               </a>
@@ -76,14 +76,14 @@ export function GlossaryView({ book }: { book: Book }) {
           <div className="space-y-8">
             {letters.map((l) => (
               <section key={l} id={`letter-${l}`} className="scroll-mt-24">
-                <h2 className="mb-3 font-reading text-xl font-bold text-primary/80">{l}</h2>
-                <dl className="overflow-hidden rounded-xl border">
+                <h2 className="lg-gradient-text mb-3 text-xl font-bold">{l}</h2>
+                <dl className="lg overflow-hidden rounded-[1.25rem]">
                   {(groups.get(l) ?? []).map((e, i) => (
                     <div
                       key={`${e.lessonId}-${e.term}`}
                       className={`grid gap-2 px-5 py-4 sm:grid-cols-[minmax(10rem,auto)_1fr] sm:gap-6 ${
                         i !== (groups.get(l) ?? []).length - 1 ? 'border-b border-border/70' : ''
-                      } ${i % 2 === 1 ? 'bg-muted/30' : ''}`}
+                      } ${i % 2 === 1 ? 'bg-[var(--book-sage)]/60' : ''}`}
                     >
                       <dt className="font-reading text-base font-bold leading-snug">{e.term}</dt>
                       <dd>
@@ -109,7 +109,7 @@ export function GlossaryView({ book }: { book: Book }) {
 
       {/* Formula sheet */}
       <section className="mt-14">
-        <h2 className="font-reading text-xl font-bold">Formula sheet</h2>
+        <h2 className="text-xl font-semibold tracking-tight">Formula sheet</h2>
         <p className="mt-1 text-sm leading-6 text-muted-foreground">
           The formulas this book asks you to remember, collected from its lessons — ideal for a
           final revision pass.
@@ -124,7 +124,7 @@ export function GlossaryView({ book }: { book: Book }) {
             {formulas.map((f) => (
               <div
                 key={`${f.lessonId}-${f.name}`}
-                className="overflow-hidden rounded-xl border border-emerald-400/50 dark:border-emerald-700/50"
+                className="lg overflow-hidden rounded-[1.25rem]"
               >
                 <div className="flex items-center justify-between gap-2 border-b border-emerald-400/40 bg-emerald-50/70 px-4 py-2 dark:border-emerald-700/40 dark:bg-emerald-950/30">
                   <span className="text-sm font-semibold text-emerald-900 dark:text-emerald-200">
@@ -137,7 +137,7 @@ export function GlossaryView({ book }: { book: Book }) {
                     lesson {f.lessonNumber}
                   </Link>
                 </div>
-                <div className="bg-card px-4 py-1">
+                <div className="bg-[var(--lg-bg-paper)] px-4 py-1">
                   <Math tex={f.latex} display />
                 </div>
                 {f.note && (

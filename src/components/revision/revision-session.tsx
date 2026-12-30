@@ -503,7 +503,7 @@ export function RevisionSession({ queue, open, onOpenChange, onSessionDone }: Pr
         {/* header */}
         <div className="border-b px-5 py-4 sm:px-6">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="font-reading text-lg font-bold">
+            <h2 className="text-lg font-semibold tracking-tight">
               {finished ? 'Session complete' : 'Revision session'}
             </h2>
             {!finished && (
@@ -525,7 +525,7 @@ export function RevisionSession({ queue, open, onOpenChange, onSessionDone }: Pr
             <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
               <PartyPopper className="h-6 w-6" aria-hidden />
             </span>
-            <p className="font-reading text-xl font-bold">
+            <p className="text-xl font-semibold tracking-tight">
               {rated > 0 ? `${rated} revision${rated === 1 ? '' : 's'} logged` : 'No revisions rated'}
               {skipped > 0 ? ` · ${skipped} skipped` : ''}
               {retested > 0 ? ` · ${retested} re-tested` : ''}
@@ -561,7 +561,7 @@ export function RevisionSession({ queue, open, onOpenChange, onSessionDone }: Pr
               {item.bookTitle}
               {entry?.repeat ? ' · re-test' : ''}
             </p>
-            <h3 className="mt-1 font-reading text-xl font-bold leading-snug">{item.label}</h3>
+            <h3 className="mt-1 text-xl font-semibold tracking-tight leading-snug">{item.label}</h3>
 
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <StateChip state={item.state} />

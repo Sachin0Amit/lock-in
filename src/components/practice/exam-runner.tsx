@@ -494,7 +494,7 @@ export function ExamRunner({ preset, paper, meta, resume, onClose, onFinished, o
               <span className="hidden text-[10px] font-semibold uppercase tracking-wider opacity-80 sm:inline">
                 Time left
               </span>
-              <span className="font-reading text-base font-bold sm:text-lg">
+              <span className="text-base font-semibold tracking-tight sm:text-lg">
                 {formatHMS(secsLeft)}
               </span>
             </div>
@@ -564,7 +564,7 @@ export function ExamRunner({ preset, paper, meta, resume, onClose, onFinished, o
         <main className="min-w-0 flex-1 overflow-y-auto">
           <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6">
             <div className="mb-1 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b pb-3">
-              <h2 className="font-reading text-xl font-bold">Question No. {idx + 1}</h2>
+              <h2 className="text-xl font-semibold tracking-tight">Question No. {idx + 1}</h2>
               <span className="text-xs font-medium text-muted-foreground">of {total}</span>
               {multiSection && (
                 <Badge
@@ -757,7 +757,7 @@ export function ExamRunner({ preset, paper, meta, resume, onClose, onFinished, o
         <div className="fixed inset-0 z-[55] flex flex-col bg-background lg:hidden">
           <div className="flex items-center justify-between border-b px-4 py-3">
             <div>
-              <p className="font-reading text-base font-bold">Question Palette</p>
+              <p className="text-base font-semibold tracking-tight">Question Palette</p>
               <p className="text-xs text-muted-foreground">
                 {active.label}
                 {multiSection
@@ -841,7 +841,7 @@ export function ExamRunner({ preset, paper, meta, resume, onClose, onFinished, o
           >
             <h3
               id="submit-dialog-title"
-              className="flex items-center gap-2 font-reading text-lg font-bold"
+              className="flex items-center gap-2 text-lg font-semibold tracking-tight"
             >
               <AlertTriangle className="h-5 w-5 shrink-0 text-amber-500" aria-hidden />
               Submit this paper?
@@ -965,7 +965,7 @@ function NumericEntry({
 }) {
   const filter = (s: string) => s.replace(NUMERIC_ENTRY_FILTER, '').slice(0, 24)
   return (
-    <div className="rounded-xl border bg-card p-4 sm:p-5">
+    <div className="lg rounded-[1.2rem] p-4 sm:p-5">
       <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
         Your answer
       </label>
@@ -977,7 +977,7 @@ function NumericEntry({
         spellCheck={false}
         aria-label={label}
         placeholder="Type the exact value — e.g. 42, -2.5 or 3/4"
-        className="mt-2 w-full rounded-lg border bg-background px-4 py-3 font-reading text-lg font-bold tabular-nums shadow-inner outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/30"
+        className="mt-2 w-full rounded-lg border bg-background px-4 py-3 text-lg font-semibold tracking-tight tabular-nums shadow-inner outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/30"
       />
       <p className="mt-2 text-[11px] leading-4 text-muted-foreground">
         Decimals and simple fractions both count — matching is exact to six decimal places.
@@ -1034,7 +1034,7 @@ function NumericEntry({
             <Button
               key={i}
               variant="outline"
-              className="h-11 px-0 font-reading text-base font-bold tabular-nums"
+              className="h-11 px-0 text-base font-semibold tracking-tight tabular-nums"
               onClick={() => onChange(filter(value + key))}
             >
               {key}
@@ -1166,7 +1166,7 @@ function ExamCalculator({ onClose }: { onClose: () => void }) {
         </Button>
       </div>
       <div
-        className="mb-3 rounded-lg border bg-muted/40 px-4 py-3 text-right font-reading text-2xl font-bold tabular-nums"
+        className="mb-3 rounded-lg border bg-muted/40 px-4 py-3 text-right text-2xl font-bold tabular-nums tracking-tight"
         role="status"
         aria-label={`Calculator display ${display}`}
       >
@@ -1183,7 +1183,7 @@ function ExamCalculator({ onClose }: { onClose: () => void }) {
             key={key.k}
             type="button"
             variant="outline"
-            className={`h-11 px-0 font-reading text-base font-bold ${key.cls ?? ''}`}
+            className={`h-11 px-0 text-base font-semibold tracking-tight ${key.cls ?? ''}`}
             onClick={key.onClick}
             aria-label={key.aria}
           >
@@ -1343,7 +1343,7 @@ function InstructionsView({
             <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Instructions · read before you begin
             </p>
-            <h1 className="font-reading text-2xl font-bold tracking-tight">{preset.name}</h1>
+            <h1 className="text-2xl font-bold tracking-[-0.02em]">{preset.name}</h1>
             <p className="mt-0.5 text-sm text-muted-foreground">{preset.formatNote}</p>
           </div>
           <Button variant="ghost" size="icon" onClick={onExit} aria-label="Exit without starting">
@@ -1372,7 +1372,7 @@ function InstructionsView({
         {/* sections table (multi-section papers) */}
         {multi && (
           <section className="mb-6 rounded-xl border p-5">
-            <h2 className="mb-3 font-reading text-base font-bold">Sections of this paper</h2>
+            <h2 className="mb-3 text-base font-semibold tracking-tight">Sections of this paper</h2>
             <div className="overflow-hidden rounded-lg border">
               {sections.map((s, i) => (
                 <div
@@ -1409,7 +1409,7 @@ function InstructionsView({
         {/* type-in questions explainer */}
         {hasNumeric && (
           <section className="mb-6 rounded-xl border p-5">
-            <h2 className="mb-3 font-reading text-base font-bold">
+            <h2 className="mb-3 text-base font-semibold tracking-tight">
               Type-in questions ({sections.filter((s) => s.type === 'numeric').map((s) => s.typeName).join(', ')})
             </h2>
             <ul className="space-y-1.5 text-sm leading-6 text-muted-foreground">
@@ -1442,7 +1442,7 @@ function InstructionsView({
 
         {/* palette legend */}
         <section className="mb-6 rounded-xl border p-5">
-          <h2 className="mb-3 font-reading text-base font-bold">The question palette</h2>
+          <h2 className="mb-3 text-base font-semibold tracking-tight">The question palette</h2>
           <div className="mb-4 flex flex-wrap gap-2">
             <PaletteSwatch state="not-visited" n={5} />
             <PaletteSwatch state="not-answered" n={8} />
@@ -1474,7 +1474,7 @@ function InstructionsView({
 
         {/* rules */}
         <section className="mb-6 rounded-xl border p-5">
-          <h2 className="mb-3 font-reading text-base font-bold">Rules of this paper</h2>
+          <h2 className="mb-3 text-base font-semibold tracking-tight">Rules of this paper</h2>
           <ol className="space-y-2 text-sm leading-6 text-muted-foreground">
             <li>
               <strong className="text-foreground">1.</strong> The countdown starts when you tap
@@ -1609,7 +1609,7 @@ function ExamResults({
         {/* per-section scores (multi-section papers) */}
         {result.sectionScores && result.sectionScores.length > 0 && (
           <section className="mb-4" aria-label="Section scores">
-            <h3 className="mb-2 font-reading text-base font-bold">Section scores</h3>
+            <h3 className="mb-2 text-base font-semibold tracking-tight">Section scores</h3>
             <div className="overflow-hidden rounded-xl border">
               {result.sectionScores.map((s, i) => (
                 <div
@@ -1622,7 +1622,7 @@ function ExamResults({
                   <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
                     {s.correct} correct · {s.wrong} wrong · {s.skipped} skipped
                   </span>
-                  <span className="w-20 shrink-0 text-right font-reading text-base font-bold tabular-nums">
+                  <span className="w-20 shrink-0 text-right text-base font-semibold tracking-tight tabular-nums">
                     {s.score}
                     <span className="text-xs font-normal text-muted-foreground">/{s.maxScore}</span>
                   </span>
@@ -1713,7 +1713,7 @@ function ExamResults({
         {/* composed papers: the syllabus-unit coverage report */}
         {result.unitBreakdown && result.unitBreakdown.length > 0 && (
           <section className="mb-8">
-            <h3 className="mb-3 font-reading text-lg font-bold">Syllabus units</h3>
+            <h3 className="mb-3 text-lg font-semibold tracking-tight">Syllabus units</h3>
             <p className="mb-3 text-xs text-muted-foreground">
               Per-unit coverage of this attempt — the units you composed from.
             </p>
@@ -1753,7 +1753,7 @@ function ExamResults({
         {/* per-chapter weakness breakdown */}
         {result.breakdown.length > 0 && (
           <section className="mb-8">
-            <h3 className="mb-3 font-reading text-lg font-bold">Chapter breakdown</h3>
+            <h3 className="mb-3 text-lg font-semibold tracking-tight">Chapter breakdown</h3>
             <p className="mb-3 text-xs text-muted-foreground">Weakest first — revise these chapters next.</p>
             <div className="overflow-hidden rounded-xl border">
               {result.breakdown.map((b) => (
@@ -1765,7 +1765,7 @@ function ExamResults({
 
         {/* question review */}
         <section className="mb-8">
-          <h3 className="mb-3 font-reading text-lg font-bold">Question review</h3>
+          <h3 className="mb-3 text-lg font-semibold tracking-tight">Question review</h3>
           <div className="space-y-4">
             {result.questions.map((r, i) => (
               <QuestionReview key={r.id} r={r} index={i} />
@@ -1796,7 +1796,7 @@ function Stat({ label, value, tone }: { label: string; value: number | string; t
   return (
     <div className="rounded-lg border bg-background px-3 py-2">
       <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">{label}</p>
-      <p className={`font-reading text-lg font-bold tabular-nums ${cls}`}>{value}</p>
+      <p className={`text-lg font-semibold tracking-tight tabular-nums ${cls}`}>{value}</p>
     </div>
   )
 }

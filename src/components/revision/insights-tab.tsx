@@ -75,7 +75,7 @@ function BookRow({ b }: { b: OverviewResponse['bookBreakdown'][number] }) {
   const chPct = b.chaptersTotal ? Math.round((b.chaptersStudied / b.chaptersTotal) * 100) : 0
   const studied = b.chaptersStudied + b.lessonsStudied > 0
   return (
-    <div className="flex flex-wrap items-center gap-x-5 gap-y-3 rounded-xl border bg-card/60 p-4">
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-3 lg-thin rounded-[1.2rem] p-4">
       <span
         className="h-10 w-10 shrink-0 rounded-lg shadow-sm"
         style={{ background: `linear-gradient(150deg, ${b.accent[0]}, ${b.accent[1]})` }}
@@ -152,7 +152,7 @@ export function InsightsTab({ overview, onChanged }: Props) {
       {/* per-book standing */}
       <section aria-label="Books">
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="font-reading text-lg font-bold">Standing by book</h3>
+          <h3 className="text-lg font-semibold tracking-tight">Standing by book</h3>
           <span className="text-xs text-muted-foreground">
             {summary.studiedChapters}/{summary.totalChapters} chapters studied across the library
           </span>
@@ -168,7 +168,7 @@ export function InsightsTab({ overview, onChanged }: Props) {
         {/* least revised chapters */}
         <section aria-label="Least revised chapters">
           <div className="mb-3 flex items-center justify-between">
-            <h3 className="font-reading text-lg font-bold">Least revised chapters</h3>
+            <h3 className="text-lg font-semibold tracking-tight">Least revised chapters</h3>
             <span className="text-xs text-muted-foreground">ascending passes</span>
           </div>
           {leastRevised.chapters.length > 0 ? (
@@ -189,7 +189,7 @@ export function InsightsTab({ overview, onChanged }: Props) {
         {/* least revised lessons */}
         <section aria-label="Least revised lessons">
           <div className="mb-3 flex items-center justify-between">
-            <h3 className="font-reading text-lg font-bold">Least revised lessons</h3>
+            <h3 className="text-lg font-semibold tracking-tight">Least revised lessons</h3>
             <span className="text-xs text-muted-foreground">from the reader &amp; quizzes</span>
           </div>
           {leastRevised.lessons.length > 0 ? (
@@ -251,7 +251,7 @@ export function InsightsTab({ overview, onChanged }: Props) {
 
       {/* how mastery works */}
       <section className="rounded-xl border border-dashed bg-card/40 p-5">
-        <h3 className="font-reading text-base font-bold">How these numbers work</h3>
+        <h3 className="text-base font-semibold tracking-tight">How these numbers work</h3>
         <div className="mt-3 grid gap-4 text-sm leading-6 text-muted-foreground sm:grid-cols-3">
           <div>
             <p className="font-semibold text-foreground/80">Mastery 0–100</p>

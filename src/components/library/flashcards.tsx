@@ -292,7 +292,7 @@ export function FlashcardsView({ book }: { book: Book }) {
       </Link>
 
       <header className="mt-4 mb-6">
-        <h1 className="font-reading text-3xl font-bold tracking-tight">Revise — {book.title}</h1>
+        <h1 className="text-3xl font-bold tracking-[-0.02em]">Revise — {book.title}</h1>
         <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
           Flashcards generated from every definition in the book. Flip, self-mark, and the deck
           remembers what you know.
@@ -350,8 +350,8 @@ function EmptyDeck({
   text: string
 }) {
   return (
-    <div className="rounded-2xl border bg-card p-8 text-center shadow-sm">
-      <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/15">
+    <div className="lg rounded-[1.4rem] p-8 text-center">
+      <span className="lg-thin mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/15">
         <Layers className="h-6 w-6 text-primary" aria-hidden />
       </span>
       <h2 className="font-reading text-2xl font-bold">{title}</h2>

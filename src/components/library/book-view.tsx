@@ -86,7 +86,7 @@ export function BookCover({ book, large = false }: { book: CoverBook; large?: bo
         )}
         <p
           className={`font-reading font-bold leading-[1.14] break-words ${
-            large ? `line-clamp-2 ${largeTitleSize}` : 'line-clamp-3 text-[0.82rem]'
+            large ? `line-clamp-2 ${largeTitleSize}` : 'line-clamp-3 text-[0.72rem] leading-[1.16]'
           }`}
         >
           {book.title}
@@ -128,7 +128,7 @@ export function BookCover({ book, large = false }: { book: CoverBook; large?: bo
           style={{ boxShadow: `inset 0 0 0 1px ${book.accent[0]}55, inset 0 -3px 0 ${book.accent[0]}` }}
         />
         <div
-          className={`relative flex h-full flex-col justify-between ${large ? 'p-5' : 'p-2.5'} text-white`}
+          className={`relative flex h-full flex-col justify-between ${large ? 'p-5' : 'p-2'} text-white`}
         >
           <span
             className={`truncate font-semibold uppercase leading-normal tracking-[0.1em] text-white/85 [text-shadow:0_1px_2px_rgba(0,0,0,0.5)] ${
@@ -147,7 +147,7 @@ export function BookCover({ book, large = false }: { book: CoverBook; large?: bo
   return (
     <div
       className={`relative flex flex-col justify-between overflow-hidden rounded-lg text-white shadow-md ${
-        large ? 'aspect-[3/4] w-full max-w-[220px] p-5' : 'aspect-[3/4] w-full p-3.5'
+        large ? 'aspect-[3/4] w-full max-w-[220px] p-5' : 'aspect-[3/4] w-full p-3'
       }`}
       style={{ background: `linear-gradient(150deg, ${book.accent[0]} 0%, ${book.accent[1]} 100%)` }}
       aria-hidden
@@ -282,7 +282,7 @@ export function BookView({ book, stats: statsProp }: Props) {
       {/* Breadcrumb */}
       <nav
         aria-label="Breadcrumb"
-        className="mb-6 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground"
+        className="lg-thin mb-6 inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-full px-4 py-1.5 text-sm text-muted-foreground"
       >
         <Link href={paths.home()} className="hover:text-foreground hover:underline">
           Library
@@ -294,16 +294,16 @@ export function BookView({ book, stats: statsProp }: Props) {
       </nav>
 
       {/* Hero */}
-      <section className="flex flex-col gap-8 sm:flex-row sm:gap-10">
+      <section className="lg lg-card flex flex-col gap-8 rounded-[1.6rem] p-6 sm:flex-row sm:gap-10 sm:p-8">
         <div className="mx-auto w-48 shrink-0 sm:mx-0 sm:w-52">
           <BookCover book={book} large />
         </div>
         <div className="min-w-0 flex-1">
-          <h1 className="font-reading text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+          <h1 className="text-3xl font-bold leading-tight tracking-[-0.02em] sm:text-4xl">
             {book.title}
           </h1>
           {book.subtitle && (
-            <p className="mt-1.5 font-reading text-lg text-muted-foreground">{book.subtitle}</p>
+            <p className="mt-1.5 text-lg text-muted-foreground">{book.subtitle}</p>
           )}
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <StatusBadge status={book.status} />
@@ -374,21 +374,21 @@ export function BookView({ book, stats: statsProp }: Props) {
 
       {/* Table of contents */}
       <section aria-label="Table of contents">
-        <h2 className="mb-5 font-reading text-xl font-bold">Table of contents</h2>
+        <h2 className="mb-5 text-xl font-semibold tracking-tight">Table of contents</h2>
         <div className="space-y-8">
           {book.chapters.map((ch) => {
             const chLessons = lessons.filter((l) => l.chapter.number === ch.number)
             const plannedCount = ch.plannedLessons?.length ?? 0
             const chDone = chLessons.filter((l) => completedMap[l.lesson.id]).length
             return (
-              <div key={ch.number} className="overflow-hidden rounded-xl border" id={`ch-${ch.number}`}>
-                <div className="flex flex-wrap items-start gap-4 border-b bg-muted/30 px-5 py-4">
-                  <span className="font-reading text-2xl font-bold text-primary/80 tabular-nums">
+              <div key={ch.number} className="lg overflow-hidden rounded-[1.35rem]" id={`ch-${ch.number}`}>
+                <div className="flex flex-wrap items-start gap-4 border-b border-border/60 bg-[var(--lg-bg-thin)] px-5 py-4">
+                  <span className="lg-gradient-text text-2xl font-bold tabular-nums">
                     {String(ch.number).padStart(2, '0')}
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-reading text-lg font-semibold leading-snug">{ch.title}</h3>
+                      <h3 className="text-[1.05rem] font-semibold leading-snug tracking-tight">{ch.title}</h3>
                       <StatusBadge status={ch.status} />
                     </div>
                     <p className="mt-1 text-sm leading-6 text-muted-foreground">{ch.summary}</p>
@@ -415,7 +415,7 @@ export function BookView({ book, stats: statsProp }: Props) {
                       <li key={lesson.id}>
                         <div
                           className={`flex w-full items-center gap-1 transition-colors hover:bg-accent/50 ${
-                            isNext ? 'bg-primary/[0.06] dark:bg-primary/[0.1]' : ''
+                            isNext ? 'bg-[var(--accent)]' : ''
                           }`}
                         >
                           <Link
@@ -441,13 +441,13 @@ export function BookView({ book, stats: statsProp }: Props) {
                                 done ? 'text-muted-foreground' : 'font-medium'
                               }`}
                             >
-                              <span className="mr-1.5 text-primary">{lesson.number}</span>
+                              <span className="mr-1.5 font-semibold text-[var(--book-green-ink)]">{lesson.number}</span>
                               {lesson.title}
                             </span>
                           </span>
                           {best && (
                             <span
-                              className="hidden shrink-0 items-center gap-1 rounded-full border bg-background px-2 py-0.5 text-[11px] font-medium text-muted-foreground tabular-nums sm:inline-flex"
+                              className="lg-thin hidden shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium text-muted-foreground tabular-nums sm:inline-flex"
                               title={`Best quiz score: ${best.best}/${best.total}`}
                             >
                               <Award className="h-3 w-3 text-amber-600 dark:text-amber-400" aria-hidden />

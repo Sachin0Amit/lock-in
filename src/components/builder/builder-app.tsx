@@ -522,10 +522,10 @@ export function BuilderApp() {
               </h2>
 
               {/* ---- 1 · examination ---- */}
-              <section className="rounded-lg border" aria-label="Source: examination">
+              <section className="lg overflow-hidden rounded-[1.2rem]" aria-label="Source: examination">
                 <Collapsible open={openPanels.exam} onOpenChange={() => togglePanel('exam')}>
                   <CollapsibleTrigger className="flex w-full items-center gap-3 px-4 py-3.5 text-left hover:bg-accent/40">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--book-sage)] text-[var(--book-green-ink)]">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[0.7rem] bg-[var(--book-sage)] text-[var(--book-green-ink)]">
                       <GraduationCap className="h-4.5 w-4.5" aria-hidden />
                     </span>
                     <span className="min-w-0 flex-1">
@@ -622,10 +622,10 @@ export function BuilderApp() {
               </section>
 
               {/* ---- 2 · browse the library ---- */}
-              <section className="rounded-lg border" aria-label="Source: browse the Main Library">
+              <section className="lg overflow-hidden rounded-[1.2rem]" aria-label="Source: browse the Main Library">
                 <Collapsible open={openPanels.library} onOpenChange={() => togglePanel('library')}>
                   <CollapsibleTrigger className="flex w-full items-center gap-3 px-4 py-3.5 text-left hover:bg-accent/40">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--book-sage)] text-[var(--book-green-ink)]">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[0.7rem] bg-[var(--book-sage)] text-[var(--book-green-ink)]">
                       <Library className="h-4.5 w-4.5" aria-hidden />
                     </span>
                     <span className="min-w-0 flex-1">
@@ -656,10 +656,10 @@ export function BuilderApp() {
               </section>
 
               {/* ---- 3 · paste a topic list ---- */}
-              <section className="rounded-lg border" aria-label="Source: pasted topic list">
+              <section className="lg overflow-hidden rounded-[1.2rem]" aria-label="Source: pasted topic list">
                 <Collapsible open={openPanels.topics} onOpenChange={() => togglePanel('topics')}>
                   <CollapsibleTrigger className="flex w-full items-center gap-3 px-4 py-3.5 text-left hover:bg-accent/40">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--book-sage)] text-[var(--book-green-ink)]">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[0.7rem] bg-[var(--book-sage)] text-[var(--book-green-ink)]">
                       <ListTree className="h-4.5 w-4.5" aria-hidden />
                     </span>
                     <span className="min-w-0 flex-1">
@@ -717,10 +717,10 @@ export function BuilderApp() {
               </section>
 
               {/* ---- 4 · upload a syllabus PDF ---- */}
-              <section className="rounded-lg border" aria-label="Source: uploaded syllabus PDF">
+              <section className="lg overflow-hidden rounded-[1.2rem]" aria-label="Source: uploaded syllabus PDF">
                 <Collapsible open={openPanels.pdf} onOpenChange={() => togglePanel('pdf')}>
                   <CollapsibleTrigger className="flex w-full items-center gap-3 px-4 py-3.5 text-left hover:bg-accent/40">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--book-sage)] text-[var(--book-green-ink)]">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[0.7rem] bg-[var(--book-sage)] text-[var(--book-green-ink)]">
                       <FileText className="h-4.5 w-4.5" aria-hidden />
                     </span>
                     <span className="min-w-0 flex-1">
@@ -791,10 +791,10 @@ export function BuilderApp() {
               </section>
 
               {/* ---- 5 · merge an existing custom book ---- */}
-              <section className="rounded-lg border" aria-label="Source: merge an existing custom book">
+              <section className="lg overflow-hidden rounded-[1.2rem]" aria-label="Source: merge an existing custom book">
                 <Collapsible open={openPanels.base} onOpenChange={() => togglePanel('base')}>
                   <CollapsibleTrigger className="flex w-full items-center gap-3 px-4 py-3.5 text-left hover:bg-accent/40">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--book-sage)] text-[var(--book-green-ink)]">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[0.7rem] bg-[var(--book-sage)] text-[var(--book-green-ink)]">
                       <BookUp className="h-4.5 w-4.5" aria-hidden />
                     </span>
                     <span className="min-w-0 flex-1">
@@ -963,7 +963,7 @@ export function BuilderApp() {
           <button type="button" onClick={() => setStep('compose')} className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
             <ArrowLeft className="h-4 w-4" aria-hidden /> Back to your sources
           </button>
-          <h1 className="font-reading text-3xl font-bold tracking-tight">Review the library matches</h1>
+          <h1 className="text-3xl font-bold tracking-[-0.02em]">Review the library matches</h1>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
             {result.totalLessons} library lesson(s) · {formatWords(result.totalWords)} words would go into your book.
             Swap alternatives if the engine picked the wrong record, add prerequisites, then curate.
@@ -1009,7 +1009,7 @@ export function BuilderApp() {
             <button type="button" onClick={() => setStep(result ? 'review' : 'compose')} className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
               <ArrowLeft className="h-4 w-4" aria-hidden /> {result ? 'Back to the matches' : 'Back'}
             </button>
-            <h1 className="font-reading text-3xl font-bold tracking-tight">Curate your book</h1>
+            <h1 className="text-3xl font-bold tracking-[-0.02em]">Curate your book</h1>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
               Reorder chapters and topics, remove what you do not need, add more from the library.
               Reordering never touches the Main Library — your book only references it.

@@ -123,7 +123,7 @@ export function DrillRunner({ paper, meta, onClose, onFinished }: Props) {
 
         {result.breakdown.length > 0 && (
           <section className="mb-6">
-            <h3 className="mb-2 font-reading text-base font-bold">Chapters touched</h3>
+            <h3 className="mb-2 text-base font-semibold tracking-tight">Chapters touched</h3>
             <div className="overflow-hidden rounded-xl border">
               {result.breakdown.map((b) => (
                 <div key={b.chapterKey} className="flex flex-wrap items-center gap-3 border-b bg-muted/20 px-4 py-2 text-sm last:border-b-0">
@@ -160,7 +160,7 @@ export function DrillRunner({ paper, meta, onClose, onFinished }: Props) {
   if (phase === 'error') {
     return (
       <div className="mx-auto max-w-md py-16 text-center">
-        <p className="font-reading text-xl font-bold">Save failed</p>
+        <p className="text-xl font-semibold tracking-tight">Save failed</p>
         <p className="mt-2 text-sm text-muted-foreground">
           Your answers could not be recorded. You can retry the submit.
         </p>

@@ -50,10 +50,10 @@ export function SigninView() {
   return (
     <div className="mx-auto flex w-full max-w-md flex-col justify-center px-4 py-16 sm:px-6">
       <div className="mb-8 text-center">
-        <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-sm">
+        <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-[0.85rem] bg-gradient-to-br from-[oklch(0.63_0.18_258)] via-[oklch(0.60_0.19_280)] to-[oklch(0.64_0.19_320)] text-white shadow-[inset_0_1px_0_oklch(1_0_0/0.4),0_4px_10px_-3px_oklch(0.5_0.19_260/0.6)]">
           <BookMarked className="h-6 w-6" aria-hidden />
         </span>
-        <h1 className="font-reading text-3xl font-bold tracking-tight">
+        <h1 className="text-3xl font-bold tracking-[-0.02em]">
           {mode === 'signin' ? 'Welcome back' : 'Create your account'}
         </h1>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">

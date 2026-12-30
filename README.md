@@ -17,6 +17,46 @@ bun run dev        # http://localhost:3000
 bun run lint       # code quality
 ```
 
+## Design system — Liquid Glass (iOS 26 language)
+
+The whole site speaks Apple's **Liquid Glass** material language
+(WWDC 2025), rebuilt for the web with real physics:
+
+- **Control layer is glass; content layer is paper.** Chrome — the
+  floating header capsule, nav pills, cards, dialogs, popovers,
+  command palette, quiz chips, floating toolbars — is Liquid Glass.
+  The lesson reading pane is near-opaque "paper glass" so text, KaTeX
+  and SVG figures stay crisp. (Apple HIG: never glass the content layer.)
+- **True refraction (Chromium).** Every glass panel carries an SVG
+  `feDisplacementMap` bezel — a physics-derived displacement map
+  (Apple squircle bezel, Snell–Descartes bending, R/G channels at
+  128-neutral) applied through `backdrop-filter: url(#lg-refract)`.
+  Safari/Firefox degrade gracefully to blur + saturate glass.
+- **Specular highlights react to movement.** Rim light from the
+  top-left (inset highlight stacks), a pointer-tracked glare that
+  follows the cursor across every `.lg-card` (`--mx/--my` from
+  `GlassRuntime`), and a one-shot sheen sweep on hover.
+- **The aurora.** A fixed scene of five drifting colour blobs + film
+  grain behind everything, so the glass has something worth
+  refracting. Transform-only animations; stops for
+  `prefers-reduced-motion`.
+- **Accessibility mirrors Apple's system settings**: Reduce
+  Transparency and Increase Contrast collapse the glass to solid,
+  legible surfaces; focus rings stay strong.
+
+Material classes (see `src/app/globals.css`): `.lg` base panel,
+`.lg-chrome` floating chrome, `.lg-card` interactive card (glare +
+sheen), `.lg-thin` chip glass, `.lg-side` reading-furniture glass,
+`.lg-paper` the reading surface, `.lg-gradient-text` the accent voice.
+Engine pieces live in `src/components/library/glass.tsx`
+(`<GlassFilters/>`, `<GlassScene/>`, `<GlassRuntime/>`); regenerate the
+displacement map with `python3 scripts/gen-glass-displacement.py` then
+`node scripts/inject-glass-map.mjs /tmp/lg-displacement.b64`.
+
+Typography: SF-style sans for every app surface (`-apple-system` with
+Geist fallback), serif kept for the reading experience (lesson body,
+book covers, worked solutions) — glass chrome, bookish content.
+
 ## Pushing to GitHub (owner access)
 
 The sandbox holds no write credentials for

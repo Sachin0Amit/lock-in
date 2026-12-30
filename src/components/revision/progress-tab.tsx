@@ -126,7 +126,7 @@ function StatTile({
         <Icon className="h-4 w-4" aria-hidden />
         <span className="text-xs font-medium">{label}</span>
       </div>
-      <p className="mt-1.5 font-reading text-2xl font-bold tabular-nums leading-none">{value}</p>
+      <p className="mt-1.5 text-2xl font-bold tabular-nums tracking-tight leading-none">{value}</p>
       {sub && <p className="mt-1 text-xs text-muted-foreground">{sub}</p>}
     </div>
   )
@@ -264,7 +264,7 @@ function BookProgressRow({ b }: { b: BookProgress }) {
   const chPct = b.chaptersTotal ? Math.round((b.chaptersStudied / b.chaptersTotal) * 100) : 0
   const meta = STATUS_META[b.status]
   return (
-    <div className="flex flex-wrap items-center gap-x-5 gap-y-3 rounded-xl border bg-card/60 p-4">
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-3 lg-thin rounded-[1.2rem] p-4">
       <span
         className="h-10 w-10 shrink-0 rounded-lg shadow-sm"
         style={{ background: `linear-gradient(150deg, ${b.accent[0]}, ${b.accent[1]})` }}
@@ -484,7 +484,7 @@ function MarkPicker({
                   const key = `${selected.bookId}:${ch.number}`
                   const written = ch.lessons.length > 0
                   return (
-                    <div key={key} className="rounded-lg border bg-card/50 p-3">
+                    <div key={key} className="lg-thin rounded-xl p-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <p className="min-w-0 flex-1 truncate text-sm font-semibold">
                           Chapter {ch.number} · {ch.title}
@@ -609,10 +609,10 @@ export function ProgressTab({ progress, onChanged }: Props) {
   return (
     <div className="space-y-6">
       {/* 1 — the study-progress hero */}
-      <section className="relative overflow-hidden rounded-xl border bg-card p-5 sm:p-6">
+      <section className="relative overflow-hidden lg rounded-[1.25rem] p-5 sm:p-6">
         <Layers className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 text-primary/10" aria-hidden />
         <div className="min-w-0 max-w-xl">
-          <h2 className="font-reading text-2xl font-bold tracking-tight">Your study progress</h2>
+          <h2 className="text-2xl font-bold tracking-[-0.02em]">Your study progress</h2>
           <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
             {coverage.topicsStudied > 0
               ? `You have studied ${coverage.topicsStudied} topic${coverage.topicsStudied === 1 ? '' : 's'} across ${studiedBooks.length} book${studiedBooks.length === 1 ? '' : 's'} — ${avgPasses} revision passes per topic on average.`
@@ -674,7 +674,7 @@ export function ProgressTab({ progress, onChanged }: Props) {
       {/* 2 — what the engine recommends */}
       <section aria-label="What the engine recommends">
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="font-reading text-lg font-bold">What the engine recommends</h3>
+          <h3 className="text-lg font-semibold tracking-tight">What the engine recommends</h3>
           <span className="text-xs text-muted-foreground">
             least revised · weak mastery · quiz slips · stalled books
           </span>
@@ -704,7 +704,7 @@ export function ProgressTab({ progress, onChanged }: Props) {
       {/* 3 — your studied topics (the stored list) */}
       <section aria-label="Your studied topics">
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="font-reading text-lg font-bold">Your studied topics</h3>
+          <h3 className="text-lg font-semibold tracking-tight">Your studied topics</h3>
           <span className="text-xs text-muted-foreground">
             {topics.length} stored · click a topic to revise it
           </span>
@@ -733,7 +733,7 @@ export function ProgressTab({ progress, onChanged }: Props) {
       {/* 4 — book standing */}
       <section aria-label="Progress by book">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-reading text-lg font-bold">Progress by book</h3>
+          <h3 className="text-lg font-semibold tracking-tight">Progress by book</h3>
           <div className="flex flex-wrap gap-1.5" role="group" aria-label="Book filter">
             {(
               [
@@ -785,13 +785,13 @@ export function ProgressTab({ progress, onChanged }: Props) {
 
       {/* 5 — the marking picker */}
       <section aria-label="Mark topics as studied">
-        <h3 className="mb-3 font-reading text-lg font-bold">Mark topics as studied</h3>
+        <h3 className="mb-3 text-lg font-semibold tracking-tight">Mark topics as studied</h3>
         <MarkPicker topicByRef={topicByRefId} onChanged={onChanged} />
       </section>
 
       {/* how the engine thinks */}
       <section className="rounded-xl border border-dashed bg-card/40 p-5">
-        <h3 className="font-reading text-base font-bold">How the engine analyses you</h3>
+        <h3 className="text-base font-semibold tracking-tight">How the engine analyses you</h3>
         <div className="mt-3 grid gap-4 text-sm leading-6 text-muted-foreground sm:grid-cols-3">
           <div>
             <p className="font-semibold text-foreground/80">Book completion</p>

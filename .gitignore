@@ -57,6 +57,8 @@ server.log
 /upload/
 /download/
 /scripts/*
+!/scripts/inject-glass-map.mjs
+!/scripts/gen-glass-displacement.py
 # exception: the WORK_INVENTORY.json generator is part of the logging system
 !/scripts/build_work_inventory.ts
 # exception: the unit-2 pre-write arithmetic verifier (committed every ship)

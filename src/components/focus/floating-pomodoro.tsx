@@ -227,7 +227,7 @@ export function FloatingPomodoro() {
       ref={wrapRef}
       data-pomodoro-float
       data-pomodoro-state={kind}
-      className={cn('fixed z-40 print:hidden transition-transform duration-300 ease-out', pos === null ? 'bottom-4 right-4' : '')}
+      className={cn('fixed z-50 print:hidden transition-transform duration-300 ease-out', pos === null ? 'bottom-4 right-4' : '')}
       style={{
         ...(pos !== null && pos.x !== null && pos.y !== null
           ? { left: pos.x, top: pos.y, width: WIDGET_SIZE, height: WIDGET_SIZE }
@@ -246,7 +246,7 @@ export function FloatingPomodoro() {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        className="relative flex h-12 w-12 cursor-grab touch-none select-none items-center justify-center rounded-full border bg-card/95 shadow-lg backdrop-blur transition-[background-color,border-color] active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        className="lg lg-chrome relative flex h-12 w-12 cursor-grab touch-none select-none items-center justify-center rounded-full transition-shadow active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         <svg viewBox="0 0 48 48" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden>
           <circle
@@ -283,7 +283,7 @@ export function FloatingPomodoro() {
             <Pause className="h-4 w-4 text-muted-foreground" aria-hidden />
           ) : (
             <TimerIcon
-              className={cn('h-4 w-4', kind === 'idle' ? 'text-muted-foreground' : 'text-primary')}
+              className={cn('h-4 w-4', kind === 'idle' ? 'text-primary/70' : 'text-primary')}
               aria-hidden
             />
           )}

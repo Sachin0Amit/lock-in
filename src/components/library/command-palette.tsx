@@ -123,17 +123,17 @@ export function CommandPalette() {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Open search (Ctrl K)"
-        className="inline-flex h-9 items-center gap-2 rounded-md border bg-card px-3 text-sm text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground"
+        className="lg-thin inline-flex h-9 items-center gap-2 rounded-full px-3.5 text-sm text-muted-foreground transition-all hover:border-[var(--lg-line-strong)] hover:text-foreground active:scale-[0.98]"
       >
         <span className="flex gap-0.5 text-[11px] leading-none">
-          <kbd className="rounded border bg-muted px-1.5 py-0.5 font-sans font-semibold">Ctrl</kbd>
-          <kbd className="rounded border bg-muted px-1.5 py-0.5 font-sans font-semibold">K</kbd>
+          <kbd className="lg-thin rounded-md px-1.5 py-0.5 font-sans font-semibold">Ctrl</kbd>
+          <kbd className="lg-thin rounded-md px-1.5 py-0.5 font-sans font-semibold">K</kbd>
         </span>
         <span className="hidden sm:inline">Search</span>
       </button>
 
       <Dialog open={open} onOpenChange={(o) => (o ? setOpen(true) : close())}>
-        <DialogContent className="overflow-hidden p-0">
+        <DialogContent className="overflow-hidden rounded-[1.4rem] p-0">
           <DialogHeader className="sr-only">
             <DialogTitle>Search the library</DialogTitle>
             <DialogDescription>

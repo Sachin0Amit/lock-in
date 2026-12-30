@@ -352,13 +352,13 @@ export function LaunchDeck({ readiness, deepBook, onExamLaunch, onDrillLaunch }:
         : 'Start paper'
 
   return (
-    <section aria-label="Build your practice" className="rounded-xl border bg-card p-5 shadow-sm sm:p-6">
+    <section aria-label="Build your practice" className="lg rounded-[1.25rem] p-5 sm:p-6">
       <div className="mb-5 flex items-center gap-2">
         <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
           <SlidersHorizontal className="h-5 w-5" aria-hidden />
         </span>
         <div>
-          <h2 className="font-reading text-lg font-bold">Build your practice</h2>
+          <h2 className="text-lg font-semibold tracking-tight">Build your practice</h2>
           <p className="text-xs text-muted-foreground">
             Everything the old Compose, Mock exams and Drill tabs did — one scope, one mode, one
             button.
@@ -528,7 +528,7 @@ export function LaunchDeck({ readiness, deepBook, onExamLaunch, onDrillLaunch }:
                     const on = selected.has(u.index)
                     const open = expandedUnit === u.index
                     return (
-                      <li key={u.index} className="rounded-lg border bg-card">
+                      <li key={u.index} className="lg-thin rounded-xl">
                         <div className="flex items-center gap-2 px-3 py-2">
                           <input
                             type="checkbox"
@@ -892,8 +892,10 @@ function ScopeOption({
       aria-checked={selected}
       onClick={onClick}
       aria-label={title}
-      className={`rounded-lg border p-3 text-left transition-colors ${
-        selected ? 'border-primary bg-primary/[0.06]' : 'border-border bg-card hover:border-primary/40'
+      className={`rounded-xl border p-3 text-left transition-all ${
+        selected
+          ? 'border-primary bg-primary/[0.08] shadow-[0_0_0_3px_oklch(0.60_0.17_258/0.14)]'
+          : 'lg-thin hover:border-primary/40 active:scale-[0.99]'
       }`}
     >
       <p className="flex items-center gap-1.5 text-sm font-semibold">
@@ -927,18 +929,25 @@ function ModeOptionPaper({
           ? undefined
           : 'Timed papers follow exam formats — pick an exam syllabus (or the whole library) instead.'
       }
-      className={`rounded-lg border p-3 text-left transition-colors disabled:cursor-not-allowed ${
+      className={`rounded-xl border p-3 text-left transition-colors disabled:cursor-not-allowed ${
         selected
-          ? 'border-primary bg-primary/[0.06]'
-          : 'border-border bg-card hover:border-primary/40 disabled:opacity-50'
+          ? 'border-primary bg-primary/[0.08]'
+          : available
+            ? 'lg-thin hover:border-primary/40'
+            : 'lg-thin border-dashed text-muted-foreground'
       }`}
     >
       <p className="flex items-center gap-1.5 text-sm font-semibold">
         <Timer className="h-3.5 w-3.5 text-primary" aria-hidden /> Timed paper
+        {!available && (
+          <span className="ml-auto rounded-full border border-dashed px-1.5 py-px text-[10px] font-medium text-muted-foreground">
+            needs exam scope
+          </span>
+        )}
       </p>
       <p className="mt-1 text-xs leading-5 text-muted-foreground">
         The full CBT shell — palette, sections, honest negative marking, server-graded.
-        {!available && ' (exam or whole-library scopes only.)'}
+        {!available && ' Pick an exam syllabus (or the whole library) to unlock.'}
       </p>
     </button>
   )

@@ -108,7 +108,7 @@ export function FocusHub() {
   if ((error || !overview) && !loading) {
     return (
       <div className="mx-auto max-w-md px-4 py-16 text-center sm:px-6">
-        <p className="font-reading text-xl font-bold">Something went wrong</p>
+        <p className="text-xl font-semibold tracking-tight">Something went wrong</p>
         <p className="mt-2 text-sm text-muted-foreground">{error ?? 'Your focus data could not be loaded.'}</p>
         <Button onClick={() => void reload()} className="mt-6">Retry</Button>
       </div>
@@ -130,7 +130,7 @@ export function FocusHub() {
             <Timer className="h-5 w-5" aria-hidden />
           </span>
           <div>
-            <h1 className="font-reading text-2xl font-bold tracking-tight sm:text-3xl">Focus Hub</h1>
+            <h1 className="text-2xl font-bold tracking-[-0.02em] sm:text-3xl">Focus Hub</h1>
             <p className="text-sm text-muted-foreground">
               Your study to-do × the pomodoro engine — every session logged honestly against
               its task, every number earned.
@@ -169,7 +169,7 @@ export function FocusHub() {
 
           {/* the daily goal — the honest minutes-of-focus meter (0 = hidden) */}
           {settings.dailyGoalMin > 0 && stats && (
-            <section aria-label="Daily goal" className="rounded-xl border bg-card p-4">
+            <section aria-label="Daily goal" className="lg rounded-[1.2rem] p-4">
               <div className="mb-2 flex items-center justify-between gap-2">
                 <p className="flex items-center gap-1.5 text-sm font-semibold">
                   <Crosshair className="h-4 w-4 text-primary" aria-hidden /> Today&apos;s goal
@@ -203,7 +203,7 @@ export function FocusHub() {
             </section>
           )}
 
-          <section aria-label="What the engine suggests" className="rounded-xl border bg-card p-4">
+          <section aria-label="What the engine suggests" className="lg rounded-[1.2rem] p-4">
             <p className="mb-2 flex items-center gap-1.5 text-sm font-semibold">
               <Lightbulb className="h-4 w-4 text-primary" aria-hidden /> The engine suggests
             </p>

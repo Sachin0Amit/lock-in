@@ -397,7 +397,7 @@ export function KnowledgeGraph({ graph, loading, onChanged }: Props) {
 
   if (loading || (!graph && !layout)) {
     return (
-      <div className="flex h-72 items-center justify-center rounded-xl border bg-card/60">
+      <div className="flex h-72 items-center justify-center lg-thin rounded-[1.2rem]">
         <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" aria-hidden />
         <span className="ml-2 text-sm text-muted-foreground">Laying out the knowledge graph…</span>
       </div>
@@ -405,7 +405,7 @@ export function KnowledgeGraph({ graph, loading, onChanged }: Props) {
   }
   if (!graph || !layout) {
     return (
-      <div className="rounded-xl border bg-card/60 p-8 text-center text-sm text-muted-foreground">
+      <div className="lg-thin rounded-[1.2rem] p-8 text-center text-sm text-muted-foreground">
         The knowledge graph could not be loaded. Reload the tab to try again.
       </div>
     )
@@ -419,7 +419,7 @@ export function KnowledgeGraph({ graph, loading, onChanged }: Props) {
   return (
     <div className="space-y-4">
       {/* toolbar */}
-      <div className="flex flex-wrap items-end gap-3 rounded-xl border bg-card/60 p-3">
+      <div className="flex flex-wrap items-end gap-3 lg-thin rounded-[1.2rem] p-3">
         <div className="min-w-40 flex-1">
           <Label htmlFor="kg-search" className="text-xs text-muted-foreground">Search</Label>
           <div className="relative">
@@ -495,7 +495,7 @@ export function KnowledgeGraph({ graph, loading, onChanged }: Props) {
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
         {/* the graph */}
-        <div className="overflow-hidden rounded-xl border bg-card/60">
+        <div className="overflow-hidden lg-thin rounded-[1.2rem]">
           <svg
             ref={svgRef}
             viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
@@ -679,12 +679,12 @@ export function KnowledgeGraph({ graph, loading, onChanged }: Props) {
         {/* detail panel */}
         <aside className="order-first xl:order-last">
           {selectedNode ? (
-            <div className="space-y-4 rounded-xl border bg-card p-4">
+            <div className="space-y-4 lg rounded-[1.2rem] p-4">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
                   {selectedNode.bookTitle} · Chapter {selectedNode.chapterNumber}
                 </p>
-                <h3 className="mt-1 font-reading text-lg font-bold leading-snug">
+                <h3 className="mt-1 text-lg font-semibold tracking-tight leading-snug">
                   {selectedNode.number} {selectedNode.title}
                 </h3>
                 <p className="mt-0.5 text-xs text-muted-foreground">{selectedNode.chapterTitle}</p>

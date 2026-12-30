@@ -29,7 +29,7 @@ function Tile({
         <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
           {icon} {label}
         </p>
-        <p className="mt-1.5 font-reading text-2xl font-bold tabular-nums">{value}</p>
+        <p className="mt-1.5 text-2xl font-bold tabular-nums tracking-tight">{value}</p>
         {sub ? <p className="mt-0.5 text-[11px] text-muted-foreground">{sub}</p> : null}
       </CardContent>
     </Card>

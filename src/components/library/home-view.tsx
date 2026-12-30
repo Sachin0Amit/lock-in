@@ -48,7 +48,7 @@ function ShelfVisual({ snapshot }: { snapshot: LibrarySnapshot }) {
   return (
     <div
       aria-hidden
-      className="relative hidden select-none self-center overflow-hidden rounded-2xl border bg-card p-6 shadow-sm lg:block"
+      className="lg lg-card relative hidden select-none self-center overflow-hidden rounded-[1.6rem] p-6 lg:block"
     >
       <div className="paper-dots pointer-events-none absolute inset-0" />
       <div className="relative flex h-[236px] items-end justify-center gap-2.5">
@@ -56,10 +56,10 @@ function ShelfVisual({ snapshot }: { snapshot: LibrarySnapshot }) {
         {liveBooks.slice(0, 3).map((b) => (
           <div
             key={b.id}
-            className="relative flex h-[212px] w-[40px] items-center justify-center rounded-[4px] shadow-[0_6px_14px_-4px_oklch(0_0_0/0.35)]"
+            className="shelf-spine relative flex h-[212px] w-[46px] items-center justify-center overflow-hidden rounded-[4px] shadow-[inset_0_1px_0_oklch(1_0_0/0.35),0_6px_14px_-4px_oklch(0_0_0/0.35)]"
             style={{ background: `linear-gradient(165deg, ${b.accent[0]}, ${b.accent[1]})` }}
           >
-            <span className="spine-label whitespace-nowrap px-0.5 text-[10px] font-semibold uppercase text-white/95">
+            <span className="spine-label line-clamp-1 overflow-hidden px-0.5 text-[9px] font-semibold uppercase tracking-[0.04em] text-white/95">
               {b.title}
             </span>
             <span className="absolute inset-x-1.5 top-1.5 h-[2px] rounded-full bg-white/25" />
@@ -71,7 +71,7 @@ function ShelfVisual({ snapshot }: { snapshot: LibrarySnapshot }) {
         {planned.slice(0, 5).map((d, i) => (
           <div
             key={d.id}
-            className={`flex items-center justify-center rounded-[4px] border border-muted-foreground/45 bg-muted/70 dark:bg-muted/60 dark:border-muted-foreground/35 ${
+            className={`lg-thin flex items-center justify-center rounded-[4px] ${
               i === 3 ? 'h-[182px] w-[32px] rotate-[7deg] translate-y-[3px]' : ''
             }`}
             style={
@@ -87,8 +87,8 @@ function ShelfVisual({ snapshot }: { snapshot: LibrarySnapshot }) {
         ))}
       </div>
       {/* the shelf itself */}
-      <div className="relative mt-3.5 h-2.5 rounded-full bg-gradient-to-r from-primary/50 via-primary/70 to-primary/50 shadow-[0_3px_8px_-2px_oklch(0_0_0/0.25)]" />
-      <p className="relative mt-3.5 text-center text-[11px] leading-4 text-muted-foreground">
+      <div className="relative mt-3.5 h-2.5 rounded-full bg-gradient-to-r from-[oklch(0.60_0.18_258)]/45 via-[oklch(0.62_0.18_285)]/60 to-[oklch(0.70_0.18_330)]/45 shadow-[0_3px_8px_-2px_oklch(0_0_0/0.25)]" />
+      <p className="relative mx-auto mt-3.5 max-w-[26ch] text-center text-[11px] leading-4 text-muted-foreground">
         One shelf is live — {planned.length} more being written, one chapter at a time.
       </p>
     </div>
@@ -114,14 +114,14 @@ function Hero({ snapshot }: { snapshot: LibrarySnapshot }) {
       <div className="paper-dots pointer-events-none absolute inset-0 -z-10" />
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
         <div className="min-w-0">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground">
+          <div className="lg-thin mb-4 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium text-muted-foreground">
             <Library className="h-3.5 w-3.5 text-primary" aria-hidden />
             A growing digital library · built one chapter at a time
           </div>
-          <h1 className="font-reading text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl">
+          <h1 className="text-[2.6rem] font-bold leading-[1.06] tracking-[-0.025em] sm:text-5xl lg:text-[3.4rem]">
             Every subject,
             <br />
-            <span className="text-primary">from absolute zero to mastery.</span>
+            <span className="lg-gradient-text">from absolute zero to mastery.</span>
           </h1>
           <p className="mt-4 max-w-3xl text-lg leading-8 text-muted-foreground">
             Complete digital textbooks with derivations, figures, worked examples and graded
@@ -157,12 +157,12 @@ function Hero({ snapshot }: { snapshot: LibrarySnapshot }) {
       </div>
 
       {/* inline stat strip */}
-      <dl className="mt-8 flex flex-wrap items-start gap-x-8 gap-y-4 border-t pt-6 sm:mt-10">
+      <dl className="mt-8 flex flex-wrap items-start gap-x-8 gap-y-4 border-t border-border/60 pt-6 sm:mt-10">
         {statItems.map((s, i) => (
           <div key={s.label} className="flex items-start gap-8">
             {i > 0 && <span className="hidden h-9 w-px bg-border sm:block" aria-hidden />}
             <div>
-              <dd className="font-reading text-2xl font-bold tabular-nums leading-none">
+              <dd className="lg-gradient-text text-[1.55rem] font-bold tabular-nums leading-none tracking-tight">
                 {s.value}
               </dd>
               <dt className="mt-1.5 text-xs text-muted-foreground">{s.label}</dt>
@@ -204,13 +204,13 @@ function YourDesk({ snapshot }: { snapshot: LibrarySnapshot }) {
   ]
 
   return (
-    <section className="mt-10 rounded-2xl border bg-card p-5 shadow-sm sm:mt-12 sm:p-6" aria-label="Your desk">
+    <section className="lg lg-card mt-10 rounded-[1.5rem] p-5 sm:mt-12 sm:p-6" aria-label="Your desk">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="font-reading text-lg font-bold">Your desk</h2>
+        <h2 className="text-lg font-semibold tracking-tight">Your desk</h2>
         {resume && (
           <Link
             href={paths.lesson(resume.bookId, resume.id)}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+            className="inline-flex items-center gap-1.5 rounded-full text-sm font-medium text-primary transition-colors hover:underline"
           >
             Resume {resume.number} {resume.title}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden />
@@ -222,8 +222,8 @@ function YourDesk({ snapshot }: { snapshot: LibrarySnapshot }) {
         {tiles.map((t) => {
           const Icon = t.icon
           return (
-            <div key={t.label} className="rounded-lg border bg-background px-4 py-3">
-              <dd className="flex items-center gap-2 font-reading text-lg font-bold tabular-nums">
+            <div key={t.label} className="lg-thin rounded-xl px-4 py-3">
+              <dd className="flex items-center gap-2 text-lg font-bold tabular-nums tracking-tight">
                 <Icon className="h-4 w-4 text-primary" aria-hidden />
                 {t.value}
               </dd>
@@ -234,7 +234,7 @@ function YourDesk({ snapshot }: { snapshot: LibrarySnapshot }) {
       </div>
 
       {bookmarkList.length > 0 && (
-        <div className="mt-4 flex flex-wrap items-center gap-2 border-t pt-4">
+        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border/60 pt-4">
           <span className="mr-1 inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
             <Bookmark className="h-3.5 w-3.5" aria-hidden /> Bookmarked
           </span>
@@ -242,7 +242,7 @@ function YourDesk({ snapshot }: { snapshot: LibrarySnapshot }) {
             <Link
               key={l.id}
               href={paths.lesson(l.bookId, l.id)}
-              className="inline-flex items-center gap-1.5 rounded-full border bg-background px-3 py-1 text-xs font-medium transition-colors hover:border-primary/50 hover:bg-accent/50"
+              className="lg-thin inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-all hover:border-[var(--lg-line-strong)] hover:bg-accent/50 active:scale-[0.97]"
             >
               <span className="text-primary">{l.number}</span>
               <span className="max-w-[180px] truncate">{l.title}</span>
@@ -268,14 +268,14 @@ function BookCard({ book, lessons }: { book: ShelfBook; lessons: LessonStub[] })
   return (
     <Link
       href={paths.book(book.id)}
-      className="group flex w-full gap-5 rounded-xl border bg-card p-4 text-left transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md sm:p-5"
+      className="lg lg-card group flex w-full gap-5 rounded-[1.25rem] p-4 text-left hover:-translate-y-1 sm:p-5"
     >
       <div className="w-24 shrink-0 self-start">
         <BookCover book={book} />
       </div>
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="font-reading text-lg font-bold leading-snug group-hover:text-primary">
+          <h3 className="text-[1.05rem] font-semibold leading-snug tracking-tight group-hover:text-primary">
             {book.title}
           </h3>
           <StatusBadge status={book.status} />
@@ -331,11 +331,11 @@ export function HomeView({ snapshot }: { snapshot: LibrarySnapshot }) {
             <div key={d.id}>
               <div className="mb-4 flex items-start justify-between gap-4">
                 <div className="flex items-start gap-3">
-                  <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border bg-card">
+                  <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center lg-thin rounded-xl">
                     <Icon className="h-5 w-5 text-primary" aria-hidden />
                   </span>
                   <div>
-                    <h2 className="font-reading text-xl font-bold">{d.title}</h2>
+                    <h2 className="text-xl font-semibold tracking-tight">{d.title}</h2>
                     <p className="mt-0.5 max-w-2xl text-sm leading-6 text-muted-foreground">
                       {d.blurb}
                     </p>
@@ -363,7 +363,7 @@ export function HomeView({ snapshot }: { snapshot: LibrarySnapshot }) {
       {plannedShelves.length > 0 && (
         <section className="mt-14 border-t pt-8">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="font-reading text-xl font-bold">On the roadmap</h2>
+            <h2 className="text-xl font-semibold tracking-tight">On the roadmap</h2>
             <p className="text-xs text-muted-foreground">
               {plannedShelves.length} shelves open as their books are written
             </p>
