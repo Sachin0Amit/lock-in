@@ -1,0 +1,97 @@
+lesson_7.1
+{
+ "number": "7.1",
+ "title": "Files, Metadata and the Inode Census",
+ "id": "os-files-metadata-inode-census",
+ "prereq": [
+  "os-unit-6-completion-review",
+  "os-paging-translation-walked"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch11-14",
+  "cs-os-hlw3e-ch1-5-6"
+ ],
+ "concepts": [
+  "the file census: name, identifier, type, location, size, protection, owner, times",
+  "the open-file table: the descriptor, the offset pointer, the share count",
+  "the name-inode split: the name in the directory, everything else in the inode",
+  "the rename witness: one directory edit, the inode untouched",
+  "the inode reach ladder: 12 direct reach 48 KB, single-indirect adds 4 MB, double-indirect adds 4 GB",
+  "the small-file honesty: the direct pointers cover most files with one metadata read",
+  "hard links and symbolic links: the link count, the dangling symlink"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>list>heading>para>para>table>para>para>callout>callout>callout>terms>heading>para>para>algorithm>para>table>para>callout>para>terms>heading>para>para>example>figure>para>callout>terms>heading>para>derivation>formula>para>para>callout>example>figure>para>callout>terms>heading>para>para>example>para>para>table>callout>terms>heading>para>para>list>quiz>exercises",
+ "blockCounts": {
+  "para": 24,
+  "list": 2,
+  "heading": 6,
+  "table": 3,
+  "callout": 8,
+  "terms": 5,
+  "algorithm": 1,
+  "example": 3,
+  "figure": 2,
+  "derivation": 1,
+  "formula": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "8cb628c182fc36ef",
+  "ea5a7b7f0314208e"
+ ],
+ "quizKeys": [
+  2,
+  0,
+  1,
+  3,
+  4
+ ],
+ "exerciseAnswers": [
+  "The directory contributes the inode number 41; the inode holds every durable fact except the name; the offset lives in the per-process open-file table, not in the inode.",
+  "1,024 pointers per block; the direct rung reaches 12 \u00d7 4,096 bytes = 48 KB; a 48-KB file pays one metadata read and no indirection.",
+  "5 MB = 1,280 blocks: 12 direct, 1,024 single-indirect, and the last 244 in the double-indirect rung; a tail byte costs two extra metadata reads past the inode.",
+  "One directory entry is rewritten \u2014 (todo.txt, 41) becomes (daybook.txt, 41) \u2014 and nothing else: same inode number, same link count, same timestamps, same pointers, no data block touched.",
+  "Counts: 1 \u2192 2 on the link, 2 \u2192 1 on the first deletion, 0 on the second \u2014 and the data dies only at zero AND no open handle, here at the editor\u2019s last close. A symlink never moves the count; with it, the data dies with its target\u2019s name and the link dangles.",
+  "(a) The triple rung adds 4 TB; the ladder totals 48 KB + 4 MB + 4 GB + 4 TB. (b) 1 GB = 262,144 blocks: 12 direct, 1,024 single-indirect, and 261,108 in the double-indirect rung; the triple is untouched."
+ ],
+ "termNames": [
+  "file",
+  "metadata",
+  "attribute",
+  "identifier (inode number)",
+  "directory",
+  "byte-sequence view",
+  "file descriptor (file handle)",
+  "open-file table",
+  "current-file-position pointer",
+  "file-open count",
+  "inode",
+  "directory entry",
+  "name resolution",
+  "direct pointers",
+  "single-indirect block",
+  "double-indirect block",
+  "triple-indirect block",
+  "hard link",
+  "link count",
+  "symbolic link",
+  "dangling link"
+ ],
+ "tableShapes": [
+  [
+   2,
+   8
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   6
+  ]
+ ],
+ "words": 9189
+}

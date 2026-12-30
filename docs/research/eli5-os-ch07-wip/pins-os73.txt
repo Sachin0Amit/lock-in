@@ -1,0 +1,85 @@
+lesson_7.3
+{
+ "number": "7.3",
+ "title": "The Write Path and Disk Scheduling",
+ "id": "os-write-path-disk-scheduling",
+ "prereq": [
+  "os-allocation-methods-directories",
+  "os-paging-translation-walked"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch11-14",
+  "cs-os-hlw3e-ch1-5-6"
+ ],
+ "concepts": [
+  "the I/O stack: system call to page cache to driver to controller to device",
+  "the DMA honesty: the controller moves the block, the CPU waits once",
+  "the write path: write-through safe and slow, write-back fast and lazy",
+  "the four schedulers: FCFS 324, SSTF 112, SCAN 131, C-SCAN 84 on our queue",
+  "the starvation honesty: SSTF and the far request",
+  "the SSD honesty: no seek arm, the scheduler degenerates"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>para>callout>heading>para>list>para>para>para>para>para>para>figure>para>callout>terms>heading>para>para>para>para>para>para>example>terms>heading>para>para>example>figure>para>table>para>example>para>algorithm>formula>formula>callout>terms>heading>para>para>list>para>heading>para>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 27,
+  "callout": 3,
+  "list": 2,
+  "figure": 2,
+  "terms": 3,
+  "example": 3,
+  "table": 1,
+  "algorithm": 1,
+  "formula": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "a3b287080621e06a",
+  "cd9b4f8e107e75c7"
+ ],
+ "quizKeys": [
+  3,
+  0,
+  4,
+  1,
+  2
+ ],
+ "exerciseAnswers": [
+  "application \u2192 system call \u2192 page cache \u2192 block / device drivers \u2192 controller \u2192 device; DMA bypasses the CPU between memory and controller, and one interrupt climbs back on completion.",
+  "Write-through: cache passed through, platter confirms before return. Write-back: dirty page, immediate return, lazy batched flush later \u2014 the gap between return and flush is the crash window.",
+  "FCFS walks 312 cylinders; SSTF walks 114 cylinders (order 30, 14, 4, 52, 70, 88).",
+  "Both SCAN and LOOK turn at 90 here, so both total 50 + 81 = 131; LOOK\u2019s saving is the ride from 90 to the edge, which this queue never charges.",
+  "90\u2019s distance runs 50 \u2192 56 \u2192 78 \u2192 81 \u2192 32 \u2192 12 \u2192 served: greed starves far requests under a sustained middle stream; on an SSD no seek arm means no starvation geometry and a degenerate, FCFS-like scheduler.",
+  "Memory to disk is a factor of 250,000 (human scale: 1 s \u2192 about 2.9 days); disk to tape another 4,000; the page cache exists so that most requests never pay the crossing."
+ ],
+ "termNames": [
+  "port / bus",
+  "device controller",
+  "device driver",
+  "polling",
+  "interrupt",
+  "programmed I/O",
+  "DMA (direct memory access)",
+  "page cache",
+  "dirty page",
+  "write-through",
+  "write-back",
+  "read-ahead",
+  "unified virtual memory",
+  "seek time",
+  "rotational latency",
+  "FCFS",
+  "SSTF",
+  "SCAN",
+  "C-SCAN"
+ ],
+ "tableShapes": [
+  [
+   4,
+   4
+  ]
+ ],
+ "words": 8879
+}

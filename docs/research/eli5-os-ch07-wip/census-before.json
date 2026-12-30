@@ -1,0 +1,444 @@
+{
+ "chapter": {
+  "number": 7,
+  "slug": "file-systems-and-io",
+  "title": "File Systems and I/O",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_7.1": {
+  "number": "7.1",
+  "title": "Files, Metadata and the Inode Census",
+  "id": "os-files-metadata-inode-census",
+  "prereq": [
+   "os-unit-6-completion-review",
+   "os-paging-translation-walked"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch11-14",
+   "cs-os-hlw3e-ch1-5-6"
+  ],
+  "concepts": [
+   "the file census: name, identifier, type, location, size, protection, owner, times",
+   "the open-file table: the descriptor, the offset pointer, the share count",
+   "the name-inode split: the name in the directory, everything else in the inode",
+   "the rename witness: one directory edit, the inode untouched",
+   "the inode reach ladder: 12 direct reach 48 KB, single-indirect adds 4 MB, double-indirect adds 4 GB",
+   "the small-file honesty: the direct pointers cover most files with one metadata read",
+   "hard links and symbolic links: the link count, the dangling symlink"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>para>list>heading>para>para>table>para>para>callout>callout>callout>terms>heading>para>para>algorithm>para>table>para>callout>para>terms>heading>para>para>example>figure>para>callout>terms>heading>para>derivation>formula>para>para>callout>example>figure>para>callout>terms>heading>para>para>example>para>para>table>callout>terms>heading>para>para>list>quiz>exercises",
+  "blockCounts": {
+   "para": 24,
+   "list": 2,
+   "heading": 6,
+   "table": 3,
+   "callout": 8,
+   "terms": 5,
+   "algorithm": 1,
+   "example": 3,
+   "figure": 2,
+   "derivation": 1,
+   "formula": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "8cb628c182fc36ef",
+   "ea5a7b7f0314208e"
+  ],
+  "quizKeys": [
+   2,
+   0,
+   1,
+   3,
+   4
+  ],
+  "exerciseAnswers": [
+   "The directory contributes the inode number 41; the inode holds every durable fact except the name; the offset lives in the per-process open-file table, not in the inode.",
+   "1,024 pointers per block; the direct rung reaches 12 \u00d7 4,096 bytes = 48 KB; a 48-KB file pays one metadata read and no indirection.",
+   "5 MB = 1,280 blocks: 12 direct, 1,024 single-indirect, and the last 244 in the double-indirect rung; a tail byte costs two extra metadata reads past the inode.",
+   "One directory entry is rewritten \u2014 (todo.txt, 41) becomes (daybook.txt, 41) \u2014 and nothing else: same inode number, same link count, same timestamps, same pointers, no data block touched.",
+   "Counts: 1 \u2192 2 on the link, 2 \u2192 1 on the first deletion, 0 on the second \u2014 and the data dies only at zero AND no open handle, here at the editor\u2019s last close. A symlink never moves the count; with it, the data dies with its target\u2019s name and the link dangles.",
+   "(a) The triple rung adds 4 TB; the ladder totals 48 KB + 4 MB + 4 GB + 4 TB. (b) 1 GB = 262,144 blocks: 12 direct, 1,024 single-indirect, and 261,108 in the double-indirect rung; the triple is untouched."
+  ],
+  "termNames": [
+   "file",
+   "metadata",
+   "attribute",
+   "identifier (inode number)",
+   "directory",
+   "byte-sequence view",
+   "file descriptor (file handle)",
+   "open-file table",
+   "current-file-position pointer",
+   "file-open count",
+   "inode",
+   "directory entry",
+   "name resolution",
+   "direct pointers",
+   "single-indirect block",
+   "double-indirect block",
+   "triple-indirect block",
+   "hard link",
+   "link count",
+   "symbolic link",
+   "dangling link"
+  ],
+  "tableShapes": [
+   [
+    2,
+    8
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    6
+   ]
+  ]
+ },
+ "lesson_7.2": {
+  "number": "7.2",
+  "title": "Allocation Methods and Directories",
+  "id": "os-allocation-methods-directories",
+  "prereq": [
+   "os-files-metadata-inode-census",
+   "os-contiguous-allocation-disease"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch11-14",
+   "cs-os-hlw3e-ch1-5-6"
+  ],
+  "concepts": [
+   "the three methods priced: contiguous, linked, indexed",
+   "the FAT echo: the chain pulled into one table",
+   "the free-space bit vector: the 16-block walk, the 9 free runs",
+   "the first-fit refusal: a 5-block file against the longest run of 4",
+   "the directory census: the linear list and the hash table",
+   "the dentry cache and the DAG honesty"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>para>para>list>heading>para>para>terms>heading>para>para>formula>para>para>callout>para>para>para>para>para>para>callout>example>figure>table>para>heading>para>para>para>callout>figure>heading>para>callout>para>para>example>figure>algorithm>derivation>formula>para>table>heading>para>para>para>para>para>terms>para>para>para>example>callout>terms>heading>para>callout>para>quiz>exercises",
+  "blockCounts": {
+   "para": 33,
+   "list": 1,
+   "heading": 6,
+   "terms": 3,
+   "formula": 2,
+   "callout": 6,
+   "example": 3,
+   "figure": 3,
+   "table": 2,
+   "algorithm": 1,
+   "derivation": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "58890e6be19e129c",
+   "531900663e42477c",
+   "15c2104f5a5d3fc0"
+  ],
+  "quizKeys": [
+   1,
+   0,
+   2,
+   3,
+   4
+  ],
+  "exerciseAnswers": [
+   "contiguous: 1 read (block 23, found by arithmetic); linked: 4 reads (20, 21, 22, then 25); indexed: 1 read with the index cached, 2 if the index block must be read first.",
+   "(a) 0, 1, 2; (b) 11, 12, 13 \u2014 the exact fit, no fragment; (c) 0\u20133, the only 4-run; (d) refused \u2014 the longest run is 4, the request 5, though 9 of 16 blocks are free.",
+   "(a) 20, 21, 22, 25, 30; (b) 1 disk read \u2014 the hops run in the cached table; (c) find a 0 entry, write its number into FAT[30], write the end-of-file mark into the new entry.",
+   "linked: 4 bytes per block, about 0.1 percent; indexed: one whole 4-KB index block for a single used slot (1,023 idle) \u2014 a thousand-to-one; the combined scheme keeps 12 direct pointers (48 KB) in the inode and pays indirect blocks only on growth.",
+   "linear list: O(n) scan, O(log n) once sorted, at the cost of shuffles on create and delete; hash table: O(1) average with chained collisions and a rebuild-to-grow honesty; the dentry cache rides above both, caching lookups in memory.",
+   "(a) longest run 4, request 5 \u2014 refused with 9 blocks free; (b) 7 packed blocks at 0\u20136, the free map one run: blocks 7\u201315; (c) hours of offline I/O \u2014 so allocation went scatter-tolerant, with contiguity kept only as small extents.",
+   "edit: one size, both paths see it; delete one path: 2 \u2192 1, the file alive; delete both: 1 \u2192 0, the blocks freed; traversal marks visits; hard links to directories forbidden (cycles), symlinks safe but dangling."
+  ],
+  "termNames": [
+   "allocation method",
+   "extent",
+   "sequential access",
+   "direct access",
+   "file allocation table (FAT)",
+   "bit vector (bitmap)",
+   "free-space list",
+   "directory",
+   "dentry cache",
+   "hard link",
+   "acyclic-graph directory (DAG)",
+   "symbolic link"
+  ],
+  "tableShapes": [
+   [
+    4,
+    6
+   ],
+   [
+    3,
+    5
+   ]
+  ]
+ },
+ "lesson_7.3": {
+  "number": "7.3",
+  "title": "The Write Path and Disk Scheduling",
+  "id": "os-write-path-disk-scheduling",
+  "prereq": [
+   "os-allocation-methods-directories",
+   "os-paging-translation-walked"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch11-14",
+   "cs-os-hlw3e-ch1-5-6"
+  ],
+  "concepts": [
+   "the I/O stack: system call to page cache to driver to controller to device",
+   "the DMA honesty: the controller moves the block, the CPU waits once",
+   "the write path: write-through safe and slow, write-back fast and lazy",
+   "the four schedulers: FCFS 324, SSTF 112, SCAN 131, C-SCAN 84 on our queue",
+   "the starvation honesty: SSTF and the far request",
+   "the SSD honesty: no seek arm, the scheduler degenerates"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>para>callout>heading>para>list>para>para>para>para>para>para>figure>para>callout>terms>heading>para>para>para>para>para>para>example>terms>heading>para>para>example>figure>para>table>para>example>para>algorithm>formula>formula>callout>terms>heading>para>para>list>para>heading>para>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 27,
+   "callout": 3,
+   "list": 2,
+   "figure": 2,
+   "terms": 3,
+   "example": 3,
+   "table": 1,
+   "algorithm": 1,
+   "formula": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "a3b287080621e06a",
+   "cd9b4f8e107e75c7"
+  ],
+  "quizKeys": [
+   3,
+   0,
+   4,
+   1,
+   2
+  ],
+  "exerciseAnswers": [
+   "application \u2192 system call \u2192 page cache \u2192 block / device drivers \u2192 controller \u2192 device; DMA bypasses the CPU between memory and controller, and one interrupt climbs back on completion.",
+   "Write-through: cache passed through, platter confirms before return. Write-back: dirty page, immediate return, lazy batched flush later \u2014 the gap between return and flush is the crash window.",
+   "FCFS walks 312 cylinders; SSTF walks 114 cylinders (order 30, 14, 4, 52, 70, 88).",
+   "Both SCAN and LOOK turn at 90 here, so both total 50 + 81 = 131; LOOK\u2019s saving is the ride from 90 to the edge, which this queue never charges.",
+   "90\u2019s distance runs 50 \u2192 56 \u2192 78 \u2192 81 \u2192 32 \u2192 12 \u2192 served: greed starves far requests under a sustained middle stream; on an SSD no seek arm means no starvation geometry and a degenerate, FCFS-like scheduler.",
+   "Memory to disk is a factor of 250,000 (human scale: 1 s \u2192 about 2.9 days); disk to tape another 4,000; the page cache exists so that most requests never pay the crossing."
+  ],
+  "termNames": [
+   "port / bus",
+   "device controller",
+   "device driver",
+   "polling",
+   "interrupt",
+   "programmed I/O",
+   "DMA (direct memory access)",
+   "page cache",
+   "dirty page",
+   "write-through",
+   "write-back",
+   "read-ahead",
+   "unified virtual memory",
+   "seek time",
+   "rotational latency",
+   "FCFS",
+   "SSTF",
+   "SCAN",
+   "C-SCAN"
+  ],
+  "tableShapes": [
+   [
+    4,
+    4
+   ]
+  ]
+ },
+ "lesson_7.4": {
+  "number": "7.4",
+  "title": "The Durability Ledger: Journaling and Recovery",
+  "id": "os-durability-journaling-recovery",
+  "prereq": [
+   "os-write-path-disk-scheduling",
+   "os-virtual-memory-replacement-census"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch11-14",
+   "cs-os-hlw3e-ch1-5-6"
+  ],
+  "concepts": [
+   "the crash-consistency witness: the two-structure write and the window between",
+   "the two corruptions: the orphaned block, the garbage claim",
+   "the fsck honesty: walk the disk on every boot, slow",
+   "the write-ahead journal: the intent, the commit, the checkpoint",
+   "the replay: tx1 and tx2 re-applied, tx3 ignored, idempotent",
+   "the journal modes: metadata-only against full-data",
+   "the flush honesty: the FTL reorders, fsync is the barrier"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>para>callout>para>heading>para>para>para>para>para>figure>example>callout>terms>heading>para>para>para>para>callout>heading>para>para>table>figure>para>para>example>algorithm>para>para>callout>para>heading>para>callout>para>para>table>para>callout>terms>heading>para>para>example>para>callout>heading>para>para>para>formula>callout>quiz>exercises",
+  "blockCounts": {
+   "heading": 7,
+   "para": 30,
+   "callout": 8,
+   "figure": 2,
+   "example": 3,
+   "terms": 2,
+   "table": 2,
+   "algorithm": 1,
+   "formula": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "07a4f2b4aba8822e",
+   "bf74c4a2f45c84b8"
+  ],
+  "quizKeys": [
+   4,
+   0,
+   1,
+   2,
+   3
+  ],
+  "exerciseAnswers": [
+   "Write the intent to the log, write the commit record \u2014 only now may the call return success \u2014 then checkpoint the real structures later and free the log space.",
+   "Payload-first crashes into the orphan (data written, size stale at 4100 \u2014 paid for, invisible); bookkeeping-first crashes into the garbage claim (size 4600 over stale bytes); the orphan is lesser because wasted space is recoverable, while served lies are invisible even to an audit.",
+   "Applied in log order: (1) inode.size \u2190 2400, (1) block 12 \u2190 P, (3) inode.size \u2190 2900, (3) block 22 \u2190 R; tx2 ignored \u2014 final size 2900, block 14 never claimed, Q never promised.",
+   "Pass two re-applies the same absolute writes over their own results \u2014 size 4100, block 25 = A, bit 26 cleared, block 26 = B, identical to pass one; a delta journal (size += 500) would print 5100 on the second pass \u2014 the lie the absolute-write law forbids.",
+   "Metadata journal (ext4\u2019s default): bookkeeping rides the log, data ordered ahead of the commit and written once \u2014 the books never lie. Full-data journal (the original ext3 mode): the payload rides the log too, guaranteed durable after a crash \u2014 at the price of writing every payload byte twice.",
+   "fsck reads the whole volume \u2014 minutes to hours, charged on every crash; the journal replay reads only its small log and re-applies at most the un-checkpointed committed work \u2014 seconds. The asymmetry \u2014 cost proportional to damage versus cost proportional to volume size \u2014 is why the journal won."
+  ],
+  "termNames": [
+   "crash consistency",
+   "the two-structure append",
+   "orphaned block",
+   "the garbage claim",
+   "write-ahead log (journal)",
+   "transaction",
+   "commit record",
+   "checkpoint",
+   "idempotent replay"
+  ],
+  "tableShapes": [
+   [
+    3,
+    3
+   ],
+   [
+    5,
+    2
+   ]
+  ]
+ },
+ "lesson_7.R": {
+  "number": "7.R",
+  "title": "Unit 7 Completion Review",
+  "id": "os-unit-7-completion-review",
+  "prereq": [
+   "os-files-metadata-inode-census",
+   "os-allocation-methods-directories",
+   "os-write-path-disk-scheduling",
+   "os-durability-journaling-recovery"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch11-14",
+   "cs-os-hlw3e-ch1-5-6"
+  ],
+  "concepts": [
+   "the unit census: four seats, four engine-verified flagships",
+   "the concept map: the file to the inode to the layout to the write path to the journal",
+   "the three bloodlines: metadata, layout, durability",
+   "the honest trades recap: random access versus fragmentation, speed versus durability",
+   "the self-test ladder with worked answers",
+   "the drill week and the doorstep to the Linux practice pole"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>para>list>heading>para>table>para>example>para>example>para>example>para>example>para>terms>heading>para>figure>para>callout>heading>para>figure>para>para>para>heading>para>figure>para>para>para>para>para>example>callout>heading>para>para>figure>table>para>heading>para>figure>list>para>example>table>callout>para>callout>para>quiz>exercises",
+  "blockCounts": {
+   "para": 27,
+   "list": 2,
+   "heading": 6,
+   "table": 3,
+   "example": 6,
+   "terms": 1,
+   "figure": 5,
+   "callout": 4,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "e9a972e6d1dea63e",
+   "5c28d7a7288e36ee",
+   "5f2f6b111d557388",
+   "62c782e754d7eaa9",
+   "1ca4fb7abb148715"
+  ],
+  "quizKeys": [
+   0,
+   2,
+   3,
+   1,
+   4
+  ],
+  "exerciseAnswers": [
+   "The name lives in the directory, everything else in the inode; a rename edits one directory entry; a hard link raises the link count 1 \u2192 2, and the data dies only at count zero with no process holding the file open \u2014 a symlink dangles instead.",
+   "Contiguous: arithmetic access, but the run must exist and the size is guessed. Linked: any block serves, but access walks and the pointer taxes. Indexed: arithmetic on the index, but the small-file tax and the chaining. The FAT pulls the chain into one cached table.",
+   "The page cache first, the page dirty; write-through pays the chasm per write, write-back batches and opens the crash window; hits never cross; SSTF can starve, and the SSD has no arm.",
+   "Intent, commit record, checkpoint; the replay re-applies committed assignments and ignores the uncommitted \u2014 twice lands as once; metadata-only keeps throughput, full-data buys safety.",
+   "1,024 pointers per block; 49,152 B direct; 4,243,456 B after the single rung; the 5-MB file (5,242,880 B) overruns it by 999,424 B \u2014 direct, single and double rungs, the triple untouched.",
+   "3-block: first fit 0-2 (alternative 11-13); 4-block: 0-3; 5-block: refused \u2014 the longest run is 4, though 9 blocks are free.",
+   "FCFS 324 \u00b7 SSTF 112 (order 34, 12, 9, 58, 78, 90) \u00b7 SCAN 131 (50 up, 81 down) \u00b7 C-SCAN 84 (50 up, wrap free, 34 up); the slips are 300 and 174.",
+   "Applied: (1, size 4100), (1, block 25 = A), (2, free-map clear), (2, block 26 = B); tx3 ignored \u2014 never promised; the second run re-assigns the same values: idempotent.",
+   "12 direct pointers plus the ladder (2-KB files: one read; giants to the double rung); indexed placement with clustered runs (never refused, arm-friendly streams); hash directory plus the dentry cache (O(1) opens); the FAT rejected \u2014 random access walks the chain.",
+   "Write-back + the write-ahead journal + the flush between the commit record and the reported success; metadata mode by default, full-data when every byte must land together; the flush is the only barrier flash honours.",
+   "Write-back: microseconds and batched sweeps against the crash window; flip to write-through (or flush-per-commit) when reported writes must be durable at return; the refused pole is safety at chasm prices \u2014 a real purchase, differently priced."
+  ],
+  "termNames": [
+   "the inode",
+   "the reach ladder",
+   "the hard link",
+   "the File Allocation Table (FAT)",
+   "the free-space bitmap",
+   "the page cache",
+   "the disk schedulers",
+   "the crash window",
+   "the journal",
+   "the flush barrier"
+  ],
+  "tableShapes": [
+   [
+    2,
+    4
+   ],
+   [
+    3,
+    7
+   ],
+   [
+    2,
+    7
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "7.1": 9189,
+  "7.2": 10098,
+  "7.3": 8879,
+  "7.4": 9762,
+  "7.R": 12385
+ }
+}

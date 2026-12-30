@@ -1,0 +1,92 @@
+lesson_7.R
+{
+ "number": "7.R",
+ "title": "Unit 7 Completion Review",
+ "id": "os-unit-7-completion-review",
+ "prereq": [
+  "os-files-metadata-inode-census",
+  "os-allocation-methods-directories",
+  "os-write-path-disk-scheduling",
+  "os-durability-journaling-recovery"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch11-14",
+  "cs-os-hlw3e-ch1-5-6"
+ ],
+ "concepts": [
+  "the unit census: four seats, four engine-verified flagships",
+  "the concept map: the file to the inode to the layout to the write path to the journal",
+  "the three bloodlines: metadata, layout, durability",
+  "the honest trades recap: random access versus fragmentation, speed versus durability",
+  "the self-test ladder with worked answers",
+  "the drill week and the doorstep to the Linux practice pole"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>list>heading>para>table>para>example>para>example>para>example>para>example>para>terms>heading>para>figure>para>callout>heading>para>figure>para>para>para>heading>para>figure>para>para>para>para>para>example>callout>heading>para>para>figure>table>para>heading>para>figure>list>para>example>table>callout>para>callout>para>quiz>exercises",
+ "blockCounts": {
+  "para": 27,
+  "list": 2,
+  "heading": 6,
+  "table": 3,
+  "example": 6,
+  "terms": 1,
+  "figure": 5,
+  "callout": 4,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "e9a972e6d1dea63e",
+  "5c28d7a7288e36ee",
+  "5f2f6b111d557388",
+  "62c782e754d7eaa9",
+  "1ca4fb7abb148715"
+ ],
+ "quizKeys": [
+  0,
+  2,
+  3,
+  1,
+  4
+ ],
+ "exerciseAnswers": [
+  "The name lives in the directory, everything else in the inode; a rename edits one directory entry; a hard link raises the link count 1 \u2192 2, and the data dies only at count zero with no process holding the file open \u2014 a symlink dangles instead.",
+  "Contiguous: arithmetic access, but the run must exist and the size is guessed. Linked: any block serves, but access walks and the pointer taxes. Indexed: arithmetic on the index, but the small-file tax and the chaining. The FAT pulls the chain into one cached table.",
+  "The page cache first, the page dirty; write-through pays the chasm per write, write-back batches and opens the crash window; hits never cross; SSTF can starve, and the SSD has no arm.",
+  "Intent, commit record, checkpoint; the replay re-applies committed assignments and ignores the uncommitted \u2014 twice lands as once; metadata-only keeps throughput, full-data buys safety.",
+  "1,024 pointers per block; 49,152 B direct; 4,243,456 B after the single rung; the 5-MB file (5,242,880 B) overruns it by 999,424 B \u2014 direct, single and double rungs, the triple untouched.",
+  "3-block: first fit 0-2 (alternative 11-13); 4-block: 0-3; 5-block: refused \u2014 the longest run is 4, though 9 blocks are free.",
+  "FCFS 324 \u00b7 SSTF 112 (order 34, 12, 9, 58, 78, 90) \u00b7 SCAN 131 (50 up, 81 down) \u00b7 C-SCAN 84 (50 up, wrap free, 34 up); the slips are 300 and 174.",
+  "Applied: (1, size 4100), (1, block 25 = A), (2, free-map clear), (2, block 26 = B); tx3 ignored \u2014 never promised; the second run re-assigns the same values: idempotent.",
+  "12 direct pointers plus the ladder (2-KB files: one read; giants to the double rung); indexed placement with clustered runs (never refused, arm-friendly streams); hash directory plus the dentry cache (O(1) opens); the FAT rejected \u2014 random access walks the chain.",
+  "Write-back + the write-ahead journal + the flush between the commit record and the reported success; metadata mode by default, full-data when every byte must land together; the flush is the only barrier flash honours.",
+  "Write-back: microseconds and batched sweeps against the crash window; flip to write-through (or flush-per-commit) when reported writes must be durable at return; the refused pole is safety at chasm prices \u2014 a real purchase, differently priced."
+ ],
+ "termNames": [
+  "the inode",
+  "the reach ladder",
+  "the hard link",
+  "the File Allocation Table (FAT)",
+  "the free-space bitmap",
+  "the page cache",
+  "the disk schedulers",
+  "the crash window",
+  "the journal",
+  "the flush barrier"
+ ],
+ "tableShapes": [
+  [
+   2,
+   4
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   2,
+   7
+  ]
+ ],
+ "words": 12385
+}

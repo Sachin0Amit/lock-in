@@ -1,0 +1,17 @@
+
+export const chapter7: Chapter = {
+  number: 7,
+  slug: 'file-systems-and-io',
+  title: 'File Systems and I/O',
+  summary:
+    'What a file is, told small: a named bunch of bytes with a card that remembers everything (the inode \u2014 the school registration card of the file world), the three ways to lay bytes on the disk (contiguous, linked, indexed \u2014 one shelf, a treasure hunt, clues on one card), the directories as the name-tag machinery of a DAG, the write path walked from your write() call down to the platter (the DMA honesty), the disk-scheduling fairways (FCFS, SSTF, SCAN and friends \u2014 the water-tap line), and the durability ledger \u2014 journaling and recovery, the promise note that survives the power cut.',
+  status: 'complete',
+  lessons: [
+    lesson71,
+  lesson72,
+  lesson73,
+  lesson74,
+  lesson7R,
+  ],
+  plannedLessons: [],
+}

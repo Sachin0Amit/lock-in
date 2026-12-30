@@ -1,0 +1,159 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Operating Systems - chapter 7 "File Systems and I/O"
+ * (whole-chapter 5-of-5: CS RUN 39, 2026-12-09 — opened at lesson 1 and
+ * closed in one run by the swarm: fifteen part files; the pins engine
+ * ALL GREEN 23/23 before any prose — OUR OWN inode reach ladder
+ * (4-KB blocks, 4-byte pointers: 12 direct reach 48 KB, the
+ * single-indirect adds 4 MB, the double-indirect adds 4 GB), the
+ * bitmap walk (16 blocks, 9 free in runs 0-3, 7-8, 11-13; the
+ * 5-block refusal), the disk queue (head at 40, requests 12, 78, 9,
+ * 90, 34, 58: FCFS 324 / SSTF 112 / SCAN 131 / C-SCAN 84), and the
+ * three-transaction journal replay (tx1 and tx2 committed and
+ * re-applied, tx3 uncommitted and ignored — the idempotent redo)).
+ *
+ * PROVENANCE: ground = cs-os-osc10e-ch11-14 (Silberschatz OSC 10e
+ * ch.11 Mass-Storage + ch.12 I/O Systems + ch.13 File-System
+ * Interface + ch.14 File-System Implementation, the banked extract
+ * osc-ch11-14-ref.txt — pp.571-729) and cs-os-hlw3e-ch1-5-6 (the
+ * banked How Linux Works extracts — the real ext4 craft).
+ * STUDY-NEVER-REPRODUCE absolute: every page table, reference string,
+ * trace, figure, quiz item and exercise below is OUR OWN,
+ * engine-pinned in scripts/pins_os7.py and closed per-lesson by the Z
+ * census (verify-cs-os-ch07.ts).
+ */
+// ==================== seat 71 — part-os71-a.ts ====================
+
+// =====================================================================
+// Seat 7.1 — 'Files, Metadata and the Inode Census' — part A
+// (builders for the two body figures + the FIRST third of the blocks:
+// the opening bridge from ch.6, the file census, the operations census
+// and the two open-file tables. Pinned ground: pins-os7.txt §A.)
+// =====================================================================
+
+// Figure 1 — THE NAME-INODE SPLIT (pins-os7.txt §A: the name lives in the
+// directory — a mapping name to inode number; EVERYTHING ELSE lives in the
+// inode — type, size, timestamps, protection, owner, block pointers).
+function os71NameInodeSplitSvg(): string {
+  const font = `font-family="ui-sans-serif, system-ui, sans-serif"`
+  const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"`
+  const dirRow = (y: number, name: string, num: string, hot: boolean): string =>
+    (hot ? `<rect x="32" y="${y - 13}" width="236" height="21" rx="4" fill="#7c3aed" fill-opacity="0.10"/>` : ``) +
+    `<text x="40" y="${y}" fill="#1e293b" font-size="12">${name}</text>` +
+    `<text x="260" y="${y}" text-anchor="end" fill="#7c3aed" font-size="12" font-weight="700">${num}</text>` +
+    `<line x1="36" y1="${y + 9}" x2="264" y2="${y + 9}" stroke="#94a3b8" stroke-width="1"/>`
+  const inodeRow = (y: number, label: string, value: string, hot: boolean): string =>
+    `<text x="398" y="${y}" fill="#334155" font-size="11" font-weight="700">${label}</text>` +
+    `<text x="622" y="${y}" text-anchor="end" fill="${hot ? '#7c3aed' : '#1e293b'}" font-size="11"${hot ? ' font-weight="700"' : ''}>${value}</text>` +
+    `<line x1="394" y1="${y + 8}" x2="626" y2="${y + 8}" stroke="#94a3b8" stroke-width="1"/>`
+  return `<svg viewBox="0 0 660 436" role="img" aria-label="The name-inode split: a directory table whose rows todo.txt and daybook.txt both carry inode number 41, with two arrows landing on one inode panel holding the type, location, size, protection, owner, time and date, link count 2, and the block pointers — everything except the name. The directory holds names and numbers only; the inode never knows its own name." ${font}>
+<text x="330" y="22" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the name-inode split — where every fact of a file lives</text>
+<text x="330" y="42" text-anchor="middle" fill="#64748b" font-size="12">the NAME lives in the directory · EVERYTHING ELSE lives in the inode</text>
+<rect x="24" y="60" width="252" height="258" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="150" y="82" text-anchor="middle" fill="#1e293b" font-size="12.5" font-weight="700">the directory — a table of names</text>
+<text x="40" y="106" fill="#334155" font-size="11.5" font-weight="700">name</text>
+<text x="260" y="106" text-anchor="end" fill="#334155" font-size="11.5" font-weight="700">inode no.</text>
+<line x1="36" y1="112" x2="264" y2="112" stroke="#94a3b8" stroke-width="1"/>
+${dirRow(134, 'todo.txt', '41', true)}
+${dirRow(162, 'daybook.txt', '41', true)}
+${dirRow(190, 'kernel.bin', '7', false)}
+${dirRow(218, 'photo.raw', '112', false)}
+<text x="40" y="246" fill="#64748b" font-size="12">…</text>
+<text x="150" y="272" text-anchor="middle" fill="#64748b" font-size="10.5">one row per name — the name column</text>
+<text x="150" y="290" text-anchor="middle" fill="#64748b" font-size="10.5">is the only human-readable fact</text>
+<rect x="384" y="60" width="252" height="258" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="510" y="82" text-anchor="middle" fill="#1e293b" font-size="12.5" font-weight="700">inode 41 — the file itself</text>
+<text x="510" y="102" text-anchor="middle" fill="#64748b" font-size="11">EVERYTHING the file is — except its name</text>
+${inodeRow(128, 'type', 'regular file', false)}
+${inodeRow(152, 'location', 'the blocks on the device', false)}
+${inodeRow(176, 'size', 'current size in bytes', false)}
+${inodeRow(200, 'protection', 'rw-r--r--', false)}
+${inodeRow(224, 'owner', 'user and group', false)}
+${inodeRow(248, 'time/date', 'created · modified · used', false)}
+${inodeRow(272, 'link count', '2', true)}
+${inodeRow(296, 'block pointers', '12 direct + 3 indirect', true)}
+<path d="M 268 130 C 318 130 330 150 376 166" fill="none" stroke="#d97706" stroke-width="1.8"/>
+<polygon points="380,167 369,163 371,172" fill="#d97706"/>
+<path d="M 268 158 C 318 158 330 170 376 182" fill="none" stroke="#d97706" stroke-width="1.8"/>
+<polygon points="380,183 369,179 371,188" fill="#d97706"/>
+<text x="330" y="214" text-anchor="middle" fill="#7c3aed" font-size="12" font-weight="700" ${halo}>two names</text>
+<text x="330" y="230" text-anchor="middle" fill="#7c3aed" font-size="12" font-weight="700" ${halo}>one number</text>
+<rect x="24" y="336" width="612" height="52" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="330" y="358" text-anchor="middle" fill="#1e293b" font-size="12">the directory holds names and numbers — the inode holds everything else</text>
+<text x="330" y="376" text-anchor="middle" fill="#7c3aed" font-size="12.5" font-weight="700">the inode never knows its own name</text>
+<text x="330" y="412" text-anchor="middle" fill="#334155" font-size="11.5">the second row naming inode 41 is a hard link — the link census audits it later in this lesson</text>
+</svg>`
+}
+
+// Figure 2 — THE REACH LADDER (pins-os7.txt §A, engine-computed: 4-KB blocks,
+// 4-byte pointers, 1024 pointers per block — 12 direct reach 48 KB; the
+// single-indirect adds 1024 pointers reaching 4 MB; the double-indirect adds
+// 1024 × 1024 reaching 4 GB; the triple squared once more).
+function os71ReachLadderSvg(): string {
+  const font = `font-family="ui-sans-serif, system-ui, sans-serif"`
+  const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"`
+  const cell = (x: number, y: number, w: number, h: number, fill: string, stroke: string): string =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="1"/>`
+  const arrow = (x1: number, x2: number, y: number): string =>
+    `<line x1="${x1}" y1="${y}" x2="${x2 - 6}" y2="${y}" stroke="#d97706" stroke-width="1.5"/>` +
+    `<polygon points="${x2},${y} ${x2 - 11},${y - 4} ${x2 - 9},${y + 5}" fill="#d97706"/>`
+  const inodeSlot = (y: number): string => cell(190, y, 18, 22, '#e2e8f0', '#2563eb')
+  const indexBlock = (y: number, title: string): string =>
+    `<rect x="246" y="${y}" width="100" height="34" rx="4" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>` +
+    `<text x="296" y="${y + 15}" text-anchor="middle" fill="#1e293b" font-size="10.5" font-weight="700">${title}</text>` +
+    `<text x="296" y="${y + 28}" text-anchor="middle" fill="#64748b" font-size="10">1,024 pointers</text>`
+  const sep = (y: number): string => `<line x1="24" y1="${y}" x2="636" y2="${y}" stroke="#94a3b8" stroke-width="1"/>`
+  const rungLabel = (y1: number, l1: string, l2: string): string =>
+    `<text x="24" y="${y1}" fill="#1e293b" font-size="12.5" font-weight="700">${l1}</text>` +
+    `<text x="24" y="${y1 + 16}" fill="#1e293b" font-size="12.5" font-weight="700">${l2}</text>`
+  return `<svg viewBox="0 0 660 474" role="img" aria-label="The inode reach ladder: with 4-KB blocks and 4-byte pointers, one block holds 1,024 pointers. The 12 direct pointers reach 48 KB; the single-indirect block adds 4 MB; the double-indirect rung adds 4 GB; the triple-indirect rung, squared once more, adds 4 TB — the ladder reads 48 KB plus 4 MB plus 4 GB plus 4 TB, and the indirect rungs cost extra reads exactly when a file grows past them." ${font}>
+<text x="330" y="22" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the inode reach ladder — how far each rung of pointers reaches</text>
+<text x="330" y="42" text-anchor="middle" fill="#64748b" font-size="12">4-KB blocks · 4-byte pointers · 4,096 ÷ 4 = 1,024 pointers per block</text>
+${sep(54)}
+<text x="24" y="90" fill="#1e293b" font-size="12.5" font-weight="700">the 12 direct</text>
+<text x="24" y="106" fill="#1e293b" font-size="12.5" font-weight="700">pointers</text>
+${cell(190, 72, 15, 22, '#e2e8f0', '#2563eb')}${cell(207, 72, 15, 22, '#e2e8f0', '#2563eb')}${cell(224, 72, 15, 22, '#e2e8f0', '#2563eb')}${cell(241, 72, 15, 22, '#e2e8f0', '#2563eb')}${cell(258, 72, 15, 22, '#e2e8f0', '#2563eb')}${cell(275, 72, 15, 22, '#e2e8f0', '#2563eb')}${cell(292, 72, 15, 22, '#e2e8f0', '#2563eb')}${cell(309, 72, 15, 22, '#e2e8f0', '#2563eb')}${cell(326, 72, 15, 22, '#e2e8f0', '#2563eb')}${cell(343, 72, 15, 22, '#e2e8f0', '#2563eb')}${cell(360, 72, 15, 22, '#e2e8f0', '#2563eb')}${cell(377, 72, 15, 22, '#e2e8f0', '#2563eb')}
+<text x="291" y="118" text-anchor="middle" fill="#64748b" font-size="10.5">12 slots in the inode — no indirection</text>
+<text x="430" y="90" fill="#7c3aed" font-size="12" font-weight="700">reach: 12 × 4,096 B</text>
+<text x="430" y="110" fill="#7c3aed" font-size="13.5" font-weight="700">= 48 KB</text>
+<text x="430" y="128" fill="#334155" font-size="11">cumulative: 48 KB · ONE metadata read</text>
+${sep(148)}
+${rungLabel(180, 'the single-indirect', 'pointer')}
+${inodeSlot(166)}
+${arrow(212, 244, 177)}
+${indexBlock(160, 'indirect block')}
+${arrow(350, 376, 177)}
+${cell(378, 166, 12, 22, '#e2e8f0', '#2563eb')}${cell(394, 166, 12, 22, '#e2e8f0', '#2563eb')}${cell(410, 166, 12, 22, '#e2e8f0', '#2563eb')}
+<text x="428" y="182" fill="#64748b" font-size="11">…</text>
+<text x="430" y="180" fill="#7c3aed" font-size="12" font-weight="700">adds: 1,024 × 4,096 B</text>
+<text x="430" y="200" fill="#7c3aed" font-size="13.5" font-weight="700">= 4 MB</text>
+<text x="430" y="218" fill="#334155" font-size="11">cumulative: 48 KB + 4 MB</text>
+${sep(242)}
+${rungLabel(274, 'the double-indirect', 'pointer')}
+${inodeSlot(260)}
+${arrow(212, 244, 271)}
+${indexBlock(254, 'double block')}
+${arrow(350, 376, 271)}
+${cell(378, 254, 12, 15, '#e2e8f0', '#d97706')}${cell(394, 254, 12, 15, '#e2e8f0', '#d97706')}${cell(410, 254, 12, 15, '#e2e8f0', '#d97706')}
+${cell(378, 271, 12, 15, '#e2e8f0', '#2563eb')}${cell(394, 271, 12, 15, '#e2e8f0', '#2563eb')}${cell(410, 271, 12, 15, '#e2e8f0', '#2563eb')}
+<text x="428" y="282" fill="#64748b" font-size="11">…</text>
+<text x="430" y="274" fill="#7c3aed" font-size="12" font-weight="700">adds: 1,024 × 1,024 × 4,096 B</text>
+<text x="430" y="294" fill="#7c3aed" font-size="13.5" font-weight="700">= 4 GB</text>
+<text x="430" y="312" fill="#334155" font-size="11">cumulative: 48 KB + 4 MB + 4 GB</text>
+${sep(336)}
+${rungLabel(368, 'the triple-indirect', 'pointer')}
+${inodeSlot(354)}
+${arrow(212, 244, 365)}
+${indexBlock(348, 'triple block')}
+<line x1="352" y1="365" x2="384" y2="365" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3"/>
+<text x="296" y="400" text-anchor="middle" fill="#64748b" font-size="10.5">then 1,024 pointer blocks — then the data</text>
+<text x="430" y="368" fill="#7c3aed" font-size="12" font-weight="700">adds: squared once more</text>
+<text x="430" y="388" fill="#7c3aed" font-size="13.5" font-weight="700">= 4 TB</text>
+<text x="430" y="406" fill="#1e293b" font-size="11" font-weight="700">the ladder: 48 KB + 4 MB + 4 GB + 4 TB</text>
+${sep(424)}
+<text x="330" y="444" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700" ${halo}>the small-file honesty: most files are small — the 12 direct pointers cover them with ONE metadata read</text>
+<text x="330" y="462" text-anchor="middle" fill="#64748b" font-size="11.5">the indirect rungs cost extra reads exactly when the file grows past them — the design prices the common case</text>
+</svg>`
+}
+

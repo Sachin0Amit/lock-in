@@ -1,0 +1,85 @@
+lesson_7.2
+{
+ "number": "7.2",
+ "title": "Allocation Methods and Directories",
+ "id": "os-allocation-methods-directories",
+ "prereq": [
+  "os-files-metadata-inode-census",
+  "os-contiguous-allocation-disease"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch11-14",
+  "cs-os-hlw3e-ch1-5-6"
+ ],
+ "concepts": [
+  "the three methods priced: contiguous, linked, indexed",
+  "the FAT echo: the chain pulled into one table",
+  "the free-space bit vector: the 16-block walk, the 9 free runs",
+  "the first-fit refusal: a 5-block file against the longest run of 4",
+  "the directory census: the linear list and the hash table",
+  "the dentry cache and the DAG honesty"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>para>list>heading>para>para>terms>heading>para>para>formula>para>para>callout>para>para>para>para>para>para>callout>example>figure>table>para>heading>para>para>para>callout>figure>heading>para>callout>para>para>example>figure>algorithm>derivation>formula>para>table>heading>para>para>para>para>para>terms>para>para>para>example>callout>terms>heading>para>callout>para>quiz>exercises",
+ "blockCounts": {
+  "para": 33,
+  "list": 1,
+  "heading": 6,
+  "terms": 3,
+  "formula": 2,
+  "callout": 6,
+  "example": 3,
+  "figure": 3,
+  "table": 2,
+  "algorithm": 1,
+  "derivation": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "58890e6be19e129c",
+  "531900663e42477c",
+  "15c2104f5a5d3fc0"
+ ],
+ "quizKeys": [
+  1,
+  0,
+  2,
+  3,
+  4
+ ],
+ "exerciseAnswers": [
+  "contiguous: 1 read (block 23, found by arithmetic); linked: 4 reads (20, 21, 22, then 25); indexed: 1 read with the index cached, 2 if the index block must be read first.",
+  "(a) 0, 1, 2; (b) 11, 12, 13 \u2014 the exact fit, no fragment; (c) 0\u20133, the only 4-run; (d) refused \u2014 the longest run is 4, the request 5, though 9 of 16 blocks are free.",
+  "(a) 20, 21, 22, 25, 30; (b) 1 disk read \u2014 the hops run in the cached table; (c) find a 0 entry, write its number into FAT[30], write the end-of-file mark into the new entry.",
+  "linked: 4 bytes per block, about 0.1 percent; indexed: one whole 4-KB index block for a single used slot (1,023 idle) \u2014 a thousand-to-one; the combined scheme keeps 12 direct pointers (48 KB) in the inode and pays indirect blocks only on growth.",
+  "linear list: O(n) scan, O(log n) once sorted, at the cost of shuffles on create and delete; hash table: O(1) average with chained collisions and a rebuild-to-grow honesty; the dentry cache rides above both, caching lookups in memory.",
+  "(a) longest run 4, request 5 \u2014 refused with 9 blocks free; (b) 7 packed blocks at 0\u20136, the free map one run: blocks 7\u201315; (c) hours of offline I/O \u2014 so allocation went scatter-tolerant, with contiguity kept only as small extents.",
+  "edit: one size, both paths see it; delete one path: 2 \u2192 1, the file alive; delete both: 1 \u2192 0, the blocks freed; traversal marks visits; hard links to directories forbidden (cycles), symlinks safe but dangling."
+ ],
+ "termNames": [
+  "allocation method",
+  "extent",
+  "sequential access",
+  "direct access",
+  "file allocation table (FAT)",
+  "bit vector (bitmap)",
+  "free-space list",
+  "directory",
+  "dentry cache",
+  "hard link",
+  "acyclic-graph directory (DAG)",
+  "symbolic link"
+ ],
+ "tableShapes": [
+  [
+   4,
+   6
+  ],
+  [
+   3,
+   5
+  ]
+ ],
+ "words": 10098
+}

@@ -1,0 +1,79 @@
+lesson_7.4
+{
+ "number": "7.4",
+ "title": "The Durability Ledger: Journaling and Recovery",
+ "id": "os-durability-journaling-recovery",
+ "prereq": [
+  "os-write-path-disk-scheduling",
+  "os-virtual-memory-replacement-census"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch11-14",
+  "cs-os-hlw3e-ch1-5-6"
+ ],
+ "concepts": [
+  "the crash-consistency witness: the two-structure write and the window between",
+  "the two corruptions: the orphaned block, the garbage claim",
+  "the fsck honesty: walk the disk on every boot, slow",
+  "the write-ahead journal: the intent, the commit, the checkpoint",
+  "the replay: tx1 and tx2 re-applied, tx3 ignored, idempotent",
+  "the journal modes: metadata-only against full-data",
+  "the flush honesty: the FTL reorders, fsync is the barrier"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>para>callout>para>heading>para>para>para>para>para>figure>example>callout>terms>heading>para>para>para>para>callout>heading>para>para>table>figure>para>para>example>algorithm>para>para>callout>para>heading>para>callout>para>para>table>para>callout>terms>heading>para>para>example>para>callout>heading>para>para>para>formula>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 7,
+  "para": 30,
+  "callout": 8,
+  "figure": 2,
+  "example": 3,
+  "terms": 2,
+  "table": 2,
+  "algorithm": 1,
+  "formula": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "07a4f2b4aba8822e",
+  "bf74c4a2f45c84b8"
+ ],
+ "quizKeys": [
+  4,
+  0,
+  1,
+  2,
+  3
+ ],
+ "exerciseAnswers": [
+  "Write the intent to the log, write the commit record \u2014 only now may the call return success \u2014 then checkpoint the real structures later and free the log space.",
+  "Payload-first crashes into the orphan (data written, size stale at 4100 \u2014 paid for, invisible); bookkeeping-first crashes into the garbage claim (size 4600 over stale bytes); the orphan is lesser because wasted space is recoverable, while served lies are invisible even to an audit.",
+  "Applied in log order: (1) inode.size \u2190 2400, (1) block 12 \u2190 P, (3) inode.size \u2190 2900, (3) block 22 \u2190 R; tx2 ignored \u2014 final size 2900, block 14 never claimed, Q never promised.",
+  "Pass two re-applies the same absolute writes over their own results \u2014 size 4100, block 25 = A, bit 26 cleared, block 26 = B, identical to pass one; a delta journal (size += 500) would print 5100 on the second pass \u2014 the lie the absolute-write law forbids.",
+  "Metadata journal (ext4\u2019s default): bookkeeping rides the log, data ordered ahead of the commit and written once \u2014 the books never lie. Full-data journal (the original ext3 mode): the payload rides the log too, guaranteed durable after a crash \u2014 at the price of writing every payload byte twice.",
+  "fsck reads the whole volume \u2014 minutes to hours, charged on every crash; the journal replay reads only its small log and re-applies at most the un-checkpointed committed work \u2014 seconds. The asymmetry \u2014 cost proportional to damage versus cost proportional to volume size \u2014 is why the journal won."
+ ],
+ "termNames": [
+  "crash consistency",
+  "the two-structure append",
+  "orphaned block",
+  "the garbage claim",
+  "write-ahead log (journal)",
+  "transaction",
+  "commit record",
+  "checkpoint",
+  "idempotent replay"
+ ],
+ "tableShapes": [
+  [
+   3,
+   3
+  ],
+  [
+   5,
+   2
+  ]
+ ],
+ "words": 9762
+}
