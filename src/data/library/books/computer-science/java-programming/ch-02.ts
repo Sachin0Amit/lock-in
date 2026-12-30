@@ -5839,7 +5839,7 @@ export const chapter2: Chapter = {
   number: 2,
   slug: 'fundamental-structures',
   title: 'The Fundamental Structures',
-  summary: 'The vocabulary chapter gives the club its data: the two worlds (8 primitives with their widths, the 32-bit wrap, binary floating-point honesty, the references and the literal pool), the control-flow census (five selection forms, four loop forms, the short-circuit craft, the ternary), strings\' immutability discipline (the pool, the == trap, the method census on the trail names, the builder), arrays with the AP-style 2D craft (the index law, the aggregate walk, the trips grid read both ways, the Scanner newline trap), and the algorithmic spine in Java — linear and binary searching, the sorting census, and recursion the Java way, with the theory owned by the Algorithms shelf.',
+  summary: 'How does the club write down its data? This chapter gave Java its vocabulary. First the two worlds — 8 primitives with their widths, the 32-bit wrap, binary floating-point honesty, the references and the literal pool. Then the control-flow census — five selection forms, four loop forms, the short-circuit craft, and the ternary. Next, strings\' immutability discipline — the pool, the == trap, the method census on the trail names, and the builder. Then arrays with the AP-style 2D craft — the index law, the aggregate walk, the trips grid read both ways, and the Scanner newline trap. Last, the algorithmic spine in Java — linear and binary searching, the sorting census, and recursion the Java way, with the theory owned by the Algorithms shelf.',
   status: 'complete',
   lessons: [
   lesson21,

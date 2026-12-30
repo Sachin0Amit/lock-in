@@ -6359,15 +6359,21 @@
   "deferred": "ch.2-9 of data-structures (36 seats) DEBT-FIRST to the very next fire, which finishes the book before opening any other (the gateway wall: zero sub-agent responses across the whole fire; every remaining seat is orchestrator direct-write at ~1 seat/15min)",
   "next": "RUN 8: data-structures ch.2 'Arrays and Strings' first, then ch.3-9 wave after wave — the banked grounds make each chapter a 4-seat re-voice + reassemble + gate; then the book close"
  },
- "eli5Run8": {
-  "run": "eli5Run8",
-  "date": "2026-12-29",
-  "lane": "ELI5 RETROFIT CAMPAIGN (RUN_PROTOCOL v9.10 amendment 19 + AMENDMENT 20 — one whole book per fire, PUSHED AT EVERY GATED CHAPTER)",
-  "chapter": "RUN 8 = data-structures FINISHED WHOLE (the campaign's second whole-book fire): ch.2 'Arrays and Strings' + ch.3 'Linked Lists' + ch.4 'Stacks and Queues' + ch.5 'Trees' + ch.6 'Heaps and Priority Queues' + ch.7 'Hash Tables' + ch.8 'Graphs and Sets' + ch.9 'The Synthesis and the Doorstep' + THE BOOK CLOSE — 36 seats, 35 first-try + 1 fallback relaunch, every chapter census ZERO DRIFT (+12,358 words over ch.2-9, all 36 lessons grew); the book description + subtitle re-voiced, book route 200 + fresh-content proof",
-  "swarm": "the wave: 35 of 36 seats first-try across eight parallel chapter batches (ch.5's seven-seat batch the campaign's largest single launch); ds72 died mid-write on an empty gateway response and landed on the orchestrator fallback relaunch (partial work audited + completed); the campaign wave 40-for-41",
-  "gates": "per-chapter unbatched, all green x8: eli5_ds_check_seat ALL CHECKS PASS x36 vs banked pins; census ZERO DRIFT vs census-before.json every chapter; scoped tsc 0 (tsconfig.eli5-dsNN) + eslint 0 every chapter; lib:pack + lib:check PASS every checkpoint (v7 -> v15); 17 lessons e2e-battery PASS live (quiz 5/5 on seated keys, KaTeX, overflow 0 at 1280+390, console 0); the OOM wall deferred the rest honestly DEBT-FIRST (5.R/6.3/6.R/7.2/7.3/7.R/8.2-8.R quiz-play + ch.6/7/8/9 VLM + ch.9 route smokes; routes themselves proven 200 + fresh-content wherever the box allowed)",
-  "amendment20": "the owner's mid-session directive ('make change in corn job while finishing one books push to github after each chapter is finisehd , and first step is pull for chnages from github') enacted LIVE before chapter work: cron job recreated 589225 -> 590404 with the chapter-push checkpoint + pull-first; RUN_PROTOCOL.md -> v9.10 amendment 20 codified + pushed (690c3141); every gated chapter then pushed at its own checkpoint: 08f9666e (ch.2), 03f393bf (ch.3), b129f8e0 (ch.4), c34c14c2 (ch.5), 9a7982f8 (ch.6), 938a90a0 (ch.7), b7f3963a (ch.8), f424cd4c (ch.9); two mid-run sibling rebases ridden FIRST-SHIPPED-STANDS; the battery's VLM slug-sed defect caught at ch.5 and re-shot by title (vlm-sample.sh born)",
-  "pointer": "data-structures DONE [1..9] (ch.1 RUN 7 + ch.2-9 + close RUN 8); next RUN 9 = DEBT-FIRST (the e2e/VLM/route debts) THEN java-programming (9 chapters, grounds to bank); no token"
+ "mathsRun161": {
+  "date": "2026-12-30",
+  "fire": "scheduled 02:05 IST Wed fire, job 555200, trace cron-agent-loop-202612300435",
+  "kind": "DEBT-FIRST RIDERS (audit-fix run; no chapter seat)",
+  "step0": "718 commits behind (f20a498a -> d50184ef); 1,253 strays (stale CS RUN 78-era leftovers; RUN 78 already shipped on remote 8f5ac33a) stashed per FIRST-SHIPPED-STANDS",
+  "riderA": "ch.5 expanded SVG audit: 5.1 43 flags -> FIXED AT SOURCE (helper connector-chord law + ymax clamps + Regions halos + FourForms divider + Bisected re-centre) -> RE-AUDIT 0 issues on all 10 SVGs; 5.2 svg0/svg1 + 5.3 svg9 residuals recorded",
+  "lawBanked": "PACK-BUILD-SERVE: reader serves packed payloads — src edit -> lib:pack -> build -> serve -> audit; browser profile must be cache-busted",
+  "gates": "lib:pack PASS (1,182 written, 9,062,226 words, verify PASS); build exit 0 (one SIGKILL OOM ride recovered)",
+  "deferred": [
+   "5.2/5.3 residual flags (RUN 162 fix-first)",
+   "ch.4 40-SVG audit",
+   "ch.3 24-SVG audit",
+   "ch.1 VLM remainder",
+   "ch.6 The Ellipse whole-chapter open (4 seats)"
+  ]
  },
  "engRun53": {
   "run": 53,
@@ -6435,6 +6441,64 @@
   },
   "notes": "the wave died empty 4-for-4 + the solo relaunch died empty (degraded-gateway law, 7th cycle) — all four seats orchestrator direct-write on the banked specs; the duplicate planned ch.9 stub RUN 52 left behind repaired out of book.ts; the book status flipped to complete"
  },
+ "examGapRun59": {
+  "run": "examGapRun59",
+  "date": "2026-12-30",
+  "job": "555249",
+  "unit": "economics-commerce/macroeconomics ch.5 'Aggregate Demand and Supply' (the ALL-SUBJECTS rotation slot 4's economics-commerce visit; consecutive-fires law held — RUN 58 authored medical-sciences; the slot's standingBook microeconomics was COMPLETE (0 planned chapters), so the slot advanced to the in-progress macro book per the STATE-time re-derivation; sibling-lane collision check NEGATIVE at STATE time — no lane touches economics-commerce)",
+  "lessons": {
+   "macro-ad-assembled": {
+    "words": 7511,
+    "engine": 87,
+    "key": [
+     2,
+     4,
+     1,
+     3,
+     0
+    ]
+   },
+   "macro-as-register": {
+    "words": 6453,
+    "engine": 97,
+    "key": [
+     3,
+     1,
+     4,
+     2,
+     0
+    ]
+   },
+   "macro-phillips-arithmetic": {
+    "words": 8064,
+    "engine": 111,
+    "key": [
+     4,
+     2,
+     0,
+     3,
+     1
+    ]
+   },
+   "macro-sacrifice-ratio": {
+    "words": 6309,
+    "engine": 79,
+    "key": [
+     1,
+     0,
+     3,
+     4,
+     2
+    ]
+   }
+  },
+  "chapterWords": 28337,
+  "pinEngine": "pin_check_macro5.py ALL GREEN pre-prose (142 checks, RUN 59)",
+  "verifier": "verify-macro-ch05.ts 99/99 GREEN (engines re-run + shipped==parts + the Z census)",
+  "gates": "lint 0 NEW; scoped tsc 0 NEW (tsconfig.macro-ch05.json — the full-repo tsc OOM wall honest); lib:pack 1,186 (+4 exactly) + lib:check PASS; routes 200 x4 on the PROD standalone under NODE --max-old-space-size=2200; audit-svg-overlaps.sh 0 issues x4 lessons (22 source fixes across 2 cycles); E2E 180 PASS / 0 FAIL (15 x 3 viewports x 4 lessons, quiz 5/5 LIVE on the pinned keys, KaTeX 0, console 0, overflow 0 at 390+1280, dark clean); verify_topic_coverage 874/0; verify_toc_as_lessons 4023/0",
+  "research": "Phillips 1958 (Economica 25(100) 283-299, DOI 10.1111/j.1468-0335.1958.tb00003.x), Friedman 1968 (AER 58(1) 1-17, the AEA official PDF), Samuelson-Solow 1960 (AER 50(2) 177-194), the Volcker register (CPI 13.5% 1980 -> 3.2% 1983, u peak 10.8% Dec 1982) and Ball 1993 (NBER w4306, the SR ~2.1 Blinder-dating estimate) verified from OFFICIAL/web sources for the ch.5 historical honesty anchors; SOURCE_LOG keys phillips-1958-economica + friedman-1968-aea + samuelson-solow-1960 + volcker-disinflation-register",
+  "next": "pointer -> RUN 60 slot 5 languages: hindi ch.6 'The Reading and Writing' WHOLE (4 planned lessons) — the rotation's fifth discipline; consecutive-fires law held"
+ },
  "examGapRun60": {
   "run": "examGapRun60",
   "date": "2026-12-30",
@@ -6472,5 +6536,15 @@
   "keys": "md101 [4,4,3,2,0] / md102 [4,3,1,4,0] / md103 [1,3,2,4,2] — free vs the LIVE census 1,190/838 dumped 2026-12-30T02:15:39Z, disjoint from the carried tm keys, pairwise 3/5/3",
   "refs": "eng-md-ch1-shigley-toc (REAL BOOK, LoC ECIP) / eng-md-ch1-khurmi-considerations (REAL BOOK register) / eng-md-ch1-codes-landscape / eng-md-ch1-kt-kirsch (Kirsch 1898) / eng-md-ch1-fos-web",
   "next": "ENG RUN 55: machine-design ch.2 'Static Loading and the Failure Theories' WHOLE (3 planned lessons: Ductile versus Brittle Failure / Tresca and von Mises Priced / Stress Concentration in Design)"
+ },
+ "eli5Run11": {
+  "run": "eli5Run11",
+  "date": "2026-12-30",
+  "lane": "ELI5 RETROFIT CAMPAIGN (RUN_PROTOCOL v9.10 amendments 17-20 — ONE WHOLE BOOK PER FIRE, PUSH AT EVERY GATED CHAPTER)",
+  "chapter": "RUN 11 = java-programming FINISHED WHOLE (the campaign's THIRD whole-book fire, DEBT-FIRST per the pointer): ch.5 'Exceptions, IO and Annotations' CLOSED COMPLETE 4/4 first-try (+1,535 words), ch.6 'The Collections and Streams' CLOSED COMPLETE 4/4 first-try (+1,240), ch.7 'Concurrency: the JVM Craft' CLOSED COMPLETE 5/5 first-try (+1,657), ch.8 'The Effective Craft' CLOSED COMPLETE 4/4 (+1,308; jav82's complete pass landed despite its empty gateway death — the work verified at the floor with its anchor, only the report lost), ch.9 'The Synthesis and the Doorstep' CLOSED COMPLETE 3/3 first-try (+1,031); +6,771 words across 20 lessons, every lesson grew; the BOOK CLOSE done — the description re-voiced (the four-guide shelf), the ch.1/ch.2 chapter-summary debts cleared (tails re-voiced, ch-01/ch-02 re-assembled, gates green), routes 200 x4 with fresh-content proof; the book stands 9 of 9 chapters, 38 lessons",
+  "swarm": "the wave 19 clean first-try agent reports + jav82 whose whole pass was verified after its empty gateway death — 20 of 20 seats landed whole, five single-batch parallel swarms (4+4+5+4+3 seats); the campaign wave now 22-for-22 (cf) + 40-for-41 (ds) + 6-for-6 (jav ch.1-2) + 7-for-8 (jav ch.3-4) + 20-of-20 landed (jav ch.5-9)",
+  "gates": "seat checkers ALL CHECKS PASS x20 serial (five chapters); chapter censuses ZERO DRIFT x5; scoped tsc 0 + eslint 0 per chapter (tsconfig.jav-chNN.json); lib:pack + lib:check PASS at every checkpoint — each pack's delta over its own pre-pack baseline EXACT: ch.5 +1,535 (9,120,420), ch.6 +1,240 (9,121,660), ch.7 +1,657 (9,123,317), ch.8 +1,308 (9,145,755, the count now carrying the eng lane's +3 machine-design lessons that landed mid-fire at the rebase), ch.9 +1,031 (9,146,786); ch.5/6/7 batteries on the standalone build as before (8/8, 8/8, 10/10 at the 2200-heap window, quiz 5/5 on all seated keys, overflowX 0 at 1280+390, console 0, ELI5 markers present); THE BUILD-OOM WALL: next build killed at every variant this fire (incremental, heap-capped, clean-.next, webpack SIGABRT, selective, phase-split — the 4GB cgroup after the eng lane's DB growth) so ch.8/ch.9 batteries ran on the NEW dev-server instrument scripts/e2e-eli5-jav-dev.sh — identical checks served from the same packed DB by bun run dev with the retry-warmed .next/dev cache + per-lesson resurrection: 8/8 + 6/6 PASS; VLM light+dark PASS x5 (5.1, 6.1, 7.1, 8.1, 9.1); the book-close routes smoke 200 x4 (book, ch.1 lesson, ch.9 lesson, home) with the fresh-content proof (the new description + both new ch.1/ch.2 summaries served on the book page)",
+  "laws": "THE BUILD-OOM RIDE-DOWN LAW: when next build cannot fit the box, the battery's SUBSTANCE survives on the dev server against the same packed DB — scripts/e2e-eli5-jav-dev.sh (boot with retry: each OOM'd compile warms .next/dev further; resurrect per lesson); THE POISONED-ROUTE CATCH: a lesson route serving 404 on every slug while the book page renders fresh is a stale .next/dev route module compiled during the polluted build-OOM cycles, NOT a data bug — purge the route's dev-cache artifacts, the fresh compile serves 200; pack-before-build generalized to PACK-BEFORE-SERVE (any server, any mode, the reader serves packed payloads); the amendment-20 cadence held through a lane crossing: ch.7's push rejected non-fast-forward (the eng lane's RUN 54 landed mid-fire) — rebase over their shipped work per FIRST-SHIPPED-STANDS, replay, push, continue the book without stalling",
+  "pushes": "ch.5 -> d0b6034c; ch.6 -> 964544fa; ch.7 -> e5e3afa0 (after the mid-fire rebase over the eng lane's RUN 54); ch.8 -> 77c3e6e8; ch.9 -> 7c3739fd — each at its own gate, ls-remote == HEAD verified; this run-end commit rides the terminal push"
  }
 }

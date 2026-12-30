@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-30 09:00:13 (Asia/Kolkata)",
+  "generated": "2026-12-30 10:50:27 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -43906,7 +43906,7 @@
         "subtitle": "The platform that runs the enterprise — from the JVM contract to the concurrency craft",
         "discipline": "computer-science",
         "level": "First Java course → industrial Java fluency",
-        "description": "The four-pole Java home (Core Java’s reference arc, Thinking in Java’s WHY pole, Effective Java’s idioms, Java Concurrency in Practice’s craft — all Drive-extracted). The JVM’s contract and the design bets priced; the fundamental structures with the primitives/references two-worlds lesson; objects — equals/hashCode PROVED inseparable and records; the type machinery — inheritance, interfaces, generics’ type-erasure honesty; exceptions, IO and the annotation wiring layer; the collections and streams census; concurrency — atomicity/visibility priced on a broken counter, the memory model’s happens-before, immutability’s escapes, executors; and the effective-idiom close. Cross-references Object-Oriented Programming (concepts), Operating Systems (concurrency theory) and Data Structures; hands off to Backend Engineering’s server ecosystem.",
+        "description": "Four Java guides sit on one shelf, all Drive-extracted for you. Core Java walks the whole reference arc. Thinking in Java asks WHY each choice was made. Effective Java teaches the idioms of the pros. Java Concurrency in Practice polishes the hardest craft. The book opens with the JVM’s contract and the design bets it priced. Then come the fundamental structures — the primitives/references two-worlds lesson. Then objects, where equals/hashCode are PROVED inseparable and records keep them short. Then the type machinery — inheritance, interfaces, and generics’ type-erasure honesty. Robustness brings exceptions, IO and the annotation wiring layer. The collections and streams census lays out the library spine. Concurrency prices atomicity/visibility on a broken counter, walks the memory model’s happens-before, seals immutability’s escapes, and hands the work to executors. The close is the effective-idiom craft. Cross-references Object-Oriented Programming (concepts), Operating Systems (concurrency theory) and Data Structures; hands off to Backend Engineering’s server ecosystem.",
         "status": "complete",
         "chaptersPlanned": 9,
         "chaptersWritten": 9,
@@ -43915,7 +43915,7 @@
             "number": 1,
             "slug": "the-java-idea",
             "title": "The Java Idea",
-            "summary": "The platform chapter prices the promise: the JVM's contract walked on the club's own first program (the compile-run pipeline, bytecode and its magic number, the stack-machine honesty, write-once-run-anywhere on three machines, the five runtime services with the tiered JIT inside), the language's design bets priced on a two-column ledger (the white-paper buzzwords, the six removals against C++, GC on the club's abandoned records, single inheritance with stateless interfaces against the diamond, checked exceptions both ways, the release cadence and the LTS line), and the first program through the real toolchain (the main signature priced keyword by keyword, the file-name law, the six-tool bench, jshell, and the honest diagnostics read like sentences), closed by the unit review.",
+            "summary": "What is Java, and why does it keep its promises? This chapter priced the platform. First the JVM's contract, walked on the club's own first program — the compile-run pipeline, bytecode and its magic number, the stack-machine honesty, write-once-run-anywhere on three machines, and the five runtime services with the tiered JIT inside. Then the language's design bets, priced on a two-column ledger — the white-paper buzzwords, the six removals against C++, GC on the club's abandoned records, single inheritance with stateless interfaces against the diamond, checked exceptions both ways, the release cadence and the LTS line. Last, the first program through the real toolchain — the main signature priced keyword by keyword, the file-name law, the six-tool bench, jshell, and the honest diagnostics read like sentences. The unit review closes the chapter.",
             "status": "complete",
             "lessonsWritten": 4,
             "plannedLessons": [],
@@ -44163,7 +44163,7 @@
             "number": 2,
             "slug": "fundamental-structures",
             "title": "The Fundamental Structures",
-            "summary": "The vocabulary chapter gives the club its data: the two worlds (8 primitives with their widths, the 32-bit wrap, binary floating-point honesty, the references and the literal pool), the control-flow census (five selection forms, four loop forms, the short-circuit craft, the ternary), strings' immutability discipline (the pool, the == trap, the method census on the trail names, the builder), arrays with the AP-style 2D craft (the index law, the aggregate walk, the trips grid read both ways, the Scanner newline trap), and the algorithmic spine in Java — linear and binary searching, the sorting census, and recursion the Java way, with the theory owned by the Algorithms shelf.",
+            "summary": "How does the club write down its data? This chapter gave Java its vocabulary. First the two worlds — 8 primitives with their widths, the 32-bit wrap, binary floating-point honesty, the references and the literal pool. Then the control-flow census — five selection forms, four loop forms, the short-circuit craft, and the ternary. Next, strings' immutability discipline — the pool, the == trap, the method census on the trail names, and the builder. Then arrays with the AP-style 2D craft — the index law, the aggregate walk, the trips grid read both ways, and the Scanner newline trap. Last, the algorithmic spine in Java — linear and binary searching, the sorting census, and recursion the Java way, with the theory owned by the Algorithms shelf.",
             "status": "complete",
             "lessonsWritten": 6,
             "plannedLessons": [],
@@ -45538,7 +45538,7 @@
             "number": 7,
             "slug": "concurrency-the-jvm-craft",
             "title": "Concurrency: the JVM Craft",
-            "summary": "The concurrency craft: the atomicity/visibility lesson priced on a broken counter (the lost-update walk, the silent wrong number, the lock and CAS doors, the volatile verdict), the memory model's happens-before contract (the five rules, the data race defined, the half-built publication, the final-field guarantee), immutability and safe publication (the recipe, the four doors, the this-escape, the three treatments), and the executors with the concurrent collections census (the pool of 2, the Futures merging 6,000 and 7,000 into 13,000, the deadlock warning, the thread-safe library).",
+            "summary": "When two friends write in one notebook at once, what breaks? This chapter met the concurrency craft. First the atomicity/visibility lesson, priced on a broken counter — the lost-update walk, the silent wrong number, the lock and CAS doors, and the volatile verdict. Then the memory model's happens-before contract — the five rules, the data race defined, the half-built publication, and the final-field guarantee. Next came immutability and safe publication — the recipe, the four doors, the this-escape, and the three treatments. Last, the executors with the concurrent collections census — the pool of 2, the Futures merging 6,000 and 7,000 into 13,000, the deadlock warning, and the thread-safe library. Shared toys need rules. These are Java's.",
             "status": "complete",
             "lessonsWritten": 5,
             "plannedLessons": [],
@@ -45550,8 +45550,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8904,
-                "readMins": 45,
+                "words": 9189,
+                "readMins": 46,
                 "concepts": [
                   "the club year opens two registration desks: two desks (threads) sharing ONE sign-up counter; the Thread object, the Runnable contract (the 4.2 one-abstract-method echo), start() versus run() (run is an ordinary call; start creates the concurrency); processes own their variables, threads share them",
                   "THE BROKEN COUNTER: each desk stamps 1,000 sign-ups, the honest total 2,000; the naive counter++ observes FEWER — the number varies run to run, and that variance IS the lesson (no fixed broken number exists); the atomicity census: counter++ is THREE operations (read, add, write), and between any two of them the other desk can interleave",
@@ -45560,11 +45560,11 @@
                   "the visibility lesson and the craft close: a write by one desk may sit un-seen by the other (caching, thread-local copies) — the stale loop; THE VOLATILE VERDICT: volatile guarantees visibility and ordering but NEVER atomicity for compound operations (volatile counter++ still breaks); the stop-flag walk (the un-seen false looping forever); the EJ item 78 verdict: synchronize access to shared mutable data"
                 ],
                 "objectives": [
-                  "price the shared counter against the single-desk world and say what the scheduler is allowed to do",
-                  "walk the tiny lost-update interleave step by step and say what was lost",
+                  "price the shared counter against the single-desk world, and say what the scheduler is allowed to do",
+                  "walk the tiny lost-update interleave one step at a time, and say what was lost",
                   "price the lock door and the CAS door against the broken counter (both land 2,000 exact; the costs differ)",
                   "state the volatile verdict and price the stop-flag walk",
-                  "explain why the lost update is silent and how that silence differs from an exception"
+                  "explain why the lost update is silent, and how that silence differs from an exception"
                 ],
                 "prerequisites": [],
                 "sources": [
@@ -45606,8 +45606,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10981,
-                "readMins": 55,
+                "words": 11361,
+                "readMins": 57,
                 "concepts": [
                   "the JMM verdict: the Java Memory Model is the CONTRACT that says which reads may see which writes — without it the compiler and the CPU may reorder freely and the program has no promises; the broken counter was not bad luck, the machine was ALLOWED",
                   "the reordering honesty: the compiler may reorder, the CPU may reorder, the caches may delay — the single-threaded illusion is preserved, the multi-threaded program sees through it; a single thread never notices, two desks do",
@@ -45667,8 +45667,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10624,
-                "readMins": 53,
+                "words": 10934,
+                "readMins": 55,
                 "concepts": [
                   "the lock is a tax every reader pays; the design escape: THE IMMUTABLE VERDICT — an object whose state cannot change after construction is thread-safe by CONSTRUCTION (no locks needed, no races possible, every desk reads the same truth forever)",
                   "THE RECIPE CENSUS (EJ item 17 cashed for the concurrency craft): (1) no setters; (2) all fields final; (3) the class final OR the constructors private + factories; (4) defensive copies for any mutable interior; THE IMMUTABLE TRIP LEDGER — a final List wrapped at construction (List.of, Java 9), no mutation doors; the record cash from 3.3 (a record IS the immutable carrier)",
@@ -45677,11 +45677,11 @@
                   "THE SNAPSHOT WALK: each desk builds its own 1,000-row immutable batch list, publishes it once; the merge (List.of(a, b)) is a fresh immutable — 2,000 rows total, no lock anywhere"
                 ],
                 "objectives": [
-                  "apply the four-rule recipe to a mutable ledger and say what each rule removes",
-                  "choose the treatment (confine, guard, remove) for a given shared state and justify it",
-                  "recite the four safe-publication doors and pick the right one for a given hand-off",
-                  "spot the this-escape in a constructor and name the half-built leak",
-                  "walk the snapshot merge and say where the locks went (nowhere)"
+                  "you can apply the four-rule recipe to a mutable ledger and say what each rule removes",
+                  "you can choose the treatment — confine, guard or remove — for a given shared state, and justify the choice",
+                  "you can recite the four safe-publication doors and pick the right one for a given hand-off",
+                  "you can spot the this-escape in a constructor and name the half-built leak",
+                  "you can walk the snapshot merge and say where the locks went — nowhere"
                 ],
                 "prerequisites": [
                   "jav-atomicity-visibility",
@@ -45729,8 +45729,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8401,
-                "readMins": 42,
+                "words": 8766,
+                "readMins": 44,
                 "concepts": [
                   "THE EXECUTOR VERDICT: tasks, not threads — the Executor owns the lifecycle; the task census (Runnable the fire-and-forget, Callable the value-returning); the pool census: newFixedThreadPool(2) — two desks, two workers; the submit census (submit, invokeAll)",
                   "THE FUTURE CENSUS: submit returns a Future — the receipt for an in-flight result; get() blocks until the answer exists; THE TWO-CALLABLE WALK: the trip costs computed in parallel — the Kalsubai DayTrip 500 × 12 = 6,000 and the Harishchandragad Expedition 450 × 10 + 2,500 = 7,000 arrive as two Futures, the merged census 13,000",
@@ -45739,11 +45739,11 @@
                   "the modern doorsteps: CompletableFuture (thenApply the map, thenCombine the merge — the 6.2 pipeline echo); the virtual threads named (Java 21: Thread.ofVirtual — the platform’s direction, the LTS honesty); the fail-fast echo: 6.1’s ConcurrentModificationException priced again — the plain HashMap iterated while written throws, the ConcurrentHashMap iterates WITHOUT throwing (weakly consistent); Collections.synchronizedMap the legacy door"
                 ],
                 "objectives": [
-                  "route two trip-cost callables through the pool and predict the merged census 13,000",
-                  "recite the lifecycle discipline and close a pool honestly",
-                  "spot the deadlock diamond in opposite lock orders and name the fix (the agreed order)",
-                  "choose the right concurrent collection for a given club job and justify it",
-                  "state the fail-fast echo and the weakly consistent verdict"
+                  "route two trip-cost callables through the pool of 2 and predict the merged census 13,000",
+                  "recite the lifecycle discipline — the graceful refusal, then the honest wait — and close a pool honestly",
+                  "spot the deadlock diamond in opposite lock orders and name the fix (the one agreed order every desk takes)",
+                  "choose the right concurrent collection for a given club job — ledger, subscribers, queue — and justify it",
+                  "state the fail-fast echo and the weakly consistent verdict, map by map"
                 ],
                 "prerequisites": [
                   "jav-atomicity-visibility",
@@ -45789,8 +45789,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 11276,
-                "readMins": 56,
+                "words": 11593,
+                "readMins": 58,
                 "concepts": [
                   "the unit census — five lessons, one arc: the broken counter (the honest 2,000 against the broken fewer; the tiny walk 41 → 42/42 with one lost; the 3-step census; the lock door; the CAS door; the volatile verdict; the stop-flag), the memory contract (the JMM, the reordering honesty, the FIVE happens-before rules, the piggy-back transitivity, the data race defined, the half-built publication, the final-field guarantee), the immutable answer (the 4-rule recipe, the four publication doors, the this-escape, the record cash, the three treatments confine/guard/remove), the executor craft (the pool of 2, the Futures carrying 6,000 and 7,000 to the 13,000 merge, the shutdown discipline, the deadlock warning, the concurrent census)",
                   "the concept map walked edge by edge: the shared counter → the interleave → the atomicity break → the visibility break → the lock → the memory model → the happens-before rules → the immutable escape → the safe publication → the executor → the concurrent collections; the map redrawn as a table: seat | the law it taught | the pinned witness",
@@ -45799,8 +45799,8 @@
                   "the doorstep: ch.8 The Effective Craft — the creation idioms (static factories, builders), the equals/hashCode craft deepened, the immutability playbook (7.3 cashed), the common pitfalls census, the ecosystem tour (the build tools and the test discipline named)"
                 ],
                 "objectives": [
-                  "recite the unit census seat by seat with every pinned number (2,000; 41 → 42/42; 6,000 + 7,000 = 13,000)",
-                  "walk the concept map and name each edge’s law",
+                  "recite the unit census seat by seat, holding every pinned number (2,000; 41 → 42/42; 6,000 + 7,000 = 13,000)",
+                  "walk the concept map edge by edge and name each edge’s law",
                   "solve the three exam question shapes cold (predict-the-output, find-the-bug, recognition)",
                   "state the volatile verdict and the final-field guarantee in one breath",
                   "say what chapter 8 adds to the craft (the idioms and the pitfalls)"
@@ -45846,13 +45846,13 @@
                 "termsDefined": 13
               }
             ],
-            "words": 50186
+            "words": 51843
           },
           {
             "number": 8,
             "slug": "the-effective-craft",
             "title": "The Effective Craft",
-            "summary": "The professional idioms: the creation census (the five static-factory wins, the telescoping problem priced, the builder walk with the named call sites, the utility and DI verdicts, the Integer cache), the immutability playbook (the recipe promoted from the concurrency chapter into the creation craft, the exposure bug with the defensive-copy fix, the equals/hashCode craft deepened, the with-pattern), and the pitfalls census with the ecosystem tour (the six traps and their fixes, Maven and Gradle, the JUnit test discipline, the coverage honesty).",
+            "summary": "How do the pros build their objects? This chapter met the professional idioms. First the creation census — the five static-factory wins, the telescoping problem priced, the builder walk with the named call sites, the utility and DI verdicts, and the Integer cache. Then the immutability playbook — the recipe promoted from the concurrency chapter into the creation craft, the exposure bug with the defensive-copy fix, the equals/hashCode craft deepened, and the with-pattern. Last, the pitfalls census with the ecosystem tour — the six traps and their fixes, Maven and Gradle, the JUnit test discipline, and the coverage honesty. Birth, seals, and the toolbox around them.",
             "status": "complete",
             "lessonsWritten": 4,
             "plannedLessons": [],
@@ -45864,8 +45864,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10111,
-                "readMins": 51,
+                "words": 10418,
+                "readMins": 52,
                 "concepts": [
                   "the creation census: how objects come into being, priced door by door; THE STATIC FACTORY (EJ item 1, the 3.1 cash deepened): from / of / valueOf / getInstance the conventional names; THE FIVE WINS priced against the constructor — a NAME (unlike any constructor), no new-object obligation (caching possible), any return TYPE (an interface), instance CONTROL, the provider door; Trail.of building the 3-trail roster (the 4,386-meter census again)",
                   "THE TELESCOPING PROBLEM (EJ item 2): the Trip constructor growing 2 → 4 → 6 parameters; the 4-arg call cannot say which number is the fee and which the seats — the ambiguity the compiler cannot catch (the 7.1 silent-wrong-number echo)",
@@ -45920,8 +45920,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9641,
-                "readMins": 48,
+                "words": 9971,
+                "readMins": 50,
                 "concepts": [
                   "THE RECIPE CASHED (EJ item 17 promoted from 7.3 into the creation craft): (1) no setters; (2) all fields final; (3) the class final OR private constructors + factories; (4) defensive copies for any mutable interior",
                   "THE BENEFITS CENSUS: immutable objects are SIMPLE (one state, forever), THREAD-SAFE (the 7.3 verdict), FREELY SHARED (no defensive copies needed on read) — and the design cost priced honestly (a new object per change)",
@@ -45981,8 +45981,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10850,
-                "readMins": 54,
+                "words": 11149,
+                "readMins": 56,
                 "concepts": [
                   "THE NULL-RETURN PITFALL (EJ item 54, 6.3 cashed): find returning null forces the check on every caller — one forgotten check is the 3.3 NPE; the Optional door makes the absence visible in the type; THE EMPTY-RETURN CENSUS: return an empty collection, never null — the empty roster is a 0-row list; the caller’s for-each rides empty cleanly",
                   "THE BOXED-COMPARISON PITFALL: == on boxed types compares REFERENCES — two Integer 200s are false (the 8.1 cache again), two 100s true; the honest == for primitives, equals for boxes; THE CONCATENATION VERDICT (EJ item 63): a loop building one String from thousands of appends re-copies the growing buffer — the quadratic cost; the StringBuilder the linear answer",
@@ -46040,8 +46040,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 11414,
-                "readMins": 57,
+                "words": 11786,
+                "readMins": 59,
                 "concepts": [
                   "the unit census: the creation doors (the five factory wins, the telescoping problem 2 → 4 → 6, the builder walk with the 8,400 itinerary, the utility private door, the DI verdict, the Integer cache −128 to 127), the immutable design (the 4-rule recipe, the benefits census, the exposure bug 3 + 1 = 4 with the defensive-copy fix, the equals craft with the 5 laws + the hash law, the with-pattern 9,400), the professional traps (the six traps with their fixes, the build census Maven 2004 / Gradle 2012, the JUnit discipline, the coverage honesty)",
                   "the concept map walked edge by edge: the constructor → the factory → the cache → the builder → the immutable result → the exposure guarded → the equals contract → the pitfalls trapped → the ecosystem; the map redrawn as a table: seat | the law it taught | the pinned witness",
@@ -46050,8 +46050,8 @@
                   "the doorstep: ch.9 The Synthesis and the Doorstep — the platform on one page (types → objects → the type machinery → the library → concurrency with the disciplines beside), the craft census at exam level, the doorsteps — Backend Engineering’s Spring ecosystem and the JVM’s modern language family named"
                 ],
                 "objectives": [
-                  "recite the unit census seat by seat with every pinned number (8,400; 9,400; −128 to 127; 2004 / 2012)",
-                  "walk the concept map and name each edge’s law",
+                  "recite the unit census seat by seat, so every pinned number comes back (8,400; 9,400; −128 to 127; 2004 / 2012)",
+                  "walk the concept map and name the law on each edge",
                   "solve the three exam question shapes cold (recognition, predict-the-output, find-the-bug)",
                   "state the five factory wins and the exposure fix in one breath",
                   "say what chapter 9 adds (the synthesis and the doorsteps)"
@@ -46095,13 +46095,13 @@
                 "termsDefined": 14
               }
             ],
-            "words": 42016
+            "words": 43324
           },
           {
             "number": 9,
             "slug": "the-synthesis-and-the-doorstep",
             "title": "The Synthesis and the Doorstep",
-            "summary": "The synthesis: the platform on one page (the nine-chapter arc recited with every pinned witness, the disciplines beside it), the craft census at exam level (the 22-row table — eight predict-the-output shapes, eight find-the-bug traps, six recognition families — mapped onto the OCA/OCP registers), and the doorsteps — Spring's ecosystem, the JVM's language family, and the shelf's resumption. The book closes at 9 of 9 chapters, 38 lessons.",
+            "summary": "The whole platform, on one page. This chapter was the synthesis. First the platform on one page — the nine-chapter arc recited with every pinned witness, the disciplines beside it. Then the craft census at exam level — the 22-row table, eight predict-the-output shapes, eight find-the-bug traps, and six recognition families, all mapped onto the OCA/OCP registers. Last, the doorsteps: Spring's ecosystem, the JVM's language family, and the shelf's resumption. The book closes at 9 of 9 chapters, 38 lessons. You walked the whole trail. Take a bow.",
             "status": "complete",
             "lessonsWritten": 3,
             "plannedLessons": [],
@@ -46113,8 +46113,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7838,
-                "readMins": 39,
+                "words": 8189,
+                "readMins": 41,
                 "concepts": [
                   "the book census: 9 chapters, 38 lessons (35 shipped + these three), the four-pole home complete; THE PLATFORM ARC RECITED: the JVM contract (ch.1) → the fundamental structures (ch.2) → the objects (ch.3) → the type machinery (ch.4) → the robustness machinery (ch.5) → the library spine (ch.6) → the concurrency craft (ch.7) → the effective craft (ch.8) → the synthesis (ch.9)",
                   "the world census recited: 5 members, 3 trails (Kalsubai 1,646 m / Harishchandragad 1,422 m / Rajgad 1,318 m), the 4,386-meter roster; the fees 2,400 + 1,800 + 2,000 + 1,800 + 2,400 = 10,400, the honest mean 2,080 — the numbers that carried every chapter",
@@ -46123,11 +46123,11 @@
                   "the craft and the disciplines beside: the builder itinerary 500 × 12 + 2,400 = 8,400 with the with-pattern sibling 9,400; the Integer cache −128 to 127 (100 true, 200 false); the six disciplines on one strip — catch or declare; the reverse close order; the 5 equals laws + the hash law; the five happens-before rules; the recipe; red-green-refactor. The platform on one page, honestly: what the reader now owns"
                 ],
                 "objectives": [
-                  "recite the platform arc chapter by chapter with one witness each",
-                  "recite the world census cold (the roster, the trails, the fees)",
-                  "walk the synthesis number strip and say which chapter owns each",
-                  "recite the six disciplines and name the chapter that taught each",
-                  "say what the reader now owns and what the doorsteps are"
+                  "recite the platform arc chapter by chapter, naming one witness for each",
+                  "recite the world census cold — the roster, the trails, the fees",
+                  "walk the synthesis number strip and say which chapter owns each number",
+                  "recite the six disciplines and name the chapter that taught each one",
+                  "say what you now own, and what the three doors from here are"
                 ],
                 "prerequisites": [],
                 "sources": [
@@ -46173,8 +46173,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10995,
-                "readMins": 55,
+                "words": 11269,
+                "readMins": 56,
                 "concepts": [
                   "the exam census: everything the book taught, priced the way the registers ask it; THE EIGHT QUESTION SHAPES: the constructor order (chs 3-4), the dispatch (ch.4), the erasure verdict (ch.4), the close order + suppressed (ch.5), the pipeline laziness (ch.6), the lost update (ch.7), the Integer cache (ch.8), the boxed comparison (ch.8)",
                   "THE PREDICT-THE-OUTPUT BATTERY: the constructor-order walk (the static counter to 5, the super rungs first); the dispatch verdict (a Member variable holding a Guide answering 1,920 through the override); the erasure verdict (both lists java.util.ArrayList at runtime); the close-order walk (two resources closed reverse, the suppressed rider)",
@@ -46235,8 +46235,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10332,
-                "readMins": 52,
+                "words": 10738,
+                "readMins": 54,
                 "concepts": [
                   "the unit census: 2 content seats + review = 3 lessons; THE BOOK CLOSES at 9 of 9 / 38 lessons; the book census recited: the platform chapter (4 lessons), the vocabulary chapter (6), the objects chapter (4), the type machinery (4), the robustness machinery (4), the library spine (4), the concurrency craft (5), the effective craft (4), the synthesis (3)",
                   "THE FOUR POLES CASHED: Core Java 12e (the reference arc), Thinking in Java 4e (the WHY pole), Effective Java 3e (the idioms), Java Concurrency in Practice (the craft) — the book’s provenance recited; THE SYNTHESIS STRIP: the whole book’s most-quoted witnesses on one bar — 4,386 the roster; 10,400 / 2,080 the fees; 1,920 the discount; 6,000 / 7,000 / 13,000 the trips; 500 / 250 the refunds; 21 / 4.2 the ratings; 2,000 / 43 the counter; 8,400 / 9,400 the itineraries — the strip’s sum 52,400",
@@ -46290,7 +46290,7 @@
                 "termsDefined": 11
               }
             ],
-            "words": 29165
+            "words": 30196
           }
         ]
       },
@@ -114666,374 +114666,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -226111,6 +225749,171 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "c1b72ec9344affd5f2ece448915015057103a676",
+      "short": "c1b72ec9",
+      "date": "2026-12-30 03:32",
+      "message": "eng lane RUN 54 post-rebase sync — the FIRST-SHIPPED-STANDS rebase over the eli5 lane's RUN 11 (java-programming book COMPLETE, their ch.5+ch.6 re-voices, d0b6034c/964544fa) ridden clean: our run-end commit replayed (be80c7be -> e40b668e); the shared ledgers union-verified (their DETAILED_LOG RUN 11 tail preserved byte-exact, our WORKLOG/SOURCE_LOG/DETAILED_LOG/PROGRESS entries appended; PROGRESS keys honest — their RUN 11 carried no new key, the re-voice grows words not lessons); re-gated on the merged line: verify-md-ch01 54/54 re-run GREEN, lib:pack v173 1,193 written lessons (1,190 base + our +3 exact) + lib:check PASS, WORK_INVENTORY regenerated on the merged tree; no token",
+      "filesChanged": 1,
+      "insertions": 215,
+      "deletions": 42,
+      "files": [
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 215,
+          "del": 42
+        }
+      ]
+    },
+    {
+      "sha": "52889c273012ead00333a5d7ef68a6661846ade9",
+      "short": "52889c27",
+      "date": "2026-12-30 03:32",
+      "message": "eng lane RUN 54 push record — attempt 2 synced 964544fa..c1b72ec9, anonymous ls-remote == HEAD verified; no token",
+      "filesChanged": 2,
+      "insertions": 6,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 3,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "e5e3afa0b5c1cea69dd2ea0e20299e0ffd4d5f85",
+      "short": "e5e3afa0",
+      "date": "2026-12-30 03:51",
+      "message": "eli5 retrofit lane: RUN 11 ch.7 'Concurrency: the JVM Craft' CLOSED COMPLETE 5/5 — jav71/jav72/jav73/jav74/jav7R agents first-try (+285/+380/+310/+365/+317, +1,657 words, every lesson grew: 9189/11361/10934/8766/11593); the stitched seat checkers ALL CHECKS PASS x5 serial; chapter census ZERO DRIFT; scoped tsc 0 (tsconfig.jav-ch07.json) + eslint 0 (the 498KB babel deopt note only); lib:pack 9,123,317 words (+1,657 exact) + lib:check PASS; the ch.7 battery 10/10 via scripts/e2e-eli5-jav-focused.sh at the 2200-heap window (quiz 5/5 on the seated keys [2,2,0,4,1]/[1,3,3,0,4]/[0,1,4,2,2]/[3,0,1,1,4]/[4,2,3,0,3], overflowX 0 at 1280+390, console 0, ELI5 markers 4/4/6/8/6); VLM 7.1 light+dark PASS; the chapter summary re-voiced in-wave; pushed at the chapter checkpoint per amendment 20; no token",
+      "filesChanged": 7,
+      "insertions": 1198,
+      "deletions": 1198,
+      "files": [
+        {
+          "path": "docs/research/eli5-jav-ch07-wip/part-eli5-jav71.ts",
+          "add": 123,
+          "del": 123
+        },
+        {
+          "path": "docs/research/eli5-jav-ch07-wip/part-eli5-jav72.ts",
+          "add": 115,
+          "del": 115
+        },
+        {
+          "path": "docs/research/eli5-jav-ch07-wip/part-eli5-jav73.ts",
+          "add": 100,
+          "del": 100
+        },
+        {
+          "path": "docs/research/eli5-jav-ch07-wip/part-eli5-jav74.ts",
+          "add": 94,
+          "del": 94
+        },
+        {
+          "path": "docs/research/eli5-jav-ch07-wip/part-eli5-jav7R.ts",
+          "add": 166,
+          "del": 166
+        },
+        {
+          "path": "docs/research/eli5-jav-ch07-wip/tail.txt",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/ch-07.ts",
+          "add": 599,
+          "del": 599
+        }
+      ]
+    },
+    {
+      "sha": "77c3e6e8f4c71e2db17309218e5269634ede43f2",
+      "short": "77c3e6e8",
+      "date": "2026-12-30 04:46",
+      "message": "eli5 retrofit lane: RUN 11 ch.8 'The Effective Craft' CLOSED COMPLETE 4/4 — jav81/jav83/jav8R agents first-try (+307/+299/+372) and jav82 landed its full pass before its empty gateway death (+330; the file verified at the floor with its anchor, the report lost not the work); +1,308 words, every lesson grew: 10418/9971/11149/11786; the stitched seat checkers ALL CHECKS PASS x4 serial; chapter census ZERO DRIFT; scoped tsc 0 (tsconfig.jav-ch08.json) + eslint 0; lib:pack 9,145,755 words (+1,308 exact over the pre-ch.8 pack; the count now includes the eng lane's +3 machine-design lessons landed mid-fire at the rebase) + lib:check PASS; THE BUILD-OOM WALL HIT AND RIDDEN: next build killed at every variant (incremental x3, heap-capped, clean-.next compile kill, webpack SIGABRT, selective, phase-split — the 4GB cgroup at the eng lane's DB growth) so the battery ran on the NEW dev-server instrument scripts/e2e-eli5-jav-dev.sh (identical checks — quiz/overflow/console/eli5-markers — served from the same packed DB by bun run dev with the retry-warmed .next/dev cache + per-lesson resurrection): the ch.8 battery 8/8 (quiz 5/5 on the seated keys [1,4,2,2,0]/[4,3,1,0,2]/[0,3,4,1,1]/[4,3,1,2,0], overflowX 0 at 1280+390, console 0, ELI5 markers 4/2/4/6); VLM 8.1 light+dark PASS; the chapter summary re-voiced in-wave; pushed at the chapter checkpoint per amendment 20; no token",
+      "filesChanged": 7,
+      "insertions": 981,
+      "deletions": 868,
+      "files": [
+        {
+          "path": "docs/research/eli5-jav-ch08-wip/part-eli5-jav81.ts",
+          "add": 55,
+          "del": 55
+        },
+        {
+          "path": "docs/research/eli5-jav-ch08-wip/part-eli5-jav82.ts",
+          "add": 44,
+          "del": 44
+        },
+        {
+          "path": "docs/research/eli5-jav-ch08-wip/part-eli5-jav83.ts",
+          "add": 123,
+          "del": 123
+        },
+        {
+          "path": "docs/research/eli5-jav-ch08-wip/part-eli5-jav8R.ts",
+          "add": 211,
+          "del": 211
+        },
+        {
+          "path": "docs/research/eli5-jav-ch08-wip/tail.txt",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/e2e-eli5-jav-dev.sh",
+          "add": 113,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/ch-08.ts",
+          "add": 434,
+          "del": 434
+        }
+      ]
+    },
+    {
+      "sha": "7c3739fd9e652c5a4c1394b2aea54472b505788c",
+      "short": "7c3739fd",
+      "date": "2026-12-30 05:15",
+      "message": "eli5 retrofit lane: RUN 11 ch.9 'The Synthesis and the Doorstep' CLOSED COMPLETE 3/3 — jav91/jav92/jav9R agents first-try (+351/+274/+406, +1,031 words, every lesson grew: 8189/11269/10738); the stitched seat checkers ALL CHECKS PASS x3 serial; chapter census ZERO DRIFT; scoped tsc 0 (tsconfig.jav-ch09.json) + eslint 0; lib:pack 9,146,786 words (+1,031 exact) + lib:check PASS; the dev-server battery 6/6 (quiz 5/5 on the seated keys [0,1,1,2,3]/[3,0,0,1,2]/[1,2,2,0,4], overflowX 0 at 1280+390, console 0, ELI5 markers 2/4/8); VLM 9.1 light+dark PASS; THE POISONED-ROUTE CATCH: the lesson route served 404 on every slug while the book page rendered fresh — root cause was the .next/dev route module compiled during the polluted build-OOM cycles; purged the route's dev-cache artifacts and the fresh compile serves 200 (the catch recorded for the future fires); the chapter summary re-voiced in-wave; pushed at the chapter checkpoint per amendment 20; no token",
+      "filesChanged": 5,
+      "insertions": 722,
+      "deletions": 722,
+      "files": [
+        {
+          "path": "docs/research/eli5-jav-ch09-wip/part-eli5-jav91.ts",
+          "add": 126,
+          "del": 126
+        },
+        {
+          "path": "docs/research/eli5-jav-ch09-wip/part-eli5-jav92.ts",
+          "add": 105,
+          "del": 105
+        },
+        {
+          "path": "docs/research/eli5-jav-ch09-wip/part-eli5-jav9R.ts",
+          "add": 129,
+          "del": 129
+        },
+        {
+          "path": "docs/research/eli5-jav-ch09-wip/tail.txt",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/ch-09.ts",
+          "add": 361,
+          "del": 361
+        }
+      ]
     }
   ],
   "totals": {
@@ -226120,7 +225923,7 @@
     "chaptersWritten": 268,
     "chaptersInProgress": 0,
     "lessonsWritten": 1193,
-    "wordsAuthored": 9142790,
+    "wordsAuthored": 9146786,
     "termsDefined": 10577,
     "quizItems": 5965,
     "exerciseQuestions": 13869,
