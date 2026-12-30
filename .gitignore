@@ -2803,3 +2803,4 @@ docs/research/tm-ch05-wip/*.expanded.json
 !/scripts/e2e-eli5-os-perlesson.sh
 !/scripts/e2e-eli5-os-dev.sh
 !/docs/research/eli5-os-ch01-wip/
+!/docs/research/eli5-os-ch02-wip/

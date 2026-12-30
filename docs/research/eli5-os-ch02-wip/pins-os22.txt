@@ -1,0 +1,88 @@
+lesson_2.2
+{
+ "number": "2.2",
+ "title": "Fork and Exec: Creation the Unix Way",
+ "id": "os-fork-exec-creation",
+ "prereq": [
+  "os-the-process-concept",
+  "os-system-calls-kernel-versus-user",
+  "os-a-linux-boots-the-live-tour"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch3-4",
+  "cs-os-hlw3e-ch1-5-6"
+ ],
+ "concepts": [
+  "the fork census: the address-space copy, both continue, 0/child-pid/-1",
+  "the exec census: the overlay that does not return",
+  "the inheritance census: privileges, scheduling attributes, open files",
+  "the wait/exit pairing and the zombie honesty",
+  "CreateProcess contrasted: load first, no inheritance",
+  "the fork-count arithmetic: 2^n processes, 2^n - 1 children, the wait-collapse to n+1",
+  "the process tree with systemd at the root"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>para>callout>para>para>terms>heading>para>para>table>para>figure>callout>para>callout>para>heading>para>para>callout>para>list>para>para>figure>para>heading>para>para>para>terms>para>para>callout>para>table>heading>para>algorithm>para>example>para>callout>para>heading>para>formula>derivation>para>figure>example>para>formula>figure>example>equation>para>callout>heading>para>para>para>callout>list>para>quiz>exercises",
+ "blockCounts": {
+  "para": 34,
+  "callout": 8,
+  "terms": 2,
+  "heading": 6,
+  "table": 2,
+  "figure": 4,
+  "list": 2,
+  "algorithm": 1,
+  "example": 3,
+  "formula": 2,
+  "derivation": 1,
+  "equation": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "a88fa484388dc34c",
+  "e047054fca0ae643",
+  "08d1e1c7fb9bd16c",
+  "1560fd8fd1f77adf"
+ ],
+ "quizKeys": [
+  0,
+  3,
+  4,
+  2,
+  0
+ ],
+ "exerciseAnswers": [
+  "The child holds 0; bash holds 9298; \u22121 would mean the fork failed and no child exists.",
+  "8 processes in all (2\u00b3); 7 of them children (2\u00b3 \u2212 1).",
+  "16 nodes (2\u2074 processes); 15 edges (2\u2074 \u2212 1 children). Favor counting edges: each edge is one fork actually executed.",
+  "5 processes in all (n + 1); at most 2 alive at any instant.",
+  "fork() returns 0 / the child\u2019s pid; wait() returns the terminated child\u2019s pid; exec() returns nothing on success \u2014 the caller\u2019s program is destroyed by the overlay.",
+  "8 processes created in all; 4 alive at the end.",
+  "CreateProcess() loads a specified program at creation (no address-space inheritance) and expects no fewer than ten parameters where fork() takes none; the parent waits via WaitForSingleObject() on the child\u2019s handle."
+ ],
+ "termNames": [
+  "parent process",
+  "child process",
+  "pid",
+  "process tree",
+  "fork()",
+  "exec()",
+  "wait()",
+  "exit()",
+  "zombie process",
+  "orphan process",
+  "cascading termination"
+ ],
+ "tableShapes": [
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   4
+  ]
+ ],
+ "words": 9111
+}

@@ -1,0 +1,17 @@
+
+export const chapter2: Chapter = {
+  number: 2,
+  slug: 'processes-and-threads',
+  title: 'Processes and Threads',
+  summary:
+    'The program in motion, told in little words: the process concept and its PCB (a recipe being cooked, with a bookmark that remembers everything), states and transitions (the diagram priced on real traces), the fork/exec discipline of creation (one call, two returns — the family tree of Unix), threads as address-space sharing (many cooks, one kitchen — their own stacks and registers; multicore programming priced, the multithreading models with thread libraries and implicit threading named, interprocess communication’s census — pipes, shared memory, signals; Java’s concurrency craft cross-referenced), and the practical census — TLPI’s processes and Linux’s /proc window.',
+  status: 'complete',
+  lessons: [
+    lesson21,
+  lesson22,
+  lesson23,
+  lesson24,
+  lesson2R,
+  ],
+  plannedLessons: [],
+}

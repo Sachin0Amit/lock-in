@@ -1,0 +1,86 @@
+lesson_2.3
+{
+ "number": "2.3",
+ "title": "Threads: Sharing the Address Space",
+ "id": "os-threads-sharing",
+ "prereq": [
+  "os-fork-exec-creation",
+  "os-the-process-concept",
+  "os-the-structures-census"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch3-4",
+  "cs-os-hlw3e-ch1-5-6"
+ ],
+ "concepts": [
+  "the own/share census: owned stack, registers, PC; shared code, data, heap, files",
+  "the four benefits: responsiveness, resource sharing, economy, scalability",
+  "concurrency versus parallelism: the appearance and the actuality",
+  "the single-core interleaving honesty",
+  "the switch-cost honesty: no address-space change for a thread switch",
+  "the heavyweight/lightweight pair: process and thread"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>callout>para>para>heading>para>para>para>para>figure>para>table>example>callout>heading>para>list>para>para>para>callout>para>figure>example>para>heading>para>para>para>para>para>table>callout>para>para>para>callout>heading>para>formula>figure>derivation>para>para>para>callout>para>para>para>figure>example>para>para>para>heading>para>para>para>callout>figure>para>para>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 38,
+  "callout": 7,
+  "figure": 5,
+  "table": 2,
+  "example": 3,
+  "list": 1,
+  "formula": 1,
+  "derivation": 1,
+  "terms": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "323052319d2856c9",
+  "3e37e8c9e1973b36",
+  "101d24f1f81f1343",
+  "f7d31656877937ae",
+  "9f4e9ae36c970d18"
+ ],
+ "quizKeys": [
+  3,
+  4,
+  2,
+  0,
+  1
+ ],
+ "exerciseAnswers": [
+  "Own: (a), (c), (f). Share: (b), (d), (e), (g), (h).",
+  "(a) economy; (b) responsiveness; (c) scalability; (d) resource sharing.",
+  "(a) slices 2, 5 and 9; (b) exactly one thread at any instant, fetch is blocked waiting on the network; (c) the fetch thread blocked, so the core switched to the UI lane.",
+  "(a) save and restore of registers, PC, SP; (b) plus the address-space change \u2014 the page-table swap; (c) both threads share one address space, so the mapping never changes.",
+  "(a) 16 processes in all, 15 children; (b) n + 1, so 5; (c) one process, many threads \u2014 pricing economy and resource sharing.",
+  "(a) data parallelism; (b) task parallelism; (c) task parallelism in design, but only ever concurrent in execution."
+ ],
+ "termNames": [
+  "thread",
+  "own column",
+  "share column",
+  "responsiveness",
+  "resource sharing",
+  "economy",
+  "scalability",
+  "concurrency",
+  "parallelism",
+  "data parallelism",
+  "task parallelism",
+  "race condition"
+ ],
+ "tableShapes": [
+  [
+   2,
+   5
+  ],
+  [
+   3,
+   4
+  ]
+ ],
+ "words": 9939
+}

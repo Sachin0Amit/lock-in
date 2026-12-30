@@ -1,0 +1,88 @@
+lesson_2.4
+{
+ "number": "2.4",
+ "title": "Thread Libraries, Implicit Threading and IPC",
+ "id": "os-thread-libraries-ipc",
+ "prereq": [
+  "os-threads-sharing",
+  "os-fork-exec-creation",
+  "os-system-calls-kernel-versus-user"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch3-4",
+  "cs-os-hlw3e-ch1-5-6"
+ ],
+ "concepts": [
+  "the library census: Pthreads IEEE 1003.1c, the Windows API, Java on the host library",
+  "the summation flagship: 15, 36, 55 and 5,050 across the libraries",
+  "the strategy census: asynchronous versus synchronous threading",
+  "the model census: many-to-one, one-to-one, many-to-many",
+  "the implicit census: thread pools, OpenMP, Grand Central Dispatch",
+  "the IPC census: shared memory, message passing, pipes half-duplex",
+  "the 4-slot ring walk 0-1-2-3-0"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>para>heading>para>terms>para>para>callout>para>para>para>callout>table>para>heading>para>equation>para>para>algorithm>para>para>callout>para>example>para>derivation>para>heading>para>figure>para>para>para>para>para>example>table>terms>callout>heading>para>callout>para>list>para>para>para>para>para>callout>para>heading>para>para>figure>para>para>formula>algorithm>example>para>table>para>para>para>para>para>para>callout>terms>heading>para>para>callout>quiz>exercises",
+ "blockCounts": {
+  "para": 45,
+  "heading": 6,
+  "terms": 3,
+  "callout": 8,
+  "table": 3,
+  "equation": 1,
+  "algorithm": 2,
+  "example": 3,
+  "derivation": 1,
+  "figure": 2,
+  "list": 1,
+  "formula": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "83026faa5ad91638",
+  "77d99f6ed7dba566"
+ ],
+ "quizKeys": [
+  1,
+  2,
+  0,
+  3,
+  4
+ ],
+ "exerciseAnswers": [
+  "15 \u00b7 36 \u00b7 55 \u00b7 5,050 \u2014 synchronous threading in each run.",
+  "",
+  "Partial sums 6 and 9; the parent joins both and combines them into 15.",
+  "in walks 0 \u2192 1 \u2192 2 \u2192 3 \u2192 0; the ring is full (three items) when in = 3, out = 0.",
+  "Both land in one-to-one; only a many-to-one host would stall the whole process on the read.",
+  "Two pipes \u2014 one per direction \u2014 with each side closing its unused end for end-of-file detection."
+ ],
+ "termNames": [
+  "thread library",
+  "user-level library",
+  "kernel-level library",
+  "user thread",
+  "kernel thread",
+  "two-level model",
+  "cooperating process",
+  "mailbox (port)",
+  "rendezvous",
+  "ordinary pipe"
+ ],
+ "tableShapes": [
+  [
+   4,
+   3
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   3,
+   3
+  ]
+ ],
+ "words": 10513
+}

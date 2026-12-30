@@ -1,0 +1,456 @@
+{
+ "chapter": {
+  "number": 2,
+  "slug": "processes-and-threads",
+  "title": "Processes and Threads",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_2.1": {
+  "number": "2.1",
+  "title": "The Process Concept and Its State Diagram",
+  "id": "os-the-process-concept",
+  "prereq": [
+   "os-system-calls-kernel-versus-user",
+   "os-a-linux-boots-the-live-tour",
+   "os-the-structures-census"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch3-4",
+   "cs-os-hlw3e-ch1-5-6"
+  ],
+  "concepts": [
+   "the program versus the process: the passive file and the active entity",
+   "the five-state census: new, ready, running, waiting, terminated",
+   "the six named transitions of the state diagram",
+   "the single-core law: one running process per core at any instant",
+   "the eight-field PCB census: the repository for restart",
+   "the Linux ground: task_struct, pid, systemd at the root",
+   "the queue preview: ready queue, device queues, the scheduler pair named"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>para>callout>para>para>para>callout>terms>heading>para>list>para>figure>para>para>table>algorithm>callout>callout>heading>para>example>para>para>para>heading>para>list>figure>para>para>example>para>para>callout>callout>terms>heading>para>para>para>callout>para>figure>terms>heading>para>para>example>para>table>callout>terms>heading>para>para>para>quiz>exercises",
+  "blockCounts": {
+   "para": 28,
+   "callout": 8,
+   "terms": 4,
+   "heading": 6,
+   "list": 2,
+   "figure": 3,
+   "table": 2,
+   "algorithm": 1,
+   "example": 3,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "4a16d64e91bc8453",
+   "40bcd52822dbba45",
+   "9c09ef3269223782"
+  ],
+  "quizKeys": [
+   4,
+   1,
+   0,
+   4,
+   2
+  ],
+  "exerciseAnswers": [
+   "Eight transitions fire in order: admitted, scheduler dispatch, interrupt, scheduler dispatch, I/O or event wait, I/O or event completion, scheduler dispatch, exit. Ready is entered 3 times, running 3 times, waiting once.",
+   "(a) 3 exits from running \u2014 interrupt, exit, I/O or event wait. (b) 3 entrances to ready \u2014 admitted, interrupt, I/O or event completion. (c) Terminated is the sink with no outgoing transition; new cannot be entered from another state.",
+   "In order: admitted, scheduler dispatch, I/O or event wait, I/O or event completion, scheduler dispatch, I/O or event wait, I/O or event completion, scheduler dispatch, exit \u2014 9 events. Waiting is entered 2 times, ready 3, running 3.",
+   "The eight fields hold: state = waiting; the pid; the resume-point program counter; the saved register image; the priority plus the device-queue pointer; base and limit with the page tables; the time accounting; the devices and open files. The register save wrote fields 3 and 4.",
+   "Ready queue: 4 PCBs. Device queue: 2 PCBs. In no queue: 1 \u2014 the running process. Degree of multiprogramming: 7.",
+   "(a) 3 hops: vim \u2192 bash \u2192 logind \u2192 systemd. (b) Each is represented by a task_struct. (c) Each directory in /proc is named by the process\u2019s pid."
+  ],
+  "termNames": [
+   "program",
+   "process",
+   "executable file",
+   "process control block (PCB)",
+   "context switch",
+   "register-save note",
+   "pid",
+   "task_struct",
+   "systemd",
+   "ready queue",
+   "device queue",
+   "job pool",
+   "degree of multiprogramming",
+   "long-term scheduler",
+   "short-term scheduler"
+  ],
+  "tableShapes": [
+   [
+    3,
+    6
+   ],
+   [
+    4,
+    3
+   ]
+  ]
+ },
+ "lesson_2.2": {
+  "number": "2.2",
+  "title": "Fork and Exec: Creation the Unix Way",
+  "id": "os-fork-exec-creation",
+  "prereq": [
+   "os-the-process-concept",
+   "os-system-calls-kernel-versus-user",
+   "os-a-linux-boots-the-live-tour"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch3-4",
+   "cs-os-hlw3e-ch1-5-6"
+  ],
+  "concepts": [
+   "the fork census: the address-space copy, both continue, 0/child-pid/-1",
+   "the exec census: the overlay that does not return",
+   "the inheritance census: privileges, scheduling attributes, open files",
+   "the wait/exit pairing and the zombie honesty",
+   "CreateProcess contrasted: load first, no inheritance",
+   "the fork-count arithmetic: 2^n processes, 2^n - 1 children, the wait-collapse to n+1",
+   "the process tree with systemd at the root"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>para>para>callout>para>para>terms>heading>para>para>table>para>figure>callout>para>callout>para>heading>para>para>callout>para>list>para>para>figure>para>heading>para>para>para>terms>para>para>callout>para>table>heading>para>algorithm>para>example>para>callout>para>heading>para>formula>derivation>para>figure>example>para>formula>figure>example>equation>para>callout>heading>para>para>para>callout>list>para>quiz>exercises",
+  "blockCounts": {
+   "para": 34,
+   "callout": 8,
+   "terms": 2,
+   "heading": 6,
+   "table": 2,
+   "figure": 4,
+   "list": 2,
+   "algorithm": 1,
+   "example": 3,
+   "formula": 2,
+   "derivation": 1,
+   "equation": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "a88fa484388dc34c",
+   "e047054fca0ae643",
+   "08d1e1c7fb9bd16c",
+   "1560fd8fd1f77adf"
+  ],
+  "quizKeys": [
+   0,
+   3,
+   4,
+   2,
+   0
+  ],
+  "exerciseAnswers": [
+   "The child holds 0; bash holds 9298; \u22121 would mean the fork failed and no child exists.",
+   "8 processes in all (2\u00b3); 7 of them children (2\u00b3 \u2212 1).",
+   "16 nodes (2\u2074 processes); 15 edges (2\u2074 \u2212 1 children). Favor counting edges: each edge is one fork actually executed.",
+   "5 processes in all (n + 1); at most 2 alive at any instant.",
+   "fork() returns 0 / the child\u2019s pid; wait() returns the terminated child\u2019s pid; exec() returns nothing on success \u2014 the caller\u2019s program is destroyed by the overlay.",
+   "8 processes created in all; 4 alive at the end.",
+   "CreateProcess() loads a specified program at creation (no address-space inheritance) and expects no fewer than ten parameters where fork() takes none; the parent waits via WaitForSingleObject() on the child\u2019s handle."
+  ],
+  "termNames": [
+   "parent process",
+   "child process",
+   "pid",
+   "process tree",
+   "fork()",
+   "exec()",
+   "wait()",
+   "exit()",
+   "zombie process",
+   "orphan process",
+   "cascading termination"
+  ],
+  "tableShapes": [
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ]
+ },
+ "lesson_2.3": {
+  "number": "2.3",
+  "title": "Threads: Sharing the Address Space",
+  "id": "os-threads-sharing",
+  "prereq": [
+   "os-fork-exec-creation",
+   "os-the-process-concept",
+   "os-the-structures-census"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch3-4",
+   "cs-os-hlw3e-ch1-5-6"
+  ],
+  "concepts": [
+   "the own/share census: owned stack, registers, PC; shared code, data, heap, files",
+   "the four benefits: responsiveness, resource sharing, economy, scalability",
+   "concurrency versus parallelism: the appearance and the actuality",
+   "the single-core interleaving honesty",
+   "the switch-cost honesty: no address-space change for a thread switch",
+   "the heavyweight/lightweight pair: process and thread"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>callout>para>para>heading>para>para>para>para>figure>para>table>example>callout>heading>para>list>para>para>para>callout>para>figure>example>para>heading>para>para>para>para>para>table>callout>para>para>para>callout>heading>para>formula>figure>derivation>para>para>para>callout>para>para>para>figure>example>para>para>para>heading>para>para>para>callout>figure>para>para>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 38,
+   "callout": 7,
+   "figure": 5,
+   "table": 2,
+   "example": 3,
+   "list": 1,
+   "formula": 1,
+   "derivation": 1,
+   "terms": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "323052319d2856c9",
+   "3e37e8c9e1973b36",
+   "101d24f1f81f1343",
+   "f7d31656877937ae",
+   "9f4e9ae36c970d18"
+  ],
+  "quizKeys": [
+   3,
+   4,
+   2,
+   0,
+   1
+  ],
+  "exerciseAnswers": [
+   "Own: (a), (c), (f). Share: (b), (d), (e), (g), (h).",
+   "(a) economy; (b) responsiveness; (c) scalability; (d) resource sharing.",
+   "(a) slices 2, 5 and 9; (b) exactly one thread at any instant, fetch is blocked waiting on the network; (c) the fetch thread blocked, so the core switched to the UI lane.",
+   "(a) save and restore of registers, PC, SP; (b) plus the address-space change \u2014 the page-table swap; (c) both threads share one address space, so the mapping never changes.",
+   "(a) 16 processes in all, 15 children; (b) n + 1, so 5; (c) one process, many threads \u2014 pricing economy and resource sharing.",
+   "(a) data parallelism; (b) task parallelism; (c) task parallelism in design, but only ever concurrent in execution."
+  ],
+  "termNames": [
+   "thread",
+   "own column",
+   "share column",
+   "responsiveness",
+   "resource sharing",
+   "economy",
+   "scalability",
+   "concurrency",
+   "parallelism",
+   "data parallelism",
+   "task parallelism",
+   "race condition"
+  ],
+  "tableShapes": [
+   [
+    2,
+    5
+   ],
+   [
+    3,
+    4
+   ]
+  ]
+ },
+ "lesson_2.4": {
+  "number": "2.4",
+  "title": "Thread Libraries, Implicit Threading and IPC",
+  "id": "os-thread-libraries-ipc",
+  "prereq": [
+   "os-threads-sharing",
+   "os-fork-exec-creation",
+   "os-system-calls-kernel-versus-user"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch3-4",
+   "cs-os-hlw3e-ch1-5-6"
+  ],
+  "concepts": [
+   "the library census: Pthreads IEEE 1003.1c, the Windows API, Java on the host library",
+   "the summation flagship: 15, 36, 55 and 5,050 across the libraries",
+   "the strategy census: asynchronous versus synchronous threading",
+   "the model census: many-to-one, one-to-one, many-to-many",
+   "the implicit census: thread pools, OpenMP, Grand Central Dispatch",
+   "the IPC census: shared memory, message passing, pipes half-duplex",
+   "the 4-slot ring walk 0-1-2-3-0"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>para>para>heading>para>terms>para>para>callout>para>para>para>callout>table>para>heading>para>equation>para>para>algorithm>para>para>callout>para>example>para>derivation>para>heading>para>figure>para>para>para>para>para>example>table>terms>callout>heading>para>callout>para>list>para>para>para>para>para>callout>para>heading>para>para>figure>para>para>formula>algorithm>example>para>table>para>para>para>para>para>para>callout>terms>heading>para>para>callout>quiz>exercises",
+  "blockCounts": {
+   "para": 45,
+   "heading": 6,
+   "terms": 3,
+   "callout": 8,
+   "table": 3,
+   "equation": 1,
+   "algorithm": 2,
+   "example": 3,
+   "derivation": 1,
+   "figure": 2,
+   "list": 1,
+   "formula": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "83026faa5ad91638",
+   "77d99f6ed7dba566"
+  ],
+  "quizKeys": [
+   1,
+   2,
+   0,
+   3,
+   4
+  ],
+  "exerciseAnswers": [
+   "15 \u00b7 36 \u00b7 55 \u00b7 5,050 \u2014 synchronous threading in each run.",
+   "",
+   "Partial sums 6 and 9; the parent joins both and combines them into 15.",
+   "in walks 0 \u2192 1 \u2192 2 \u2192 3 \u2192 0; the ring is full (three items) when in = 3, out = 0.",
+   "Both land in one-to-one; only a many-to-one host would stall the whole process on the read.",
+   "Two pipes \u2014 one per direction \u2014 with each side closing its unused end for end-of-file detection."
+  ],
+  "termNames": [
+   "thread library",
+   "user-level library",
+   "kernel-level library",
+   "user thread",
+   "kernel thread",
+   "two-level model",
+   "cooperating process",
+   "mailbox (port)",
+   "rendezvous",
+   "ordinary pipe"
+  ],
+  "tableShapes": [
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    3,
+    3
+   ]
+  ]
+ },
+ "lesson_2.R": {
+  "number": "2.R",
+  "title": "Unit 2 Completion Review",
+  "id": "os-unit-2-completion-review",
+  "prereq": [
+   "os-the-process-concept",
+   "os-fork-exec-creation",
+   "os-threads-sharing",
+   "os-thread-libraries-ipc"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch3-4",
+   "cs-os-hlw3e-ch1-5-6"
+  ],
+  "concepts": [
+   "the unit census: four seats, four engine-verified flagships",
+   "the concept map: the syscall doorway to fork to the tree to the thread to the libraries to the guarded buffer",
+   "the three bloodlines: abstraction, economics, danger",
+   "the honest trades recap: fork versus thread, one-to-one versus many-to-many, speed versus walls",
+   "the self-test ladder: L1 recall, L2 combine, L3 synthesize",
+   "the spaced-repetition week plan",
+   "the doorstep: ch.3 scheduling and ch.4 synchronization"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "para>para>callout>heading>para>para>list>para>derivation>formula>formula>para>para>para>equation>table>para>example>callout>terms>heading>para>figure>para>para>para>figure>para>heading>para>list>para>para>para>para>example>heading>para>para>para>para>formula>para>callout>para>figure>para>heading>para>list>para>algorithm>table>callout>para>heading>para>callout>list>list>table>para>para>para>para>callout>para>quiz>exercises",
+  "blockCounts": {
+   "para": 35,
+   "callout": 6,
+   "heading": 6,
+   "list": 5,
+   "derivation": 1,
+   "formula": 3,
+   "equation": 1,
+   "table": 3,
+   "example": 2,
+   "terms": 1,
+   "figure": 3,
+   "algorithm": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "ec1a8d6472b32198",
+   "11df891393d860df",
+   "3025d278d9441195"
+  ],
+  "quizKeys": [
+   4,
+   2,
+   1,
+   0,
+   2
+  ],
+  "exerciseAnswers": [
+   "5 states \u00b7 6 transitions \u00b7 one running process per core at any instant.",
+   "0 \u00b7 child pid \u00b7 \u22121; the child overlays its address space with /bin/ls; exec() returns only on error.",
+   "owns: stack, registers, program counter, stack pointer; shares: code, data, heap, open files, signals; benefits: responsiveness, resource sharing, economy, scalability.",
+   "Pthreads (IEEE 1003.1c, a specification), the Windows API (kernel-level), the Java API (on the host\u2019s library).",
+   "n + 1 = 4 processes (the parent plus 3 children); plain forks would give 2\u00b3 = 8.",
+   "2\u2074 = 16 in all, 15 children; with the waits, n + 1 = 5.",
+   "child: admitted, dispatch, I/O wait, completion, dispatch, exit \u00b7 parent: event wait, completion, dispatch \u2014 the parent resumes from the wait call.",
+   "0, 1, 2, 3, 0; the counter runs 0\u20264, so 0 is empty and 4 is full.",
+   "single core = concurrency (interleaving); two cores = parallelism (simultaneity); a thread switch skips the address-space change.",
+   "four threads (UI, rendering, network, disk), each owning stack, registers, program counter, stack pointer, all sharing code, data, heap, open files, signals; single core = interleaving.",
+   "(a) 8; (b) 7 run the parent\u2019s code, 1 runs /bin/ls; (c) n + 1 = 4.",
+   "(i) message passing \u2014 walls over copies; (ii) shared memory \u2014 speed over the unsynchronised danger; pipes are half-duplex, two for both ways.",
+   "program counter + CPU registers + memory-management information make the restart exact; the other five re-queue, record or identify; the PCB is the repository for all the data needed to start, or restart, a process.",
+   "keepers on days 1\u20132, forgettables on days 3\u20135, the re-run on day 6, the doorstep on day 7 \u2014 pass mark: every census complete, 10 of 10 by day 6."
+  ],
+  "termNames": [
+   "process",
+   "process control block (PCB)",
+   "state census",
+   "fork()",
+   "exec()",
+   "wait()",
+   "thread",
+   "own/share census",
+   "concurrency vs parallelism",
+   "Pthreads",
+   "thread pool",
+   "bounded buffer",
+   "pipe"
+  ],
+  "tableShapes": [
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    10
+   ],
+   [
+    4,
+    7
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "2.1": 8702,
+  "2.2": 9111,
+  "2.3": 9939,
+  "2.4": 10513,
+  "2.R": 10942
+ }
+}

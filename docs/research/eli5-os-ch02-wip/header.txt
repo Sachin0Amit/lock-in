@@ -1,0 +1,150 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Operating Systems - chapter 2 "Processes and Threads"
+ * (whole-chapter 5-of-5: CS RUN 34, 2026-12-08 — opened at lesson 1 and
+ * closed in one run by the swarm: fifteen part files, all green on first
+ * launch). The pins engine ALL GREEN first (scripts/pins_os2.py ->
+ * pins-os2.txt): the five-state census with the six named transitions
+ * and the single-core law, the eight-field PCB census (task_struct, pid,
+ * systemd), the fork census (the 0/child-pid/-1 return split, the /bin/ls
+ * fold, the 2^n arithmetic with the wait-collapse to n+1), the own/share
+ * census with the four benefits and the concurrency-versus-parallelism
+ * honesty, the three libraries (Pthreads IEEE 1003.1c, Windows, Java on
+ * the host) with the summation flagship (15/36/55/5,050), the three
+ * models, the implicit census (thread pools, OpenMP, GCD) and the IPC
+ * census (the 4-slot ring walk 0->1->2->3->0, message passing, pipes
+ * half-duplex). Chapter 2 COMPLETE: 2.1, 2.2, 2.3, 2.4, 2.R = 10 lessons
+ * in the book. Chapter 3 "CPU Scheduling" is next per the CS pointer.
+ *
+ * PROVENANCE: ground = cs-os-osc10e-ch3-4 (Silberschatz OSC 10e, the
+ * banked ch.3-4 extracts osc-ch3-ref.txt + osc-ch4-ref.txt — the state
+ * diagram, the PCB census, the fork/exec/wait discipline, the IPC
+ * census, the thread anatomy and models) and cs-os-hlw3e-ch1-5-6 (How
+ * Linux Works 3e, the banked userspace view). STUDY-NEVER-REPRODUCE
+ * absolute: every roster, figure, quiz item and exercise below is OUR
+ * OWN, engine-pinned in scripts/pins_os2.py and closed per-lesson by the
+ * Z census (verify-cs-os-ch02.ts).
+ */
+// ==================== seat 21 — part-os21-a.ts ====================
+
+function os21StateDiagramSvg(): string {
+  const F = 'font-family="ui-sans-serif, system-ui, sans-serif"'
+  const halo = 'stroke="#ffffff" stroke-width="3" paint-order="stroke"'
+  return `<svg viewBox="0 0 800 404" role="img" aria-label="The five-state process diagram: new, ready, running, waiting and terminated as circles, with running highlighted by an accent ring, and six labelled transition arrows — admitted, scheduler dispatch, interrupt, exit, I/O or event wait, and I/O or event completion — plus a note panel stating the single-core law." xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="os21arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <text x="400" y="26" text-anchor="middle" font-size="13" fill="#059669" font-weight="600" ${F}>THE FIVE-STATE PROCESS DIAGRAM</text>
+
+  <circle cx="110" cy="150" r="52" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="110" y="155" text-anchor="middle" font-size="14" fill="#1e293b" font-weight="600" ${halo} ${F}>new</text>
+
+  <circle cx="330" cy="150" r="52" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="330" y="155" text-anchor="middle" font-size="14" fill="#1e293b" font-weight="600" ${halo} ${F}>ready</text>
+
+  <circle cx="450" cy="330" r="52" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="450" y="335" text-anchor="middle" font-size="14" fill="#1e293b" font-weight="600" ${halo} ${F}>waiting</text>
+
+  <circle cx="700" cy="320" r="52" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="700" y="325" text-anchor="middle" font-size="13" fill="#1e293b" font-weight="600" ${halo} ${F}>terminated</text>
+
+  <circle cx="570" cy="150" r="59" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <circle cx="570" cy="150" r="52" fill="#e2e8f0" stroke="#7c3aed" stroke-width="2"/>
+  <text x="570" y="155" text-anchor="middle" font-size="14" fill="#7c3aed" font-weight="600" ${halo} ${F}>running</text>
+
+  <line x1="162" y1="150" x2="276" y2="150" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#os21arrow)"/>
+  <line x1="382" y1="150" x2="506" y2="150" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#os21arrow)"/>
+  <path d="M 525.5 105.5 Q 450 42 367.5 112.5" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#os21arrow)"/>
+  <line x1="607.1" y1="198.5" x2="664" y2="276" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#os21arrow)"/>
+  <line x1="536.2" y1="200.8" x2="477" y2="284" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#os21arrow)"/>
+  <line x1="420.6" y1="285.9" x2="361" y2="195.5" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#os21arrow)"/>
+
+  <text x="217" y="136" text-anchor="middle" font-size="12" fill="#d97706" ${halo} ${F}>admitted</text>
+  <text x="447" y="126" text-anchor="middle" font-size="12" fill="#d97706" ${halo} ${F}>scheduler dispatch</text>
+  <text x="450" y="66" text-anchor="middle" font-size="12" fill="#d97706" ${halo} ${F}>interrupt</text>
+  <text x="672" y="224" text-anchor="middle" font-size="12" fill="#d97706" ${halo} ${F}>exit</text>
+  <text x="580" y="244" text-anchor="middle" font-size="12" fill="#d97706" ${halo} ${F}>I/O or event</text>
+  <text x="580" y="260" text-anchor="middle" font-size="12" fill="#d97706" ${halo} ${F}>wait</text>
+  <text x="295" y="240" text-anchor="middle" font-size="12" fill="#d97706" ${halo} ${F}>I/O or event</text>
+  <text x="295" y="256" text-anchor="middle" font-size="12" fill="#d97706" ${halo} ${F}>completion</text>
+
+  <rect x="36" y="278" width="292" height="106" rx="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="52" y="300" font-size="12" fill="#1e293b" ${F}><tspan fill="#7c3aed" font-weight="600">The single-core law:</tspan> at any instant,</text>
+  <text x="52" y="318" font-size="12" fill="#1e293b" ${F}>only ONE process is running on a</text>
+  <text x="52" y="336" font-size="12" fill="#1e293b" ${F}>processor core; many processes may</text>
+  <text x="52" y="354" font-size="12" fill="#1e293b" ${F}>be ready and waiting.</text>
+</svg>`
+}
+
+function os21PcbPanelSvg(): string {
+  const F = 'font-family="ui-sans-serif, system-ui, sans-serif"'
+  const fields: [string, string][] = [
+    ['process state', 'one of: new, ready, running, waiting, terminated'],
+    ['process number (pid)', 'the unique integer that names this process'],
+    ['program counter', 'the address of the next instruction to execute'],
+    ['CPU registers', 'accumulators, index registers, stack pointers'],
+    ['CPU-scheduling information', 'priority, scheduling-queue pointers'],
+    ['memory-management information', 'base and limit registers, page tables'],
+    ['accounting information', 'CPU time and real time used, time limits'],
+    ['I/O status information', 'devices allocated, list of open files'],
+  ]
+  const rows = fields
+    .map(([name, gloss], i) => {
+      const y = 106 + i * 51
+      const mid = y + 22.5
+      const bar = i === 2 || i === 3 ? `<rect x="48" y="${y}" width="6" height="45" fill="#7c3aed"/>` : ''
+      return `${bar}<rect x="48" y="${y}" width="432" height="45" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.1"/>
+    <circle cx="70" cy="${mid}" r="11" fill="#2563eb"/>
+    <text x="70" y="${mid + 4}" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="600" ${F}>${i + 1}</text>
+    <text x="90" y="${mid - 3}" font-size="13" fill="#1e293b" font-weight="600" ${F}>${name}</text>
+    <text x="90" y="${mid + 14}" font-size="12" fill="#64748b" ${F}>${gloss}</text>`
+    })
+    .join('\n')
+  const saveNote = [
+    'when an interrupt fires, the',
+    'program counter and the CPU',
+    'registers (fields 3 and 4) are',
+    'saved into this PCB; when the',
+    'process is rescheduled, the',
+    'same values are restored.',
+    'that save/restore is what a',
+    'context switch reads.',
+  ]
+    .map((line, i) => `<text x="526" y="${98 + i * 16.5}" font-size="12" fill="#1e293b" ${F}>${line}</text>`)
+    .join('\n')
+  const costNote = [
+    'a context switch is pure',
+    'overhead: no useful work runs',
+    'while the core swaps processes.',
+    'a typical switch takes several',
+    'microseconds; the speed varies',
+    'with memory speed, the register',
+    'count, and special load/store-',
+    'all-register instructions.',
+  ]
+    .map((line, i) => `<text x="526" y="${308 + i * 16}" font-size="12" fill="#1e293b" ${F}>${line}</text>`)
+    .join('\n')
+  return `<svg viewBox="0 0 760 562" role="img" aria-label="The process control block as a stacked card of eight fields — process state, process number, program counter, CPU registers, CPU-scheduling information, memory-management information, accounting information, I/O status information — with an accent bar marking the program counter and CPU registers, and two side panels carrying the register-save note and the switch-cost honesty." xmlns="http://www.w3.org/2000/svg">
+  <text x="380" y="26" text-anchor="middle" font-size="13" fill="#059669" font-weight="600" ${F}>THE PROCESS CONTROL BLOCK — EIGHT FIELDS</text>
+  <rect x="36" y="48" width="456" height="502" rx="12" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="264" y="74" text-anchor="middle" font-size="14" fill="#1e293b" font-weight="600" ${F}>process control block (PCB)</text>
+  <line x1="52" y1="90" x2="476" y2="90" stroke="#94a3b8" stroke-width="1.2"/>
+  ${rows}
+  <text x="264" y="524" text-anchor="middle" font-size="12" font-style="italic" fill="#059669" ${F}>“the repository for all the data needed</text>
+  <text x="264" y="540" text-anchor="middle" font-size="12" font-style="italic" fill="#059669" ${F}>to start, or restart, a process”</text>
+
+  <rect x="512" y="48" width="228" height="196" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="626" y="74" text-anchor="middle" font-size="12.5" fill="#7c3aed" font-weight="600" ${F}>the register-save note</text>
+  ${saveNote}
+
+  <rect x="512" y="264" width="228" height="176" rx="10" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4"/>
+  <text x="626" y="288" text-anchor="middle" font-size="12.5" fill="#d97706" font-weight="600" ${F}>the switch-cost honesty</text>
+  ${costNote}
+
+  <path d="M 492 253 L 502 253 L 502 146 L 512 146" fill="none" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4 3"/>
+</svg>`
+}
+

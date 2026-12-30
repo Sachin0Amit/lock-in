@@ -1,0 +1,101 @@
+lesson_2.R
+{
+ "number": "2.R",
+ "title": "Unit 2 Completion Review",
+ "id": "os-unit-2-completion-review",
+ "prereq": [
+  "os-the-process-concept",
+  "os-fork-exec-creation",
+  "os-threads-sharing",
+  "os-thread-libraries-ipc"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch3-4",
+  "cs-os-hlw3e-ch1-5-6"
+ ],
+ "concepts": [
+  "the unit census: four seats, four engine-verified flagships",
+  "the concept map: the syscall doorway to fork to the tree to the thread to the libraries to the guarded buffer",
+  "the three bloodlines: abstraction, economics, danger",
+  "the honest trades recap: fork versus thread, one-to-one versus many-to-many, speed versus walls",
+  "the self-test ladder: L1 recall, L2 combine, L3 synthesize",
+  "the spaced-repetition week plan",
+  "the doorstep: ch.3 scheduling and ch.4 synchronization"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "para>para>callout>heading>para>para>list>para>derivation>formula>formula>para>para>para>equation>table>para>example>callout>terms>heading>para>figure>para>para>para>figure>para>heading>para>list>para>para>para>para>example>heading>para>para>para>para>formula>para>callout>para>figure>para>heading>para>list>para>algorithm>table>callout>para>heading>para>callout>list>list>table>para>para>para>para>callout>para>quiz>exercises",
+ "blockCounts": {
+  "para": 35,
+  "callout": 6,
+  "heading": 6,
+  "list": 5,
+  "derivation": 1,
+  "formula": 3,
+  "equation": 1,
+  "table": 3,
+  "example": 2,
+  "terms": 1,
+  "figure": 3,
+  "algorithm": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "ec1a8d6472b32198",
+  "11df891393d860df",
+  "3025d278d9441195"
+ ],
+ "quizKeys": [
+  4,
+  2,
+  1,
+  0,
+  2
+ ],
+ "exerciseAnswers": [
+  "5 states \u00b7 6 transitions \u00b7 one running process per core at any instant.",
+  "0 \u00b7 child pid \u00b7 \u22121; the child overlays its address space with /bin/ls; exec() returns only on error.",
+  "owns: stack, registers, program counter, stack pointer; shares: code, data, heap, open files, signals; benefits: responsiveness, resource sharing, economy, scalability.",
+  "Pthreads (IEEE 1003.1c, a specification), the Windows API (kernel-level), the Java API (on the host\u2019s library).",
+  "n + 1 = 4 processes (the parent plus 3 children); plain forks would give 2\u00b3 = 8.",
+  "2\u2074 = 16 in all, 15 children; with the waits, n + 1 = 5.",
+  "child: admitted, dispatch, I/O wait, completion, dispatch, exit \u00b7 parent: event wait, completion, dispatch \u2014 the parent resumes from the wait call.",
+  "0, 1, 2, 3, 0; the counter runs 0\u20264, so 0 is empty and 4 is full.",
+  "single core = concurrency (interleaving); two cores = parallelism (simultaneity); a thread switch skips the address-space change.",
+  "four threads (UI, rendering, network, disk), each owning stack, registers, program counter, stack pointer, all sharing code, data, heap, open files, signals; single core = interleaving.",
+  "(a) 8; (b) 7 run the parent\u2019s code, 1 runs /bin/ls; (c) n + 1 = 4.",
+  "(i) message passing \u2014 walls over copies; (ii) shared memory \u2014 speed over the unsynchronised danger; pipes are half-duplex, two for both ways.",
+  "program counter + CPU registers + memory-management information make the restart exact; the other five re-queue, record or identify; the PCB is the repository for all the data needed to start, or restart, a process.",
+  "keepers on days 1\u20132, forgettables on days 3\u20135, the re-run on day 6, the doorstep on day 7 \u2014 pass mark: every census complete, 10 of 10 by day 6."
+ ],
+ "termNames": [
+  "process",
+  "process control block (PCB)",
+  "state census",
+  "fork()",
+  "exec()",
+  "wait()",
+  "thread",
+  "own/share census",
+  "concurrency vs parallelism",
+  "Pthreads",
+  "thread pool",
+  "bounded buffer",
+  "pipe"
+ ],
+ "tableShapes": [
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   10
+  ],
+  [
+   4,
+   7
+  ]
+ ],
+ "words": 10942
+}

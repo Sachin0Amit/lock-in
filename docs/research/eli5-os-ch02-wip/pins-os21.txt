@@ -1,0 +1,87 @@
+lesson_2.1
+{
+ "number": "2.1",
+ "title": "The Process Concept and Its State Diagram",
+ "id": "os-the-process-concept",
+ "prereq": [
+  "os-system-calls-kernel-versus-user",
+  "os-a-linux-boots-the-live-tour",
+  "os-the-structures-census"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch3-4",
+  "cs-os-hlw3e-ch1-5-6"
+ ],
+ "concepts": [
+  "the program versus the process: the passive file and the active entity",
+  "the five-state census: new, ready, running, waiting, terminated",
+  "the six named transitions of the state diagram",
+  "the single-core law: one running process per core at any instant",
+  "the eight-field PCB census: the repository for restart",
+  "the Linux ground: task_struct, pid, systemd at the root",
+  "the queue preview: ready queue, device queues, the scheduler pair named"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>callout>para>para>para>callout>terms>heading>para>list>para>figure>para>para>table>algorithm>callout>callout>heading>para>example>para>para>para>heading>para>list>figure>para>para>example>para>para>callout>callout>terms>heading>para>para>para>callout>para>figure>terms>heading>para>para>example>para>table>callout>terms>heading>para>para>para>quiz>exercises",
+ "blockCounts": {
+  "para": 28,
+  "callout": 8,
+  "terms": 4,
+  "heading": 6,
+  "list": 2,
+  "figure": 3,
+  "table": 2,
+  "algorithm": 1,
+  "example": 3,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "4a16d64e91bc8453",
+  "40bcd52822dbba45",
+  "9c09ef3269223782"
+ ],
+ "quizKeys": [
+  4,
+  1,
+  0,
+  4,
+  2
+ ],
+ "exerciseAnswers": [
+  "Eight transitions fire in order: admitted, scheduler dispatch, interrupt, scheduler dispatch, I/O or event wait, I/O or event completion, scheduler dispatch, exit. Ready is entered 3 times, running 3 times, waiting once.",
+  "(a) 3 exits from running \u2014 interrupt, exit, I/O or event wait. (b) 3 entrances to ready \u2014 admitted, interrupt, I/O or event completion. (c) Terminated is the sink with no outgoing transition; new cannot be entered from another state.",
+  "In order: admitted, scheduler dispatch, I/O or event wait, I/O or event completion, scheduler dispatch, I/O or event wait, I/O or event completion, scheduler dispatch, exit \u2014 9 events. Waiting is entered 2 times, ready 3, running 3.",
+  "The eight fields hold: state = waiting; the pid; the resume-point program counter; the saved register image; the priority plus the device-queue pointer; base and limit with the page tables; the time accounting; the devices and open files. The register save wrote fields 3 and 4.",
+  "Ready queue: 4 PCBs. Device queue: 2 PCBs. In no queue: 1 \u2014 the running process. Degree of multiprogramming: 7.",
+  "(a) 3 hops: vim \u2192 bash \u2192 logind \u2192 systemd. (b) Each is represented by a task_struct. (c) Each directory in /proc is named by the process\u2019s pid."
+ ],
+ "termNames": [
+  "program",
+  "process",
+  "executable file",
+  "process control block (PCB)",
+  "context switch",
+  "register-save note",
+  "pid",
+  "task_struct",
+  "systemd",
+  "ready queue",
+  "device queue",
+  "job pool",
+  "degree of multiprogramming",
+  "long-term scheduler",
+  "short-term scheduler"
+ ],
+ "tableShapes": [
+  [
+   3,
+   6
+  ],
+  [
+   4,
+   3
+  ]
+ ],
+ "words": 8702
+}
