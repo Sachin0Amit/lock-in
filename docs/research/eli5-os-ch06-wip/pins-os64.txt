@@ -1,0 +1,91 @@
+lesson_6.4
+{
+ "number": "6.4",
+ "title": "Thrashing and Working Sets",
+ "id": "os-thrashing-working-sets",
+ "prereq": [
+  "os-virtual-memory-replacement-census",
+  "os-paging-translation-walked"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch9-10",
+  "cs-os-hlw3e-ch1-5-6"
+ ],
+ "concepts": [
+  "the frame-allocation ladder: equal, proportional, working-set demand",
+  "thrashing defined: more time paging than executing",
+  "the deadly feedback: low CPU usage admits more processes, which makes it worse",
+  "the working-set window: the delta-10 walk, the peak of 5 pages",
+  "the admission arithmetic: the union of working sets is the demand",
+  "the PFF alternative: the two-threshold control loop"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>para>para>para>callout>heading>para>para>para>figure>example>table>callout>para>para>para>terms>heading>para>para>list>figure>para>callout>derivation>example>para>heading>para>para>callout>figure>example>table>para>para>equation>algorithm>para>formula>callout>callout>terms>heading>para>para>para>table>example>para>heading>para>para>callout>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 26,
+  "callout": 7,
+  "figure": 3,
+  "example": 4,
+  "table": 3,
+  "terms": 3,
+  "list": 1,
+  "derivation": 1,
+  "equation": 1,
+  "algorithm": 1,
+  "formula": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "d47cefbb0ead2e98",
+  "f27b71a6303d4313",
+  "839244b59250d674"
+ ],
+ "quizKeys": [
+  0,
+  2,
+  3,
+  4,
+  1
+ ],
+ "exerciseAnswers": [
+  "thrashing = more time paging than executing; the chain: degree too high \u2192 frames too thin \u2192 every process below its working set \u2192 every reference faults \u2192 ready queue empties \u2192 utilization collapses \u2192 the scheduler admits more \u2192 worse.",
+  "equal: by head-count, ignores need \u00b7 proportional: by declared size, ignores locality \u00b7 the working set: by measured demand ($WSS_i$, window $\\Delta$) \u2014 the honest ladder.",
+  "(a) {1, 2, 3, 4, 5} \u2014 5 pages; (b) four pages first at t = 7, five pages first at t = 13; (c) the peak working set is 5.",
+  "above the upper bound \u2192 give frames; inside the band \u2192 hold; below the lower bound \u2192 take away \u2014 negative feedback steering the rate into the band, against the thrashing loop\u2019s positive feedback.",
+  "(a) D = 14 = supply \u2014 the exact fit; (b) admission pushes D to 19 > 14 \u2014 do not admit into a shortage: suspend or defer rather than starve; (c) suspending a WSS-5 process restores 4 + 5 + 5 = 14 \u2014 suspending B leaves 15, still short.",
+  "EAT \u2192 1,000,000 ns = 1 ms per reference \u2248 10,000 ordinary accesses \u2014 the arithmetic face of \u201cmore time paging than executing.\u201d"
+ ],
+ "termNames": [
+  "degree of multiprogramming",
+  "equal allocation",
+  "proportional allocation",
+  "minimum frame count",
+  "local replacement",
+  "global replacement",
+  "thrashing",
+  "working-set window (\u0394)",
+  "working set",
+  "working-set size (WSS)",
+  "demand (D)",
+  "page-fault frequency (PFF)",
+  "negative feedback",
+  "prepaging"
+ ],
+ "tableShapes": [
+  [
+   4,
+   3
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   3,
+   3
+  ]
+ ],
+ "words": 8709
+}

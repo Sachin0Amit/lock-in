@@ -1,0 +1,92 @@
+lesson_6.3
+{
+ "number": "6.3",
+ "title": "Virtual Memory and the Replacement Census",
+ "id": "os-virtual-memory-replacement-census",
+ "prereq": [
+  "os-paging-translation-walked",
+  "os-fork-exec-creation"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch9-10",
+  "cs-os-hlw3e-ch1-5-6"
+ ],
+ "concepts": [
+  "demand paging: the resident set does not have to be the whole address space",
+  "the page-fault walk: trap, check, find, read, update, restart",
+  "the effective-access-time honesty: even a tiny fault rate destroys the average",
+  "copy-on-write: fork shares read-only, the first write copies one page",
+  "the replacement census: FIFO 12, LRU 15, clock 15 on our own string",
+  "the Belady anomaly: FIFO 9 faults on 3 frames but 10 on 4, never LRU",
+  "OPT the yardstick, not a policy"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>para>para>callout>terms>heading>para>para>list>figure>example>para>callout>para>para>para>equation>para>derivation>formula>callout>terms>heading>para>para>figure>para>para>callout>terms>heading>para>para>algorithm>para>figure>example>para>para>para>para>para>para>para>table>callout>terms>heading>para>para>example>para>callout>callout>callout>table>terms>heading>para>para>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 30,
+  "callout": 9,
+  "terms": 5,
+  "list": 1,
+  "figure": 3,
+  "example": 3,
+  "equation": 1,
+  "derivation": 1,
+  "formula": 1,
+  "algorithm": 1,
+  "table": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "703fd5c603932218",
+  "b40bb406b5aaa051",
+  "38342af536fb5cf9"
+ ],
+ "quizKeys": [
+  0,
+  3,
+  2,
+  4,
+  1
+ ],
+ "exerciseAnswers": [
+  "invalid reference \u2192 trap \u2192 kernel check \u2192 frame find \u2192 disk read \u2192 PTE update \u2192 restart; the second run succeeds because the PTE now resolves.",
+  "EAT \u2248 1,100 ns at p = 1/1,000 (eleven times the unpaged cost); the 10% budget demands p below roughly one fault per 100,000 references.",
+  "12 faults; the hits are references 11 (page 1), 13 (page 3), 15 (page 4), and 16 (page 2).",
+  "12 faults on 4 frames (against 15 on 3) \u2014 more frames never hurt LRU.",
+  "9 faults on 3 frames; 10 on 4 \u2014 the four-frame run loses at reference 8, where page 2, evicted at reference 7, is needed again.",
+  "LRU (and OPT) satisfy the inclusion property, so more frames never hurt; FIFO violates it after reference 7 of the Belady string \u2014 page 2 is held with 3 frames but not with 4 \u2014 which is why the 9-to-10 loss was possible."
+ ],
+ "termNames": [
+  "virtual memory",
+  "resident set",
+  "backing store",
+  "locality of reference",
+  "demand paging",
+  "page fault",
+  "pure demand paging",
+  "effective access time (EAT)",
+  "free-frame list",
+  "copy-on-write (COW)",
+  "protection fault",
+  "shared pages",
+  "reference string",
+  "victim",
+  "second-chance (clock) algorithm",
+  "stack algorithm",
+  "Belady\u2019s anomaly",
+  "inclusion property"
+ ],
+ "tableShapes": [
+  [
+   4,
+   4
+  ],
+  [
+   3,
+   2
+  ]
+ ],
+ "words": 8451
+}

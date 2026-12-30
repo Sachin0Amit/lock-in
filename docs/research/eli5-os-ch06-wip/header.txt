@@ -1,0 +1,155 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Operating Systems - chapter 6 "Memory Management"
+ * (whole-chapter 5-of-5: CS RUN 38, 2026-12-09 — opened at lesson 1 and
+ * closed in one run by the swarm: fifteen part files; the pins engine
+ * ALL GREEN 32/32 before any prose — OUR OWN translation walks (logical
+ * 5,243 splits as page 5 offset 123, maps to frame 2, physical 2,171;
+ * logical 9,828 to page 9 offset 900, frame 4, physical 4,996; the
+ * offset NEVER changes), the TLB arithmetic (hit 120 ns, miss 220 ns,
+ * EAT 130 ns at 90%, 121 ns at 99%), the page-table census (1,048,576
+ * entries at 4 B/PTE = 4 MB, the two-level split), the fit policies
+ * separated on the 55-KB request (first-fit 180, best-fit 270,
+ * worst-fit 180), the external-fragmentation witness (190 KB free, a
+ * 100-KB request refused by all three policies), the replacement
+ * census on our own string (FIFO 12 / LRU 15 / clock 15 on 3 frames;
+ * LRU 12 on 4), the Belady anomaly on our own spaced symbols
+ * (2,4,6,8,2,4,7,2,4,6,8,7 — FIFO 9 faults on 3 frames but 10 on 4),
+ * the copy-on-write census, and the working-set peak-5 walk on the
+ * delta-10 trace with the thrashing feedback and the admission
+ * arithmetic).
+ *
+ * PROVENANCE: ground = cs-os-osc10e-ch9-10 (Silberschatz OSC 10e ch.9
+ * 'Main Memory' + ch.10 'Virtual Memory', the banked extract
+ * osc-ch9-10-ref.txt — pp.455-570: the two-addresses census, the MMU,
+ * contiguous allocation with the fit policies and fragmentation, the
+ * paging walk, the TLB, segmentation, demand paging, copy-on-write,
+ * the replacement census with Belady's anomaly, frame allocation,
+ * thrashing and the working-set model) and cs-os-hlw3e-ch1-5-6 (the
+ * banked How Linux Works extracts — the userspace view of addresses).
+ * STUDY-NEVER-REPRODUCE absolute: every page table, reference string,
+ * trace, figure, quiz item and exercise below is OUR OWN,
+ * engine-pinned in scripts/pins_os6.py and closed per-lesson by the Z
+ * census (verify-cs-os-ch06.ts).
+ */
+// ==================== seat 61 — part-os61-a.ts ====================
+
+// Figure 1 — THE RELOCATION PANEL (pins-os6.txt §A: the relocation walk, OUR OWN —
+// base 4,096, limit 1,024: logical 730 maps to 4,826; logical 500 maps to 4,596;
+// logical 1,024 and 1,500 fail the strict guard and trap).
+function os61RelocationPanelSvg(): string {
+  const font = `font-family="ui-sans-serif, system-ui, sans-serif"`
+  const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"`
+  const mapped = (y: number, logical: string, guard: string, physical: string): string =>
+    `<rect x="40" y="${y - 17}" width="130" height="34" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>` +
+    `<text x="105" y="${y + 5}" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="700">${logical}</text>` +
+    `<text x="250" y="${y + 4}" text-anchor="middle" fill="#64748b" font-size="12.5">${guard}</text>` +
+    `<text x="385" y="${y + 4}" text-anchor="middle" fill="#1e293b" font-size="12.5">+ 4,096</text>` +
+    `<rect x="460" y="${y - 17}" width="160" height="34" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>` +
+    `<text x="540" y="${y + 5}" text-anchor="middle" fill="#7c3aed" font-size="14" font-weight="700">${physical}</text>`
+  const trapped = (y: number, logical: string, guard: string): string =>
+    `<rect x="40" y="${y - 17}" width="130" height="34" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>` +
+    `<text x="105" y="${y + 5}" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="700">${logical}</text>` +
+    `<text x="250" y="${y + 4}" text-anchor="middle" fill="#dc2626" font-size="12.5" font-weight="700">${guard}</text>` +
+    `<text x="385" y="${y + 4}" text-anchor="middle" fill="#64748b" font-size="12.5">(never reached)</text>` +
+    `<rect x="460" y="${y - 17}" width="160" height="34" rx="6" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.5"/>` +
+    `<text x="540" y="${y + 5}" text-anchor="middle" fill="#dc2626" font-size="12.5" font-weight="700">TRAP — fatal error</text>`
+  const xOf = (addr: number): number => 40 + ((addr - 4096) / 1024) * 580
+  return `<svg viewBox="0 0 660 408" role="img" aria-label="The relocation panel: with base register 4,096 and limit register 1,024, the MMU maps logical 730 to physical 4,826 and logical 500 to 4,596, while logical 1,024 and logical 1,500 fail the strict guard and trap as fatal addressing errors; the process legal window runs from 4,096 to 5,119." ${font}>
+<text x="330" y="24" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the simplest MMU — the base adds, the limit guards</text>
+<text x="330" y="44" text-anchor="middle" fill="#64748b" font-size="12">relocation (base) register = 4,096 · limit register = 1,024</text>
+<text x="105" y="70" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">logical</text>
+<text x="250" y="70" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">the guard</text>
+<text x="385" y="70" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">the adder</text>
+<text x="540" y="70" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">physical</text>
+${mapped(104, '730', '730 &lt; 1,024 — pass', '4,826')}
+${mapped(168, '500', '500 &lt; 1,024 — pass', '4,596')}
+${trapped(232, '1,024', '1,024 &lt; 1,024 — NO')}
+${trapped(296, '1,500', '1,500 &lt; 1,024 — NO')}
+<rect x="40" y="336" width="580" height="30" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="${xOf(4596).toFixed(1)}" y1="336" x2="${xOf(4596).toFixed(1)}" y2="366" stroke="#d97706" stroke-width="1.5"/>
+<line x1="${xOf(4826).toFixed(1)}" y1="336" x2="${xOf(4826).toFixed(1)}" y2="366" stroke="#d97706" stroke-width="1.5"/>
+<text x="50" y="357" fill="#334155" font-size="10.5" ${halo}>4,096 — the base</text>
+<text x="610" y="357" text-anchor="end" fill="#334155" font-size="10.5" ${halo}>5,119 — last legal</text>
+<text x="${xOf(4596).toFixed(1)}" y="357" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="700" ${halo}>4,596</text>
+<text x="${xOf(4826).toFixed(1)}" y="357" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="700" ${halo}>4,826</text>
+<text x="330" y="390" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="700">the legal range is logical 0 through 1,023 — both landings fall inside; the refusals never reach memory</text>
+</svg>`
+}
+
+// Figure 2 — THE HOLE LEDGER (pins-os6.txt §A: the fit census — holes at offsets
+// 100 (50 KB), 180 (80 KB), 270 (60 KB); the 55-KB request separates the policies:
+// first fit takes 180, best fit takes 270 with 5 KB left, worst fit takes 180).
+function os61HoleLedgerSvg(): string {
+  const font = `font-family="ui-sans-serif, system-ui, sans-serif"`
+  const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"`
+  const used = (x: number, w: number): string =>
+    `<rect x="${x}" y="54" width="${w}" height="36" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1"/>`
+  const hole = (x: number, w: number): string =>
+    `<rect x="${x}" y="54" width="${w}" height="36" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>`
+  const mapText = (x: number, text: string, fill: string, size: number): string =>
+    `<text x="${x}" y="76" text-anchor="middle" fill="${fill}" font-size="${size}" ${halo}>${text}</text>`
+  const tick = (x: number, label: string): string =>
+    `<line x1="${x}" y1="90" x2="${x}" y2="97" stroke="#94a3b8" stroke-width="1"/>` +
+    `<text x="${x}" y="110" text-anchor="middle" fill="#64748b" font-size="10.5">${label}</text>`
+  const skipped = (x: number, w: number, yBar: number, note: string, noteFill: string): string =>
+    `<rect x="${x}" y="${yBar}" width="${w}" height="22" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>` +
+    `<text x="${x + w / 2}" y="${yBar + 15}" text-anchor="middle" fill="${noteFill}" font-size="10.5"${noteFill === '#dc2626' ? ' font-weight="700"' : ''} ${halo}>${note}</text>`
+  const picked = (x: number, yBar: number, carveW: number, leftW: number, leftLabel: string): string =>
+    `<rect x="${x}" y="${yBar}" width="${carveW}" height="22" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.2"/>` +
+    `<text x="${x + carveW / 2}" y="${yBar + 15}" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">55 KB</text>` +
+    `<rect x="${x + carveW}" y="${yBar}" width="${leftW}" height="22" fill="#94a3b8" stroke="#d97706" stroke-width="1.2"/>` +
+    (leftLabel === '' ? '' : `<text x="${x + carveW + leftW / 2}" y="${yBar + 15}" text-anchor="middle" fill="#1e293b" font-size="10" ${halo}>${leftLabel}</text>`)
+  const under = (yU: number): string =>
+    `<text x="70" y="${yU}" text-anchor="middle" fill="#334155" font-size="10.5">at 100 · 50 KB</text>` +
+    `<text x="212" y="${yU}" text-anchor="middle" fill="#334155" font-size="10.5">at 180 · 80 KB</text>` +
+    `<text x="364" y="${yU}" text-anchor="middle" fill="#334155" font-size="10.5">at 270 · 60 KB</text>`
+  return `<svg viewBox="0 0 660 428" role="img" aria-label="The hole ledger: a memory map with free holes at offsets 100, 180 and 270 of 50, 80 and 60 KB between used blocks of 100, 30 and 10 KB; a 55-KB request is placed three ways — first fit takes the hole at 180 with 25 KB left, best fit takes the hole at 270 with 5 KB left, worst fit takes the hole at 180 with 25 KB left." ${font}>
+<text x="330" y="22" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the hole ledger — one map, one 55-KB request, three readings</text>
+${used(20, 180)}${mapText(110, 'used · 100 KB', '#334155', 11.5)}
+${hole(200, 90)}${mapText(245, 'hole · 50 KB', '#d97706', 11.5)}
+${used(290, 54)}${mapText(317, 'used · 30', '#334155', 10)}
+${hole(344, 144)}${mapText(416, 'hole · 80 KB', '#d97706', 11.5)}
+${used(488, 18)}
+${hole(506, 108)}${mapText(560, 'hole · 60 KB', '#d97706', 11.5)}
+${tick(20, '0')}${tick(200, '100')}${tick(344, '180')}${tick(506, '270')}${tick(614, '330')}
+<text x="614" y="126" text-anchor="end" fill="#059669" font-size="10.5">offsets in KB</text>
+<text x="330" y="136" text-anchor="middle" fill="#7c3aed" font-size="12.5" font-weight="700">the request: 55 KB — one contiguous block</text>
+<text x="20" y="156" fill="#1e293b" font-size="13" font-weight="700">first fit</text>
+<text x="88" y="156" fill="#64748b" font-size="12">take the FIRST hole that is big enough</text>
+${skipped(20, 100, 164, '50 &lt; 55', '#dc2626')}
+${picked(132, 164, 110, 50, '25 left')}
+${skipped(304, 120, 164, 'not reached', '#64748b')}
+${under(196)}
+<text x="440" y="166" fill="#1e293b" font-size="11.5">scan in offset order: 50 fails,</text>
+<text x="440" y="182" fill="#1e293b" font-size="11.5">180 is the first ≥ 55 — take it</text>
+<text x="440" y="198" fill="#1e293b" font-size="11.5">leftover: 80 − 55 = 25 KB</text>
+<line x1="20" y1="210" x2="644" y2="210" stroke="#94a3b8" stroke-width="1"/>
+<text x="20" y="232" fill="#1e293b" font-size="13" font-weight="700">best fit</text>
+<text x="88" y="232" fill="#64748b" font-size="12">take the SMALLEST hole that is big enough</text>
+${skipped(20, 100, 240, '50 &lt; 55', '#dc2626')}
+${skipped(132, 160, 240, 'not smallest — skipped', '#64748b')}
+${picked(304, 240, 110, 10, '')}
+${under(272)}
+<line x1="419" y1="264" x2="419" y2="280" stroke="#dc2626" stroke-width="1"/>
+<text x="419" y="292" text-anchor="middle" fill="#dc2626" font-size="10.5" font-weight="700">5 KB left — a sliver</text>
+<text x="440" y="242" fill="#1e293b" font-size="11.5">candidates ≥ 55: 80 and 60</text>
+<text x="440" y="258" fill="#1e293b" font-size="11.5">60 is the smaller — take 270</text>
+<text x="440" y="274" fill="#1e293b" font-size="11.5">leftover: 60 − 55 = 5 KB</text>
+<line x1="20" y1="302" x2="644" y2="302" stroke="#94a3b8" stroke-width="1"/>
+<text x="20" y="324" fill="#1e293b" font-size="13" font-weight="700">worst fit</text>
+<text x="88" y="324" fill="#64748b" font-size="12">take the LARGEST hole</text>
+${skipped(20, 100, 332, 'not largest', '#64748b')}
+${picked(132, 332, 110, 50, '25 left')}
+${skipped(304, 120, 332, 'not largest', '#64748b')}
+${under(364)}
+<text x="440" y="334" fill="#1e293b" font-size="11.5">the largest hole: 80 at 180</text>
+<text x="440" y="350" fill="#1e293b" font-size="11.5">take it — the biggest leftover</text>
+<text x="440" y="366" fill="#1e293b" font-size="11.5">may be the most useful one</text>
+<text x="440" y="382" fill="#1e293b" font-size="11.5">(80 − 55 = 25 KB left)</text>
+<text x="330" y="400" text-anchor="middle" fill="#1e293b" font-size="12.5" font-weight="700">the same hole list, read three ways</text>
+<text x="330" y="416" text-anchor="middle" fill="#64748b" font-size="11.5">first scans in order · best minimizes the leftover · worst maximizes it</text>
+</svg>`
+}
+

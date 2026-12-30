@@ -1,0 +1,17 @@
+
+export const chapter6: Chapter = {
+  number: 6,
+  slug: 'memory-management',
+  title: 'Memory Management',
+  summary:
+    'The illusion of endless memory, in little words: contiguous allocation and its fragmentation disease (the shoe boxes that leave gaps), paging (the address translation walked through the MMU — the page number finds the frame, the offset walks inside it; the TLB as the little notebook of translations), segmentation named, and virtual memory — demand paging, the page-replacement census, Belady\u2019s surprise, thrashing and the working set (a desk that only fits four books).',
+  status: 'complete',
+  lessons: [
+    lesson61,
+  lesson62,
+  lesson63,
+  lesson64,
+  lesson6R,
+  ],
+  plannedLessons: [],
+}

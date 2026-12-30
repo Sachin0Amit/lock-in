@@ -1,0 +1,90 @@
+lesson_6.2
+{
+ "number": "6.2",
+ "title": "Paging: the Translation Walked",
+ "id": "os-paging-translation-walked",
+ "prereq": [
+  "os-contiguous-allocation-disease",
+  "os-fork-exec-creation"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch9-10",
+  "cs-os-hlw3e-ch1-5-6"
+ ],
+ "concepts": [
+  "the move: pages on one side, frames on the other, any page in any frame",
+  "the page table and the translation walk: split, look up, re-glue",
+  "the offset invariance law: the offset never changes",
+  "the table-size census: 1,048,576 entries, the two-level split",
+  "the TLB: the cache of translations, a hit costs one memory access",
+  "the EAT arithmetic: 130 ns at 90 percent, 121 ns at 99",
+  "segmentation named: division by meaning against division by frame"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>para>list>heading>para>para>para>callout>callout>para>table>terms>heading>para>equation>para>algorithm>equation>figure>para>example>para>callout>callout>para>heading>para>para>para>example>para>para>callout>heading>para>para>algorithm>para>derivation>example>figure>formula>callout>para>para>table>terms>callout>heading>para>para>para>callout>table>terms>heading>para>para>para>quiz>exercises",
+ "blockCounts": {
+  "para": 28,
+  "list": 1,
+  "heading": 6,
+  "callout": 8,
+  "table": 3,
+  "terms": 3,
+  "equation": 2,
+  "algorithm": 2,
+  "figure": 2,
+  "example": 3,
+  "derivation": 1,
+  "formula": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "82cd0e0c39c186d2",
+  "e667a5670a64609f"
+ ],
+ "quizKeys": [
+  0,
+  2,
+  1,
+  3,
+  4
+ ],
+ "exerciseAnswers": [
+  "page 5, offset 123 \u2192 frame 2 \u2192 physical 2,171, inside frame 2\u2019s span 2,048\u20133,071.",
+  "(a) the offsets 123 and 900 ride across unchanged; (b) 5 \u00d7 1,024 + 123 = 5,243 \u2014 the logical address returns, the trap exposed.",
+  "hit 120 ns; miss 220 ns; EAT 130 ns at 90%, 121 ns at 99% \u2014 nine points of ratio bought 9 ns.",
+  "1,048,576 entries; 4 MB flat; two-level: outer page 4 KB, inner tables 4 KB each; the sparse process pays 8 KB.",
+  "p\u2081 selects the outer entry, p\u2082 indexes the inner table, d is the offset; an invalid outer entry means the inner table is absent \u2014 a trap; sparse spaces pay only for what they touch.",
+  "paging divides by frame (fixed, invisible, no external fragmentation); segmentation divides by meaning (variable, visible, 6.1\u2019s disease returns); the hybrid \u2014 the segment table points at page tables \u2014 keeps the shape and buys the placement."
+ ],
+ "termNames": [
+  "page",
+  "frame",
+  "page table",
+  "page-table entry (PTE)",
+  "free-frame list",
+  "frame table",
+  "translation look-aside buffer (TLB)",
+  "hit ratio",
+  "effective access time (EAT)",
+  "address-space identifier (ASID)",
+  "segment",
+  "segmentation",
+  "paged segmentation"
+ ],
+ "tableShapes": [
+  [
+   3,
+   5
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   3,
+   5
+  ]
+ ],
+ "words": 8597
+}

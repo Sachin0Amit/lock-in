@@ -1,0 +1,462 @@
+{
+ "chapter": {
+  "number": 6,
+  "slug": "memory-management",
+  "title": "Memory Management",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_6.1": {
+  "number": "6.1",
+  "title": "Contiguous Allocation and Its Disease",
+  "id": "os-contiguous-allocation-disease",
+  "prereq": [
+   "os-unit-5-completion-review",
+   "os-fork-exec-creation"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch9-10",
+   "cs-os-hlw3e-ch1-5-6"
+  ],
+  "concepts": [
+   "the two addresses: logical versus physical, the MMU as the run-time mapper",
+   "the base and limit registers: the simplest MMU, the relocation walk",
+   "the three fit policies: first-fit, best-fit, worst-fit",
+   "external fragmentation: the holes sum to enough, no single hole fits",
+   "internal fragmentation: the allocated-but-unused inside fixed partitions",
+   "the 50-percent rule: first-fit leaves about half the holes unusably small",
+   "compaction: sliding the blocks together, possible only with dynamic relocation"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>para>list>heading>para>para>callout>para>para>para>equation>example>figure>para>callout>callout>terms>heading>para>para>para>list>callout>example>figure>table>para>terms>para>para>para>example>figure>callout>para>para>para>para>table>callout>heading>para>para>algorithm>para>terms>heading>para>para>para>callout>formula>para>quiz>exercises",
+  "blockCounts": {
+   "para": 26,
+   "list": 2,
+   "heading": 4,
+   "callout": 7,
+   "equation": 1,
+   "example": 3,
+   "figure": 3,
+   "terms": 3,
+   "table": 2,
+   "algorithm": 1,
+   "formula": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "f8d0390c7aa55d29",
+   "490d187765777a7a",
+   "db7e6723c58379a3"
+  ],
+  "quizKeys": [
+   0,
+   1,
+   3,
+   2,
+   4
+  ],
+  "exerciseAnswers": [
+   "Logical 730 maps to 4,826 and logical 500 maps to 4,596; logical 1,024 and 1,500 trap \u2014 the guard fires on any logical address at or above the limit.",
+   "The 40-KB request takes the hole at 100 under both policies (10 KB left). The 55-KB request separates them: first fit takes 180 (25 KB left), best fit takes 270 (5 KB left).",
+   "All three policies refuse: the largest single hole is 80 KB, below the 100-KB request. The failure is external fragmentation \u2014 190 KB of free memory, no single hole big enough.",
+   "A: external fragmentation \u2014 190 KB scattered between allocations, fixable by compaction. B: internal fragmentation \u2014 25 KB wasted inside an allocated 80-KB partition, beyond compaction\u2019s reach.",
+   "After compaction the used blocks pack 0-140; one 190-KB hole stands at offset 140, hosting the 100-KB request with 90 KB left. Legal only because the base is added at run time; cost: 40 KB copied.",
+   "The rule: with N allocated blocks, first fit statistically loses about 0.5N blocks\u2019 worth \u2014 up to one-third unusable (named, not derived). On our census, first fit leaves 25 KB while best fit leaves a 5-KB sliver \u2014 the minimized leftover is the least usable, and that is the sliver the rule counts."
+  ],
+  "termNames": [
+   "logical (virtual) address",
+   "physical address",
+   "memory-management unit (MMU)",
+   "relocation (base) register",
+   "limit register",
+   "binding",
+   "logical address space",
+   "hole",
+   "variable-partition scheme",
+   "dynamic storage-allocation problem",
+   "first fit",
+   "best fit",
+   "worst fit",
+   "external fragmentation",
+   "internal fragmentation",
+   "fixed partitions",
+   "the 50-percent rule",
+   "compaction"
+  ],
+  "tableShapes": [
+   [
+    4,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ]
+ },
+ "lesson_6.2": {
+  "number": "6.2",
+  "title": "Paging: the Translation Walked",
+  "id": "os-paging-translation-walked",
+  "prereq": [
+   "os-contiguous-allocation-disease",
+   "os-fork-exec-creation"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch9-10",
+   "cs-os-hlw3e-ch1-5-6"
+  ],
+  "concepts": [
+   "the move: pages on one side, frames on the other, any page in any frame",
+   "the page table and the translation walk: split, look up, re-glue",
+   "the offset invariance law: the offset never changes",
+   "the table-size census: 1,048,576 entries, the two-level split",
+   "the TLB: the cache of translations, a hit costs one memory access",
+   "the EAT arithmetic: 130 ns at 90 percent, 121 ns at 99",
+   "segmentation named: division by meaning against division by frame"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>para>para>list>heading>para>para>para>callout>callout>para>table>terms>heading>para>equation>para>algorithm>equation>figure>para>example>para>callout>callout>para>heading>para>para>para>example>para>para>callout>heading>para>para>algorithm>para>derivation>example>figure>formula>callout>para>para>table>terms>callout>heading>para>para>para>callout>table>terms>heading>para>para>para>quiz>exercises",
+  "blockCounts": {
+   "para": 28,
+   "list": 1,
+   "heading": 6,
+   "callout": 8,
+   "table": 3,
+   "terms": 3,
+   "equation": 2,
+   "algorithm": 2,
+   "figure": 2,
+   "example": 3,
+   "derivation": 1,
+   "formula": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "82cd0e0c39c186d2",
+   "e667a5670a64609f"
+  ],
+  "quizKeys": [
+   0,
+   2,
+   1,
+   3,
+   4
+  ],
+  "exerciseAnswers": [
+   "page 5, offset 123 \u2192 frame 2 \u2192 physical 2,171, inside frame 2\u2019s span 2,048\u20133,071.",
+   "(a) the offsets 123 and 900 ride across unchanged; (b) 5 \u00d7 1,024 + 123 = 5,243 \u2014 the logical address returns, the trap exposed.",
+   "hit 120 ns; miss 220 ns; EAT 130 ns at 90%, 121 ns at 99% \u2014 nine points of ratio bought 9 ns.",
+   "1,048,576 entries; 4 MB flat; two-level: outer page 4 KB, inner tables 4 KB each; the sparse process pays 8 KB.",
+   "p\u2081 selects the outer entry, p\u2082 indexes the inner table, d is the offset; an invalid outer entry means the inner table is absent \u2014 a trap; sparse spaces pay only for what they touch.",
+   "paging divides by frame (fixed, invisible, no external fragmentation); segmentation divides by meaning (variable, visible, 6.1\u2019s disease returns); the hybrid \u2014 the segment table points at page tables \u2014 keeps the shape and buys the placement."
+  ],
+  "termNames": [
+   "page",
+   "frame",
+   "page table",
+   "page-table entry (PTE)",
+   "free-frame list",
+   "frame table",
+   "translation look-aside buffer (TLB)",
+   "hit ratio",
+   "effective access time (EAT)",
+   "address-space identifier (ASID)",
+   "segment",
+   "segmentation",
+   "paged segmentation"
+  ],
+  "tableShapes": [
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    3,
+    5
+   ]
+  ]
+ },
+ "lesson_6.3": {
+  "number": "6.3",
+  "title": "Virtual Memory and the Replacement Census",
+  "id": "os-virtual-memory-replacement-census",
+  "prereq": [
+   "os-paging-translation-walked",
+   "os-fork-exec-creation"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch9-10",
+   "cs-os-hlw3e-ch1-5-6"
+  ],
+  "concepts": [
+   "demand paging: the resident set does not have to be the whole address space",
+   "the page-fault walk: trap, check, find, read, update, restart",
+   "the effective-access-time honesty: even a tiny fault rate destroys the average",
+   "copy-on-write: fork shares read-only, the first write copies one page",
+   "the replacement census: FIFO 12, LRU 15, clock 15 on our own string",
+   "the Belady anomaly: FIFO 9 faults on 3 frames but 10 on 4, never LRU",
+   "OPT the yardstick, not a policy"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>para>para>callout>terms>heading>para>para>list>figure>example>para>callout>para>para>para>equation>para>derivation>formula>callout>terms>heading>para>para>figure>para>para>callout>terms>heading>para>para>algorithm>para>figure>example>para>para>para>para>para>para>para>table>callout>terms>heading>para>para>example>para>callout>callout>callout>table>terms>heading>para>para>callout>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 30,
+   "callout": 9,
+   "terms": 5,
+   "list": 1,
+   "figure": 3,
+   "example": 3,
+   "equation": 1,
+   "derivation": 1,
+   "formula": 1,
+   "algorithm": 1,
+   "table": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "703fd5c603932218",
+   "b40bb406b5aaa051",
+   "38342af536fb5cf9"
+  ],
+  "quizKeys": [
+   0,
+   3,
+   2,
+   4,
+   1
+  ],
+  "exerciseAnswers": [
+   "invalid reference \u2192 trap \u2192 kernel check \u2192 frame find \u2192 disk read \u2192 PTE update \u2192 restart; the second run succeeds because the PTE now resolves.",
+   "EAT \u2248 1,100 ns at p = 1/1,000 (eleven times the unpaged cost); the 10% budget demands p below roughly one fault per 100,000 references.",
+   "12 faults; the hits are references 11 (page 1), 13 (page 3), 15 (page 4), and 16 (page 2).",
+   "12 faults on 4 frames (against 15 on 3) \u2014 more frames never hurt LRU.",
+   "9 faults on 3 frames; 10 on 4 \u2014 the four-frame run loses at reference 8, where page 2, evicted at reference 7, is needed again.",
+   "LRU (and OPT) satisfy the inclusion property, so more frames never hurt; FIFO violates it after reference 7 of the Belady string \u2014 page 2 is held with 3 frames but not with 4 \u2014 which is why the 9-to-10 loss was possible."
+  ],
+  "termNames": [
+   "virtual memory",
+   "resident set",
+   "backing store",
+   "locality of reference",
+   "demand paging",
+   "page fault",
+   "pure demand paging",
+   "effective access time (EAT)",
+   "free-frame list",
+   "copy-on-write (COW)",
+   "protection fault",
+   "shared pages",
+   "reference string",
+   "victim",
+   "second-chance (clock) algorithm",
+   "stack algorithm",
+   "Belady\u2019s anomaly",
+   "inclusion property"
+  ],
+  "tableShapes": [
+   [
+    4,
+    4
+   ],
+   [
+    3,
+    2
+   ]
+  ]
+ },
+ "lesson_6.4": {
+  "number": "6.4",
+  "title": "Thrashing and Working Sets",
+  "id": "os-thrashing-working-sets",
+  "prereq": [
+   "os-virtual-memory-replacement-census",
+   "os-paging-translation-walked"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch9-10",
+   "cs-os-hlw3e-ch1-5-6"
+  ],
+  "concepts": [
+   "the frame-allocation ladder: equal, proportional, working-set demand",
+   "thrashing defined: more time paging than executing",
+   "the deadly feedback: low CPU usage admits more processes, which makes it worse",
+   "the working-set window: the delta-10 walk, the peak of 5 pages",
+   "the admission arithmetic: the union of working sets is the demand",
+   "the PFF alternative: the two-threshold control loop"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>para>para>para>callout>heading>para>para>para>figure>example>table>callout>para>para>para>terms>heading>para>para>list>figure>para>callout>derivation>example>para>heading>para>para>callout>figure>example>table>para>para>equation>algorithm>para>formula>callout>callout>terms>heading>para>para>para>table>example>para>heading>para>para>callout>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 26,
+   "callout": 7,
+   "figure": 3,
+   "example": 4,
+   "table": 3,
+   "terms": 3,
+   "list": 1,
+   "derivation": 1,
+   "equation": 1,
+   "algorithm": 1,
+   "formula": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "d47cefbb0ead2e98",
+   "f27b71a6303d4313",
+   "839244b59250d674"
+  ],
+  "quizKeys": [
+   0,
+   2,
+   3,
+   4,
+   1
+  ],
+  "exerciseAnswers": [
+   "thrashing = more time paging than executing; the chain: degree too high \u2192 frames too thin \u2192 every process below its working set \u2192 every reference faults \u2192 ready queue empties \u2192 utilization collapses \u2192 the scheduler admits more \u2192 worse.",
+   "equal: by head-count, ignores need \u00b7 proportional: by declared size, ignores locality \u00b7 the working set: by measured demand ($WSS_i$, window $\\Delta$) \u2014 the honest ladder.",
+   "(a) {1, 2, 3, 4, 5} \u2014 5 pages; (b) four pages first at t = 7, five pages first at t = 13; (c) the peak working set is 5.",
+   "above the upper bound \u2192 give frames; inside the band \u2192 hold; below the lower bound \u2192 take away \u2014 negative feedback steering the rate into the band, against the thrashing loop\u2019s positive feedback.",
+   "(a) D = 14 = supply \u2014 the exact fit; (b) admission pushes D to 19 > 14 \u2014 do not admit into a shortage: suspend or defer rather than starve; (c) suspending a WSS-5 process restores 4 + 5 + 5 = 14 \u2014 suspending B leaves 15, still short.",
+   "EAT \u2192 1,000,000 ns = 1 ms per reference \u2248 10,000 ordinary accesses \u2014 the arithmetic face of \u201cmore time paging than executing.\u201d"
+  ],
+  "termNames": [
+   "degree of multiprogramming",
+   "equal allocation",
+   "proportional allocation",
+   "minimum frame count",
+   "local replacement",
+   "global replacement",
+   "thrashing",
+   "working-set window (\u0394)",
+   "working set",
+   "working-set size (WSS)",
+   "demand (D)",
+   "page-fault frequency (PFF)",
+   "negative feedback",
+   "prepaging"
+  ],
+  "tableShapes": [
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    3,
+    3
+   ]
+  ]
+ },
+ "lesson_6.R": {
+  "number": "6.R",
+  "title": "Unit 6 Completion Review",
+  "id": "os-unit-6-completion-review",
+  "prereq": [
+   "os-contiguous-allocation-disease",
+   "os-paging-translation-walked",
+   "os-virtual-memory-replacement-census",
+   "os-thrashing-working-sets"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch9-10",
+   "cs-os-hlw3e-ch1-5-6"
+  ],
+  "concepts": [
+   "the unit census: four seats, four engine-verified flagships",
+   "the concept map: the address space to the MMU to the disease to the cure to the census to the admission",
+   "the three bloodlines: translation, illusion, control",
+   "the honest trades recap: first versus best, table depth, hit ratio, anomaly ownership",
+   "the self-test ladder with worked answers",
+   "the drill week and the doorstep to file systems"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>para>list>heading>para>table>para>example>para>example>para>example>para>example>para>terms>heading>para>figure>para>callout>heading>para>para>para>para>figure>example>callout>heading>para>figure>para>formula>para>formula>callout>para>heading>para>figure>list>para>example>table>callout>heading>para>table>para>para>callout>para>quiz>exercises",
+  "blockCounts": {
+   "para": 24,
+   "list": 2,
+   "heading": 6,
+   "table": 3,
+   "example": 6,
+   "terms": 1,
+   "figure": 4,
+   "callout": 5,
+   "formula": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "f3eee25076005a71",
+   "cb02e1411267f87e",
+   "de231ec2ac13e02e",
+   "a5d8eed49469c2c4"
+  ],
+  "quizKeys": [
+   4,
+   3,
+   0,
+   2,
+   1
+  ],
+  "exerciseAnswers": [
+   "730 \u2192 4,826 and 500 \u2192 4,596; logical 1,024 traps; the legal window is logical 0\u20131,023, physical 4,096\u20135,119.",
+   "1,048,576 entries at 4 B = 4 MB flat; two levels of 1,024 \u00d7 1,024 keep only the used branches resident.",
+   "Invalid reference, trap, kernel check, frame find, disk read, PTE update, restart; the disk read is the millisecond step; the restart demands restartable instructions.",
+   "The distinct pages in the last \u0394 references; peak 5 on \u0394 = 10; admit while the sum of working sets fits the frames, suspending the surplus.",
+   "First 180 (25 KB left) \u00b7 best 270 (5 KB left) \u00b7 worst 180 (25 KB left); 190 KB free refuses 100 KB because the largest hole is 80 KB; compaction copies 40 KB to rebuild one 190-KB hole.",
+   "120 ns hit \u00b7 220 ns miss \u00b7 EAT = 130 ns at 90% and 121 ns at 99%, against 100 ns unpaged \u2014 a 30% premium at 90%, about a fifth at 99%.",
+   "FIFO faults 9 on three frames and 10 on four \u2014 Belady\u2019s anomaly, because FIFO is not a stack algorithm; LRU\u2019s inclusion property forbids the pair (15 \u2192 12).",
+   "Utilization falls \u2192 more admitted \u2192 fewer frames each \u2192 more faults \u2192 longer disk queue \u2192 idler CPU \u2192 utilization falls further; admission breaks the loop at the door, PFF at the grant.",
+   "Any free frame fits any page, so external fragmentation dies by construction; internal waste survives capped at the last page\u2019s tail; compaction becomes unnecessary.",
+   "Exactly one page, at the child\u2019s first write, via a protection fault on a resident read-only page; the handler copies that page, re-points the PTE, and restarts \u2014 cost tracks change, not size.",
+   "Admission when the working set can be measured \u2014 it prevents overcommitment at the door; PFF when demand drifts or measurement is dear; never the utilization dial.",
+   "A week with keepers re-derived on days 1, 2, 4 and 6, names drilled once on days 3 and 5, and day 7 re-running the ten-question ladder cold.",
+   "Four L1 recalls, four L2 cold walks, two L3 defenses; every seat at least twice; the bar: verbatim, cold, defended."
+  ],
+  "termNames": [
+   "the memory-management unit (MMU)",
+   "external fragmentation",
+   "paging",
+   "translation look-aside buffer (TLB)",
+   "demand paging",
+   "copy-on-write",
+   "working set",
+   "thrashing"
+  ],
+  "tableShapes": [
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    7
+   ],
+   [
+    3,
+    7
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "6.1": 8903,
+  "6.2": 8597,
+  "6.3": 8451,
+  "6.4": 8709,
+  "6.R": 11559
+ }
+}

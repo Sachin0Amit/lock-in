@@ -1,0 +1,91 @@
+lesson_6.1
+{
+ "number": "6.1",
+ "title": "Contiguous Allocation and Its Disease",
+ "id": "os-contiguous-allocation-disease",
+ "prereq": [
+  "os-unit-5-completion-review",
+  "os-fork-exec-creation"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch9-10",
+  "cs-os-hlw3e-ch1-5-6"
+ ],
+ "concepts": [
+  "the two addresses: logical versus physical, the MMU as the run-time mapper",
+  "the base and limit registers: the simplest MMU, the relocation walk",
+  "the three fit policies: first-fit, best-fit, worst-fit",
+  "external fragmentation: the holes sum to enough, no single hole fits",
+  "internal fragmentation: the allocated-but-unused inside fixed partitions",
+  "the 50-percent rule: first-fit leaves about half the holes unusably small",
+  "compaction: sliding the blocks together, possible only with dynamic relocation"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>list>heading>para>para>callout>para>para>para>equation>example>figure>para>callout>callout>terms>heading>para>para>para>list>callout>example>figure>table>para>terms>para>para>para>example>figure>callout>para>para>para>para>table>callout>heading>para>para>algorithm>para>terms>heading>para>para>para>callout>formula>para>quiz>exercises",
+ "blockCounts": {
+  "para": 26,
+  "list": 2,
+  "heading": 4,
+  "callout": 7,
+  "equation": 1,
+  "example": 3,
+  "figure": 3,
+  "terms": 3,
+  "table": 2,
+  "algorithm": 1,
+  "formula": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "f8d0390c7aa55d29",
+  "490d187765777a7a",
+  "db7e6723c58379a3"
+ ],
+ "quizKeys": [
+  0,
+  1,
+  3,
+  2,
+  4
+ ],
+ "exerciseAnswers": [
+  "Logical 730 maps to 4,826 and logical 500 maps to 4,596; logical 1,024 and 1,500 trap \u2014 the guard fires on any logical address at or above the limit.",
+  "The 40-KB request takes the hole at 100 under both policies (10 KB left). The 55-KB request separates them: first fit takes 180 (25 KB left), best fit takes 270 (5 KB left).",
+  "All three policies refuse: the largest single hole is 80 KB, below the 100-KB request. The failure is external fragmentation \u2014 190 KB of free memory, no single hole big enough.",
+  "A: external fragmentation \u2014 190 KB scattered between allocations, fixable by compaction. B: internal fragmentation \u2014 25 KB wasted inside an allocated 80-KB partition, beyond compaction\u2019s reach.",
+  "After compaction the used blocks pack 0-140; one 190-KB hole stands at offset 140, hosting the 100-KB request with 90 KB left. Legal only because the base is added at run time; cost: 40 KB copied.",
+  "The rule: with N allocated blocks, first fit statistically loses about 0.5N blocks\u2019 worth \u2014 up to one-third unusable (named, not derived). On our census, first fit leaves 25 KB while best fit leaves a 5-KB sliver \u2014 the minimized leftover is the least usable, and that is the sliver the rule counts."
+ ],
+ "termNames": [
+  "logical (virtual) address",
+  "physical address",
+  "memory-management unit (MMU)",
+  "relocation (base) register",
+  "limit register",
+  "binding",
+  "logical address space",
+  "hole",
+  "variable-partition scheme",
+  "dynamic storage-allocation problem",
+  "first fit",
+  "best fit",
+  "worst fit",
+  "external fragmentation",
+  "internal fragmentation",
+  "fixed partitions",
+  "the 50-percent rule",
+  "compaction"
+ ],
+ "tableShapes": [
+  [
+   4,
+   3
+  ],
+  [
+   3,
+   4
+  ]
+ ],
+ "words": 8903
+}

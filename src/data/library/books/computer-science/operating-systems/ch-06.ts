@@ -156,136 +156,136 @@ ${under(364)}
 export const blocks61a: Block[] = [
   {
     kind: 'para',
-    text: 'Chapter 5 priced resources, and priced them honestly. Its resource-allocation tables asked every process to declare its maximums, and the Banker of 5.3 audited each grant against those declarations — but the goods on those tables were printers and tape drives, dedicated resources that admit one holder at a time and let go only voluntarily. The CPU sat at the opposite pole: the scheduler of chapter 3 revoked it every quantum, which made it the perfectly preemptible resource. Memory is the biggest prize between the poles, and the one the operating system slices most finely — much of what a modern kernel actually does all day is manage memory. This chapter finally prices it, and the pricing starts here.',
+    text: 'Chapter 5 priced resources, and priced them honestly. Its resource-allocation tables asked every process to declare its maximums, and the Banker of 5.3 audited each grant against those declarations. But the goods on those tables were printers and tape drives — dedicated resources. Think of one special crayon in a classroom: only one child can hold it at a time, and it comes back only when that child hands it over. The CPU sat at the opposite pole. The scheduler of chapter 3 took it away every quantum, so it was the perfectly preemptible resource — the easiest thing in the room to share. Memory is the biggest prize between the poles, and the one the operating system slices most finely. Much of what a modern kernel actually does all day is manage memory. This chapter finally prices it, and the pricing starts here.',
   },
   {
     kind: 'para',
-    text: "Chapter 2 handed every process an address space — the private, flat illusion of a memory that begins at address 0, the same illusion that fork copied when it cloned a process — and then deliberately never asked how the illusion was paid for. This lesson begins the payment plan. The address space now walks through a hardware mapper called the memory-management unit, and the first allocation discipline we price is the oldest and simplest: keep the whole program in one contiguous block of memory, guard the block with two registers, and hand new programs blocks carved from a list of free holes. The discipline is fast, easy to reason about — and terminally ill. Its disease has a name, fragmentation, and this lesson takes that disease's full history: the two forms it takes, the empirical rule that measures it, and the one cure available at this level.",
+    text: "Chapter 2 handed every process an address space — a private, flat pretend memory that begins at address 0, the same pretend memory that fork copied when it cloned a process — and then deliberately never asked how the pretend was paid for. This lesson begins the payment plan. The address space now walks through a hardware mapper called the **memory-management unit**, and the first allocation discipline we price is the oldest and simplest: keep the whole program in one **contiguous** block of memory — one unbroken piece, no gaps — guard the block with two registers, and hand new programs blocks carved from a list of free **holes**. The discipline is fast, easy to reason about — and terminally ill. Its disease has a name, **fragmentation**, and this lesson takes that disease's full history: the two forms it takes, the counting rule that measures it, and the one cure available at this level.",
   },
   {
     kind: 'list',
     marker: 'disc',
     items: [
-      'The two addresses — logical versus physical, and the MMU that maps between them at run time.',
-      'The base and limit registers — the simplest MMU there is: one adder and one guard, walked on our own arithmetic.',
-      'Contiguous allocation — variable partitions, our own hole census, and the three fit policies: first, best, worst.',
+      'The two addresses — logical versus physical, the pretend and the real, and the MMU that maps between them at run time.',
+      'The base and limit registers — the simplest MMU there is: one adder and one guard, walked on our own friendly numbers.',
+      'Contiguous allocation — variable partitions, our own hole census, and the three fit policies: first fit, best fit, worst fit.',
       'The disease — external and internal fragmentation, the 50-percent rule, and the 190-KB witness.',
       'The cure at this level — compaction: what it costs, and why dynamic relocation is its only legal basis.',
     ],
   },
-  { kind: 'heading', text: 'The Two Addresses' },
+  { kind: 'heading', text: 'The Two Addresses: One Pretend, One Real' },
   {
     kind: 'para',
-    text: 'Start where the hardware starts. In the middle of every instruction cycle the CPU fetches an instruction, may fetch operands, and may store results back — each move carrying an address to the memory unit, which sees nothing but a stream of such addresses and neither knows nor cares how they were generated or what they are for. To reason about memory we can therefore ignore the program entirely and study only the sequence of addresses a running process generates. Two kinds of address live in that stream, and the whole chapter turns on telling them apart.',
+    text: 'Start where the hardware starts. In the middle of every instruction cycle the CPU fetches an instruction. It may fetch operands. It may store results back. Every one of those moves carries an address to the memory unit. The memory unit sees nothing but a stream of addresses — it neither knows nor cares how they were generated or what they are for. So here is our thinking trick: ignore the program entirely. Study only the sequence of addresses a running process generates. Two kinds of address live in that stream, and the whole chapter turns on telling them apart.',
   },
   {
     kind: 'para',
-    text: 'An address generated by the CPU is a logical address — an offset measured from the start of the program’s own address space, the language every pointer, every variable reference and every instruction fetch in your code speaks. An address seen by the memory unit — the one actually loaded into the memory’s address register, naming a physical word of DRAM — is a physical address. The two coincide only in the simplest machines; in every system worth studying they differ, and hardware maps one to the other while the program runs. When binding is postponed until execution time, the logical address earns its second name, the virtual address — the two terms are used interchangeably. The set of all logical addresses a program can generate is its logical address space, and the physical addresses they map to form the physical address space.',
+    text: 'An address generated by the CPU is a **logical address** — a step counted from the start of the program’s own address space, the language every pointer, every variable reference and every instruction fetch in your code speaks. An address seen by the memory unit — the one actually loaded into the memory’s address register, naming a physical word of DRAM — is a **physical address**. The pretend address and the real address coincide only in the simplest machines. In every system worth studying they differ, and hardware maps one to the other while the program runs. When binding is postponed until execution time, the logical address earns its second name, the **virtual address** — the two terms are used interchangeably. The set of all logical addresses a program can generate is its **logical address space**, and the physical addresses they map to form the **physical address space**.',
   },
   {
     kind: 'callout',
     tone: 'definition',
     title: 'Logical versus physical — the run-time split',
-    text: 'A logical address is generated by the CPU: an offset from the program’s start. A physical address is what the memory unit sees: a word of DRAM. The run-time map from one to the other is performed by the memory-management unit (MMU) — a hardware device, not a kernel routine, because the operating system does not sit between the CPU and its memory accesses; the performance penalty would be intolerable. Logical addresses are the program’s truth, physical addresses are the machine’s, and the MMU is the translator standing between the two truths.',
+    text: 'A logical address is generated by the CPU: an offset from the program’s start. A physical address is what the memory unit sees: a word of DRAM. In five-year-old words: the logical address is the number the program shouts, the physical address is the real spot on the memory shelf, and the translator in between turns each shout into a spot. The run-time map from one to the other is performed by the **memory-management unit (MMU)** — a hardware device, not a kernel routine, because the operating system does not sit between the CPU and its memory accesses; the performance penalty would be intolerable. Logical addresses are the program’s truth, physical addresses are the machine’s, and the MMU is the translator standing between the two truths.',
   },
   {
     kind: 'para',
-    text: 'Addresses are not born physical; they climb a binding ladder, and the rung at which an address is fixed decides everything about where a process may live. At compile time, if the compiler somehow knows the process’s future residence, it can emit absolute code — but any later move forces a recompilation. At load time the compiler emits relocatable code and the loader patches in the final addresses, so a move now only requires a reload. At execution time the binding is postponed until the reference itself is made, and the process may be moved even while it runs, provided special hardware does the mapping on every reference. Most operating systems use the execution-time scheme, and everything in this chapter assumes it.',
+    text: 'Addresses are not born physical; they climb a ladder called **binding** — binding is just the fixing of an address to a memory place — and the rung at which an address is fixed decides everything about where a process may live. Rung one: compile time. If the compiler somehow knows the process’s future residence, it can emit absolute code — but any later move forces a recompilation. Rung two: load time. The compiler emits relocatable code and the loader patches in the final addresses, so a move now only requires a reload. Rung three: execution time. The binding is postponed until the reference itself is made, and the process may be moved even while it runs, provided special hardware does the mapping on every reference. Most operating systems use the execution-time rung, and everything in this chapter assumes it.',
   },
   {
     kind: 'para',
-    text: 'Why run time, concretely? Because many processes must coexist, and where a process lands depends on which other processes happen to be resident when it arrives — a fact nobody can know at compile time, and one that changes from run to run. Execution-time binding is the only rung that tolerates that uncertainty, and it buys more than flexibility: as this lesson’s last section shows, it is what makes moving a live process legal at all. Two neighbouring tricks postpone work rather than addresses, and deserve a name in passing. Dynamic loading keeps routines on disk in relocatable form and loads each only when it is first called — a user-side design discipline needing no special kernel support, invaluable when error handlers dwarf the happy path. Dynamically linked libraries postpone linking itself to run time, so one copy of a shared library can serve many processes — though letting several processes share one set of addresses needs the kernel’s help, a debt that 6.2’s paging will repay.',
+    text: 'Why run time, concretely? Picture many children sharing one bedroom, arriving one at a time. Where a new child sleeps depends on who is already in the room that day. Many processes must coexist the same way: where a process lands depends on which other processes happen to be resident when it arrives — a fact nobody can know at compile time, and one that changes from run to run. Execution-time binding is the only rung that tolerates that uncertainty, and it buys more than flexibility: as this lesson’s last section shows, it is what makes moving a live process legal at all. Two neighbouring tricks postpone work rather than addresses, and deserve a name in passing. **Dynamic loading** keeps routines on disk in relocatable form and loads each only when it is first called — a user-side design discipline needing no special kernel support, invaluable when error handlers dwarf the happy path. **Dynamically linked libraries** postpone linking itself to run time, so one copy of a shared library can serve many processes — though letting several processes share one set of addresses needs the kernel’s help, a debt that 6.2’s paging will repay.',
   },
   {
     kind: 'para',
-    text: 'Now the mapper itself, in its simplest possible form — the form early machines used and the form every later scheme generalizes. The MMU keeps two registers. The first, the relocation register — also called the base register — holds the smallest legal physical address of the running process, and on every memory reference the hardware adds it to the logical address before the word is fetched. The second, the limit register, holds the size of the logical range; every generated logical address is compared against it before any addition happens, and an address that fails the comparison traps to the kernel as a fatal addressing error. The base translates; the limit guards. One adder and one comparator are the entire machine.',
+    text: 'Now the mapper itself, in its simplest possible form — the form early machines used and the form every later scheme generalizes. The MMU keeps two registers. The first, the **relocation register** — also called the **base register** — holds the smallest legal physical address of the running process, and on every memory reference the hardware adds it to the logical address before the word is fetched. It is the adder. The second, the **limit register**, holds the size of the logical range; every generated logical address is compared against it before any addition happens, and an address that fails the comparison **traps** to the kernel as a fatal addressing error. It is the guard. The base translates; the limit guards. One adder and one comparator are the entire machine.',
   },
   {
     kind: 'equation',
     latex: '\\text{physical} = \\text{logical} + \\text{base}',
-    note: 'The adder half of the simplest MMU. The guard half never touches the arithmetic: a logical address is legal only while it is strictly below the limit register — a logical address at or above the limit traps to the kernel as a fatal addressing error, before any addition happens.',
+    note: 'The adder half of the simplest MMU. The guard half never touches the arithmetic: a logical address is legal only while it is strictly below the limit register — a logical address at or above the limit traps to the kernel as a fatal addressing error, before any addition happens. One register adds, one register guards; that is the whole MMU.',
   },
   {
     kind: 'example',
-    title: 'Illustration 1. The relocation walk, computed',
+    title: 'Illustration 1. The relocation walk, computed step by step',
     steps: [
-      'Take the registers as the dispatcher left them: the relocation (base) register holds 4,096 and the limit register holds 1,024 — so the process’s legal logical words run 0 through 1,023.',
-      'So, when the CPU generates the logical address 730, the guard compares: 730 is strictly below 1,024 — pass — and the adder computes 730 + 4,096 = 4,826, the physical address memory receives.',
+      'Take the registers as the dispatcher left them: the relocation (base) register holds 4,096 and the limit register holds 1,024 — so the process’s legal logical words run 0 through 1,023. The base is where the block lives; the limit is how long the block is.',
+      'So, when the CPU generates the logical address 730, the guard compares: is 730 strictly below 1,024? Yes — pass — and the adder computes 730 + 4,096 = 4,826, the physical address memory receives.',
       'Now, the logical address 500: the guard passes it too (500 is below 1,024), and the adder sends 500 + 4,096 = 4,596 to memory.',
-      'Now, the logical address 1,024: the guard asks whether 1,024 is strictly below 1,024 — equality fails the strict test — so the address traps to the kernel as a fatal error and is never added to anything.',
+      'Now, the logical address 1,024: the guard asks whether 1,024 is strictly below 1,024 — it is not; equality fails the strict test — so the address traps to the kernel as a fatal error and is never added to anything.',
       'Now, the logical address 1,500: the guard fails it even harder (1,500 is well above 1,024) — the second trap.',
-      'Check the window: legal logicals run 0 through 1,023, so legal physicals run 4,096 through 5,119 — and both mapped words, 4,826 and 4,596, sit inside it.',
+      'Check the window: legal logicals run 0 through 1,023, so legal physicals run 4,096 through 5,119 — and both mapped words, 4,826 and 4,596, sit inside it. Both landings are safe at home.',
       'Hence the walk: 730 → 4,826 and 500 → 4,596 map; 1,024 and 1,500 trap — two landings, two guards fired.',
     ],
     answer: 'Logical 730 maps to physical 4,826; logical 500 maps to 4,596; logical 1,024 and logical 1,500 trap — the guard fires on any logical address at or above the limit.',
   },
   {
     kind: 'figure',
-    caption: 'The relocation panel. With relocation register 4,096 and limit register 1,024, the guard passes logical 730 and logical 500 and the adder maps them to physical 4,826 and 4,596; logical 1,024 and 1,500 fail the strict guard and trap as fatal addressing errors. Below, the process’s legal window runs from 4,096 to 5,119 — both landings inside it, both refusals never reaching memory.',
+    caption: 'The relocation panel. With relocation register 4,096 and limit register 1,024, the guard passes logical 730 and logical 500, and the adder maps them to physical 4,826 and 4,596; logical 1,024 and 1,500 fail the strict guard and trap as fatal addressing errors. Below, the process’s legal window runs from 4,096 to 5,119 — both landings sit inside it, and both refusals never reach memory.',
     svg: os61RelocationPanelSvg(),
   },
   {
     kind: 'para',
-    text: 'The trap is not an inconvenience; it is the protection system. The comparison happens on every address generated in user mode, so a program cannot — accidentally or deliberately — reach into the operating system’s memory or another process’s: any attempt is caught before the fetch and treated as a fatal error for the offender. The registers themselves can be loaded only by the operating system, using special privileged instructions available solely in kernel mode, so a user program cannot lower its own guard. When the CPU scheduler picks the next process, the dispatcher loads that process’s relocation and limit registers as part of the context switch — the pair is per-process state, swapped like any register. And in kernel mode the operating system keeps unrestricted access to all of memory, which is what lets it load programs, dump them for debugging and carry out I/O into user buffers; the same register pair is even what lets the kernel’s own footprint flex, since an idle device driver’s code and buffers can be evicted from memory and reclaimed for other needs.',
+    text: 'The trap is not an inconvenience; it is the protection system. The comparison happens on every address generated in user mode, so a program cannot — accidentally or deliberately — reach into the operating system’s memory or another process’s: any attempt is caught before the fetch and treated as a fatal error for the offender. Could a clever program lower its own guard? No. The registers themselves can be loaded only by the operating system, using special **privileged instructions** available solely in kernel mode. When the CPU scheduler picks the next process, the dispatcher loads that process’s relocation and limit registers as part of the context switch — the pair is per-process state, swapped like any register. And in kernel mode the operating system keeps unrestricted access to all of memory, which is what lets it load programs, dump them for debugging and carry out I/O into user buffers. The same register pair is even what lets the kernel’s own footprint flex, since an idle device driver’s code and buffers can be evicted from memory and reclaimed for other needs.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The guard is strict — read it twice',
-    text: 'Legal means strictly below the limit. With limit 1,024 the legal logicals run 0 through 1,023 — so logical 1,023 maps (to 5,119, the last word of the window) while logical 1,024 already traps, even though it “looks” like it belongs. The exam trap is precisely this off-by-one: equality fails the guard, and 4,096 + 1,024 = 5,120 is one past the last legal word, not a word of the process.',
+    text: 'Legal means strictly below the limit. In five-year-old words: the rope ends one step short of the fence — the last legal word is the last one below the limit, and stepping right on the limit line is already over the rope. With limit 1,024 the legal logicals run 0 through 1,023 — so logical 1,023 maps (to 5,119, the last word of the window) while logical 1,024 already traps, even though it “looks” like it belongs. The exam trap is precisely this off-by-one: equality fails the guard, and 4,096 + 1,024 = 5,120 is one past the last legal word, not a word of the process.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'One register, three futures',
-    text: 'Notice what the relocation register quietly promises: because the base is added at run time, on every reference, the program’s code contains no physical address at all. A process can therefore be placed anywhere (the loader simply picks a base), moved after loading (the kernel simply rewrites the base — the entire legal basis of this lesson’s compaction), and eventually scattered across many small placements (6.2’s page tables are, at heart, one base per page). The whole chapter hangs off this one adder.',
+    text: 'Notice what the relocation register quietly promises: because the base is added at run time, on every reference, the program’s code contains no physical address at all. A process can therefore be placed anywhere (the loader simply picks a base), moved after loading (the kernel simply rewrites the base — the entire legal basis of this lesson’s compaction), and eventually scattered across many small placements (6.2’s page tables are, at heart, one base per page). The whole chapter hangs off this one adder. Remember that promise; the cure at the end of the lesson will cash it in.',
   },
   {
     kind: 'terms',
     items: [
-      { term: 'logical (virtual) address', def: 'The address the CPU generates — an offset measured from the start of the program’s own address space.' },
-      { term: 'physical address', def: 'The address the memory unit sees — the one loaded into the memory’s address register, naming a word of DRAM.' },
-      { term: 'memory-management unit (MMU)', def: 'The hardware device that maps logical addresses to physical addresses at run time. This lesson’s MMU is the simplest possible: a relocation register that adds and a limit register that guards.' },
-      { term: 'relocation (base) register', def: 'The MMU register holding the smallest legal physical address of the running process; it is added to every logical address at run time.' },
-      { term: 'limit register', def: 'The MMU register holding the size of the process’s logical range; any logical address at or above the limit traps before reaching memory.' },
-      { term: 'binding', def: 'Fixing an address to a memory location. The ladder runs compile time, load time, execution time — only the last rung lets a process move after it has started.' },
-      { term: 'logical address space', def: 'The set of all logical addresses a program can generate; the physical addresses they map to form the physical address space.' },
+      { term: 'logical (virtual) address', def: 'The address the CPU generates — a step counted from the start of the program’s own address space. People also call it the virtual address.' },
+      { term: 'physical address', def: 'The address the memory unit sees — the one loaded into the memory’s address register, naming a real word of DRAM.' },
+      { term: 'memory-management unit (MMU)', def: 'The hardware device that maps logical addresses to physical addresses at run time. This lesson’s MMU is the simplest possible: a relocation register that adds and a limit register that guards — the translator between the pretend and the real.' },
+      { term: 'relocation (base) register', def: 'The MMU register holding the smallest legal physical address of the running process; the adder adds it to every logical address at run time.' },
+      { term: 'limit register', def: 'The MMU register holding the size of the process’s logical range; the guard checks it, and any logical address at or above the limit traps before reaching memory.' },
+      { term: 'binding', def: 'Fixing an address to a memory place. The ladder runs compile time, load time, execution time — only the last rung lets a process move after it has started.' },
+      { term: 'logical address space', def: 'All the logical addresses a program can generate, taken together; the physical addresses they map to form the physical address space.' },
     ],
   },
   { kind: 'heading', text: 'One Block per Program: Contiguous Allocation' },
   {
     kind: 'para',
-    text: 'With translation and protection in place, the allocation question can finally be asked. Main memory divides into two partitions — one for the operating system and one for user processes — and although the operating system may sit at either end, most systems, Linux and Windows among them, place it in high memory. Within the user partition, the contiguous scheme’s rule is blunt: each process is contained in a single section of memory, contiguous with the section holding the next process. The operating system keeps a table recording which parts of memory are available and which are occupied, and admits, queues or rejects arriving processes according to that table. The unit of the table’s free side is the hole — a contiguous block of available memory.',
+    text: 'With translation and protection in place, the allocation question can finally be asked. Main memory splits into two big partitions — one for the operating system and one for user processes. The operating system may sit at either end, but most systems, Linux and Windows among them, put it in high memory. Inside the user partition, the contiguous scheme has one blunt rule: each process is contained in a single section of memory, contiguous with the section holding the next process — one unbroken stretch, no gaps. The operating system keeps a table recording which parts of memory are available and which are occupied, and admits, queues or rejects arriving processes according to that table. The unit of the table’s free side is the **hole** — a contiguous block of available memory, like an empty shelf space of one exact size.',
   },
   {
     kind: 'para',
-    text: 'Holes have a life cycle. When a request of size n arrives, the system searches the hole set for a block that can hold it; if the chosen hole is too large, it is split — one part is allocated to the arriving process and the remainder returned to the set as a smaller hole. When a process terminates, its block is released back into the set, and if the new hole is adjacent to existing holes the neighbours merge into one larger hole, because two touching free blocks are indistinguishable from a single block. Memory thus churns between one large initial hole and a shifting population of smaller ones. The general question — how to satisfy a request of size n from a list of free holes — is the dynamic storage-allocation problem, and it appears wherever blocks are managed, from memory to disk; chapter 7’s file systems will meet it again.',
+    text: 'Holes have a life cycle, like seats at a lunch table. When a request of size n arrives, the system searches the hole set for a block that can hold it. If the chosen hole is too large, it is split — one part is allocated to the arriving process and the remainder returned to the set as a smaller hole. When a process terminates, its block is released back into the set, and if the new hole is adjacent to existing holes the neighbours merge into one larger hole, because two touching free blocks are indistinguishable from a single block. And so memory churns: it starts as one large initial hole and becomes a shifting population of smaller ones. The general question — how to satisfy a request of size n from a list of free holes — is the **dynamic storage-allocation problem**, and it appears wherever blocks are managed, from memory to disk; chapter 7’s file systems will meet it again.',
   },
   {
     kind: 'para',
-    text: 'The dynamic storage-allocation problem has many answers, but three policies cover the classical ground, and all three read the same hole list with different orders of preference. First fit, best fit and worst fit differ only in which hole they choose — the split-on-allocate and merge-on-release bookkeeping underneath is identical. The choice is where an allocator shows its character, and it is where the exam questions live.',
+    text: 'The dynamic storage-allocation problem has many answers, but three policies cover the classical ground. All three read the same hole list; they differ only in which hole they grab. **First fit**, **best fit** and **worst fit** differ only in the choosing — the split-on-allocate and merge-on-release bookkeeping underneath is identical. The choice is where an allocator shows its character, and it is where the exam questions live.',
   },
   {
     kind: 'list',
     marker: 'decimal',
     items: [
-      '**First fit.** Allocate the first hole that is big enough. The scan starts at the beginning of the set — or where the previous first-fit search ended — and can stop the moment a fitting hole is found.',
-      '**Best fit.** Allocate the smallest hole that is big enough. The entire list must be searched unless it is kept sorted by size; the reward is the smallest possible leftover hole.',
-      '**Worst fit.** Allocate the largest hole. The whole list must be searched here too; the reward is the largest leftover — which the policy’s defenders argue is more likely to stay useful than the slivers best fit leaves.',
+      '**First fit.** Take the first hole that is big enough. The scan starts at the beginning of the set — or where the previous first-fit search ended — and can stop the moment a fitting hole is found.',
+      '**Best fit.** Take the smallest hole that is big enough. The entire list must be searched unless it is kept sorted by size; the reward is the smallest possible leftover hole.',
+      '**Worst fit.** Take the largest hole. The whole list must be searched here too; the reward is the largest leftover — which the policy’s defenders say is more likely to stay useful than the slivers best fit leaves.',
     ],
   },
   {
     kind: 'callout',
     tone: 'definition',
     title: 'Hole, and the variable-partition scheme',
-    text: 'A hole is a contiguous block of free memory available for allocation. In the variable-partition scheme, partitions are not fixed in advance: each is created to order, may contain exactly one process, and the hole set’s shape is whatever past arrivals and departures have left behind. Our own census map — the one every walk in this lesson reads — is a 330-KB user partition whose free holes sit at offsets 100 (50 KB), 180 (80 KB) and 270 (60 KB), with used blocks of 100, 30 and 10 KB packed around them.',
+    text: 'A hole is a contiguous block of free memory available for allocation. In five-year-old words: a hole is an empty stretch of shelf, one unbroken piece, big enough to hold a whole new toy box. In the **variable-partition scheme**, partitions are not fixed in advance: each is created to order, may contain exactly one process, and the hole set’s shape is whatever past arrivals and departures have left behind. Our own census map — the one every walk in this lesson reads — is a 330-KB user partition whose free holes sit at offsets 100 (50 KB), 180 (80 KB) and 270 (60 KB), with used blocks of 100, 30 and 10 KB packed around them.',
   },
   {
     kind: 'example',
     title: 'Illustration 2. The fit policies, walked',
     steps: [
       'Take the census map as the allocator sees it: free holes at offset 100 (50 KB), offset 180 (80 KB) and offset 270 (60 KB) — the list every policy is about to read its own way.',
-      'So, the warm-up request of 40 KB: first fit scans from the bottom, the hole at 100 is the first that fits, and it is taken — leaving 50 − 40 = 10 KB behind.',
+      'So, the warm-up request of 40 KB: first fit scans from the bottom, the hole at 100 is the first that fits, and it is taken — leaving 50 − 40 = 10 KB behind. Ten kilobytes of shelf room, still free.',
       'Now, the same 40 KB under best fit: the smallest hole that fits is the 50-KB hole at 100 — the same pick, the same 10-KB leftover — so the warm-up does not separate the policies.',
       'Now, the request that does separate them: 55 KB. First fit scans — the hole at 100 fails (50 is below 55), the hole at 180 fits — so 180 is taken, leaving 80 − 55 = 25 KB.',
       'Now, best fit on the same 55 KB: the candidates that fit are 80 and 60, and 60 is smaller, so the hole at 270 is taken — leaving 60 − 55 = 5 KB, a sliver.',
@@ -297,32 +297,32 @@ export const blocks61a: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'The hole ledger. The census map — used blocks of 100, 30 and 10 KB around free holes of 50, 80 and 60 KB at offsets 100, 180 and 270 — read three ways for one 55-KB request: first fit takes the hole at 180 (the first big enough, 25 KB left), best fit takes the hole at 270 (60 KB the smallest that fits, 5 KB left), and worst fit rejoins first fit at 180 (80 KB the largest, 25 KB left).',
+    caption: 'The hole ledger. The census map — used blocks of 100, 30 and 10 KB around free holes of 50, 80 and 60 KB at offsets 100, 180 and 270 — is read three ways for one 55-KB request. First fit takes the hole at 180 (the first big enough, 25 KB left). Best fit takes the hole at 270 (60 KB, the smallest that fits, 5 KB left). Worst fit rejoins first fit at 180 (80 KB, the largest, 25 KB left).',
     svg: os61HoleLedgerSvg(),
   },
   {
     kind: 'table',
-    caption: 'The policy census on our own hole list — the request that separates them is 55 KB.',
+    caption: 'The policy census on our own hole list — the 55-KB request is the one that separates them.',
     head: ['Policy', 'The rule it follows', 'Its pick for 55 KB', 'The leftover it leaves'],
     rows: [
-      ['First fit', 'Allocate the first hole that is big enough — scanning can stop as soon as one is found', 'The hole at 180 — the first at least 55 KB (the 50-KB hole fails)', '80 − 55 = 25 KB at 180'],
-      ['Best fit', 'Allocate the smallest hole that is big enough — the whole list must be searched unless kept sorted by size', 'The hole at 270 — 60 KB is the smallest at least 55 KB', '60 − 55 = 5 KB at 270 — a sliver'],
-      ['Worst fit', 'Allocate the largest hole — the whole list must be searched here too', 'The hole at 180 — 80 KB is the largest hole on the map', '80 − 55 = 25 KB at 180 — the biggest leftover'],
+      ['First fit', 'Take the first hole that is big enough — scanning can stop as soon as one is found', 'The hole at 180 — the first at least 55 KB (the 50-KB hole fails)', '80 − 55 = 25 KB at 180'],
+      ['Best fit', 'Take the smallest hole that is big enough — the whole list must be searched unless kept sorted by size', 'The hole at 270 — 60 KB is the smallest at least 55 KB', '60 − 55 = 5 KB at 270 — a sliver'],
+      ['Worst fit', 'Take the largest hole — the whole list must be searched here too', 'The hole at 180 — 80 KB is the largest hole on the map', '80 − 55 = 25 KB at 180 — the biggest leftover'],
     ],
   },
   {
     kind: 'para',
-    text: 'Two honest footnotes close the allocation story. Simulations have consistently shown that first fit and best fit both beat worst fit on time and storage utilization, while neither of the two is a clear overall winner on utilization — first fit is generally faster, because its scan may stop early. And the policies’ leftovers — the 25-KB remainders and the 5-KB sliver of our own walk — are not bookkeeping trivia: they are the raw material of the disease this discipline cannot avoid. What churn does to those leftovers is the next section’s whole subject.',
+    text: 'Two honest footnotes close the allocation story. First: simulations have shown it again and again — first fit and best fit both beat worst fit on time and storage utilization, while neither of the two is a clear overall winner on utilization. First fit is generally faster, because its scan may stop early. Second: the policies’ leftovers — the 25-KB remainders and the 5-KB sliver of our own walk — are not bookkeeping trivia. They are the raw material of a disease this discipline cannot avoid. What churn does to those leftovers is the next section’s whole subject.',
   },
   {
     kind: 'terms',
     items: [
-      { term: 'hole', def: 'A contiguous block of free memory available for allocation. On our census map: holes at offsets 100 (50 KB), 180 (80 KB) and 270 (60 KB).' },
-      { term: 'variable-partition scheme', def: 'Allocation in partitions created to order, each holding exactly one process; the hole set’s shape is whatever past arrivals and departures left behind.' },
-      { term: 'dynamic storage-allocation problem', def: 'How to satisfy a request of size n from a list of free holes — the general problem the three fit policies answer.' },
-      { term: 'first fit', def: 'Allocate the first hole that is big enough; the scan can stop at the first fit.' },
-      { term: 'best fit', def: 'Allocate the smallest hole that is big enough; the whole list must be searched unless sorted by size.' },
-      { term: 'worst fit', def: 'Allocate the largest hole; the whole list must be searched, and the leftover is the largest.' },
+      { term: 'hole', def: 'One unbroken block of free memory, available for allocation. On our census map: holes at offsets 100 (50 KB), 180 (80 KB) and 270 (60 KB).' },
+      { term: 'variable-partition scheme', def: 'Allocation in partitions created to order, each holding exactly one process; the hole set’s shape is simply whatever past arrivals and departures left behind.' },
+      { term: 'dynamic storage-allocation problem', def: 'How to satisfy a request of size n from a list of free holes — the big general problem the three fit policies answer.' },
+      { term: 'first fit', def: 'Take the first hole that is big enough; the scan can stop at the first fit.' },
+      { term: 'best fit', def: 'Take the smallest hole that is big enough; the whole list must be searched unless kept sorted by size.' },
+      { term: 'worst fit', def: 'Take the largest hole; the whole list must be searched, and the leftover is the largest.' },
     ],
   },
 ]
@@ -378,22 +378,22 @@ ${refuse(440, 'worst fit', 'the largest hole: 80 KB', '80 &lt; 100 KB')}
 export const blocks61b: Block[] = [
   {
     kind: 'para',
-    text: 'Whatever the policy chose, the choice left something behind — and the leftovers are where the discipline’s disease lives. External fragmentation exists when there is enough total memory space to satisfy a request but the available spaces are not contiguous: storage has been fragmented into a large number of small holes. The condition is not exotic; it is the steady state of any variable-partition system. Every split of a too-large hole manufactures a remainder, every departure leaves a block-shaped gap, and churn grinds the free space into scattered pieces. In the worst case there is a block of wasted memory between every two processes — free, unusable, and mocking — while, had the pieces been one big free block, the system might have been able to run several more processes.',
+    text: 'Whatever the policy chose, the choice left something behind — and the leftovers are where the discipline’s disease lives. **External fragmentation** exists when there is enough total memory space to satisfy a request but the available spaces are not contiguous: storage has been fragmented into a large number of small holes. This is not a rare sickness; it is the steady state of any variable-partition system. Watch why. Every split of a too-large hole manufactures a remainder. Every departure leaves a block-shaped gap. And churn grinds the free space into scattered pieces. In the worst case there is a block of wasted memory between every two processes — free, unusable, and mocking — while, had the pieces been one big free block, the system might have been able to run several more processes.',
   },
   {
     kind: 'para',
-    text: 'Watch the disease build itself on our own map. The user partition began life as one large hole; processes arrived and were carved from it, each carving leaving a remainder; processes departed, leaving gaps that no later arrival happened to fit exactly. Nothing in that history required a mistake — every individual decision was sensible, every policy did its job, the bookkeeping was flawless. The result is still the census map: used blocks of 100, 30 and 10 KB separated by free holes of 50, 80 and 60 KB at offsets 100, 180 and 270. The free memory is all there; it is simply not in one place. And the price is not abstract — every refused process is one less resident job for chapter 3’s scheduler to multiplex, so the disease quietly taxes the whole system’s degree of multiprogramming.',
+    text: 'Watch the disease build itself on our own map. The user partition began life as one large hole. Processes arrived and were carved from it, each carving leaving a remainder. Processes departed, leaving gaps that no later arrival happened to fit exactly. Notice something unfair: nothing in that history required a mistake. Every individual decision was sensible, every policy did its job, the bookkeeping was flawless. The result is still the census map: used blocks of 100, 30 and 10 KB separated by free holes of 50, 80 and 60 KB at offsets 100, 180 and 270. The free memory is all there; it is simply not in one place. And the price is not pretend — every refused process is one less resident job for chapter 3’s scheduler to multiplex, so the disease quietly taxes the whole system’s degree of multiprogramming.',
   },
   {
     kind: 'para',
-    text: 'Now the witness — the one scene this lesson exists to plant in your memory. The three holes total 50 + 80 + 60 = 190 KB of free memory, nearly twice the size of many perfectly reasonable requests. A 100-KB process asks to be loaded, and the allocator walks its list: 50 is too small, 80 is too small, 60 is too small. First fit scans and finds nothing that fits; best fit searches for the smallest hole that fits and discovers that no hole fits at all; worst fit takes the largest hole on offer, the 80, and 80 is still 20 KB short of the request. All three policies refuse — the arriving process waits in a queue or is rejected outright — while almost two hundred kilobytes of memory sit idle.',
+    text: 'Now meet the witness — the one scene this lesson exists to plant in your memory. The three holes total 50 + 80 + 60 = 190 KB of free memory, nearly twice the size of many perfectly reasonable requests. A 100-KB process asks to be loaded, and the allocator walks its list. 50 is too small. 80 is too small. 60 is too small. First fit scans and finds nothing that fits. Best fit searches for the smallest hole that fits and discovers that no hole fits at all. Worst fit takes the largest hole on offer, the 80 — and 80 is still 20 KB short of the request. All three policies refuse — the arriving process waits in a queue or is rejected outright — while almost two hundred kilobytes of memory sit idle. Can you feel the unfairness? The memory is there. The one unbroken piece is not.',
   },
   {
     kind: 'example',
     title: 'Illustration 3. The fragmentation witness, audited',
     steps: [
       'Take the arithmetic first: the three holes total 50 + 80 + 60 = 190 KB of free memory — nearly twice the incoming request.',
-      'So, ask what the request actually needs: one contiguous block of 100 KB, because contiguity is this discipline’s non-negotiable demand.',
+      'So, ask what the request actually needs: one contiguous block of 100 KB, because contiguity is this discipline’s non-negotiable demand — no two-hole trick, no crumbs.',
       'Now, audit each policy: first fit scans 50, 80 and 60 and finds nothing at least 100 KB — refused; best fit looks for the smallest hole that is at least 100 KB and finds that no such hole exists — refused; worst fit takes the largest hole, 80 KB, and 80 is below 100 — refused.',
       'Check the best any policy could do: the largest single hole is 80 KB, still 20 KB short of the request.',
       'Hence the witness: 190 KB of capacity, zero ability to host one 100-KB request — external fragmentation, the disease of the discipline itself, not of any policy.',
@@ -402,30 +402,30 @@ export const blocks61b: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'The external-fragmentation witness. The census map holds free holes of 50, 80 and 60 KB — 190 KB in all — yet the 100-KB request is refused by every policy: first fit finds nothing that fits, best fit finds no fitting hole to be the smallest of, and worst fit’s best offer is 80 KB, still 20 KB short. The arithmetic beneath: 190 KB of capacity, 80 KB of contiguity.',
+    caption: 'The external-fragmentation witness. The census map holds free holes of 50, 80 and 60 KB — 190 KB in all — yet the 100-KB request is refused by every policy. First fit finds nothing that fits. Best fit finds no fitting hole to be the smallest of. Worst fit’s best offer is 80 KB, still 20 KB short. The arithmetic beneath: 190 KB of capacity, 80 KB of contiguity.',
     svg: os61FragmentationWitnessSvg(),
   },
   {
     kind: 'callout',
     tone: 'definition',
     title: 'External fragmentation',
-    text: 'External fragmentation exists when the total free memory suffices for a request but no single hole does — the free space lies scattered between the allocated blocks. Our witness: holes of 50, 80 and 60 KB, totalling 190 KB, refuse a 100-KB request under every fit policy. The memory is there; the contiguity is not. The name is “external” because the waste lies outside every allocated block, in the gaps between them.',
+    text: 'External fragmentation exists when the total free memory suffices for a request but no single hole does — the free space lies scattered between the allocated blocks. In five-year-old words: you have enough cookie crumbs to make one whole cookie, but crumbs are not a cookie — no single piece is big enough, and crumbs will not smash back together by themselves. Our witness: holes of 50, 80 and 60 KB, totalling 190 KB, refuse a 100-KB request under every fit policy. The memory is there; the contiguity is not. The name is “external” because the waste lies outside every allocated block, in the gaps between them.',
   },
   {
     kind: 'para',
-    text: 'A natural objection deserves a straight answer: the memory is there — why not simply hand the process two holes, 80 KB here and 20 KB there? Because everything built in this lesson so far assumes one block. The relocation register holds one base; logical address k maps to base + k; there is no register value that can mean “k maps here for a while, then somewhere else.” The contiguity demand is not an aesthetic preference of the allocator — it is a structural consequence of the one-base MMU. Hold that thought through the cure that follows, because the escape that finally works is exactly a base per piece of the program — and a per-piece base table is what 6.2 will call a page table.',
+    text: 'A natural objection deserves a straight answer. The memory is there — why not simply hand the process two holes, 80 KB here and 20 KB there? Because everything built in this lesson so far assumes one block. The relocation register holds one base; logical address k maps to base + k; there is no register value that can mean “k maps here for a while, then somewhere else.” So the contiguity demand is not a fussy preference of the allocator — it is a structural consequence of the one-base MMU. Hold that thought through the cure that follows, because the escape that finally works is exactly a base per piece of the program — and a per-piece base table is what 6.2 will call a page table.',
   },
   {
     kind: 'para',
-    text: 'No choice of policy rescues the system, though the choice does move the disease around. First fit is better for some systems, best fit for others, and even the detail of which end of a free block the allocator carves from — high end or low end — changes the shape of the leftovers left behind. The one thing no policy can do is place a request that no single hole can hold; arithmetic beats cleverness, every time. External fragmentation is a property of the discipline itself, not a bug in any of its policies.',
+    text: 'No choice of policy rescues the system, though the choice does move the disease around. First fit is better for some systems, best fit for others. Even the little detail of which end of a free block the allocator carves from — high end or low end — changes the shape of the leftovers left behind. But the one thing no policy can do is place a request that no single hole can hold. Arithmetic beats cleverness, every time. External fragmentation is a property of the discipline itself, not a bug in any of its policies.',
   },
   {
     kind: 'para',
-    text: 'Fragmentation has a second face, and it is the price of the classic attempt to avoid the first. To stop the hole set from grinding into slivers, the natural move is to abandon variable partitions for fixed ones: break physical memory into fixed-size blocks and allocate only in units of the block size. Then every request is served by whole blocks, whatever the map looks like, and the hole set can never fragment. But a process whose need is not an exact multiple of the block size receives slightly more memory than it asked for, and the difference is dead weight: internal fragmentation — unused memory internal to a partition, allocated to the process and untouchable by anyone else. On our own numbers: an 80-KB fixed partition hosting a 55-KB process strands 80 − 55 = 25 KB inside the partition, allocated, owned, never touched. The total internal waste of a system is the sum of these differences across all its allocations.',
+    text: 'Fragmentation has a second face, and it is the price of the classic attempt to avoid the first. To stop the hole set from grinding into slivers, the natural move is to abandon variable partitions for **fixed partitions**: break physical memory into fixed-size blocks and allocate only in units of the block size. Then every request is served by whole blocks, whatever the map looks like, and the hole set can never fragment. But here is the catch: a process whose need is not an exact multiple of the block size receives slightly more memory than it asked for, and the difference is dead weight. That is **internal fragmentation** — unused memory internal to a partition, allocated to the process and untouchable by anyone else. On our own numbers: an 80-KB fixed partition hosting a 55-KB process strands 80 − 55 = 25 KB inside the partition, allocated, owned, never touched. The total internal waste of a system is the sum of these differences across all its allocations.',
   },
   {
     kind: 'para',
-    text: 'The two wastes differ in every way that matters. External waste lies between allocations and belongs to no one; internal waste lies inside an allocation and belongs to someone who cannot use it. External waste can be slid together and rebuilt — that is the next section’s cure — while internal waste cannot be moved at all, because it is welded inside a partition the process owns. Say it as a slogan and keep it: external is a disease of placement, internal a disease of granularity.',
+    text: 'The two wastes differ in every way that matters. External waste lies between allocations and belongs to no one. Internal waste lies inside an allocation and belongs to someone who cannot use it. External waste can be slid together and rebuilt — that is the next section’s cure — while internal waste cannot be moved at all, because it is welded inside a partition the process owns. Say it as a slogan and keep it: external is a disease of placement, internal a disease of granularity.',
   },
   {
     kind: 'table',
@@ -442,16 +442,16 @@ export const blocks61b: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'The 50-percent rule — named, not derived',
-    text: 'Statistical analysis of first fit, run over long allocation histories, observes that given N allocated blocks, roughly another 0.5N blocks’ worth of memory is lost to fragmentation — so that as much as one-third of memory may be unusable. This lesson names the rule and declines to derive it: it is an empirical observation about what scanning-and-splitting does at scale, and it is historically the observation that motivated best-fit research. Keep it as a census line, not a theorem: N allocated, about 0.5N lost, one-third at risk.',
+    text: 'Statistical analysis of first fit, run over long allocation histories, observes that given N allocated blocks, roughly another 0.5N blocks’ worth of memory is lost to fragmentation — so that as much as one-third of memory may be unusable. In five-year-old words: when first fit plays the splitting game for a long, long time, about half as much space again as it handed out gets lost in slivers — for every two toy boxes it places, one more toy box’s worth of room ends up wasted. This lesson names the rule — the **50-percent rule** — and declines to derive it: it is an empirical observation about what scanning-and-splitting does at scale, and it is historically the observation that motivated best-fit research. Keep it as a census line, not a theorem: N allocated, about 0.5N lost, one-third at risk.',
   },
   { kind: 'heading', text: 'The Cure at This Level: Compaction' },
   {
     kind: 'para',
-    text: 'Compaction is the attempt to shuffle the contents of memory so as to place all the free memory together in one large block. The goal is exactly the reverse of the disease: instead of many scattered holes, one big hole. The simplest version walks the block table from the floor of the partition upward: every used block slides down until it touches the block below it, and the space it vacates joins the hole above. When the walk finishes, the used blocks form one solid prefix and every free byte has merged into a single hole at the top. On our census map the used blocks — 100 + 30 + 10 = 140 KB — would pack the bottom of the partition, and one 190-KB hole would stand above them: more than large enough for the 100-KB request that every policy just refused.',
+    text: '**Compaction** is the attempt to shuffle the contents of memory so as to place all the free memory together in one large block. The goal is exactly the reverse of the disease: instead of many scattered holes, one big hole. Picture pushing all the furniture to one wall of the room, so the middle opens up. The simplest version walks the block table from the floor of the partition upward: every used block slides down until it touches the block below it, and the space it vacates joins the hole above. When the walk finishes, the used blocks form one solid prefix and every free byte has merged into a single hole at the top. On our census map the used blocks — 100 + 30 + 10 = 140 KB — would pack the bottom of the partition, and one 190-KB hole would stand above them: more than large enough for the 100-KB request that every policy just refused.',
   },
   {
     kind: 'para',
-    text: 'The precondition is quiet but absolute: compaction is possible only if relocation is dynamic — done at execution time. If addresses were bound at assembly or load time, moving a process would be fatal: its physical landing spots would be literally written into its instructions, and after a slide every load and store would still name the old words — the moved process would read its neighbour’s memory or trap. But this lesson’s MMU adds the base register at run time, on every single reference, so a moved process needs exactly one change: a rewritten relocation register. No instruction changes and no data changes; the kernel performs one privileged store, and the process continues, now landing its logical words in a new neighbourhood. That is the whole legal basis of compaction — and it is why the register pair earned the opening section of this lesson.',
+    text: 'The precondition is quiet but absolute: compaction is possible only if relocation is **dynamic** — done at execution time. Why? Slide a labelled toy box, and its label must still point at the same toy. If addresses were bound at assembly or load time, moving a process would be fatal: its physical landing spots would be literally written into its instructions, and after a slide every load and store would still name the old words — the moved process would read its neighbour’s memory or trap. But this lesson’s MMU adds the base register at run time, on every single reference, so a moved process needs exactly one change: a rewritten relocation register. No instruction changes and no data changes; the kernel performs one privileged store, and the process continues, now landing its logical words in a new neighbourhood. That is the whole legal basis of compaction — and it is why the register pair earned the opening section of this lesson.',
   },
   {
     kind: 'algorithm',
@@ -465,16 +465,16 @@ export const blocks61b: Block[] = [
       { code: 'merge the space it vacated into the hole above it' },
       { code: 'repeat from the floor' },
     ],
-    note: 'Every used block above the floor is copied once. On our census map the walk moves 30 + 10 = 40 KB of used blocks and rebuilds one 190-KB hole — possible only because the base is added at run time, so a moved process is simply a process with a new register value.',
+    note: 'Every used block above the floor is copied once — each one pays a copying toll. On our census map the walk moves 30 + 10 = 40 KB of used blocks and rebuilds one 190-KB hole — possible only because the base is added at run time, so a moved process is simply a process with a new register value.',
   },
   {
     kind: 'para',
-    text: 'The cost is honest and unpopular. Every block above the floor must be copied — on our map, 30 + 10 = 40 KB of used blocks move so that 190 KB of contiguity can be rebuilt — and while the copy runs, the CPU is doing nothing but shuffling bytes. Compaction is also, at best, a patch: the very next allocation from the big hole splits it again, the splits leave slivers again, and the disease regrows from the same arithmetic. A system may compact after every refusal, or on a timer, or never — each schedule trades CPU time against admission, and none of them cures anything. That is the structural verdict this lesson has been building toward: the cure that actually survives is not cleverer shuffling of contiguous blocks — it is to stop demanding contiguity at all.',
+    text: 'The cost is honest and unpopular. Every block above the floor must be copied — on our map, 30 + 10 = 40 KB of used blocks move so that 190 KB of contiguity can be rebuilt — and while the copy runs, the CPU is doing nothing but shuffling bytes. Compaction is also, at best, a patch. The very next allocation from the big hole splits it again, the splits leave slivers again, and the disease regrows from the same arithmetic. A system may compact after every refusal, or on a timer, or never — each schedule trades CPU time against admission, and none of them cures anything. So here is the structural verdict this lesson has been building toward: the cure that actually survives is not cleverer shuffling of contiguous blocks — it is to stop demanding contiguity at all.',
   },
   {
     kind: 'terms',
     items: [
-      { term: 'external fragmentation', def: 'Free memory exists in total quantity sufficient for a request, but no single hole is large enough — the waste lives between the allocated blocks. Our witness: 190 KB free, a 100-KB request refused.' },
+      { term: 'external fragmentation', def: 'In total there is enough free memory for a request, but no single hole is large enough — the waste lives between the allocated blocks. Our witness: 190 KB free, a 100-KB request refused.' },
       { term: 'internal fragmentation', def: 'Memory allocated to a process but never used by it — the waste lives inside an allocated block. Our witness: an 80-KB fixed partition hosting a 55-KB process wastes 25 KB inside.' },
       { term: 'fixed partitions', def: 'Physical memory broken in advance into fixed-size blocks, allocated only in whole units — the scheme whose rounding waste is internal fragmentation.' },
       { term: 'the 50-percent rule', def: 'The empirical observation that first fit, given N allocated blocks, statistically loses about 0.5N blocks’ worth of memory to fragmentation — as much as one-third unusable. Named, not derived.' },
@@ -583,31 +583,31 @@ export const blocks61c: Block[] = [
   { kind: 'heading', text: 'Where the Discipline Dies of Its Own Arithmetic' },
   {
     kind: 'para',
-    text: 'Set the lesson’s numbers side by side and read the autopsy. The holes held 190 KB while the largest single hole held 80 — capacity without contiguity, and a 100-KB request refused by every policy in the house. The 50-percent rule says the condition is not an accident but a tendency: at scale, first fit statistically leaves about half the free-hole total in unusably small pieces. Compaction can rebuild the big hole, at the price of copying every block above the floor — 40 KB of copying on our map, to recover 190 KB of contiguity — and the very next allocation splits the recovered hole again. The discipline is not losing to bad luck; it is dying of its own arithmetic.',
+    text: 'Set the lesson’s numbers side by side and read the autopsy. The holes held 190 KB while the largest single hole held 80 — capacity without contiguity, and a 100-KB request refused by every policy in the house. The 50-percent rule says the condition is not an accident but a tendency: at scale, first fit statistically leaves about half the free-hole total in unusably small pieces. Compaction can rebuild the big hole — but it pays by copying every block above the floor. On our map that is 40 KB of copying to recover 190 KB of contiguity, and the very next allocation splits the recovered hole again. The discipline is not losing to bad luck. It is dying of its own arithmetic.',
   },
   {
     kind: 'para',
-    text: 'The escape is to drop the demand that kills it. Contiguous allocation’s non-negotiable is that a request of size n must find a single hole at least n large — and no policy, however clever, can satisfy that demand from a map ground into slivers. So the surviving cure changes the demand itself: permit the logical address space of a process to be noncontiguous in physical memory. Cut logical memory into fixed-size pages and physical memory into same-size frames, and any page can land in any free frame — a page-sized placement always finds a page-sized slot, whatever the map looks like. That is paging, the most common memory-management scheme in computing, and it is 6.2’s whole subject. External fragmentation dies by construction — no hole can ever be too small for a unit of one frame — while internal fragmentation survives only as sub-page rounding, the last residue of the disease this lesson diagnosed.',
+    text: 'The escape is to drop the demand that kills it. Contiguous allocation’s non-negotiable is that a request of size n must find a single hole at least n large — and no policy, however clever, can satisfy that demand from a map ground into slivers. So the surviving cure changes the demand itself: permit the logical address space of a process to be noncontiguous in physical memory. Cut logical memory into fixed-size **pages** and physical memory into same-size **frames**, and any page can land in any free frame — a page-sized placement always finds a page-sized slot, whatever the map looks like, like same-size puzzle pieces instead of one giant piece. That is **paging**, the most common memory-management scheme in computing, and it is 6.2’s whole subject. External fragmentation dies by construction — no hole can ever be too small for a unit of one frame — while internal fragmentation survives only as sub-page rounding, the last residue of the disease this lesson diagnosed.',
   },
   {
     kind: 'para',
-    text: 'What carries forward unchanged is the addressing machinery this lesson built. The two addresses stay; the MMU stays; the run-time addition of a base stays — the base simply shrinks from one register per process to one base per page, which is what a page table is. The resource thread continues too: chapter 5’s tables priced dedicated resources, memory is the biggest and most finely sliced one, and the page frame is the unit that will make preemption cheap — 6.3 will take frames away from running processes mid-flight, and 6.4 will price what happens when too few remain. The backing store that makes the whole illusion possible gets its own craft in chapter 7. Nothing you learned here is wasted; the discipline dies, but its registers inherit everything.',
+    text: 'What carries forward unchanged is the addressing machinery this lesson built. The two addresses stay. The MMU stays. The run-time addition of a base stays — the base simply shrinks from one register per process to one base per page, which is what a page table is. The resource thread continues too. Chapter 5’s tables priced dedicated resources, memory is the biggest and most finely sliced one, and the page frame is the unit that will make preemption cheap — 6.3 will take frames away from running processes mid-flight, and 6.4 will price what happens when too few remain. The backing store that makes the whole illusion possible gets its own craft in chapter 7. Nothing you learned here is wasted. The discipline dies, but its registers inherit everything.',
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'GATE lens — repeat marks',
-    text: 'Two numerical shapes from this lesson are repeat marks in GATE CSE and in UGC NET’s operating-systems portions. First, the translation: given a base, a limit and a logical address, produce the physical address or name the trap — and remember that the comparison is strict (legal means logical strictly below the limit; logical 1,024 with limit 1,024 traps). Second, the fit: given a hole list and a request, name each policy’s pick and its leftover — on our census, the 55-KB request separates first fit (the hole at 180, 25 KB left) from best fit (the hole at 270, 5 KB left) while worst fit rejoins first fit at 180. Train both directions: numbers to verdict, and verdict back to numbers.',
+    text: 'Two numerical shapes from this lesson are repeat marks in GATE CSE and in UGC NET’s operating-systems portions. First, the translation: given a base, a limit and a logical address, produce the physical address or name the trap — and remember the comparison is strict (legal means logical strictly below the limit; logical 1,024 with limit 1,024 traps). Second, the fit: given a hole list and a request, name each policy’s pick and its leftover — on our census, the 55-KB request separates first fit (the hole at 180, 25 KB left) from best fit (the hole at 270, 5 KB left), while worst fit rejoins first fit at 180. Train both directions: numbers to verdict, and verdict back to numbers.',
   },
   {
     kind: 'formula',
     name: 'The base-plus-limit translation',
     latex: '\\text{physical} = \\text{logical} + \\text{base} \\quad (\\text{legal only while } \\text{logical} < \\text{limit})',
-    note: 'The whole MMU of this lesson in one line. The base is added at run time — which is what lets a process move (compaction now, pages in 6.2); the limit is compared strictly — legal logicals run 0 through limit − 1, so with limit 1,024 the word 1,023 maps to 5,119 while 1,024 already traps.',
+    note: 'The whole MMU of this lesson in one line. The base is added at run time — which is what lets a process move (compaction now, pages in 6.2). The limit is compared strictly — legal logicals run 0 through limit − 1, so with limit 1,024 the word 1,023 maps to 5,119 while 1,024 already traps. One line: one adder, one guard.',
   },
   {
     kind: 'para',
-    text: 'Contiguous allocation was the first discipline, and it earned its retirement honestly: two registers, a hole list, three policies — and a disease no policy cures. The next lesson keeps the registers and abandons the contiguity. The frame is waiting.',
+    text: 'Contiguous allocation was the first discipline, and it earned its retirement honestly: two registers, a hole list, three policies — and a disease no policy can cure. The next lesson keeps the registers and drops the contiguity. The frame is waiting.',
   },
   {
     kind: 'quiz',
@@ -623,7 +623,7 @@ export const blocks61c: Block[] = [
           'None — the reference traps, because 730 lies at or beyond the limit.',
         ],
         answer: 0,
-        explain: 'The guard passes (730 is strictly below 1,024) and the adder performs the only arithmetic the scheme knows: 730 + 4,096 = 4,826, the pinned walk. Option 1 quotes a real landing, but the wrong one — 4,596 is where logical 500 lands; it is the other half of the same witness, not the answer to this reference. Option 2 adds the base to the limit (4,096 + 1,024 = 5,120), which is one past the last legal word — the exclusive end of the window, not a word any reference maps to. Option 3 forgets the MMU entirely: under execution-time binding the logical address is never sent to memory as-is — that is the entire point of the relocation register. Option 4 invents a violation: 730 is comfortably below 1,024, and the trap condition is logical at or above the limit, which 730 does not meet.',
+        explain: 'The guard passes (730 is strictly below 1,024) and the adder does the only arithmetic the scheme knows: 730 + 4,096 = 4,826, the pinned walk. Option 1 quotes a real landing, but the wrong one — 4,596 is where logical 500 lands, the other half of the same witness, not the answer to this reference. Option 2 adds the base to the limit (4,096 + 1,024 = 5,120) — that is one past the last legal word, the exclusive end of the window, not a word any reference maps to. Option 3 forgets the MMU entirely: under execution-time binding the logical address is never sent to memory as-is — that is the entire point of the relocation register. Option 4 invents a violation: 730 is comfortably below 1,024, and the trap condition is logical at or above the limit, which 730 does not meet.',
       },
       {
         q: 'Same process: base 4,096, limit 1,024. Which of these logical addresses traps?',
@@ -635,7 +635,7 @@ export const blocks61c: Block[] = [
           'None of these — the limit is compared against physical addresses, and 4,096 is legal.',
         ],
         answer: 1,
-        explain: 'The guard’s test is strict: a logical address is legal only while it lies strictly below the limit, and 1,024 equals the limit — equality fails, so the address traps before any addition, exactly as the pinned walk says. Option 0 is backwards: logical 0 is the first legal word and maps to the base itself, 4,096. Option 2 falls for the classic off-by-one — 1,023 is the last legal word (it maps to 5,119), and “last” does not mean “illegal”; this is the distractor to train against. Option 3 confuses the two registers’ jobs: 500 and 730 both lie below the limit and both map (to 4,596 and 4,826), and the guard never looks at physical addresses anyway. Option 4 misstates the operand — the limit is compared against the logical address, and 4,096 is a physical address, the window’s base.',
+        explain: 'The guard’s test is strict: a logical address is legal only while it lies strictly below the limit, and 1,024 equals the limit — equality fails, so the address traps before any addition, exactly as the pinned walk says. Option 0 is backwards: logical 0 is the first legal word, and it maps to the base itself, 4,096. Option 2 falls for the classic off-by-one — 1,023 is the last legal word (it maps to 5,119), and “last” does not mean “illegal”; this is the distractor to train against. Option 3 mixes up the two registers’ jobs: 500 and 730 both lie below the limit and both map (to 4,596 and 4,826), and the guard never looks at physical addresses anyway. Option 4 misstates the operand — the limit is compared against the logical address, and 4,096 is a physical address, the window’s base.',
       },
       {
         q: 'Free holes sit at offsets 100 (50 KB), 180 (80 KB) and 270 (60 KB). A 55-KB request arrives. Which hole does best fit choose, and what is left over?',
@@ -647,7 +647,7 @@ export const blocks61c: Block[] = [
           'No hole — 55 KB exceeds every hole, so the request is refused outright.',
         ],
         answer: 3,
-        explain: 'Best fit allocates the smallest hole that is big enough: the hole at 100 is out (50 is below 55), leaving 80 and 60 as the candidates, and 60 is smaller — so the hole at 270 is taken, leaving 60 − 55 = 5 KB, the pinned separation. Option 0 quotes first fit’s scanning rule, and the hole at 100 could not host the request anyway. Option 1 quotes worst fit’s rule; it is true that 80 KB is the largest hole, but that fact is irrelevant to best fit, which minimizes the leftover rather than maximizing headroom. Option 2 is first fit’s actual pick — 180 is the first hole that fits — and this 55-KB request is precisely the one chosen to separate the policies. Option 4 invents a refusal: refusals happen when no hole fits at all (the 100-KB witness), and two holes fit here.',
+        explain: 'Best fit takes the smallest hole that is big enough. The hole at 100 is out (50 is below 55), so the candidates are 80 and 60, and 60 is smaller — the hole at 270 is taken, leaving 60 − 55 = 5 KB, the pinned separation. Option 0 quotes first fit’s scanning rule — and the hole at 100 could not host the request anyway. Option 1 quotes worst fit’s rule: it is true that 80 KB is the largest hole, but that fact is irrelevant to best fit, which makes the leftover small rather than making headroom big. Option 2 is first fit’s actual pick — 180 is the first hole that fits — and this 55-KB request is exactly the one chosen to separate the policies. Option 4 invents a refusal: refusals happen when no hole fits at all (the 100-KB witness), and two holes fit here.',
       },
       {
         q: 'The same three holes — 50, 80 and 60 KB, totalling 190 KB — are all free when a 100-KB request arrives. Every fit policy refuses it. What is this failure called, and why does it happen?',
@@ -659,7 +659,7 @@ export const blocks61c: Block[] = [
           'Starvation — the request waits forever while smaller requests keep being served.',
         ],
         answer: 2,
-        explain: 'This is external fragmentation by definition: the total free memory (190 KB) far exceeds the request (100 KB), but the largest single hole is 80 KB, so no policy can place it — the waste lies between the allocated blocks, and the memory is there while the contiguity is not. Option 0 names the other disease: internal fragmentation is waste inside an allocated block, the fixed-partition rounding, and nothing here has been allocated too big. Option 1 cites the 50-percent rule, an empirical measurement of how much memory first fit leaves unusable at scale — a statistic about slivers, not the name of this event. Option 3 drags in the limit register, which guards one process’s address space; the allocator’s refusal involves no MMU register at all. Option 4 borrows chapter 5’s starvation — but starvation is indefinite waiting while others keep being served, whereas this request is not being overtaken in any queue: it is unplaceable outright, and no service order can ever host it.',
+        explain: 'This is external fragmentation by definition: the total free memory (190 KB) far exceeds the request (100 KB), but the largest single hole is 80 KB, so no policy can place it — the waste lies between the allocated blocks, and the memory is there while the contiguity is not. Option 0 names the other disease: internal fragmentation is waste inside an allocated block, the fixed-partition rounding, and nothing here was allocated too big. Option 1 cites the 50-percent rule — an empirical measurement of how much memory first fit leaves unusable at scale, a statistic about slivers, not the name of this event. Option 3 drags in the limit register, which guards one process’s address space; the allocator’s refusal uses no MMU register at all. Option 4 borrows chapter 5’s starvation — but starvation is waiting forever while others keep being served, and this request is not being overtaken in any queue: it is unplaceable outright, and no service order can ever host it.',
       },
       {
         q: 'Why is compaction — sliding every used block toward one end of memory — possible only when relocation is dynamic, bound at execution time?',
@@ -671,7 +671,7 @@ export const blocks61c: Block[] = [
           'Because the base is added at run time by the MMU: a moved process just needs its relocation register rewritten, and no address is burned into its code.',
         ],
         answer: 4,
-        explain: 'Compaction moves processes, and moving a process is safe only if no physical address is baked into it. Under dynamic relocation the MMU adds the base register on every reference at run time, so a moved process needs exactly one change — a rewritten relocation register, one privileged store — and its code is untouched: the pinned compaction honesty. Option 0 confuses the registers’ jobs: the limit guard protects the address space and plays no part in whether a move is legal. Option 1 describes hole coalescing, the bookkeeping merge that happens on releases; it neither enables nor explains moving live processes. Option 2 is true of many systems but irrelevant — operating-system placement does not decide whether user processes may be relocated. Option 3 inverts the cost: compaction copies the used blocks (the holes are what it is trying to create), and if it copied only holes it would copy nothing at all.',
+        explain: 'Compaction moves processes, and moving a process is safe only if no physical address is baked into it. Under dynamic relocation the MMU adds the base register on every reference at run time, so a moved process needs exactly one change — a rewritten relocation register, one privileged store — and its code is untouched: the pinned compaction honesty. Option 0 mixes up the registers’ jobs: the limit guard protects the address space and plays no part in whether a move is legal. Option 1 describes hole coalescing, the bookkeeping merge that happens on releases; it neither enables nor explains moving live processes. Option 2 is true of many systems but irrelevant — where the operating system sits does not decide whether user processes may be moved. Option 3 turns the cost upside down: compaction copies the used blocks (the holes are what it is trying to create), and if it copied only holes it would copy nothing at all.',
       },
     ],
   },
@@ -685,12 +685,12 @@ export const blocks61c: Block[] = [
           {
             q: 'A process runs with relocation register 4,096 and limit register 1,024. For each logical address — 730, 500, 1,024, 1,500 — give the physical address the memory receives, or name the trap.',
             solution: [
-              'Take the two registers as given: the base 4,096 is what gets added to every passing address, and the limit 1,024 is what the guard compares against, strictly.',
+              'Take the two registers as given: the base 4,096 is what gets added to every passing address, and the limit 1,024 is what the guard compares against — strictly.',
               'So, logical 730: the guard asks whether 730 lies below 1,024 — yes — and the adder computes 730 + 4,096 = 4,826.',
               'Now, logical 500: the guard passes it too, and 500 + 4,096 = 4,596.',
-              'Now, logical 1,024: the guard asks whether 1,024 lies below 1,024 — equality fails the strict test — so the address traps and is never added to anything.',
+              'Now, logical 1,024: the guard asks whether 1,024 lies below 1,024 — it is not; equality fails the strict test — so the address traps and is never added to anything.',
               'Now, logical 1,500: the guard fails it as well (1,500 is far above 1,024) — the second trap.',
-              'Check the window: legal logicals run 0 through 1,023, so legal physicals run 4,096 through 5,119 — and both mapped words, 4,826 and 4,596, sit inside it.',
+              'Check the window: legal logicals run 0 through 1,023, so legal physicals run 4,096 through 5,119 — and both mapped words, 4,826 and 4,596, sit inside it. Both landings are safe at home.',
               'Hence the walk: 730 → 4,826 and 500 → 4,596 map; 1,024 and 1,500 trap — two landings, two guards fired.',
             ],
             answer: 'Logical 730 maps to 4,826 and logical 500 maps to 4,596; logical 1,024 and 1,500 trap — the guard fires on any logical address at or above the limit.',
@@ -880,15 +880,15 @@ ${lane(140, 198, 'walk 2', '9,828', 'p = 9', '900', 'the same table', '9 → 4',
 export const blocks62a: Block[] = [
   {
     kind: 'para',
-    text: 'Lesson 6.1 ended with a verdict rather than a cure. We watched three free holes totaling 190 KB refuse a 100-KB request outright — the memory was there, the contiguity was not — and we priced the only repair, compaction, as a procedure both expensive and possible solely because the MMU relocates every address at run time. The deeper reading was uglier still: the disease never lived in the allocation policies. First-fit, best-fit and worst-fit merely read the same hole list three different ways; the disease lived in the demand itself — the demand that a process occupy one unbroken run of physical memory. This lesson removes the demand.',
+    text: 'Lesson 6.1 ended with a verdict, not a cure. Remember the sad game? Three free holes totaled 190 KB. A process asked for 100 KB. The answer was no — the memory was there, but no single hole was big enough. So we priced the only repair: compaction, sliding everything together. It is expensive, and it works only because the MMU relocates every address at run time. Now look closer, and the story turns uglier. The sickness never lived in the allocation policies. First-fit, best-fit and worst-fit merely read the same hole list three different ways. The sickness lived in the demand itself — the demand that a process occupy one unbroken run of physical memory. This lesson removes that demand. Watch what happens next.',
   },
   {
     kind: 'para',
-    text: 'The move is called paging, and its preparation is a pair of cuts. Cut the process\u2019s logical address space into fixed-size pieces called pages; cut physical memory into pieces of the very same size called frames. Because every page is exactly the size of every frame, any free frame can hold any page, and placement stops being a geometry problem — it becomes bookkeeping. A process\u2019s pages scatter across physical memory the way a manuscript\u2019s pages might sit pinned to different boards, and the scattering is not a defect but the point: no free frame can ever be the wrong size, so the external fragmentation of 6.1 cannot arise at all. The price is that every single memory access must now be translated through a table — and this lesson walks that translation, number by number.',
+    text: 'The move is called **paging**, and its preparation is a pair of cuts. Cut the process\u2019s logical address space into fixed-size pieces called **pages**. Cut physical memory into pieces of the very same size called **frames**. Every page is exactly the size of every frame — so think of a cookie tray: every cookie fits every slot. Any free frame can hold any page, and placement stops being a geometry problem. It becomes bookkeeping. A process\u2019s pages scatter across physical memory like cards tucked into different pockets, and the scattering is not a defect — it is the point. No free frame can ever be the wrong size, so the external fragmentation of 6.1 cannot arise at all. The price is that every single memory access must now be translated through a table. This lesson walks that translation, number by number.',
   },
   {
     kind: 'para',
-    text: 'One lesson, one machine, two bills answered. We build the page table and its walk on a small machine of our own — 16 pages of 1,024 bytes each — where every step of the arithmetic is small enough to check in your head. Then we face the two bills the walk hands us: the table itself grows too big when address spaces get real, which the two-level split answers; and the walk itself is too slow when every access pays it, which the translation look-aside buffer answers. Segmentation arrives at the end, named honestly as the other possible division of an address space. And 6.3 is already waiting just offstage: once pages are independent units, nothing forces all of them into memory at once — only some pages need to be resident, and virtual memory is born.',
+    text: 'Here is the plan for the lesson. We build the page table and its walk on a small machine of our own — 16 pages of 1,024 bytes each — where every step of the arithmetic is small enough to check in your head. Then two bills arrive, and we pay both. Bill one: the table itself grows too big when address spaces get real. The two-level split answers it. Bill two: the walk itself is too slow when every access pays it. The translation look-aside buffer answers it. Segmentation arrives at the end, named honestly as the other possible division of an address space. And 6.3 is already waiting just offstage: once pages are independent units, nothing forces all of them into memory at once. Only some pages need to be resident — and virtual memory is born.',
   },
   {
     kind: 'list',
@@ -904,50 +904,50 @@ export const blocks62a: Block[] = [
   { kind: 'heading', text: 'The Move: Same-Size Pieces on Both Sides' },
   {
     kind: 'para',
-    text: 'The definitions first, because everything else hangs on them. Physical memory is divided into fixed-size blocks called **frames**; a frame is the unit the allocator hands out, and its size is fixed by the hardware. A process\u2019s logical address space is divided into blocks of that same size called **pages**; a page is the unit of the process\u2019s demand. The equality is the entire trick. In 6.1 a request succeeded only where one sufficiently large hole existed; here a request for a page succeeds wherever any free frame exists, because every frame is a perfect fit. The backing store is cut the same way — into blocks the size of frames, or small clusters of them — so a page moves between disk and memory as a whole unit and is never re-packed.',
+    text: 'The definitions first, because everything else hangs on them. Physical memory is divided into fixed-size blocks called **frames**. A frame is the unit the allocator hands out, and its size is fixed by the hardware. A process\u2019s logical address space is divided into blocks of that same size called **pages**. A page is the unit of the process\u2019s demand. The equality is the entire trick. In 6.1 a request succeeded only where one sufficiently large hole existed. Here, a request for a page succeeds wherever any free frame exists, because every frame is a perfect fit. The backing store is cut the same way — into blocks the size of frames, or small clusters of them — so a page moves between disk and memory as a whole unit and is never re-packed.',
   },
   {
     kind: 'para',
-    text: 'Loading a process becomes a loop a first-year student could write. If the process spans n pages, the operating system takes n frames off its **free-frame list** — a plain list of unallocated frame numbers — and fills in the process\u2019s **page table** as it loads: page 0 goes into one frame and its frame number is recorded, page 1 goes into another, and so on. Two tables now exist, and the difference between them matters. The per-process page table maps that process\u2019s page numbers to frame numbers; the system-wide **frame table** has one entry per physical frame and records whether it is free or, if not, which page of which process holds it. The frame table is the allocator\u2019s ledger; the page table is the translator\u2019s map, and the translator consults it on every reference.',
+    text: 'Loading a process becomes a loop a first-year student could write. Say the process spans n pages. The operating system takes n frames off its **free-frame list** — a plain list of unallocated frame numbers — and fills in the process\u2019s **page table** as it loads. Page 0 goes into one frame, and its frame number is recorded. Page 1 goes into another. And so on. Two tables now exist, and the difference between them matters. The per-process page table maps that process\u2019s page numbers to frame numbers. The system-wide **frame table** has one entry per physical frame and records whether it is free or, if not, which page of which process holds it. The frame table is the allocator\u2019s ledger. The page table is the translator\u2019s map — and the translator consults it on every reference.',
   },
   {
     kind: 'para',
-    text: 'What dies, and what survives. External fragmentation dies by construction: a free frame is free frame-shaped, and there is no arrangement of pages that could make it unusable to another page. Internal fragmentation survives in miniature: a process whose last page is half empty still occupies a whole frame, so the waste is bounded by the tail of the last page — the fixed-partition disease of 6.1 returning, but capped at one page instead of poisoning the whole allocator. Compaction, 6.1\u2019s expensive rescue, becomes unnecessary rather than merely possible: there is nothing to slide together, because no arrangement of pages is better than any other. The disease that killed contiguity is dead the moment contiguity stops being required.',
+    text: 'So what dies, and what survives? External fragmentation dies by construction. A free frame is already frame-shaped, and no arrangement of pages can make it unusable to another page. Internal fragmentation survives in miniature. A process whose last page is half empty still occupies a whole frame, so the waste is bounded by the tail of the last page. That is the fixed-partition disease of 6.1 returning — but capped at one page instead of poisoning the whole allocator. Compaction, 6.1\u2019s expensive rescue, becomes unnecessary rather than merely possible. There is nothing to slide together, because no arrangement of pages is better than any other. The disease that killed contiguity is dead the moment contiguity stops being required.',
   },
   {
     kind: 'callout',
     tone: 'definition',
     title: 'Paging — the definition',
-    text: 'Physical memory is divided into fixed-size frames; each process\u2019s logical address space is divided into pages of the same size; a per-process page table maps page number to frame number, and the MMU performs the mapping on every memory reference. Any free frame may hold any page — which is why external fragmentation cannot arise: no free frame is ever the wrong size.',
+    text: 'Physical memory is divided into fixed-size frames; each process\u2019s logical address space is divided into pages of the same size; a per-process page table maps page number to frame number, and the MMU performs the mapping on every memory reference. Any free frame may hold any page — which is why external fragmentation cannot arise: no free frame is ever the wrong size. In five-year-old words: cut your drawing into little squares, and cut the wall into little squares of the very same size. Now any square of your drawing can be pinned onto any free square of the wall, and a lookup card tells you which square went where.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The allocator\u2019s whole job becomes \u201cnext from the list\u201d',
-    text: 'Compare the placement questions. In 6.1 the allocator asked \u201cwhere is a hole big enough, and which policy chooses it?\u201d — three policies, three answers, all eventually defeated by scattering. In paged memory the question is \u201cis the free-frame list empty?\u201d, and the answer is either \u201ctake the next frame\u201d or \u201cthe process must wait for memory\u201d. The entire science of placement evaporates; what replaces it is the translation machinery this lesson builds. That trade — placement for translation — looks like a terrible deal right up until you notice that translation can be cached, which is exactly where this lesson ends up.',
+    text: 'Compare the placement questions. In 6.1 the allocator asked \u201cwhere is a hole big enough, and which policy chooses it?\u201d — three policies, three answers, all eventually defeated by scattering. In paged memory the question is just \u201cis the free-frame list empty?\u201d The answer is either \u201ctake the next frame\u201d or \u201cthe process must wait for memory\u201d. The entire science of placement evaporates. What replaces it is the translation machinery this lesson builds. That trade — placement for translation — looks like a terrible deal right up until you notice something: translation can be cached. That is exactly where this lesson ends up.',
   },
   {
     kind: 'para',
-    text: 'One more gift falls out of the fixed-size cut, and it matters for everything from shared libraries to 6.3\u2019s copy-on-write trick. Because translation is per-page and per-process, two page tables may point their entries at the same frame: one read-only copy of shared code can serve many processes at once, each of which believes it owns that code privately. Chapter 2 introduced the address space as the private world of a process; paging is what makes the privacy affordable, because the private world and the physical one no longer need the same shape. Sharing is also where the protection bits inside a page-table entry earn their keep — a shared code page must be read-only for everyone, and the hardware must refuse a write. Those bits get their full census later in this lesson, once the walk itself is on the table.',
+    text: 'One more gift falls out of the fixed-size cut, and it matters for everything from shared libraries to 6.3\u2019s copy-on-write trick. Translation is per-page and per-process. So two page tables may point their entries at the same frame: one read-only copy of shared code can serve many processes at once, and each process believes it owns that code privately. Chapter 2 introduced the address space as the private world of a process. Paging is what makes the privacy affordable, because the private world and the physical one no longer need the same shape. Sharing is also where the protection bits inside a page-table entry earn their keep. A shared code page must be read-only for everyone, and the hardware must refuse a write. Those bits get their full census later in this lesson, once the walk itself is on the table.',
   },
   {
     kind: 'table',
     caption: 'The allocator before and after the move — 6.1 against 6.2.',
     head: ['The allocator\u2019s question', '6.1 — contiguous allocation', '6.2 — paging'],
     rows: [
-      ['Where may this unit live?', 'Anywhere one hole at least the unit\u2019s size fits', 'Any free frame — one page at a time'],
-      ['Can free memory scatter uselessly?', 'Yes — external fragmentation, the disease', 'No — every free frame fits every page'],
+      ['Where may this unit live?', 'Only where one hole at least the unit\u2019s whole size fits', 'Any free frame — one page at a time'],
+      ['Can free memory scatter uselessly?', 'Yes — external fragmentation, the disease we watched', 'No — every free frame fits every page, by construction'],
       ['What waste remains?', 'External holes, plus internal slack in fixed partitions', 'Internal only, capped at the last page\u2019s tail'],
-      ['What does the scheme cost?', 'Compaction to repair, possible only with dynamic relocation', 'A page table per process, and a translation on every access'],
-      ['What does the hardware add?', 'A base register and a limit register', 'The page-table walk — and, to save it, a TLB'],
+      ['What does the scheme cost?', 'Compaction to repair — possible only with dynamic relocation', 'A page table per process, and a translation on every single access'],
+      ['What does the hardware add?', 'A base register and a limit register', 'The page-table walk — and, to save the walk, a TLB'],
     ],
   },
   {
     kind: 'terms',
     items: [
-      { term: 'page', def: 'a fixed-size block of a process\u2019s logical address space — the unit the CPU\u2019s addresses are cut into.' },
-      { term: 'frame', def: 'a block of physical memory, the same size as a page — the unit the allocator hands out.' },
-      { term: 'page table', def: 'the per-process map from page number to frame number, consulted by the MMU on every reference.' },
+      { term: 'page', def: 'a little block of fixed size, cut out of a process\u2019s logical address space — the unit the CPU\u2019s addresses come in.' },
+      { term: 'frame', def: 'a little block of physical memory, exactly the size of a page — the unit the allocator hands out.' },
+      { term: 'page table', def: 'the per-process map from page number to frame number — the MMU consults it on every single reference.' },
       { term: 'page-table entry (PTE)', def: 'one row of the page table: a frame number plus the protection bits.' },
       { term: 'free-frame list', def: 'the kernel\u2019s list of unallocated frames — paging\u2019s entire placement policy is \u201ctake the next one\u201d.' },
       { term: 'frame table', def: 'the system-wide table with one entry per physical frame: free, or allocated to which page of which process.' },
@@ -956,16 +956,16 @@ export const blocks62a: Block[] = [
   { kind: 'heading', text: 'The Page Table and the Translation Walk' },
   {
     kind: 'para',
-    text: 'Every address the CPU generates is now two numbers glued together. The high-order bits form the **page number** p — which page this address lives in — and the low-order bits form the **page offset** (also called the displacement) d — where inside that page the byte sits. Hardware designers choose page sizes as powers of two precisely so that this split costs nothing at run time: with page size 2ⁿ, the low n bits ARE the offset and the bits above them ARE the page number, cut apart by wiring rather than by division. Our machine keeps the arithmetic gentle: 16 pages of 1,024 bytes each. Since 1,024 = 2¹⁰, the low ten bits of any address are its offset, four page-number bits sit above them, and the whole space is 16 × 1,024 = 16,384 bytes.',
+    text: 'Every address the CPU generates is now two numbers glued together. The high-order bits form the **page number** p — which page this address lives in. The low-order bits form the **page offset** (also called the displacement) d — where inside that page the byte sits. Hardware designers choose page sizes as powers of two for one friendly reason: it makes this split free. With page size 2ⁿ, the low n bits ARE the offset and the bits above them ARE the page number — cut apart by wiring rather than by division. Our machine keeps the arithmetic gentle: 16 pages of 1,024 bytes each. Since 1,024 = 2¹⁰, the low ten bits of any address are its offset. Four page-number bits sit above them. And the whole space is 16 × 1,024 = 16,384 bytes.',
   },
   {
     kind: 'equation',
     latex: 'p = \\lfloor a / 2^n \\rfloor, \\qquad d = a \\bmod 2^n',
-    note: 'The split of a logical address a under page size 2ⁿ: a division in form, a bit-slice in practice. On our machine n = 10, and the page number runs 0 through 15.',
+    note: 'The split of a logical address a under page size 2ⁿ: a division on paper, a bit-slice in practice. On our machine n = 10, and the page number runs 0 through 15.',
   },
   {
     kind: 'para',
-    text: 'The walk itself has three moves, and the MMU makes them on every single reference. First, extract the page number p and use it as an index into the page table — the page number was never a location, only a row number. Second, read the page-table entry at row p and take from it the frame number f, along with the protection bits we census shortly. Third, re-glue: build the physical address as the frame number times the page size, plus the offset. The offset is not looked up, not translated, not touched — it is carried across verbatim. The procedure, written as the hardware lives it:',
+    text: 'The walk itself has three moves, and the MMU makes them on every single reference. Move one: extract the page number p and use it as an index into the page table — the page number was never a location, only a row number. Move two: read the page-table entry at row p and take from it the frame number f, along with the protection bits we census shortly. Move three: re-glue — build the physical address as the frame number times the page size, plus the offset. The offset is not looked up, not translated, not touched. It is carried across verbatim. The procedure, written as the hardware lives it:',
   },
   {
     kind: 'algorithm',
@@ -986,12 +986,12 @@ export const blocks62a: Block[] = [
   {
     kind: 'figure',
     caption:
-      'The translation walk on our machine, both pinned witnesses shown as lanes. Left to right: the logical address splits into page and offset; the page number indexes the page table (16 rows, the two our walks touch highlighted); the offset bypasses the lookup entirely and meets the frame number at the re-glue. Walk 1: 5,243 → page 5, offset 123 → frame 2 → 2,171. Walk 2: 9,828 → page 9, offset 900 → frame 4 → 4,996.',
+      'The translation walk on our machine, both pinned walks shown as lanes. Left to right: the logical address splits into page and offset; the page number indexes the page table (16 rows, the two our walks touch highlighted); the offset skips the lookup entirely and meets the frame number at the re-glue. Walk 1: 5,243 → page 5, offset 123 → frame 2 → 2,171. Walk 2: 9,828 → page 9, offset 900 → frame 4 → 4,996.',
     svg: os62TranslationWalkSvg(),
   },
   {
     kind: 'para',
-    text: 'Now the machine runs. Our own frame map — the one this lesson uses everywhere — reads: page 5 lives in frame 2, page 9 lives in frame 4, and the other fourteen rows exist without needing numbers of their own yet. The CPU presents the logical address 5,243, and the MMU walks it end to end:',
+    text: 'Now the machine runs. Our own frame map — the one this lesson uses everywhere — reads: page 5 lives in frame 2, and page 9 lives in frame 4. The other fourteen rows exist, but they do not need numbers of their own yet. The CPU presents the logical address 5,243, and the MMU walks it end to end:',
   },
   {
     kind: 'example',
@@ -1007,23 +1007,23 @@ export const blocks62a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The second witness confirms the pattern on a different page. The CPU issues the logical address 9,828; the split lands on page 9, offset 900, and the map sends page 9 to frame 4. The re-glue closes the walk: 4 × 1,024 + 900 = 4,996. Notice what the two walks together demonstrate: the same small table served two addresses, and the two pages happened to sit in two different frames — page 5 in frame 2, page 9 in frame 4 — because nothing in the scheme cares which frame a page lands in. That indifference is the freedom that killed external fragmentation, seen this time from inside the hardware.',
+    text: 'The second walk confirms the pattern on a different page. The CPU issues the logical address 9,828; the split lands on page 9, offset 900, and the map sends page 9 to frame 4. The re-glue closes the walk: 4 × 1,024 + 900 = 4,996. Now notice what the two walks together demonstrate. The same small table served two addresses, and the two pages happened to sit in two different frames — page 5 in frame 2, page 9 in frame 4 — because nothing in the scheme cares which frame a page lands in. That indifference is the freedom that killed external fragmentation. Here it is, seen from inside the hardware.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The classic slip: re-gluing onto the page number',
-    text: 'The walk\u2019s last step glues the offset onto the FRAME number, and exam papers love the candidate who glues it onto the page number instead. Run that mistake on our first witness: 5 × 1,024 + 123 = 5,243 — the logical address walks in and the logical address walks out; no translation has occurred. The tell is structural: the physical address must be built from f, the number the TABLE returned, never from p, the number the table was asked about. If your answer to a translation question equals the logical address you were given, you have re-glued onto p.',
+    text: 'The walk\u2019s last step glues the offset onto the FRAME number — and exam papers love the candidate who glues it onto the page number instead. Run that mistake on our first walk: 5 × 1,024 + 123 = 5,243. The logical address walks in, and the logical address walks out. No translation has occurred. The tell is structural: the physical address must be built from f, the number the TABLE returned, never from p, the number the table was asked about. If your answer to a translation question equals the logical address you were given, you have re-glued onto p.',
   },
   {
     kind: 'callout',
     tone: 'theorem',
     title: 'Offset invariance',
-    text: 'If pages and frames share the size 2ⁿ, then every logical address a = p · 2ⁿ + d maps to physical = f · 2ⁿ + d with the same d: the low n bits are never translated. The page number is an index — a row in a table; the offset is a position inside a unit — and since every unit is the same size, the position means the same thing whichever unit holds the page. Carry d through the entire walk unchanged; it is p alone that the machinery replaces.',
+    text: 'If pages and frames share the size 2ⁿ, then every logical address a = p · 2ⁿ + d maps to physical = f · 2ⁿ + d with the same d: the low n bits are never translated. The page number is an index — a row in a table. The offset is a position inside a unit — and since every unit is the same size, the position means the same thing whichever unit holds the page. Carry d through the entire walk unchanged; it is p alone that the machinery replaces. In five-year-old words: when you move to a new house, the house number changes — but bed number 3 in the bunk room is still bed number 3. Nobody translates where you sleep inside the room.',
   },
   {
     kind: 'para',
-    text: 'What exactly is in a page-table entry, then? Enough for the walk, and a little more: the frame number, plus a handful of bits that say what may be done to this page — whether it is valid at all, whether it may be read, written, or executed, and two bookkeeping flags called dirty and referenced that we put to work when 6.3 starts evicting pages. On our machine\u2019s census the entry is a few bytes; on a real 32-bit machine the standard is 4 bytes per entry, a number the next section needs — because it multiplies a table straight past a megabyte.',
+    text: 'What exactly is in a page-table entry, then? Enough for the walk, and a little more. There is the frame number. Then a handful of bits that say what may be done to this page: whether it is valid at all, whether it may be read, written, or executed, and two bookkeeping flags called dirty and referenced, which we put to work when 6.3 starts evicting pages. On our machine\u2019s census the entry is a few bytes. On a real 32-bit machine the standard is 4 bytes per entry — a number the next section needs, because it multiplies a table straight past a megabyte.',
   },
 ]
 
@@ -1158,18 +1158,18 @@ ${head(632, 238, 0.759, -0.651, '#dc2626')}
 }
 
 export const blocks62b: Block[] = [
-  { kind: 'heading', text: 'The Table-Size Problem and the Two-Level Split' },
+  { kind: 'heading', text: 'The Table Grows Too Big — the Two-Level Split Answers' },
   {
     kind: 'para',
-    text: 'Our 16-page machine hides the problem it is about to cause. Count the map: sixteen entries, a few bytes each, small enough to keep anywhere. Now scale honestly to a machine with a 32-bit logical address space — for a long generation the standard width of a desktop processor — running 4-KB pages. The census runs two divisions. First, 4,096 bytes per page means the low twelve bits of every address are offsets, and the remaining twenty bits name pages, so the space holds 2²⁰ = 1,048,576 pages. Second, a flat page table needs one entry per page: 1,048,576 entries — one million, 1 M in the census\u2019s shorthand, or 1,024 K if you prefer your megabyte in kilos.',
+    text: 'Our 16-page machine hides the problem it is about to cause. Count its map: sixteen entries, a few bytes each — small enough to keep anywhere. Now scale honestly, to a machine with a 32-bit logical address space — for a long generation the standard width of a desktop processor — running 4-KB pages. The census runs two divisions. First: 4,096 bytes per page means the low twelve bits of every address are offsets, and the remaining twenty bits name pages. So the space holds 2²⁰ = 1,048,576 pages. Second: a flat page table needs one entry per page — 1,048,576 entries. One million, 1 M in the census\u2019s shorthand, or 1,024 K if you prefer your megabyte in kilos.',
   },
   {
     kind: 'para',
-    text: 'Now multiply by the entry size. At 4 bytes per page-table entry — the typical width on such machines — the single-level table comes to 4 MB per process. Sit with that number: 4 MB of map, per process, before the process has stored a single byte of its own. Compare it with 6.1\u2019s entire hardware budget, a base register and a limit register, where two registers did the whole job for a contiguous process. A 4-MB table cannot live in registers, so it lives in main memory, and a page-table base register (PTBR) points at it — which at least keeps context switches cheap, since switching page tables becomes switching one register. But the bill is real: with the table in memory, every memory reference now needs a memory reference just to read its own translation.',
+    text: 'Now multiply by the entry size. At 4 bytes per page-table entry — the typical width on such machines — the single-level table comes to 4 MB per process. Sit with that number: 4 MB of map, per process, before the process has stored a single byte of its own. Compare it with 6.1\u2019s entire hardware budget — a base register and a limit register, two registers doing the whole job for a contiguous process. A 4-MB table cannot live in registers. So it lives in main memory, and a page-table base register (PTBR) points at it. That at least keeps context switches cheap, since switching page tables becomes switching one register. But the bill is real: with the table in memory, every memory reference now needs a memory reference just to read its own translation.',
   },
   {
     kind: 'para',
-    text: 'The rescue applies paging\u2019s own trick to paging\u2019s own data: page the page table. Split the 2²⁰ entries as 2¹⁰ × 2¹⁰. A small outer page holds 1,024 entries, each pointing at an inner table that holds 1,024 entries; the outer page costs 1,024 × 4 B = 4 KB — exactly one frame — and so does every inner table. The logical address now cuts three ways: its twenty page-number bits split 10 + 10, so p₁ selects an outer entry and p₂ indexes within the inner table that entry points at, while the twelve offset bits ride along exactly as before. Because translation reads the outer table first and walks inward, this layout is also called a forward-mapped page table: the mapping is followed from the front of the address to the frame.',
+    text: 'The rescue applies paging\u2019s own trick to paging\u2019s own data: page the page table. Split the 2²⁰ entries as 2¹⁰ × 2¹⁰. A small outer page holds 1,024 entries, and each one points at an inner table of 1,024 entries. The outer page costs 1,024 × 4 B = 4 KB — exactly one frame — and so does every inner table. The logical address now cuts three ways. Its twenty page-number bits split 10 + 10: p₁ selects an outer entry, and p₂ indexes within the inner table that entry points at. The twelve offset bits ride along exactly as before. Because translation reads the outer table first and walks inward, this layout is also called a forward-mapped page table: the mapping is followed from the front of the address to the frame.',
   },
   {
     kind: 'example',
@@ -1185,33 +1185,33 @@ export const blocks62b: Block[] = [
     figures: [
       {
         caption:
-          'The two-level split of a 32-bit space: the address cuts p₁ | p₂ | d; a 1,024-entry outer page (4 KB) points at 1,024-entry inner tables (4 KB each); an invalid outer entry leaves its inner table absent — never allocated, the sparse win.',
+          'The two-level split of a 32-bit space: the address cuts p₁ | p₂ | d; a 1,024-entry outer page (4 KB) points at 1,024-entry inner tables (4 KB each); an invalid outer entry leaves its inner table absent — never allocated. That is the sparse win.',
         svg: os62TwoLevelTreeSvg(),
       },
     ],
   },
   {
     kind: 'para',
-    text: 'Where the win lives is in what stays ABSENT. Inner tables are allocated only when some outer entry needs them — that is, when the process actually touches a page in that 4-MB stretch of its address space — and an outer entry whose region was never touched simply marks itself invalid. A typical process is a sparse citizen of its own space: a code segment near one end, a stack at the other, a heap growing beside it, and an enormous middle of nothing. A flat table bills for all that nothing at 4 MB; the two-level table bills only for the corners actually used. The map shrinks toward the shape of the demand — and that same shape is exactly what 6.3\u2019s working sets will exploit one lesson from now.',
+    text: 'Where does the win live? In what stays ABSENT. Inner tables are allocated only when some outer entry needs them — that is, when the process actually touches a page in that 4-MB stretch of its address space. An outer entry whose region was never touched simply marks itself invalid. A typical process is a sparse citizen of its own space: a code segment near one end, a stack at the other, a heap growing beside it, and an enormous middle of nothing. A flat table bills for all that nothing at 4 MB. The two-level table bills only for the corners actually used. The map shrinks toward the shape of the demand — and that same shape is exactly what 6.3\u2019s working sets will exploit one lesson from now.',
   },
   {
     kind: 'para',
-    text: 'Two honest footnotes close the census. First, the split scales worse than it looks: as address spaces grow past 32 bits, the outer page itself grows, and the scheme answers by paging the outer page too — three levels, four levels, each level adding one more memory access to a walk that already feels slow. For 64-bit spaces the hierarchical answer becomes unwieldy, and the named alternatives — hashed page tables and inverted page tables — trade walk length for search instead. Second, this is architecture ground more than operating-system ground: the full x86-64 story, how many levels its tables run and which page sizes it offers, is owned by our sibling volume on computer organization and architecture, and we cross-reference it by name rather than repeat it here. Our business is the economics: levels cost accesses, and accesses are about to become the whole argument.',
+    text: 'Two honest footnotes close the census. First, the split scales worse than it looks: as address spaces grow past 32 bits, the outer page itself grows, and the scheme answers by paging the outer page too — three levels, four levels, each level adding one more memory access to a walk that already feels slow. For 64-bit spaces the hierarchical answer becomes unwieldy, and the named alternatives — hashed page tables and inverted page tables — trade walk length for search instead. Second, this is architecture ground more than operating-system ground. The full x86-64 story — how many levels its tables run, which page sizes it offers — is owned by our sibling volume on computer organization and architecture, and we cross-reference it by name rather than repeat it here. Our business is the economics: levels cost accesses, and accesses are about to become the whole argument.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The map is paged like the memory it maps',
-    text: 'Look at what the two-level split actually did: the outer page is exactly one frame, each inner table is exactly one frame, and an absent inner table is an unallocated frame. The translation machinery is built from the same unit it manages — self-similarity, all the way down. That is why the scheme grows by adding levels rather than by growing tables, and why the sparse-space win is structural rather than clever: the map can no more fragment your memory than the pages can.',
+    text: 'Look at what the two-level split actually did. The outer page is exactly one frame. Each inner table is exactly one frame. An absent inner table is an unallocated frame. The translation machinery is built from the same unit it manages — self-similarity, all the way down. That is why the scheme grows by adding levels rather than by growing tables, and why the sparse-space win is structural rather than clever: the map can no more fragment your memory than the pages can.',
   },
   { kind: 'heading', text: 'The TLB: a Cache of Translations' },
   {
     kind: 'para',
-    text: 'State the bill bluntly: with the page table in memory, every data reference pays two memory accesses — one to fetch the page-table entry, one to fetch the data itself — so memory runs at half speed. That is intolerable as a standing condition, and the fix is the oldest idea in computing: cache what is used repeatedly. The **translation look-aside buffer** (TLB) is a small, fast, associative store on the MMU\u2019s side of memory, holding a few recent TRANSLATIONS. Not data — translations. Each entry carries a page number, the frame number it maps to, and the protection bits that came along; presented with a page number, the TLB compares against all its keys at once and answers within nanoseconds whether it already knows where that page lives.',
+    text: 'State the bill bluntly: with the page table in memory, every data reference pays two memory accesses. One fetches the page-table entry. One fetches the data itself. Memory runs at half speed. That is intolerable as a standing condition, and the fix is the oldest idea in computing: cache what is used repeatedly. The **translation look-aside buffer** (TLB) is a small, fast, associative store on the MMU\u2019s side of memory, holding a few recent TRANSLATIONS. Not data — translations. Each entry carries a page number, the frame number it maps to, and the protection bits that came along. Present it with a page number, and it compares against all its keys at once, answering within nanoseconds whether it already knows where that page lives.',
   },
   {
     kind: 'para',
-    text: 'The order of operations decides the economics. On every reference the MMU asks the TLB first. A hit — the page number is already there — hands over the frame number immediately, and the reference proceeds with a single memory access, for the data itself. A miss means the full walk: read the page-table entry from memory, and only then fetch the data — two memory accesses — after which the pair of page number and frame number is installed in the TLB so that the next reference to that page hits. When the TLB is full, an entry must be evicted to make room, and the entries are few enough that this too is a small replacement problem — the same species of question 6.3 will ask about whole pages.',
+    text: 'The order of operations decides the economics. On every reference the MMU asks the TLB first. A hit — the page number is already there — hands over the frame number immediately, and the reference proceeds with a single memory access, for the data itself. A miss means the full walk: read the page-table entry from memory, and only then fetch the data — two memory accesses. Afterward, the pair of page number and frame number is installed in the TLB, so the next reference to that page hits. When the TLB is full, an entry must be evicted to make room, and the entries are few enough that this too is a small replacement problem — the same species of question 6.3 will ask about whole pages.',
   },
   {
     kind: 'algorithm',
@@ -1227,23 +1227,23 @@ export const blocks62b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'One refinement keeps the cache honest across process changes. TLB entries belong to processes — a translation is only true within one address space — so a naive TLB must be flushed at every context switch, throwing away its warm entries because the next process would otherwise read the previous one\u2019s frames. Hardware that stores an address-space identifier (ASID) in each entry does better: the tag names the owning process, entries whose ASID does not match the running process are treated as misses, and useful translations survive the switch. It is a small field doing a large favor — chapter 3\u2019s scheduler may move among processes freely without chapter 6 paying a translation tax on every move.',
+    text: 'One refinement keeps the cache honest across process changes. TLB entries belong to processes — a translation is only true within one address space. So a naive TLB must be flushed at every context switch, throwing away its warm entries; otherwise the next process would read the previous one\u2019s frames. Hardware that stores an address-space identifier (ASID) in each entry does better. The tag names the owning process. Entries whose ASID does not match the running process are treated as misses, and useful translations survive the switch. It is a small field doing a large favor — chapter 3\u2019s scheduler may move among processes freely without chapter 6 paying a translation tax on every move.',
   },
   {
     kind: 'derivation',
     title: 'The effective access time at a 90% hit ratio',
     statement:
-      'A machine prices a TLB consult at 20 ns and a memory access at 100 ns. If 90% of references find their page number already in the TLB, what does the average memory reference cost?',
+      'A machine prices a TLB consult at 20 ns and a memory access at 100 ns. Suppose 90% of references find their page number already waiting in the TLB. What does the average memory reference cost then?',
     steps: [
       {
         label: 'Price the hit lane',
         formula: 't_{\\text{hit}} = 20 + 100 = 120\\ \\text{ns}',
-        explanation: 'The TLB answers yes, then the data itself is fetched — one memory access rides along.',
+        explanation: 'The TLB answers yes. Then the data itself is fetched — one memory access rides along.',
       },
       {
         label: 'Price the miss lane',
         formula: 't_{\\text{miss}} = 20 + 100 + 100 = 220\\ \\text{ns}',
-        explanation: 'The TLB answers no — the consult is paid regardless — then the PTE is read from the page table in memory, then the data: two memory accesses.',
+        explanation: 'The TLB answers no. The consult is paid regardless. Then the PTE is read from the page table in memory, then the data: two memory accesses.',
       },
       {
         label: 'Weight by probability',
@@ -1274,7 +1274,7 @@ export const blocks62b: Block[] = [
   {
     kind: 'figure',
     caption:
-      'The TLB ledger. Every reference asks the TLB (20 ns) before anything else: a hit pays 20 + 100 = 120 ns — one memory access, the data; a miss pays 20 + 100 + 100 = 220 ns — the PTE fetch, then the data. Weighted, EAT = h × 120 + (1 − h) × 220: 130 ns at h = 90%, 121 ns at h = 99%, against the 100 ns of an unpaged access.',
+      'The TLB ledger. Every reference asks the TLB (20 ns) before anything else: a hit pays 20 + 100 = 120 ns — one memory access, the data; a miss pays 20 + 100 + 100 = 220 ns — the PTE fetch, then the data. Weighted, EAT = h × 120 + (1 − h) × 220: 130 ns at h = 90%, 121 ns at h = 99%, against the 100 ns of an unpaged access. The consult is paid on both lanes.',
     svg: os62TlbLedgerSvg(),
   },
   {
@@ -1287,15 +1287,15 @@ export const blocks62b: Block[] = [
     kind: 'callout',
     tone: 'warn',
     title: 'The classic slip: dropping the TLB\u2019s 20 ns from the miss lane',
-    text: 'The miss does not begin at the page table. The hardware still asked the TLB first, and waited 20 ns to be told no; only then does it pay 100 ns for the PTE and 100 ns for the data — 20 + 100 + 100 = 220 ns, not 200. The same slip in reverse shortchanges the hit lane (120 ns, not 100): the consult is the membership fee of asking, paid on both lanes. Every effective-access-time question on an examination paper is guarding this exact 20 ns.',
+    text: 'The miss does not begin at the page table. The hardware still asked the TLB first, and it waited 20 ns to be told no. Only then does it pay 100 ns for the PTE and 100 ns for the data — 20 + 100 + 100 = 220 ns, not 200. The same slip in reverse shortchanges the hit lane: 120 ns, not 100. The consult is the membership fee of asking, paid on both lanes. Every effective-access-time question on an examination paper is guarding this exact 20 ns.',
   },
   {
     kind: 'para',
-    text: 'Why believe in 99%? Because programs are creatures of habit. A loop executes from a few pages of code and touches a few pages of data, over and over, in a small window of time; a function call walks a stack that lives on one page for hundreds of pushes. The working set — the pages a process is actually using right now — is tiny next to the address space the process believes it owns, and the TLB needs to hold only a small set of translations to cover it. The 90% figure in our pinned arithmetic is the pessimistic end of the scale; real caches of translations sit close to the 99% case, which is why the weighted average barely notices that paging exists. The same locality, one level up, is the entire foundation of 6.3: only the working set truly needs to be resident.',
+    text: 'Why believe in 99%? Because programs are creatures of habit. A loop executes from a few pages of code and touches a few pages of data, over and over, in a small window of time. A function call walks a stack that lives on one page for hundreds of pushes. The working set — the pages a process is actually using right now — is tiny next to the address space the process believes it owns. The TLB needs to hold only a small set of translations to cover it. The 90% figure in our pinned arithmetic is the pessimistic end of the scale; real caches of translations sit close to the 99% case. That is why the weighted average barely notices that paging exists. The same locality, one level up, is the entire foundation of 6.3: only the working set truly needs to be resident.',
   },
   {
     kind: 'para',
-    text: 'Now open the page-table entry fully, because its extra bits are about to become the chapter\u2019s currency. The **valid bit** answers the question the walk never asks aloud — is this page in the process\u2019s space at all? An invalid entry means the reference traps to the operating system, and that trap is precisely the door 6.3 walks through: a page can be legitimate and resident-nowhere, and the valid bit was born to express it. The **dirty bit** records whether the page has been written since it was loaded; when 6.3 evicts a page, dirty decides between writing it back to the backing store and simply dropping it. The **referenced bit** records whether the page was touched recently — it is the evidence every practical replacement algorithm reads. And the **read/write/execute bits** are the permission check: the walk compares the access being attempted against what the page permits, and a mismatch traps. Memory protection thus arrives as a free rider on translation — checked in the same step as the frame lookup, with no second pass over the address — and the trap that a violation raises blocks the process exactly the way a wait did in chapter 4.',
+    text: 'Now open the page-table entry fully, because its extra bits are about to become the chapter\u2019s currency. The **valid bit** answers the question the walk never asks aloud: is this page in the process\u2019s space at all? An invalid entry means the reference traps to the operating system — and that trap is precisely the door 6.3 walks through. A page can be perfectly legitimate and resident nowhere, and the valid bit was born to say so. The **dirty bit** records whether the page has been written since it was loaded. When 6.3 evicts a page, dirty decides between writing it back to the backing store and simply dropping it. The **referenced bit** records whether the page was touched recently — it is the evidence every practical replacement algorithm reads. And the **read/write/execute bits** are the permission check: the walk compares the access being attempted against what the page permits, and a mismatch traps. Memory protection thus arrives as a free rider on translation — checked in the same step as the frame lookup, with no second pass over the address — and the trap that a violation raises blocks the process exactly the way a wait did in chapter 4.',
   },
   {
     kind: 'table',
@@ -1311,17 +1311,17 @@ export const blocks62b: Block[] = [
   {
     kind: 'terms',
     items: [
-      { term: 'translation look-aside buffer (TLB)', def: 'the small associative hardware cache of translations — page-number-to-frame-number pairs with their protection bits — consulted before the page table.' },
-      { term: 'hit ratio', def: 'the fraction of references whose page number the TLB already holds; the single number the effective access time depends on.' },
+      { term: 'translation look-aside buffer (TLB)', def: 'the small, fast hardware cache of translations — page-number-to-frame-number pairs with their protection bits — always asked before the page table.' },
+      { term: 'hit ratio', def: 'the fraction of references whose page number the TLB already holds — the single number the effective access time depends on.' },
       { term: 'effective access time (EAT)', def: 'the probability-weighted average cost of a memory reference: the hit lane priced by h, the miss lane by 1 − h.' },
-      { term: 'address-space identifier (ASID)', def: 'a per-process tag stored in TLB entries so translations can survive a context switch without being mistaken for another process\u2019s.' },
+      { term: 'address-space identifier (ASID)', def: 'a per-process tag stored in TLB entries, so translations can survive a context switch without being mistaken for another process\u2019s.' },
     ],
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The two numerical repeat marks',
-    text: 'The GATE CSE and UGC NET operating-systems lines drill this lesson twice, and both marks are numerical. First, the split and re-glue: given an address and a page size, produce the page number and offset, then the physical address — our witnesses 5,243 → 2,171 and 9,828 → 4,996 are exactly this shape. Second, the effective access time: weight the hit and miss lanes by the hit ratio — 130 ns at 90% and 121 ns at 99% on our pinned timing. Both answers are one line of arithmetic each, and both punish the same slips — the offset re-computed against the frame, the TLB\u2019s 20 ns dropped from the miss lane. Practice until each is a reflex.',
+    text: 'The GATE CSE and UGC NET operating-systems lines drill this lesson twice, and both marks are numerical. First, the split and re-glue: given an address and a page size, produce the page number and offset, then the physical address — our walks 5,243 → 2,171 and 9,828 → 4,996 are exactly this shape. Second, the effective access time: weight the hit and miss lanes by the hit ratio — 130 ns at 90% and 121 ns at 99% on our pinned timing. Both answers are one line of arithmetic each. Both punish the same slips: the offset re-computed against the frame, and the TLB\u2019s 20 ns dropped from the miss lane. Practice until each is a reflex.',
   },
 ]
 
@@ -1465,21 +1465,21 @@ export const blocks62c: Block[] = [
   { kind: 'heading', text: 'Segmentation, Named: Division by Meaning' },
   {
     kind: 'para',
-    text: 'Paging divided the address space by size — a decision the hardware made once, blind to what the bytes mean. The other classical division cuts where the programmer actually cuts: by logical unit. A program is not an undifferentiated strip of bytes; it has a code segment, a stack, a heap, data tables — units the programmer and the compiler can name — and segmentation is the scheme that maps each unit separately. A **segment** is a logical unit of the address space, and each segment gets its own base and limit pair: the base says where this unit begins in physical memory, the limit says how long it runs. The hardware is exactly 6.1\u2019s — an adder and a comparator — just issued once per segment instead of once per process.',
+    text: 'Paging divided the address space by size — a decision the hardware made once, blind to what the bytes mean. The other classical division cuts where the programmer actually cuts: by logical unit. A program is not one undifferentiated strip of bytes. It has a code segment, a stack, a heap, data tables — units the programmer and the compiler can name. Segmentation is the scheme that maps each unit separately. A **segment** is a logical unit of the address space, and each segment gets its own base and limit pair: the base says where this unit begins in physical memory, and the limit says how long it runs. The hardware is exactly 6.1\u2019s — an adder and a comparator — just issued once per segment instead of once per process.',
   },
   {
     kind: 'para',
-    text: 'Set the two divisions side by side, and each one\u2019s virtue is the other\u2019s defect. Paging divides by the frame: fixed size, invisible to the programmer, placeable anywhere — and blind; no page boundary means anything. Segmentation divides by meaning: the units are visible, exactly as big as their jobs, naturally protected (a code segment can be read-only as a whole) and naturally growing (a heap segment grows by raising its limit) — and expensive to place, because a segment of unusual size is just 6.1\u2019s request for a contiguous hole, all over again. The programmer\u2019s view and the protection model love segmentation; the allocator\u2019s ledger loves paging. The disease that killed contiguity is segmentation\u2019s inheritance: variable-size units placed as wholes re-create external fragmentation the moment they churn.',
+    text: 'Set the two divisions side by side, and each one\u2019s virtue is the other\u2019s defect. Paging divides by the frame: fixed size, invisible to the programmer, placeable anywhere — and blind, because no page boundary means anything. Segmentation divides by meaning: the units are visible, exactly as big as their jobs, naturally protected (a code segment can be read-only as a whole) and naturally growing (a heap segment grows by raising its limit) — and expensive to place, because a segment of unusual size is just 6.1\u2019s request for a contiguous hole, all over again. The programmer\u2019s view and the protection model love segmentation. The allocator\u2019s ledger loves paging. And the disease that killed contiguity is segmentation\u2019s inheritance: variable-size units placed as wholes re-create external fragmentation the moment they churn.',
   },
   {
     kind: 'para',
-    text: 'The resolution is the hybrid, and it is where the classical architectures converged. In paged segmentation, each segment\u2019s logical run of addresses is itself paged: the segment table\u2019s entries do not point at physical memory directly — they point at page tables. The segment supplies the shape (meaning, protection, growth, a base and limit in logical terms); the pages supply the placement (any free frame, no external fragmentation); and the walk concatenates them. Pure segmentation re-inherits 6.1\u2019s disease; pure paging hides the program\u2019s logical structure; the hybrid keeps both economies. How real 64-bit machines settled this question — what x86-64 kept of segmentation, what it retired, and how many levels its tables run — is computer-architecture ground, owned by our sibling volume on computer organization and architecture; we name it, cross-reference it, and leave it there.',
+    text: 'The resolution is the hybrid, and it is where the classical architectures converged. In paged segmentation, each segment\u2019s logical run of addresses is itself paged: the segment table\u2019s entries do not point at physical memory directly — they point at page tables. The segment supplies the shape: meaning, protection, growth, a base and limit in logical terms. The pages supply the placement: any free frame, no external fragmentation. The walk glues the two together. Pure segmentation re-inherits 6.1\u2019s disease. Pure paging hides the program\u2019s logical structure. The hybrid keeps both economies. How real 64-bit machines settled this question — what x86-64 kept of segmentation, what it retired, and how many levels its tables run — is computer-architecture ground, owned by our sibling volume on computer organization and architecture; we name it, cross-reference it, and leave it there.',
   },
   {
     kind: 'callout',
     tone: 'definition',
     title: 'Segment — the definition',
-    text: 'A logical unit of the address space — the code, the stack, the heap — mapped by its own base + limit pair: the base gives the unit\u2019s physical beginning, the limit its length. Paging divides an address space by the frame; segmentation divides it by meaning.',
+    text: 'A logical unit of the address space — the code, the stack, the heap — mapped by its own base + limit pair: the base gives the unit\u2019s physical beginning, the limit its length. Paging divides an address space by the frame; segmentation divides it by meaning. In five-year-old words: keep your toys in boxes by kind — one box for cars, one for blocks, one for bears — with a label on each box saying where it starts and how long it is. Paging instead cuts everything into same-size cubes and forgets the toy names.',
   },
   {
     kind: 'table',
@@ -1496,27 +1496,27 @@ export const blocks62c: Block[] = [
   {
     kind: 'terms',
     items: [
-      { term: 'segment', def: 'a logical unit of the address space — code, stack, heap — mapped by its own base + limit pair.' },
-      { term: 'segmentation', def: 'the scheme that divides the logical address space by meaning rather than by size.' },
+      { term: 'segment', def: 'a logical unit of the address space — the code, the stack, the heap — mapped by its own base + limit pair.' },
+      { term: 'segmentation', def: 'the scheme that divides the logical address space by meaning rather than by size — cut where the programmer cuts.' },
       { term: 'paged segmentation', def: 'the hybrid: segments give the logical shape, and each segment\u2019s pages are paged — the segment table points at page tables.' },
     ],
   },
   { kind: 'heading', text: 'The Illusion, Complete' },
   {
     kind: 'para',
-    text: 'Stand back and look at the machine this lesson built. An address space — the private, flat memory that chapter 2 promised every process — now walks through a memory management unit that splits it into page and offset, looks the page up in a per-process table (one level on our toy, two or more on real machines), re-glues the untouched offset onto a frame number, and gets the answer cached in a TLB so the walk almost never happens twice. Every process believes in one contiguous, private memory; physically, its pages are scattered across whatever frames the allocator had free, interleaved with every other process\u2019s pages and with shared code. The illusion is complete, and it is cheap — 130 ns at a 90% hit ratio, 121 ns at 99%, against the 100 ns of the raw memory underneath it.',
+    text: 'Stand back and look at the machine this lesson built. An address space — the private, flat memory that chapter 2 promised every process — now walks through a memory management unit. The unit splits the address into page and offset. It looks the page up in a per-process table (one level on our toy, two or more on real machines). It re-glues the untouched offset onto a frame number. And it keeps the answer cached in a TLB, so the walk almost never happens twice. Every process believes in one contiguous, private memory; physically, its pages are scattered across whatever frames the allocator had free, interleaved with every other process\u2019s pages and with shared code. The illusion is complete, and it is cheap: 130 ns at a 90% hit ratio, 121 ns at 99%, against the 100 ns of the raw memory underneath it.',
   },
   {
     kind: 'para',
-    text: 'And one door is visibly unlocked. The valid bit already permits a page to be nowhere at all — the trap it raises is just an event the operating system may answer. Lesson 6.3 opens that door deliberately and calls the result virtual memory: only some pages need to be resident; the rest live on the backing store — the file-system territory of chapter 7 — and are fetched on the fault, which blocks the process exactly the way a wait did in chapter 4. The dirty and referenced bits this lesson introduced become the evidence the replacement census reads, and the working-set arithmetic prices how many frames each process truly needs. The translation is finished; what remains is deciding what is worth translating — and that is the next lesson\u2019s whole argument.',
+    text: 'And one door is visibly unlocked. The valid bit already permits a page to be nowhere at all — the trap it raises is just an event the operating system may answer. Lesson 6.3 opens that door deliberately and calls the result virtual memory. Only some pages need to be resident; the rest live on the backing store — the file-system territory of chapter 7 — and are fetched on the fault, which blocks the process exactly the way a wait did in chapter 4. The dirty and referenced bits this lesson introduced become the evidence the replacement census reads, and the working-set arithmetic prices how many frames each process truly needs. The translation is finished. What remains is deciding what is worth translating — and that is the next lesson\u2019s whole argument.',
   },
   {
     kind: 'para',
-    text: 'For the examination lines, hold two reflexes. The address split and re-glue: page = address divided by page size, offset = the remainder, physical = frame × page size + offset — with our two witnesses (5,243 → 2,171 and 9,828 → 4,996) as the pattern to practice on. And the effective access time: weight the hit and miss lanes by the hit ratio, remembering that the TLB\u2019s consult is paid on both — 130 ns at 90%, 121 ns at 99%. Everything else this lesson built — the census, the two-level split, the ASID, the hybrid — attaches to those two arithmetics, which is why the papers return to them with fresh numbers every year.',
+    text: 'For the examination lines, hold two reflexes. The address split and re-glue: page = address divided by page size, offset = the remainder, physical = frame × page size + offset — with our two walks (5,243 → 2,171 and 9,828 → 4,996) as the pattern to practice on. And the effective access time: weight the hit and miss lanes by the hit ratio, remembering that the TLB\u2019s consult is paid on both — 130 ns at 90%, 121 ns at 99%. Everything else this lesson built — the census, the two-level split, the ASID, the hybrid — attaches to those two arithmetics. That is why the papers return to them with fresh numbers every year.',
   },
   { kind: 'quiz', title: 'Check yourself', items: [
     {
-      q: 'On our machine — 16 pages of 1,024 bytes, page 5 mapped to frame 2, page 9 mapped to frame 4 — the CPU issues the logical address 5,243. Where does the translation walk send it?',
+      q: 'On our machine — 16 pages of 1,024 bytes, page 5 mapped to frame 2, page 9 mapped to frame 4 — the CPU hands over the logical address 5,243. Where does the translation walk send it?',
       options: [
         'Page 5, offset 123 → frame 2 → physical 2 × 1,024 + 123 = 2,171',
         'Page 5, offset 123, but re-glued onto the page number: 5 × 1,024 + 123 = 5,243 — the physical address equals the logical one',
@@ -1526,7 +1526,7 @@ export const blocks62c: Block[] = [
       ],
       answer: 0,
       explain:
-        'The split is division by the page size: 5 × 1,024 = 5,120 and 5,243 − 5,120 = 123, so p = 5 and d = 123; the map\u2019s row 5 gives frame 2; the re-glue builds 2 × 1,024 + 123 = 2,171, which lands inside frame 2\u2019s span of 2,048 through 3,071. Option 1 commits the classic slip — gluing the offset onto the PAGE number returns the logical address itself, so no translation happened at all. Option 2 is an off-by-one remainder: 5,120 + 124 = 5,244, not 5,243, so the offset is 123. Option 3 slices decimal digits instead of dividing by 1,024 — page 52 cannot even exist in a 16-page space. Option 4 reads the wrong row of the map: that is 9,828\u2019s walk, not 5,243\u2019s; the page number comes from the address, never from the table.',
+        'The split is division by the page size: 5 × 1,024 = 5,120 and 5,243 − 5,120 = 123, so p = 5 and d = 123. Row 5 of the map gives frame 2. The re-glue builds 2 × 1,024 + 123 = 2,171, which lands inside frame 2\u2019s span of 2,048 through 3,071. Option 1 commits the classic slip — gluing the offset onto the PAGE number returns the logical address itself, so no translation happened at all. Option 2 is an off-by-one remainder: 5,120 + 124 = 5,244, not 5,243, so the offset is 123. Option 3 slices decimal digits instead of dividing by 1,024 — page 52 cannot even exist in a 16-page space. Option 4 reads the wrong row of the map: that is 9,828\u2019s walk, not 5,243\u2019s. The page number comes from the address, never from the table.',
     },
     {
       q: 'A machine prices a TLB consult at 20 ns and a memory access at 100 ns. At a 90% hit ratio, what is the effective access time?',
@@ -1539,7 +1539,7 @@ export const blocks62c: Block[] = [
       ],
       answer: 2,
       explain:
-        'The lanes first: a hit pays the consult plus one memory access, 20 + 100 = 120 ns; a miss pays the consult, the PTE fetch and the data, 20 + 100 + 100 = 220 ns. The EAT weights them: 0.9 × 120 + 0.1 × 220 = 108 + 22 = 130 ns. Option 0 prices only the hit lane — the 10% miss share is small, but its 220 ns cost contributes 22 ns and cannot be ignored. Option 1 prices only the miss lane — the worst case is a bound, not an average. Option 3 is the right arithmetic at the wrong ratio: 121 ns belongs to the 99% case. Option 4 drops the consult from the hit lane: in this priced model the 20 ns is paid on both lanes — the membership fee of asking.',
+        'First the lanes: a hit pays the consult plus one memory access, 20 + 100 = 120 ns; a miss pays the consult, the PTE fetch and the data, 20 + 100 + 100 = 220 ns. The EAT weights them: 0.9 × 120 + 0.1 × 220 = 108 + 22 = 130 ns. Option 0 prices only the hit lane — the 10% miss share looks small, but its 220 ns cost contributes 22 ns and cannot be ignored. Option 1 prices only the miss lane — the worst case is a bound, not an average. Option 3 is the right arithmetic at the wrong ratio: 121 ns belongs to the 99% case. Option 4 drops the consult from the hit lane: in this priced model the 20 ns is paid on both lanes — the membership fee of asking.',
     },
     {
       q: 'The census: a 32-bit logical address space, 4-KB pages, 4-byte page-table entries. How large is one process\u2019s single-level page table?',
@@ -1565,7 +1565,7 @@ export const blocks62c: Block[] = [
       ],
       answer: 3,
       explain:
-        'The TLB is the cache of TRANSLATIONS: each entry holds a page number, the frame number it maps to, and the protection bits that came along. A hit hands the MMU the frame number at once, so the reference pays one memory access — the data itself — instead of two (the PTE fetch, then the data). Option 0 describes a data cache; the TLB never holds bytes. Option 1 overstates the machinery — registers held small tables in 6.1\u2019s world, but a modern table is megabytes, which is the whole table-size problem. Option 2 is wrong on the census: the protection bits travel inside the TLB entry, which is why protection is checked even on a hit. Option 4 is confused twice over — the split is a free bit-slice, not a lookup, and the offset is never cached because it is never translated at all.',
+        'The TLB is the cache of TRANSLATIONS: each entry holds a page number, the frame number it maps to, and the protection bits that came along. A hit hands the MMU the frame number at once, so the reference pays one memory access — the data itself — instead of two (the PTE fetch, then the data). Option 0 describes a data cache; the TLB never holds bytes. Option 1 overstates the machinery — registers held small tables in 6.1\u2019s world, but a modern table is megabytes, which is the whole table-size problem. Option 2 is wrong on the census: the protection bits travel inside the TLB entry, which is why protection is checked even on a hit. Option 4 is confused twice over — the split is a free bit-slice, not a lookup, and the offset is never cached, because it is never translated at all.',
     },
     {
       q: 'Segmentation, named. Which sentence divides the two schemes honestly?',
@@ -1586,7 +1586,7 @@ export const blocks62c: Block[] = [
       level: 'L1',
       questions: [
         {
-          q: 'Split and re-glue, completely. Our machine has 16 pages of 1,024 bytes, with page 5 mapped to frame 2 and page 9 mapped to frame 4. Walk the logical address 5,243 end to end, then confirm that your answer lands inside frame 2\u2019s span of physical memory.',
+          q: 'Split and re-glue, completely. Our machine has 16 pages of 1,024 bytes, with page 5 mapped to frame 2 and page 9 mapped to frame 4. Walk the logical address 5,243 from end to end. Then confirm that your answer lands inside frame 2\u2019s span of physical memory.',
           solution: [
             'Take the logical address $5{,}243$ and the page size $1{,}024 = 2^{10}$: ten low bits of offset, the bits above them the page number.',
             'So, split by division: $5 \\times 1{,}024 = 5{,}120$, and $5{,}243 - 5{,}120 = 123$ — page 5, offset 123.',
@@ -1614,7 +1614,7 @@ export const blocks62c: Block[] = [
       level: 'L2',
       questions: [
         {
-          q: 'The TLB ledger, both ratios. With the TLB at 20 ns and memory at 100 ns, compute the hit cost, the miss cost, and the effective access time at 90% and at 99%. What did the nine extra points of hit ratio buy, and what property of real programs is it really buying?',
+          q: 'The TLB ledger, both ratios. With the TLB at 20 ns and memory at 100 ns, compute the hit cost, the miss cost, and the effective access time at 90% and at 99%. What did the nine extra points of hit ratio buy? And what property of real programs is it really buying?',
           solution: [
             'Take the hit lane: the TLB consult, then the data — $20 + 100 = 120$ ns.',
             'Now the miss lane: the consult, then the PTE fetch from the page table in memory, then the data — $20 + 100 + 100 = 220$ ns.',
@@ -1734,68 +1734,68 @@ function os63FaultWalkSvg(): string {
 }
 
 export const blocks63a: Block[] = [
-  { kind: 'heading', text: 'Virtual Memory: The Resident Set Now Shrinks' },
+  { kind: 'heading', text: 'Virtual Memory: Not Every Page Sits in a Frame' },
   {
     kind: 'para',
-    text: 'Lesson 6.2 built the translation: the MMU splits a virtual address, consults a page table — or hits the TLB first — and re-glues the offset onto a frame number. One assumption hid beneath all of that machinery: every page of the address space was already sitting in a frame, so the translation always had somewhere to go. Virtual memory is the daring sentence this lesson writes on top of it — the **resident set**, the subset of a process’s pages actually held in frames at a given moment, does not have to be the whole address space. The page table simply marks the absent pages, and the hardware agrees to complain the moment one of them is touched.',
+    text: 'Let us play a small game first. You have a big bookshelf at home. Your desk is tiny — only a few books fit on it. Do you need every book on the desk at once? No. The rest live on the shelf, and you fetch one when you need it. Lesson 6.2 built the translation: the MMU splits a virtual address, consults a page table — or hits the TLB first — and re-glues the offset onto a frame number. One assumption hid beneath all of that machinery. Every page of the address space was already sitting in a frame, so the translation always had somewhere to go. Virtual memory is the daring sentence this lesson writes on top of it. The **resident set** — the subset of a process’s pages actually held in frames at a given moment — does not have to be the whole address space. The page table simply marks the absent pages. The hardware agrees to complain the moment one of them is touched.',
   },
   {
     kind: 'para',
-    text: 'The complaint is the whole design. Recall from 6.2’s protection census that every page-table entry carries a valid bit; under virtual memory that bit does double duty. Valid means both “this reference is legal” and “this page is in a frame right now.” Invalid means either “illegal address” or — the new case this lesson lives in — “legal page, but it lives on the backing store”: the secondary storage that holds the pages not currently resident, usually a swap-space region on a disk or NVM device. Chapter 7’s file systems own that storage; here we need only the contract, which has two clauses. Any page can be fetched from the store into a frame, and any modified page can be written back to it.',
+    text: 'That complaint is the whole design. Remember 6.2’s protection census? Every page-table entry carries a valid bit. Under virtual memory, that bit does double duty. Valid means two things at once: “this reference is legal” and “this page is in a frame right now.” Invalid can mean “illegal address.” Or it can mean — the new case this lesson lives in — “legal page, but it lives on the **backing store**.” The backing store is the secondary storage that holds the pages not currently resident: usually a swap-space region on a disk or NVM device. Think of it as the big shelf behind the desk. Chapter 7’s file systems own that storage. Here we need only the contract, and it has two clauses. Any page can be fetched from the store into a frame. And any modified page can be written back to it.',
   },
   {
     kind: 'para',
-    text: 'Why would anyone believe a program can run with pieces of itself missing? Because real programs are rarely whole at any instant. Error-handling code may wait its entire life for an error that never arrives; arrays are declared grand and used small; options and features are compiled in and touched once a year. And even a program that eventually touches everything does not touch everything at once — its references cluster into neighborhoods, a habit called **locality of reference**, which 6.4 will measure as the working set. Virtual memory bets the machine on that clustering, and the bet pays three ways: programs escape the size of physical memory, more processes fit in the same RAM (raising CPU utilization with no new hardware), and a program loads only the pieces it actually uses.',
+    text: 'Why would anyone believe a program can run with pieces of itself missing? Because real programs are rarely whole at any instant. Think of a toy chest on a rainy day — you only take out the toys you are playing with right now. Error-handling code may wait its entire life for an error that never arrives. Arrays are declared grand and used small. Options and features are compiled in and touched once a year. And even a program that eventually touches everything does not touch everything at once. Its references cluster into neighborhoods, a habit called **locality of reference**, which 6.4 will measure as the working set. Virtual memory bets the machine on that clustering, and the bet pays three ways. Programs escape the size of physical memory. More processes fit in the same RAM, raising CPU utilization with no new hardware. And a program loads only the pieces it actually uses.',
   },
   {
     kind: 'para',
-    text: 'Notice what the bet permits: the sum of the resident sets no longer has to equal the sum of the address spaces — it only has to fit in the frames. A machine with modest DRAM can run programs whose footprints, added together, far exceed it, because at any instant each process truly needs only its resident set, and the backing store holds the remainder. This is the separation of logical memory from physical memory: a program is compiled for its address space, not for the DRAM. And 6.1’s worries about where to place a segment quietly dissolve once pages can live anywhere — or nowhere until demanded.',
+    text: 'Notice what the bet permits. The sum of the resident sets no longer has to equal the sum of the address spaces — it only has to fit in the frames. So a machine with modest DRAM can run programs whose footprints, added together, far exceed it. At any instant, each process truly needs only its resident set, and the backing store holds the remainder. This is the separation of logical memory from physical memory: a program is compiled for its address space, not for the DRAM. And 6.1’s worries about where to place a segment quietly dissolve, once pages can live anywhere — or nowhere until demanded.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The conspiracy of silence',
-    text: 'A virtual-memory system is a maintained illusion. The hardware half knows only two moves — translate, or trap. The software half, the page-fault handler, quietly fetches whatever is missing and lets the instruction run again, and the process itself is never told; from inside, every address it touches behaves as if it had always been resident. Transparency is not a courtesy here, it is the design contract — if programs had to know which pages were resident, every program would become a memory manager, and the whole edifice would collapse.',
+    text: 'A virtual-memory system is a maintained illusion. In five-year-old words: the computer plays pretend, and from your seat the pretend is always true. The hardware half knows only two moves — translate, or trap. The software half, the page-fault handler, quietly fetches whatever is missing and lets the instruction run again. The process itself is never told. From inside, every address it touches behaves as if it had always been resident. Transparency is not a courtesy here — it is the design contract. If programs had to know which pages were resident, every program would become a memory manager, and the whole edifice would collapse.',
   },
   {
     kind: 'terms',
     items: [
       {
         term: 'virtual memory',
-        def: 'the separation of logical memory (the address space each program sees) from physical memory (the frames the machine owns), so a process can run with only part of its pages resident.',
+        def: 'the trick that keeps logical memory — the address space each program sees — separate from physical memory — the frames the machine actually owns — so a process can run with only part of its pages resident.',
       },
       {
         term: 'resident set',
-        def: 'the pages of a process actually held in frames at a given moment; under virtual memory a subset of the address space, not all of it.',
+        def: 'the pages of a process actually held in frames right now; under virtual memory it is a subset of the address space, never the whole thing.',
       },
       {
         term: 'backing store',
-        def: 'the secondary storage (a swap-space region on disk or NVM) holding the pages not currently resident — the other half of every page’s life, managed by ch.7’s file systems.',
+        def: 'the secondary storage (a swap-space region on disk or NVM) holding the pages not currently resident — the big shelf behind the desk, the other half of every page’s life, managed by ch.7’s file systems.',
       },
       {
         term: 'locality of reference',
-        def: 'the observed clustering of a program’s references into small neighborhoods over time — the habit that makes demand paging affordable, measured in 6.4 as the working set.',
+        def: 'the observed clustering of a program’s references into small neighborhoods over time — a habit, like playing with one toy set at a time — that makes demand paging affordable, measured in 6.4 as the working set.',
       },
     ],
   },
-  { kind: 'heading', text: 'Demand Paging: The Fault That Is Not an Error' },
+  { kind: 'heading', text: 'Demand Paging: The Fault That Is Not a Mistake' },
   {
     kind: 'para',
-    text: '**Demand paging** is the lazy implementation of the bet: bring a page into a frame only when some reference demands it, and never before. The name is literal — pages arrive on demand, first use first, and a page never referenced is never loaded at all. To the eye a demand-paged system looks exactly like 6.2’s plain paging with one convention changed: at any moment some PTEs say invalid, and touching one raises a **page fault** — a trap into the kernel, not an error report. The kernel’s entire job is to make each trap a self-erasing event.',
+    text: '**Demand paging** is the lazy implementation of the bet. Like a tidy child, the computer brings out one toy at a time. Bring a page into a frame only when some reference demands it — and never before. The name is literal. Pages arrive on demand, first use first. A page never referenced is never loaded at all. To the eye, a demand-paged system looks exactly like 6.2’s plain paging with one convention changed: at any moment some PTEs say invalid. Touching one raises a **page fault** — a trap into the kernel, not an error report. The kernel’s entire job is to make each trap a self-erasing event.',
   },
   {
     kind: 'para',
-    text: 'The mechanism deserves its own staircase — a seven-step walk in our own narration, and the single most examinable sequence in this seat. Every step is forced by the one before it, and the last step is the reason none of the others matter unless it works. Read it once for the flow and once for the costs: only one of these steps is expensive, and that step is the one the rest of the chapter tries to avoid.',
+    text: 'The mechanism deserves its own staircase: a seven-step walk in our own narration, and the single most examinable sequence in this seat. Every step is forced by the one before it. The last step is the reason none of the others matter unless it works. Read it once for the flow, and once for the costs. Only one of these steps is expensive — and that step is the one the rest of the chapter tries to avoid.',
   },
   {
     kind: 'list',
     marker: 'decimal',
     items: [
-      'The invalid reference. The CPU presents a virtual address; the MMU walks the translation and finds the PTE’s valid bit clear — the translation cannot complete.',
-      'The trap. The MMU raises a page fault, saving the registers and the restart point of exactly the instruction that faulted.',
+      'The invalid reference. The CPU presents a virtual address. The MMU walks the translation and finds the PTE’s valid bit clear — the translation cannot complete.',
+      'The trap. The MMU raises a page fault. It saves the registers and the restart point of exactly the instruction that faulted.',
       'The kernel check. The OS consults its tables (kept with the process control block) and finds the page legitimate but resident nowhere — the backing store knows where it lives.',
-      'The frame find. A free frame is taken from the free-frame list — or, when none is free, a victim page is chosen for eviction, the subject of this lesson’s census.',
-      'The disk read. The page is read from the backing store into that frame — the step that costs milliseconds where everything else costs microseconds.',
+      'The frame find. A free frame is taken from the free-frame list — or, when none is free, a victim page is chosen for eviction. That choice is the subject of this lesson’s census.',
+      'The disk read. The page is read from the backing store into that frame. This step costs milliseconds where everything else costs microseconds.',
       'The PTE update. The entry is rewritten: valid set, frame number filled in.',
       'The restart. The instruction that faulted runs a second time — and this time the translation succeeds. The process never learns the page was missing.',
     ],
@@ -1808,65 +1808,65 @@ export const blocks63a: Block[] = [
   },
   {
     kind: 'example',
-    title: 'Illustration 1. Walk one never-resident reference through the seven steps.',
+    title: 'Illustration 1. Walk one never-resident reference through all seven steps.',
     steps: [
-      'Take a single instruction — a load from a word on page 3 of a freshly exec’d process — issued when page 3 has never been touched.',
-      'So, the MMU splits the virtual address, reads page 3’s PTE, and finds the valid bit clear: the translation cannot complete.',
-      'Now, the hardware gives up quietly — it raises a page-fault trap, saving the registers and the restart point of exactly this instruction.',
+      'Take a single instruction: a load from a word on page 3 of a freshly exec’d process. Page 3 has never been touched.',
+      'So, the MMU splits the virtual address, reads page 3’s PTE, and finds the valid bit clear — the translation cannot complete.',
+      'Now, the hardware gives up quietly. It raises a page-fault trap, saving the registers and the restart point of exactly this instruction.',
       'Check the kernel’s side: the backing-store map says page 3 is legitimate, part of the executable, but resident nowhere.',
       'So, the handler takes a frame from the free-frame list and asks the disk to read page 3 into it.',
       'When the read completes, the PTE is rewritten — valid set, frame number filled in.',
       'Hence the restart: the same load runs a second time, the translation now resolves, and the process never learns the page was missing.',
     ],
     answer:
-      'One fault costs roughly a disk access — milliseconds — where an ordinary reference costs nanoseconds; the illusion holds only because faults are rare.',
+      'One fault costs roughly a disk access — milliseconds — where an ordinary reference costs nanoseconds. The illusion holds only because faults are rare.',
   },
   {
     kind: 'para',
-    text: 'Step 7 hides the deepest engineering constraint in the whole scheme: any instruction must be restartable after a fault at any point of its execution. For most instructions this is nearly free — the trap saved the program counter and the registers, so the instruction simply re-executes from the top; a fault on the instruction fetch refetches it, and a fault on an operand refetches, decodes, and fetches again. The hard case is a single instruction that modifies several locations — picture a character-block move that straddles a page boundary and faults halfway through, with half the destination already overwritten. Architectures answer in one of two ways: touch both ends of both blocks before moving anything, so any fault happens before the first modification, or keep the overwritten values in temporary registers so the instruction can be unwound and repeated. Either way the same rule survives: the second run must be indistinguishable from a first run that never faulted.',
+    text: 'Step 7 hides the deepest engineering constraint in the whole scheme. Any instruction must be restartable after a fault, at any point of its execution. For most instructions this is nearly free: the trap saved the program counter and the registers, so the instruction simply re-executes from the top. A fault on the instruction fetch refetches it. A fault on an operand refetches, decodes, and fetches again. The hard case is a single instruction that modifies several locations. Picture a character-block move that straddles a page boundary and faults halfway through, with half the destination already overwritten. Architectures answer in one of two ways. Touch both ends of both blocks before moving anything, so any fault happens before the first modification. Or keep the overwritten values in temporary registers, so the instruction can be unwound and repeated. Either way the same rule survives: the second run must be indistinguishable from a first run that never faulted.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'A fault is a serviced event, not a failure',
-    text: 'On a legitimate page, a fault is normal, expected, and budgeted — the system noticing that a lazy promise has come due. Termination is reserved for genuinely illegal addresses, the case where the kernel check fails. An infinite fault loop means the handler updated the wrong entry — a bug, not a policy. Examiners probe exactly this seam: the walk ends in a restart, not in a signal, not in a retry queue, and not in a termination.',
+    text: 'On a legitimate page, a fault is normal, expected, and budgeted — the system noticing that a lazy promise has come due. In five-year-old words: the toy is not broken. You are just telling the grown-up, “I need the next piece — please fetch it.” Termination is reserved for genuinely illegal addresses, the case where the kernel check fails. An infinite fault loop means the handler updated the wrong entry — a bug, not a policy. Examiners probe exactly this seam: the walk ends in a restart. Not in a signal, not in a retry queue, and not in a termination.',
   },
   {
     kind: 'para',
-    text: 'Pushed to its limit the scheme is called **pure demand paging**: the process starts with zero pages resident, so the very first instruction fetch traps, then the next, then the next — until the working neighborhood has assembled itself in frames. Locality is what keeps this from being absurd: once the hot pages arrive, the fault rate collapses, and the opening storm is repaid by every later reference that finds its page already there. While the disk works, the faulting process is blocked exactly as a wait blocks it — chapter 4’s monitors and chapter 3’s scheduler simply see a process that cannot run right now, and the CPU is lent elsewhere until the read completes. That lending is not charity; it is why the millisecond cost does not idle the whole machine.',
+    text: 'Pushed to its limit, the scheme is called **pure demand paging**. The process starts with zero pages resident. So the very first instruction fetch traps, then the next, then the next — until the working neighborhood has assembled itself in frames. Locality is what keeps this from being absurd. Once the hot pages arrive, the fault rate collapses, and the opening storm is repaid by every later reference that finds its page already there. While the disk works, the faulting process is blocked exactly as a wait blocks it. Chapter 4’s monitors and chapter 3’s scheduler simply see a process that cannot run right now, and the CPU is lent elsewhere until the read completes. That lending is not charity. It is why the millisecond cost does not idle the whole machine.',
   },
   {
     kind: 'para',
-    text: 'The arrangement leans on a supply of frames. The OS keeps a **free-frame list** — a pool of unassigned frames ready to satisfy faults and to absorb growth of stack or heap segments — and frames leaving the pool are zero-filled on demand before handover, so a previous process’s contents never leak into yours. As faults consume the pool it shrinks, and when it falls below a threshold it must be repopulated; repopulating it means evicting pages that somebody still owns. Choosing whom to evict is the replacement question — the census of this lesson’s second half.',
+    text: 'The arrangement leans on a supply of frames. The OS keeps a **free-frame list** — a pool of unassigned frames, ready to satisfy faults and to absorb growth of stack or heap segments. Frames leaving the pool are zero-filled on demand before handover, so a previous process’s contents never leak into yours. As faults consume the pool, it shrinks. When it falls below a threshold, it must be repopulated. And repopulating it means evicting pages that somebody still owns. Choosing whom to evict is the replacement question — the census of this lesson’s second half.',
   },
   {
     kind: 'para',
-    text: 'First, the bill — because everything downstream depends on faults being rare. Let $p$ be the fraction of references that fault, and let the **effective access time** (EAT) be the average cost of one reference. An unpaged reference pays only the memory access; a faulted reference pays the full service: the trap, the disk transfer, and the restart. The average is the probability-weighted sum of the two:',
+    text: 'First, the bill — because everything downstream depends on faults being rare. Let $p$ be the fraction of references that fault. Let the **effective access time** (EAT) be the average cost of one reference. An unpaged reference pays only the memory access. A faulted reference pays the full service: the trap, the disk transfer, and the restart. The average is the probability-weighted sum of the two:',
   },
   {
     kind: 'equation',
     latex: 'EAT = (1 - p)\\,t_{\\mathrm{mem}} + p\\,t_{\\mathrm{fault}}',
-    note: 'The pinned composition: the unpaged fraction pays the memory access; the faulted fraction pays the entire service — trap, transfer, restart.',
+    note: 'The pinned composition: the unpaged fraction pays the memory access. The faulted fraction pays the entire service — trap, transfer, restart.',
   },
   {
     kind: 'para',
-    text: 'Now make the numbers honest. Take 6.2’s pinned memory access of 100 ns — the same figure that anchored the TLB walk — and grant the fault service the kindest possible reading of “a disk access”: one flat millisecond, 1,000,000 ns, with no queue and no seek lottery. One fault service is then ten thousand ordinary accesses, so even a microscopic $p$ drags the average toward the cliff. At one fault per thousand references the EAT is already about 1,100 ns — an eleven-fold slowdown bought by a rate that sounds negligible. The curve is not a slope, it is a cliff: the average stays flat only while $p$ stays microscopic, and every mechanism in the rest of this chapter exists to keep it there.',
+    text: 'Now make the numbers honest. Take 6.2’s pinned memory access of 100 ns — the same figure that anchored the TLB walk. Grant the fault service the kindest possible reading of “a disk access”: one flat millisecond, 1,000,000 ns, with no queue and no seek lottery. One fault service is then ten thousand ordinary accesses. So even a microscopic $p$ drags the average toward the cliff. At one fault per thousand references, the EAT is already about 1,100 ns — an eleven-fold slowdown bought by a rate that sounds negligible. The curve is not a slope; it is a cliff. The average stays flat only while $p$ stays microscopic. Every mechanism in the rest of this chapter exists to keep it there.',
   },
   {
     kind: 'derivation',
     title: 'How small must the fault rate be?',
     statement:
-      'Grant the fault service a single flat millisecond — the kindest reading of “milliseconds” — and let the memory access keep 6.2’s pinned 100 ns. How small must the fault rate be for the paging overhead to stay under 10%?',
+      'Give the fault service a single flat millisecond — the kindest reading of “milliseconds” — and let the memory access keep 6.2’s pinned 100 ns. How small must the fault rate be, for the paging overhead to stay under 10%?',
     steps: [
       {
         label: 'Write the average',
         formula: 'EAT = (1 - p) \\times 100 + p \\times 1{,}000{,}000 \\text{ ns}',
-        explanation: 'The pinned composition: an unpaged reference costs 100 ns; a faulted one pays the whole granted service.',
+        explanation: 'The pinned composition: an unpaged reference costs 100 ns. A faulted one pays the whole granted service.',
       },
       {
         label: 'Collect the terms',
         formula: 'EAT = 100 + 999{,}900\\,p \\text{ ns}',
-        explanation: 'Expand and group: the coefficient of $p$ is the excess of the service over one memory access — 1,000,000 minus 100.',
+        explanation: 'Expand and group. The coefficient of $p$ is the excess of the service over one memory access — 1,000,000 minus 100.',
       },
       {
         label: 'Impose the budget',
@@ -1880,19 +1880,19 @@ export const blocks63a: Block[] = [
       },
     ],
     result:
-      'To keep the slowdown under 10%, the fault rate must stay below roughly $p = 10^{-5}$ — fewer than one fault per $100{,}000$ references. A single granted millisecond outweighs ten thousand ordinary accesses.',
+      'To keep the slowdown under 10%, the fault rate must stay below roughly $p = 10^{-5}$ — fewer than one fault per $100{,}000$ references. One single granted millisecond outweighs ten thousand ordinary accesses.',
   },
   {
     kind: 'formula',
     name: 'Effective access time (demand paging)',
     latex: 'EAT = (1 - p)\\,t_{\\mathrm{mem}} + p\\,t_{\\mathrm{fault}}',
-    note: 'Read it as a budget: the fault rate must be small enough that the faulted fraction’s millisecond-scale service cannot dominate the average.',
+    note: 'Read it as a budget. The fault rate must stay small enough that the faulted fraction’s millisecond-scale service cannot dominate the average.',
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The GATE lens on this seat',
-    text: 'The seven-step walk (above all the restart and its reason), the EAT composition and its arithmetic, the census counts on our string — FIFO 12, LRU 15, clock 15 on three frames, LRU 12 on four — and the Belady witness, FIFO 9 on three frames but 10 on four, are repeat marks with numerical answers. Reproduce the walks and the numbers reproduce themselves; that is the entire preparation strategy for this material.',
+    text: 'The seven-step walk (above all the restart and its reason), the EAT composition and its arithmetic, the census counts on our string — FIFO 12, LRU 15, clock 15 on three frames, LRU 12 on four — and the Belady witness, FIFO 9 on three frames but 10 on four: all of these are repeat marks with numerical answers. Learn to reproduce the walks, and the numbers reproduce themselves. That is the entire preparation strategy for this material.',
   },
   {
     kind: 'terms',
@@ -1903,7 +1903,7 @@ export const blocks63a: Block[] = [
       },
       {
         term: 'page fault',
-        def: 'the trap raised when a reference meets an invalid PTE — for a legitimate page, the trigger of the seven-step service walk; for an illegal address, a termination.',
+        def: 'the trap raised when a reference meets an invalid PTE. For a legitimate page, it is the trigger of the seven-step service walk. For an illegal address, it is a termination.',
       },
       {
         term: 'pure demand paging',
@@ -2136,11 +2136,11 @@ export const blocks63b: Block[] = [
   { kind: 'heading', text: 'Copy-on-Write: fork() Pays Only for What Changes' },
   {
     kind: 'para',
-    text: 'Chapter 2 introduced the process-creation pair: fork() duplicates a running process, and exec() immediately throws the duplicate’s image away and loads a new program. Watch that sequence from the memory system’s chair and a scandal appears — the naive fork copies the parent’s entire address space, page by page, into fresh frames, and most of that copying is performed for a customer who never shows up. The child execs, the copied pages are discarded, and the machine has spent an entire address space’s worth of copying to buy a few instructions of duplicated life. Virtual memory supplies the repair, and the repair is pure table-craft.',
+    text: 'Imagine a friend lends you a giant sticker book. You want to add exactly one sticker. Would you photocopy the whole book first? Of course not. Chapter 2 introduced the process-creation pair: fork() duplicates a running process, and exec() immediately throws the duplicate’s image away and loads a new program. Watch that sequence from the memory system’s chair and a scandal appears. The naive fork copies the parent’s entire address space, page by page, into fresh frames. Most of that copying is performed for a customer who never shows up. The child execs, the copied pages are discarded, and the machine has spent an entire address space’s worth of copying to buy a few instructions of duplicated life. Virtual memory supplies the repair, and the repair is pure table-craft.',
   },
   {
     kind: 'para',
-    text: '**Copy-on-write** (COW) is the repair’s name. At fork time the kernel does not copy; it maps the child’s page table onto the parent’s frames, entering every shared page in both tables with both entries marked read-only. No frame is duplicated — the fork becomes an exercise in building one more page table, the machinery 6.2 already built, run twice. The pages carry a private agreement between hardware and kernel: read all you like, but the first write will talk to the manager.',
+    text: '**Copy-on-write** (COW) is the repair’s name. At fork time the kernel does not copy. It maps the child’s page table onto the parent’s frames, entering every shared page in both tables with both entries marked read-only. No frame is duplicated at all. The fork becomes an exercise in building one more page table — the machinery 6.2 already built, run twice. The pages carry a private agreement between hardware and kernel: read all you like, but the first write will talk to the manager.',
   },
   {
     kind: 'figure',
@@ -2150,17 +2150,17 @@ export const blocks63b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The manager is the page-fault handler wearing its other hat. The child’s first write to a shared page meets a read-only PTE and traps — this time as a **protection fault** rather than a not-resident fault. The handler recognizes the copy-on-write marking, takes one frame from the free-frame list, copies that single page into it, re-points the child’s PTE at the copy with the write permission restored, and restarts the write. The bill follows the damage, and only the damage: a fork of a 1-GB address space in which the child writes one page copies one page, not a gigabyte. The parent’s untouched gigabyte is never duplicated at all — and by symmetry the rule protects both sides, since a write by the parent is trapped and serviced exactly the same way.',
+    text: 'The manager is the page-fault handler wearing its other hat. The child’s first write to a shared page meets a read-only PTE and traps — this time as a **protection fault**, not a not-resident fault. The handler recognizes the copy-on-write marking. It takes one frame from the free-frame list, copies that single page into it, re-points the child’s PTE at the copy with the write permission restored, and restarts the write. The bill follows the damage — and only the damage. A fork of a 1-GB address space in which the child writes one page copies one page, not a gigabyte. The parent’s untouched gigabyte is never duplicated at all. And by symmetry the rule protects both sides, since a write by the parent is trapped and serviced exactly the same way.',
   },
   {
     kind: 'para',
-    text: 'Two corollaries follow. First, chapter 2’s cheap-fork argument is now literal: the fork/exec pattern stops being wasteful, because the copy never happens for pages exec would discard anyway — cost tracks change, not size. Second, the same sharing machinery carries past fork: system libraries map read-only into many address spaces at once, so one physical copy of the standard C library serves every process that links it, and none of them can tell, because none of them is allowed to write it. BSD-flavored systems add vfork(), an even barer variant in which the parent suspends while the child borrows the address space outright — safe only for the exec-immediately pattern, and living proof that the copy was always optional.',
+    text: 'Two corollaries follow. First, chapter 2’s cheap-fork argument is now literal. The fork/exec pattern stops being wasteful, because the copy never happens for pages exec would discard anyway — cost tracks change, not size. Second, the same sharing machinery carries past fork. System libraries map read-only into many address spaces at once, so one physical copy of the standard C library serves every process that links it. And none of them can tell, because none of them is allowed to write it. BSD-flavored systems add vfork(), an even barer variant: the parent suspends while the child borrows the address space outright. It is safe only for the exec-immediately pattern — and living proof that the copy was always optional.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'Virtual memory is what makes fork cheap',
-    text: 'Without copy-on-write, fork’s cost is proportional to the address space; with it, the cost is proportional to what the child actually changes. The 1-GB address space that writes one page pays for one page. That inversion — pricing by use rather than by declaration — is the practical face of this entire chapter, and it recurs wherever virtual memory meets the resource questions of chapter 5: dedicated devices are priced by possession, but a page frame is priced by touch.',
+    text: 'Without copy-on-write, fork’s cost is proportional to the address space. With it, the cost is proportional to what the child actually changes. The 1-GB address space that writes one page pays for one page. That inversion — pricing by use rather than by declaration — is the practical face of this entire chapter. It recurs wherever virtual memory meets the resource questions of chapter 5: dedicated devices are priced by possession, but a page frame is priced by touch.',
   },
   {
     kind: 'terms',
@@ -2182,11 +2182,11 @@ export const blocks63b: Block[] = [
   { kind: 'heading', text: 'The Replacement Census: Three Policies, One String' },
   {
     kind: 'para',
-    text: 'Sooner or later the free-frame list runs dry — and on purpose. The system over-commits memory deliberately, admitting more processes than the frames could hold fully resident, because it knows most of most programs is idle; that was the opening bet. Then the day arrives: a fault is served, the handler reaches for the free-frame list, and the list is empty — every frame belongs to somebody. Terminating the faulting process breaks the transparency promise, because a program dying for a page the OS promised to lazy-load is a broken promise. Swapping out an entire process is heavy machinery for a one-page need. The proportionate answer is **page replacement**: choose a victim, evict it, and hand its frame to the faulting page.',
+    text: 'Sooner or later the free-frame list runs dry — and on purpose. The system over-commits memory deliberately. It admits more processes than the frames could hold fully resident, because it knows most of most programs is idle. That was the opening bet. Then the day arrives. A fault is served, the handler reaches for the free-frame list — and the list is empty. Every frame belongs to somebody. Terminating the faulting process breaks the transparency promise: a program dying for a page the OS promised to lazy-load is a broken promise. Swapping out an entire process is heavy machinery for a one-page need. The proportionate answer is **page replacement**: choose a victim, evict it, and hand its frame to the faulting page.',
   },
   {
     kind: 'para',
-    text: 'The seven-step walk grows one branch at step 4. When no free frame exists, “find a free frame” becomes “choose a **victim**” — and the choice drags a cost with it. If the victim is dirty — its modify bit, from 6.2’s protection census, records that the page has been written since it was last read in — its contents must be written back to the backing store before the frame is reused. If the victim is clean, the write-back is skipped entirely: an unmodified page is already faithfully represented on the store, and code pages are the classic case, since they are read in and never written. The dirty bit is thus a halver of I/O, and practical policies grow a second obligation alongside “pick well”: prefer clean victims when quality is otherwise equal.',
+    text: 'The seven-step walk grows one branch at step 4. When no free frame exists, “find a free frame” becomes “choose a **victim**” — and the choice drags a cost with it. If the victim is dirty, its contents must be written back to the backing store before the frame is reused: its modify bit, from 6.2’s protection census, records that the page has been written since it was last read in. If the victim is clean, the write-back is skipped entirely. An unmodified page is already faithfully represented on the store — and code pages are the classic case, since they are read in and never written. The dirty bit is thus a halver of I/O. Practical policies grow a second obligation alongside “pick well”: prefer clean victims when quality is otherwise equal.',
   },
   {
     kind: 'algorithm',
@@ -2200,11 +2200,11 @@ export const blocks63b: Block[] = [
       { code: 'update PTEs: victim ← invalid, desired ← valid with the frame', note: 'both tables change — one page leaves, one arrives.' },
       { code: 'restart the faulting instruction — its second run succeeds', note: 'the walk’s fixed ending.' },
     ],
-    note: 'With no free frame, two page transfers — the write-back and the read-in — can ride on one fault; the dirty bit exists to cancel the first of them whenever it can.',
+    note: 'With no free frame, two page transfers — the write-back and the read-in — can ride on one fault. The dirty bit exists to cancel the first of them whenever it can.',
   },
   {
     kind: 'para',
-    text: 'How do we grade a replacement policy? Run it against a **reference string** — the sequence of page numbers a process touches — and count the faults. Two honest reductions keep strings small: keep only the page number, because the offset within the page is irrelevant to residency, and collapse immediate repeats, because a page just referenced cannot fault again on the very next reference to itself. Real traces produce a million addresses a second, so hand-auditable artificial strings carry the classroom. Ours has sixteen references over five distinct pages, run on three frames: **2, 5, 3, 1, 4, 2, 5, 1, 3, 4, 1, 2, 3, 5, 4, 2**. The first three references fault no matter what, because the frames start empty; everything after that is the policy’s own doing.',
+    text: 'How do we grade a replacement policy? Run it against a **reference string** — the sequence of page numbers a process touches — and count the faults. Two honest reductions keep strings small. Keep only the page number, because the offset within the page is irrelevant to residency. And collapse immediate repeats, because a page just referenced cannot fault again on the very next reference to itself. Real traces produce a million addresses a second, so hand-auditable artificial strings carry the classroom. Ours has sixteen references over five distinct pages, run on three frames: **2, 5, 3, 1, 4, 2, 5, 1, 3, 4, 1, 2, 3, 5, 4, 2**. The first three references fault no matter what, because the frames start empty. Everything after that is the policy’s own doing.',
   },
   {
     kind: 'figure',
@@ -2227,31 +2227,31 @@ export const blocks63b: Block[] = [
   },
   {
     kind: 'para',
-    text: '**FIFO** — first-in, first-out — keeps a queue of pages in arrival order and always evicts the head: the oldest page in memory, no matter how busy it is. On our string the first ten references all fault, because the string keeps asking for pages the queue has just evicted; the hits arrive only at the eleventh (page 1, resident since reference 8), the thirteenth (page 3), the fifteenth (page 4), and the sixteenth (page 2) — twelve faults in all. FIFO’s charm is its price: a queue needs no clock, no counter, and no hardware help. Its flaw is its blindness: arrival age says nothing about use, so a page initialized once at startup and read every microsecond since counts as “oldest” forever, and the queue will evict the busiest page in memory with a clear conscience.',
+    text: '**FIFO** — first-in, first-out — keeps a queue of pages in arrival order and always evicts the head: the oldest page in memory, no matter how busy it is. Picture children in line for the swings: whoever got in line first leaves first. On our string the first ten references all fault, because the string keeps asking for pages the queue has just evicted. The hits arrive only at the eleventh (page 1, resident since reference 8), the thirteenth (page 3), the fifteenth (page 4), and the sixteenth (page 2) — twelve faults in all. FIFO’s charm is its price: a queue needs no clock, no counter, and no hardware help. Its flaw is its blindness. Arrival age says nothing about use. A page initialized once at startup and read every microsecond since counts as “oldest” forever, and the queue will evict the busiest page in memory with a clear conscience.',
   },
   {
     kind: 'para',
-    text: '**LRU** — least recently used — replaces the page whose last use lies furthest in the past. It is OPT turned around: where the optimal policy asks “who is needed furthest in the future,” LRU asks “who was needed least recently,” betting that the past predicts the future — which is precisely what locality claims. On our string the bet loses: fifteen faults, three worse than FIFO’s twelve, with the eleventh reference the only hit — the recency heuristic walks into the string’s cycling pattern and pays for it. The census honesty is instructive: a smarter heuristic is not a guaranteed winner on every string, and this string happens to reward the blind queue. The deeper problem is the bill — true LRU must update a timestamp or a stack on every single memory reference, and doing that in software would slow every reference by an order of magnitude, so real machines hand the job to approximations.',
+    text: '**LRU** — least recently used — replaces the page whose last use lies furthest in the past: the page nobody has touched for the longest time. It is OPT turned around. The optimal policy asks “who is needed furthest in the future?” LRU asks “who was needed least recently?” It bets that the past predicts the future — which is precisely what locality claims. On our string the bet loses: fifteen faults, three worse than FIFO’s twelve, with the eleventh reference the only hit. The recency heuristic walks into the string’s cycling pattern and pays for it. The census honesty is instructive: a smarter heuristic is not a guaranteed winner on every string, and this string happens to reward the blind queue. The deeper problem is the bill. True LRU must update a timestamp or a stack on every single memory reference. Doing that in software would slow every reference by an order of magnitude. So real machines hand the job to approximations.',
   },
   {
     kind: 'para',
-    text: 'The standard approximation starts from a hardware gift: the **reference bit** in each PTE, set by the hardware whenever the page is touched. Second-chance — better known as the **clock algorithm** — is FIFO with a conscience: the frames sit in a circular queue under a moving hand, and when a victim is needed, the hand inspects the page it points at. Reference bit clear: evict it. Reference bit set: clear the bit — that is the second chance — advance the hand, and try again, so a page that keeps earning references keeps earning stays while an unforgiven page is evicted on the hand’s next visit. On our string the sweep collects fifteen faults, matching LRU at a fraction of the bookkeeping. And in the degenerate case where every bit is set, the hand clears its way around the whole circle and lands where it started — pure FIFO again.',
+    text: 'The standard approximation starts from a hardware gift: the **reference bit** in each PTE, set by the hardware whenever the page is touched. Second-chance — better known as the **clock algorithm** — is FIFO with a conscience. The frames sit in a circular queue under a moving hand. When a victim is needed, the hand inspects the page it points at. Reference bit clear: evict it. Reference bit set: clear the bit — that is the second chance — advance the hand, and try again. A page that keeps earning references keeps its seat, while an unforgiven page is evicted on the hand’s next visit. On our string the sweep collects fifteen faults, matching LRU at a fraction of the bookkeeping. And in the degenerate case where every bit is set, the hand clears its way around the whole circle and lands where it started — pure FIFO again.',
   },
   {
     kind: 'para',
-    text: 'The yardstick the whole census is measured against is **OPT**, the optimal policy: evict the page that will not be needed for the longest time in the future. OPT is the provable lower bound on faults for a given string and frame count — no policy can do better — and it never suffers the anomaly of the next section. It is also undeployable, because it requires the future reference string, and a running system does not have tomorrow’s newspaper; the same embarrassment keeps SJF a textbook ideal in chapter 3’s scheduling. OPT’s practical role is to grade the field: a new practical policy earns its keep by reporting how close it stays to OPT on real traces, because the optimal count itself can be computed only after the fact, never while it matters.',
+    text: 'The yardstick the whole census is measured against is **OPT**, the optimal policy: evict the page that will not be needed for the longest time in the future. OPT is the provable lower bound on faults for a given string and frame count — no policy can do better — and it never suffers the anomaly of the next section. It is also undeployable, because it requires the future reference string, and a running system does not have tomorrow’s newspaper. The same embarrassment keeps SJF a textbook ideal in chapter 3’s scheduling. OPT’s practical role is to grade the field. A new practical policy earns its keep by reporting how close it stays to OPT on real traces. The optimal count itself can be computed only after the fact — never while it matters.',
   },
   {
     kind: 'para',
-    text: 'There are stranger families in the catalogue, kept here for completeness. Counting policies maintain a per-page reference count: LFU evicts the least frequently used page, and MFU the most frequently used — one arguing that a small count means long idle, the other that a small count means freshly loaded and unproven. Both pay for the counting, both approximate OPT poorly (a page hot in an early phase keeps its big count forever and squats in memory after its work is done), and neither is common in practice. The census’s real field is narrower: FIFO for its price, LRU’s approximation for its locality sense, and everything graded by OPT.',
+    text: 'There are stranger families in the catalogue, kept here for completeness. Counting policies maintain a per-page reference count. LFU evicts the least frequently used page, and MFU the most frequently used. One argues that a small count means long idle. The other argues that a small count means freshly loaded and unproven. Both pay for the counting, and both approximate OPT poorly — a page hot in an early phase keeps its big count forever and squats in memory after its work is done. Neither is common in practice. The census’s real field is narrower: FIFO for its price, LRU’s approximation for its locality sense, and everything graded by OPT.',
   },
   {
     kind: 'para',
-    text: 'Production systems also blunt the costs around the policy. Page buffering keeps a small pool of free frames anyway: the desired page reads into a pool frame at once, the victim is written out afterward in the background, and the freed frame rejoins the pool — the faulting process does not wait for the victim’s write-back. A companion trick writes dirty pages out while the paging device would otherwise sit idle, so victims tend to be clean by the time they are chosen. Some systems go further and remember which page each free frame still holds, so a page evicted by mistake is reclaimed from the pool with no I/O at all — an insurance policy against exactly the wrong-victim problem the census is about.',
+    text: 'Production systems also blunt the costs around the policy. Page buffering keeps a small pool of free frames anyway. The desired page reads into a pool frame at once, the victim is written out afterward in the background, and the freed frame rejoins the pool — the faulting process does not wait for the victim’s write-back. A companion trick writes dirty pages out while the paging device would otherwise sit idle, so victims tend to be clean by the time they are chosen. Some systems go further and remember which page each free frame still holds. Then a page evicted by mistake is reclaimed from the pool with no I/O at all — an insurance policy against exactly the wrong-victim problem the census is about.',
   },
   {
     kind: 'para',
-    text: 'One more census column matters more than the raw counts. Give LRU a fourth frame and run our string again: twelve faults, down from fifteen — and not because the string got kinder. LRU with $m$ frames always holds the $m$ most recently used pages, so LRU with $m + 1$ frames holds everything the $m$-frame run holds, plus one; gaining a frame can only help. FIFO enjoys no such guarantee, as the next section demonstrates with a witness. The property — faults never increase when frames increase — belongs to policies called **stack algorithms**, and it splits the census cleanly: LRU and OPT have it, FIFO does not.',
+    text: 'One more census column matters more than the raw counts. Give LRU a fourth frame and run our string again: twelve faults, down from fifteen — and not because the string got kinder. LRU with $m$ frames always holds the $m$ most recently used pages. So LRU with $m + 1$ frames holds everything the $m$-frame run holds, plus one, and gaining a frame can only help. FIFO enjoys no such guarantee, as the next section demonstrates with a witness. The property — faults never increase when frames increase — belongs to policies called **stack algorithms**. It splits the census cleanly: LRU and OPT have it, FIFO does not.',
   },
   {
     kind: 'table',
@@ -2268,7 +2268,7 @@ export const blocks63b: Block[] = [
     kind: 'callout',
     tone: 'warn',
     title: 'The census is a snapshot, not a ranking',
-    text: 'FIFO beat LRU twelve to fifteen on this string; on the next string the ranking can flip, and for scans that revisit old pages before new ones, even MFU can beat LRU. What the census establishes is not “FIFO is better” but two durable facts: OPT is the bound everything is graded against, and stack algorithms are monotone in frames. Any exam answer that claims LRU always beats FIFO is claiming something no census supports — the counts are string-dependent, and only the structural properties generalize.',
+    text: 'FIFO beat LRU twelve to fifteen on this string. On the next string the ranking can flip, and for scans that revisit old pages before new ones, even MFU can beat LRU. What the census establishes is not “FIFO is better.” It is two durable facts: OPT is the bound everything is graded against, and stack algorithms are monotone in frames. Any exam answer that claims LRU always beats FIFO is claiming something no census supports — the counts are string-dependent, and only the structural properties generalize.',
   },
   {
     kind: 'terms',
@@ -2470,11 +2470,11 @@ export const blocks63c: Block[] = [
   { kind: 'heading', text: 'Belady’s Anomaly: When More Frames Hurt' },
   {
     kind: 'para',
-    text: 'Intuition says the fault curve bends only one way: more frames, fewer faults, down to the floor of one fault per distinct page. Early replacement research tested that intuition by enumerating policies against growing frame counts, and on some strings it failed — the fault count rose. The failure is **Belady’s anomaly**: for some algorithms and some strings, adding frames increases faults. Before you distrust the arithmetic, watch it happen on a witness small enough to audit by hand — our own string on spaced symbols, twelve references, five pages.',
+    text: 'Intuition says the fault curve bends only one way: more frames, fewer faults, down to the floor of one fault per distinct page. Early replacement research tested that intuition by enumerating policies against growing frame counts. On some strings it failed — the fault count rose. The failure is **Belady’s anomaly**: for some algorithms and some strings, adding frames increases faults. It feels like musical chairs gone wrong: you add a chair, and somehow more players end up standing. Before you distrust the arithmetic, watch it happen on a witness small enough to audit by hand — our own string on spaced symbols, twelve references, five pages.',
   },
   {
     kind: 'para',
-    text: 'The string: **2, 4, 6, 8, 2, 4, 7, 2, 4, 6, 8, 7**, run under FIFO on three frames and then on four. Same string, same policy — only the frame count changes. The even spacing is deliberate: the first sweep of the queue is forced by the distinct opening pages, and the closing repeat pattern is what punishes the larger queue.',
+    text: 'The string: **2, 4, 6, 8, 2, 4, 7, 2, 4, 6, 8, 7**, run under FIFO on three frames and then on four. Same string, same policy — only the frame count changes. The even spacing is deliberate. The first sweep of the queue is forced by the distinct opening pages, and the closing repeat pattern is what punishes the larger queue.',
   },
   {
     kind: 'example',
@@ -2490,25 +2490,25 @@ export const blocks63c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Why did the extra frame hurt? Audit the two walks at the seventh reference, the arrival of page 7. The three-frame run must evict, and evicts page 8 — pages 2 and 4 survive in its frames. The four-frame run must also evict, but its queue is longer and its oldest arrival is page 2, so it evicts 2 and keeps 6 and 8 — and the very next reference is 2. The small run holds that page and hits; the big run evicted it and faults. The extra frame did not add capacity where it mattered; it changed which page the queue sacrificed, and the queue sacrificed exactly the page about to be needed. Nothing in arrival-order bookkeeping prevents this — FIFO keeps no record of use.',
+    text: 'Why did the extra frame hurt? Audit the two walks at the seventh reference, the arrival of page 7. The three-frame run must evict, and it evicts page 8 — pages 2 and 4 survive in its frames. The four-frame run must also evict, but its queue is longer and its oldest arrival is page 2, so it evicts 2 and keeps 6 and 8. And the very next reference is 2. The small run holds that page and hits. The big run evicted it, and so it faults. The extra frame did not add capacity where it mattered. It changed which page the queue sacrificed — and the queue sacrificed exactly the page about to be needed. Nothing in arrival-order bookkeeping prevents this: FIFO keeps no record of use.',
   },
   {
     kind: 'callout',
     tone: 'theorem',
     title: 'Stack algorithms never suffer Belady’s anomaly',
-    text: 'A replacement policy is a stack algorithm when the set of pages it holds with $m$ frames is always a subset of the set it holds with $m + 1$ frames — the inclusion property, required at every instant of the walk. LRU qualifies: the $m$ most recently used pages are always among the $m + 1$ most recently used. OPT qualifies the same way. For such policies, gaining a frame can only add pages, so a reference that hit before still hits, and the fault count is non-increasing in the frame count. FIFO keeps no record of use, has no inclusion property, and on our witness its extra frame evicts exactly the page the smaller configuration keeps.',
+    text: 'A replacement policy is a stack algorithm when the set of pages it holds with $m$ frames is always a subset of the set it holds with $m + 1$ frames — the inclusion property, required at every instant of the walk. In five-year-old words: a bigger hand always keeps every toy the smaller hand kept — and maybe one more, never one fewer. LRU qualifies: the $m$ most recently used pages are always among the $m + 1$ most recently used. OPT qualifies the same way. For such policies, gaining a frame can only add pages, so a reference that hit before still hits, and the fault count is non-increasing in the frame count. FIFO keeps no record of use, has no inclusion property, and on our witness its extra frame evicts exactly the page the smaller configuration keeps.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The anomaly has one owner',
-    text: 'Belady’s anomaly belongs to FIFO — to non-stack algorithms — and never to LRU or OPT. An option that says “LRU suffers Belady’s anomaly when …” is offering a falsehood; a question that asks which policy can show more faults with more frames wants FIFO. And the counts to quote are 9 on three frames against 10 on four — on a string where the anomaly actually occurs, not on an arbitrary one.',
+    text: 'Belady’s anomaly belongs to FIFO — to non-stack algorithms — and never to LRU or OPT. An option that says “LRU suffers Belady’s anomaly when …” is offering a falsehood. A question that asks which policy can show more faults with more frames wants FIFO. And the counts to quote are 9 on three frames against 10 on four — on a string where the anomaly actually occurs, not on an arbitrary one.',
   },
   {
     kind: 'callout',
     tone: 'historical',
     title: 'How the anomaly got its name',
-    text: 'The effect carries the name of the researcher whose enumerations exposed it: in early studies of replacement, investigators counted faults against frame counts and found that the comfortable assumption “more memory, fewer faults” was simply not always true. The discovery did quiet damage — it launched the search for a provably optimal policy, which found OPT, and it motivated the stack-algorithm theory that explains exactly who is immune and why. The general lesson outlives paging: in resource systems, test the monotonicity intuitions first, because those are the ones that fail quietly.',
+    text: 'The effect carries the name of the researcher whose enumerations exposed it. In early studies of replacement, investigators counted faults against frame counts and found that the comfortable assumption “more memory, fewer faults” was simply not always true. The discovery did quiet damage. It launched the search for a provably optimal policy, which found OPT, and it motivated the stack-algorithm theory that explains exactly who is immune and why. The general lesson outlives paging: in resource systems, test the monotonicity intuitions first — those are the ones that fail quietly.',
   },
   {
     kind: 'table',
@@ -2535,24 +2535,24 @@ export const blocks63c: Block[] = [
   { kind: 'heading', text: 'The Frames Are the Scarce Resource' },
   {
     kind: 'para',
-    text: 'The census prices the policies; it does not price the frames. Everything in this lesson assumed a fixed frame count and asked “whom do we evict next?” — but a real system must first answer “how many frames does each process get at all?” That is a different question with different arithmetic: give a process fewer frames than its locality needs, and no replacement policy can save it, because every policy faults on the same starving working set, the EAT cliff from earlier arrives, and the system spends its time paging instead of computing. Lesson 6.4 names that collapse thrashing and measures its cure, the working set.',
+    text: 'The census prices the policies; it does not price the frames. Everything in this lesson assumed a fixed frame count and asked “whom do we evict next?” A real system must first answer “how many frames does each process get at all?” That is a different question with different arithmetic. Give a process fewer frames than its locality needs, and no replacement policy can save it. Every policy faults on the same starving working set, the EAT cliff from earlier arrives, and the system spends its time paging instead of computing. Lesson 6.4 names that collapse thrashing and measures its cure, the working set.',
   },
   {
     kind: 'para',
-    text: 'Hold the seat’s ledger together and it reads like this. The seven-step walk turns absence into presence at the cost of a disk access; the EAT composition says that cost must stay rare or it dominates everything; copy-on-write prices forking by change rather than by size; the census grades the eviction policies on our string — FIFO 12, LRU 15, clock 15, with LRU falling to 12 once a fourth frame arrives; and the Belady witness warns that only the stack algorithms can promise the intuition “more memory, fewer faults.” The next lesson asks the question the census has been circling: with a fixed pile of frames and several processes, who gets how many — and what happens when the honest answer is “not enough to go around.”',
+    text: 'Hold the seat’s ledger together and it reads like this. The seven-step walk turns absence into presence at the cost of a disk access. The EAT composition says that cost must stay rare, or it dominates everything. Copy-on-write prices forking by change rather than by size. The census grades the eviction policies on our string — FIFO 12, LRU 15, clock 15, with LRU falling to 12 once a fourth frame arrives. And the Belady witness warns that only the stack algorithms can promise the intuition “more memory, fewer faults.” The next lesson asks the question the census has been circling: with a fixed pile of frames and several processes, who gets how many — and what happens when the honest answer is “not enough to go around.”',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The page frame is the big preemptible resource',
-    text: 'Chapter 5’s tables priced dedicated resources — printers, tape drives — that a process holds whole until release. The page frame is the opposite extreme: granular, evictable, and instantly stealable, with the eviction itself hidden behind an illusion the process cannot see. That combination is why memory management, not device allocation, is where operating systems do their subtlest arithmetic — a frame can be taken from a running process mid-instruction, provided the fault handler keeps its promises. Every policy in this census is a strategy for keeping those promises cheaply.',
+    text: 'Chapter 5’s tables priced dedicated resources — printers, tape drives — that a process holds whole until release. The page frame is the opposite extreme: granular, evictable, and instantly stealable, with the eviction itself hidden behind an illusion the process cannot see. That combination is why memory management, not device allocation, is where operating systems do their subtlest arithmetic. A frame can be taken from a running process mid-instruction, provided the fault handler keeps its promises. Every policy in this census is a strategy for keeping those promises cheaply.',
   },
   {
     kind: 'quiz',
     title: 'Check yourself',
     items: [
       {
-        q: 'A process references a page whose PTE says invalid, and the kernel check confirms the page is legitimate but resident nowhere. In what order do the remaining moves run?',
+        q: 'A process references a page whose PTE says invalid. The kernel check confirms the page is legitimate but resident nowhere. In what order do the remaining moves run?',
         options: [
           'Find a free frame, read the page from the backing store into it, update the PTE, then restart the faulting instruction',
           'Write the page back to the backing store, update the PTE, then restart the faulting instruction',
@@ -2562,7 +2562,7 @@ export const blocks63c: Block[] = [
         ],
         answer: 0,
         explain:
-          'Steps 4–7 of the pinned walk run in exactly this order: the frame find, the disk read, the PTE update, then the restart, whose second run succeeds because the translation now resolves. Option 1 reverses the traffic — the desired page is read IN from the store; write-backs belong to the victim, and only when its dirty bit is set. Option 2 describes the illegal-address outcome; a legitimate-but-nonresident page is paged in, because paging must stay transparent. Option 3 is impossible bookkeeping — the PTE gets its frame number only after the read completes. Option 4 is the whole-process sledgehammer; the fault is handled one page at a time.',
+          'Steps 4–7 of the pinned walk run in exactly this order: the frame find, the disk read, the PTE update, then the restart — whose second run succeeds because the translation now resolves. Option 1 reverses the traffic: the desired page is read IN from the store. Write-backs belong to the victim, and only when its dirty bit is set. Option 2 describes the illegal-address outcome; a legitimate-but-nonresident page is paged in, because paging must stay transparent. Option 3 is impossible bookkeeping — the PTE gets its frame number only after the read completes. Option 4 is the whole-process sledgehammer; the fault is handled one page at a time.',
       },
       {
         q: 'On our census string 2, 5, 3, 1, 4, 2, 5, 1, 3, 4, 1, 2, 3, 5, 4, 2 the engine’s enumeration reads FIFO 12, LRU 15, clock 15 on three frames. What does LRU fault on the same string with four frames?',
@@ -2575,7 +2575,7 @@ export const blocks63c: Block[] = [
         ],
         answer: 3,
         explain:
-          'Pinned: LRU faults 12 on four frames — down from its 15 on three, because LRU is a stack algorithm and its fault count can only fall (or hold) when frames are added. Option 0 and option 1 are the Belady-string FIFO counts — wrong string, wrong policy. Option 2 is the three-frame count; on this string the fourth frame genuinely saves three faults. Option 4 would violate the inclusion property, which a stack algorithm cannot do — more frames never hurt LRU.',
+          'Pinned: LRU faults 12 on four frames — down from its 15 on three — because LRU is a stack algorithm, and its fault count can only fall (or hold) when frames are added. Option 0 and option 1 are the Belady-string FIFO counts — wrong string, wrong policy. Option 2 is the three-frame count; on this string, the fourth frame genuinely saves three faults. Option 4 would violate the inclusion property, which a stack algorithm cannot do — more frames never hurt LRU.',
       },
       {
         q: 'The string 2, 4, 6, 8, 2, 4, 7, 2, 4, 6, 8, 7 runs under FIFO on three frames and then on four. What are the two fault counts, and what does the comparison show?',
@@ -2588,7 +2588,7 @@ export const blocks63c: Block[] = [
         ],
         answer: 2,
         explain:
-          'Engine-verified: FIFO faults 9 on three frames and 10 on four — more frames made it worse, which is Belady’s anomaly, possible because FIFO is not a stack algorithm. Option 0 denies the anomaly outright. Option 1 is the direction every intuition expects — and the direction stack algorithms like LRU and OPT guarantee — but FIFO offers no such promise. Options 3 and 4 are miscounted enumerations; the walk yields exactly 9 and 10, with the four-frame run losing at the eighth reference, the second 2.',
+          'Engine-verified: FIFO faults 9 on three frames and 10 on four. More frames made it worse — that is Belady’s anomaly, and it is possible because FIFO is not a stack algorithm. Option 0 denies the anomaly outright. Option 1 is the direction every intuition expects — and the direction stack algorithms like LRU and OPT guarantee — but FIFO offers no such promise. Options 3 and 4 are miscounted enumerations; the walk yields exactly 9 and 10, with the four-frame run losing at the eighth reference, the second 2.',
       },
       {
         q: 'fork() creates a child under copy-on-write. The parent’s address space is 1 GB, and the child immediately writes exactly one page. How much copying does the fork perform?',
@@ -2601,7 +2601,7 @@ export const blocks63c: Block[] = [
         ],
         answer: 4,
         explain:
-          'Pinned census: fork maps the child onto the parent’s read-only pages; the first write traps; only then is the single written page copied — a 1-GB space that writes one page copies one page. Option 0 is naive fork without copy-on-write. Option 1 confuses the dirty bit’s job — it records pages modified since load to spare victims unnecessary write-backs, and it does not trigger copies. Option 2 has no mechanism behind it at all. Option 3 confuses sharing with copying: sharing is precisely what defers the copying.',
+          'Pinned census: fork maps the child onto the parent’s read-only pages. The first write traps. Only then is the single written page copied — a 1-GB space that writes one page copies one page. Option 0 is naive fork without copy-on-write. Option 1 confuses the dirty bit’s job: it records pages modified since load to spare victims unnecessary write-backs, and it does not trigger copies. Option 2 has no mechanism behind it at all. Option 3 confuses sharing with copying: sharing is precisely what defers the copying.',
       },
       {
         q: 'Which statement about OPT (optimal page replacement) is honest?',
@@ -2614,7 +2614,7 @@ export const blocks63c: Block[] = [
         ],
         answer: 1,
         explain:
-          'OPT replaces the page whose next use lies furthest in the future — the provable lower bound on faults for a fixed frame count, and therefore the yardstick every practical policy is graded against. It cannot be deployed, because a running system does not know its future reference string — the same reason chapter 3’s SJF remains a textbook ideal. Option 0 inverts its defining handicap. Option 2 describes LRU, OPT’s backward-looking cousin. Option 3 is invented — the stack property does not care about powers of two. Option 4 is the opposite of the truth: OPT is a stack algorithm and can never show Belady’s anomaly.',
+          'OPT replaces the page whose next use lies furthest in the future — the provable lower bound on faults for a fixed frame count, and therefore the yardstick every practical policy is graded against. It cannot be deployed, because a running system does not know its future reference string. That is the same reason chapter 3’s SJF remains a textbook ideal. Option 0 inverts its defining handicap. Option 2 describes LRU, OPT’s backward-looking cousin. Option 3 is invented — the stack property does not care about powers of two. Option 4 is the opposite of the truth: OPT is a stack algorithm and can never show Belady’s anomaly.',
       },
     ],
   },
@@ -2626,7 +2626,7 @@ export const blocks63c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'A load instruction references page 3 for the first time in a process running under demand paging. List the seven steps the system takes, and explain why the instruction that faulted must run a second time.',
+            q: 'A load instruction references page 3 for the first time in a process running under demand paging. List the seven steps the system takes. Then explain why the instruction that faulted must run a second time.',
             solution: [
               'Take the reference: the MMU splits the virtual address, reads page 3’s PTE, and finds the valid bit clear — the translation cannot complete.',
               'So, the hardware raises a page-fault trap, saving the registers and the restart point of exactly this instruction.',
@@ -2714,7 +2714,7 @@ export const blocks63c: Block[] = [
             ],
           },
           {
-            q: 'Define a stack algorithm and prove in two sentences that LRU is one. Then explain, using the inclusion property, why FIFO’s 9-to-10 loss on the Belady string had to be possible.',
+            q: 'Define a stack algorithm, and prove in two sentences that LRU is one. Then use the inclusion property to explain why FIFO’s 9-to-10 loss on the Belady string had to be possible.',
             solution: [
               'Take the definition: a policy is a stack algorithm when the set of pages it holds with m frames is always a subset of the set it holds with m + 1 frames — the inclusion property, at every instant.',
               'So, LRU qualifies: with m frames it holds exactly the m most recently used pages, and the m most recently used are always among the m + 1 most recently used.',
@@ -2791,59 +2791,59 @@ ${rung(536, 84, '3', 'THE WORKING-SET MODEL', 'shares follow the measured', 'dem
 }
 
 export const blocks64a: Block[] = [
-  { kind: 'heading', text: 'The Question the Census Left Open: Who Gets How Many Frames?' },
+  { kind: 'heading', text: 'The Question Left Open: Who Gets How Many Frames?' },
   {
     kind: 'para',
-    text: 'Lesson 6.3 ended with a debt. Its replacement census priced the policies — FIFO 12 faults, LRU 15, clock 15 on our string, with LRU falling to 12 on four frames — but every one of those walks ran at a fixed frame count, as though the number had fallen from the sky. It fell from nowhere: somebody chose it. Where 6.3 priced the policies per process, this seat prices the frames — who gets how many of them, and what happens when the honest answer is “not enough to go around.” The question sounds administrative. It is the most dangerous question in the chapter.',
+    text: 'Lesson 6.3 ended with a question it never asked. Picture a classroom. Each child needs a desk to work at. In this lesson the desks are **frames** — a frame is one little box of memory a program may use. Here is what 6.3 did: it priced the trading tricks. FIFO took 12 faults, LRU took 15, and the clock took 15 on our string. Give LRU four frames and it does better — 12. But every one of those walks ran at a fixed number of frames. Where did that number come from? Somebody chose it. Nobody asked the deeper question: who should get how many frames? This lesson asks it. And it asks what happens when the honest answer is “not enough to go around.” The question sounds like boring paperwork. It is the most dangerous question in the chapter.',
   },
   {
     kind: 'para',
-    text: 'Start from what the pile actually is. The machine owns a fixed number of frames; the operating system claims the first share for its own code, its data and the page tables themselves; what remains is the shareable pool that 6.3’s free-frame list drew from. Chapter 3 supplies the other half of the arithmetic: the degree of multiprogramming — how many processes the long-term scheduler keeps resident at once — is a dial the system turns, trading coverage and switch overhead against the memory each resident process consumes. Raise the degree and the same pile divides thinner; lower it and frames go begging. Frame allocation is where those two levers meet: the scheduler decides how many hands reach for the pile, and the allocator decides how the pile is divided among them.',
+    text: 'Start with what the pile really is. The machine owns a fixed number of frames. The **operating system** — the boss program that runs everything — takes the first share for itself: its own code, its data, and the page tables. What is left over is the shareable pool. That is the pool 6.3’s free-frame list handed out from. Chapter 3 supplies the other half of the sums. It is the **degree of multiprogramming** — how many programs the long-term scheduler keeps resident at once. Think of it as a dial: how many children the teacher lets into the room. More children, and the same pile divides thinner. Fewer children, and frames sit begging to be used. Frame allocation is where the two levers meet. The scheduler decides how many hands reach for the pile. The allocator decides how the pile is divided among them.',
   },
   {
     kind: 'para',
-    text: 'The question is also newer than it looks. In 6.1’s world — contiguous allocation — the division was written on the wall of memory itself: one block per process, holes between them, and the disease was fragmentation. Paging chopped that world into frames, and virtual memory made residency optional, so the division became a running decision: not “where does this process’s block sit?” but “how many frames does it hold this instant, and who decided?” The allocator is the heir of 6.1’s placement question, translated from space to count — and the disease it can now catch is the mirror of fragmentation: not memory wasted between processes, but memory spread too thin across them.',
+    text: 'This question is newer than it looks. In 6.1’s world — contiguous allocation — the division was written on the wall of memory itself: one block per program, holes between the blocks. The disease of that world was **fragmentation** — memory wasted in the gaps. Then paging chopped memory into frames. And virtual memory made residency optional: a program may keep only part of itself in memory. So the division became a running decision. Not “where does this program’s block sit?” but “how many frames does it hold this instant, and who decided?” The allocator is 6.1’s placement question, translated from space to count. And the disease it can catch is fragmentation’s mirror. Not memory wasted between programs. Memory spread too thin across them.',
   },
   {
     kind: 'para',
-    text: 'The allocator also inherits a promise 6.3 made lightly: over-commitment. Virtual memory’s opening bet was that the sum of the address spaces may exceed physical memory precisely because the sum of the needs rarely does — the system admits more processes than could ever be fully resident and trusts locality to keep the resident sets sufficient. The bet is sound exactly as long as the resident sets cover the neighborhoods; the moment they stop covering them, the same over-commitment becomes the precondition of a collapse. Frame allocation is where that promise is kept or broken — the arithmetic of “enough.”',
+    text: 'The allocator also inherits a promise 6.3 made lightly. The promise has a name: **over-commitment** — inviting more programs than memory could ever hold whole. Virtual memory’s opening bet was simple. The sum of the address spaces may exceed physical memory, because the sum of the needs rarely does. Most programs only need a little at a time. The bet is sound exactly as long as the resident sets cover the neighborhoods. The moment they stop covering them, the same bet becomes the start of a collapse. Frame allocation is where that promise is kept or broken. It is the arithmetic of “enough.”',
   },
   {
     kind: 'para',
-    text: 'The census we are about to take has three rungs, and the rungs differ in what the allocator knows. Equal allocation knows only how many processes there are; proportional allocation adds one fact — how large each process declares itself — and divides accordingly; the working-set model goes further and measures what each process actually uses. That third fact is the only one that can keep a process out of the disease this lesson is named for. The ladder climbs from counting heads to weighing declarations to measuring use, and the view from the top is the only honest one.',
+    text: 'The census we are about to take has three rungs. The rungs differ in what the allocator knows. Equal allocation knows only how many processes there are. Proportional allocation adds one fact — how large each process declares itself — and divides by that. The working-set model goes further and measures what each process actually uses. Only that third fact can keep a process out of the sickness this lesson is named for. So the ladder climbs: count the heads, weigh the declarations, measure the use. The view from the top is the only honest one.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'A census of knowledge',
-    text: 'Every allocation scheme is a census of what the allocator knows about the processes it serves. Equal allocation counts heads. Proportional allocation weighs declarations. The working-set model reads the reference stream itself — the only witness that cannot lie about need. When you meet an allocator in the wild, do not ask whether it is fair; ask what it knows.',
+    text: 'Every allocation scheme is a census of what the allocator knows about the processes it serves. Equal allocation counts heads. Proportional allocation weighs declarations. The working-set model reads the reference stream itself — the only witness that cannot lie about need. In five-year-old words: to share desks well, watch what each child actually plays with. Counting heads or weighing promises is only guessing. When you meet an allocator in the wild, do not ask whether it is fair; ask what it knows.',
   },
-  { kind: 'heading', text: 'The Allocation Ladder: Three Answers to One Division' },
+  { kind: 'heading', text: 'The Allocation Ladder: Three Ways to Share One Pile' },
   {
     kind: 'para',
-    text: '**Equal allocation** is the simplest division imaginable: with $m$ shareable frames and $n$ resident processes, every process receives $m/n$ frames, and any remainder stays on the free-frame list for faults to consume. The scheme costs nothing to compute, offends nobody, and fails quietly whenever needs differ — a text editor and a database engine receive identical shares of a pile one of them barely touches and the other starves for. Fairness of shares is not fitness of shares: the census verdict is that equal allocation ignores need entirely, dividing by head-count as though every process were every other process. Its honest use is as the floor of simplicity — the rung that works only when all processes happen to want roughly the same.',
-  },
-  {
-    kind: 'para',
-    text: '**Proportional allocation** adds one fact: size. Each process declares an address space of $s_i$ pages, and the frames follow the declarations — process $i$ receives $a_i = m \\cdot s_i / \\sum s_i$ frames, so a process that declares twice the space receives twice the share, and a priority refinement can tilt the same formula by importance instead. Yet the fact it adds is the wrong one. A declaration is a promise about capacity, not a measurement of use, and 6.3’s opening bet — that most of most address spaces is idle — makes declared size a poor proxy for demand: a huge program touching five pages receives a huge share it will never touch, while a small hot program receives a small share it cannot live without. The census verdict: proportional allocation still ignores locality — it weighs promises where the honest rung weighs pages.',
+    text: '**Equal allocation** is the simplest division imaginable: with $m$ shareable frames and $n$ resident processes, every process receives $m/n$ frames, and any remainder stays on the free-frame list for faults to consume. In five-year-old words: count the children, count the desks, give everybody the same number, and leave the spare desks by the door. The scheme costs nothing to compute, offends nobody, and fails quietly whenever needs differ. A text editor and a database engine receive identical shares of a pile one of them barely touches and the other starves for. Fairness of shares is not fitness of shares. The census verdict is that equal allocation ignores need entirely, dividing by head-count as though every process were every other process. Its honest use is as the floor of simplicity — the rung that works only when all processes happen to want roughly the same.',
   },
   {
     kind: 'para',
-    text: 'Before any division happens, the architecture sets a floor beneath it. A single machine instruction may touch several pages at once — the fetched instruction can straddle a page boundary, and an instruction with two memory operands can pull on two more pages — so there is a **minimum frame count** below which an instruction cannot complete even when its process holds every frame it was granted. Allocate below the floor and the process faults to fetch, evicts what it just fetched to serve the fault, and faults on it again: a loop with no exit, because no replacement policy can supply frames that were never granted. 6.3’s restartability discussion — the instruction that must run identically a second time — is exactly why the floor is architecture-set rather than policy-set. Every scheme in the census therefore allocates at least the minimum to each process, and the interesting division happens above that floor.',
+    text: '**Proportional allocation** adds one fact: size. Each process declares an address space of $s_i$ pages, and the frames follow the declarations — process $i$ receives $a_i = m \\cdot s_i / \\sum s_i$ frames, so a process that declares twice the space receives twice the share, and a priority refinement can tilt the same formula by importance instead. In five-year-old words: bigger bag, bigger share — twice the bag, twice the desks. But the fact it adds is the wrong one. A declaration is a promise about capacity, not a measurement of use. And 6.3’s opening bet — that most of most address spaces is idle — makes declared size a poor proxy for demand. A huge program touching five pages receives a huge share it will never touch. A small hot program receives a small share it cannot live without. The census verdict: proportional allocation still ignores locality — it weighs promises where the honest rung weighs pages.',
+  },
+  {
+    kind: 'para',
+    text: 'Before any division happens, the machine itself sets a floor beneath it. A single machine instruction may touch several pages at once. The fetched instruction can straddle a page boundary. An instruction with two memory operands can pull on two more pages. So there is a **minimum frame count** below which an instruction cannot complete, even when its process holds every frame it was granted. Allocate below the floor and watch the trap close. The process faults to fetch. It evicts what it just fetched to serve the fault. Then it faults on that piece again. A loop with no exit, because no replacement policy can supply frames that were never granted. 6.3’s restartability discussion — the instruction that must run identically a second time — is exactly why the floor is architecture-set rather than policy-set. Every scheme in the census therefore allocates at least the minimum to each process. The interesting division happens above that floor.',
   },
   {
     kind: 'figure',
     caption:
-      'The allocation ladder: equal allocation divides the m shareable frames by head-count — m/n each — and ignores need; proportional allocation divides by declared size, $a_i = m \\cdot s_i / \\sum s_i$, and still ignores locality; the working-set model divides by measured demand, the pages the window says are actually in use — the honest rung, the only one that sees the process.',
+      'The allocation ladder: equal allocation divides the m shareable frames by head-count — m/n each — and ignores need; proportional allocation divides by declared size, $a_i = m \\cdot s_i / \\sum s_i$, and still ignores locality; the working-set model divides by measured demand — the pages the window says are actually in use. The honest rung, the only one that sees the process.',
     svg: os64AllocationLadderSvg(),
   },
   {
     kind: 'example',
-    title: 'Illustration 1. Read all three rungs on the pinned trace.',
+    title: 'Illustration 1. Ask all three rungs about the pinned trace.',
     steps: [
-      'Take our pinned trace — twenty references touching five distinct pages — and ask each rung of the ladder how many frames this process should receive.',
+      'Take our pinned trace — twenty references touching five distinct pages — and ask each rung of the ladder: how many frames should this process receive?',
       'So, the equal rung answers before it hears the question: $m/n$, whatever the trace does, whatever the process is — head-count is its only input.',
-      'Now, the proportional rung answers by declaration: the trace touches five pages, but the declared address space may be any size at all, and declarations measure capacity — capacity says nothing about which pages the run actually touches.',
+      'Now, the proportional rung answers by declaration: the trace touches five pages, but the declared address space may be any size at all. A declaration measures capacity — and capacity says nothing about which pages the run actually touches.',
       'Check the working-set rung, the one that reads the reference stream itself: measured over a window of $\\Delta = 10$ references, this trace’s demand peaks at five pages — the number this lesson computes in full below.',
       'Hence the verdict: only the third rung’s answer meets the trace’s actual need — the first two can be right only by accident.',
     ],
@@ -2864,26 +2864,26 @@ export const blocks64a: Block[] = [
     kind: 'callout',
     tone: 'warn',
     title: 'Fair shares are not fitting shares',
-    text: 'Equal division has a seductive defense — it is fair. But fairness between processes is not fitness for processes: when needs differ, an equal division starves the needy and over-feeds the idle, and the over-fed share is not harmless, because every frame parked on a cold process is a frame denied to a hot one. The disease this invites has a name, and the next section gives it. Treat $m/n$ as what it is — the simplest census, not the honest one.',
+    text: 'Equal division has a seductive defense — it is fair. But fairness between processes is not fitness for processes: when needs differ, an equal division starves the needy and over-feeds the idle, and the over-fed share is not harmless, because every frame parked on a cold process is a frame denied to a hot one. In five-year-old words: giving every child the same number of crayons is fair — and still a bad idea when one child draws all day and the other never draws at all. The disease this invites has a name, and the next section gives it. Treat $m/n$ as what it is — the simplest census, not the honest one.',
   },
   {
     kind: 'para',
-    text: 'One census column remains: where may a replacement policy find its victims? Under **local replacement**, a faulting process can evict only its own pages, so whatever it suffers stays its own; under **global replacement**, the hunt is system-wide, and a starving process can steal frames from anyone. Global is the common default because it uses the whole pile flexibly — a fault grabs the best victim wherever the page sits. But when allocation goes wrong and a process falls below its working set, global replacement turns one process’s starvation into everybody’s: each theft pushes another process below its own set, and the storm spreads process to process. Local replacement contains the fire — a thrashing process thrashes alone — at the price of leaving cold frames stranded inside cold processes.',
+    text: 'One census column remains: where may a replacement policy find its victims? Under **local replacement**, a faulting process can evict only its own pages, so whatever it suffers stays its own. Under **global replacement**, the hunt is system-wide, and a starving process can steal frames from anyone. Global is the common default, because it uses the whole pile flexibly — a fault grabs the best victim wherever the page sits. But when allocation goes wrong and a process falls below its working set, global replacement turns one process’s starvation into everybody’s. Each theft pushes another process below its own set, and the storm spreads process to process. Local replacement contains the fire — a thrashing process thrashes alone — at the price of leaving cold frames stranded inside cold processes.',
   },
   {
     kind: 'para',
-    text: 'Allocation is not a one-time handshake, either. The population changes hour by hour — processes exit and surrender their frames, processes fork and copy-on-write demands fresh ones, phases end and needs shrink — so the allocator is forever re-dividing: the census runs at every admission, every exit, every re-sizing of a share. On modern machines the census also grows a WHERE column: under **non-uniform memory access** (NUMA), frames are not all equal — a frame near the process’s CPU costs less to touch than one across the interconnect — so the allocator must mind distance as well as count. The three rungs survive every one of these extensions; only the arithmetic gains a place.',
+    text: 'Allocation is not a one-time handshake, either. The population changes hour by hour. Processes exit and surrender their frames. Processes fork, and copy-on-write demands fresh ones. Phases end and needs shrink. So the allocator is forever re-dividing: the census runs at every admission, every exit, every re-sizing of a share. On modern machines the census also grows a WHERE column. Under **non-uniform memory access** (NUMA), frames are not all equal — a frame near the process’s CPU costs less to touch than one across the interconnect — so the allocator must mind distance as well as count. The three rungs survive every one of these extensions. Only the arithmetic gains a place.',
   },
   {
     kind: 'para',
-    text: 'Even the honest rung, then, needs a measurement before it can act: “what the process actually uses” must become something countable. That measurement is the working set — but watching the disease before measuring the cure is this lesson’s honest order. The next section follows a healthy machine as it talks itself into collapse, one reasonable decision at a time. The collapse is not bad luck; it is what the ladder’s blind rungs do when the degree climbs.',
+    text: 'Even the honest rung, then, needs a measurement before it can act. “What the process actually uses” must become something countable. That measurement is the working set — but watching the disease before measuring the cure is this lesson’s honest order. The next section follows a healthy machine as it talks itself into collapse, one reasonable decision at a time. The collapse is not bad luck. It is what the ladder’s blind rungs do when the degree climbs.',
   },
   {
     kind: 'terms',
     items: [
       {
         term: 'degree of multiprogramming',
-        def: 'the number of processes the long-term scheduler keeps resident at once — chapter 3’s dial, traded against the memory each resident process consumes; raise it and the same pile of frames divides thinner.',
+        def: 'how many processes the long-term scheduler keeps resident at once — chapter 3’s dial, traded against the memory each resident process consumes; raise it and the same pile of frames divides thinner.',
       },
       {
         term: 'equal allocation',
@@ -2895,7 +2895,7 @@ export const blocks64a: Block[] = [
       },
       {
         term: 'minimum frame count',
-        def: 'the architecture-set floor of frames below which a single instruction cannot complete; no allocation may divide below it.',
+        def: 'the machine-set floor of frames below which a single instruction cannot complete; no allocation may divide below it.',
       },
       {
         term: 'local replacement',
@@ -3021,14 +3021,14 @@ function os64WorkingSetWindowSvg(): string {
 }
 
 export const blocks64b: Block[] = [
-  { kind: 'heading', text: 'Thrashing: The Disease the Ladder Invites' },
+  { kind: 'heading', text: 'Thrashing: The Sickness the Ladder Invites' },
   {
     kind: 'para',
-    text: 'Run the ladder’s bottom rungs and watch the machine. The allocator divides by head-count or by declaration, the scheduler raises the resident count because idle CPU looks like waste, and the frames per process sink below what their neighborhoods actually use — each decision reasonable on its own. What follows is not slower progress; it is a collapse with a name. **Thrashing** is the census’s word for a process that spends more time paging than executing: the fault services — each a disk trip, pinned at roughly a millisecond in 6.3’s kindest reading against the 100 ns of an ordinary reference — begin to outweigh the nanoseconds of useful work between them.',
+    text: 'Run the ladder’s bottom rungs and watch the machine. The allocator divides by head-count or by declaration. The scheduler raises the resident count because idle CPU looks like waste. And the frames per process sink below what their neighborhoods actually use — each decision reasonable on its own. What follows is not slower progress. It is a collapse with a name. **Thrashing** is the census’s word for a process that spends more time paging than executing: the fault services — each a disk trip, pinned at roughly a millisecond in 6.3’s kindest reading against the 100 ns of an ordinary reference — begin to outweigh the nanoseconds of useful work between them. In five-year-old words: a child who spends the whole day walking to the book shelf and back has no time left for reading. The walking is the paging. The reading is the executing. When the walking beats the reading, the child is thrashing.',
   },
   {
     kind: 'para',
-    text: 'The mechanism deserves to be walked as a causal chain, because every link is an honest decision and the dishonesty lives only in the loop. It begins with the degree of multiprogramming too high for the pile — too many processes resident for the frames to serve. Frames per process thin out, and each process falls below its working set, the measurement this lesson builds below: the granted share cannot hold the pages its references cluster on. Then every reference faults — the resident set is too small to satisfy any of them — and each fault blocks its process for a disk service, so the ready queue empties: chapter 2’s wait state, occupied by everybody at once. With nothing left to run, CPU utilization collapses. And now the fatal link: the scheduler, watching the CPU idle, concludes there is spare capacity and admits MORE processes, dividing the same thin pile thinner still — the loop feeds itself, and every turn of it makes the disease worse.',
+    text: 'The mechanism deserves to be walked as a causal chain, because every link is an honest decision and the dishonesty lives only in the loop. It begins with the degree of multiprogramming too high for the pile — too many processes resident for the frames to serve. Frames per process thin out. Each process falls below its working set, the measurement this lesson builds below: the granted share cannot hold the pages its references cluster on. Then every reference faults — the resident set is too small to satisfy any of them — and each fault blocks its process for a disk service, so the ready queue empties: chapter 2’s wait state, occupied by everybody at once. With nothing left to run, CPU utilization collapses. And now the fatal link. The scheduler, watching the CPU idle, concludes there is spare capacity and admits MORE processes, dividing the same thin pile thinner still. The loop feeds itself, and every turn of it makes the disease worse.',
   },
   {
     kind: 'list',
@@ -3046,29 +3046,29 @@ export const blocks64b: Block[] = [
   {
     kind: 'figure',
     caption:
-      'The deadly feedback drawn as the census’s seven-link loop: the degree climbs, frames go thin, every process falls below its working set, every reference faults, the ready queue empties, utilization collapses — and the scheduler’s response, admitting more processes, feeds the cause; the red return arrow is the loop tightening, and the break is the working-set cure: suspend a process rather than starve everyone.',
+      'The deadly feedback drawn as the census’s seven-link loop: the degree climbs, frames go thin, every process falls below its working set, every reference faults, the ready queue empties, utilization collapses — and the scheduler’s answer, admitting more processes, feeds the cause. The red return arrow is the loop tightening. The break is the working-set cure: suspend a process rather than starve everyone.',
     svg: os64ThrashingSpiralSvg(),
   },
   {
     kind: 'para',
-    text: 'The census draws the whole story as one curve, and it is worth seeing whole. As the degree of multiprogramming climbs from one, CPU utilization rises — more residents means more chances somebody is ready to run — and it keeps rising to a peak. The peak is the honest boundary: there, the frames per process still cover their working sets, and the last process admitted is the last one that fits. Past the peak, the same move that always helped — admitting another resident — begins to hurt, because the newcomer’s frames come out of everybody’s share; utilization falls, slowly at first and then off a cliff as the feedback loop engages. On the far side of the cliff the machine’s busiest device is the paging disk, running flat out to accomplish nothing: the system spends its whole budget maintaining the illusion while the illusion’s tenant barely computes.',
+    text: 'The census draws the whole story as one curve, and it is worth seeing whole. As the degree of multiprogramming climbs from one, CPU utilization rises — more residents means more chances somebody is ready to run — and it keeps rising to a peak. The peak is the honest boundary. There, the frames per process still cover their working sets, and the last process admitted is the last one that fits. Past the peak, the same move that always helped — admitting another resident — begins to hurt, because the newcomer’s frames come out of everybody’s share. Utilization falls, slowly at first and then off a cliff as the feedback loop engages. On the far side of the cliff the machine’s busiest device is the paging disk, running flat out to accomplish nothing. The system spends its whole budget maintaining the illusion while the illusion’s tenant barely computes.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The trap in the utilization curve',
-    text: 'Standing to the left of the peak, an operator sees idle CPU and recommends growth — and up to the peak, that advice is right. Standing to the right of it, the same observation and the same instinct make the machine worse: the idleness is not too few processes but too little memory per process. Nothing about a single observation tells you which side you are on; the diagnostic that does is the paging device, which runs hot exactly when growth is wrong. A scheduler that answers falling utilization with rising admission is pouring fuel on the shortage — the curve’s two sides demand opposite moves, and only the device counters tell them apart.',
+    text: 'Standing to the left of the peak, an operator sees idle CPU and recommends growth — and up to the peak, that advice is right. Standing to the right of it, the same observation and the same instinct make the machine worse: the idleness is not too few processes but too little memory per process. In five-year-old words: a quiet classroom can mean “we need more children” or “the children have no desks to work at” — the same quiet, two opposite cures. Nothing about a single observation tells you which side you are on; the diagnostic that does is the paging device, which runs hot exactly when growth is wrong. A scheduler that answers falling utilization with rising admission is pouring fuel on the shortage — the curve’s two sides demand opposite moves, and only the device counters tell them apart.',
   },
   {
     kind: 'derivation',
     title: 'What thrashing does to the effective access time',
     statement:
-      'Take 6.3’s pinned composition — the memory access at 100 ns, the fault service granted one flat millisecond — and push the fault rate toward the storm. What does a single reference cost at the cliff?',
+      'Take 6.3’s pinned composition — the memory access at 100 ns, the fault service granted one flat millisecond — and push the fault rate toward the storm. What does one reference cost at the cliff?',
     steps: [
       {
         label: 'Recall the composition',
         formula: 'EAT = (1 - p) \\times 100 + p \\times 1{,}000{,}000 \\text{ ns}',
-        explanation: 'The pinned average from 6.3: the unpaged fraction pays the memory access, and the faulted fraction pays the entire service.',
+        explanation: 'The pinned average from 6.3: the lucky references pay the memory access, and the faulted ones pay the entire service.',
       },
       {
         label: 'Let the storm rage',
@@ -3078,12 +3078,12 @@ export const blocks64b: Block[] = [
       {
         label: 'Read the limit',
         formula: 'EAT \\to 1{,}000{,}000 \\text{ ns} = 1 \\text{ ms}',
-        explanation: 'The first term dies with $p$, so one reference costs one full fault service — a millisecond.',
+        explanation: 'The first term dies with $p$, so one reference costs one full fault service — a whole millisecond.',
       },
       {
         label: 'Price it in ordinary references',
         formula: '\\frac{1{,}000{,}000}{100} = 10{,}000',
-        explanation: 'Each single reference costs ten thousand ordinary ones — against 6.3’s budget of one fault per hundred thousand that kept the slowdown under 10%.',
+        explanation: 'One single reference now costs ten thousand ordinary ones — against 6.3’s budget of one fault per hundred thousand that kept the slowdown under 10%.',
       },
     ],
     result:
@@ -3104,22 +3104,22 @@ export const blocks64b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Notice what did not happen in that walk: no replacement policy was consulted, and none could have helped. The census of 6.3 grades policies at a fixed frame count — whom to evict when a fault arrives — but below the working set there is no good victim: evict any page and the next reference recalls it, which is why a starving process faults on the same pages no matter which policy holds the clock. The allocation census decides whether the storm stays local. Under global replacement the starving newcomer steals frames from A, B and C, pushing each below its set in turn — one process’s starvation becomes everyone’s; under local replacement it thrashes alone while the others keep their coverage. The lesson lands twice: allocation sets the size of each slice, and the victim’s origin decides who pays when a slice was cut too thin.',
+    text: 'Notice what did not happen in that walk: no replacement policy was consulted, and none could have helped. The census of 6.3 grades policies at a fixed frame count — whom to evict when a fault arrives — but below the working set there is no good victim. Evict any page, and the next reference recalls it, which is why a starving process faults on the same pages no matter which policy holds the clock. The allocation census decides whether the storm stays local. Under global replacement the starving newcomer steals frames from A, B and C, pushing each below its set in turn — one process’s starvation becomes everyone’s. Under local replacement it thrashes alone while the others keep their coverage. The lesson lands twice. Allocation sets the size of each slice. And the victim’s origin decides who pays when a slice was cut too thin.',
   },
   { kind: 'heading', text: 'The Working Set: Demand, Measured' },
   {
     kind: 'para',
-    text: '6.3 defined locality of reference — the clustering of a program’s references into neighborhoods — and promised that this lesson would measure it. The measurement is the **working set**. Fix a **working-set window** of Δ references; the working set of a process at time $t$ is the set of distinct pages among its last Δ references — all of them so far, if fewer than Δ have happened. The **working-set size**, written $WSS_i$ for process $i$, is the count of that set. Note the pairing with 6.3’s resident set — the pages a process actually holds: the resident set is the supply side, the working set the demand side, and health is the containment resident ⊇ working set, process by process, instant by instant.',
+    text: '6.3 defined locality of reference — the clustering of a program’s references into neighborhoods — and promised that this lesson would measure it. The measurement is the **working set**. Fix a **working-set window** of Δ references; the working set of a process at time $t$ is the set of distinct pages among its last Δ references — all of them so far, if fewer than Δ have happened. The **working-set size**, written $WSS_i$ for process $i$, is the count of that set. In five-year-old words: look at the last ten books a child fetched. The different ones now on the table are the working set. Count them, and the count is the size. Note the pairing with 6.3’s resident set — the pages a process actually holds: the resident set is the supply side, the working set the demand side, and health is the containment resident ⊇ working set, process by process, instant by instant.',
   },
   {
     kind: 'para',
-    text: 'The window’s width is a judgment, and both errors have names. Make Δ too small and the window slides off the neighborhood’s tail: the measured set undercounts what the process needs, the allocator grants too little, and the process thrashes while an honest-looking number sits on the books. Make Δ too large and the window hoards history: pages that left the neighborhood long ago stay counted, the set overcounts need, and frames get parked on a past the process has moved on from. The pinned walk below keeps Δ = 10 — wide enough to hold the neighborhood, narrow enough to forget the departed — and lets you watch a set grow, page by page, as the neighborhood widens.',
+    text: 'The window’s width is a judgment, and both errors have names. Make Δ too small and the window slides off the neighborhood’s tail. The measured set undercounts what the process needs, the allocator grants too little, and the process thrashes while an honest-looking number sits on the books. Make Δ too large and the window hoards history. Pages that left the neighborhood long ago stay counted. The set overcounts need, and frames get parked on a past the process has moved on from. The pinned walk below keeps Δ = 10 — wide enough to hold the neighborhood, narrow enough to forget the departed — and lets you watch a set grow, page by page, as the neighborhood widens.',
   },
   {
     kind: 'callout',
     tone: 'historical',
     title: 'How the window got its Δ',
-    text: 'The working-set idea was born from measurement, not theory. When virtual memory was young, engineers instrumented real programs and kept finding the same habit: references cluster, and the cluster moves slowly. The window formalized the habit — count the distinct pages a program touches inside a fixed span of its own history, and that count predicts the frames it needs. The quiet triumph was administrative: it turned “this process needs more memory” from a complaint into a measurement — the first rung of the allocation ladder that could be audited. Every allocator that measures instead of declaring is descended from it.',
+    text: 'The working-set idea was born from measurement, not theory. When virtual memory was young, engineers instrumented real programs and kept finding the same habit: references cluster, and the cluster moves slowly. The window wrote the habit down as a rule — count the distinct pages a program touches inside a fixed span of its own history, and that count predicts the frames it needs. The quiet triumph was administrative. It turned “this process needs more memory” from a complaint into a measurement — the first rung of the allocation ladder that could be audited. Every allocator that measures instead of declaring is descended from it.',
   },
   {
     kind: 'figure',
@@ -3152,11 +3152,11 @@ export const blocks64b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The ledger’s honest readings: the set first reaches four pages at $t = 7$ and five at $t = 13$, and in this trace it never shrinks — pages 1 and 2 recur so faithfully that the window never drops them, so the walk is a pure widening. A different phase would shed pages the same way it gained them: when a neighborhood retires, its pages stop recurring, the window slides past them, and the working set falls — a shrinking demand that the lower threshold of this lesson’s closing section is built to notice. The number to carry forward is the peak: five pages, the frame count below which this process thrashes.',
+    text: 'The ledger’s honest readings: the set first reaches four pages at $t = 7$ and five at $t = 13$, and in this trace it never shrinks. Pages 1 and 2 recur so faithfully that the window never drops them, so the walk is a pure widening. A different phase would shed pages the same way it gained them. When a neighborhood retires, its pages stop recurring, the window slides past them, and the working set falls — a shrinking demand that the lower threshold of this lesson’s closing section is built to notice. The number to carry forward is the peak: five pages, the frame count below which this process thrashes.',
   },
   {
     kind: 'para',
-    text: 'One process’s working set prices one process’s need; the machine’s arithmetic sums the ledger. Write the total **demand** $D = \\sum_i WSS_i$ — the union, across every resident process, of the pages its window says it actually uses, summed holder by holder (a page shared read-only, 6.3’s library case, is counted by each of its holders, which keeps the census honest rather than optimistic). The working-set test is then one line: if $D$ exceeds the number of shareable frames, the machine will thrash — not might, will — because the shortfall is spread by the very division that created it. And the census prescription is pinned: rather than starve everyone, **suspend** a process — swap it out whole to the backing store, release its frames to the remaining residents, and readmit it only when the arithmetic fits again.',
+    text: 'One process’s working set prices one process’s need; the machine’s arithmetic sums the ledger. Write the total **demand** $D = \\sum_i WSS_i$ — the union, across every resident process, of the pages its window says it actually uses, summed holder by holder. A page shared read-only — 6.3’s library case — is counted by each of its holders, which keeps the census honest rather than optimistic. The working-set test is then one line: if $D$ exceeds the number of shareable frames, the machine will thrash — not might, will — because the shortfall is spread by the very division that created it. And the census prescription is pinned: rather than starve everyone, **suspend** a process. Swap it out whole to the backing store, release its frames to the remaining residents, and readmit it only when the arithmetic fits again.',
   },
   {
     kind: 'equation',
@@ -3177,7 +3177,7 @@ export const blocks64b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Suspension is honest but not free. The suspended process leaves for the backing store entire, and its pages return the way all pages return — one fault at a time — unless the kernel prepays the storm, a cousin this lesson meets in its last section. The census arithmetic stands anyway: while the process is out, its $WSS$ leaves the ledger, $D$ falls by that amount, and the remaining residents recover their coverage. Readmission is the same test in reverse — bring a process back only when $D + WSS_j$ fits inside the pile — which is why the demand test is a loop, not a one-time gate.',
+    text: 'Suspension is honest but not free. The suspended process leaves for the backing store entire, and its pages return the way all pages return — one fault at a time — unless the kernel prepays the storm, a cousin this lesson meets in its last section. The census arithmetic stands anyway. While the process is out, its $WSS$ leaves the ledger, $D$ falls by that amount, and the remaining residents recover their coverage. Readmission is the same test in reverse. Bring a process back only when $D + WSS_j$ fits inside the pile — which is why the demand test is a loop, not a one-time gate.',
   },
   {
     kind: 'formula',
@@ -3189,7 +3189,7 @@ export const blocks64b: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'Chapter 5’s question, in a paging dress',
-    text: 'Chapter 5 priced dedicated resources a process holds whole until release, and its avoidance asked the shape of question this test asks: is the next allocation safe — can everybody’s remaining need still be met? 6.3 closed by naming the page frame the big preemptible resource — stealable mid-instruction, behind the illusion — and the demand test is where that preemption gets a budget: frames may be stolen, but never below a working set, and never promised beyond the pile. The Banker’s honesty and the demand test share one spine: measure before you promise.',
+    text: 'Chapter 5 priced dedicated resources a process holds whole until release, and its avoidance asked the shape of question this test asks: is the next allocation safe — can everybody’s remaining need still be met? 6.3 closed by naming the page frame the big preemptible resource — stealable mid-instruction, behind the illusion — and the demand test is where that preemption gets a budget: frames may be stolen, but never below a working set, and never promised beyond the pile. In five-year-old words: look in the toy box before you promise a toy — never promise what the shelf cannot cover. The Banker’s honesty and the demand test share one spine: measure before you promise.',
   },
   {
     kind: 'callout',
@@ -3342,15 +3342,15 @@ export const blocks64c: Block[] = [
   { kind: 'heading', text: 'The PFF Alternative: A Thermostat for Faults' },
   {
     kind: 'para',
-    text: 'The working-set model is a ruler: it measures need directly and allocates by the reading. The **page-fault frequency** strategy — PFF — is a different instrument: a thermostat. The kernel already counts every fault, so it knows each process’s fault rate without any window machinery, and PFF declares two thresholds on that rate: an upper bound and a lower bound. The rule is one line, wired in three cases. A process whose measured rate rises above the upper bound has too few frames — give it more; a process whose rate falls below the lower bound has more than it uses — take some away; inside the band, hold the allocation steady. The signal is the symptom itself, and the correction is wired against it.',
+    text: 'The working-set model is a ruler: it measures need directly and allocates by the reading. The **page-fault frequency** strategy — PFF — is a different instrument: a thermostat. The kernel already counts every fault, so it knows each process’s fault rate without any window machinery, and PFF declares two thresholds on that rate: an upper bound and a lower bound. The rule is one line, wired in three cases. A process whose measured rate rises above the upper bound has too few frames — give it more. A process whose rate falls below the lower bound has more than it uses — take some away. Inside the band, hold the allocation steady. In five-year-old words: watch how often each child runs to the book shelf. Running too often? Give more. Almost never? Take some back. Just right? Change nothing. The signal is the symptom itself, and the correction is wired against it.',
   },
   {
     kind: 'para',
-    text: 'Why this works deserves the language of loops, because this lesson has now shown you both signs. The thrashing chain is positive feedback: the response to the symptom — idle CPU — amplifies the cause — thinner frames — and the loop tightens until somebody breaks it. PFF is negative feedback: the response to the symptom — a high fault rate — counteracts the cause — too little memory — and the loop settles, exactly the discipline of a thermostat reading temperature and nudging it back toward the band. The strategy’s honest advantage is directness: the working-set model must choose a window and trust locality to make the choice meaningful, while PFF measures the very quantity the whole chapter has been trying to control — the fault rate — and steers it. Its honest limit is the pool: giving frames requires frames to give, and in a machine-wide storm the thermostat has nothing to hand out — at which point the demand test takes over, and suspension, not give-and-take, is the move.',
+    text: 'Why this works deserves the language of loops, because this lesson has now shown you both signs. The thrashing chain is positive feedback. The response to the symptom — idle CPU — amplifies the cause — thinner frames — and the loop tightens until somebody breaks it. PFF is negative feedback. The response to the symptom — a high fault rate — counteracts the cause — too little memory — and the loop settles, exactly the discipline of a thermostat reading temperature and nudging it back toward the band. The strategy’s honest advantage is directness. The working-set model must choose a window and trust locality to make the choice meaningful, while PFF measures the very quantity the whole chapter has been trying to control — the fault rate — and steers it. Its honest limit is the pool. Giving frames requires frames to give, and in a machine-wide storm the thermostat has nothing to hand out. At that point the demand test takes over, and suspension, not give-and-take, is the move.',
   },
   {
     kind: 'para',
-    text: 'The two instruments earn their keep in different weathers. PFF is cheap — the counter is already there, and the rule is one comparison — and it reacts fast when a phase shifts under a fixed allocation. The working set is foresighted — it prices the need before the storm, not after the first readings — and it alone supplies the admission arithmetic, because a thermostat cannot tell you how many processes fit; it can only tell you whether the one in front of it is running hot. Production systems therefore blend them: windows to price the demand at admission and suspension, thresholds to trim the allocation in flight. The census keeps its order — measure first, steer second.',
+    text: 'The two instruments earn their keep in different weathers. PFF is cheap — the counter is already there, and the rule is one comparison — and it reacts fast when a phase shifts under a fixed allocation. The working set is foresighted — it prices the need before the storm, not after the first readings — and it alone supplies the admission arithmetic. A thermostat cannot tell you how many children fit in the room. It can only tell you whether the one in front of it is running hot. Production systems therefore blend them: windows to price the demand at admission and suspension, thresholds to trim the allocation in flight. The census keeps its order — measure first, steer second.',
   },
   {
     kind: 'table',
@@ -3376,22 +3376,22 @@ export const blocks64c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'One cousin completes the family: **prepaging**. Pure demand paging pays for its laziness at startup — 6.3 watched a fresh process fault on its first fetch, then the next, and the next, while the opening neighborhood assembles itself one disk trip at a time. Prepaging spends I/O deliberately instead: when a process is admitted or resumed, bring in at once the pages its working set is expected to need, and the storm of small faults never happens. The honest risk is the mirror of the whole bet: pages prefetched and never used were pure waste, I/O spent on a future that did not arrive. The two instruments of this section and the arithmetic above them are the same trade taken at different times — measure now and pay exactly, or predict once and pay possibly.',
+    text: 'One cousin completes the family: **prepaging** — fetching books before anyone asks for them. Pure demand paging pays for its laziness at startup — 6.3 watched a fresh process fault on its first fetch, then the next, and the next, while the opening neighborhood assembles itself one disk trip at a time. Prepaging spends I/O deliberately instead. When a process is admitted or resumed, bring in at once the pages its working set is expected to need, and the storm of small faults never happens. The honest risk is the mirror of the whole bet. Pages prefetched and never used were pure waste — I/O spent on a future that did not arrive. The two instruments of this section and the arithmetic above them are the same trade taken at different times. Measure now and pay exactly. Or predict once and pay possibly.',
   },
   { kind: 'heading', text: 'The Chapter’s Ledger' },
   {
     kind: 'para',
-    text: 'Hold the chapter in one hand and it reads as a single campaign against scarcity. Lesson 6.1 priced contiguous allocation and found its disease — fragmentation, the holes that fit nothing. Lesson 6.2 built the escape — paging, the translation walked through the MMU and cached in the TLB. Lesson 6.3 made the frames virtual — demand paging’s seven-step walk, copy-on-write’s priced-by-change fork, the replacement census with its Belady warning. And this lesson priced the frames themselves — the allocation ladder, the thrashing storm it invites, the working-set window that measures the demand, and the thermostat that steers the symptom. One sentence carries the whole chapter: memory management is the craft of keeping the illusion affordable — of making the sum of what processes see exceed the sum of what the machine holds, without ever letting the bill come due.',
+    text: 'Hold the chapter in one hand and it reads as one long fight against scarcity. Lesson 6.1 priced contiguous allocation and found its disease — fragmentation, the holes that fit nothing. Lesson 6.2 built the escape — paging, the translation walked through the MMU and cached in the TLB. Lesson 6.3 made the frames virtual — demand paging’s seven-step walk, copy-on-write’s priced-by-change fork, the replacement census with its Belady warning. And this lesson priced the frames themselves — the allocation ladder, the thrashing storm it invites, the working-set window that measures the demand, and the thermostat that steers the symptom. One sentence carries the whole chapter: memory management is the craft of keeping the illusion affordable — making the sum of what processes see bigger than the sum of what the machine holds, without ever letting the bill come due.',
   },
   {
     kind: 'para',
-    text: 'The chapter also ends a longer arc. Every page this chapter evicted went somewhere and came back from somewhere: the backing store, whose regions — swap space and files alike — are laid out, journaled and scheduled by chapter 7, “File Systems and I/O.” The paging disk that ran hot through every thrashing scene is the same device chapter 7 will teach you to queue fairly; the swap-out that suspension prescribed is a write into a file system’s care. Virtual memory, in the end, is a partnership between two managers — the one that pages and the one that stores — and the partnership’s health is measured in the fault rate this lesson spent itself on.',
+    text: 'The chapter also ends a longer arc. Every page this chapter evicted went somewhere and came back from somewhere: the backing store, whose regions — swap space and files alike — are laid out, journaled and scheduled by chapter 7, “File Systems and I/O.” The paging disk that ran hot through every thrashing scene is the same device chapter 7 will teach you to queue fairly. The swap-out that suspension prescribed is a write into a file system’s care. Virtual memory, in the end, is a partnership between two managers — the one that pages and the one that stores. And the partnership’s health is measured in the fault rate this lesson spent itself on.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'Measurement beats intention',
-    text: 'Every fix in this chapter replaced an intention with a measurement. The fit policies of 6.1 measured holes; the TLB of 6.2 measured translations; the replacement census of 6.3 measured the past as a proxy for the future; the working set measured need; PFF measured the symptom and steered it. The failures ran the other way — fragmentation grew from unmeasured holes, and thrashing grew from dividing by head-count or declaration while the reference stream went unread. When a memory system misbehaves, the diagnostic question is always the ladder’s question: what does the allocator actually know?',
+    text: 'Every fix in this chapter replaced an intention with a measurement. The fit policies of 6.1 measured holes; the TLB of 6.2 measured translations; the replacement census of 6.3 measured the past as a proxy for the future; the working set measured need; PFF measured the symptom and steered it. In five-year-old words: do not guess how many crayons you need — count the ones you actually use. The failures ran the other way — fragmentation grew from unmeasured holes, and thrashing grew from dividing by head-count or declaration while the reference stream went unread. When a memory system misbehaves, the diagnostic question is always the ladder’s question: what does the allocator actually know?',
   },
   {
     kind: 'terms',
@@ -3425,7 +3425,7 @@ export const blocks64c: Block[] = [
         ],
         answer: 0,
         explain:
-          'The census definition is a ratio: the fault service costs milliseconds (6.3 pinned one flat millisecond against the 100 ns access — ten thousand ordinary references), so the balance tips long before anything looks dramatic, and the census calls a process thrashing exactly when it spends more time paging than executing. Option 1 describes perfect health — zero faults is the goal the whole chapter works toward. Option 2 describes over-provisioning, the PFF controller’s lower zone, which wastes frames but never collapses the machine. Option 3 is virtual memory’s ordinary condition — 6.3’s opening bet — harmless exactly as long as locality keeps the resident set sufficient. Option 4 misfiles the failure: frames are not held under wait conditions, and deadlock is chapter 5’s cycle of holds-and-wants, while thrashing is a feedback loop in which nobody holds anything — everybody is queueing for the disk.',
+          'The census definition is a ratio. The fault service costs milliseconds — 6.3 pinned one flat millisecond against the 100 ns access, ten thousand ordinary references — so the balance tips long before anything looks dramatic. The census calls a process thrashing exactly when it spends more time paging than executing. Option 1 describes perfect health — zero faults is the goal the whole chapter works toward. Option 2 describes over-provisioning, the PFF controller’s lower zone, which wastes frames but never collapses the machine. Option 3 is virtual memory’s ordinary condition — 6.3’s opening bet — harmless exactly as long as locality keeps the resident set sufficient. Option 4 misfiles the failure. Frames are not held under wait conditions. Deadlock is chapter 5’s cycle of holds-and-wants. Thrashing is a feedback loop in which nobody holds anything — everybody is queueing for the disk.',
       },
       {
         q: 'With a working-set window of Δ = 10, take the trace 1, 2, 1, 3, 1, 2, 4, 1, 2, 3, 1, 2, 5, 1, 2, 3, 4, 1, 2, 3. What is the working set at t = 13?',
@@ -3438,7 +3438,7 @@ export const blocks64c: Block[] = [
         ],
         answer: 2,
         explain:
-          'The window at t = 13 holds the last ten references, t = 4 through t = 13: the pages 3, 1, 2, 4, 1, 2, 3, 1, 2, 5 — and the distinct pages among them are {1, 2, 3, 4, 5}, five in all, because page 5 first enters the window exactly at t = 13, the pinned growth instant. Option 1 is the t = 9 set — the window’s earlier reading, taken before page 5 exists in the trace at all. Option 0 counts only the newest arrivals and drops pages 1 and 2, which recur in every window this trace offers. Option 3 evicts page 1 arbitrarily — nothing in the window’s arithmetic expels a page that keeps recurring. Option 4 invents a sixth page: the whole trace touches exactly five distinct pages, so no window can hold six.',
+          'The window at t = 13 holds the last ten references, t = 4 through t = 13: the pages 3, 1, 2, 4, 1, 2, 3, 1, 2, 5 — and the distinct pages among them are {1, 2, 3, 4, 5}, five in all. Page 5 first enters the window exactly at t = 13, the pinned growth instant. Option 1 is the t = 9 set — the window’s earlier reading, taken before page 5 exists in the trace at all. Option 0 counts only the newest arrivals and drops pages 1 and 2, which recur in every window this trace offers. Option 3 evicts page 1 arbitrarily — nothing in the window’s arithmetic expels a page that keeps recurring. Option 4 invents a sixth page. The whole trace touches exactly five distinct pages, so no window can hold six.',
       },
       {
         q: 'CPU utilization collapses during a thrashing episode. What does the scheduler watching that utilization most naturally do next — and what does the move do to the system?',
@@ -3451,7 +3451,7 @@ export const blocks64c: Block[] = [
         ],
         answer: 3,
         explain:
-          'This is the census’s deadly feedback: an idle CPU looks like waste the scheduler can fix by raising the degree of multiprogramming, but the idleness is caused by too little memory per process — admitting more residents divides the same pile thinner, drops every process below its working set, and the storm deepens. Option 0 describes the cure, not the default: suspension is the working-set prescription this lesson teaches, and the trap — on real systems and on exams alike — is precisely that the scheduler’s instinct runs the other way. Option 1 names a real containment — local replacement quarantines a thrashing process, and under it the process thrashes alone — but containment adds no frames, so utilization does not recover by itself. Option 2 confuses translations with frames: a TLB flush frees no memory at all. Option 4 is 6.3’s illegal-address answer misapplied — a legitimate faulting process must never be terminated, because paging’s transparency is the whole design contract.',
+          'This is the census’s deadly feedback. An idle CPU looks like waste the scheduler can fix by raising the degree of multiprogramming, but the idleness is caused by too little memory per process — admitting more residents divides the same pile thinner, drops every process below its working set, and the storm deepens. Option 0 describes the cure, not the default. Suspension is the working-set prescription this lesson teaches, and the trap — on real systems and on exams alike — is precisely that the scheduler’s instinct runs the other way. Option 1 names a real containment — local replacement quarantines a thrashing process, and under it the process thrashes alone — but containment adds no frames, so utilization does not recover by itself. Option 2 confuses translations with frames: a TLB flush frees no memory at all. Option 4 is 6.3’s illegal-address answer misapplied. A legitimate faulting process must never be terminated, because paging’s transparency is the whole design contract.',
       },
       {
         q: 'The measured demand D — the sum of every resident process’s working-set size — exceeds the number of shareable frames m. What does the working-set census prescribe?',
@@ -3464,7 +3464,7 @@ export const blocks64c: Block[] = [
         ],
         answer: 4,
         explain:
-          'Pinned census: when total demand exceeds supply, suspend a process rather than starve everyone — swap it out whole to the backing store, release its frames to the remaining residents, and readmit it only when the arithmetic fits again. Option 0 asks a replacement policy to do an allocation job: 6.3’s census already showed that no policy can save a process below its working set, because every policy faults on the same starving pages. Option 1 gets the direction backwards — widening Δ makes each measured working set larger, so D grows; shrinking Δ undercounts real need and hides the shortage without curing it. Option 2 imports 6.3’s snapshot honesty — FIFO won one particular string — and forgets that the fault storm is not a victim-choice problem. Option 3 is the ladder’s bottom rung: equal shares ignore need, which is exactly what produced the shortage. The prescription is subtraction of residents, not rearrangement of victims.',
+          'Pinned census: when total demand exceeds supply, suspend a process rather than starve everyone. Swap it out whole to the backing store, release its frames to the remaining residents, and readmit it only when the arithmetic fits again. Option 0 asks a replacement policy to do an allocation job. 6.3’s census already showed that no policy can save a process below its working set, because every policy faults on the same starving pages. Option 1 gets the direction backwards. Widening Δ makes each measured working set larger, so D grows. Shrinking Δ undercounts real need and hides the shortage without curing it. Option 2 imports 6.3’s snapshot honesty — FIFO won one particular string — and forgets that the fault storm is not a victim-choice problem. Option 3 is the ladder’s bottom rung: equal shares ignore need, which is exactly what produced the shortage. The prescription is subtraction of residents, not rearrangement of victims.',
       },
       {
         q: 'In the page-fault frequency (PFF) scheme, a process’s measured fault rate rises above the upper threshold. What is the controller’s move?',
@@ -3477,7 +3477,7 @@ export const blocks64c: Block[] = [
         ],
         answer: 1,
         explain:
-          'PFF’s pinned loop: above the upper threshold, give frames; below the lower, take them away; inside the band, hold — a thermostat steering the fault rate back into the acceptable zone. A reading above the upper bound means the process is faulting too much, which in this dialect can only mean its resident set is too small for its need, so the controller grants frames and the rate falls. Option 0 runs the loop backwards — taking frames from a hot process raises its rate further. Option 2 misplaces the demand test: suspension belongs to the working-set census when the whole pool is short, while PFF’s ordinary move within a healthy pool is give-and-take. Option 3 confuses the two strategies — Δ belongs to the working-set ruler, not the PFF meter, and changing the measuring instrument never changed a fact. Option 4 abolishes the scheme under discussion — virtual memory exists precisely so that not everything must be resident.',
+          'PFF’s pinned loop: above the upper threshold, give frames; below the lower, take them away; inside the band, hold — a thermostat steering the fault rate back into the acceptable zone. A reading above the upper bound means the process is faulting too much. In this dialect that can only mean its resident set is too small for its need, so the controller grants frames and the rate falls. Option 0 runs the loop backwards — taking frames from a hot process raises its rate further. Option 2 misplaces the demand test. Suspension belongs to the working-set census when the whole pool is short, while PFF’s ordinary move within a healthy pool is give-and-take. Option 3 confuses the two strategies — Δ belongs to the working-set ruler, not the PFF meter, and changing the measuring instrument never changed a fact. Option 4 abolishes the scheme under discussion — virtual memory exists precisely so that not everything must be resident.',
       },
     ],
   },
@@ -3697,41 +3697,41 @@ function os6RUnitMapSvg(): string {
 export const blocks6Ra: Block[] = [
   {
     kind: 'para',
-    text: 'A unit review has one honest job: to make sure the four lessons you just read come back to you as one thing. Unit 6 priced memory — the biggest and most finely sliced prize an operating system manages — and it did so in four movements that lean on each other more tightly than any unit so far. Lesson 6.1 diagnosed the disease of demanding contiguity and priced its only cure; 6.2 built the translation machinery that removed the demand itself; 6.3 let the resident set shrink until absence became a serviced event and billed fork by damage rather than by size; 6.4 governed the frame budget when several processes contested it, and named the feedback loop that punishes pretending the budget away. This lesson closes the ring: recite the census, walk the concept map, trace the three bloodlines, reckon the honest trades, climb the self-test ladder, lay out the drill week, and stand at the door of chapter 7.',
+    text: 'This lesson is a review. A review has one honest job: it makes sure the four lessons you just read come back to you as one thing. Think of four beads on one string. If the string slips, the beads scatter. Unit 6 priced memory. It is the biggest and most finely sliced prize an operating system manages. It priced it in four lessons that lean on each other. Lesson 6.1 diagnosed the disease of demanding contiguity and priced its only cure. Contiguity means one unbroken run of memory, like one long unbroken shelf. Lesson 6.2 built the translation machinery that removed the demand itself. Lesson 6.3 let the resident set shrink until absence became a serviced event, and billed fork by damage rather than by size. Lesson 6.4 governed the frame budget when several processes contested it, and named the feedback loop that punishes pretending the budget away. Now this lesson closes the ring. You will recite the census. You will walk the concept map. You will trace the three bloodlines. You will reckon the honest trades. You will climb the self-test ladder. You will lay out the drill week. And then you will stand at the door of chapter 7.',
   },
   {
     kind: 'para',
-    text: 'Start with a warning about how to read what follows, because a review tempts you to recognize rather than to own. Every number in this lesson is engine-verified — the same pin table that graded the four seats’ own witnesses grades the recitations here — and the numbers are quoted exactly: the relocation walk 730 → 4,826 and 500 → 4,596; the fit policies separated on the 55-KB request — first → 180, best → 270, worst → 180; the 190-KB-free-yet-100-KB-refused witness; the two translation witnesses 5,243 → 2,171 and 9,828 → 4,996; the table census of 1,048,576 entries in 4 MB; the effective access times 130 ns at 90% and 121 ns at 99%; the replacement counts FIFO 12, LRU 15, clock 15, with LRU 12 on four frames; the Belady pair at 9 versus 10; the working-set peak of 5 on the Δ = 10 trace. Treat each of them as a fact you can rebuild from nothing, not a string you would recognize on a flashcard.',
+    text: 'First, a warning about how to read what follows. A review can tempt you to just recognize things. Recognizing is weak. Owning is strong. So here is a game to make you own them. Every number in this lesson is engine-verified. The same pin table that graded the four seats’ own witnesses grades the recitations here. And every number is quoted exactly. Say the relocation walk: 730 → 4,826 and 500 → 4,596. Say where the fit policies split on the 55-KB request: first → 180, best → 270, worst → 180. Say the witness: 190 KB free, yet a 100-KB request refused. Say the two translation witnesses: 5,243 → 2,171 and 9,828 → 4,996. Say the table census: 1,048,576 entries in 4 MB. Say the effective access times: 130 ns at 90% and 121 ns at 99%. Say the replacement counts: FIFO 12, LRU 15, clock 15, with LRU 12 on four frames. Say the Belady pair: 9 versus 10. Say the working-set peak: 5 on the Δ = 10 trace. Do not treat them as flashcards to recognize. Treat each one as a fact you can rebuild from nothing, like counting your own toys out of the box again. Count them aloud. Then you own them.',
   },
   {
     kind: 'list',
     marker: 'disc',
     items: [
-      'Recite the four seats’ engine-verified flagships — the witnesses, quoted exactly, rebuilt cold.',
-      'Walk the concept map: one chain from chapter 2’s address-space promise to chapter 7’s file systems, every bridge named.',
-      'Trace the three bloodlines — TRANSLATION, ILLUSION, CONTROL — across all four seats, and file every fact on its line.',
-      'Reckon the unit’s honest trades: the placement trade, the translation trade, the laziness trade, the degree trade — each deal beside its bill.',
-      'Climb the ten-question self-test ladder — L1 verbatim, L2 cold, L3 defended — and grade yourself against honest keys.',
-      'Lay out the one-week drill — keepers re-derived, forgettables re-named — and stand at the doorstep of chapter 7.',
+      'Say the four seats’ engine-verified flagships out loud — the witnesses, quoted exactly, rebuilt cold from nothing.',
+      'Walk the concept map: one chain from chapter 2’s address-space promise to chapter 7’s file systems, and name every bridge as you go.',
+      'Trace the three bloodlines — TRANSLATION, ILLUSION, CONTROL — across all four seats, and file every fact on its own line.',
+      'Reckon the unit’s honest trades: the placement trade, the translation trade, the laziness trade, the degree trade — set each deal beside its bill.',
+      'Climb the ten-question self-test ladder — L1 verbatim, L2 cold, L3 defended — and grade yourself with the honest keys, not with your feelings.',
+      'Lay out the one-week drill — keepers re-derived, forgettables re-named — and then stand at the doorstep of chapter 7.',
     ],
   },
-  { kind: 'heading', text: 'The Unit Census: Four Seats, Four Flagships' },
+  { kind: 'heading', text: 'The Unit Census: Four Seats and Four Flagships' },
   {
     kind: 'para',
-    text: 'Why numbers first? Because in this unit the ideas live in their witnesses. Contiguity is not an abstraction — it is three holes totalling 190 KB refusing a 100-KB request while every policy shrugs. Translation is not a metaphor — it is 5,243 splitting into page 5 and offset 123 and reassembling as 2,171. Thrashing is not a mood — it is a working-set demand of 5 pages met by fewer frames than that, wrapped in a feedback loop that reads its own symptom as a cure. Recite the census and you hold the unit’s skeleton; the prose of four lessons then has somewhere to hang.',
+    text: 'Why do numbers come first? Because in this unit the ideas live inside their witnesses. A witness is a number that proves an idea, the way a photograph proves a birthday. Contiguity is not an abstraction — it is three holes totalling 190 KB refusing a 100-KB request while every policy shrugs. Translation is not a metaphor — it is 5,243 splitting into page 5 and offset 123 and reassembling as 2,171. Thrashing is not a mood. It is a working-set demand of 5 pages met by fewer frames than that. It is a feedback loop that reads its own symptom as a cure. Say the census and you hold the unit’s skeleton. Then the prose of four lessons has somewhere to hang.',
   },
   {
     kind: 'table',
-    caption: 'The unit census — the four flagships as the engine verified them.',
+    caption: 'The unit census — the four flagships, exactly as the engine verified them.',
     head: ['Seat', 'The flagship, exactly as the engine verified it'],
     rows: [
       [
         '6.1 · the contiguous disease',
-        'Relocation with base 4,096 and limit 1,024: logical 730 → 4,826, logical 500 → 4,596, and logical 1,024 fails the strict guard and traps. The fit policies separated on the 55-KB request — first → 180 (25 KB left), best → 270 (5 KB left), worst → 180 (25 KB left). The witness: 190 KB free, yet a 100-KB request refused. Compaction moves 30 + 10 = 40 KB to rebuild one 190-KB hole.',
+        'Relocation with base 4,096 and limit 1,024: logical 730 → 4,826, logical 500 → 4,596, and logical 1,024 fails the strict guard and traps. The fit policies split apart on the 55-KB request — first → 180 (25 KB left), best → 270 (5 KB left), worst → 180 (25 KB left). The witness: 190 KB free, yet a 100-KB request refused. Compaction moves 30 + 10 = 40 KB to rebuild one 190-KB hole.',
       ],
       [
         '6.2 · the translation walked',
-        '5,243 → page 5, offset 123 → frame 2 → 2,171; 9,828 → page 9, offset 900 → frame 4 → 4,996; the offset never changes. The table census: 2²⁰ = 1,048,576 entries × 4 B = 4 MB, answered by the two-level split (1,024-entry outer page, 4-KB inner tables). The TLB arithmetic: a hit pays 120 ns, a miss 220 ns, so EAT is 130 ns at 90% and 121 ns at 99%, against 100 ns unpaged.',
+        '5,243 → page 5, offset 123 → frame 2 → 2,171; 9,828 → page 9, offset 900 → frame 4 → 4,996; and the offset never changes. The table census: 2²⁰ = 1,048,576 entries × 4 B = 4 MB, answered by the two-level split (1,024-entry outer page, 4-KB inner tables). The TLB arithmetic: a hit pays 120 ns, a miss 220 ns, so EAT is 130 ns at 90% and 121 ns at 99%, against 100 ns unpaged.',
       ],
       [
         '6.3 · the replacement census',
@@ -3745,33 +3745,33 @@ export const blocks6Ra: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Read the four flagships as one story and the unit stops being a pile of mechanisms. A process wants one unbroken run of memory, and the demand itself is the disease (6.1). Cut both sides into same-size pieces and the disease dies by construction — at the price of translating every single access (6.2). Once pages are independent units, nothing forces all of them to be present, so absence itself becomes a trap-and-service event, and eviction becomes a policy with a census (6.3). And once several processes share a fixed pile of frames, the real question is budgetary — whose pages, how many — and overcommitting the budget does not slow the machine down gently; it makes it thrash (6.4). Four seats, one escalation.',
+    text: 'Read the four flagships as one story, and the unit stops being a pile of parts. Here is the whole climb. A process wants one unbroken run of memory, and the demand itself is the disease (6.1). Cut both sides into same-size pieces and the disease dies by construction — but now every single access pays for a translation (6.2). Once pages are independent pieces, nothing forces all of them to be present. So absence itself becomes a trap-and-service event, and eviction becomes a policy with a census (6.3). And once several processes share one fixed pile of frames, the real question is a budget question — whose pages, and how many? Spend past the budget and the machine does not slow down gently. It thrashes (6.4). Four seats, one escalation.',
   },
   {
     kind: 'example',
-    title: 'Illustration 1. Recite seat 6.1 — the walk, the three readings, the witness.',
+    title: 'Illustration 1. Say seat 6.1 back — the walk, the three readings, the witness.',
     steps: [
-      'Take the MMU’s first act: a base register at 4,096 and a limit register at 1,024 — one adder, one strict guard, the whole machine.',
-      'So land the two witnesses: logical 730 passes the guard (730 < 1,024) and reaches 4,096 + 730 = 4,826; logical 500 reaches 4,096 + 500 = 4,596; and logical 1,024 fails the strict test — 1,024 < 1,024 is false — so it traps as a fatal addressing error, never touching memory.',
-      'Now the hole census: free holes of 50 KB at offset 100, 80 KB at 180 and 60 KB at 270, sitting between used blocks of 100, 30 and 10 KB.',
-      'Check the 55-KB request against all three policies: first fit scans in offset order — 50 fails, so the hole at 180 is taken first, with 80 − 55 = 25 KB left; best fit takes the smallest hole that fits — the 60 at 270 — and leaves a 5-KB sliver; worst fit takes the largest, the 80 at 180, with 25 KB left.',
-      'Hence the witness: 50 + 80 + 60 = 190 KB of free memory, yet a 100-KB request is refused by every policy, because the largest single hole is 80 KB. The memory is there; the contiguity is not.',
+      'Take the MMU’s first act. It is a base register at 4,096 and a limit register at 1,024 — one adder, one strict guard, and that is the whole machine.',
+      'So land the two witnesses. Logical 730 passes the guard (730 < 1,024) and reaches 4,096 + 730 = 4,826. Logical 500 reaches 4,096 + 500 = 4,596. And logical 1,024 fails the strict test — 1,024 < 1,024 is false — so it traps as a fatal addressing error, never touching memory.',
+      'Now the hole census. Free holes sit at offset 100 (50 KB), 180 (80 KB) and 270 (60 KB), with used blocks of 100, 30 and 10 KB packed between them.',
+      'Check the 55-KB request against all three policies. First fit scans in offset order — 50 fails, so the hole at 180 is taken first, with 80 − 55 = 25 KB left. Best fit takes the smallest hole that fits — the 60 at 270 — and leaves a 5-KB sliver. Worst fit takes the largest, the 80 at 180, with 25 KB left.',
+      'Hence the witness: 50 + 80 + 60 = 190 KB of free memory, yet a 100-KB request is refused by every policy, because the largest single hole is 80 KB. The memory is there. The contiguity is not.',
     ],
     answer:
       '730 → 4,826 and 500 → 4,596; the fits separate on 55 KB — first 180, best 270, worst 180; 190 KB free, 100 KB refused; compaction moves 30 + 10 = 40 KB to rebuild one 190-KB hole.',
   },
   {
     kind: 'para',
-    text: 'The flagship carried a diagnosis, and the diagnosis is worth restating in one breath. The three fit policies never disagreed about the disease — they read the same hole list three ways, and all three were eventually defeated by scattering. The empirical 50-percent rule — named, not derived — says first fit statistically loses about 0.5N blocks’ worth of memory to fragmentation, as much as a third unusable. Compaction is the only repair at this level, and it is honest about its price: on our census map it must move 30 + 10 = 40 KB of used blocks to rebuild one 190-KB hole, and it is legal only because the MMU relocates every address at run time — a moved process is simply a process with a new register value. The structural verdict that closed the seat: the cure that survives is not cleverer shuffling of contiguous blocks but the removal of the contiguity demand itself.',
+    text: 'The flagship carried a diagnosis, and the diagnosis deserves one plain restatement. The three fit policies never disagreed about the disease. They read the same hole list three ways. All three were beaten in the end by scattering. The empirical 50-percent rule — named, not derived — says first fit statistically loses about 0.5N blocks’ worth of memory to fragmentation. That can be as much as a third of memory, unusable. Compaction is the only repair at this level, and it is honest about its price. On our census map it must move 30 + 10 = 40 KB of used blocks to rebuild one 190-KB hole. Why is moving legal? Because the MMU relocates every address at run time. A moved process is simply a process with a new register value. The structural verdict that closed the seat is short. The cure that survives is not cleverer shuffling of contiguous blocks. It is the removal of the contiguity demand itself.',
   },
   {
     kind: 'example',
-    title: 'Illustration 2. Recite seat 6.2 — the two witnesses and the two bills.',
+    title: 'Illustration 2. Say seat 6.2 back — the two witnesses and the two bills.',
     steps: [
-      'Take witness one: 5,243 = 5 × 1,024 + 123, so the address splits into page 5 and offset 123; the table maps page 5 → frame 2; the re-glue builds 2 × 1,024 + 123 = 2,171.',
+      'Take witness one: 5,243 = 5 × 1,024 + 123. So the address splits into page 5 and offset 123. The table maps page 5 → frame 2, and the re-glue builds 2 × 1,024 + 123 = 2,171.',
       'So witness two: 9,828 = 9 × 1,024 + 900 — page 9, offset 900; frame 4; and 4 × 1,024 + 900 = 4,996. The offset never changes: split, look up, re-glue the same offset onto a different frame.',
-      'Now the size bill: a 32-bit space on 4-KB pages holds 2²⁰ = 1,048,576 pages, and at 4 bytes an entry the flat table is 4 MB per process — too big to hold, which the two-level split answers: a 1,024-entry outer page (4 KB) pointing at 1,024-entry inner tables (4 KB each), most of them absent for a sparse process.',
-      'Check the speed bill: with 20 ns to consult the TLB and 100 ns for a memory access, a hit pays 20 + 100 = 120 ns and a miss pays 20 + 100 + 100 = 220 ns; weighted, EAT = 0.9 × 120 + 0.1 × 220 = 130 ns at a 90% hit ratio, and 121 ns at 99% — against the 100 ns an unpaged access would pay.',
+      'Now the size bill. A 32-bit space on 4-KB pages holds 2²⁰ = 1,048,576 pages, and at 4 bytes an entry the flat table is 4 MB per process — too big to hold. The two-level split answers it: a 1,024-entry outer page (4 KB) pointing at 1,024-entry inner tables (4 KB each), most of them absent for a sparse process.',
+      'Check the speed bill. With 20 ns to consult the TLB and 100 ns for a memory access, a hit pays 20 + 100 = 120 ns and a miss pays 20 + 100 + 100 = 220 ns. Weighted, EAT = 0.9 × 120 + 0.1 × 220 = 130 ns at a 90% hit ratio, and 121 ns at 99% — against the 100 ns an unpaged access would pay.',
       'Hence the seat’s register: two walks, one census, two bills — each of them a one-line computation an examiner can re-dress in fresh numbers.',
     ],
     answer:
@@ -3779,16 +3779,16 @@ export const blocks6Ra: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The two bills are the seat’s honest ledger. The size bill is answered by hierarchy: paging the page table keeps only the used branches of the map resident, exactly as the scheme itself keeps only the used pages of a process. The speed bill is answered by caching, and the arithmetic says the hit ratio is the whole game — at 90% the walk costs a 30 percent premium over raw memory, and at 99% the premium shrinks to about a fifth; locality, which 6.3 would soon measure as the working set, is what makes those ratios real rather than hoped for. And the seat’s parting gift deserves its echo: because translation is per-page and per-process, two page tables may point at the same frame, so one read-only copy of a shared library serves every process that links it — the private world and the physical one no longer need the same shape.',
+    text: 'The two bills are the seat’s honest ledger. The size bill is answered by hierarchy. Paging the page table keeps only the used branches of the map resident — exactly as the scheme keeps only the used pages of a process. The speed bill is answered by caching, and the arithmetic says the hit ratio is the whole game. At 90% the walk costs a 30 percent premium over raw memory. At 99% the premium shrinks to about a fifth. And locality is what makes those ratios real rather than hoped for. Seat 6.3 would soon measure it as the working set. The seat’s parting gift deserves its echo too. Translation is per-page and per-process. So two page tables may point at the same frame. One read-only copy of a shared library then serves every process that links it. One copy instead of many — can you see the saving? The private world and the physical one no longer need the same shape.',
   },
   {
     kind: 'example',
-    title: 'Illustration 3. Recite seat 6.3 — the census, the warning, the billing.',
+    title: 'Illustration 3. Say seat 6.3 back — the census, the warning, the billing.',
     steps: [
       'Take the string: 2,5,3,1,4,2,5,1,3,4,1,2,3,5,4,2 on three frames — sixteen references, five pages, one engine.',
-      'So the census: FIFO faults 12, LRU 15, clock 15 — and give LRU a fourth frame and it falls to 12, the stack-algorithm guarantee that more frames can only help it.',
-      'Now the warning pair: on the Belady string 2,4,6,8,2,4,7,2,4,6,8,7, FIFO faults 9 on three frames but 10 on four — more frames made it worse, which is possible because FIFO is not a stack algorithm; LRU and OPT are immune by construction.',
-      'Check the mechanism beneath all of it: the seven-step fault walk — invalid reference, trap, kernel check, frame find, disk read, PTE update, restart — ends in a restart, never a signal; and copy-on-write bills the fork by damage, so the 1-GB address space whose child writes one page copies one page.',
+      'So the census: FIFO faults 12, LRU 15, clock 15 — and give LRU a fourth frame and it falls to 12. That is the stack-algorithm guarantee: more frames can only help it.',
+      'Now the warning pair. On the Belady string 2,4,6,8,2,4,7,2,4,6,8,7, FIFO faults 9 on three frames but 10 on four — more frames made it worse. That is possible because FIFO is not a stack algorithm; LRU and OPT are immune by construction.',
+      'Check the mechanism beneath all of it. The seven-step fault walk — invalid reference, trap, kernel check, frame find, disk read, PTE update, restart — ends in a restart, never a signal. And copy-on-write bills the fork by damage, so the 1-GB address space whose child writes one page copies one page.',
       'Hence the seat’s verdict: the fault is a serviced event, the census grades the evictors, and Belady’s anomaly warns that only stack algorithms honor the intuition that more memory means fewer faults.',
     ],
     answer:
@@ -3796,16 +3796,16 @@ export const blocks6Ra: Block[] = [
   },
   {
     kind: 'para',
-    text: 'What made 6.3 more than a catalogue was the contract holding it together — the conspiracy of silence. The hardware half knows two moves, translate or trap; the software half quietly fetches whatever is missing and lets the faulting instruction run a second time; and the process is never told, because if programs had to know which pages were resident, every program would become a memory manager and the edifice would collapse. The cost structure is equally honest: an ordinary reference costs nanoseconds, a fault costs a disk access — milliseconds — so the effective-access-time composition is the honesty check that keeps the bet payable. And copy-on-write carried the unit’s most quotable inversion: cost tracks change, not declaration — the practical face of a chapter that prices memory by touch rather than by possession, exactly where chapter 5’s dedicated devices sit at the opposite pole.',
+    text: 'What made 6.3 more than a catalogue was the contract holding it together — the conspiracy of silence. The hardware half knows two moves: translate, or trap. The software half quietly fetches whatever is missing and lets the faulting instruction run a second time. And the process is never told. If programs had to know which pages were resident, every program would become a memory manager, and the edifice would collapse. The cost structure is equally honest. An ordinary reference costs nanoseconds. A fault costs a disk access — milliseconds. So the effective-access-time composition is the honesty check that keeps the bet payable. And copy-on-write carried the unit’s most quotable inversion: cost tracks change, not declaration. That is the practical face of a chapter that prices memory by touch, not by possession. Chapter 5’s dedicated devices sit at the opposite pole.',
   },
   {
     kind: 'example',
-    title: 'Illustration 4. Recite seat 6.4 — the peak, the loop, the two cures.',
+    title: 'Illustration 4. Say seat 6.4 back — the peak, the loop, the two cures.',
     steps: [
-      'Take the measurement: with a working-set window of Δ = 10, count reference by reference the distinct pages seen in the last ten references — on our trace the count peaks at 5.',
-      'So the admission arithmetic: a process thrashes when its resident set is smaller than its working set, so the system admits processes only while the sum of their working-set demands fits the frame count — and suspends the surplus, releasing their frames to the survivors.',
-      'Now the deadly feedback, link by link: CPU utilization falls; the scheduler reads idle CPU as underload and admits more processes; each process now holds fewer frames; fault rates climb; the disk queue grows; the CPU idles more — and utilization falls further, feeding the very loop it was trying to cure.',
-      'Check the two cures: working-set admission breaks the loop at the door — the sum must fit before anyone enters — and PFF, the page-fault frequency scheme, breaks it at the grant: faulting above the upper threshold says give this process frames, and falling below the lower threshold says frames may be taken back.',
+      'Take the measurement. With a working-set window of Δ = 10, count reference by reference the distinct pages seen in the last ten references — on our trace the count peaks at 5.',
+      'So the admission arithmetic. A process thrashes when its resident set is smaller than its working set. So the system admits processes only while the sum of their working-set demands fits the frame count — and suspends the surplus, releasing their frames to the survivors.',
+      'Now the deadly feedback, link by link. CPU utilization falls. The scheduler reads idle CPU as underload and admits more processes. Each process now holds fewer frames. Fault rates climb. The disk queue grows. The CPU idles more — and utilization falls further, feeding the very loop it was trying to cure.',
+      'Check the two cures. Working-set admission breaks the loop at the door — the sum must fit before anyone enters. And PFF, the page-fault frequency scheme, breaks it at the grant: faulting above the upper threshold says give this process frames, and falling below the lower threshold says frames may be taken back.',
       'Hence the seat’s register: peak 5 on Δ = 10, the admission sum against the frame count, and the fault-rate governor — the unit closes not with a faster evictor but with an honest budget.',
     ],
     answer:
@@ -3813,49 +3813,49 @@ export const blocks6Ra: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Seat 6.4 deserves its reputation as the unit’s strange loop, in the full sense: the system slows down, the evidence of slowing is low CPU utilization, and the scheduler responds to that evidence by adding load — a self-amplifying cycle in which the cure is the disease. Notice the rhyme with chapter 5, because it is not an accident: the Banker refused unsafe grants by demanding declarations and auditing every request against them, and working-set admission refuses overcommitment by measuring demands and auditing the sum against the frames. Both chapters end the same way — with a budget enforced at the door, not a cleverer scramble inside. And notice what the cure is not: no replacement policy, however elegant, can conjure frames. LRU at 15 faults on our string was a census result; LRU on a machine that has overcommitted is just an orderly way to lose.',
+    text: 'Seat 6.4 deserves its reputation as the unit’s strange loop, in the full sense. The system slows down. The evidence of slowing is low CPU utilization. And the scheduler responds to that evidence by adding load. The cure is the disease. That is a self-amplifying cycle. Notice the rhyme with chapter 5, because it is not an accident. The Banker refused unsafe grants by demanding declarations and auditing every request against them. Working-set admission refuses overcommitment by measuring demands and auditing the sum against the frames. Both chapters end the same way — with a budget enforced at the door, not a cleverer scramble inside. And notice what the cure is not: no replacement policy, however elegant, can conjure frames. LRU at 15 faults on our string was a census result. LRU on a machine that has overcommitted is just an orderly way to lose.',
   },
   {
     kind: 'terms',
     items: [
       {
         term: 'the memory-management unit (MMU)',
-        def: 'the hardware mapper between the addresses a CPU generates and the addresses memory sees; its simplest act is the base-and-limit pair — one adder, one guard — walked in 6.1 as 730 → 4,826 and 500 → 4,596.',
+        def: 'the hardware mapper between the addresses a CPU generates and the addresses memory sees — like a helper who quietly rewrites every address before it is used. Its simplest act is the base-and-limit pair: one adder, one guard, walked in 6.1 as 730 → 4,826 and 500 → 4,596.',
       },
       {
         term: 'external fragmentation',
-        def: 'total free memory suffices for a request while no single hole does — the disease of contiguous allocation, witnessed as 190 KB free refusing a 100-KB request under every fit policy.',
+        def: 'total free memory suffices for a request while no single hole does — like owning enough puzzle pieces for the whole picture, but none in the shape you need next. It is the disease of contiguous allocation, witnessed as 190 KB free refusing a 100-KB request under every fit policy.',
       },
       {
         term: 'paging',
-        def: 'the fixed-size cut on both sides — frames in physical memory, pages in the address space — so any free frame fits any page; external fragmentation dies by construction, and every access pays the translation.',
+        def: 'the fixed-size cut on both sides — frames in physical memory, pages in the address space — like cutting every drawing and every cubby of the shelf to one matching size, so any drawing fits any cubby. Any free frame fits any page; external fragmentation dies by construction, and every access pays the translation.',
       },
       {
         term: 'translation look-aside buffer (TLB)',
-        def: 'the cache of page-to-frame pairs that answers the walk’s speed bill; on our pinned timing a hit pays 120 ns and a miss 220 ns, so EAT is 130 ns at 90% and 121 ns at 99%.',
+        def: 'the cache of page-to-frame pairs that answers the walk’s speed bill — a cheat sheet taped to your desk, so most answers need no trip to the big book. On our pinned timing a hit pays 120 ns and a miss 220 ns, so EAT is 130 ns at 90% and 121 ns at 99%.',
       },
       {
         term: 'demand paging',
-        def: 'the lazy implementation of virtual memory — a page enters a frame only when some reference demands it; the page fault is the mechanism, and the seven-step walk ends in a restart.',
+        def: 'the lazy implementation of virtual memory — like a toy that leaves the cupboard only when you truly ask to play with it. A page enters a frame only when some reference demands it; the page fault is the mechanism, and the seven-step walk ends in a restart.',
       },
       {
         term: 'copy-on-write',
-        def: 'fork maps the child onto the parent’s pages read-only and defers all copying until a first write traps; a 1-GB address space whose child writes one page copies one page.',
+        def: 'fork maps the child onto the parent’s pages read-only and defers all copying until a first write traps — like twins sharing one coloring book, where only the page that really gets drawn on earns a fresh copy. A 1-GB address space whose child writes one page copies one page.',
       },
       {
         term: 'working set',
-        def: 'the distinct pages a process references within the last Δ references — on our Δ = 10 trace the demand peaks at 5; the resident set must cover it or the process thrashes.',
+        def: 'the distinct pages a process references within the last Δ references — just the small pile of toys it is playing with right now. On our Δ = 10 trace the demand peaks at 5; the resident set must cover it or the process thrashes.',
       },
       {
         term: 'thrashing',
-        def: 'paging that buys no progress: overcommitment past the admission sum drives the deadly feedback, and the cure is the budget — admission arithmetic and PFF — not a faster evictor.',
+        def: 'paging that buys no progress — like children so busy swapping toys that nobody gets to play: overcommitment past the admission sum drives the deadly feedback, and the cure is the budget — admission arithmetic and PFF — not a faster evictor.',
       },
     ],
   },
   { kind: 'heading', text: 'The Concept Map: One Honest Chain' },
   {
     kind: 'para',
-    text: 'A map before a ladder, because testing is pointless if the material is still four separate drawers. The unit is one chain with named bridges, and the map below draws it end to end: the inheritance on the left, the four seats as islands, the handoff on the right. What the map adds that a table cannot is the direction of travel — each bridge is a demand removed or a question inherited — so when memory of a seat blurs, you can recover it from its neighbours rather than rereading it.',
+    text: 'A map before a ladder, because testing is pointless if the material is still four separate drawers. The unit is one chain with named bridges. The map below draws it end to end: the inheritance on the left, the four seats as islands, the handoff on the right. What the map adds that a table cannot is the direction of travel. Each bridge is a demand removed or a question inherited. So when memory of a seat blurs, you can recover it from its neighbours rather than rereading it.',
   },
   {
     kind: 'figure',
@@ -3865,13 +3865,13 @@ export const blocks6Ra: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Walk the bridges one by one, because each names a real dependency. The entry bridge — the promise priced — is chapter 2 handing every process a private, flat address space and chapter 5 teaching the habit of pricing every grant; memory is the biggest grant of all. The bridge from 6.1 to 6.2 — the demand removed — is the unit’s pivot: once both sides are cut into same-size pieces, no free frame can be the wrong size, and the disease that killed contiguity dies by construction. The bridge from 6.2 to 6.3 — the trap inherited — is a single bit doing double duty: the valid bit that 6.2 used to mark legality becomes, under virtual memory, the fault trigger that lets absence be serviced. The bridge from 6.3 to 6.4 — the frames contested — is arithmetic, not mechanism: with several processes and a fixed pile of frames, the eviction question ("which page leaves this frame?") becomes an allocation question ("whose pages, and how many?"). And the exit bridge — the backing store comes due — is the contract chapter 7 inherits: every page 6.3 fetched and every page it wrote back lived on storage that file systems and I/O own.',
+    text: 'Walk the bridges one by one, because each names a real dependency. The entry bridge — the promise priced — is chapter 2 handing every process a private, flat address space. It is also chapter 5 teaching the habit of pricing every grant. Memory is the biggest grant of all. The bridge from 6.1 to 6.2 — the demand removed — is the unit’s pivot. Cut both sides into same-size pieces, and no free frame can be the wrong size. The disease that killed contiguity dies by construction. The bridge from 6.2 to 6.3 — the trap inherited — is a single bit doing double duty. The valid bit that 6.2 used to mark legality becomes, under virtual memory, the fault trigger that lets absence be serviced. The bridge from 6.3 to 6.4 — the frames contested — is arithmetic, not mechanism. With several processes and a fixed pile of frames, the eviction question ("which page leaves this frame?") becomes an allocation question ("whose pages, and how many?"). And the exit bridge — the backing store comes due — is the contract chapter 7 inherits. Every page 6.3 fetched, and every page it wrote back, lived on storage that file systems and I/O own.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The chain is the unit, not the four titles',
-    text: 'If you can narrate the five bridges from memory, you own the unit’s causal spine: a promise made (ch. 2), a disease diagnosed (6.1), a demand removed (6.2), an absence serviced (6.3), a budget governed (6.4), a store inherited (ch. 7). The seats’ individual mechanisms — fit policies, TLB lanes, replacement traces, threshold diagrams — are local furniture along that spine. When an exam question arrives, place it on the chain first and its scope is already half-decided.',
+    text: 'If you can narrate the five bridges from memory, you own the unit’s causal spine: a promise made (ch. 2), a disease diagnosed (6.1), a demand removed (6.2), an absence serviced (6.3), a budget governed (6.4), a store inherited (ch. 7). In five-year-old words: the unit is one long story, not four separate titles. Tell the whole story and you truly own it. Memorizing the titles alone is not owning yet. The seats’ individual mechanisms — fit policies, TLB lanes, replacement traces, threshold diagrams — are local furniture along that spine. When an exam question arrives, place it on the chain first and its scope is already half-decided.',
   },
 ]
 
@@ -4048,19 +4048,19 @@ export const blocks6Rb: Block[] = [
   { kind: 'heading', text: 'The Three Bloodlines' },
   {
     kind: 'para',
-    text: 'A four-seat unit holds dozens of names, but only a handful of load-bearing ideas — and the load-bearing ones run its full length. We call them bloodlines because they behave like inheritance: each seat receives them, uses them, and passes them on changed. The **TRANSLATION** line carries the machinery that maps every address from the process’s world to the machine’s. The **ILLUSION** line carries the promise that machinery maintains — a private, flat, always-present memory that never really exists. The **CONTROL** line carries the budget — who gets which frames, and how many. File every fact in the unit on exactly one of these lines and the unit’s apparent bulk collapses into three stories you can tell separately and braid together.',
+    text: 'A four-seat unit holds dozens of names. But only a handful of load-bearing ideas carry its weight — and they run its full length. We call them bloodlines because they behave like inheritance: each seat receives them, uses them, and passes them on changed. Picture each one as a colored line running through all four lessons. The **TRANSLATION** line carries the machinery that maps every address from the process’s world to the machine’s. The **ILLUSION** line carries the promise that machinery maintains — a private, flat, always-present memory that never really exists. The **CONTROL** line carries the budget — who gets which frames, and how many. File every fact on exactly one line. Then the unit’s apparent bulk collapses into three stories you can tell separately and braid together.',
   },
   {
     kind: 'para',
-    text: 'The TRANSLATION line begins with the adder and the guard — base 4,096, limit 1,024, and the walk 730 → 4,826 that made the smallest possible MMU concrete. It thickens in 6.2 into the page-table walk: split 5,243 into page 5 and offset 123, look up frame 2, re-glue 2,171 — with the two-level split answering the census of 1,048,576 entries and 4 MB, and the TLB answering the walk’s speed bill at 130 ns and 121 ns. Then the line’s invariant, worth saying aloud: the walk itself never changes again. In 6.3 the fault interrupts it and the restart resumes it, mid-instruction, without the process ever learning; in 6.4 no policy touches it at all — policy only decides which pages happen to sit in frames for it to translate.',
+    text: 'The TRANSLATION line begins with the adder and the guard — base 4,096, limit 1,024, and the walk 730 → 4,826 that made the smallest possible MMU concrete. It thickens in 6.2 into the page-table walk: split 5,243 into page 5 and offset 123, look up frame 2, re-glue 2,171. The two-level split answers the census of 1,048,576 entries and 4 MB. The TLB answers the walk’s speed bill at 130 ns and 121 ns. Then comes the line’s invariant, worth saying aloud: the walk itself never changes again. In 6.3 the fault interrupts it and the restart resumes it — mid-instruction, without the process ever learning. In 6.4 no policy touches it at all. Policy only decides which pages happen to sit in frames for it to translate.',
   },
   {
     kind: 'para',
-    text: 'The ILLUSION line is the promise of chapter 2 finally kept — and its whole career is a set of increasingly clever ways to keep it cheaply. Seat 6.1 took the promise literally, one unbroken run of memory per process, and the witness convicted the literal reading: 190 KB free, a 100-KB request refused. Seat 6.2 made the promise affordable: pages scattered across whatever frames were free, one read-only library copy serving many processes, each of which believes it owns that code privately. Seat 6.3 made the promise elastic: the resident set shrinks below the address space, absence is serviced by the seven-step walk, and the process still believes every page was always there — the conspiracy of silence that copy-on-write extends by billing a 1-GB fork for the one page its child damages. Seat 6.4 found the promise’s budget: the illusion is cheap only while overcommitment stays inside the admission sum, and past that line the maintained smile becomes thrashing.',
+    text: 'The ILLUSION line is the promise of chapter 2 finally kept — and its whole career is a set of increasingly clever ways to keep it cheaply. Seat 6.1 took the promise literally: one unbroken run of memory per process. The witness convicted the literal reading — 190 KB free, a 100-KB request refused. Seat 6.2 made the promise affordable: pages scattered across whatever frames were free, one read-only library copy serving many processes, each of which believes it owns that code privately. Seat 6.3 made the promise elastic: the resident set shrinks below the address space, and absence is serviced by the seven-step walk. The process still believes every page was always there. That is the conspiracy of silence. Copy-on-write extends it by billing a 1-GB fork for the one page its child damages. Seat 6.4 found the promise’s budget: the illusion is cheap only while overcommitment stays inside the admission sum. Past that line, the maintained smile becomes thrashing.',
   },
   {
     kind: 'para',
-    text: 'The CONTROL line asks one question in four costumes: who gets which frames, and how many? In 6.1 it wears the hole list — one list, three readings, and on our 55-KB request first fit took 180, best fit 270, worst fit 180, before the 100-KB refusal exposed them all. In 6.2 it becomes the free-frame list, and the whole science of placement evaporates into take-the-next-frame bookkeeping. In 6.3 it becomes the eviction census — FIFO 12, LRU 15, clock 15 on three frames, LRU 12 on four, with Belady’s 9-versus-10 warning that only stack algorithms honor more-frames-help. In 6.4 it becomes the working set — the census peak of 5 on the Δ = 10 trace — with the admission sum and PFF as the governors. Same question, sharpened each seat.',
+    text: 'The CONTROL line asks one question in four costumes: who gets which frames, and how many? In 6.1 it wears the hole list — one list, three readings. On our 55-KB request first fit took 180, best fit 270, worst fit 180. Then the 100-KB refusal exposed them all. In 6.2 it becomes the free-frame list, and the whole science of placement evaporates into take-the-next-frame bookkeeping. In 6.3 it becomes the eviction census — FIFO 12, LRU 15, clock 15 on three frames, LRU 12 on four, with Belady’s 9-versus-10 warning that only stack algorithms honor more-frames-help. In 6.4 it becomes the working set — the census peak of 5 on the Δ = 10 trace — with the admission sum and PFF as the governors. Same question, sharpened each seat.',
   },
   {
     kind: 'figure',
@@ -4085,12 +4085,12 @@ export const blocks6Rb: Block[] = [
     kind: 'callout',
     tone: 'exam',
     title: 'Name the line before you answer',
-    text: 'The GATE CSE and UGC NET operating-systems lines reward this filing habit directly. Translation-line questions want arithmetic — the split, the re-glue, the weighted access time — and they are answered in one line each. Illusion-line questions want the maintained-promise story — the seven-step walk ending in a restart, copy-on-write’s billing, the transparency contract — and they punish option text that turns a fault into a failure. Control-line questions want the census and the budget — the fault counts, the Belady direction, the admission sum — and they punish the belief that any eviction policy can conjure frames. File the question on its bloodline and the answer’s shape is decided before its arithmetic begins.',
+    text: 'The GATE CSE and UGC NET operating-systems lines reward this filing habit directly. Translation-line questions want arithmetic — the split, the re-glue, the weighted access time — and they are answered in one line each. Illusion-line questions want the maintained-promise story — the seven-step walk ending in a restart, copy-on-write’s billing, the transparency contract — and they punish option text that turns a fault into a failure. Control-line questions want the census and the budget — the fault counts, the Belady direction, the admission sum — and they punish the belief that any eviction policy can conjure frames. File the question on its bloodline and the answer’s shape is decided before its arithmetic begins. In five-year-old words: every question asks about one of three jobs — the mapping job, the promising job, or the budgeting job. Name the job first, and the kind of answer it wants is already half-known.',
   },
   { kind: 'heading', text: 'The Honest Trades Recap' },
   {
     kind: 'para',
-    text: 'A unit that trades honestly is a unit you can defend in an interview, because you can state what each mechanism cost and not merely what it does. The unit made four trades, all with its eyes open, and the figure below sets each deal beside its bill. Two of the trades were structural — contiguity given up for translation, placement given up for bookkeeping — and two were budgetary — eager loading given up for lazy pricing, raw multiprogramming given up for governed admission. Read the four cards left to right and you are reading the unit’s own biography.',
+    text: 'A unit that trades honestly is a unit you can defend in an interview. Why? Because you can state what each mechanism cost, not merely what it does. The unit made four trades, all with its eyes open. The figure below sets each deal beside its bill, like a receipt that shows what you bought and what you paid. Two of the trades were structural — contiguity given up for translation, placement given up for bookkeeping. Two were budgetary — eager loading given up for lazy pricing, raw multiprogramming given up for governed admission. Read the four cards left to right and you are reading the unit’s own biography.',
   },
   {
     kind: 'figure',
@@ -4100,33 +4100,33 @@ export const blocks6Rb: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The placement trade is the pivot of the whole unit, so state it exactly. What 6.2 gave up was not a policy but a demand — the demand that a process occupy one unbroken run of physical memory — and with the demand gone, external fragmentation died by construction: no free frame can ever be the wrong size, which is why the 190-KB witness becomes structurally impossible rather than merely patched. What 6.2 accepted in exchange is a per-access tax: every reference must now be split, looked up, and re-glued before it touches RAM. The translation trade is that tax being renegotiated twice. The size bill — 1,048,576 entries at 4 bytes is 4 MB per process — is answered by paging the page itself into two levels, a 1,024-entry outer page pointing at 4-KB inner tables, most of them absent for a sparse process. The speed bill is answered by caching, and its arithmetic is the unit’s most repeat-marked one-liner.',
+    text: 'The placement trade is the pivot of the whole unit, so state it exactly. What 6.2 gave up was not a policy but a demand — the demand that a process occupy one unbroken run of physical memory. With the demand gone, external fragmentation died by construction: no free frame can ever be the wrong size. That is why the 190-KB witness becomes structurally impossible, not merely patched. What 6.2 accepted in exchange is a per-access tax: every reference must now be split, looked up, and re-glued before it touches RAM. The translation trade is that tax being renegotiated twice. The size bill — 1,048,576 entries at 4 bytes is 4 MB per process — is answered by paging the page itself into two levels. A 1,024-entry outer page points at 4-KB inner tables, most of them absent for a sparse process. The speed bill is answered by caching, and its arithmetic is the unit’s most repeat-marked one-liner.',
   },
   {
     kind: 'formula',
     name: 'The effective access time',
     latex: 'EAT = h \\cdot t_{hit} + (1 - h) \\cdot t_{miss}',
-    note: 'With the seat’s pinned timing — 20 ns to consult the TLB, 100 ns for a memory access — a hit pays 20 + 100 = 120 ns and a miss pays 20 + 100 + 100 = 220 ns, so EAT = 130 ns at h = 0.90 and 121 ns at h = 0.99, against the 100 ns an unpaged access would pay. The hit ratio, which locality delivers, is the whole game.',
+    note: 'With the seat’s pinned timing — 20 ns to consult the TLB, 100 ns for a memory access — a hit pays 20 + 100 = 120 ns. A miss pays 20 + 100 + 100 = 220 ns. So EAT = 130 ns at h = 0.90 and 121 ns at h = 0.99, against the 100 ns an unpaged access would pay. The hit ratio, which locality delivers, is the whole game. In five-year-old words: most trips take the shortcut, so the average trip is only a little slower than a shortcut trip — and far faster than a detour trip. The more often the shortcut works, the closer the average stays to fast.',
   },
   {
     kind: 'para',
-    text: 'The laziness trade inverted the unit’s economics. Before it, a page cost what it was declared to be; after it, a page costs what is done to it — a never-referenced page occupies nothing, and the 1-GB fork whose child writes one page copies one page, the bill following the damage instead of the declaration. The price of that inversion is a fault: when laziness’s promise comes due, the missing page costs a disk access — milliseconds where an ordinary reference costs nanoseconds — so the bet pays only while locality keeps faults rare, which is exactly why 6.4 measures locality as the working set rather than hoping for it. The degree trade, finally, is the unit’s political economy: multiprogramming raises utilization while every admitted working set fits in the frame count, and one process past that line, the deadly feedback converts extra load into less progress. The governor is a budget — admit to the sum, or rule by fault rate — and its inequality deserves a card of its own.',
+    text: 'The laziness trade inverted the unit’s economics. Before it, a page cost what it was declared to be. After it, a page costs what is done to it. A never-referenced page occupies nothing. The 1-GB fork whose child writes one page copies one page. The bill follows the damage, not the declaration. The price of that inversion is a fault. When laziness’s promise comes due, the missing page costs a disk access — milliseconds where an ordinary reference costs nanoseconds. So the bet pays only while locality keeps faults rare. That is exactly why 6.4 measures locality as the working set rather than hoping for it. The degree trade, finally, is the unit’s political economy: multiprogramming raises utilization while every admitted working set fits in the frame count. One process past that line, and the deadly feedback converts extra load into less progress. The governor is a budget — admit to the sum, or rule by fault rate. Its inequality deserves a card of its own.',
   },
   {
     kind: 'formula',
     name: 'The admission inequality',
     latex: '\\sum_{i \\,\\in\\, \\mathrm{admitted}} |WS_i| \\;\\le\\; m',
-    note: 'Working-set admission lets a process in only while the sum of the admitted working sets fits the frame count m. On our Δ = 10 trace a single process demands at most 5 pages; suspend the surplus processes rather than squeezing everyone — no eviction policy can make the inequality false.',
+    note: 'Working-set admission lets a process in only while the sum of the admitted working sets fits the frame count m. On our Δ = 10 trace a single process demands at most 5 pages; suspend the surplus processes rather than squeezing everyone — no eviction policy can make the inequality false. In five-year-old words: the frames are chairs and the working sets are coats. If all the coats together need more hooks than there are chairs, some children wait outside with their coats on. You cannot shrink a coat by wishing.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The four tempting simplifications',
-    text: 'Each of these sentences is false, and each fails on a number you now own. "Best fit is best" — on our census it was best fit that left the 5-KB sliver, too small to serve anyone; the name is a policy, not a verdict. "The TLB makes translation free" — 130 ns at a 90% hit ratio is a 30 percent premium over raw memory, not zero. "More frames always mean fewer faults" — Belady’s pair says otherwise: FIFO faults 9 on three frames and 10 on four, because it is not a stack algorithm. "LRU fixes thrashing" — no eviction rule can conjure frames; when the admission inequality fails, the cure is the budget, not the evictor.',
+    text: 'Each of these sentences is false, and each fails on a number you now own. In five-year-old words: each trap is a short name pretending to be the whole truth. Say the whole sentence with its number in it, and the trap snaps shut on itself, not on you. "Best fit is best" — on our census it was best fit that left the 5-KB sliver, too small to serve anyone; the name is a policy, not a verdict. "The TLB makes translation free" — 130 ns at a 90% hit ratio is a 30 percent premium over raw memory, not zero. "More frames always mean fewer faults" — Belady’s pair says otherwise: FIFO faults 9 on three frames and 10 on four, because it is not a stack algorithm. "LRU fixes thrashing" — no eviction rule can conjure frames; when the admission inequality fails, the cure is the budget, not the evictor.',
   },
   {
     kind: 'para',
-    text: 'Trades recited, the map walked, the census owned — the unit now asks the only question that matters: what can you actually produce, cold, on a blank page? Recognition is cheap; every reader recognizes these numbers by now, and recognition is exactly what an examination does not accept. The self-test ladder in the next section is the honest instrument: ten questions on three rungs, each tagged to its seat, graded against keys that name the standard rather than the mood.',
+    text: 'Trades recited, the map walked, the census owned — the unit now asks the only question that matters: what can you actually produce, cold, on a blank page? Recognition is cheap. Every reader recognizes these numbers by now. But recognition is exactly what an examination does not accept. The self-test ladder in the next section is the honest instrument: ten questions on three rungs, each tagged to its seat, graded against keys that name the standard rather than the mood.',
   },
 ]
 
@@ -4232,7 +4232,7 @@ export const blocks6Rc: Block[] = [
   { kind: 'heading', text: 'The Self-Test Ladder: Ten Questions, Three Rungs' },
   {
     kind: 'para',
-    text: 'Take it cold, and take it seriously, because this is the unit’s only honest instrument. The bar is set by rung: the four recall questions are owned verbatim or not at all; the four combine questions are walked with every state named — no waving at the middle of a computation; and at least one synthesize question is defended in full sentences, with the refused alternative priced. Each question below carries its rung and its seat, so a failure is not a grade — it is an address, naming exactly the lesson to return to. Write your answers down before you read a single key; the three worked examples and the honest-keys table come only after the ladder.',
+    text: 'Take it cold, and take it seriously, because this is the unit’s only honest instrument. The bar is set by rung. The four recall questions are owned verbatim or not at all. The four combine questions are walked with every state named — no waving at the middle of a computation. And at least one synthesize question is defended in full sentences, with the refused alternative priced. Each question below carries its rung and its seat. So a failure is not a grade — it is an address, naming exactly the lesson to return to. Write your answers down before you read a single key. The three worked examples and the honest-keys table come only after the ladder.',
   },
   {
     kind: 'figure',
@@ -4258,7 +4258,7 @@ export const blocks6Rc: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Three of the ten are worked end to end below — one per rung — because a ladder is best demonstrated by climbing it in front of you. Question 1 shows what verbatim ownership sounds like; question 6 shows a cold walk with both classic slips named and dodged; question 10 shows a defense that prices the refused alternative. The remaining seven keys are tabled afterwards, each as a checkable fact rather than a nudge.',
+    text: 'Three of the ten are worked end to end below — one per rung — because a ladder is best demonstrated by climbing it in front of you. Question 1 shows what verbatim ownership sounds like. Question 6 shows a cold walk with both classic slips named and dodged. Question 10 shows a defense that prices the refused alternative. The remaining seven keys are tabled afterwards, each as a checkable fact rather than a nudge.',
   },
   {
     kind: 'example',
@@ -4313,12 +4313,12 @@ export const blocks6Rc: Block[] = [
     kind: 'callout',
     tone: 'warn',
     title: 'Grade against the keys, not against familiarity',
-    text: 'The temptation after a review is to grade yourself on recognition — the keys look familiar, so the unit feels owned. Recognition is not recall. Close the lesson, write the relocation walk from nothing, weight the two lanes with the consult paid on both, walk the feedback loop with every link named, and only then compare. The keys are honest only if the comparison happens after the writing, never before.',
+    text: 'The temptation after a review is to grade yourself on recognition — the keys look familiar, so the unit feels owned. Recognition is not recall. Close the lesson, write the relocation walk from nothing, weight the two lanes with the consult paid on both, walk the feedback loop with every link named, and only then compare. The keys are honest only if the comparison happens after the writing, never before. In five-year-old words: knowing a thing when you see it is easy. Saying it with nothing shown to you is the real test. Do the hard part first, then peek.',
   },
   { kind: 'heading', text: 'The Drill Week and the Doorstep to Chapter 7' },
   {
     kind: 'para',
-    text: 'The unit now splits into keepers and forgettables, and the split is about re-derivation, not importance. The keepers are the things you must be able to rebuild from nothing: the translation walks with the EAT arithmetic (5,243 → 2,171, 9,828 → 4,996, 130 ns, 121 ns), the fit census with its witness (180 / 270 / 180, the 190-KB refusal, compaction’s 40 KB), the replacement census with its warning (FIFO 12, LRU 15, clock 15; 12 on four; 9 versus 10), and the working set with its budget (peak 5 on Δ = 10, the admission sum, the loop). The forgettables are names — the 50-percent rule, the ASID, vfork, the dirty and reference bits, PFF’s threshold vocabulary — real knowledge, but cheap to look up, and safe to look up precisely because the keepers give you the structure the names attach to.',
+    text: 'The unit now splits into keepers and forgettables, and the split is about re-derivation, not importance. Keepers are like tying your own shoes: nobody can do it for you, so you must rebuild them from nothing. They are: the translation walks with the EAT arithmetic (5,243 → 2,171, 9,828 → 4,996, 130 ns, 121 ns); the fit census with its witness (180 / 270 / 180, the 190-KB refusal, compaction’s 40 KB); the replacement census with its warning (FIFO 12, LRU 15, clock 15; 12 on four; 9 versus 10). Then the working set with its budget: peak 5 on Δ = 10, the admission sum, the loop. The forgettables are names — the 50-percent rule, the ASID, vfork, the dirty and reference bits, PFF’s threshold vocabulary. They are real knowledge, but cheap to look up. And they are safe to look up, because the keepers give you the structure the names attach to.',
   },
   {
     kind: 'table',
@@ -4336,21 +4336,21 @@ export const blocks6Rc: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The week alternates the load so no day is heavy and every keeper returns at least twice — days 1, 2, 4 and 6 re-derive one flagship each, days 3 and 5 drill the names once apiece, and day 7 runs the whole ladder again. The exercise set’s penultimate question asks you to commit to your own version of this calendar, and its solution figure draws ours.',
+    text: 'The week alternates the load, so no day is heavy. Every keeper returns at least twice. Days 1, 2, 4 and 6 re-derive one flagship each. Days 3 and 5 drill the names once apiece. Day 7 runs the whole ladder again. The exercise set’s penultimate question asks you to commit to your own version of this calendar, and its solution figure draws ours.',
   },
   {
     kind: 'para',
-    text: 'The doorstep itself is a contract coming due. All through 6.3 the backing store was a promise with two clauses — any page can be fetched from it into a frame, and any modified page can be written back to it — and the promise was never opened. Chapter 7, File Systems and I/O, owns that store: swap-space management, the file-backed pages that make a second kind of sharing possible, the devices and drivers that carry every page in both directions, and the buffering that stands between the millisecond disk and the nanosecond CPU. When you open chapter 7, its first move should feel like a handoff you already understand: you know both halves of every page’s life — the half in frames, which this unit priced, and the half on storage, whose turn is next.',
+    text: 'The doorstep itself is a contract coming due. All through 6.3 the backing store was a promise with two clauses. Any page can be fetched from it into a frame. Any modified page can be written back to it. And the promise was never opened. Chapter 7, File Systems and I/O, owns that store. It owns the swap-space management. It owns the file-backed pages that make a second kind of sharing possible. It owns the devices and drivers that carry every page in both directions. And it owns the buffering that stands between the millisecond disk and the nanosecond CPU. When you open chapter 7, its first move should feel like a handoff you already understand. You know both halves of every page’s life — the half in frames, which this unit priced, and the half on storage, whose turn is next.',
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The memory unit’s repeat register',
-    text: 'The GATE CSE S8 and UGC NET U5 lines treat this unit as arithmetic, and they return to the same marks with fresh numbers each year: the split-and-re-glue (5,243 → 2,171 and 9,828 → 4,996); the effective access time weighting (130 ns at 90%, 121 ns at 99% — consult paid on both lanes); the census counts (FIFO 12, LRU 15, clock 15, and LRU 12 on four frames); the Belady direction (9 versus 10 — FIFO, not a stack algorithm); the working-set peak (5 on Δ = 10) with the admission inequality; and the strict guard (730 and 500 pass, 1,024 traps). All numerical, all one line each, all wrong in specific predictable ways. The register in one sentence: the numbers, produced cold.',
+    text: 'The GATE CSE S8 and UGC NET U5 lines treat this unit as arithmetic, and they return to the same marks with fresh numbers each year: the split-and-re-glue (5,243 → 2,171 and 9,828 → 4,996); the effective access time weighting (130 ns at 90%, 121 ns at 99% — consult paid on both lanes); the census counts (FIFO 12, LRU 15, clock 15, and LRU 12 on four frames); the Belady direction (9 versus 10 — FIFO, not a stack algorithm); the working-set peak (5 on Δ = 10) with the admission inequality; and the strict guard (730 and 500 pass, 1,024 traps). All numerical, all one line each, all wrong in specific predictable ways. The register in one sentence: the numbers, produced cold. In five-year-old words: the exam changes the costume but keeps the trick. Practice the trick until your hands can do it with no notes at all.',
   },
   {
     kind: 'para',
-    text: 'The unit is complete. Contiguity was diagnosed and its witness convicted it; the translation was walked twice and its two bills paid; the resident set was shrunk until absence became a serviced event; the frame budget was governed at the door and by the fault rate; and the backing store — every page 6.3 fetched and every page it wrote back — waits one chapter away. Four seats, one chain, three bloodlines, four honest trades, ten questions, one drill week. Chapter 7 is waiting at the door with the store in its hands.',
+    text: 'The unit is complete. Contiguity was diagnosed, and its witness convicted it. The translation was walked twice, and its two bills paid. The resident set was shrunk until absence became a serviced event. The frame budget was governed at the door and by the fault rate. And the backing store — every page 6.3 fetched and every page it wrote back — waits one chapter away. Four seats, one chain, three bloodlines, four honest trades, ten questions, one drill week. Chapter 7 is waiting at the door with the store in its hands.',
   },
   {
     kind: 'quiz',
@@ -4693,7 +4693,7 @@ export const chapter6: Chapter = {
   slug: 'memory-management',
   title: 'Memory Management',
   summary:
-    'The illusion of endless memory: contiguous allocation and its fragmentation disease, paging (the address translation walked through the MMU, TLB as the cache of translations), segmentation named, and virtual memory — demand paging, page-replacement census (FIFO, LRU, clock with fault-rate arithmetic), thrashing and working sets.',
+    'The illusion of endless memory, in little words: contiguous allocation and its fragmentation disease (the shoe boxes that leave gaps), paging (the address translation walked through the MMU — the page number finds the frame, the offset walks inside it; the TLB as the little notebook of translations), segmentation named, and virtual memory — demand paging, the page-replacement census, Belady\u2019s surprise, thrashing and the working set (a desk that only fits four books).',
   status: 'complete',
   lessons: [
     lesson61,
