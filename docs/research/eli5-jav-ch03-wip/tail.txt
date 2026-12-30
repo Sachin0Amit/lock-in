@@ -6,7 +6,7 @@ export const chapter3: Chapter = {
   number: 3,
   slug: 'objects-and-classes',
   title: 'Objects and Classes',
-  summary: 'The objects chapter: the roster becomes classes — the constructor census (three constructors with this(...) chaining, the initialization ladder, the static counter, static factories named from Effective Java, encapsulation, the null reference), equals and hashCode proved inseparable on the HashSet census (the five equals laws, the hashCode law, the one-entry/two-entry proof, the contains() lie), and records as the honest data carrier with the package census (the six generated artifacts, the compact constructor, the four access levels, the JAR and javadoc walks).',
+  summary: 'The objects chapter turns the club roster into classes. You meet the constructor census: three constructors, this(...) chaining, the initialization ladder, the static counter, the static factories named from Effective Java, encapsulation, and the null reference. Then equals and hashCode prove inseparable on the HashSet census: the five equals laws, the hashCode law, the one-entry/two-entry proof, and the contains() lie. Records close it as the honest data carrier, with the package census: the six generated artifacts, the compact constructor, the four access levels, and the JAR and javadoc walks.',
   status: 'complete',
   lessons: [
   lesson31,

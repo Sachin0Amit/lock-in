@@ -2769,6 +2769,7 @@ docs/research/tm-ch05-wip/*.expanded.json
 !/scripts/e2e-eli5-ds-debt-run9.sh
 !/scripts/vlm-review-debt-run9.sh
 !/scripts/e2e-eli5-jav-perlesson.sh
+!/scripts/e2e-eli5-jav-focused.sh
 
 # exam-gap lane: RUN 59 instruments (macroeconomics ch.5)
 !/docs/research/macro-ch05-wip/pin_check_macro5.py
