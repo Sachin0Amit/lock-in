@@ -6,34 +6,34 @@ export const blocks61a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The 2026 season closes with the Sahyadri Trek Club’s paperwork scattered. The roster — Asha, Bala, Chetan, Divya and Esha — still lives in the array of ch. 2, and the array is honest but frozen: its length was fixed at birth, so a sixth member joining in 2027 means copying the whole thing by hand into a bigger one. The trail ledger pairs each trail with its permit fee — Kalsubai 500, Harishchandragad 450, Rajgad 400 — and pairing is a shape no plain array ever had. The day-log keeps recording the same Kalsubai twice, and deduplication was never an array’s job. And the cancellation desk keeps a waiting list that must serve first-come-first-served, which an array can only fake. Four problems, one shelf of answers: this chapter opens the library that Java ships for exactly these jobs — the collections.',
+    text: 'The 2026 season is closing, and the Sahyadri Trek Club’s paperwork is scattered. Can you see the four piles? Pile one: the roster — Asha, Bala, Chetan, Divya and Esha — still lives in the array of ch. 2. That array is honest, but it is frozen. Its length was fixed at birth. So a sixth member joining in 2027 means copying the whole thing by hand into a bigger one. Pile two: the trail ledger. It pairs each trail with its permit fee — Kalsubai 500, Harishchandragad 450, Rajgad 400 — and pairing is a shape no plain array ever had. Pile three: the day-log. It keeps recording the same Kalsubai twice, and saying no to a copy was never an array’s job. Pile four: the cancellation desk. It keeps a waiting list that must serve first-come-first-served, and an array can only fake that. Four problems, one shelf of answers. This chapter opens the library that Java ships for exactly these jobs — the collections.',
   },
   {
     kind: 'para',
-    text: 'A collections framework is a library of ready-made containers together with the interfaces they implement. Java’s framework opens with a split so fundamental that this lesson takes it as its first law: there are TWO families. The Collection family gathers the containers that hold individual elements under one root interface — List for ordered sequences, Set for collections that reject duplicates, Queue for first-in-first-out service. The Map family stands beside it, separate: a Map stores key-to-value pairs, filed under a key and fetched back by that key — and a Map is NOT a Collection. The split is not snobbery — the operations differ: a Collection receives elements one at a time through add and gives them back through iteration, while a Map receives pairs through put and answers lookups through get. The bridge between the families is deliberately narrow: a map’s keys are not iterable until you ask for a view of them.',
+    text: 'A **collections framework** is a library of ready-made containers together with the interfaces they implement — a shelf of ready boxes, one box for each shape of job. Java’s framework opens with a split so big that this lesson takes it as its first law: there are TWO families. The first is the **Collection** family — the containers that hold individual elements, all under one root interface. Under it sit three great subinterfaces: **List**, for ordered sequences; **Set**, for collections that reject duplicates; **Queue**, for first-in-first-out service. The second family stands beside it, separate: the **Map** family. A Map stores key-to-value pairs — a value filed under a key and fetched back by that key. And a Map is NOT a Collection. The split is not snobbery. The operations differ. A Collection receives elements one at a time through add and gives them back through iteration. A Map receives pairs through put and answers lookups through get. The bridge between the families is deliberately narrow: a map’s keys are not iterable until you ask for a **view** of them — a live window that behaves like a collection.',
   },
   {
     kind: 'terms',
     items: [
       {
         term: 'Collections framework',
-        def: 'The library of ready-made container classes in java.util, together with the interfaces they implement. This chapter owns the Java of them; the Data Structures volume on this shelf owns the theory of the structures underneath.',
+        def: 'The library of ready-made container classes in java.util, together with the interfaces they implement — a shelf of ready boxes for the shapes an array cannot hold. This chapter owns the Java of them; the Data Structures volume on this shelf owns the theory of the structures underneath.',
       },
       {
         term: 'Collection',
-        def: 'The root interface of the first family: a container of individual elements, received through add and visited through iteration. List, Set and Queue are its three great subinterfaces.',
+        def: 'The root interface of the first family: a container of individual elements, received one at a time through add and visited through iteration. List, Set and Queue are its three great subinterfaces.',
       },
       {
         term: 'List',
-        def: 'An ordered collection: positions matter, elements are reachable by an integer index, and duplicates are welcome. The roster — a sequence of members in joining order — is the club’s List job.',
+        def: 'An ordered collection: positions matter, every element is reachable by an integer index, and duplicates are welcome. The roster — a line of members in joining order — is the club’s List job.',
       },
       {
         term: 'Set',
-        def: 'A collection that rejects duplicates: adding an element already present leaves the set unchanged and the add returns false. The trail catalog — one entry per real trail — is the club’s Set job.',
+        def: 'A collection that rejects duplicates: adding an element already present changes nothing, and the add returns false. The trail catalog — one entry per real trail — is the club’s Set job.',
       },
       {
         term: 'Queue',
-        def: 'A collection typically serving elements first-in-first-out: additions at the tail, removals at the head. The cancellation waiting list is the club’s Queue job.',
+        def: 'A collection typically serving elements first-in-first-out: additions join at the tail, removals are served at the head. The cancellation waiting list is the club’s Queue job.',
       },
       {
         term: 'Map',
@@ -41,7 +41,7 @@ export const blocks61a: Block[] = [
       },
       {
         term: 'View',
-        def: 'A live window over a map that behaves like a collection: keySet hands back the keys as a Set, values the values as a Collection, entrySet the pairs as a Set of entries. Removing through a view removes from the map.',
+        def: 'A live window over a map that behaves like a collection: keySet hands back the keys as a Set, values the values as a Collection, entrySet the pairs as a Set of entries. Remove through a view, and the map itself loses the pair.',
       },
     ],
   },
@@ -49,15 +49,15 @@ export const blocks61a: Block[] = [
     kind: 'callout',
     tone: 'definition',
     title: 'The two-family split — the lesson’s first law',
-    text: 'Ask of any container question: which family answers it? If the question is about elements in sequence, membership, or service order, the Collection family answers — List, Set or Queue under one root. If the question is about looking a value up by a key, the Map family answers, and it answers from OUTSIDE the Collection family. The one-word exam version: a Map is not a Collection. The bridge is the views — the keys of a map become a Set only when you ask for the keySet view, and the exam asks exactly that, in exactly those words, with the wrong answers sounding very plausible.',
+    text: 'Ask of any container question: which family answers it? A question about elements in sequence, membership, or service order is a Collection question — List, Set or Queue under one root. A question about looking a value up by a key is a Map question, answered from OUTSIDE the Collection family. The one-word exam version: a Map is not a Collection. In five-year-old words: picture two toy shelves. One shelf holds single toys — add one, then another, and walk them one at a time. The other shelf holds paired cards — a name with a fee written beside it. The card shelf is not the toy shelf, and no card is a toy. The only bridge is the views: the keys of a map become a Set only when you ask for the keySet view. And the exam asks exactly that, in exactly those words — with the wrong answers sounding very plausible, so read each one slowly.',
   },
   {
     kind: 'para',
-    text: 'This lesson is a census with costs. Each family gets its census: the doors named, the order law each door keeps, and the price tag each door carries. The prices use the big-O notation the exam quotes: O(1) means the cost does not grow with the size of the container — five members or five thousand, the same constant work; O(log n) means the cost grows only with the logarithm of the size, a few extra steps each time the container doubles; O(n) means the cost grows in step with the size, every element potentially touched. Data Structures owns the mathematics of these prices; this chapter owns the Java of them, which means knowing which door charges which price and choosing accordingly. The recognition — which container for which job, at which cost — is a standing interview question, a standing OCA and OCP question, and the working skill this whole lesson builds.',
+    text: 'This lesson is a census with costs. Each family gets its census. The doors get named. The order law each door keeps gets named. And each door carries a price tag. The prices use the **big-O notation** the exam quotes — the price-label code for how a job grows as the box fills. Only three tags exist, and that is good news: the price list is short. O(1) means the cost does not grow with the size of the container: five members or five thousand, the same constant work. O(log n) means the cost grows only with the logarithm of the size — a few extra steps each time the container doubles. O(n) means the cost grows in step with the size, every element potentially touched. Data Structures owns the mathematics of these prices. This chapter owns the Java of them: know which door charges which price, and choose accordingly. The recognition — which container for which job, at which cost — is a standing interview question, a standing OCA and OCP question, and the working skill this whole lesson builds.',
   },
   {
     kind: 'para',
-    text: 'Two earlier chapters ride forward into the census. Ch. 2’s arrays are the honest ancestor: same-type elements, fixed length, an index that answers in one step — the collections generalize that shelf. Ch. 4.3’s parameterized world supplies the spelling: every container is a generic type, so a List of Member refuses a Trail at the door and returns each member with no cast. The declaration craft is the framework’s own first teaching: hold the variable at the interface type, and commit to a concrete door only in the constructor call. That way the door can be swapped later in exactly one line, and everything the rest of the code knows about the container is a promise the interface makes anyway.',
+    text: 'Two earlier chapters ride forward into the census. Ch. 2’s arrays are the honest ancestor: same-type elements, fixed length, an index that answers in one step. The collections generalize that shelf. Ch. 4.3’s parameterized world supplies the spelling. Every container is a **generic type** — a box typed for one kind of element — so a List of Member refuses a Trail at the door and returns each member with no cast. And the declaration craft is the framework’s own first teaching. Hold the variable at the interface type. Commit to a concrete door only in the constructor call. That way the door can be swapped later in exactly one line, and everything the rest of the code knows about the container is a promise the interface makes anyway.',
   },
   {
     kind: 'algorithm',
@@ -73,18 +73,18 @@ export const blocks61a: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'The two families of the container library. Left: the Collection family under its one root — List with the ArrayList and LinkedList doors, Set with the HashSet, LinkedHashSet and TreeSet doors, Queue with the ArrayDeque door and LinkedList’s Queue face. Right: the separate Map family — a Map is not a Collection, and its keys reach the for-each world only through the keySet, values and entrySet views. The four cards place the club’s own containers on their doors, and the strip states the census discipline: family first, door second, price third.',
+    caption: 'The two families of the container library, side by side. On the left: the Collection family under its one root. List carries the ArrayList and LinkedList doors. Set carries the HashSet, LinkedHashSet and TreeSet doors. Queue carries the ArrayDeque door and LinkedList’s Queue face. On the right: the separate Map family — a Map is not a Collection, and its keys reach the for-each world only through the keySet, values and entrySet views. The four cards place the club’s own containers on their doors. The strip states the census discipline: family first, door second, price third.',
     svg: jav61FamiliesSvg(),
   },
   {
     kind: 'example',
     title: 'Illustration 1. Choose the container for three club jobs and price the choice',
     steps: [
-      'Take the three jobs exactly as the committee wrote them. Job one: the roster must keep joining order and answer "who joined third?". Job two: the trail catalog must reject the second copy of Kalsubai when the day-log records the same trail twice. Job three: the fee desk must answer "what does Rajgad cost?" from the trail’s name.',
-      'So, job one is a sequence question — order plus indexed read — and that is the List family, ArrayList door: the joining order Asha, Bala, Chetan, Divya, Esha survives every walk, and the indexed read answers Chetan for position 2 at price O(1), because the position is arithmetic on the underlying array.',
-      'Now, job two is a uniqueness question — is this trail already catalogued? — and that is the Set family, HashSet door: the add consults the hash of the trail first, and because ch. 3’s equals and hashCode contract is in place on the Trail record, the two Kalsubai copies collapse to 1 entry, with contains answering at price O(1).',
-      'Check, job three is a pairing question — a value fetched by a key — and that is the Map family, which is not a Collection at all: keyed on the trail name, the fee desk answers Rajgad with 400; a HashMap charges O(1) for the lookup, and a TreeMap, keyed on altitude instead, keeps the keys sorted at O(log n) per put.',
-      'Hence the census discipline the whole lesson repeats: family first — what shape of question is being asked; door second — which concrete container inside that family; price third — which O tag the door charges for the operation the job actually performs.',
+      'Take the three jobs exactly as the committee wrote them. Job one: the roster must keep joining order and answer "who joined third?". Job two: the trail catalog must reject the second copy of Kalsubai when the day-log records the same trail twice. Job three: the fee desk must answer "what does Rajgad cost?" from the trail’s name. Three jobs, three shapes of question.',
+      'So, job one is a sequence question — order plus an indexed read — and that is the List family, ArrayList door. The joining order Asha, Bala, Chetan, Divya, Esha survives every walk. And the indexed read answers Chetan for position 2 at price O(1), because the position is arithmetic on the underlying array.',
+      'Now, job two is a uniqueness question — is this trail already catalogued? That is the Set family, HashSet door. The add consults the hash of the trail first. And because ch. 3’s equals and hashCode contract is in place on the Trail record, the two Kalsubai copies collapse to 1 entry, with contains answering at price O(1).',
+      'Check, job three is a pairing question — a value fetched by a key — and that is the Map family, which is not a Collection at all. Keyed on the trail name, the fee desk answers Rajgad with 400. A HashMap charges O(1) for the lookup. And a TreeMap, keyed on altitude instead, keeps the keys sorted at O(log n) per put.',
+      'Hence the census discipline the whole lesson repeats. Family first: what shape of question is being asked. Door second: which concrete container inside that family. Price third: which O tag the door charges for the operation the job actually performs.',
     ],
     answer: 'The roster is a List job — ArrayList, order kept, indexed get O(1). The catalog is a Set job — HashSet, duplicates collapse to 1 entry with the 3.2 contract, contains O(1). The fee desk is a Map job — a family of its own: get by key O(1) on a HashMap, or keys kept sorted at O(log n) on a TreeMap.',
   },
@@ -94,11 +94,11 @@ export const blocks61a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The List family has two doors every Java programmer must be able to price blind. The first is the ArrayList — the door the roster actually uses. An ArrayList encapsulates a dynamically reallocated array: it is ch. 2’s array with a growth habit, and the growth happens at the end, where appending costs nothing but a write into the next spare slot. The array answers an indexed get by arithmetic — the start address plus the index — so position 0 holds Asha and position 4 holds Esha, each read at O(1), five members or five thousand. The price appears in the middle: inserting at a chosen index forces every later element to slide one slot right, and removing one forces the slide back left, so a middle insert or remove costs O(n) — the slide touches everything after the gap.',
+    text: 'The List family has two doors, and every Java programmer must be able to price them blind. The first is the **ArrayList** — the door the roster actually uses. An ArrayList wraps a dynamically reallocated array: think of ch. 2’s array with a growth habit. Picture an egg carton with numbered slots — any slot is reached in one glance. The growth happens at the end, where appending costs nothing but a write into the next spare slot. The array answers an indexed get by arithmetic — the start address plus the index. So position 0 holds Asha and position 4 holds Esha, each read at O(1), five members or five thousand. The price appears in the middle. Inserting at a chosen index forces every later element to slide one slot right. Removing one forces the slide back left. So a middle insert or remove costs O(n) — the slide touches everything after the gap.',
   },
   {
     kind: 'para',
-    text: 'The second door is the LinkedList — a chain of links, each holding one element plus references to its neighbours on both sides. At the ends the chain is unbeatable: adding or removing at the head or the tail only re-points a couple of links, O(1) with no slide at all. But the chain has no arithmetic inside: an index is not an address, so an indexed get must walk the chain link by link from an end, and on a long chain that walk costs O(n). The club’s waiting list belongs to this door — cancellations join at the tail, the next member is served at the head, both ends at O(1) — and LinkedList indeed implements the Queue interface, so the same class wears a List face and a Queue face. The Data Structures volume owns the node-and-pointer theory underneath; this chapter only rents the door and reads the price tag.',
+    text: 'The second door is the **LinkedList** — a chain of links, each holding one element plus references to its neighbours on both sides. Picture a paper chain: every link knows the two links beside it. At the ends the chain is unbeatable: adding or removing at the head or the tail only re-points a couple of links, O(1) with no slide at all. But the chain has no arithmetic inside. An index is not an address. So an indexed get must walk the chain link by link from an end, and on a long chain that walk costs O(n). The club’s waiting list belongs to this door: cancellations join at the tail, the next member is served at the head, both ends at O(1). And LinkedList indeed implements the Queue interface, so the same class wears a List face and a Queue face. The Data Structures volume owns the node-and-pointer theory underneath. This chapter only rents the door and reads the price tag.',
   },
   {
     kind: 'algorithm',
@@ -117,7 +117,7 @@ export const blocks61a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'That order is a law, not a coincidence. A List keeps insertion order forever: elements stay in the order they were added, and every walk — indexed or for-each — visits them in exactly that order. The roster’s sequence Asha, Bala, Chetan, Divya, Esha survives every ArrayList walk the club will ever write, which is why the List is the container for anything with a line in it: a queue of arrivals, a season’s worth of trip plans, a receipt. The companion law matters just as much: a plain Set makes no such promise, and a plain Map makes none for its keys — the order promises come only from the linked and tree doors of those families, as the next two censuses will price.',
+    text: 'That order is a law, not a coincidence. A List keeps insertion order forever: elements stay in the order they were added, and every walk — indexed or for-each — visits them in exactly that order. The roster’s sequence Asha, Bala, Chetan, Divya, Esha survives every ArrayList walk the club will ever write. That is why the List is the container for anything with a line in it: a queue of arrivals, a season’s worth of trip plans, a receipt. Every line remembers its own order — and so does the List. The companion law matters just as much. A plain Set makes no such promise. A plain Map makes none for its keys. The order promises come only from the linked and tree doors of those families, as the next two censuses will price.',
   },
   {
     kind: 'algorithm',
@@ -142,11 +142,11 @@ export const blocks61a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Read the two price tags together and the choosing rule writes itself. When the job reads by position — the third joiner, the last plan entry, any jump to a chosen index — the ArrayList answers at O(1) and the LinkedList at O(n). When the job works at the ends — a queue, a stack, a conveyor — the LinkedList answers at O(1) while the ArrayList pays the slide for anything away from the end. The exam’s favourite trap lives between these rows: a middle insert is NOT the LinkedList’s advertised bargain, because reaching the middle of a chain costs the same O(n) walk the ArrayList’s slide would have cost — the chain’s O(1) is for work at a position you already hold, which in practice means the ends.',
+    text: 'Read the two price tags together, and the choosing rule writes itself. When the job reads by position — the third joiner, the last plan entry, any jump to a chosen index — the ArrayList answers at O(1) and the LinkedList at O(n). When the job works at the ends — a queue, a stack, a conveyor — the LinkedList answers at O(1), while the ArrayList pays the slide for anything away from the end. The exam’s favourite trap lives between these rows. A middle insert is NOT the LinkedList’s advertised bargain, because reaching the middle of a chain costs the same O(n) walk the ArrayList’s slide would have cost. The chain’s O(1) is for work at a position you already hold — which in practice means the ends. So read the job first, and let the job pick the door.',
   },
   {
     kind: 'para',
-    text: 'One warning belongs in the List census because every Java program meets it the first week: the elements of a List are objects, always. A type parameter is a reference type — that is 4.3’s parameterized world — so a List of int does not exist and never compiles; a List of Integer does. The compiler quietly boxes each int into an Integer on the way in and unboxes on the way out, so the fee ladder of the five members — 2,400, 1,800, 2,000, 1,800, 2,400 — sits on the shelf as five boxes, not five raw values. The boxes are usually invisible and always real: they cost memory, and a box can be null, where a raw int can never be — unboxing a null throws the NullPointerException of ch. 3’s census.',
+    text: 'One warning belongs in the List census, because every Java program meets it the first week: the elements of a List are objects. Always. A type parameter is a reference type — that is 4.3’s parameterized world — so a List of int does not exist and never compiles. A List of Integer does. The compiler quietly boxes each int into an Integer on the way in, and unboxes on the way out. So the fee ladder of the five members — 2,400, 1,800, 2,000, 1,800, 2,400 — sits on the shelf as five boxes, not five raw values. The boxes are usually invisible and always real. They cost memory. And a box can be null, where a raw int can never be: unboxing a null throws the NullPointerException of ch. 3’s census. The quiet name for all of this is **autoboxing** — the compiler packing each int into its box, and unpacking it on the way back out.',
   },
   {
     kind: 'algorithm',
@@ -167,7 +167,7 @@ export const blocks61a: Block[] = [
     kind: 'callout',
     tone: 'warn',
     title: 'Never a List of int — the autoboxing warning',
-    text: 'The collections hold objects. A List of Integer carries boxes; the raw int world of ch. 2 never touches the shelf directly. Write the capital-I Integer in the type, let the compiler box and unbox, and remember the two consequences: boxes cost memory, and a null box unboxed at read time throws the NullPointerException — the failure ch. 3 priced and ch. 6.3 will carry as an Optional instead. The exam question is standing: which of these declarations compiles — the List of int or the List of Integer? Only the second, always.',
+    text: 'The collections hold objects. A List of Integer carries boxes. The raw int world of ch. 2 never touches the shelf directly. So write the capital-I Integer in the type. Let the compiler box and unbox. And remember the two consequences. Boxes cost memory. And a null box unboxed at read time throws the NullPointerException — the failure ch. 3 priced and ch. 6.3 will carry as an Optional instead. The exam question is standing: which of these declarations compiles — the List of int or the List of Integer? Only the second, always.',
   },
   {
     kind: 'terms',
@@ -192,7 +192,7 @@ export const blocks61a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The List census is closed: order kept, positions priced, the two doors named and the choosing rule written. But the committee’s second question is still open — the day-log keeps recording the same Kalsubai twice, and the roster’s answer to "is this trail already catalogued?" is a walk, element by element, at O(n). Membership, answered honestly and fast, is the Set family’s whole job — and the Set census is next, carrying with it the most important contract the club ever proved.',
+    text: 'The List census is closed: order kept, positions priced, the two doors named, the choosing rule written. But the committee’s second question is still open. The day-log keeps recording the same Kalsubai twice. And the roster’s answer to "is this trail already catalogued?" is a walk, element by element, at O(n). Membership, answered honestly and fast, is the Set family’s whole job. The Set census is next — carrying with it the most important contract the club ever proved.',
   },
 ]
 
@@ -250,11 +250,11 @@ export const blocks61b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The Set family answers the question the List family cannot: is this element already here? A set holds no duplicates — the add of an element already present leaves the set unchanged and returns false, where a List would have filed the second copy at the next index. The club’s catalog job is exactly this shape: the day-log records Kalsubai twice, and the catalog must hold one entry for the real trail regardless of how many times the log repeats it. The Set interface is deliberately small — it inherits the Collection methods, and its only extra promise is the duplicate refusal — so the census of the family is a census of orders: three doors, three answers to "in what order will a walk visit my elements?".',
+    text: 'The Set family answers the question the List family cannot: is this element already here? A set holds no duplicates. The add of an element already present leaves the set unchanged and returns false — where a List would have filed the second copy at the next index. The club’s catalog job is exactly this shape. The day-log records Kalsubai twice. The catalog must hold one entry for the real trail, no matter how many times the log repeats it. The Set interface is deliberately small: it inherits the Collection methods, and its only extra promise is the duplicate refusal. So the census of the family is a census of orders — three doors, three answers to "in what order will a walk visit my elements?".',
   },
   {
     kind: 'para',
-    text: 'The first door is the HashSet, and it carries the chapter’s biggest cashed cheque. A hash set is a hash table wearing a set’s clothes: to answer contains, or to decide whether an add is a duplicate, it computes the element’s hash code, uses it to select one bucket, and compares with equals only inside that bucket — which is why contains answers at O(1) instead of the O(n) a List walk would charge. But the whole machinery rides on one contract the club already proved in ch. 3.2: equal objects must have equal hash codes, and equals must agree with hashCode field for field. With the Trail record — whose equals and hashCode are generated from its components — the two Kalsubai constructions land in the same bucket, equals confirms the match, and the second add is refused: the set holds exactly 1 entry for the real trail. The 3.2 proof is not repeated here; it is cashed.',
+    text: 'The first door is the **HashSet**, and it carries the chapter’s biggest cashed cheque. A hash set is a hash table wearing a set’s clothes. To answer contains — or to decide whether an add is a duplicate — it computes the element’s hash code, uses it to select one bucket, and compares with equals only inside that bucket. One bucket, a few candidates — that is the whole speed trick. That is why contains answers at O(1) instead of the O(n) a List walk would charge. But the whole machinery rides on one contract the club already proved in ch. 3.2: equal objects must have equal hash codes, and equals must agree with hashCode field for field. With the Trail record — whose equals and hashCode are generated from its components — the two Kalsubai constructions land in the same bucket. Equals confirms the match. The second add is refused. The set holds exactly 1 entry for the real trail. The 3.2 proof is not repeated here. It is cashed.',
   },
   {
     kind: 'algorithm',
@@ -275,11 +275,11 @@ export const blocks61b: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'The 3.2 proof, cashed — the sets and maps ride the contract',
-    text: 'Effective Java’s item 11 states the standing verdict: always override hashCode when you override equals. Ch. 3.2 proved WHY on the bucket board — the hash picks the bucket, equals confirms inside it, and both questions must agree or the set silently holds duplicates it cannot find again. This chapter only collects the interest: the HashSet rides the contract, the HashMap rides it on its KEYS, and the record makes the whole bug class impossible because the compiler generates the pair. When an exam question shows a "missing" element in a set, hunt the hashCode before the equals — the hash answers first.',
+    text: 'Effective Java’s item 11 states the standing verdict: always override hashCode when you override equals. Ch. 3.2 proved WHY on the bucket board. The hash picks the bucket. Equals confirms inside it. Both questions must agree, or the set silently holds duplicates it cannot find again. This chapter only collects the interest. The HashSet rides the contract. The HashMap rides it on its KEYS. And the record makes the whole bug class impossible, because the compiler generates the pair. So when an exam question shows a "missing" element in a set, hunt the hashCode before the equals — the hash answers first.',
   },
   {
     kind: 'para',
-    text: 'The HashSet’s price for its O(1) speed is its order: it promises none. The iterator visits the buckets in the table’s own arrangement, which to the club reads as a scrambled order with no guarantee whatsoever. When order matters, the family offers two upgrades. The LinkedHashSet threads a linked strip through the buckets as elements arrive, so a walk visits in insertion order — the order they were added, a set’s version of the List’s law — while contains stays O(1). The TreeSet keeps its elements in sorted order inside a tree structure (the implementation is a red-black tree, whose theory belongs to the Data Structures volume), paying O(log n) per operation and answering every walk in sorted order; it also implements the NavigableSet interface, the sorted family’s door to range walks and neighbours.',
+    text: 'The HashSet’s price for its O(1) speed is its order: it promises none. The iterator visits the buckets in the table’s own arrangement, and to the club that reads as a scrambled order, with no guarantee whatsoever. When order matters, the family offers two upgrades. The **LinkedHashSet** threads a linked strip through the buckets as elements arrive, so a walk visits in insertion order — the order they were added, a set’s version of the List’s law — while contains stays O(1). The **TreeSet** keeps its elements in sorted order inside a tree structure. The implementation is a red-black tree, whose theory belongs to the Data Structures volume. It pays O(log n) per operation and answers every walk in sorted order. It also implements the **NavigableSet** interface — the sorted family’s door to range walks and neighbours.',
   },
   {
     kind: 'algorithm',
@@ -310,7 +310,7 @@ export const blocks61b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The TreeSet’s sorted walk is not free, and the honest price has two parts. Every operation climbs the tree at O(log n) — slower than the hash door’s O(1), faster than any List walk’s O(n). And the tree needs a comparison: its elements must implement the Comparable interface, or the door must be constructed with a Comparator in hand — 4.2’s functional census met Comparator as a one-abstract-method interface, and here is where the club spends it. The comparison must be a total order: any two elements comparable, and a comparison of zero meaning equal. That is why a fee-only comparison of trails would be dishonest — two different trails can share one fee — while name, or name with altitude, sorts cleanly.',
+    text: 'The TreeSet’s sorted walk is not free, and the honest price has two parts. Part one: every operation climbs the tree at O(log n) — slower than the hash door’s O(1), faster than any List walk’s O(n). Part two: the tree needs a comparison. Its elements must implement the **Comparable** interface, or the door must be built with a **Comparator** in hand — 4.2’s functional census met Comparator as a one-abstract-method interface, and here is where the club spends it. The comparison must be a total order: any two elements comparable, and a comparison of zero meaning equal. That is why a fee-only comparison of trails would be dishonest — two different trails can share one fee. Name, or name with altitude, sorts cleanly.',
   },
   {
     kind: 'terms',
@@ -329,13 +329,13 @@ export const blocks61b: Block[] = [
       },
       {
         term: 'Hash order',
-        def: 'The non-promise of the hash doors: elements sit wherever their code filed them, and a walk visits in the table’s own arrangement. Never rely on it, never predict from it.',
+        def: 'The non-promise of the hash doors: elements sit wherever their code filed them, and a walk visits in the table’s own arrangement — like toys tipped into a lucky-dip bag. Never rely on it, never predict from it.',
       },
     ],
   },
   {
     kind: 'para',
-    text: 'The Set census is closed: uniqueness answered at O(1), the three order laws named, the 3.2 contract standing guard at the door. But the committee’s third question is still open, and it is not a membership question at all. "What does Rajgad cost?" names a key and expects a value back — a pairing, and pairing is the one shape no Collection holds. For that, the club must cross the dashed line in the families figure and knock on the second family’s doors: the Map census, where the trails get keyed on altitude.',
+    text: 'The Set census is closed: uniqueness answered at O(1), the three order laws named, the 3.2 contract standing guard at the door. But the committee’s third question is still open — and it is not a membership question at all. "What does Rajgad cost?" names a key and expects a value back. That is a pairing. And pairing is the one shape no Collection holds. For that, the club must cross the dashed line in the families figure and knock on the second family’s doors: the Map census, where the trails get keyed on altitude.',
   },
   {
     kind: 'heading',
@@ -343,11 +343,11 @@ export const blocks61b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'A Map stores key-to-value pairs. The put operation files a value under a key; the get operation fetches the value back by that key; remove takes the key and drops the pair. Keys are unique — a second put under a key already held REPLACES the old value, and the put hands back the value it displaced. Values may repeat freely: two members may owe the same fee, and the map does not care, because the map never compares values. Ask for a key the map does not hold and get answers null — a return-value honesty problem the club will meet properly in ch. 6.3’s Optional box, and worth flagging now: the null return is the map’s way of saying absent, and every caller must remember to check it.',
+    text: 'A Map is a lookup desk: hand it the key, and it hands back the value. A Map stores key-to-value pairs. The put operation files a value under a key. The get operation fetches the value back by that key. Remove takes the key and drops the pair. Keys are unique: a second put under a key already held REPLACES the old value, and the put hands back the value it displaced. Values may repeat freely. Two members may owe the same fee, and the map does not care, because the map never compares values. Ask for a key the map does not hold, and get answers null. That is a return-value honesty problem the club will meet properly in ch. 6.3’s Optional box — and worth flagging now: the null return is the map’s way of saying absent, and every caller must remember to check it.',
   },
   {
     kind: 'para',
-    text: 'The HashMap door is the bucket story again, wearing its second uniform. The hash is computed from the KEY only — never the value — and the code selects the bucket where the pair lives; a collision inside the bucket is resolved by comparing keys with equals. The table grows by rehashing when it gets too full (the default load factor is 0.75), and the library shapes the bucket count in powers of two. Everything the 3.2 proof established applies unchanged, except the word "element" becomes the word "key": equal keys must have equal hash codes, or the map misfiles exactly the way the set did. That is the second cashing of the contract — the maps ride it on their keys.',
+    text: 'The **HashMap** door is the bucket story again, wearing its second uniform. The hash is computed from the KEY only — never the value. The code selects the bucket where the pair lives. A collision inside the bucket is resolved by comparing keys with equals. The table grows by rehashing when it gets too full — the default load factor is 0.75 — and the library shapes the bucket count in powers of two. Everything the 3.2 proof established applies unchanged, except the word "element" becomes the word "key": equal keys must have equal hash codes, or the map misfiles exactly the way the set did. That is the second cashing of the contract — the maps ride it on their keys.',
   },
   {
     kind: 'algorithm',
@@ -365,7 +365,7 @@ export const blocks61b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The committee’s showcase walk uses the third door. A TreeMap keeps its keys in key order — the same red-black tree as the TreeSet, climbed at O(log n) per operation — so keying the trails on altitude turns the whole ledger into a sorted census with no sorting step anywhere. The puts can arrive in any order at all; the tree files each key in its sorted position as it lands, and every subsequent walk visits ascending. The LinkedHashMap is the door between: hash buckets for O(1) lookups plus a linked strip for insertion order — the order the pairs were put, preserved. Three doors, three key orders: none promised by HashMap, arrival order by LinkedHashMap, sorted by TreeMap.',
+    text: 'The committee’s showcase walk uses the third door. A **TreeMap** keeps its keys in key order — the same red-black tree as the TreeSet, climbed at O(log n) per operation. So keying the trails on altitude turns the whole ledger into a sorted census, with no sorting step anywhere. The puts can arrive in any order at all. The tree files each key in its sorted position as it lands. And every walk after that visits ascending. The **LinkedHashMap** is the door between: hash buckets for O(1) lookups, plus a linked strip for insertion order — the order the pairs were put, preserved. Three doors, three key orders. HashMap promises none. LinkedHashMap keeps arrival order. TreeMap keeps sorted order.',
   },
   {
     kind: 'algorithm',
@@ -386,25 +386,25 @@ export const blocks61b: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'The sorted trail walk. A TreeMap keyed on altitude holds the three trails; the puts arrive scrambled — Kalsubai 1,646 first, Rajgad 1,318 last — and the walk still visits ascending: Rajgad 1,318, then Harishchandragad 1,422, then Kalsubai 1,646, with firstKey marking Rajgad and lastKey marking Kalsubai. The strip gathers the census: 1,318 + 1,422 + 1,646 = 4,386 metres together.',
+    caption: 'The sorted trail walk. A TreeMap keyed on altitude holds the three trails. The puts arrive scrambled — Kalsubai 1,646 first, Rajgad 1,318 last — and the walk still visits ascending: Rajgad 1,318, then Harishchandragad 1,422, then Kalsubai 1,646, with firstKey marking Rajgad and lastKey marking Kalsubai. The strip gathers the census: 1,318 + 1,422 + 1,646 = 4,386 metres together.',
     svg: jav61SortedSvg(),
   },
   {
     kind: 'example',
     title: 'Illustration 2. Walk the sorted trail census cold',
     steps: [
-      'Take the puts exactly as they arrive — scrambled: Kalsubai 1,646 first, Rajgad 1,318 second, Harishchandragad 1,422 third. Predict everything before running anything; the TreeMap files each key into its sorted position as it lands, so the arrival order is already forgotten by the time the walk begins.',
-      'So, the walk: the keySet view iterates the keys ascending — Rajgad at 1,318 first, then Harishchandragad at 1,422, then Kalsubai at 1,646. Each get fetches the value by the key in one step, so the printed census reads 1318 Rajgad, 1422 Harishchandragad, 1646 Kalsubai.',
-      'Now, the two ends: firstKey answers 1,318 — Rajgad, the lowest key the tree holds — and lastKey answers 1,646 — Kalsubai, the highest. No loop, no scan: the sorted door answers the extremes directly.',
-      'Check the census together: the three altitudes add to $1{,}318 + 1{,}422 + 1{,}646 = 4{,}386$ metres — the whole trail ledger totalled in one walk, and every number pinned.',
-      'Hence the order law: a TreeMap keeps keys sorted by the KEY’s own order, whatever the arrival order was. Had the club wanted arrival order instead, the LinkedHashMap was the door — Kalsubai first, because it was put first — and for no promise at all, the HashMap.',
+      'Take the puts exactly as they arrive — scrambled: Kalsubai 1,646 first, Rajgad 1,318 second, Harishchandragad 1,422 third. Predict everything before running anything. The TreeMap files each key into its sorted position as it lands, so the arrival order is already forgotten by the time the walk begins.',
+      'So, the walk. The keySet view iterates the keys ascending — Rajgad at 1,318 first, then Harishchandragad at 1,422, then Kalsubai at 1,646. Each get fetches the value by the key in one step. The printed census reads 1318 Rajgad, 1422 Harishchandragad, 1646 Kalsubai.',
+      'Now, the two ends. firstKey answers 1,318 — Rajgad, the lowest key the tree holds. lastKey answers 1,646 — Kalsubai, the highest. No loop, no scan: the sorted door answers the extremes directly.',
+      'Check the census together. The three altitudes add to $1{,}318 + 1{,}422 + 1{,}646 = 4{,}386$ metres — the whole trail ledger totalled in one walk, and every number pinned.',
+      'Hence the order law. A TreeMap keeps keys sorted by the KEY’s own order, whatever the arrival order was. Had the club wanted arrival order instead, the LinkedHashMap was the door — Kalsubai first, because it was put first. And for no promise at all: the HashMap.',
     ],
     answer: 'The walk visits Rajgad 1,318 → Harishchandragad 1,422 → Kalsubai 1,646, ascending; firstKey is 1,318 (Rajgad) and lastKey is 1,646 (Kalsubai); the altitudes together total 4,386 metres — the sorted census, held by the door, not computed by the club.',
   },
   {
     kind: 'equation',
     latex: '1{,}318 + 1{,}422 + 1{,}646 = 4{,}386',
-    note: 'The sorted census: the three trail altitudes the TreeMap holds, totalled in one ascending walk. The same arithmetic would price the permits too — 400 + 450 + 500 = 1,350 rupees — but the walk itself charges nothing for the sorting: the tree paid O(log n) per put, once, at filing time.',
+    note: 'The sorted census: the three trail altitudes the TreeMap holds, totalled in one ascending walk. The same arithmetic would price the permits too — 400 + 450 + 500 = 1,350 rupees. But the walk itself charges nothing for the sorting. The tree paid O(log n) per put, once, at filing time.',
   },
   {
     kind: 'table',
@@ -418,7 +418,7 @@ export const blocks61b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The map family’s separation is worth one more visit, because it is the census’s most-asked trivia. A Map is not a Collection — it makes no add, no iterator of its own, no size-of-elements promise in the Collection’s sense. What it offers instead are three views, live windows that ARE collections: keySet hands back the keys as a Set — unique, because keys are — values hands back the values as a plain Collection, duplicates welcome because two members may share a fee — and entrySet hands back the pairs themselves. The views are not copies; removing through a view removes the pair from the map, and the for-each loop that could never open on a map opens on its keySet view without complaint. Adding through a view, by contrast, is refused outright: it makes no sense to add a key without a value, and the view says so with an UnsupportedOperationException.',
+    text: 'The map family’s separation is worth one more visit, because it is the census’s most-asked trivia. A Map is not a Collection. It makes no add. It has no iterator of its own. It makes no size-of-elements promise in the Collection’s sense. What it offers instead are three views — live windows that ARE collections. keySet hands back the keys as a Set — unique, because keys are. values hands back the values as a plain Collection — duplicates welcome, because two members may share a fee. entrySet hands back the pairs themselves. The views are not copies. Removing through a view removes the pair from the map. And the for-each loop that could never open on a map opens on its keySet view without complaint. Adding through a view, by contrast, is refused outright. It makes no sense to add a key without a value — and the view says so with an UnsupportedOperationException. One map, three windows, and not one copy among them.',
   },
   {
     kind: 'algorithm',
@@ -463,7 +463,7 @@ export const blocks61b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Four censuses are now on the board: the List with its two doors and its insertion-order law, the Set with its three orders and its contract, the Map with its three doors and its views, and the two-family split holding the whole arrangement together. What remains is the discipline close: the cost table the exam asks cold, the one trap every Java programmer meets in their first year of for-each loops, the quiet reveal that the ch. 2 loop was an iterator all along, and the three doors from 1995 that new code must know by name and never choose. The last third of the census begins.',
+    text: 'Four censuses are now on the board. The List, with its two doors and its insertion-order law. The Set, with its three orders and its contract. The Map, with its three doors and its views. And the two-family split holding the whole arrangement together. What remains is the discipline close: the cost table the exam asks cold; the one trap every Java programmer meets in their first year of for-each loops; the quiet reveal that the ch. 2 loop was an iterator all along; and the three doors from 1995 that new code must know by name and never choose. The last third of the census begins.',
   },
 ]
 
@@ -676,11 +676,11 @@ export const blocks61c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Every price this lesson has quoted traces to one fact: the shape of the container’s innards. The ArrayList answers an indexed get at O(1) because an array turns a position into an address by arithmetic; it pays O(n) for a middle insert because a gap in an array can only be opened by sliding everything after it. The LinkedList inverts the trade because a chain opens a gap by re-pointing two links, but has no arithmetic inside, so an index means a walk at O(n). The hash doors answer contains at O(1) because the hash code does the finding and one bucket holds the candidates. The tree doors charge O(log n) because a balanced tree halves its remaining territory at every step, and they hand back sorted walks for free. None of this is theory to memorise — it is the shape made audible, and the board below is the whole census on one plate.',
+    text: 'Every price this lesson has quoted traces to one fact: the shape of the container’s innards. The ArrayList answers an indexed get at O(1), because an array turns a position into an address by arithmetic. It pays O(n) for a middle insert, because a gap in an array can only be opened by sliding everything after it. The LinkedList inverts the trade: a chain opens a gap by re-pointing two links, but it has no arithmetic inside, so an index means a walk at O(n). The hash doors answer contains at O(1), because the hash code does the finding and one bucket holds the candidates. The tree doors charge O(log n), because a balanced tree halves its remaining territory at every step — and they hand back sorted walks for free. None of this is theory to memorise. It is the shape made audible. And the board below is the whole census on one plate — read it once, price forever.',
   },
   {
     kind: 'figure',
-    caption: 'The cost board. Four lanes: ArrayList with indexed get O(1) and middle insert O(n) — the slide; LinkedList with the ends O(1) and indexed get O(n) — the walk; the hash doors with contains O(1) and their two order laws; the sorted doors with every operation O(log n) and the keys kept sorted. The legend prices the three tags — constant, logarithmic, linear — and the strip states the recognition discipline the exam asks cold.',
+    caption: 'The cost board. Four lanes. ArrayList: indexed get O(1), middle insert O(n) — the slide. LinkedList: the ends O(1), indexed get O(n) — the walk. The hash doors: contains O(1), and their two order laws. The sorted doors: every operation O(log n), and the keys kept sorted. The legend prices the three tags — constant, logarithmic, linear. The strip states the recognition discipline the exam asks cold.',
     svg: jav61CostSvg(),
   },
   {
@@ -696,17 +696,17 @@ export const blocks61c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Read the board the way the exam reads it — given a job, name the family; given the family, name the door; given the door, quote the cell — and the club’s four jobs all pass the test. The roster is an ArrayList of 5 — order kept, the third joiner Chetan at O(1), a mid-season insert priced at the slide. The catalog is a HashSet — the two Kalsubai copies collapsed to 1 entry, contains at O(1), no order promised. The trails by altitude are a TreeMap — the sorted walk Rajgad 1,318 to Kalsubai 1,646, each put at O(log n), firstKey and lastKey answering the extremes. The waiting list is a Queue face — LinkedList’s second face or the ArrayDeque door — serving first-in-first-out with both ends at O(1). Four jobs, four doors, and every price on the board.',
+    text: 'Read the board the way the exam reads it. Given a job, name the family. Given the family, name the door. Given the door, quote the cell. The club’s four jobs all pass the test. The roster is an ArrayList of 5 — order kept, the third joiner Chetan at O(1), a mid-season insert priced at the slide. The catalog is a HashSet — the two Kalsubai copies collapsed to 1 entry, contains at O(1), no order promised. The trails by altitude are a TreeMap — the sorted walk Rajgad 1,318 to Kalsubai 1,646, each put at O(log n), firstKey and lastKey answering the extremes. The waiting list is a Queue face — LinkedList’s second face, or the ArrayDeque door — serving first-in-first-out with both ends at O(1). Four jobs, four doors, and every price on the board.',
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The OCA/OCP recognition — three standing shapes',
-    text: 'The which-collection-for-this-job question hands you a scenario and asks for the door: a unique-ID lookup is a Map; a keep-the-order sequence is a List; a duplicate rejection is a Set. The O-table question quotes a cell cold: indexed get on an ArrayList, contains on a HashSet, anything on a TreeSet — and the wrong options swap rows. The order-law question asks which container keeps insertion order (List, LinkedHashSet, LinkedHashMap), which keeps sorted order (TreeSet, TreeMap), and which promises nothing (the plain hash doors). All three shapes are predictable, trainable, and worth every drill — they are the fastest points on the paper.',
+    text: 'The which-collection-for-this-job question hands you a scenario and asks for the door. A unique-ID lookup is a Map. A keep-the-order sequence is a List. A duplicate rejection is a Set. The O-table question quotes a cell cold: indexed get on an ArrayList, contains on a HashSet, anything on a TreeSet — and the wrong options swap rows. The order-law question asks which container keeps insertion order (List, LinkedHashSet, LinkedHashMap), which keeps sorted order (TreeSet, TreeMap), and which promises nothing (the plain hash doors). All three shapes are predictable, trainable, and worth every drill. They are the fastest points on the paper.',
   },
   {
     kind: 'para',
-    text: 'Now the trap — the one every Java program meets in its first year. The committee wants every reference to Rajgad struck from the weekend plan, and the natural draft is a for-each loop with a remove inside it: walk the plan, and on a match, call remove on the plan. The draft compiles without a whisper — that is what makes the trap famous. It dies at run time, at the very next step of the walk, with ConcurrentModificationException: a thirty-one character name that boils down to one sentence — the walk and the container disagreed about what changed. The for-each body is welcome to read; it is not welcome to restructure the thing it is walking.',
+    text: 'Now the trap — the one every Java program meets in its first year. Ready? This one is famous. The committee wants every reference to Rajgad struck from the weekend plan. The natural draft is a for-each loop with a remove inside it: walk the plan, and on a match, call remove on the plan. The draft compiles without a whisper. That is what makes the trap famous. It dies at run time, at the very next step of the walk, with **ConcurrentModificationException** — a thirty-one character name that boils down to one sentence: the walk and the container disagreed about what changed. The for-each body is welcome to read. It is not welcome to restructure the thing it is walking.',
   },
   {
     kind: 'algorithm',
@@ -726,11 +726,11 @@ export const blocks61c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The mechanism is a counting discipline, and it is beautifully simple. Every collection keeps a count of its structural changes — each add and remove that alters its shape. Every iterator, at birth, remembers the count of the collection it is walking. At every step, the iterator checks whether its remembered count still matches the collection’s count; the moment they disagree, it throws rather than continue over a floor that moved. The design verdict is called fail-fast: refuse loudly and immediately, rather than limp on with a corrupted walk — skipping an element here, repeating one there, and handing back a quietly wrong census. A crash you can trace beats a wrong answer you trusted.',
+    text: 'The mechanism is a counting discipline, and it is beautifully simple. Every collection keeps a count of its structural changes — each add and remove that alters its shape. Every iterator, at birth, remembers the count of the collection it is walking. At every step, the iterator checks whether its remembered count still matches the collection’s count. The moment they disagree, it throws, rather than continue over a floor that moved. The design verdict is called **fail-fast**: refuse loudly and immediately, rather than limp on with a corrupted walk — skipping an element here, repeating one there, and handing back a quietly wrong census. A crash you can trace beats a wrong answer you trusted.',
   },
   {
     kind: 'para',
-    text: 'The legal door was in the room all along. The Iterator interface — the thing the for-each hides — carries its own remove method, and that remove is the one the counting discipline trusts: it restructures the collection and updates the counts together, so the walk and the container never disagree. The pattern is explicit where the for-each was implicit: ask the iterator for the next element, decide, and if the element must go, tell the ITERATOR, not the container. The modern shortcut is removeIf — a one-line door that takes exactly the kind of lambda 4.2’s functional census introduced, applies the test per element, and performs every removal behind the counting discipline’s back never once.',
+    text: 'The legal door was in the room all along. The **Iterator** interface — the thing the for-each hides — carries its own remove method. And that remove is the one the counting discipline trusts: it restructures the collection and updates the counts together, so the walk and the container never disagree. The pattern is explicit where the for-each was implicit. Ask the iterator for the next element. Decide. And if the element must go, tell the ITERATOR, not the container. The modern shortcut is **removeIf** — a one-line door that takes exactly the kind of lambda 4.2’s functional census introduced, applies the test per element, and never once goes behind the counting discipline’s back.',
   },
   {
     kind: 'algorithm',
@@ -750,11 +750,11 @@ export const blocks61c: Block[] = [
     kind: 'callout',
     tone: 'warn',
     title: 'The fail-fast law — one writer or all readers',
-    text: 'You may attach as many iterators to a collection as you like, provided all of them only read. Or you may attach one iterator and let it write — through the iterator’s own remove, the one door that keeps the counts in step. What you may never do is restructure the container through its own methods while any walk is in flight — the exception is the design working, not a bug in your loop. The same law guards the map views: remove through a keySet view reaches the map, and the map’s own clear mid-walk is the same refusal.',
+    text: 'You may attach as many iterators to a collection as you like — provided all of them only read. Or you may attach one iterator and let it write, through the iterator’s own remove, the one door that keeps the counts in step. What you may never do is restructure the container through its own methods while any walk is in flight. The exception is the design working, not a bug in your loop. The same law guards the map views: remove through a keySet view reaches the map, and the map’s own clear mid-walk is the same refusal. In short: one hand holds the pen, or everyone only looks.',
   },
   {
     kind: 'para',
-    text: 'And with the iterator standing visible at last, the lesson’s quiet reveal can be made explicit. The for-each loop of ch. 2 — the one that walked the roster, the km array, the fees, every flat census of this book — was an iterator in disguise all along. For any Collection, the compiler translates the for-each into the exact while loop of the legal door: ask hasNext, fetch next, run the body, repeat. The interface that makes this possible is Iterable — one abstract method, iterator — and every Collection extends it, which is why the for-each opens on every list, set and queue in the library. Ch. 2’s arrays are the one exception that proves the boundary: an array is not a Collection and not Iterable, and the compiler translates their for-each into a plain indexed loop instead. Two translations, one syntax — the loop never showed its machinery, and now the census has.',
+    text: 'And with the iterator standing visible at last, the lesson’s quiet reveal can be made explicit. The for-each loop of ch. 2 — the one that walked the roster, the km array, the fees, every flat census of this book — was an iterator in disguise all along. For any Collection, the compiler translates the for-each into the exact while loop of the legal door: ask hasNext, fetch next, run the body, repeat. The interface that makes this possible is **Iterable** — one abstract method, iterator — and every Collection extends it. That is why the for-each opens on every list, set and queue in the library. Ch. 2’s arrays are the one exception that proves the boundary: an array is not a Collection and not Iterable, and the compiler translates its for-each into a plain indexed loop instead. Two translations, one syntax. The loop never showed its machinery — and now the census has.',
   },
   {
     kind: 'terms',
@@ -783,7 +783,7 @@ export const blocks61c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'One census remains: the three doors from 1995. The first release of Java shipped a small set of container classes — Vector, Stack, Hashtable — and when the full collections framework arrived with Java 1.2, those doors were kept so that existing code would keep compiling. Kept is the operative word: the framework’s own advice is to leave them in the museum. Every Vector method is synchronized, which sounds careful and is really a tax — the single-threaded club pays for thread-safety it never asked to use, and the ArrayList does the same job without the toll. Hashtable carries the same tax on the map side, where the HashMap works untaxed. Stack is the saddest of the three: it extends Vector, of all parents, so the push-and-pop discipline is welded onto a class that still permits inserts and removes anywhere — a stack that can be un-stacked from the middle is not a stack, and the ArrayDeque door serves the discipline honestly.',
+    text: 'One census remains: the three doors from 1995. The first release of Java shipped a small set of container classes — Vector, Stack, Hashtable. When the full collections framework arrived with Java 1.2, those doors were kept, so that existing code would keep compiling. Kept is the operative word. The framework’s own advice is to leave them in the museum. You may visit the museum, and you may admire the old doors. You just do not build with them. Every Vector method is synchronized. That sounds careful. It is really a tax. The single-threaded club pays for thread-safety it never asked to use — and the ArrayList does the same job without the toll. Hashtable carries the same tax on the map side, where the HashMap works untaxed. Stack is the saddest of the three: it extends Vector, of all parents, so the push-and-pop discipline is welded onto a class that still permits inserts and removes anywhere. A stack that can be un-stacked from the middle is not a stack. The ArrayDeque door serves the discipline honestly.',
   },
   {
     kind: 'table',
@@ -799,17 +799,17 @@ export const blocks61c: Block[] = [
     kind: 'callout',
     tone: 'historical',
     title: 'The 1995 doors — compatibility is a promise, not a recommendation',
-    text: 'The collections framework did not arrive in Java’s first release; it arrived with Java 1.2, and the older classes were already load-bearing in the world’s running code. Deleting them was never an option — Java’s compatibility promise is close to absolute — so Vector, Stack and Hashtable stay in the library, working exactly as they did. The honesty the library adds is in the naming: nothing new needs them, and the census this lesson built is the replacement plan. Learn their names for the exam question that asks "which class should new code avoid", and for reading the older codebases every working programmer eventually inherits.',
+    text: 'The collections framework did not arrive in Java’s first release. It arrived with Java 1.2 — and the older classes were already load-bearing in the world’s running code. Deleting them was never an option. Java’s compatibility promise is close to absolute. So Vector, Stack and Hashtable stay in the library, working exactly as they did. The honesty the library adds is in the naming: nothing new needs them, and the census this lesson built is the replacement plan. Learn their names for the exam question that asks "which class should new code avoid" — and for reading the older codebases every working programmer eventually inherits.',
   },
   {
     kind: 'para',
-    text: 'The census closes where the chapter opens out. This lesson owned the containers themselves — the two families, the three censuses with their orders and their prices, the fail-fast discipline, and the iterator that was under every loop the club ever wrote. Lesson 6.2 turns the census into a pipeline: the streams, where the same roster is filtered, mapped and collected without a single visible loop — the two guides Asha and Esha priced at 4,800 in fees, the whole-roster terminals counting 5 and summing 10,400 with the honest mean 2,080, and ch. 5.2’s Files.lines revealed as a stream source that was hiding in plain sight. Lesson 6.3 prices the absence honestly with the Optional box. And the doorstep beyond the chapter is ch. 7’s concurrency, where this entire census is made thread-safe at last — the concurrent collections, waiting one chapter out. The Data Structures volume on this shelf owns the theory of every structure this census named; this book owns the Java of them, and the Java of them is now on the board.',
+    text: 'The census closes where the chapter opens out. This lesson owned the containers themselves: the two families; the three censuses with their orders and their prices; the fail-fast discipline; and the iterator that was under every loop the club ever wrote. Lesson 6.2 turns the census into a pipeline — the streams, where the same roster is filtered, mapped and collected without a single visible loop. The two guides Asha and Esha priced at 4,800 in fees. The whole-roster terminals counting 5 and summing 10,400, with the honest mean 2,080. And ch. 5.2’s Files.lines revealed as a stream source that was hiding in plain sight. Lesson 6.3 prices the absence honestly with the Optional box. And the doorstep beyond the chapter is ch. 7’s concurrency, where this entire census is made thread-safe at last — the concurrent collections, waiting one chapter out. The Data Structures volume on this shelf owns the theory of every structure this census named. This book owns the Java of them. And the Java of them is now on the board. You have built the whole shelf. Take a bow — then take the quiz.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'What to carry out of the census',
-    text: 'Three sentences survive the quiz and serve the career. First: choose by family — sequence, membership, pairing or service — because no door inside a family can answer another family’s question. Second: price the door before you commit — the O-table is short, and the wrong door is the bug that ships. Third: respect the walk — the for-each is an iterator, the iterator counts, and the only removal it trusts is its own. Everything else in this lesson — the views, the firstKey and lastKey ends, the legacy museum — hangs off those three hooks.',
+    text: 'Three sentences survive the quiz and serve the career. First: choose by family — sequence, membership, pairing or service — because no door inside a family can answer another family’s question. Second: price the door before you commit — the O-table is short, and the wrong door is the bug that ships. Third: respect the walk — the for-each is an iterator, the iterator counts, and the only removal it trusts is its own. Everything else in this lesson hangs off those three hooks: the views, the firstKey and lastKey ends, the legacy museum.',
   },
   {
     kind: 'quiz',
@@ -825,7 +825,7 @@ export const blocks61c: Block[] = [
           'A Map implements Iterable directly, which is why the for-each loop can walk its entries',
         ],
         answer: 0,
-        explain: 'Right: the framework has two fundamental roots, Collection and Map, and they are separate — a Collection receives elements one at a time through add, while a Map receives pairs through put and answers lookups through get; the only bridge is the views, three live windows that behave like collections. The first distractor is the classic lie the exam trades on: the pair shape is precisely why a Map stands outside, and the entrySet view is how its pairs reach the Collection world. The second discards the one half the map is disciplined about — the keys are the lookup identity, hashed or compared and never thrown away, while the values are the half the map never compares. The third invents a hierarchy the framework does not have: Map implements no Collection interface at all. The last distractor names the wrong interface: a Map is not Iterable, and the for-each opens on its keySet view, never on the map itself.',
+        explain: 'Right: the framework has two fundamental roots, Collection and Map, and they are separate. A Collection receives elements one at a time through add. A Map receives pairs through put and answers lookups through get. The only bridge is the views — three live windows that behave like collections. The first distractor is the classic lie the exam trades on. The pair shape is precisely why a Map stands outside, and the entrySet view is how its pairs reach the Collection world. The second discards the one half the map is disciplined about. The keys are the lookup identity — hashed or compared, never thrown away — while the values are the half the map never compares. The third invents a hierarchy the framework does not have: Map implements no Collection interface at all. The last distractor names the wrong interface. A Map is not Iterable, and the for-each opens on its keySet view, never on the map itself.',
       },
       {
         q: 'The season desk reads the third joiner from the roster container every single day. Which container-and-price pair is the honest one?',
@@ -837,7 +837,7 @@ export const blocks61c: Block[] = [
           'TreeSet — indexed get at O(1), with the members held sorted',
         ],
         answer: 3,
-        explain: 'Right: the roster is a List job — an ArrayList of 5 keeps the joining order Asha, Bala, Chetan, Divya, Esha forever, and get(2) answers Chetan by arithmetic on the underlying array at O(1). The first option pairs the wrong door with a price it never offers — a chain has no arithmetic, so an index means the O(n) walk. The second quotes the tree’s price for the array’s operation — the array does not halve anything; it computes the address. The third is the wrong family twice over: a set has no positions and therefore no third joiner at all, and a HashSet promises no order, so the joining sequence would be gone. The fifth fails the same way plus one — a TreeSet has no indexed get, and the sorted walk it offers is by the members’ comparison, not their joining order.',
+        explain: 'Right: the roster is a List job. An ArrayList of 5 keeps the joining order Asha, Bala, Chetan, Divya, Esha forever, and get(2) answers Chetan by arithmetic on the underlying array at O(1). The first option pairs the wrong door with a price it never offers — a chain has no arithmetic, so an index means the O(n) walk. The second quotes the tree’s price for the array’s operation. The array does not halve anything; it computes the address. The third is the wrong family twice over: a set has no positions, and therefore no third joiner at all. And a HashSet promises no order, so the joining sequence would be gone. The fifth fails the same way plus one — a TreeSet has no indexed get, and the sorted walk it offers is by the members’ comparison, not their joining order.',
       },
       {
         q: 'A for-each walk over the weekend plan calls plan remove on the match, mid-walk. What happens?',
@@ -849,7 +849,7 @@ export const blocks61c: Block[] = [
           'The match is removed and the walk silently skips one later element, finishing one element short',
         ],
         answer: 1,
-        explain: 'Right: the body is welcome to call anything, so the draft compiles — and the moment the container’s own remove bumps the structural count, the hidden iterator finds its remembered count out of step and throws ConcurrentModificationException at its very next question, a 31-character refusal; the Iterator’s own remove (or the removeIf one-liner) is the door that keeps the counts together. The first option describes exactly the crash it denies — this is the trap, not the behaviour. The compile-error option gets the stage wrong, and that is the trap’s whole fame: the compiler is silent, and the surprise is at run time. The IllegalStateException option names a real exception but the wrong occasion — that exception is the iterator’s complaint about remove called before any next, not the mid-walk restructuring. The last option is the design’s rejected alternative: the library chooses a loud crash over a quiet skip precisely so that no census ever finishes one element short without anyone noticing.',
+        explain: 'Right: the body is welcome to call anything, so the draft compiles. The moment the container’s own remove bumps the structural count, the hidden iterator finds its remembered count out of step — and throws ConcurrentModificationException at its very next question, a 31-character refusal. The Iterator’s own remove (or the removeIf one-liner) is the door that keeps the counts together. The first option describes exactly the crash it denies — this is the trap, not the behaviour. The compile-error option gets the stage wrong, and that is the trap’s whole fame: the compiler is silent, and the surprise is at run time. The IllegalStateException option names a real exception but the wrong occasion. That exception is the iterator’s complaint about remove called before any next, not the mid-walk restructuring. The last option is the design’s rejected alternative: the library chooses a loud crash over a quiet skip, precisely so that no census ever finishes one element short without anyone noticing.',
       },
       {
         q: 'The trails live in a TreeMap keyed on altitude. What does a walk over the keys visit, and what do firstKey and lastKey answer?',
@@ -861,7 +861,7 @@ export const blocks61c: Block[] = [
           'Alphabetical order by trail name — Harishchandragad, Kalsubai, Rajgad; firstKey Harishchandragad',
         ],
         answer: 1,
-        explain: 'Right: the TreeMap keeps its keys in the keys’ own order, so keyed on altitude the walk visits Rajgad 1,318, then Harishchandragad 1,422, then Kalsubai 1,646 — the 4,386-metre census in one ascending walk — with firstKey answering 1,318 (Rajgad) and lastKey 1,646 (Kalsubai). The first option is the LinkedHashMap’s law wearing a TreeMap’s name, and it even misprices the ends: insertion order on the club’s ledger arrived scrambled, and firstKey always answers the lowest key, not the first put. The third inverts the direction — the sorted doors walk ascending by default; the figure’s arrows climb. The fourth hands the tree the hash door’s non-promise and takes away the tree’s bonus: the whole point of the sorted family is that it promises the exact order the hash family refuses, and firstKey and lastKey are its two reliable extremes. The fifth sorts the wrong field — the map is keyed on altitude, so trail names never enter the walk at all.',
+        explain: 'Right: the TreeMap keeps its keys in the keys’ own order. Keyed on altitude, the walk visits Rajgad 1,318, then Harishchandragad 1,422, then Kalsubai 1,646 — the 4,386-metre census in one ascending walk — with firstKey answering 1,318 (Rajgad) and lastKey answering 1,646 (Kalsubai). The first option is the LinkedHashMap’s law wearing a TreeMap’s name, and it even misprices the ends: insertion order on the club’s ledger arrived scrambled, and firstKey always answers the lowest key, not the first put. The third inverts the direction — the sorted doors walk ascending by default; the figure’s arrows climb. The fourth hands the tree the hash door’s non-promise and takes away the tree’s bonus. The whole point of the sorted family is that it promises the exact order the hash family refuses — and firstKey and lastKey are its two reliable extremes. The fifth sorts the wrong field: the map is keyed on altitude, so trail names never enter the walk at all.',
       },
       {
         q: 'A HashSet of Trail holds two constructions of the same Kalsubai — same name, same altitude, same fee — with equals and hashCode both generated by the record. What does the set hold?',
@@ -873,7 +873,7 @@ export const blocks61c: Block[] = [
           '1 entry — both copies hash to the same bucket, equals confirms the match inside it, and the second add returns false',
         ],
         answer: 4,
-        explain: 'Right: the record generates equals and hashCode from the same components, so both constructions compute the same code, land in the same bucket, compare equal inside it, and the second add is refused with a false return — the set holds 1 entry, the 3.2 proof cashed. The first option describes the world the record overrode: identity equality is Object’s default, and the club left it behind in ch. 3. The second inverts the machinery — the hash is consulted FIRST, because it picks the bucket before equals is ever asked; that order is the whole proof. The third names the wrong refusal channel: sets decline duplicates silently, with a boolean return — a set’s add never throws on a duplicate. The fourth credits the wrong hashCode: Object’s default computes from identity, so the two constructions would carry different codes, land in different buckets, and leave the set holding 2 entries with a contains that lies — the silent bug, not the honest collapse.',
+        explain: 'Right: the record generates equals and hashCode from the same components. Both constructions compute the same code, land in the same bucket, compare equal inside it, and the second add is refused with a false return. The set holds 1 entry — the 3.2 proof cashed. The first option describes the world the record overrode: identity equality is Object’s default, and the club left it behind in ch. 3. The second inverts the machinery. The hash is consulted FIRST, because it picks the bucket before equals is ever asked — that order is the whole proof. The third names the wrong refusal channel: sets decline duplicates silently, with a boolean return. A set’s add never throws on a duplicate. The fourth credits the wrong hashCode. Object’s default computes from identity, so the two constructions would carry different codes, land in different buckets, and leave the set holding 2 entries with a contains that lies — the silent bug, not the honest collapse.',
       },
     ],
   },
@@ -885,13 +885,13 @@ export const blocks61c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'The committee writes down four jobs for the 2027 season. Place each on its family and door, and quote the order law and the headline price: (a) the roster, which must keep joining order and answer "who joined third?"; (b) the permit catalog, which must hold one entry per real trail however often the day-log repeats one; (c) the fee desk, which must answer a trail’s permit fee from its name; (d) the cancellation waiting list, which serves first-come-first-served.',
+            q: 'The committee writes down four jobs for the 2027 season. Place each on its family and door. Quote the order law and the headline price: (a) the roster, which must keep joining order and answer "who joined third?"; (b) the permit catalog, which must hold one entry per real trail however often the day-log repeats one; (c) the fee desk, which must answer a trail’s permit fee from its name; (d) the cancellation waiting list, which serves first-come-first-served.',
             solution: [
               'Take the census discipline in order — family first, door second, price third — and read each job for the shape of its question.',
-              'So, (a) is a sequence question: the List family, ArrayList door — the insertion order law keeps Asha, Bala, Chetan, Divya, Esha on every walk, get(2) answers Chetan at O(1), and a mid-list insert pays the O(n) slide.',
-              'Now, (b) is a uniqueness question: the Set family, HashSet door — the add consults the hash first, and with the Trail record’s generated contract the two Kalsubai copies collapse to 1 entry, contains answering at O(1) with no order promised.',
-              'Check, (c) is a pairing question: the Map family, which is not a Collection at all — a HashMap keyed on the trail name answers Rajgad with 400 at O(1); keyed on altitude instead, a TreeMap walks sorted at O(log n) per put.',
-              'Hence, (d) is a service question: the Queue shape — the LinkedList’s Queue face or the ArrayDeque door — adding at the tail and serving at the head, both ends at O(1), the first-in-first-out law kept by the shape itself.',
+              'So, (a) is a sequence question: the List family, ArrayList door. The insertion order law keeps Asha, Bala, Chetan, Divya, Esha on every walk. get(2) answers Chetan at O(1), and a mid-list insert pays the O(n) slide.',
+              'Now, (b) is a uniqueness question: the Set family, HashSet door. The add consults the hash first, and with the Trail record’s generated contract the two Kalsubai copies collapse to 1 entry — contains answering at O(1), with no order promised.',
+              'Check, (c) is a pairing question: the Map family, which is not a Collection at all. A HashMap keyed on the trail name answers Rajgad with 400 at O(1); keyed on altitude instead, a TreeMap walks sorted at O(log n) per put.',
+              'Hence, (d) is a service question: the Queue shape — the LinkedList’s Queue face, or the ArrayDeque door. It adds at the tail and serves at the head, both ends at O(1) — the first-in-first-out law kept by the shape itself.',
             ],
             answer: '(a) ArrayList — order kept, indexed get O(1). (b) HashSet — duplicates collapse to 1, contains O(1). (c) HashMap (or TreeMap for the sorted keys) — get by key O(1), the sorted door O(log n). (d) A Queue door — both ends O(1), first in first out.',
           },
@@ -914,11 +914,11 @@ export const blocks61c: Block[] = [
           {
             q: 'Bala leaves the club mid-season. A draft walks the roster with ch. 2’s for-each loop and calls the roster’s own remove on the match. (a) What exactly does the walk do, and why? (b) Explain the counting mechanism behind the refusal. (c) Give the two legal doors for the removal. (d) What does the roster hold after the legal removal, and what does the fee ledger read?',
             solution: [
-              'Take the draft at face value first: it compiles cleanly, because the for-each body may call any method — the trap is a run-time ambush, never a compile error, which is exactly why it is exam-famous.',
-              'So, (a) the walk begins with the hidden iterator reading the roster’s structural count; the match finds Bala; the roster’s own remove restructures the list and bumps the count; the very next iterator step compares its remembered count with the roster’s, finds them out of step, and throws ConcurrentModificationException — the 31-character refusal.',
-              'Now, (b) the mechanism: every collection counts its structural changes, and every iterator is born remembering the count of the collection it walks; disagreement means someone restructured the container behind the iterator’s back, and the fail-fast design throws immediately rather than continue a silently corrupted walk.',
-              'Check, (c) the two legal doors: the Iterator’s own remove — visible iterator, hasNext then next, then it.remove, both counts bumped together — and the one-line removeIf, the 4.2 lambda cashed, which the library performs inside the discipline.',
-              'Hence, (d) after the legal removal the roster of 4 walks Asha, Chetan, Divya, Esha — the insertion order law holds for everyone who remains — and the fee ledger reads $10{,}400 - 1{,}800 = 8{,}600$ rupees, Bala’s 1,800 struck from the 2026 census.',
+              'Take the draft at face value first: it compiles cleanly, because the for-each body may call any method. The trap is a run-time ambush, never a compile error — which is exactly why it is exam-famous.',
+              'So, (a) the walk begins with the hidden iterator reading the roster’s structural count. The match finds Bala. The roster’s own remove restructures the list and bumps the count. The very next iterator step compares its remembered count with the roster’s, finds them out of step, and throws ConcurrentModificationException — the 31-character refusal.',
+              'Now, (b) the mechanism. Every collection counts its structural changes. Every iterator is born remembering the count of the collection it walks. Disagreement means someone restructured the container behind the iterator’s back — and the fail-fast design throws immediately rather than continue a silently corrupted walk.',
+              'Check, (c) the two legal doors. First, the Iterator’s own remove: visible iterator, hasNext then next, then it.remove, both counts bumped together. Second, the one-line removeIf — the 4.2 lambda cashed, which the library performs inside the discipline.',
+              'Hence, (d) after the legal removal the roster of 4 walks Asha, Chetan, Divya, Esha — the insertion order law holds for everyone who remains. And the fee ledger reads $10{,}400 - 1{,}800 = 8{,}600$ rupees: Bala’s 1,800 struck from the 2026 census.',
             ],
             answer: 'The draft compiles and dies mid-walk with ConcurrentModificationException — the iterator’s count and the roster’s count disagree after the container’s own remove. The legal doors are the Iterator’s own remove and removeIf. After the legal removal: Asha, Chetan, Divya, Esha — 4 members, fees 8,600 rupees.',
             figures: [
@@ -933,8 +933,8 @@ export const blocks61c: Block[] = [
             solution: [
               'Take the adds in order: the first Kalsubai returns true, Rajgad true, Harishchandragad true, and the second Kalsubai construction returns false — refused as a duplicate, silently, with a boolean and never an exception.',
               'So, (a) size reads 3: the two constructions of the real Kalsubai collapsed to 1 entry, one per real trail, which is the catalog’s entire job.',
-              'Now, (b) the mechanism: the record generates equals and hashCode from the same components, so both Kalsubai constructions compute the same code and land in the same bucket; there, equals is asked and confirms the match; the add is refused. The hash picks the bucket — equals confirms inside it — and both questions must agree.',
-              'Check, (c) the ghost: without the hashCode override, Object’s identity code makes the two constructions differ, so they land in different buckets, equals is never consulted at all, and the catalog holds 4 entries — the silent bug, with a contains that will lie about a visibly present trail, exactly the 3.2 proof.',
+              'Now, (b) the mechanism. The record generates equals and hashCode from the same components, so both Kalsubai constructions compute the same code and land in the same bucket. There, equals is asked and confirms the match. The add is refused. The hash picks the bucket — equals confirms inside it — and both questions must agree.',
+              'Check, (c) the ghost. Without the hashCode override, Object’s identity code makes the two constructions differ. They land in different buckets, equals is never consulted at all, and the catalog holds 4 entries — the silent bug, with a contains that will lie about a visibly present trail. Exactly the 3.2 proof.',
               'Hence, (d) the day register is the LinkedHashSet’s job — insertion order kept on every walk — and a TreeSet of the three names walks alphabetical, String’s natural order: Harishchandragad, then Kalsubai, then Rajgad.',
             ],
             answer: 'The adds return true, true, true, false; size reads 3 — the two Kalsubais collapsed in one bucket with equals confirming. Without the hashCode override the set holds 4 and contains lies. The day register keeps arrival order on a LinkedHashSet; a TreeSet of the names walks Harishchandragad, Kalsubai, Rajgad.',
@@ -955,7 +955,7 @@ export const blocks61c: Block[] = [
             solution: [
               'Take each job by its dominant operation, because the door is priced for the operation the job performs constantly, not the ones it performs rarely.',
               'So, (a) the third joiner is an indexed read — the ArrayList answers Chetan at O(1), the position pure arithmetic; the LinkedList would charge the O(n) walk, because an index is not an address in a chain.',
-              'Now, (b) the position-2 insert prices the ArrayList at O(n) — the slide, every later plan entry moving one slot — and the LinkedList is no rescue here: its advertised O(1) is for work at a position already held, which in practice means the ends, so an index-based insert still walks.',
+              'Now, (b) the position-2 insert prices the ArrayList at O(n) — the slide, every later plan entry moving one slot. And the LinkedList is no rescue here: its advertised O(1) is for work at a position already held, which in practice means the ends — so an index-based insert still walks.',
               'Check, (c) the waiting list is a Queue job — the LinkedList’s Queue face or the ArrayDeque door — join at the tail and serve at the head, both ends O(1), the first-in-first-out law kept by the shape itself.',
               'Hence, (d) the ladder is a List of Integer — five boxes on the shelf — because a List of int does not exist: a type parameter is a reference type, 4.3’s two worlds standing, with the int 2,400 boxed on the way in and unboxed on the way out. The five fees total 10,400 rupees with the honest mean 2,080 — the census rides the boxes unchanged.',
             ],
@@ -968,8 +968,8 @@ export const blocks61c: Block[] = [
               'So, (a) no — a Map is not a Collection: it lives in the separate family, receiving pairs through put and answering lookups through get, never add or an iterator of its own.',
               'Now, (b) the for-each opens on a VIEW: the keySet view hands the five member names to the loop as a Set, or the entrySet view hands the pairs — the map itself is never the thing walked.',
               'Check, (c) get on an absent key answers null — the return-value honesty problem the club priced in ch. 3 and that lesson 6.3’s Optional box will carry properly; every caller must remember the check.',
-              'Hence, (d) the legacy refusal: Vector gives way to ArrayList — every Vector method is synchronized, a tax a single-threaded program pays for nothing; Stack gives way to the ArrayDeque door — Stack extends Vector, so insert-anywhere operations leak into a push-and-pop discipline; Hashtable gives way to HashMap — the same tax on the map side. All three are kept for compatibility since the framework arrived, and never chosen new.',
-              'Check, (e) the three views: keySet hands back the keys as a Set — unique, because keys are; values hands back the values as a plain Collection, where duplicates are welcome — two 1,800s and two 2,400s live here honestly; entrySet hands back the pairs themselves, each answering getKey and getValue.',
+              'Hence, (d) the legacy refusal. Vector gives way to ArrayList — every Vector method is synchronized, a tax a single-threaded program pays for nothing. Stack gives way to the ArrayDeque door — Stack extends Vector, so insert-anywhere operations leak into a push-and-pop discipline. Hashtable gives way to HashMap — the same tax on the map side. All three are kept for compatibility since the framework arrived, and never chosen new.',
+              'Check, (e) the three views. keySet hands back the keys as a Set — unique, because keys are. values hands back the values as a plain Collection, where duplicates are welcome — two 1,800s and two 2,400s live here honestly. entrySet hands back the pairs themselves, each answering getKey and getValue.',
             ],
             answer: '(a) A Map is not a Collection. (b) Through a view — keySet or entrySet. (c) null — the problem 6.3’s Optional carries. (d) Vector → ArrayList, Stack → the ArrayDeque door, Hashtable → HashMap — synchronized taxes and the wrong bloodline, kept but never chosen. (e) keySet a Set of keys, values a Collection with duplicates welcome, entrySet the pairs.',
           },
@@ -1072,7 +1072,7 @@ export const lesson61: Lesson = {
     'the discipline close: the O-TABLE census (ArrayList get O(1) / middle-insert O(n); LinkedList ends O(1) / get O(n); HashSet contains O(1); TreeSet/TreeMap O(log n)); THE FAIL-FAST TRAP — a for-each remove throws ConcurrentModificationException, the Iterator’s own remove() the legal door; Iterable + for-each (the ch.2 loop was the iterator in disguise); the legacy doors (Vector, Stack, Hashtable — kept, never chosen new)',
   ],
   objectives: [
-    'place each club job on the right family (which Collection, when a Map)',
+    'place each club job on the right family (which Collection, and when a Map)',
     'price ArrayList against LinkedList for a given access pattern',
     'recite the three sets’ orders and the three maps’ orders',
     'walk the sorted trail census cold (firstKey, lastKey, the 4,386-meter total)',

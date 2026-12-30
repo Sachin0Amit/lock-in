@@ -2,23 +2,23 @@ import type { Block, Lesson } from '../../src/data/library/types'
 export const blocks62a: Block[] = [
   {
     kind: 'heading',
-    text: 'The walk gets handed over',
+    text: 'The walk gets handed to the library',
   },
   {
     kind: 'para',
-    text: 'Every census the Sahyadri Trek Club has run since chapter 2 has shared one skeleton. The fee collector of ch. 2 walked the roster with a loop, holding the accumulator in one hand and the test in the other; the object walks of ch. 3 repeated the shape, the file reads of 5.2 repeated it again, and 6.1 priced the very container the loop walks. In all of those programs the same three jobs belonged to US: we advanced from element to element, we decided which elements mattered, and we folded the answer by hand. The style has a name — external iteration, the program outside the container driving the walk — and it is honest, explicit and repetitive: honest because nothing runs that we did not type, explicit because the walk sits right there on the page, and repetitive because every new tool re-walks the same skeleton the last one did. This lesson hands the walk over to the library, and the whole streams API is that one move made systematic.',
+    text: 'Every census the Sahyadri Trek Club has run since chapter 2 has had the same skeleton. Do you remember the fee collector of ch. 2? It walked the roster with a loop. One hand held the **accumulator** — the running total. The other hand held the test. The object walks of ch. 3 repeated that shape. The file reads of 5.2 repeated it again. And 6.1 priced the very container the loop walks. In every one of those programs, three jobs belonged to US. We stepped from element to element. We picked which elements mattered. We folded the answer by hand. All three jobs, every single time, were ours. That style has a name: **external iteration** — the program outside the container drives the walk. It is honest, because nothing runs that we did not type. It is explicit, because the walk sits right there on the page. And it is repetitive, because every new tool re-walks the same skeleton as the last one. This lesson hands the walk over to the library. The whole streams API is that one move, made systematic.',
   },
   {
     kind: 'para',
-    text: 'The move needs three terms, all defined here and used all lesson. A stream is a sequence of elements carried from a source through a series of operations to a result — not a container, and not a copy of one: it holds nothing, and it hands elements over only as a pipeline pulls them. A stream pipeline is the assembled line: one source, zero or more intermediate operations, and exactly one terminal operation. The style is called declarative, because the program declares WHAT the census needs — filter on tier-G, map to the fee, sum — while the library supplies the HOW of the walk. In the loop era we wrote the walking; in the pipeline era, called internal iteration, the container’s own machinery drives from element to element, and our code shrinks to the decisions that actually differ between one census and the next.',
+    text: 'The move needs three words, and we will use them all lesson long. First: a **stream** is a line of elements carried from a source, through some operations, to a result. It is not a container. It is not a copy of one either. It holds nothing. It hands elements over only when a pipeline pulls them. Second: a **stream pipeline** is the assembled line. It has one source. It has zero or more intermediate operations. And it has exactly one terminal operation. Third: the style is called **declarative**, because the program declares WHAT the census needs — filter on tier-G, map to the fee, sum — while the library supplies the HOW of the walk. In the loop era, we wrote the walking ourselves. In the pipeline era, the walk is called **internal iteration**: the container’s own machinery drives from element to element, and our code shrinks to the small decisions — the ones that truly differ from one census to the next.',
   },
   {
     kind: 'para',
-    text: 'The census of a pipeline has exactly three stations, and every example in this lesson is an instance of it. The source is where the elements come from: the stream method on a collection — the roster of five, living in the ArrayList that 6.1 pinned — the array door that streams an array’s entries, or the Files.lines door of 5.2, which makes roster.txt itself a stream of lines. The intermediate operations transform the stream stage by stage: filter keeps the elements that pass a boolean test, map turns each element into another value, sorted arranges them — and every one of them is lazy, a word the next section prices precisely. The terminal operation is the pipeline’s one switch: collect gathers the survivors into a container, forEach reports each one, count answers how many there are. One source, zero or more lazy middles, exactly one switch: the pipeline census, the most predictable shape in the modern API.',
+    text: 'The census of a pipeline has exactly three stations. Every example in this lesson is one instance or another of them. Station one: the **source**. That is where the elements come from. The stream method on a collection is one — the roster of five, living in the ArrayList that 6.1 pinned. The array door is another; it streams an array’s entries. And the Files.lines door of 5.2 is a third; it makes roster.txt itself a stream of lines. Station two: the **intermediate operations**. They transform the stream stage by stage. The **filter** keeps the elements that pass a boolean test. The **map** turns each element into another value. And **sorted** arranges them. Every one of them is **lazy** — it waits, and does no work yet. The next section prices that word precisely. Station three: the **terminal operation**. It is the pipeline’s one switch. **collect** gathers the survivors into a container. **forEach** reports each one. **count** answers how many there are. So: one source, zero or more lazy middles, exactly one switch. That is the pipeline census — the most predictable shape in the modern API.',
   },
   {
     kind: 'table',
-    caption: 'The pipeline census — the three stations every stream walk assembles, and the job each station owns.',
+    caption: 'The pipeline census. Every stream walk assembles these three stations, and each station owns one job.',
     head: ['The station', 'Who lives there', 'The job'],
     rows: [
       ['the source', 'the stream method on a collection · the array door · the Files.lines door of 5.2', 'hands the elements over one at a time — the roster of 5, in insertion order'],
@@ -31,42 +31,42 @@ export const blocks62a: Block[] = [
     items: [
       {
         term: 'Stream',
-        def: 'A sequence of elements carried from a source through operations to a result. A stream is not a container — it holds nothing; it hands elements over as the pipeline pulls them.',
+        def: 'A line of elements carried from a source, through operations, to a result. A stream is not a container. It holds nothing. It hands elements over as the pipeline pulls them.',
       },
       {
         term: 'Stream pipeline',
-        def: 'The assembled line: one source, zero or more intermediate operations, exactly one terminal operation. The guides census — source, filter, map, sum — is a pipeline of four stations.',
+        def: 'The assembled line: one source, zero or more intermediate operations, exactly one terminal operation. The guides census is one of these — source, filter, map, sum — a pipeline of four stations.',
       },
       {
         term: 'Source',
-        def: 'Where a stream’s elements come from: a collection’s stream method, the array door, or the Files.lines door on roster.txt — lazy in every case.',
+        def: 'Where a stream’s elements come from: a collection’s stream method, the array door, or the Files.lines door on roster.txt. Lazy in every case.',
       },
       {
         term: 'Intermediate operation',
-        def: 'A stage that transforms one stream into another — filter, map, sorted. Always lazy: it records the recipe and does no work until a terminal fires.',
+        def: 'A stage that turns one stream into another — filter, map, sorted. Always lazy: it records the recipe and does no work until a terminal fires.',
       },
       {
         term: 'Terminal operation',
-        def: 'The pipeline’s one switch — collect, forEach, count. It fires the walk, forces every lazy stage above it to run, and produces the pipeline’s result.',
+        def: 'The pipeline’s one switch — collect, forEach, count. It fires the walk. It forces every lazy stage above it to run. And it produces the pipeline’s result.',
       },
       {
         term: 'Laziness',
-        def: 'The pinned verdict that intermediate operations do nothing until the terminal runs. The pipeline is a recipe, not a computation.',
+        def: 'The pinned verdict: intermediate operations do nothing until the terminal runs. The pipeline is a recipe, not a computation.',
       },
       {
         term: 'Declarative style',
-        def: 'Saying WHAT a census needs — filter on tier-G, map to the fee, sum — while the library supplies the HOW of the walk. The loop’s opposite, station for station.',
+        def: 'Saying WHAT a census needs — filter on tier-G, map to the fee, sum — while the library supplies the HOW. The loop’s opposite, station for station.',
       },
     ],
   },
   {
     kind: 'figure',
-    caption: 'The pipeline board. The source — the roster of 5 in its ArrayList, walked by the stream method — feeds the two lazy intermediates stacked below it: the filter’s tier-G test and the map to the annual fee. Five members enter the filter and two survive, Asha and Esha; the terminal switch at the bottom runs everything — the count terminal hands back 2, and the fee sum hands back 4,800.',
+    caption: 'The pipeline board. The source sits at the top: the roster of 5 in its ArrayList, walked by the stream method. Below it stack the two lazy intermediates — the filter’s tier-G test, and the map to the annual fee. Five members enter the filter. Two survive: Asha and Esha. The terminal switch at the bottom runs everything. The count terminal hands back 2. The fee sum hands back 4,800.',
     svg: jav62BoardSvg(),
   },
   {
     kind: 'para',
-    text: 'Read the board top to bottom and every station of the census is on it. The five members enter the filter in the insertion order the ArrayList has kept since 6.1 — Asha, Bala, Chetan, Divya, Esha — and the tier-G test refuses three of them, leaving Asha and Esha, the club’s two guides, 2 of the 5. The map stage holds their two fees, 2,400 and 2,400, waiting inside the recipe; nothing has moved yet, because both middles are lazy. The terminal is the switch: one flip and the whole board runs — the count answers 2 and the fee sum answers 4,800, the two numbers the next section predicts cold.',
+    text: 'Read the board top to bottom. Every station of the census is on it. The five members enter the filter in the insertion order the ArrayList has kept since 6.1: Asha, Bala, Chetan, Divya, Esha. The tier-G test refuses three of them. That leaves Asha and Esha, the club’s two guides — 2 of the 5. The map stage holds their two fees, 2,400 and 2,400, waiting inside the recipe. Nothing has moved yet, because both middles are lazy. Can you guess what makes it move? Then comes the terminal, the switch. One flip, and the whole board runs. The count answers 2. The fee sum answers 4,800. Those are the two numbers the next section predicts cold.',
   },
   {
     kind: 'algorithm',
@@ -101,13 +101,13 @@ export const blocks62a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Set the two programs side by side and the trade is exact. The loop names the container, the index and two accumulators; the pipeline names the source, the test and the result. The loop’s HOW — advance, test, accumulate, repeat — is identical in every walking tool the club owns, and the pipeline moves it into the library, written once and written well. What stays in our source is the part that genuinely varies between censuses: which test, which mapping, which landing — and that is the declarative promise the whole API sells.',
+    text: 'Set the two programs side by side. The trade is exact. The loop names the container, the index and two accumulators. The pipeline names the source, the test and the result. The loop’s HOW — advance, test, accumulate, repeat — is the same in every walking tool the club owns. The pipeline moves that HOW into the library. There it is written once, and written well. What stays in our source? Only the part that truly changes from census to census: which test, which mapping, which landing. That is the declarative promise the whole API sells. Say it once, out loud: the WHAT is ours, and the HOW is theirs.',
   },
   {
     kind: 'callout',
     tone: 'insight',
-    title: 'The disguise handed one level deeper',
-    text: 'Chapter 2 taught the for-each loop; 6.1’s Iterable verdict cashed it as the iterator in disguise — hasNext and next under the hood. The stream is the same story one step further: the iterator itself disappears into the library, and with it the accumulator and the index. External iteration keeps the walk in our hands; internal iteration — the pipeline’s walk — keeps only the decisions in them. Three chapters, one direction of travel: less HOW in our source each time, and never less honesty about WHAT the program does.',
+    title: 'The disguise, one level deeper',
+    text: 'Chapter 2 taught the for-each loop. Lesson 6.1’s Iterable verdict cashed it as the iterator in disguise — hasNext and next under the hood. The stream is the same story, one step further: the iterator itself disappears into the library, and the accumulator and the index go with it. External iteration keeps the walk in our hands; internal iteration — the pipeline’s walk — keeps only the decisions in them. In five-year-old words: the old way is you pulling every member along the trail yourself. The new way is the library doing the walking. You only say who may come, and where the walk ends. Three chapters, one direction of travel: less HOW in our source each time, and never less honesty about WHAT the program does.',
   },
   {
     kind: 'heading',
@@ -115,11 +115,11 @@ export const blocks62a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Here is the property that separates pipelines from every container walk this book has run: the intermediate operations do NOTHING until the terminal runs. Build the whole recipe — the stream of the roster, filtered on the tier-G door, mapped to the fee — and store it in a variable, and the program has done no work at all: no member tested, no fee read, no element moved. The pipeline is a recipe, not a computation, and that laziness verdict is the most examined sentence in the streams API. A pipeline that never receives a terminal is a silent no-op: it compiles, it runs, it does nothing, and the only evidence of the bug is the missing output.',
+    text: 'Here is the property that separates pipelines from every container walk this book has run: the intermediate operations do NOTHING until the terminal runs. Nothing at all. Build the whole recipe — the stream of the roster, filtered on the tier-G door, mapped to the fee — and store it in a variable. Has the program done any work yet? No. No member was tested. No fee was read. No element moved. The pipeline is a recipe, not a computation. That laziness verdict is the most examined sentence in the streams API. And a pipeline that never receives a terminal is a silent no-op. It compiles. It runs. It does nothing. The only evidence of the bug is the missing output.',
   },
   {
     kind: 'para',
-    text: 'The library behaves this way because laziness is what lets a pipeline skip the work it does not need. A terminal that needs only the first match can stop the walk at the first survivor — the findFirst door, whose box lesson 6.3 prices in full — and on a lazy pipeline the unneeded elements are never tested at all. An eager pipeline would walk the entire roster first and throw most of the walk away. The same verdict governs files: a lazy line stream can answer a question about a huge log’s first lines without ever reading the rest, which is exactly why the Files.lines door of 5.2 streams instead of slurping.',
+    text: 'Why does the library behave this way? Because laziness lets a pipeline skip the work it does not need. Some terminals need only the first match. The **findFirst** door can stop the walk at the first survivor — lesson 6.3 prices its box in full. On a lazy pipeline, the unneeded elements are never tested at all. An eager pipeline would walk the entire roster first, and then throw most of the walk away. The same verdict governs files. A lazy line stream can answer a question about a huge log’s first lines without ever reading the rest. That is exactly why the Files.lines door of 5.2 streams instead of slurping.',
   },
   {
     kind: 'algorithm',
@@ -137,7 +137,7 @@ export const blocks62a: Block[] = [
   },
   {
     kind: 'table',
-    caption: 'The laziness probe’s ledger — what has run after each statement, predicted cold before the program starts.',
+    caption: 'The laziness probe’s ledger. What has run after each statement — predicted cold, before the program even starts.',
     head: ['The statement', 'What has run when it completes'],
     rows: [
       ['the pipeline built and stored, no terminal', 'nothing — no test, no walk; a recipe on the shelf'],
@@ -148,13 +148,13 @@ export const blocks62a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Two housekeeping laws complete the verdict, and both return later in the chapter. First, a stream is single-use: the terminal that fires consumes it, and a second terminal on the same stream is refused at run time — the recipe is spent, not rewound, which is why the fee census in the next section rebuilds its pipeline from the source rather than reusing the first. Second, a stream that owns a resource must be closed: the Files.lines door opens a file, so it rides the 5.2 discipline — try-with-resources, the close guaranteed on every exit path. Laziness, single use, close management: three laws that cost nothing to keep and that the exams ask cold.',
+    text: 'Two housekeeping laws complete the verdict. Both return later in the chapter. First: a stream is single-use. The terminal that fires consumes it. A second terminal on the same stream is refused at run time. The recipe is spent, not rewound. A cooked recipe cannot be cooked again. That is why the fee census in the next section rebuilds its pipeline from the source, rather than reusing the first one. Second: a stream that owns a resource must be closed. The Files.lines door opens a file, so it rides the 5.2 discipline — try-with-resources, with the close guaranteed on every exit path. Laziness, single use, close management. Three little laws. They cost nothing to keep, and the exams ask them cold.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The silent no-op — a recipe never cooked',
-    text: 'The laziness verdict has one trap that has caught every stream learner: the pipeline without a terminal. It compiles cleanly — the source call returns, the filter call returns, the program exits normally — and the census simply never happens. No exception names the missing switch; the output window is just quiet. The house rule: every pipeline ends in exactly one terminal, written on the same breath as the recipe; a pipeline stored without a terminal is a bug waiting for its review, not a program waiting for its data.',
+    text: 'The laziness verdict has one trap. It has caught every stream learner. The trap is the pipeline without a terminal. It compiles cleanly. The source call returns. The filter call returns. The program exits normally. And the census simply never happens. No exception names the missing switch. The output window is just quiet. So here is the house rule: every pipeline ends in exactly one terminal, written on the same breath as the recipe. A pipeline stored without a terminal is a bug waiting for its review — not a program waiting for its data.',
   },
 ]
 
@@ -234,11 +234,11 @@ export const blocks62b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Price the recipe on the club’s own ground, where every number is already pinned. Of the five members — Asha, Bala, Chetan, Divya and Esha, in the insertion order the ArrayList keeps — exactly two carry the tier letter G: Asha of Pune and Esha of Delhi, the club’s guides. Their annual fees are 2,400 and 2,400, so the guides census is a story of two folds: the tier-G door keeps 2 of the 5, and the fee terminal folds the survivors’ fees into 4,800. A pipeline reads that story left to right — the stream of the roster, filtered on the tier-G door, mapped to the annual fee, summed at the terminal. Every word of it is pinned ground; the pipeline merely re-prices a census the club has carried since ch. 3.',
+    text: 'Price the recipe on the club’s own ground. Every number there is already pinned. That is what makes this the safest practice ground in the whole book. The five members are Asha, Bala, Chetan, Divya and Esha, in the insertion order the ArrayList keeps. Exactly two of them carry the tier letter G: Asha of Pune and Esha of Delhi, the club’s guides. Their annual fees are 2,400 and 2,400. So the guides census is a story of two folds. The tier-G door keeps 2 of the 5. The fee terminal folds the survivors’ fees into 4,800. A pipeline reads that story left to right. The stream of the roster. Filtered on the tier-G door. Mapped to the annual fee. Summed at the terminal. Every word of it is pinned ground. The pipeline merely re-prices a census the club has carried since ch. 3.',
   },
   {
     kind: 'para',
-    text: 'The filter’s door deserves one look inside, because it is the 4.2 cash arriving in full. Lesson 4.2 pinned the functional interface — a contract with exactly one abstract method — and the club’s own canLead door: one boolean promise, no state, one body owed. Filter consumes precisely that shape. Its parameter is the standard library’s one-abstract-method test contract, and the lambda handed in — a parameter, the arrow token, a boolean body — is the body of that single promise, applied once per element on the walk. Nothing new was invented for streams: the 4.2 census was the whole toll, and every stage of this lesson — filter’s test, map’s transform, sorted’s ordering — is a functional interface in exactly the sense 4.2 defined.',
+    text: 'Let us look once inside the filter’s door. It is the 4.2 cash arriving in full. Lesson 4.2 pinned the **functional interface** — a contract with exactly one abstract method. It also pinned the club’s own canLead door: one boolean promise, no state, one body owed. Filter consumes precisely that shape. Its parameter is the standard library’s one-abstract-method test contract. And the lambda handed in — a parameter, the arrow token, a boolean body — is the body of that single promise, applied once per element on the walk. Nothing new was invented for streams. The 4.2 census was the whole toll. Every stage of this lesson — filter’s test, map’s transform, sorted’s ordering — is a functional interface, in exactly the sense 4.2 defined.',
   },
   {
     kind: 'algorithm',
@@ -257,47 +257,47 @@ export const blocks62b: Block[] = [
   },
   {
     kind: 'example',
-    title: 'Illustration 1. Price the guides filter and predict the terminals cold',
+    title: 'Illustration 1. Price the guides filter, then predict the terminals cold',
     steps: [
-      'Take the roster as pinned: five members in insertion order — Asha of Pune, tier G, fee 2,400; Bala of Nashik, tier T, fee 1,800; Chetan of Pune, tier M, fee 2,000; Divya of Delhi, tier T, fee 1,800; Esha of Delhi, tier G, fee 2,400 — the source the stream method walks.',
-      'So, run the tier test per member, in order: Asha passes, Bala is refused, Chetan is refused, Divya is refused, Esha passes — 2 of the 5 survive, and the count terminal will hand back 2 whatever else the pipeline declares.',
-      'Now, map each survivor to its annual fee: Asha to 2,400 and Esha to 2,400 — the recipe holds the two fees lazily, and the sum terminal folds them into $2{,}400 + 2{,}400 = 4{,}800$.',
-      'Check the whole-roster terminals beside them: a count on the unfiltered stream hands back 5, the fee sum folds all five fees into 10,400, and the honest mean is 10,400 spread over 5 — the $2{,}080$ the club has carried since ch. 3.',
-      'Hence the predictions, made before any program ran: guides 2, guide fees 4,800, roster count 5, fee total 10,400, honest mean 2,080 — the pipeline lands the census cold because the pins were cold first.',
+      'Take the roster as pinned: five members in insertion order. Asha of Pune, tier G, fee 2,400. Bala of Nashik, tier T, fee 1,800. Chetan of Pune, tier M, fee 2,000. Divya of Delhi, tier T, fee 1,800. Esha of Delhi, tier G, fee 2,400. That line of five is the source the stream method walks.',
+      'So, run the tier test per member, in order. Asha passes. Bala is refused. Chetan is refused. Divya is refused. Esha passes. That is 2 of the 5 surviving. The count terminal will hand back 2, whatever else the pipeline declares.',
+      'Now, map each survivor to its annual fee. Asha maps to 2,400. Esha maps to 2,400. The recipe holds the two fees lazily. And the sum terminal folds them into $2{,}400 + 2{,}400 = 4{,}800$.',
+      'Check the whole-roster terminals beside them. A count on the unfiltered stream hands back 5. The fee sum folds all five fees into 10,400. And the honest mean is 10,400 spread over 5 — the $2{,}080$ the club has carried since ch. 3.',
+      'Hence the predictions, made before any program ran: guides 2, guide fees 4,800, roster count 5, fee total 10,400, honest mean 2,080. The pipeline lands the census cold, because the pins were cold first.',
     ],
     answer: 'The guides filter keeps 2 of 5 — Asha and Esha — with fees $2{,}400 + 2{,}400 = 4{,}800$; the whole roster answers count 5, fee total 10,400, honest mean 2,080.',
   },
   {
     kind: 'derivation',
     title: 'The guides fee census — two survivors, two fees, one terminal',
-    statement: 'The guides pipeline must land on the fee sum the club already knows; price it station by station.',
+    statement: 'The guides pipeline must land on the fee sum the club already knows. Price it station by station.',
     steps: [
       {
         label: 'The source census',
         formula: '5',
-        explanation: 'The stream method walks the ArrayList of five members in insertion order: Asha, Bala, Chetan, Divya, Esha — the 6.1 container, unchanged.',
+        explanation: 'The stream method walks the ArrayList of five members in insertion order: Asha, Bala, Chetan, Divya, Esha. That is the 6.1 container, unchanged.',
       },
       {
         label: 'The filter census',
         formula: '2',
-        explanation: 'The tier-G door refuses Bala, Chetan and Divya; the survivors are Asha and Esha — the two guides the world has pinned since ch. 3.',
+        explanation: 'The tier-G door refuses Bala, Chetan and Divya. The survivors are Asha and Esha — the two guides the world has pinned since ch. 3.',
       },
       {
         label: 'The fee map',
         formula: '2400 + 2400',
-        explanation: 'Each survivor maps to its annual fee — 2,400 for Asha and 2,400 for Esha — riding the primitive int stream with no boxes on the way.',
+        explanation: 'Each survivor maps to its annual fee: 2,400 for Asha, and 2,400 for Esha. The fees ride the primitive int stream, with no boxes on the way.',
       },
       {
         label: 'The terminal fold',
         formula: '4800',
-        explanation: 'The sum terminal folds the two fees once the switch fires: two equal guide fees, and the honest total.',
+        explanation: 'The sum terminal folds the two fees once the switch fires. Two equal guide fees — and the honest total.',
       },
     ],
     result: 'The guides fee census lands on $4{,}800$ — 2 of 5 members, fees $2{,}400$ and $2{,}400$, folded by one terminal.',
   },
   {
     kind: 'para',
-    text: 'The whole-roster terminals are where the chapter’s older debts get paid back in one currency. The count terminal on the unfiltered stream hands back 5, the census 5.2 landed by reading roster.txt line by line. The fee sum — the stream of the roster, mapped to the fee, summed — folds 2,400, 1,800, 2,000, 1,800 and 2,400 into 10,400, the fee census 5.2 pinned on the file. The average terminal divides the sum by the count and hands back the honest mean, 2,080, the number the club has carried since ch. 3. Three terminals, three one-line pipelines from one source: the 5.2 file census is not merely remembered, it is reborn — this time with no loop and no token carving anywhere in sight.',
+    text: 'The whole-roster terminals are where the chapter’s older debts get paid back in one currency. The count terminal on the unfiltered stream hands back 5. That is the census 5.2 landed by reading roster.txt line by line. The fee sum — the stream of the roster, mapped to the fee, summed — folds 2,400, 1,800, 2,000, 1,800 and 2,400 into 10,400. That is the fee census 5.2 pinned on the file. The average terminal divides the sum by the count. It hands back the honest mean, 2,080 — the number the club has carried since ch. 3. Three terminals. Three one-line pipelines. One source. Each terminal is one line of code — the pipeline era in miniature. The 5.2 file census is not merely remembered; it is reborn. This time there is no loop, and no token carving, anywhere in sight.',
   },
   {
     kind: 'algorithm',
@@ -320,11 +320,11 @@ export const blocks62b: Block[] = [
   {
     kind: 'equation',
     latex: '10400 = 5 \\times 2080',
-    note: 'The honest mean in one line: the five fees total 10,400, and the total is exactly five honest means — the arithmetic unchanged since ch. 3; only the walker changed.',
+    note: 'The honest mean in one line. The five fees total 10,400. The total is exactly five honest means. The arithmetic is unchanged since ch. 3 — only the walker changed.',
   },
   {
     kind: 'table',
-    caption: 'The terminal census, predicted cold from the pins — every pipeline walk in this lesson lands on one of these numbers.',
+    caption: 'The terminal census, predicted cold from the pins. Every pipeline walk in this lesson lands on one of these numbers.',
     head: ['The pipeline', 'The terminal hands back'],
     rows: [
       ['the roster, filtered on tier-G, counted', '2 — Asha and Esha, the tier-G survivors'],
@@ -338,7 +338,7 @@ export const blocks62b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The mapToInt door needs its name before the ratings board rides it. A stream of objects transforms through one-argument contracts, but a census of numbers wants the primitive world of ch. 2 — int values, not Integer boxes — and mapToInt is the door between the two worlds of 4.3: it lands the pipeline in a stream of int values, where sum and average are terminals again. The ratings board of 5.1 is pinned as the walk: five guide ratings, the entries 4, 5, 4, 5 and 3. Streamed and folded, the sum terminal hands back 21 and the average terminal hands back 4.2 — the 5.1 census reborn, the mean honest to the tenth. And the average terminal answers in a box that may be empty — a first meeting with the Optional world that lesson 6.3 prices in full.',
+    text: 'The **mapToInt** door needs its name before the ratings board rides it. A stream of objects transforms through one-argument contracts. But a census of numbers wants the primitive world of ch. 2 — int values, not Integer boxes. mapToInt is the door between the two worlds of 4.3. It lands the pipeline in a stream of int values, where sum and average are terminals again. The ratings board of 5.1 is pinned as the walk: five guide ratings, the entries 4, 5, 4, 5 and 3. Stream it and fold it. Try to predict both numbers before you read on. The sum terminal hands back 21. The average terminal hands back 4.2. That is the 5.1 census reborn — the mean honest to the tenth. And the average terminal answers in a box that may be empty: a first meeting with the **Optional** world, which lesson 6.3 prices in full.',
   },
   {
     kind: 'algorithm',
@@ -362,7 +362,7 @@ export const blocks62b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Every pipeline ends somewhere, and the widest ending is collect. A collector is a reduction strategy — an opaque object that knows how to combine the stream’s elements into one result — and reduction is the general name for that combining: many elements, one object. The census this lesson pins has four collectors, each answering a different landing question. toList gathers the survivors into an immutable List; joining welds the elements into one String, with a delimiter of our choosing between them; groupingBy sorts the elements into a Map of lists, keyed by a classifier function; counting answers how many there were, and hands back a Long. Four landings, four shapes — and the collector, not the loop, owns the mechanics of every one.',
+    text: 'Every pipeline ends somewhere. The widest ending is collect. A **collector** is a reduction strategy — an opaque object that knows how to combine the stream’s elements into one result. And **reduction** is the general name for that combining: many elements in, one object out. The census this lesson pins has four collectors. Each one answers a different landing question. Think of four landing pads, each painted a different shape. **toList** gathers the survivors into an immutable List. **joining** welds the elements into one String, with a **delimiter** of our choosing between them — the little mark that sits between the pieces. **groupingBy** sorts the elements into a Map of lists, keyed by a classifier function. **counting** answers how many there were, and hands back a Long. Four landings, four shapes. And the collector — not the loop — owns the mechanics of every one.',
   },
   {
     kind: 'algorithm',
@@ -387,7 +387,7 @@ export const blocks62b: Block[] = [
   },
   {
     kind: 'table',
-    caption: 'The collect census — four collectors, four landings, each verified on the roster of five.',
+    caption: 'The collect census. Four collectors, four landings — each one verified on the roster of five.',
     head: ['The collector', 'Hands back', 'On the roster of 5'],
     rows: [
       ['toList', 'an immutable List of the survivors', 'the names Asha and Esha, once filtered on tier-G'],
@@ -401,15 +401,15 @@ export const blocks62b: Block[] = [
     items: [
       {
         term: 'Collector',
-        def: 'A reduction strategy handed to the collect terminal: an opaque object that knows how to combine a stream’s elements into one result. toList, joining, groupingBy and counting are the four this lesson pins.',
+        def: 'A reduction strategy handed to the collect terminal — an opaque object that knows how to combine a stream’s elements into one result. The four this lesson pins are toList, joining, groupingBy and counting.',
       },
       {
         term: 'Reduction',
-        def: 'Combining many elements into one object — a sum, a String, a Map. The collect terminal runs a reduction described by a collector; the primitive doors carry sum and average as built-in reductions.',
+        def: 'Combining many elements into one object — a sum, a String, a Map. The collect terminal runs a reduction described by a collector. The primitive doors carry sum and average as built-in reductions.',
       },
       {
         term: 'Classifier',
-        def: 'The function a grouping collector applies to each element to find its bucket key — the home city on the roster walk: one key asked per member, three keys landed.',
+        def: 'The function a grouping collector applies to each element to find its bucket key. On the roster walk it is the home city: one key asked per member, three keys landed.',
       },
       {
         term: 'Primitive stream door',
@@ -421,20 +421,20 @@ export const blocks62b: Block[] = [
     kind: 'callout',
     tone: 'historical',
     title: 'The 2014 release — lambdas and streams in one breath',
-    text: 'Java 8, the 2014 release that introduced lambda expressions, introduced the streams API in the same breath — the two are one design. Lambdas supply the per-element decisions; pipelines supply the machinery that applies them; and the collections of 6.1 gained the stream method so every container already on the shelf could feed the new pipelines. Nothing about the pairing is accidental: the 4.2 functional census was the toll the streams API charges, collected in advance three lessons ago.',
+    text: 'Java 8 is the 2014 release. It introduced lambda expressions — and it introduced the streams API in the same breath. The two are one design. Lambdas supply the per-element decisions. Pipelines supply the machinery that applies them. And the collections of 6.1 gained the stream method, so every container already on the shelf could feed the new pipelines. Nothing about the pairing is accidental. The 4.2 functional census was the toll the streams API charges — collected in advance, three lessons ago.',
   },
   {
     kind: 'figure',
-    caption: 'The grouping map. The five members of the roster fall through one groupingBy collector — the classifier hands each member its home-city key — and land in three buckets: Pune holds Asha and Chetan, Delhi holds Divya and Esha, and Nashik holds Bala. One collector builds a Map of lists — three keys, five members, 2 and 2 and 1.',
+    caption: 'The grouping map. The five members of the roster fall through one groupingBy collector. The classifier hands each member its home-city key. Then they land in three buckets. Pune holds Asha and Chetan. Delhi holds Divya and Esha. Nashik holds Bala. One collector builds a Map of lists — three keys, five members, 2 and 2 and 1.',
     svg: jav62GroupingSvg(),
   },
   {
     kind: 'para',
-    text: 'Walk the grouping census on the board, because every number in it is pinned. The classifier is one function per member — the home city — and the collector asks it of each of the five, in insertion order: Asha answers Pune, Bala answers Nashik, Chetan answers Pune, Divya answers Delhi, Esha answers Delhi. Three keys land, and each key’s list keeps the order its members arrived in: Pune holds Asha then Chetan, Delhi holds Divya then Esha, Nashik holds Bala alone. The map therefore reads Pune 2, Delhi 2, Nashik 1 — the grouping census, built by one collector and no loop. A List keeps insertion order forever, the 6.1 law, and it holds inside each bucket here exactly as it held in the ArrayList itself.',
+    text: 'Walk the grouping census on the board. Every number in it is pinned. The classifier is one function per member — the home city. The collector asks it of each of the five, in insertion order. Asha answers Pune. Bala answers Nashik. Chetan answers Pune. Divya answers Delhi. Esha answers Delhi. Three keys land. And each key’s list keeps the order its members arrived in: Pune holds Asha then Chetan, Delhi holds Divya then Esha, Nashik holds Bala alone. So the map reads Pune 2, Delhi 2, Nashik 1. That is the grouping census, built by one collector and no loop. No loop anywhere in sight. A List keeps insertion order forever — the 6.1 law — and it holds inside each bucket here exactly as it held in the ArrayList itself.',
   },
   {
     kind: 'para',
-    text: 'The 5.2 doorstep now gets cashed in pipeline form. The Files.lines door on roster.txt is a stream source: it hands over the file’s five lines one at a time, lazily — no line is read until a terminal pulls it — and it is close-managed, which is why it lives in a try-with-resources header where the close is guaranteed on every exit path. The file census of 5.2 — five lines, the fee sum 10,400, the honest mean 2,080 — can therefore be re-run as a pipeline with no Scanner, no token loop and no accumulator. The read is honest in the pipeline world for the same reason it was honest in the loop world: the numbers are pinned before the program runs, and a walk that lands anywhere else is a bug. What changes is only the HOW — and the HOW now belongs to the library.',
+    text: 'The 5.2 doorstep now gets cashed in pipeline form. The Files.lines door on roster.txt is a stream source. It hands over the file’s five lines one at a time, lazily — no line is read until a terminal pulls it. And it is close-managed. That is why it lives in a try-with-resources header, where the close is guaranteed on every exit path. So the file census of 5.2 — five lines, the fee sum 10,400, the honest mean 2,080 — can be re-run as a pipeline. No Scanner. No token loop. No accumulator. The read is honest in the pipeline world for the same reason it was honest in the loop world. The numbers are pinned before the program runs. A walk that lands anywhere else is a bug. Only the HOW changes. And the HOW now belongs to the library.',
   },
   {
     kind: 'algorithm',
@@ -452,17 +452,17 @@ export const blocks62b: Block[] = [
     kind: 'example',
     title: 'Illustration 2. Route the roster file through a pipeline with a grouping terminal',
     steps: [
-      'Take the file as pinned: roster.txt carries five lines, one per member — name, age, home city, tier letter and annual fee, single spaces — so the first line is Asha 34 Pune G 2400 and the fifth is Esha 31 Delhi G 2400, the home city as every line’s third field.',
-      'So, the header opens the door and nothing is read yet: the Files.lines door is a lazy source, and the laziness verdict holds all the way to the disk — the recipe waits, and the file waits with it.',
-      'Now, the terminal fires: the collect pulls the pipeline, the source reads the five lines one at a time, each line is split on its spaces and mapped to its third field — Pune, Nashik, Pune, Delhi, Delhi — and the classifier hands each to its bucket.',
-      'Check the map against the grouping census: Pune holds the Asha line and the Chetan line, Delhi holds the Divya line and the Esha line, Nashik holds the Bala line — three keys, 2 and 2 and 1, five members all told.',
-      'Hence the run closes honestly: the map lands with the pinned counts, the header closes the door on the way out, and the file was read once, on demand, never held whole — the 5.2 census reborn as a three-station pipeline.',
+      'Take the file as pinned. roster.txt carries five lines, one per member. Each line holds name, age, home city, tier letter and annual fee, in single spaces. So the first line is Asha 34 Pune G 2400. The fifth is Esha 31 Delhi G 2400. And the home city is every line’s third field.',
+      'So, the header opens the door — and nothing is read yet. The Files.lines door is a lazy source. The laziness verdict holds all the way to the disk. The recipe waits. The file waits with it.',
+      'Now, the terminal fires. The collect pulls the pipeline. The source reads the five lines one at a time. Each line is split on its spaces and mapped to its third field: Pune, Nashik, Pune, Delhi, Delhi. And the classifier hands each to its bucket.',
+      'Check the map against the grouping census. Pune holds the Asha line and the Chetan line. Delhi holds the Divya line and the Esha line. Nashik holds the Bala line. Three keys — 2 and 2 and 1 — and five members all told.',
+      'Hence the run closes honestly. The map lands with the pinned counts. The header closes the door on the way out. And the file was read once, on demand, never held whole — the 5.2 census reborn as a three-station pipeline.',
     ],
     answer: 'The map lands Pune 2, Delhi 2, Nashik 1 — the header closes the stream door, and laziness means the file is read only when the terminal pulls.',
   },
   {
     kind: 'para',
-    text: 'The middle third has now priced the whole pipeline census on pinned ground: the guides filter and its 4,800, the whole-roster terminals and their 5, 10,400 and 2,080, the ratings pipeline and its 21 and 4.2, the four collectors and the grouping census, and the roster file walked as a source. What has not yet been priced is judgment. When is a pipeline the wrong tool? What do the lambdas owe the pipeline? What does the sorted stage cost against the collections of 6.1, and what is the parallel door that must be named before it is opened? The craft close owns all four — the Effective Java verdicts that keep the new tool honest.',
+    text: 'The middle third has now priced the whole pipeline census on pinned ground. The guides filter and its 4,800. The whole-roster terminals and their 5, 10,400 and 2,080. The ratings pipeline and its 21 and 4.2. The four collectors and the grouping census. And the roster file, walked as a source. What has not been priced yet is judgment. When is a pipeline the wrong tool? What do the lambdas owe the pipeline? What does the sorted stage cost, next to the collections of 6.1? And what is the parallel door that must be named before it is opened? The craft close owns all four — the Effective Java verdicts that keep the new tool honest.',
   },
 ]
 
@@ -614,15 +614,15 @@ function jav62FeeLadderSvg(): string {
 export const blocks62c: Block[] = [
   {
     kind: 'heading',
-    text: 'The craft close — what pipelines owe and what they must not',
+    text: 'The craft close — what pipelines owe, and what they must not do',
   },
   {
     kind: 'para',
-    text: 'The first verdict comes from Effective Java item 45: use streams judiciously. Streams are so pleasant that every loop starts to look convertible, and the item’s warning is that the urge should be resisted — a pipeline is one more tool, not a replacement religion. The loop stays honest for the simple walks: print each member, copy a list, touch each object as it passes — because a code block can do what a function object cannot, namely read and modify the locals in scope, return early, break or continue the walk, and throw a checked exception. A lambda can do none of those things; it can only read the final or effectively final variables around it and hand back a value. The pipeline earns its keep where elements flow uniformly through the five jobs this lesson has walked — transform, filter, combine, accumulate or group, search — and the loop earns its keep everywhere else.',
+    text: 'The first verdict comes from Effective Java item 45: use streams judiciously. Here is the trap. Streams feel so pleasant that every loop starts to look convertible. Should you convert them all? The item says: resist that urge. A pipeline is one more tool, not a replacement religion. The loop stays honest for the simple walks. Print each member. Copy a list. Touch each object as it passes. Why does the loop win there? Because a code block can do what a function object cannot. It can read and modify the locals in scope. It can return early. It can break or continue the walk. It can throw a checked exception. A lambda can do none of those things. It can only read the final or effectively final variables around it, and hand back a value. So let each tool earn its keep. The pipeline wins where elements flow uniformly through the five jobs this lesson has walked: transform, filter, combine, accumulate or group, search. The loop wins everywhere else. Both answers are honest — and knowing which is which is the craft.',
   },
   {
     kind: 'para',
-    text: 'The second verdict is item 46: prefer side-effect-free functions in pipelines. A pure function’s result depends only on its input — it reads no mutable state and updates none — and the pipeline paradigm asks every function object, intermediate or terminal, to be pure in that sense. The standing failure is the masquerade: a forEach terminal whose lambda mutates a map on the side, counting members per city by hand inside what should be a report. It runs, it even lands on the right numbers, and it is iterative code in a stream costume — all of the ceremony, none of the paradigm. The honest shape hands the counting to a collector and keeps the forEach for what it is for: reporting the finished result, never performing it.',
+    text: 'The second verdict is item 46: prefer **side-effect-free** functions in pipelines — functions that touch nothing on the side. A **pure function**’s result depends only on its input. It reads no mutable state. It updates none. The pipeline paradigm asks every function object, intermediate or terminal, to be pure in that sense. The standing failure is the masquerade. Picture it: a forEach terminal whose lambda mutates a map on the side, counting members per city by hand inside what should be a report. It runs. It even lands on the right numbers. And it is iterative code in a stream costume — all of the ceremony, none of the paradigm. The honest shape hands the counting to a collector. And it keeps the forEach for what it is for: reporting the finished result, never performing it. Can you see why the numbers alone do not settle it? Right numbers, wrong paradigm — the costume is the bug.',
   },
   {
     kind: 'algorithm',
@@ -643,7 +643,7 @@ export const blocks62c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The formal statement of the 4.2 cash is short enough to pin: pipelines consume functional interfaces, one abstract method each, and nothing else. Filter’s door takes the one-argument boolean contract; map’s door takes the one-argument value contract; sorted takes the ordering contract that comparisons keep. A lambda is one of those promises written inline — the parameter, the arrow token, the body — and a method reference is the same promise kept by naming an existing method instead, which reads even cleaner when the method already exists. The 6.1 fail-fast discipline rides here too: a pipeline refuses to walk a source that changes under it, so the mutation stays outside the recipe — in a collector the library owns, or in a container nobody is walking.',
+    text: 'The formal statement of the 4.2 cash is short enough to pin. Pipelines consume functional interfaces — one abstract method each — and nothing else. Filter’s door takes the one-argument boolean contract. Map’s door takes the one-argument value contract. Sorted takes the ordering contract that comparisons keep. A lambda is one of those promises written inline: the parameter, the arrow token, the body. And a **method reference** is the same promise kept by naming an existing method instead — which reads even cleaner when the method already exists. The 6.1 fail-fast discipline rides here too. A pipeline refuses to walk a source that changes under it. So the mutation stays outside the recipe — in a collector the library owns, or in a container nobody is walking.',
   },
   {
     kind: 'algorithm',
@@ -660,20 +660,20 @@ export const blocks62c: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'The two eras. Era one, the external loop: the programmer holds the accumulator, the index and the test, walking the container by hand — the HOW lives in the loop’s braces. Era two, the internal iteration: the library walks while the recipe declares the source, the filter, the map and the one terminal — the WHAT in our source, the HOW in the library. Both eras land the same census on the roster.',
+    caption: 'The two eras. Era one is the external loop. The programmer holds the accumulator, the index and the test, and walks the container by hand. The HOW lives in the loop’s braces. Era two is the internal iteration. The library walks, while the recipe declares the source, the filter, the map and the one terminal. The WHAT sits in our source. The HOW sits in the library. And both eras land the same census on the roster.',
     svg: jav62ErasSvg(),
   },
   {
     kind: 'para',
-    text: 'The two eras are rivals only at the extremes; the craft lives in the middle. The club’s fee report walks five members once, and the loop version is honest, readable and done; the same report across fifty seasons of members, with filters, mappings and landings, is where the pipeline pays its way. The numbers never choose sides — the guides census lands on 2 and 4,800 in either era, and the whole roster on 5, 10,400 and 2,080. The choice is about who owns the HOW, and the honest answer is: the library, whenever the job is one of the five uniform ones; us, whenever it is not.',
+    text: 'The two eras are rivals only at the extremes. The craft lives in the middle. The club’s fee report walks five members once. The loop version of it is honest, readable and done. But the same report across fifty seasons of members, with filters, mappings and landings, is where the pipeline pays its way. The numbers never choose sides. The guides census lands on 2 and 4,800 in either era. The whole roster lands on 5, 10,400 and 2,080. The choice is about who owns the HOW. And the honest answer is: the library, whenever the job is one of the five uniform ones — and us, whenever it is not. That is the whole trick. Really.',
   },
   {
     kind: 'para',
-    text: 'The sorted stage deserves its own verdict, because it competes with a collection from 6.1. A sorted intermediate pays its cost once, when the terminal fires: an O(n log n) arrangement of the results, handed over in order. A TreeSet pays O(log n) on every insert, forever, because maintaining order while elements arrive is its whole identity — the sorted trail walk of 6.1, Rajgad 1,318 then Harishchandragad 1,422 then Kalsubai 1,646, was bought exactly that way. The verdict is pinned: the pipeline sorts results, the collection maintains order. A once-off report wants the sorted stage; a container consulted in order all season wants the TreeSet — and knowing which job is which is precisely the recognition the exams test.',
+    text: 'The sorted stage deserves its own verdict, because it competes with a collection from 6.1. A **sorted** intermediate pays its cost once, when the terminal fires: an O(n log n) arrangement of the results, handed over in order. A **TreeSet** pays O(log n) on every insert, forever. Maintaining order while elements arrive is its whole identity. The sorted trail walk of 6.1 — Rajgad 1,318, then Harishchandragad 1,422, then Kalsubai 1,646 — was bought exactly that way. The verdict is pinned: the pipeline sorts results; the collection maintains order. A once-off report wants the sorted stage. A container consulted in order all season wants the TreeSet. Ask yourself: is this a once-off report, or an all-season container? And knowing which job is which is precisely the recognition the exams test.',
   },
   {
     kind: 'table',
-    caption: 'The sorted-vs-order verdict — two doors to ordered results, two payment schedules.',
+    caption: 'The sorted-vs-order verdict. Two doors to ordered results — and two very different payment schedules.',
     head: ['The door', 'When the cost is paid', 'What it produces'],
     rows: [
       ['the sorted stage on a stream', 'O(n log n) once — at the terminal, over the results', 'an ordered view of the pipeline’s survivors'],
@@ -683,30 +683,30 @@ export const blocks62c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The last door gets named and left closed: parallelStream. One call turns a source into a parallel pipeline, and the library will try to split the walk across the machine’s cores — the concurrency doorstep of ch. 7. Effective Java item 48 pins the caution: parallelizing indiscriminately can slow a pipeline down, stall it, or break it, because the library cannot always split the work, and the terminals and function objects must be ready for it before it is tried. Ch. 7 prices all of this with the concurrent collections — this chapter’s census made thread-safe. This chapter’s job is only to refuse the mystery: the door exists, it is one call, and it is not free.',
+    text: 'The last door gets named, and left closed: **parallelStream**. One call turns a source into a parallel pipeline. The library will then try to split the walk across the machine’s cores — that is the concurrency doorstep of ch. 7. Effective Java item 48 pins the caution. Parallelizing indiscriminately can slow a pipeline down, stall it, or break it. The library cannot always split the work. And the terminals and function objects must be ready before it is tried. Ch. 7 prices all of this with the concurrent collections — this chapter’s census made thread-safe. This chapter’s job is only to refuse the mystery. The door exists. It is one call. And it is not free. We name it here, we leave it closed, and ch. 7 opens it honestly.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The parallel doorstep — item 48’s caution',
-    text: 'parallelStream is named here and priced in ch. 7, and the naming is the lesson: a parallel pipeline is an optimization, never a default. The safe landings are the uniform walks with reduction-style terminals — count, sum, the plain folds — over sources that split cleanly; even there, the only honest reason to flip the door is a measured performance problem. The item 48 verdict travels with every pipeline: parallelize with caution, test before and after, and let the sequential recipe be the default until a measurement says otherwise.',
+    text: 'parallelStream is named here, and priced in ch. 7. The naming is the lesson: a parallel pipeline is an optimization, never a default. The safe landings are the uniform walks with reduction-style terminals — count, sum, the plain folds — over sources that split cleanly. Even there, the only honest reason to flip the door is a measured performance problem. The item 48 verdict travels with every pipeline. Parallelize with caution. Test before and after. And let the sequential recipe be the default, until a measurement says otherwise.',
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The standing exams — predict the pipeline',
-    text: 'The OCA/OCP registers return to this lesson in three standing shapes. The predict-the-output item hands you a pipeline with a print inside a stage and asks what runs, in what order and how many times — the laziness verdict answers all three: nothing until the terminal, then each element through the whole recipe in encounter order. The laziness question proper hands you a stored pipeline and asks what has executed — nothing, the recipe and not the computation. And the collector-recognition item names a landing — an immutable List, one String, a Map of lists, a Long — and asks which collector produces it. All three are census questions, and every answer is on this lesson’s boards.',
+    text: 'The OCA/OCP registers return to this lesson in three standing shapes. Shape one: the predict-the-output item. It hands you a pipeline with a print inside a stage, and asks what runs, in what order, and how many times. The laziness verdict answers all three. Nothing runs until the terminal. Then each element goes through the whole recipe, in encounter order. Shape two: the laziness question proper. It hands you a stored pipeline and asks what has executed. The answer: nothing — the recipe, and not the computation. Shape three: the collector-recognition item. It names a landing — an immutable List, one String, a Map of lists, a Long — and asks which collector produces it. All three are census questions. And every answer is on this lesson’s boards.',
   },
   {
     kind: 'para',
-    text: 'One loose end remains, and it is the next lesson’s whole subject. The average terminal answered in a box that may be empty; the findFirst door answers in a box too — the first tier-G guide, or nothing at all when no member matches a test. Streams meet absence constantly, because filters refuse elements and searches find none, and the API refuses to answer null: it answers in a container that either holds a value or is honestly empty. That container is Optional, and lesson 6.3 prices it in full — the three factories, the honest doors, the anti-patterns the exams love. The pipeline hands the absence to the type system, and the type system carries it from there.',
+    text: 'One loose end remains. It is the next lesson’s whole subject. The average terminal answered in a box that may be empty. The findFirst door answers in a box too — the first tier-G guide, or nothing at all when no member matches a test. Streams meet absence constantly. Filters refuse elements. Searches find none. And the API refuses to answer null. It answers in a container that either holds a value, or is honestly empty. That container is **Optional**. Lesson 6.3 prices it in full: the three factories, the honest doors, the anti-patterns the exams love. The pipeline hands the absence to the type system. And the type system carries it from there.',
   },
   {
     kind: 'quiz',
     title: 'Check yourself',
     items: [
       {
-        q: 'A club tool builds a pipeline on the roster of five: the stream of the roster, filtered on the tier-G door, mapped to the annual fee — and then stores the pipeline in a variable, with no terminal attached. What has run by the end of that statement?',
+        q: 'A club tool builds a pipeline on the roster of five. The stream of the roster, filtered on the tier-G door, mapped to the annual fee. Then the tool stores the pipeline in a variable, with no terminal attached. What has run by the end of that statement?',
         options: [
           'The filter has tested all five members, and the five mapped fees wait inside the new stream',
           'The filter has tested only the first member, Asha, and paused to save work',
@@ -716,10 +716,10 @@ export const blocks62c: Block[] = [
         ],
         answer: 2,
         explain:
-          'The laziness verdict is pinned: intermediate operations do NOTHING until the terminal runs, so a pipeline stored without a terminal has done no work at all — no member tested, no fee read, nothing moved. Option 0 prices eager intermediates, the loop’s world, not the pipeline’s. Option 1 invents a partially eager schedule — one element then pause — that exists nowhere in the API. Option 3 is the classic confusion: the pipeline compiles cleanly, and its bug is precisely that it is a silent no-op rather than a compile error. Option 4 claims a full walk happened and was discarded — but nothing was computed, so there was nothing to discard; the recipe is a description, not a computation.',
+          'The laziness verdict is pinned: intermediate operations do NOTHING until the terminal runs. So a pipeline stored without a terminal has done no work at all. No member tested. No fee read. Nothing moved. Option 0 prices eager intermediates — that is the loop’s world, not the pipeline’s. Option 1 invents a half-eager schedule: one element, then a pause. No such schedule exists in the API. Option 3 is the classic confusion: the pipeline compiles cleanly, and its bug is precisely that it is a silent no-op rather than a compile error. Option 4 claims a full walk happened and was then thrown away. But nothing was computed — so there was nothing to throw away. The recipe is a description, not a computation.',
       },
       {
-        q: 'The guides census runs the pipeline way: the stream of the roster of five, filtered on the tier-G door, counted. What does the count terminal hand back?',
+        q: 'The guides census runs the pipeline way. The stream of the roster of five, filtered on the tier-G door, then counted. What does the count terminal hand back?',
         options: [
           '5 — the count terminal always reports the size of the source',
           '2 — only Asha and Esha keep the tier-G letter, and the count reports the survivors',
@@ -729,10 +729,10 @@ export const blocks62c: Block[] = [
         ],
         answer: 1,
         explain:
-          'The tier census of the roster is pinned: Asha carries G, Bala T, Chetan M, Divya T, Esha G — exactly two G letters — so the filter keeps 2 of the 5, and the count terminal, the switch that fires the walk, reports the survivors: 2. Option 0 forgets the filter standing between the source and the terminal; count reports what reaches it, not what started. Option 2 confuses the count with the fee sum — the guides’ fees do fold to 4,800, but only a pipeline mapped to fees and summed answers that. Option 3 confuses the count with a find-first door; count never looks at values. Option 4 misunderstands the chain — the filter hands its survivors to the next stage, it does not eat them.',
+          'The tier census of the roster is pinned. Asha carries G. Bala carries T. Chetan carries M. Divya carries T. Esha carries G. Exactly two G letters. So the filter keeps 2 of the 5, and the count terminal — the switch that fires the walk — reports the survivors: 2. Option 0 forgets the filter standing between the source and the terminal. Count reports what reaches it, not what started. Option 2 confuses the count with the fee sum. The guides’ fees do fold to 4,800, but only a pipeline mapped to fees and summed answers that. Option 3 confuses the count with a find-first door; count never looks at values. Option 4 misunderstands the chain. The filter hands its survivors to the next stage. It does not eat them.',
       },
       {
-        q: 'A badge tool collects the roster with the joining collector, the delimiter a comma and a space. What does the pipeline hand back?',
+        q: 'A badge tool collects the roster with the joining collector. The delimiter is a comma and a space. What does the pipeline hand back?',
         options: [
           'An immutable List of the five names, in roster order',
           'A Map keyed on the home cities — Pune, Delhi and Nashik',
@@ -742,10 +742,10 @@ export const blocks62c: Block[] = [
         ],
         answer: 4,
         explain:
-          'The joining collector’s pinned landing is one String with a delimiter of our choosing: the five names arrive in the source’s insertion order and weld into a single badge line — Asha, then the delimiter, then Bala, and so on to Esha. Option 0 describes toList’s landing, an immutable List rather than one String. Option 1 describes groupingBy’s landing, a Map of lists keyed on the classifier. Option 2 describes counting’s landing, a Long. Option 4 is the law itself. Option 3 misses what a terminal is: collect is the switch that runs and finishes the pipeline, so nothing lazy comes out of it — a stream is what the intermediate stages pass along, never the terminal’s answer.',
+          'The joining collector’s pinned landing is one String, with a delimiter of our choosing. The five names arrive in the source’s insertion order. They weld into a single badge line: Asha, then the delimiter, then Bala, and so on to Esha. Option 0 describes toList’s landing — an immutable List, not one String. Option 1 describes groupingBy’s landing — a Map of lists, keyed on the classifier. Option 2 describes counting’s landing — a Long. Option 4 is the law itself. Option 3 misses what a terminal is. Collect is the switch that runs and finishes the pipeline. Nothing lazy comes out of it. A stream is what the intermediate stages pass along — never the terminal’s answer.',
       },
       {
-        q: 'The committee groups the roster of five by home city with the grouping collector. What lands when the terminal fires?',
+        q: 'The committee groups the roster of five by home city, using the grouping collector. What lands when the terminal fires?',
         options: [
           'A Map of lists with three keys — Pune holding Asha and Chetan, Delhi holding Divya and Esha, Nashik holding Bala',
           'A Map with five keys, one per member, each list holding a single name',
@@ -755,10 +755,10 @@ export const blocks62c: Block[] = [
         ],
         answer: 0,
         explain:
-          'The grouping census is pinned: the classifier is the home city, asked once per member — Asha Pune, Bala Nashik, Chetan Pune, Divya Delhi, Esha Delhi — so three keys land, Pune 2, Delhi 2, Nashik 1, each holding its members’ list. Option 1 keys on the members instead of the city; the classifier decides the keys, and it answers with cities. Option 2 invents a singleton rule — nothing drops single-member lists; a list of one is a list. Option 3 names the wrong landing entirely: groupingBy builds a Map of lists, not a List of keys, and no collector sorts anything by itself. Option 4 names counting’s landing, and even then counting would count members rather than distinct cities; the honest count of members is 5.',
+          'The grouping census is pinned. The classifier is the home city, asked once per member. Asha answers Pune. Bala answers Nashik. Chetan answers Pune. Divya answers Delhi. Esha answers Delhi. So three keys land: Pune 2, Delhi 2, Nashik 1, each holding its members’ list. Option 1 keys on the members instead of the city. The classifier decides the keys, and it answers with cities. Option 2 invents a singleton rule. Nothing drops single-member lists. A list of one is still a list. Option 3 names the wrong landing entirely: groupingBy builds a Map of lists, not a List of keys. And no collector sorts anything by itself. Option 4 names counting’s landing. Even then, counting would count members, not distinct cities. The honest count of members is 5.',
       },
       {
-        q: 'The club needs the season’s guide names in order, once, for a report — and asks which door prices the job honestly. Which statement is the pinned verdict?',
+        q: 'The club needs the season’s guide names in order, once, for a report. It asks which door prices the job honestly. Which statement is the pinned verdict?',
         options: [
           'A sorted stage on the stream pays O(n log n) once over the results; a TreeSet pays O(log n) on every insert — the pipeline sorts results, the collection maintains order',
           'A sorted stage pays O(log n) once; a TreeSet pays O(n log n) on every insert — the two costs are the mirror of the truth',
@@ -768,7 +768,7 @@ export const blocks62c: Block[] = [
         ],
         answer: 0,
         explain:
-          'The sorted-vs-order verdict is pinned: the sorted stage pays its O(n log n) once, when the terminal fires, over the results; a TreeSet pays O(log n) on every insert, for the life of the set, because maintaining order is its identity. The pipeline sorts results; the collection maintains order. Option 1 swaps the two costs — exactly the mirror of the pinned verdict. Option 2 invents a free lunch that the 6.1 O-table forbids: nothing in the census is pre-sorted, and HashSet contains at O(1) is a different question from sorted order. Option 3 invents an ordering requirement that does not exist — stages compose freely, and the sorted stage may sit anywhere in the recipe. Option 4 is refused by the 6.1 census itself: a List keeps insertion order, a TreeSet walks sorted, and no Map is needed to hold names in order.',
+          'The sorted-vs-order verdict is pinned. The sorted stage pays its O(n log n) once — when the terminal fires, over the results. A TreeSet pays O(log n) on every insert, for the life of the set, because maintaining order is its identity. The pipeline sorts results. The collection maintains order. Option 1 swaps the two costs. That is exactly the mirror of the pinned verdict. Option 2 invents a free lunch — and the 6.1 O-table forbids it. Nothing in the census is pre-sorted. And HashSet contains at O(1) is a different question from sorted order. Option 3 invents an ordering rule that does not exist. Stages compose freely. The sorted stage may sit anywhere in the recipe. Option 4 is refused by the 6.1 census itself. A List keeps insertion order. A TreeSet walks sorted. No Map is needed to hold names in order.',
       },
     ],
   },
@@ -780,25 +780,25 @@ export const blocks62c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'Run the guides census the pipeline way and predict every printed number cold: the count of tier-G members, then their fee sum, then the whole-roster terminals beside them — the count, the fee total and the honest mean.',
+            q: 'Run the guides census the pipeline way, and predict every printed number cold. First the count of tier-G members. Then their fee sum. Then the whole-roster terminals beside them — the count, the fee total and the honest mean.',
             solution: [
-              'Take the roster as pinned: five members in insertion order — Asha tier G fee 2,400, Bala tier T fee 1,800, Chetan tier M fee 2,000, Divya tier T fee 1,800 and Esha tier G fee 2,400 — living in the ArrayList of 6.1, so the stream meets them in that order.',
-              'So, the guides filter runs the tier test per member: G for Asha, T for Bala, M for Chetan, T for Divya, G for Esha — exactly 2 of the 5 survive, Asha and Esha, and the count terminal prints 2.',
-              'Now, the fee sum of the survivors: Asha’s 2,400 and Esha’s 2,400 fold through the sum terminal, and the pipeline prints 4,800 — two equal guide fees, no more and no less.',
-              'Check the whole-roster terminals beside them: the count lands on 5, the fee sum builds 2,400 then 4,200 then 6,200 then 8,000 then 10,400, and the honest mean is 10,400 spread over 5 — the 2,080 the club has carried since ch. 3, the 5.2 file census reborn.',
-              'Hence the printed census: guides 2, guide fees 4,800, roster count 5, fee total 10,400, honest mean 2,080 — every number pinned before the program ran, and the pipeline merely collecting what the pins already knew.',
+              'Take the roster as pinned: five members in insertion order. Asha tier G fee 2,400. Bala tier T fee 1,800. Chetan tier M fee 2,000. Divya tier T fee 1,800. Esha tier G fee 2,400. They live in the ArrayList of 6.1, so the stream meets them in that order.',
+              'So, the guides filter runs the tier test per member: G for Asha, T for Bala, M for Chetan, T for Divya, G for Esha. Exactly 2 of the 5 survive — Asha and Esha. The count terminal prints 2.',
+              'Now, the fee sum of the survivors. Asha’s 2,400 and Esha’s 2,400 fold through the sum terminal. The pipeline prints 4,800. Two equal guide fees — no more and no less.',
+              'Check the whole-roster terminals beside them. The count lands on 5. The fee sum builds 2,400, then 4,200, then 6,200, then 8,000, then 10,400. And the honest mean is 10,400 spread over 5 — the 2,080 the club has carried since ch. 3, the 5.2 file census reborn.',
+              'Hence the printed census: guides 2, guide fees 4,800, roster count 5, fee total 10,400, honest mean 2,080. Every number was pinned before the program ran. The pipeline merely collects what the pins already knew.',
             ],
             answer:
               'guides 2 · guide fees 4,800 · roster count 5 · fee total 10,400 · honest mean 2,080 — the pipeline lands the census cold.',
           },
           {
-            q: 'The ratings board of 5.1 holds the five guide ratings 4, 5, 4, 5 and 3. Route it through the ratings pipeline — the board streamed, folded and averaged through the primitive door — and predict both printed numbers, then say why that door is the honest one for the job.',
+            q: 'The ratings board of 5.1 holds the five guide ratings 4, 5, 4, 5 and 3. Route it through the ratings pipeline — the board streamed, folded and averaged through the primitive door. Predict both printed numbers. Then say why that door is the honest one for the job.',
             solution: [
-              'Take the board as pinned: five ratings — 4, 5, 4, 5 and 3 — the entries 5.1 carried, held as boxed values in a List, the 4.3 world.',
-              'So, the primitive door opens each box into its int value, and the sum terminal folds them in order: 4, then 9, then 13, then 18, then 21 — the pipeline prints 21, the 5.1 census reborn.',
-              'Now, the average terminal divides the sum by the count: 21 over 5, which is 4.2 — the mean honest to the tenth, and the answer arrives in a box that may be empty, the OptionalDouble doorstep lesson 6.3 prices.',
-              'Check why the primitive door is honest: a stream of boxed values would carry an Integer object per rating, and every fold would pay the boxing toll; the primitive door keeps the numbers in the value world from source to fold — the 4.3 two-worlds law honored on the pipeline side.',
-              'Hence the printed pair is 21 and 4.2, and the door is judged by the world it keeps: int values all the way down, no boxes on a number’s road to a sum.',
+              'Take the board as pinned: five ratings — 4, 5, 4, 5 and 3. These are the entries 5.1 carried, held as boxed values in a List. That is the 4.3 world.',
+              'So, the primitive door opens each box into its int value. The sum terminal folds them in order: 4, then 9, then 13, then 18, then 21. The pipeline prints 21 — the 5.1 census reborn.',
+              'Now, the average terminal divides the sum by the count: 21 over 5, which is 4.2. That is the mean honest to the tenth. And the answer arrives in a box that may be empty — the OptionalDouble doorstep lesson 6.3 prices.',
+              'Check why the primitive door is honest. A stream of boxed values would carry an Integer object per rating. Every fold would pay the boxing toll. The primitive door keeps the numbers in the value world, from source to fold — the 4.3 two-worlds law, honored on the pipeline side.',
+              'Hence the printed pair is 21 and 4.2. And the door is judged by the world it keeps: int values all the way down, and no boxes on a number’s road to a sum.',
             ],
             answer:
               'sum 21 · average 4.2 — and the primitive door is the honest one because no rating is boxed on its way to the fold.',
@@ -809,39 +809,39 @@ export const blocks62c: Block[] = [
         level: 'L2',
         questions: [
           {
-            q: 'A laziness probe builds a pipeline on the roster: the filter’s lambda prints each member’s name as the test runs, the pipeline is stored with no terminal, and only afterwards is the count terminal attached. Predict everything the program prints, in order, and then what happens if a second terminal is attached to the same stream.',
+            q: 'A laziness probe builds a pipeline on the roster. The filter’s lambda prints each member’s name as the test runs. The pipeline is stored with no terminal. Only afterwards is the count terminal attached. Predict everything the program prints, in order. Then say what happens if a second terminal is attached to the same stream.',
             solution: [
-              'Take the probe in two movements: the build — the stream of the roster, filtered by a lambda that prints the name and answers the tier test — and the firing, when the count terminal is finally attached.',
-              'So, the build prints nothing at all: the laziness verdict pins that intermediate operations do nothing until the terminal runs, so the stored pipeline is a recipe on the shelf, not a computation.',
-              'Now, the terminal flips the switch: the source walks all five members in insertion order — Asha, Bala, Chetan, Divya, Esha — and the lambda prints each name as the test runs, five lines in roster order.',
-              'Check the count: the test keeps only the two tier-G letters, Asha and Esha, so the terminal hands back 2 — five printed names, two survivors, one walk, one switch.',
-              'Hence the second terminal is refused: a stream is single-use, spent by the terminal that fired, and the second call fails rather than walking again — the recipe was cooked once, and it does not reheat.',
+              'Take the probe in two movements. First the build: the stream of the roster, filtered by a lambda that prints the name and answers the tier test. Then the firing, when the count terminal is finally attached.',
+              'So, the build prints nothing at all. The laziness verdict pins that intermediate operations do nothing until the terminal runs. The stored pipeline is a recipe on the shelf, not a computation.',
+              'Now, the terminal flips the switch. The source walks all five members in insertion order: Asha, Bala, Chetan, Divya, Esha. The lambda prints each name as the test runs — five lines, in roster order.',
+              'Check the count. The test keeps only the two tier-G letters, Asha and Esha. So the terminal hands back 2. Five printed names, two survivors, one walk, one switch.',
+              'Hence the second terminal is refused. A stream is single-use, spent by the terminal that fired. The second call fails rather than walking again. The recipe was cooked once — and it does not reheat.',
             ],
             answer:
               'nothing at build; then the five names in roster order — Asha, Bala, Chetan, Divya, Esha; the count hands back 2; a second terminal on the same stream is refused, because the first terminal spent it.',
             figures: [
               {
                 caption:
-                  'The laziness timeline — the recipe built with nothing running, the recipe waiting on the shelf, the terminal firing as the only switch, and the walk running on demand with each stage pulling from the one above it: nothing moves until the terminal.',
+                  'The laziness timeline. The recipe is built, and nothing runs. The recipe waits on the shelf. The terminal fires — the only switch. Then the walk runs on demand, each stage pulling from the one above it. Nothing moves until the terminal.',
                 svg: jav62LazinessSvg(),
               },
             ],
           },
           {
-            q: 'The fee ladder: predict the printed census of the whole-roster fee pipeline — the count terminal, the fee sum terminal and the honest mean — and verify the sum against the ladder of the five fees.',
+            q: 'The fee ladder. Predict the printed census of the whole-roster fee pipeline — the count terminal, the fee sum terminal and the honest mean. Then verify the sum against the ladder of the five fees.',
             solution: [
-              'Take the five fees as pinned: Asha 2,400, Bala 1,800, Chetan 2,000, Divya 1,800 and Esha 2,400 — the same five the 5.2 file census landed from roster.txt.',
-              'So, the count terminal needs no fee at all: it walks the source and hands back 5, one per member, the member census.',
-              'Now, the sum terminal folds the ladder rung by rung: 2,400 after Asha, 4,200 after Bala, 6,200 after Chetan, 8,000 after Divya and 10,400 after Esha — the pinned total, the same fold in either era.',
-              'Check the mean: 10,400 spread evenly over the 5 members is 2,080, the honest mean the club has carried since ch. 3 — now the output of an average terminal rather than a hand-divided loop.',
-              'Hence the printed census: count 5, fee total 10,400, honest mean 2,080 — the 5.2 file census reborn as a pipeline, with no loop in sight and every number cold before the run.',
+              'Take the five fees as pinned: Asha 2,400, Bala 1,800, Chetan 2,000, Divya 1,800 and Esha 2,400. These are the same five the 5.2 file census landed from roster.txt.',
+              'So, the count terminal needs no fee at all. It walks the source and hands back 5 — one per member, the member census.',
+              'Now, the sum terminal folds the ladder rung by rung. 2,400 after Asha. 4,200 after Bala. 6,200 after Chetan. 8,000 after Divya. 10,400 after Esha. That is the pinned total — the same fold in either era.',
+              'Check the mean. 10,400 spread evenly over the 5 members is 2,080. That is the honest mean the club has carried since ch. 3 — now the output of an average terminal, rather than a hand-divided loop.',
+              'Hence the printed census: count 5, fee total 10,400, honest mean 2,080. The 5.2 file census is reborn as a pipeline. No loop in sight, and every number cold before the run.',
             ],
             answer:
               'count 5 · fee total 10,400 · honest mean 2,080 — the 5.2 census reborn, the running sum verified rung by rung.',
             figures: [
               {
                 caption:
-                  'The fee-ladder pipeline — five rungs, one per member, with the running sum climbing 2,400, 4,200, 6,200, 8,000 and 10,400; the three terminals answer count 5, sum 10,400 and mean 2,080 — the 5.2 file census reborn.',
+                  'The fee-ladder pipeline. Five rungs, one per member, with the running sum climbing 2,400, 4,200, 6,200, 8,000 and 10,400. The three terminals answer count 5, sum 10,400 and mean 2,080 — the 5.2 file census reborn.',
                 svg: jav62FeeLadderSvg(),
               },
             ],
@@ -852,25 +852,25 @@ export const blocks62c: Block[] = [
         level: 'L3',
         questions: [
           {
-            q: 'Route roster.txt through a pipeline with a grouping terminal: the Files.lines door inside a try-with-resources header, each line mapped to its third field, and the grouping collector as the terminal. Predict the map that lands, and say who closes the door and when the file is actually read.',
+            q: 'Route roster.txt through a pipeline with a grouping terminal. The Files.lines door sits inside a try-with-resources header. Each line is mapped to its third field. The grouping collector is the terminal. Predict the map that lands. Then say who closes the door, and when the file is actually read.',
             solution: [
-              'Take the file as pinned: five lines, one per member — name, age, home city, tier letter and annual fee, single spaces — so the third field of every line is the home city: Pune, Nashik, Pune, Delhi, Delhi, in line order.',
-              'So, the source is lazy: the header opens the stream door, but no line is read until the terminal pulls — the 5.2 cash that the roster file IS a stream source, lazy and close-managed.',
-              'Now, the terminal fires and the walk runs: each of the five lines is read once, split on its spaces and mapped to its city; the classifier hands each member to its bucket, and one collector builds the whole Map of lists.',
-              'Check the map against the grouping census: Pune holds the Asha line and the Chetan line, Delhi holds the Divya line and the Esha line, Nashik holds the Bala line — three keys, 2 and 2 and 1, five members all told.',
-              'Hence the close: the header closes the stream door on every exit path — the 5.2 discipline, the reverse close order — and the file was read once, on demand, never held whole: the recipe waited, the switch fired, and only then did the disk move.',
+              'Take the file as pinned: five lines, one per member. Each line holds name, age, home city, tier letter and annual fee, in single spaces. So the third field of every line is the home city: Pune, Nashik, Pune, Delhi, Delhi, in line order.',
+              'So, the source is lazy. The header opens the stream door, but no line is read until the terminal pulls. That is the 5.2 cash: the roster file IS a stream source — lazy and close-managed.',
+              'Now, the terminal fires, and the walk runs. Each of the five lines is read once, split on its spaces, and mapped to its city. The classifier hands each member to its bucket. And one collector builds the whole Map of lists.',
+              'Check the map against the grouping census. Pune holds the Asha line and the Chetan line. Delhi holds the Divya line and the Esha line. Nashik holds the Bala line. Three keys — 2 and 2 and 1 — and five members all told.',
+              'Hence the close. The header closes the stream door on every exit path — the 5.2 discipline, the reverse close order. And the file was read once, on demand, never held whole. The recipe waited. The switch fired. Only then did the disk move.',
             ],
             answer:
               'the map lands Pune 2, Delhi 2, Nashik 1; the try-with-resources header closes the door; the file is read only when the terminal pulls it.',
           },
           {
-            q: 'The side-effect census, item 46: one tool counts members per city by mutating a map inside a forEach terminal; a second collects with the grouping collector and a counting downstream collector. Both land on the same numbers — name the verdict on the first tool, describe the honest shape of the second, and give the types each produces.',
+            q: 'The side-effect census, item 46. One tool counts members per city by mutating a map inside a forEach terminal. A second tool collects with the grouping collector and a counting downstream collector. Both land on the same numbers. Name the verdict on the first tool. Describe the honest shape of the second. And give the types each produces.',
             solution: [
-              'Take the two programs as given: both walk the same roster of five and both answer the city census — Pune, Delhi and Nashik.',
-              'So, the first tool’s verdict is pinned by item 46: a lambda that mutates external state is a side effect, and a forEach that performs the computation is iterative code masquerading as a stream — it runs, it even answers correctly, and it earns none of the paradigm’s benefits.',
-              'Now, the honest shape: the grouping collector with a counting downstream hands the reduction to the library — the classifier names the city, the downstream counts the members, and one collector builds the whole map.',
-              'Check the numbers and the types: both land Pune 2, Delhi 2 and Nashik 1, but the masquerade’s hand-built map holds Integer counts written by mutation, while the collector’s map holds a Long per city, because the counting collector’s pinned landing is a Long.',
-              'Hence the rule the lesson pins: forEach reports, collect computes — and the pipeline’s function objects stay side-effect-free, or the recipe is a loop in costume.',
+              'Take the two programs as given. Both walk the same roster of five. Both answer the city census: Pune, Delhi and Nashik.',
+              'So, the first tool’s verdict is pinned by item 46. A lambda that mutates external state is a side effect. A forEach that performs the computation is iterative code masquerading as a stream. It runs. It even answers correctly. And it earns none of the paradigm’s benefits.',
+              'Now, the honest shape. The grouping collector with a counting downstream hands the reduction to the library. The classifier names the city. The downstream counts the members. And one collector builds the whole map.',
+              'Check the numbers and the types. Both land Pune 2, Delhi 2 and Nashik 1. But the masquerade’s hand-built map holds Integer counts, written by mutation. The collector’s map holds a Long per city, because the counting collector’s pinned landing is a Long.',
+              'Hence the rule the lesson pins: forEach reports, and collect computes. The pipeline’s function objects stay side-effect-free — or the recipe is a loop in costume.',
             ],
             answer:
               'the first is the item 46 masquerade — right numbers, wrong paradigm; the second lands a Map with Long values 2, 2 and 1 on Pune, Delhi and Nashik — the collector computes, the forEach reports.',
@@ -961,11 +961,11 @@ export const lesson62: Lesson = {
     'the craft close: the lambda cash from 4.2 (a one-abstract-method test per element); the sorted-versus-order verdict (sorted() pays O(n log n) once; a TreeSet pays O(log n) on every insert); parallelStream named with the item 48 caution; the EJ verdicts — item 45 use streams judiciously, item 46 prefer side-effect-free functions',
   ],
   objectives: [
-    'read a pipeline into its census (source, intermediates, terminal) and say when it runs',
-    'predict the terminal outputs of the roster’s pipelines cold (2, 4,800, 5, 10,400, 2,080)',
-    'build the grouping census by city and read back its buckets',
-    'price laziness honestly: what a filter without a terminal does (nothing)',
-    'choose loop or stream for a given walk and justify it with items 45/46',
+    'read a pipeline into its three stations (source, intermediates, terminal) and say when the walk runs',
+    'predict the roster’s pipeline answers cold (2, 4,800, 5, 10,400, 2,080)',
+    'build the grouping census by city and read its buckets back',
+    'price laziness honestly: a filter with no terminal does nothing',
+    'choose loop or stream for a given walk and justify the choice with items 45 and 46',
   ],
   prerequisites: [
     'jav-collections-census-costs',

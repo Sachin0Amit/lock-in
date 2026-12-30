@@ -2,51 +2,51 @@ import type { Block, Lesson } from '../../src/data/library/types'
 export const blocks63a: Block[] = [
   {
     kind: 'heading',
-    text: 'The null problem, priced at the trailhead',
+    text: 'The null problem — what nothing costs at the trailhead',
   },
   {
     kind: 'para',
-    text: 'Searches are the Sahyadri Trek Club’s oldest paperwork. Every season since 2016 the committee has asked the same shapes of question — who is the first guide on the roster, who from Delhi joined first, who carries the maintenance tier — and every season, until this lesson, the answer came back through the same fragile door. Lesson 6.1 shelved the members in collections; lesson 6.2 streamed them through pipelines; and both lessons kept arriving at one terminal in particular: findFirst, the door that searches. This lesson owns the question that door forces open, and it is not a small question. What exactly does a search hand back when it finds nothing at all?',
+    text: 'Think of the Sahyadri Trek Club’s oldest paperwork. It is searching. Picture the club room in Pune. The 2026 ledger is open on the desk. Every season since 2016 the committee has asked the same little questions. Who is the first guide on the roster? Who from Delhi joined first? Who carries the maintenance tier? And every season, until this lesson, the answer came back through the same fragile door. Lesson 6.1 shelved the members in collections. Lesson 6.2 streamed them through pipelines. Both lessons kept arriving at one terminal in particular: **findFirst** — the door that searches. This lesson owns the question that door forces open. And it is not a small question. What exactly does a search hand back when it finds nothing at all?',
   },
   {
     kind: 'para',
-    text: 'The old Java answer was a shrug spelled inside the type system: return null. Chapter 3 met the null reference — the reference that names no object — and met its sting in lesson 3.3: dereference it, ask no-object for a field or a method, and the virtual machine throws the NullPointerException. The old finder’s contract read "a Member, or null when nobody matches", and that contract lived entirely in prose. The return type said Member; the type system enforced everything about members and nothing at all about absence. A search that returns null is a contract the type system cannot see — that sentence is the whole problem, and the rest of this lesson is its cure.',
+    text: 'The old Java answer was a shrug. The method just said: return null. You met the null reference in chapter 3 — a reference that names no object. And you met its sting in lesson 3.3. Ask no-object for a field or a method, and the virtual machine throws the **NullPointerException** — the famous crash. The old finder’s contract read "a Member, or null when nobody matches". But that contract lived entirely in prose. The return type said Member. The type system enforced everything about members. It enforced nothing at all about absence. A search that returns null is a contract the type system cannot see. That one sentence is the whole problem. The rest of this lesson is its cure. Hold that sentence in your pocket. The whole lesson grows out of it.',
   },
   {
     kind: 'para',
-    text: 'Price the fragility honestly before fixing it. Every caller of a null-returning finder must remember the check — compare the answer against null before touching it — and the compiler enforces none of the remembering. Forgetting does not fail at the finder’s door, where the decision was made; the null flows onward, into a variable, into a collection from 6.1’s census, into some innocent line three methods later, and the NullPointerException names the victim line, never the culprit. That displacement — the crash far from the cause — is the null problem’s real price. It is why experienced teams wrote defensive checks that the finder’s own author could never guarantee anybody would run.',
+    text: 'Price the fragility honestly before fixing it. Every caller of a null-returning finder must remember the check. Compare the answer against null before touching it. And the compiler enforces none of the remembering. Can you see the danger? Forgetting does not fail at the finder’s door, where the decision was made. The null flows onward. It slips into a variable. It slips into a collection from 6.1’s census. It lands in some innocent line three methods later. Then the NullPointerException strikes. It names the victim line, never the culprit. That displacement — the crash far from the cause — is the null problem’s real price. It is why experienced teams wrote defensive checks. Checks the finder’s own author could never guarantee anybody would run.',
   },
   {
     kind: 'terms',
     items: [
       {
         term: 'Null return',
-        def: 'The old convention for "nothing found": a method whose return type is a reference type hands back null. Legal everywhere, visible nowhere in the type — the contract lives only in documentation.',
+        def: 'The old convention for "nothing found". A method whose return type is a reference type hands back null. Legal everywhere. Visible nowhere in the type. The contract lives only in documentation.',
       },
       {
         term: 'The forgotten check',
-        def: 'The caller’s obligation to compare a returned reference against null before using it. The compiler neither reads nor enforces it; forgetting it is the 3.3 NullPointerException waiting at a distance.',
+        def: 'The caller’s job: compare a returned reference against null before using it. The compiler neither reads nor enforces it. Forget it, and the 3.3 NullPointerException is waiting at a distance.',
       },
       {
         term: 'NullPointerException',
-        def: 'The 3.3 crash: dereferencing the null reference — asking no-object for a field or a method. It reports the line that asked, never the line that produced the null.',
+        def: 'The 3.3 crash. You get it by dereferencing the null reference — asking no-object for a field or a method. It reports the line that asked. It never reports the line that produced the null.',
       },
     ],
   },
   {
     kind: 'para',
-    text: 'Before the box arrived, a method with nothing to return had exactly two doors, and the ground texts price both honestly. Door one: throw an exception. Loud and impossible to ignore — but exceptions are for exceptional conditions, and "no guide on this roster" is a routine December answer, not a crisis; the exception also carries a stack trace as a passenger, an expensive one for an everyday reply. Door two: return null. Cheap and quiet — and quiet is the defect, as the last paragraph priced. What the club needed was a third door: an answer whose absence is carried in the type itself, so that the caller cannot forget to face it even on the busiest week of the season.',
+    text: 'Before the box arrived, a method with nothing to return had exactly two doors. The ground texts price both honestly. Door one: throw an exception. Loud. Impossible to ignore. But exceptions are for exceptional conditions. "No guide on this roster" is a routine December answer, not a crisis. And the exception carries a stack trace as a passenger — an expensive passenger for an everyday reply. Door two: return null. Cheap and quiet. And quiet is the defect, as the last paragraph priced. Which door would you pick? What the club needed was a third door. An answer whose absence is carried in the type itself. Then the caller cannot forget to face it — even on the busiest week of the season.',
   },
   {
     kind: 'figure',
-    caption: 'The absence carried — or not. Left, the null-return world: the old finder returns a Member reference or null, every caller must remember the check, the forgotten check lets the null flow into an innocent later line, and the NullPointerException strikes far from the cause. Right, the Optional world: the honest finder returns a box that is either present, holding the value, or empty, holding nothing — the caller cannot forget, because the box must be opened before it can be used.',
+    caption: 'The absence carried — or not carried at all. Left, the null-return world. The old finder returns a Member reference or null. Every caller must remember the check. The forgotten check lets the null flow into an innocent later line. The NullPointerException strikes far from the cause. Right, the **Optional** world. The honest finder returns a box that is either **present**, holding the value, or **empty**, holding nothing. The caller cannot forget — the box must be opened before it can be used. Look left, then look right. Two worlds, one question.',
     svg: jav63AbsenceSvg(),
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The contract the compiler cannot read',
-    text: 'A method’s return type is the one contract the compiler enforces. "Returns a Member, or null when nobody matches" is two contracts wearing one type: the Member half is checked at every call site, the null half is checked nowhere. Documentation cannot save it — the compiler never reads comments — and naming conventions cannot save it either, as lesson 5.3 priced with the lead- spellings that lied about intent. Until absence moves into the type itself, every caller’s check is a courtesy, and courtesies are forgotten precisely when the season is busiest and the roster is longest.',
+    text: 'A method’s return type is the one contract the compiler enforces. But look closely. "Returns a Member, or null when nobody matches" is two contracts wearing one type. The Member half is checked at every call site. The null half is checked nowhere. Documentation cannot save it — the compiler never reads comments. Naming conventions cannot save it either. Lesson 5.3 priced the lead- spellings that lied about intent. Until absence moves into the type itself, every caller’s check is a courtesy. And courtesies are forgotten precisely when the season is busiest and the roster is longest. A courtesy is a promise nobody signed.',
   },
   {
     kind: 'algorithm',
@@ -61,11 +61,11 @@ export const blocks63a: Block[] = [
       { code: '  return null;', note: 'the absence, smuggled inside the type' },
       { code: '}', note: undefined },
     ],
-    note: 'The walk is the club’s honest loop and the tier test is honest work — the defect is the last return. null is a legal value of every reference type, so the signature carries zero information about whether this call can answer null: the contract lives in prose, and the compiler reads no prose.',
+    note: 'The walk is the club’s honest loop. The tier test is honest work. The defect is the last return. null is a legal value of every reference type. So the signature carries zero information about whether this call can answer null. The contract lives in prose. And the compiler reads no prose.',
   },
   {
     kind: 'para',
-    text: 'Notice how deep the defect runs: null belongs to every reference type. A Member variable can hold null, a String variable can hold null, a Trail variable can hold null — so the type system has nothing special to say about a finder that happens to use null as its "nothing found" flag. The distinction between "a member" and "no member" is real to the club and invisible to the compiler. The fix, when Java 8 brought it, was not to ban null from finders; it was to make absence a type of its own, with its own honest spellings — and that type is the box this lesson is named for.',
+    text: 'Notice how deep the defect runs. null belongs to every reference type. A Member variable can hold null. A String variable can hold null. A Trail variable can hold null too. So the type system has nothing special to say about a finder that uses null as its "nothing found" flag. The distinction between "a member" and "no member" is real to the club. To the compiler, it is invisible. The fix, when Java 8 brought it, was not to ban null from finders. It was to make absence a type of its own, with its own honest spellings. And that type is the box this lesson is named for.',
   },
   {
     kind: 'heading',
@@ -73,36 +73,36 @@ export const blocks63a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The verdict, in one breath: an Optional is a container that either holds a value or is empty. In the club’s plural, an Optional of Member either holds one Member reference or holds nothing — there is no third state, and the box never changes its mind, because the container is immutable: once made, present stays present and empty stays empty. A box with a value in it is said to be present, and the value is present in the box; a box with nothing in it is said to be empty. The ground texts describe the shape well — essentially an immutable container that can hold at most one element — and one boundary matters immediately: it is deliberately not a Collection, so it joins none of 6.1’s families, however much it resembles a one-seat ArrayList in spirit.',
+    text: 'The verdict, in one breath: an Optional is a container that either holds a value or is empty. Say it in the club’s plural. An Optional of Member either holds one Member reference, or it holds nothing. There is no third state. And the box never changes its mind, because the container is **immutable** — once made, it stays as it was made. A box with a value in it is said to be present, and the value is present in the box; a box with nothing in it is said to be empty. In five-year-old words: the Optional is a tiny tiffin box from the club kitchen. Hold one up. If it holds a snack, it is a present box. If it holds nothing, it is an empty box. You can see which is which. No guessing. No hidden nothing. The box never hides a nothing. That is its whole job. The ground texts describe the shape well: essentially an immutable container that can hold at most one element. And one boundary matters immediately. It is deliberately not a Collection. So it joins none of 6.1’s families — however much it resembles a one-seat ArrayList in spirit.',
   },
   {
     kind: 'para',
-    text: 'The point is not the container’s cuteness; it is that the caller cannot forget. There is no way to accidentally pull a Member out of an Optional of Member — the reference lives inside a box, and every door out of the box (the next sections price the full census) forces you to say what should happen when the box is empty. Where the null contract relied on every caller’s memory, the Optional contract relies on the caller’s choice, made explicitly, at a door with a name. The remembering moves from hundreds of call sites into one type the compiler checks — that is the whole trade, and it is why the verdict names honesty: the type system now carries the absence.',
+    text: 'The point is not the container’s cuteness. The point is that the caller cannot forget. Try to pull a Member out of an Optional of Member by accident. You cannot. The reference lives inside a box. Every door out of the box — the next sections price the full census — forces you to say what should happen when the box is empty. The null contract relied on every caller’s memory. The Optional contract relies on the caller’s choice, made openly, at a door with a name. The remembering moves from hundreds of call sites into one type the compiler checks. That is the whole trade. And that is why the verdict names honesty. The type system now carries the absence. Memory out, choice in. That is the trade in one line.',
   },
   {
     kind: 'terms',
     items: [
       {
         term: 'Optional',
-        def: 'A container that either holds a single value or is empty — immutable, at most one element, and deliberately not a Collection. As a return type it announces that absence is a possible, honest outcome.',
+        def: 'A container that either holds a single value or is empty. Immutable — it never changes its mind. At most one element. Deliberately not a Collection. As a return type, it announces that absence is a possible, honest outcome.',
       },
       {
         term: 'Present',
-        def: 'The state of a box holding one value. The value is said to be present in the box, and every door out of the box can reach it.',
+        def: 'The state of a box holding one value. The value is said to be present in the box. Every door out of the box can reach it.',
       },
       {
         term: 'Empty',
-        def: 'The state of a box holding nothing — deliberately, visibly, on purpose. The empty box is the typed sentence "this search came back with nothing".',
+        def: 'The state of a box holding nothing. Deliberately. Visibly. On purpose. The empty box is the typed sentence "this search came back with nothing".',
       },
       {
         term: 'Factory',
-        def: 'A static method that makes the box. Java offers exactly three — of, ofNullable and empty — with three different verdicts on a null argument.',
+        def: 'A static method that makes the box. Java offers exactly three — of, ofNullable and empty. Each has a different verdict on a null argument.',
       },
     ],
   },
   {
     kind: 'para',
-    text: 'Three factories make the boxes, and the census is short enough to carry cold. Optional.of takes a reference and wraps it in a present box — and refuses null at the factory door, throwing the NullPointerException on the spot. The refusal is the factory doing its job: a present box must never hold nothing, and of is the strict one. Optional.ofNullable is the honest one: it takes a possibly-null reference, wraps a non-null answer as present, and quietly absorbs null into the empty box — no exception, no caller-side check, no memory burden. Optional.empty takes no argument at all: the explicit absence, the box that holds nothing on purpose, made in one word.',
+    text: 'Three **factories** — three static methods that make boxes — and the census is short enough to carry cold. **Optional.of** takes a reference and wraps it in a present box. It also refuses null at the factory door, throwing the NullPointerException on the spot. The refusal is the factory doing its job. A present box must never hold nothing. of is the strict one. **Optional.ofNullable** is the honest one. It takes a possibly-null reference. A non-null answer is wrapped as present. And null? Quietly absorbed into the empty box. No exception. No caller-side check. No memory burden. **Optional.empty** takes no argument at all. It is the explicit absence — the box that holds nothing on purpose, made in one word. Three doors, three rules. The exams ask them apart — and so does the club.',
   },
   {
     kind: 'algorithm',
@@ -112,11 +112,11 @@ export const blocks63a: Block[] = [
       { code: 'Optional<Member> deskBox = Optional.ofNullable(desk.lookup("Asha"));', note: 'the honest one — a desk miss arrives as the empty box' },
       { code: 'Optional<Member> nobodyBox = Optional.empty();', note: 'the explicit absence — no argument, no value, no doubt' },
     ],
-    note: 'The desk is the club’s name-lookup service: hand it a name and it answers a Member reference, or null when the name is not on the 2026 roster — the old contract, exactly as it was. ofNullable is the door built for that boundary: whatever the desk says, the caller receives an honest box and never a bare null.',
+    note: 'The desk is the club’s name-lookup service. Hand it a name. It answers a Member reference — or null, when the name is not on the 2026 roster. The old contract, exactly as it was. ofNullable is the door built for that boundary. Whatever the desk says, the caller receives an honest box and never a bare null.',
   },
   {
     kind: 'table',
-    caption: 'The factory census — what each door takes, and what each does with a null argument. The exams ask this three-way split cold.',
+    caption: 'The factory census. What each door takes, and what each does with a null argument. The exams ask this three-way split cold.',
     head: ['Factory', 'The call takes', 'A non-null reference becomes', 'A null reference becomes'],
     rows: [
       ['Optional.of', 'a reference', 'a present box holding it', 'a factory-door NullPointerException'],
@@ -128,15 +128,15 @@ export const blocks63a: Block[] = [
     kind: 'callout',
     tone: 'exam',
     title: 'Factory recognition — the standing OCA/OCP split',
-    text: 'The registers drill the three-way split until it is reflex. of plus null is the factory-door crash — the strict factory refuses. ofNullable plus null is the empty box — the honest absorption. empty takes no argument at all, so it can neither refuse nor absorb anything. The classic trap swaps the first two; the difference between them is exactly one null. And two more verdicts travel with the census: never pass null to of on purpose (the crash is the factory policing its own contract), and never return null from an Optional-returning method — that smuggles the old problem back inside the new contract and defeats the box’s whole purpose.',
+    text: 'The registers drill the three-way split until it is reflex. of plus null is the factory-door crash. The strict factory refuses. ofNullable plus null is the empty box. The honest absorption. empty takes no argument at all. So it can neither refuse nor absorb anything. The classic trap swaps the first two. The difference between them is exactly one null. Two more verdicts travel with the census. Never pass null to of on purpose — the crash is the factory policing its own contract. And never return null from an Optional-returning method. That smuggles the old problem back inside the new contract. It defeats the box’s whole purpose.',
   },
   {
     kind: 'para',
-    text: 'How does the club choose between the factories? Price it by what you can prove at the point of wrapping. When the value was just found — the loop is holding a member that matched the tier test — you can prove it non-null, and Optional.of states that proof loudly. When the value arrives from a boundary you do not control — a lookup, a file read, a map get — null is a live possibility, and ofNullable is the honest door: it absorbs the possibility instead of throwing it back. When absence is the finding itself — the search genuinely found nothing — the method returns Optional.empty directly, in one explicit word. Strict where you can prove, honest where you cannot, explicit when nothing is the answer.',
+    text: 'Think of the sign-up desk. The volunteer types a name. What can the desk promise? How does the club choose between the factories? Ask what you can prove at the point of wrapping. Case one: the value was just found. The loop is holding a member that matched the tier test. You can prove it non-null. So Optional.of states that proof loudly. Case two: the value arrives from a boundary you do not control. A lookup. A file read. A map get. Now null is a live possibility. ofNullable is the honest door. It absorbs the possibility instead of throwing it back. Case three: absence is the finding itself. The search genuinely found nothing. Then the method returns Optional.empty directly, in one explicit word. Strict where you can prove. Honest where you cannot. Explicit when nothing is the answer.',
   },
   {
     kind: 'para',
-    text: 'Now the finder itself can be rewritten honestly. Where the old door returned a Member or null, the new door returns an Optional of Member: the walk is the same, the tier test is the same, and only the returns change shape — a match comes back wrapped by the strict factory, and the end of the loop comes back as the explicit absence. Every caller now faces a box, and the compiler guarantees the facing.',
+    text: 'Now the finder itself can be rewritten honestly. Where the old door returned a Member or null, the new door returns an Optional of Member. The walk is the same. The tier test is the same. Only the returns change shape. A match comes back wrapped by the strict factory. The end of the loop comes back as the explicit absence. Every caller now faces a box. And the compiler guarantees the facing. Nothing else moves. That is the quiet of a good fix.',
   },
   {
     kind: 'algorithm',
@@ -151,17 +151,17 @@ export const blocks63a: Block[] = [
       { code: '  return Optional.empty();', note: 'the explicit absence — never null' },
       { code: '}', note: undefined },
     ],
-    note: 'Two lines changed against the old finder — the signature and the two returns — and yet every caller in the club changes shape with it. The compiler now forces the question the old contract only hoped someone would ask: what should happen when the box comes back empty?',
+    note: 'Two lines changed against the old finder — the signature and the two returns. Yet every caller in the club changes shape with it. The compiler now forces the question the old contract only hoped someone would ask. What should happen when the box comes back empty?',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'Immutable now, thread-safe later — the ch. 7 doorstep',
-    text: 'The box never changes its mind: present stays present, empty stays empty, and no method mutates the container. That immutability is doing quiet work today — an honest box can be shared, cached and passed around without defensive copies. It will do louder work in chapter 7, where the concurrency lesson prices visibility and safe publication: an object that cannot change after construction is the easiest thing in the world to share between threads. Remember the shape; the memory model will cash it.',
+    text: 'The box never changes its mind. Present stays present. Empty stays empty. No method mutates the container. That immutability is doing quiet work today. An honest box can be shared, cached and passed around without defensive copies. It will do louder work in chapter 7. There, the concurrency lesson prices visibility and safe publication. An object that cannot change after construction is the easiest thing in the world to share between threads. Remember the shape. The memory model will cash it. A box that cannot change is a box two people can share without arguing.',
   },
   {
     kind: 'para',
-    text: 'The finder above walks the roster the 6.1 way, with the for-each loop — but lesson 6.2 already built the better walk, and its name is this lesson’s door. The streams chapter ended its pipelines in terminals, and the search-shaped terminal, findFirst, was built knowing this lesson was coming: it does not return a Member and it does not return null — it returns the box. The three searches that open the next section walk out of 6.2’s door, and each comes back carrying a different verdict in the same honest shape: present, present, and empty.',
+    text: 'The finder above walks the roster the 6.1 way, with the for-each loop. But lesson 6.2 already built the better walk. Its name is this lesson’s door. The streams chapter ended its pipelines in terminals. And the search-shaped terminal, findFirst, was built knowing this lesson was coming. It does not return a Member. It does not return null. It returns the box. The three searches that open the next section walk out of 6.2’s door. Each comes back carrying a different verdict in the same honest shape: present, present, and empty.',
   },
 ]
 
@@ -255,7 +255,7 @@ export const blocks63b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Lesson 6.2’s census sorted the terminals into two shelves: the ones that always have an answer — count, which answered 5 on the whole roster — and the ones that can come back empty-handed. The search-shaped terminal is findFirst, and it lives on the second shelf by design: it returns an Optional of whatever the stream carries. The laziness verdict still governs underneath — the pipeline is a recipe, not a computation, and nothing runs until the terminal — and findFirst is the switch that runs the recipe only as far as the first match, then stops. So the club’s searches now have an honest ending: not a bare reference, not a null, but a box whose state is the answer’s honesty.',
+    text: 'Which shelf does a search belong on? Think, then read on. Lesson 6.2’s census sorted the terminals into two shelves. Shelf one: the terminals that always have an answer. count answered 5 on the whole roster. Shelf two: the terminals that can come back empty-handed. The search-shaped terminal is findFirst. It lives on the second shelf by design. It returns an Optional of whatever the stream carries. The laziness verdict still governs underneath. The pipeline is a recipe, not a computation. Nothing runs until the terminal. And findFirst is the switch that runs the recipe only as far as the first match. Then it stops. So the club’s searches now have an honest ending. Not a bare reference. Not a null. A box whose state is the answer’s honesty.',
   },
   {
     kind: 'algorithm',
@@ -266,40 +266,40 @@ export const blocks63b: Block[] = [
       { code: "        .filter(m -> m.tier() == 'G')", note: 'keeps the two guides — Asha and Esha' },
       { code: '        .findFirst();', note: 'the search terminal — stops at the first match' },
     ],
-    note: 'The box comes back present, holding Asha — 34, Pune, tier G, fee 2,400 — and it is the roster order, not luck, that decides which guide walks out first. Esha, the other guide with the same 2,400-rupee year, is never even visited: the walk stops at the first match the encounter order offers.',
+    note: 'The box comes back present, holding Asha — 34, Pune, tier G, fee 2,400. And it is the roster order, not luck, that decides which guide walks out first. Esha, the other guide with the same 2,400-rupee year, is never even visited. The walk stops at the first match the encounter order offers.',
   },
   {
     kind: 'para',
-    text: 'Walk the first search slowly, because every later walk repeats its shape. The roster is an ArrayList, and 6.1’s List law holds: insertion order survives every walk — Asha, Bala, Chetan, Divya, Esha, forever. The filter keeps the two members whose tier letter is G, the same guides filter 6.2 priced at 2 of 5 with fees 4,800. The terminal walks that filtered stream in encounter order and stops at the first element: Asha. The box comes back present, holding the guide Asha — her fee 2,400 and her city Pune ride inside — and the honest sentence reads: the first tier-G guide is Asha, because the roster order says so.',
+    text: 'Walk the first search slowly. Every later walk repeats its shape. The roster is an ArrayList, and 6.1’s List law holds. Insertion order survives every walk: Asha, Bala, Chetan, Divya, Esha, forever. The filter keeps the two members whose tier letter is G. That is the same guides filter 6.2 priced at 2 of 5, with fees 4,800. The terminal walks that filtered stream in **encounter order** — the order the stream meets its elements — and stops at the first one: Asha. The box comes back present, holding the guide Asha. Her fee 2,400 and her city Pune ride inside. The honest sentence reads: the first tier-G guide is Asha, because the roster order says so. Count on your fingers if it helps. The club does.',
   },
   {
     kind: 'para',
-    text: 'The second search looks for the first member from Delhi, and its walk is longer — that is the lesson inside it. The encounter order offers Asha: Pune — refused. Bala: Nashik — refused. Chetan: Pune — refused. Then Divya: Delhi — matched, and the walk stops. The box comes back present, holding Divya, 25, Delhi, tier T, fee 1,800 — the fourth member is the first from Delhi. Esha is also from Delhi, and she never gets a turn: findFirst answers "first in the encounter order", never "the only one". A reader who forgets that will write code that assumes Divya is the club’s only Delhi member — the box never claimed it, and neither should the caller.',
+    text: 'The second search looks for the first member from Delhi. Its walk is longer — and that is the lesson inside it. Watch the encounter order offer one member at a time. Asha: Pune — refused. Bala: Nashik — refused. Chetan: Pune — refused. Then Divya: Delhi — matched. The walk stops. The box comes back present, holding Divya, 25, Delhi, tier T, fee 1,800. The fourth member is the first from Delhi. Esha is also from Delhi — and she never gets a turn. findFirst answers "first in the encounter order", never "the only one". A reader who forgets that will write code assuming Divya is the club’s only Delhi member. The box never claimed it. Neither should the caller. Try it yourself before the code runs. Predict, then check.',
   },
   {
     kind: 'para',
-    text: 'The third search hunts a tier-Z member — a tier the club invented for the search, because no member of 2026 carries it. The filter keeps nobody; the count of the same filtered stream is 0; and findFirst, faced with an empty filtered stream, does the honest thing: it returns Optional.empty. Not null — the terminal never returns the null reference. Not an exception — nothing failed; the search worked perfectly and found nothing, which is a normal, expected, typed outcome. This is the empty pipeline verdict, and it is worth saying twice because the old world offered only two shapes here (null or crash): the empty box is a third shape, a value of a type, a box the caller can hold, pass along, and question. And findFirst is not alone — the max and average terminals return boxes too, which is why 6.2’s honest mean 2,080 lived inside an OptionalDouble all along, waiting for this lesson to name it.',
+    text: 'The third search hunts a tier-Z member. That is a tier the club invented for the search, because no member of 2026 carries it. The filter keeps nobody. The count of the same filtered stream is 0. And findFirst, faced with an empty filtered stream, does the honest thing. It returns Optional.empty. Not null — the terminal never returns the null reference. Not an exception — nothing failed. The search worked perfectly and found nothing. That is a normal, expected, typed outcome. This is the empty pipeline verdict. It is worth saying twice, because the old world offered only two shapes here: null or crash. The empty box is a third shape. A value of a type. A box the caller can hold, pass along, and question. And findFirst is not alone. The max and average terminals return boxes too. That is why 6.2’s honest mean 2,080 lived inside an **OptionalDouble** — the double world’s own box — all along, waiting for this lesson to name it. Say it once more, slowly: the search found nothing, and nothing is an answer.',
   },
   {
     kind: 'figure',
-    caption: 'The findFirst walks. The roster holds its insertion order — Asha, Bala, Chetan, Divya, Esha. Search 1 (tier G) stops at Asha, the first of the two guides, fee 2,400. Search 2 (city Delhi) refuses Asha, Bala and Chetan — Pune, Nashik, Pune — and stops at Divya: the fourth is first. Search 3 (tier Z) matches nobody, and the terminal hands back Optional.empty — not null, not an exception.',
+    caption: 'The findFirst walks. The roster holds its insertion order — Asha, Bala, Chetan, Divya, Esha. Search 1 (tier G) stops at Asha, the first of the two guides, fee 2,400. Search 2 (city Delhi) refuses Asha, Bala and Chetan — Pune, Nashik, Pune — and stops at Divya. The fourth is first. Search 3 (tier Z) matches nobody, and the terminal hands back Optional.empty — not null, not an exception.',
     svg: jav63FindFirstSvg(),
   },
   {
     kind: 'example',
-    title: 'Illustration 1. Route three searches through findFirst and predict the box each returns',
+    title: 'Illustration 1. Send three searches through findFirst — predict the box each brings back',
     steps: [
-      'Take the roster in the order the ArrayList keeps — Asha, Bala, Chetan, Divya, Esha — and route the first search through 6.2’s door: the stream filtered on the guide tier, ended in findFirst. The filter keeps two of the five, Asha and Esha, and the walk meets Asha first, so the box comes back present, holding Asha: 34, Pune, tier G, fee 2,400.',
-      'So, predict before running anything: the box is present and its single value is the guide Asha — her 2,400-rupee year and her Pune membership ride inside the box — while Esha, the other guide with the other 2,400-rupee year, is never visited, because findFirst stops at the first match the encounter order offers.',
-      'Now, route the Delhi search: the filter keeps members from Delhi, and the walk refuses three in a row — Asha from Pune, Bala from Nashik, Chetan from Pune — before it meets Divya, the fourth member, from Delhi. The box comes back present, holding Divya: 25, Delhi, tier T, fee 1,800 — the fourth is first, and Esha’s Delhi membership never gets its turn.',
-      'Check the remaining two hunts: the tier-M search refuses Asha and Bala, then meets Chetan, 41, Pune, tier M, fee 2,000 — a present box holding the first maintenance-tier member; and the tier-Z search meets nobody at all — the filter keeps nothing, the count of the same filtered stream is 0, and findFirst hands back the empty box.',
-      'Hence the three verdicts in one shape: present holding Asha, present holding Divya, and empty — no null anywhere, no exception anywhere, and every caller of every one of the searches faces the same honest question: which door out of the box?',
+      'Take the roster in the order the ArrayList keeps — Asha, Bala, Chetan, Divya, Esha — and send the first search through 6.2’s door: the stream filtered on the guide tier, ended in findFirst. The filter keeps two of the five, Asha and Esha. The walk meets Asha first. So the box comes back present, holding Asha: 34, Pune, tier G, fee 2,400.',
+      'So, predict before running anything. The box is present. Its single value is the guide Asha. Her 2,400-rupee year and her Pune membership ride inside the box. Esha — the other guide, with the other 2,400-rupee year — is never visited. findFirst stops at the first match the encounter order offers.',
+      'Now, send the Delhi search through. The filter keeps members from Delhi. The walk refuses three in a row — Asha from Pune, Bala from Nashik, Chetan from Pune. Then it meets Divya, the fourth member, from Delhi. The box comes back present, holding Divya: 25, Delhi, tier T, fee 1,800. The fourth is first. And Esha’s Delhi membership never gets its turn.',
+      'Check the remaining two hunts. The tier-M search refuses Asha and Bala, then meets Chetan, 41, Pune, tier M, fee 2,000 — a present box holding the first maintenance-tier member. The tier-Z search meets nobody at all. The filter keeps nothing. The count of the same filtered stream is 0. And findFirst hands back the empty box.',
+      'Hence the three verdicts, all in one shape: present holding Asha, present holding Divya, and empty. No null anywhere. No exception anywhere. And every caller of every one of the searches faces the same honest question. Which door out of the box?',
     ],
-    answer: 'The guide search returns a present box holding Asha (Pune, fee 2,400); the Delhi search returns a present box holding Divya (Delhi, fee 1,800) — the fourth member is the first from Delhi; the tier-M hunt holds Chetan (Pune, fee 2,000); and the tier-Z hunt returns Optional.empty — the empty verdict, not null and not an exception.',
+    answer: 'The guide search returns a present box holding Asha (Pune, fee 2,400). The Delhi search returns a present box holding Divya (Delhi, fee 1,800) — the fourth member is the first from Delhi. The tier-M hunt holds Chetan (Pune, fee 2,000). And the tier-Z hunt returns Optional.empty — the empty verdict, not null and not an exception.',
   },
   {
     kind: 'table',
-    caption: 'The four walks of the season — the filter, the walk in roster order, and the box each returns. Every box is predictable before the program runs.',
+    caption: 'The four walks of the season. The filter, the walk in roster order, and the box each returns. Every box is predictable before the program runs.',
     head: ['Search', 'The filter keeps', 'The walk, in roster order', 'The box comes back'],
     rows: [
       ['the first guide', 'tier G — Asha and Esha', 'Asha matches; the walk stops', 'present — holds Asha (Pune, fee 2,400)'],
@@ -312,11 +312,11 @@ export const blocks63b: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'The early stop — laziness priced on the guide search',
-    text: 'The laziness census of 6.2 said intermediates do nothing until the terminal runs; findFirst sharpens the verdict at the far end. Once the walk meets Asha, the terminal stops pulling — Esha is never offered to the filter, never tested, never visited. On a five-member roster the saving is nothing; on the club’s full ten-season archive it is the difference between reading one ledger page and reading the whole cabinet. The shape to remember: a short-circuiting terminal asks the source for exactly as many elements as it needs, and the encounter order decides which ones.',
+    text: 'The laziness census of 6.2 said intermediates do nothing until the terminal runs. findFirst sharpens that verdict at the far end. Once the walk meets Asha, the terminal stops pulling. Esha is never offered to the filter. Never tested. Never visited. On a five-member roster the saving is nothing. On the club’s full ten-season archive, it is the difference between reading one ledger page and reading the whole cabinet. Remember this shape. A short-circuiting terminal asks the source for exactly as many elements as it needs. And the encounter order decides which ones.',
   },
   {
     kind: 'para',
-    text: 'Why did the stream library choose boxes for these terminals at all? Because the alternatives were the two old doors, and 6.2’s terminals would have had to pick one. count always answers — an empty stream has a count, 0 — so count returns a long. sum always answers on numbers — 0 for an empty numeric stream — so sum returns a number. But findFirst on an empty stream has no honest member to return, max has no honest maximum, and average has no honest mean of nothing. Those terminals return boxes, so the empty case is typed, carried, and impossible to mistake for an answer. The design split is itself a lesson: box exactly where absence is possible, plain value exactly where it is not.',
+    text: 'Why did the stream library choose boxes for these terminals at all? Because the alternatives were the two old doors. And 6.2’s terminals would have had to pick one. count always answers. An empty stream has a count: 0. So count returns a long. sum always answers on numbers. 0 for an empty numeric stream. So sum returns a number. But findFirst on an empty stream has no honest member to return. max has no honest maximum. average has no honest mean of nothing. Those terminals return boxes. So the empty case is typed, carried, and impossible to mistake for an answer. The design split is itself a lesson. Box exactly where absence is possible. Plain value exactly where it is not. That is the rule, and the library never breaks it.',
   },
   {
     kind: 'heading',
@@ -324,7 +324,7 @@ export const blocks63b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'A box in hand is a question with a census for an answer. Java’s Optional offers a small, stable set of doors, and the club prices them the way it prices everything: by what each door does with a present box, and what the same door does with an empty one. The asking doors are isPresent and isEmpty — boolean answers, one for each way of asking, with isEmpty the newer spelling that arrived with Java 11. The consumer door is ifPresent — a lambda that rides the presence and is skipped by the empty box. The fallback doors are orElse and orElseGet. The exception door is orElseThrow. And the riding doors — map and flatMap — carry the value through a transform without ever leaving the box world. The next lesson section walks each door on the pinned walks; the figure overleaf draws the whole board at once.',
+    text: 'A box in hand is a question. The answer is a census. Java’s Optional offers a small, stable set of doors. And the club prices them the way it prices everything. What does each door do with a present box? What does the same door do with an empty one? The asking doors are **isPresent** and **isEmpty** — boolean doors that answer true or false. isEmpty is the newer spelling; it arrived with Java 11. The consumer door is **ifPresent** — a lambda that rides the presence; the empty box skips it. The fallback doors are **orElse** and **orElseGet** — doors that hand a ready answer back when the box is empty. The exception door is **orElseThrow** — the door that refuses the empty box with a chosen exception. And the riding doors — **map** and **flatMap** — carry the value through a transform without ever leaving the box world. The next lesson section walks each door on the pinned walks. The figure overleaf draws the whole board at once. Every door gets its own walk below. Take them one at a time.',
   },
   {
     kind: 'algorithm',
@@ -339,15 +339,15 @@ export const blocks63b: Block[] = [
       { code: '}', note: undefined },
       { code: 'm.ifPresent(g -> board.assign(g));', note: 'the consumer door — no ask, no unwrap, no leak' },
     ],
-    note: 'The third spelling is the craft answer: ifPresent takes 4.2’s Consumer — a lambda handed the value, returning nothing — runs it when the box is present, and skips it silently when the box is empty. The null check has vanished because there is no null to check; the box itself carries the branch.',
+    note: 'The third spelling is the craft answer. ifPresent takes 4.2’s **Consumer** — a lambda handed the value, returning nothing. It runs when the box is present. It is skipped silently when the box is empty. The null check has vanished. Why? There is no null to check. The box itself carries the branch.',
   },
   {
     kind: 'para',
-    text: 'Price the asking doors honestly, because they are the ones every beginner reaches for first. isPresent answers true when the box holds a value; isEmpty answers true when it holds nothing — the two spellings partition the states, and Java 11 brought the second so the empty case could be asked about directly instead of as a negation. They work. But the ground texts add a counsel the club adopts: the asking doors are a safety valve, not a residence. Many isPresent-and-get pairs are better written as ifPresent, orElse, orElseThrow — the specialized doors — because the specialized door names the intent, shortens the code, and cannot forget the empty branch. When you find yourself writing the third isPresent in one method, stop and ask which door you were actually trying to open.',
+    text: 'Price the asking doors honestly. They are the ones every beginner reaches for first. isPresent answers true when the box holds a value. isEmpty answers true when it holds nothing. The two spellings partition the states. Java 11 brought the second, so the empty case could be asked about directly, not as a negation. They work. But the ground texts add a counsel, and the club adopts it. The asking doors are a safety valve, not a residence. Many isPresent-and-get pairs are better written as ifPresent, orElse, orElseThrow — the specialized doors. The specialized door names the intent. It shortens the code. It cannot forget the empty branch. When you find yourself writing the third isPresent in one method, stop. Ask which door you were actually trying to open. A question is cheap. A home is not.',
   },
   {
     kind: 'para',
-    text: 'The fallback doors deserve the census’s closest look, because they differ by one letter and by a whole price. orElse takes a value — a ready fallback, built before the call runs. orElseGet takes 4.2’s Supplier — a recipe with no arguments that produces a value when asked, and it is asked only when the box is empty. Both doors hand back the box’s value when the box is present; both hand back a fallback when it is empty. The difference is when the fallback gets built, and on the club’s two pinned walks — Chetan found, tier-Z not found — the difference becomes a ledger the next section prices to the rupee.',
+    text: 'The fallback doors deserve the census’s closest look. They differ by one letter — and by a whole price. orElse takes a value. A ready fallback, built before the call runs. orElseGet takes 4.2’s **Supplier** — a recipe with no arguments that produces a value when asked. And it is asked only when the box is empty. Both doors hand back the box’s value when the box is present. Both hand back a fallback when it is empty. The difference is when the fallback gets built. One letter. One price tag. Do not mix them up. On the club’s two pinned walks — Chetan found, tier-Z not found — the difference becomes a ledger. And the next section prices it to the rupee.',
   },
   {
     kind: 'algorithm',
@@ -356,36 +356,36 @@ export const blocks63b: Block[] = [
       { code: 'Member leadA = m.orElse(standbyMember);', note: 'a ready value — built before the call, every call' },
       { code: 'Member leadB = m.orElseGet(() -> desk.standby());', note: 'a supplier — run only when the box is empty' },
     ],
-    note: 'Both lines hand back Chetan when the tier-M box is present, and both hand back the standby when the tier-Z box is empty. The difference is not the answer; it is the building of it. The illustration that opens the next section runs the full four-case ledger on exactly these two doors.',
+    note: 'Both lines hand back Chetan when the tier-M box is present. Both hand back the standby when the tier-Z box is empty. The difference is not the answer. It is the building of it. The illustration that opens the next section runs the full four-case ledger on exactly these two doors.',
   },
   {
     kind: 'terms',
     items: [
       {
         term: 'findFirst',
-        def: 'The search-shaped terminal of 6.2: ends a pipeline with a box — present, holding the first match in encounter order, or empty when the filter matched nobody.',
+        def: 'The search-shaped terminal of 6.2. It ends a pipeline with a box. Present: the first match in encounter order. Empty: the filter matched nobody.',
       },
       {
         term: 'Encounter order',
-        def: 'The order a stream walks its source. The roster’s ArrayList keeps insertion order — Asha, Bala, Chetan, Divya, Esha — so the first match is the first in roster order.',
+        def: 'The order a stream walks its source. The roster’s ArrayList keeps insertion order — Asha, Bala, Chetan, Divya, Esha. So the first match is the first in roster order.',
       },
       {
         term: 'ifPresent',
-        def: 'The consumer door: hands the box’s value to a lambda when present, and skips the lambda entirely when the box is empty — the null check rewritten as a branch the box carries.',
+        def: 'The consumer door. It hands the box’s value to a lambda when present. It skips the lambda entirely when the box is empty. The null check, rewritten as a branch the box carries.',
       },
       {
         term: 'orElse',
-        def: 'The fallback door that takes a value: the caller’s ready answer for the empty case, built before the call regardless of the box’s state — the eager price.',
+        def: 'The fallback door that takes a value. The caller’s ready answer for the empty case, built before the call, whatever the box’s state — the eager price.',
       },
       {
         term: 'orElseGet',
-        def: 'The fallback door that takes 4.2’s Supplier — a deferred recipe the box runs only when it is empty. Same answers as orElse; different price for the present box.',
+        def: 'The fallback door that takes 4.2’s Supplier — a deferred recipe the box runs only when it is empty. Same answers as orElse. Different price for the present box.',
       },
     ],
   },
   {
     kind: 'para',
-    text: 'Two doors of the census remain, and both belong to the next section. The exception door, orElseThrow, reopens 5.1’s exception classes in a new role — not the crash of a forgotten check, but a chosen refusal the caller names in advance. And the riding doors, map and flatMap, answer the question the club has not yet dared ask: what happens when a search’s answer must itself go through another search? The board overleaf draws all the doors on one panel; then the lesson walks them in earnest.',
+    text: 'Two doors of the census remain. Both belong to the next section. The exception door, orElseThrow, reopens 5.1’s exception classes in a new role. Not the crash of a forgotten check — a chosen refusal the caller names in advance. And the riding doors, map and flatMap, answer a question the club has not yet dared ask. What happens when a search’s answer must itself go through another search? The board overleaf draws all the doors on one panel. Then the lesson walks them in earnest. Two doors left. Ready?',
   },
 ]
 
@@ -574,12 +574,12 @@ function jav63FlatMapCollapseSvg(): string {
 export const blocks63c: Block[] = [
   {
     kind: 'figure',
-    caption: 'The consumption board. Left, the two states of the box — present (the tier-M search holds Chetan) and empty (the tier-Z search holds nothing). Right, the doors out: the asking doors isPresent and isEmpty, the consumer door ifPresent, the fallback doors orElse and orElseGet, the exception door orElseThrow, and the riding doors map and flatMap. Every door respects the emptiness; none hands back a bare reference unprompted.',
+    caption: 'The consumption board. Left, the two states of the box — present (the tier-M search holds Chetan) and empty (the tier-Z search holds nothing). Right, the doors out: the asking doors isPresent and isEmpty; the consumer door ifPresent; the fallback doors orElse and orElseGet; the exception door orElseThrow; and the riding doors map and flatMap. Every door respects the emptiness. None hands back a bare reference unprompted.',
     svg: jav63BoardSvg(),
   },
   {
     kind: 'para',
-    text: 'The exception door deserves its own walk, because it is where 5.1’s exception classes come back in a new role. orElseThrow says: the empty box is not acceptable here, and when it happens, refuse with an exception I name. The door takes a supplier — an exception factory, in the ground’s exact phrase — so the exception object is built only at the moment it is thrown, never on every call: the same deferral orElseGet uses for values, spent here on failures. Write it on the guide search and an empty roster refuses with the club’s own IllegalStateException; call the door with no argument at all and it throws the NoSuchElementException — which is the same exception a blind unwrap throws, and that kinship is the warning at the heart of the honesty close below.',
+    text: 'The exception door deserves its own walk. It is where 5.1’s exception classes come back in a new role. orElseThrow says: the empty box is not acceptable here. When it happens, refuse — with an exception I name. The door takes a supplier — an exception factory, in the ground’s exact phrase. So the exception object is built only at the moment it is thrown, never on every call. That is the same deferral orElseGet uses for values, spent here on failures. Write it on the guide search, and an empty roster refuses with the club’s own IllegalStateException. Call the door with no argument at all, and it throws the NoSuchElementException. That is the same exception a blind unwrap throws. And that kinship is the warning at the heart of the honesty close below. A refusal you chose is not a crash. That difference matters.',
   },
   {
     kind: 'algorithm',
@@ -588,27 +588,27 @@ export const blocks63c: Block[] = [
       { code: 'Member lead = m.orElseThrow(', note: 'the exception door — the empty box refuses here' },
       { code: '    () -> new IllegalStateException("no guide on the roster"));', note: 'an exception factory — built only when thrown' },
     ],
-    note: 'The supplier form is the craft: an actual exception passed as a value would be constructed on every call, stack trace and all, and discarded whenever the box was present — the eager price paid on a failure. The factory defers the cost to the only call that needs it.',
+    note: 'The supplier form is the craft. An actual exception passed as a value would be constructed on every call — stack trace and all — and discarded whenever the box was present. The eager price, paid on a failure. The factory defers the cost to the only call that needs it.',
   },
   {
     kind: 'example',
-    title: 'Illustration 2. Price the orElse and orElseGet distinction on the tier-Z walk',
+    title: 'Illustration 2. Price the orElse and orElseGet split on the tier-Z walk',
     steps: [
-      'Take the tier-M search first: the roster order refuses Asha and Bala, then meets Chetan, the maintenance-tier member with the 2,000-rupee year — so the box arrives present, holding Chetan, and any fallback door is about to be tested against a full box.',
-      'So, price orElse against it: the fallback is an argument — a roster report built plate by plate, or any value whatsoever — and Java evaluates arguments before the call runs. The report is built in full, the door looks inside the box, finds Chetan, hands back Chetan — and the report is discarded. That is the eager price: paid on every call, needed or not.',
-      'Now, price orElseGet on the same full box: the fallback here is not a value but a supplier — 4.2’s deferred recipe, the same shape orElseThrow uses for its exception. The door looks inside the box, finds Chetan, and never runs the recipe: the report is not built, and the caller still receives Chetan.',
-      'Check the tier-Z walk: nobody matches, the box is empty, and both doors need the fallback. orElse hands back the report it already built on the way in; orElseGet runs its supplier now and hands back the freshly built report. Either way the caller receives a value — never null, and never the old contract’s silent nothing.',
-      'Hence the four-case ledger: of the four combinations, the only one that saves work is orElseGet on a present box — and that is exactly the case a cheap fallback makes irrelevant and an expensive fallback makes the whole point of the door.',
+      'Take the tier-M search first. The roster order refuses Asha and Bala, then meets Chetan — the maintenance-tier member with the 2,000-rupee year. So the box arrives present, holding Chetan. Any fallback door is about to be tested against a full box.',
+      'So, price orElse against it. The fallback is an argument — a roster report built plate by plate, or any value whatsoever. And Java evaluates arguments before the call runs. The report is built in full. The door looks inside the box. It finds Chetan. It hands back Chetan. And the report is discarded. That is the eager price: paid on every call, needed or not.',
+      'Now, price orElseGet on the same full box. The fallback here is not a value but a supplier — 4.2’s deferred recipe, the same shape orElseThrow uses for its exception. The door looks inside the box. It finds Chetan. It never runs the recipe. The report is not built. And the caller still receives Chetan.',
+      'Check the tier-Z walk. Nobody matches. The box is empty. Both doors need the fallback. orElse hands back the report it already built on the way in. orElseGet runs its supplier now, and hands back the freshly built report. Either way the caller receives a value. Never null. Never the old contract’s silent nothing.',
+      'Hence the four-case ledger. Of the four combinations, the only one that saves work is orElseGet on a present box. And that is exactly the case a cheap fallback makes irrelevant — and an expensive fallback makes the whole point of the door.',
     ],
-    answer: 'With the box holding Chetan, orElse builds the fallback anyway and hands back Chetan; orElseGet skips the build. With the empty tier-Z box, both build and both hand the fallback back. A cheap fallback reads fine on orElse; an expensive one belongs behind the supplier.',
+    answer: 'With the box holding Chetan, orElse builds the fallback anyway, and hands back Chetan. orElseGet skips the build. With the empty tier-Z box, both build, and both hand the fallback back. A cheap fallback reads fine on orElse. An expensive one belongs behind the supplier.',
   },
   {
     kind: 'para',
-    text: 'The riding doors finish the census, and they answer a question the club has been circling: what happens when the answer to one search must go through another? The map door lets a transform ride the presence. An Optional of Member, mapped on the city, becomes an Optional of String: the present box holding Asha becomes a present box holding Pune, and the transform never runs on an empty box — the empty box rides through as the empty box. Nothing nests, because a city is a plain value. The nest arrives the moment the transform itself returns a box.',
+    text: 'The riding doors finish the census. They answer a question the club has been circling. What happens when the answer to one search must go through another? The map door lets a transform ride the presence. An Optional of Member, mapped on the city, becomes an Optional of String. The present box holding Asha becomes a present box holding Pune. And the transform never runs on an empty box. The empty box rides through as the empty box. Nothing nests — because a city is a plain value. The nest arrives the moment the transform itself returns a box. Follow the box with your eyes. It never leaves the box world.',
   },
   {
     kind: 'para',
-    text: 'Say the guide search hands back its box, and the next question is the guide’s assigned trail — asked of a trail desk that answers with a box of its own, because a trail can be unassigned. With map, the desk’s answer box gets wrapped in another box: the caller holds an Optional holding an Optional holding the trail, a nest that compiles and reads miserably. flatMap is the door built for exactly this: the transform returns a box, and flatMap collapses one level — the box the desk returns becomes the box you hold. And the empty desk is where the door proves its honesty: a desk box that is empty collapses into one empty box, so the absence rides through instead of hiding inside a present wrapper.',
+    text: 'Say the guide search hands back its box. The next question is the guide’s assigned trail. You ask a trail desk — and the desk answers with a box of its own, because a trail can be unassigned. With map, the desk’s answer box gets wrapped in another box. The caller holds an Optional holding an Optional holding the trail. A nest that compiles — and reads miserably. flatMap is the door built for exactly this. The transform returns a box. And flatMap collapses one level: the box the desk returns becomes the box you hold. The empty desk is where the door proves its honesty. A desk box that is empty collapses into one empty box. So the absence rides through, instead of hiding inside a present wrapper. One box is enough. Two boxes is a riddle.',
   },
   {
     kind: 'algorithm',
@@ -619,13 +619,13 @@ export const blocks63c: Block[] = [
       { code: 'Optional<String> guideTrail = findGuide(roster)', note: 'the same search again' },
       { code: '    .flatMap(g -> trailDesk.assignedTrail(g));', note: 'the desk returns its own box — flatMap collapses it' },
     ],
-    note: 'The first chain never nests: a city is a plain String, so map wraps it in one box. The second chain would nest under map — the desk’s box inside the search’s box — so it rides flatMap instead, and the box the desk returns becomes the box the caller holds.',
+    note: 'The first chain never nests. A city is a plain String, so map wraps it in one box. The second chain would nest under map — the desk’s box inside the search’s box. So it rides flatMap instead. And the box the desk returns becomes the box the caller holds.',
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The two one-letter distinctions the registers ask cold',
-    text: 'orElse versus orElseGet is the first: same answers, different build time — the value is eager, the supplier deferred, and the exam loves a code fragment where an expensive fallback gets built behind a present box. map versus flatMap is the second: a transform returning a plain value rides map; a transform returning a box rides flatMap, and swapping them either nests (map on a box-returning transform) or fails to compile (flatMap handed a plain value). Both distinctions are standing multiple-choice material, and both are priced in this lesson’s exercises.',
+    text: 'orElse versus orElseGet is the first. Same answers, different build time. The value is eager; the supplier is deferred. And the exam loves a code fragment where an expensive fallback gets built behind a present box. map versus flatMap is the second. A transform returning a plain value rides map. A transform returning a box rides flatMap. Swap them, and the code either nests (map on a box-returning transform) or fails to compile (flatMap handed a plain value). Both distinctions are standing multiple-choice material. And both are priced in this lesson’s exercises.',
   },
   {
     kind: 'heading',
@@ -633,11 +633,11 @@ export const blocks63c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Every door priced so far has been an honest use, so the close prices the dishonest ones — the anti-pattern census, three doors never to open. First, the blind unwrap: get on a box nobody has asked about. On a present box it quietly hands back the value, which is why the habit forms; on an empty box it throws the NoSuchElementException, a crash the caller chose at nobody’s desk. The blind unwrap is the null problem reborn under a new name — the check forgotten again, now with a longer exception name to show for it. Second, never a field: an Optional field inside a class stores a box where a reference belongs. Third, never a parameter: a method taking an Optional parameter forces every caller to wrap before calling, and the parameter list is not where absence lives.',
+    text: 'Every door priced so far has been an honest use. So the close prices the dishonest ones — the anti-pattern census, three doors never to open. First, the **blind unwrap** — calling get on a box nobody has asked about. On a present box it quietly hands back the value. That is why the habit forms. On an empty box it throws the NoSuchElementException — a crash the caller chose at nobody’s desk. The blind unwrap is the null problem reborn under a new name. The check is forgotten again. Now it just has a longer exception name to show for it. Second, never a field. An Optional field inside a class stores a box where a reference belongs. Third, never a parameter. A method taking an Optional parameter forces every caller to wrap before calling. And the parameter list is not where absence lives. The census is short. Learn it like a song.',
   },
   {
     kind: 'table',
-    caption: 'The anti-pattern census — the three doors never to open, the trap each sets, and the honest form each hides.',
+    caption: 'The anti-pattern census. The three doors never to open, the trap each sets, and the honest form each hides.',
     head: ['The door never to open', 'The trap', 'The honest form'],
     rows: [
       ['the blind unwrap', 'get on a box nobody asked about — the NoSuchElementException on the empty box, the null problem reborn', 'ask first, or better, use a door that answers the emptiness — orElse, orElseThrow, ifPresent'],
@@ -647,17 +647,17 @@ export const blocks63c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The Effective Java item 55 verdict gathers the census into one sentence: return optionals judiciously. The box is a return type — the right shape exactly when a method might be unable to return a result and the callers must face that possibility every time. It is never a field, never a parameter, never a key or a value in a map: an empty box as a map key becomes a second way to say a key is absent, and the map already has an honest absent key. The verdict adds two refinements the club keeps on the wall. Never wrap a container type: a method that might return no members returns an empty List from 6.1’s census, not a box around one — the empty collection is already honest. And never return null from an Optional-returning method: that is the old contract hiding inside the new one, the one lie the type system still cannot see.',
+    text: 'The Effective Java item 55 verdict gathers the census into one sentence: return optionals judiciously. The box is a return type. It is the right shape exactly when a method might be unable to return a result — and the callers must face that possibility every time. It is never a field. Never a parameter. Never a key or a value in a map. An empty box as a map key becomes a second way to say a key is absent. And the map already has an honest absent key. The verdict adds two refinements, and the club keeps them on the wall. Never wrap a container type. A method that might return no members returns an empty List from 6.1’s census — not a box around one. The empty collection is already honest. And never return null from an Optional-returning method. That is the old contract hiding inside the new one. The one lie the type system still cannot see. One sentence, three refusals, two refinements. It fits on one wall card.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The item 55 verdict, on the club wall',
-    text: 'Return an Optional exactly where absence is a normal, expected outcome — the search that can find nobody, the lookup that can miss. Never as a field: storage holds references; getters may box at the door. Never as a parameter: callers pass plain references, and the callee does its own wrapping on the way out. Never as a map key or value, and never as an element in a collection: absent keys and empty collections already say absence honestly. Never wrap a List, a Map, a stream or an array in a box — return the empty container instead. And never, never return null from a method whose signature promised a box.',
+    text: 'Return an Optional exactly where absence is a normal, expected outcome — the search that can find nobody, the lookup that can miss. Never as a field. Storage holds references; getters may box at the door. Never as a parameter. Callers pass plain references, and the callee does its own wrapping on the way out. Never as a map key or value. Never as an element in a collection. Absent keys and empty collections already say absence honestly. Never wrap a List, a Map, a stream or an array in a box — return the empty container instead. And never, never return null from a method whose signature promised a box. In five-year-old words: the box is how a method answers a question. It is not a place to keep things. It belongs at the return — the way out — and nowhere else. Fields hold plain things. Callers hand over plain things. And a promise of a box must never be broken with a null.',
   },
   {
     kind: 'para',
-    text: 'One honesty remains, and it is the oldest echo in the book: the two worlds of ch. 2 and 4.3. An Optional of Integer is a box holding a box — the int wears its Integer wrapper inside a container that itself lives on the heap, two levels of boxing where a primitive world needs none. So the primitive streams of 6.2 pair with their own containers: OptionalInt, OptionalLong and OptionalDouble, the primitive worlds’ own boxes, carrying most — not quite all — of the doors of the general box. The fee pipeline prices the shape: the roster stream mapped to the five fees, 2,400, 1,800, 2,000, 1,800 and 2,400, ends in findFirst as an OptionalInt holding 2,400 — Asha’s fee, first in roster order — and the same pipeline’s average terminal hands back an OptionalDouble holding the honest mean 2,080. Even the unwraps keep their own spellings — getAsInt and getAsDouble — because these are not Optional at all, and pretending otherwise is exactly the box-holding-a-box the primitive worlds exist to avoid.',
+    text: 'One honesty remains. It is the oldest echo in the book: the two worlds of ch. 2 and 4.3. An Optional of Integer is a box holding a box. The int wears its Integer wrapper inside a container that itself lives on the heap. Two levels of boxing — where a primitive world needs none. So the primitive streams of 6.2 pair with their own containers. Meet **OptionalInt**, **OptionalLong** and OptionalDouble — the primitive worlds’ own boxes, carrying most (not quite all) of the doors of the general box. The fee pipeline prices the shape. The roster stream mapped to the five fees — 2,400, 1,800, 2,000, 1,800 and 2,400 — ends in findFirst as an OptionalInt holding 2,400. Asha’s fee, first in roster order. The same pipeline’s average terminal hands back an OptionalDouble holding the honest mean 2,080. Even the unwraps keep their own spellings — getAsInt and getAsDouble. These are not Optional at all. Pretending otherwise is exactly the box-holding-a-box the primitive worlds exist to avoid. A box inside a box is heavy. The primitive worlds travel light.',
   },
   {
     kind: 'algorithm',
@@ -670,48 +670,48 @@ export const blocks63c: Block[] = [
       { code: '    .mapToInt(m -> m.fee())', note: 'the same primitive pipeline' },
       { code: '    .average();', note: 'holds the honest mean 2,080' },
     ],
-    note: 'A general Optional of Integer here would box the fee twice — the 4.3 echo priced at the worst possible spot. The primitive containers keep the search shape honest: present holding the primitive, empty when the pipeline matched nothing.',
+    note: 'A general Optional of Integer here would box the fee twice. The 4.3 echo, priced at the worst possible spot. The primitive containers keep the search shape honest. Present: holding the primitive. Empty: when the pipeline matched nothing.',
   },
   {
     kind: 'equation',
     latex: '\\frac{2400 + 1800 + 2000 + 1800 + 2400}{5} = \\frac{10400}{5} = 2080',
-    note: 'The honest mean the box carries: the five fees total 10,400 rupees, and the average terminal hands back an OptionalDouble holding 2,080 — the same mean 6.2’s census computed, now riding inside the primitive world’s own container.',
+    note: 'The honest mean the box carries. The five fees total 10,400 rupees. The average terminal hands back an OptionalDouble holding 2,080 — the same mean 6.2’s census computed, now riding inside the primitive world’s own container.',
   },
   {
     kind: 'terms',
     items: [
       {
         term: 'Blind unwrap',
-        def: 'Calling get on a box nobody has asked about: quiet success on a present box, NoSuchElementException on an empty one — the null problem reborn under a new name.',
+        def: 'Calling get on a box nobody has asked about. Quiet success on a present box. NoSuchElementException on an empty one. The null problem, reborn under a new name.',
       },
       {
         term: 'orElseThrow',
-        def: 'The exception door: refuses the empty box with a caller-named exception, built by a supplier only at the throw — 5.1’s classes reborn as a chosen refusal.',
+        def: 'The exception door. It refuses the empty box with a caller-named exception, built by a supplier only at the throw — 5.1’s classes reborn as a chosen refusal.',
       },
       {
         term: 'flatMap',
-        def: 'The riding door for box-returning transforms: the box the transform returns becomes the box you hold — one level collapsed, the nest avoided.',
+        def: 'The riding door for box-returning transforms. The box the transform returns becomes the box you hold. One level collapsed. The nest avoided.',
       },
       {
         term: 'OptionalInt · OptionalLong · OptionalDouble',
-        def: 'The primitive worlds’ own boxes, paired with the primitive streams of 6.2 — an Optional of Integer would be a box holding a box, the 4.3 echo priced twice.',
+        def: 'The primitive worlds’ own boxes, paired with the primitive streams of 6.2. An Optional of Integer would be a box holding a box — the 4.3 echo, priced twice.',
       },
     ],
   },
   {
     kind: 'para',
-    text: 'The doorstep next. Chapter 7 opens the concurrency season: atomicity and visibility priced on a broken counter, the memory model’s happens-before, immutability and safe publication, the executors, and the concurrent collections — this chapter’s census made thread-safe. The immutable box crosses that doorstep ahead of everything else: a container that never changes after construction is the easiest object in the language to share between threads, and the box the club learned to open honestly this season will need no new lessons to be handed to two threads at once. The shelves, the pipelines and the honesty box are the whole inheritance the next chapter spends.',
+    text: 'The doorstep comes next. Chapter 7 opens the concurrency season. Atomicity and visibility, priced on a broken counter. The memory model’s happens-before. Immutability and safe publication. The executors. And the concurrent collections — this chapter’s census, made thread-safe. The immutable box crosses that doorstep ahead of everything else. A container that never changes after construction is the easiest object in the language to share between threads. And the box the club learned to open honestly this season will need no new lessons to be handed to two threads at once. The shelves, the pipelines and the honesty box are the whole inheritance the next chapter spends. Take the box with you. It is already ready.',
   },
   {
     kind: 'para',
-    text: 'And so the unit’s three lessons stand together. Lesson 6.1 shelved the roster — the two-family split, the orders, the O-table, the fail-fast trap. Lesson 6.2 streamed it — the lazy pipeline, the guides filter, the terminals, the grouping census. This lesson gave the searches their honest ending: the null contract retired, the three factories, the findFirst walks, the doors out of the box, the anti-pattern census and the judicious verdict. The review lesson recites all three together; the club’s 2026 season closes with every search it can run answering in one honest shape — a box, present or empty, that no caller can forget to face.',
+    text: 'And so the unit’s three lessons stand together. Lesson 6.1 shelved the roster — the two-family split, the orders, the O-table, the fail-fast trap. Lesson 6.2 streamed it — the lazy pipeline, the guides filter, the terminals, the grouping census. And this lesson gave the searches their honest ending. The null contract, retired. The three factories. The findFirst walks. The doors out of the box. The anti-pattern census and the judicious verdict. The review lesson recites all three together. And the club’s 2026 season closes with every search it can run answering in one honest shape. A box — present or empty — that no caller can forget to face. Three lessons. One honest shape.',
   },
   {
     kind: 'quiz',
     title: 'Check yourself',
     items: [
       {
-        q: 'The roster desk answers a name lookup with a reference that might be null — the name might be misspelled. Which factory call wraps that answer honestly?',
+        q: 'The roster desk answers a name lookup with a reference that might be null. The name might be misspelled, after all. Which factory call wraps that answer honestly?',
         options: [
           'Optional.of(ref) — the of factory accepts any reference, null included, and stores it in the box.',
           'Optional.empty() — the empty factory takes the reference and records what was absent.',
@@ -720,7 +720,7 @@ export const blocks63c: Block[] = [
           'Optional.ofNullable(ref) — a non-null reference arrives in a present box, and null arrives as the empty box.',
         ],
         answer: 4,
-        explain: 'Option 4 is the honest factory: ofNullable wraps a non-null reference as present and absorbs null into the empty box, so the desk’s maybe-null answer becomes an honest box with no caller-side check. Option 0 is the factory-door NPE — of refuses null on the spot, exactly the crash the strict factory exists to throw. Option 1 invents an argument empty does not take — the explicit-absence factory is a no-argument call that knows nothing about what was absent. Option 2 keeps the null check at every call site, which is the remembering burden the box was built to retire. Option 3 swaps the two factories — it describes of, not ofNullable; the honest one never throws on null.',
+        explain: 'Option 4 is the honest factory. ofNullable wraps a non-null reference as present. It absorbs null into the empty box. So the desk’s maybe-null answer becomes an honest box, with no caller-side check. Option 0 is the factory-door NPE — of refuses null on the spot, exactly the crash the strict factory exists to throw. Option 1 invents an argument empty does not take. The explicit-absence factory is a no-argument call; it knows nothing about what was absent. Option 2 keeps the null check at every call site — the remembering burden the box was built to retire. Option 3 swaps the two factories. It describes of, not ofNullable. The honest one never throws on null.',
       },
       {
         q: 'The pipeline filters the roster on tier Z — a tier no member of 2026 carries — and ends in findFirst. What does the terminal hand back?',
@@ -732,10 +732,10 @@ export const blocks63c: Block[] = [
           'The box stays open and waiting — the pipeline is lazy, so findFirst blocks until a tier-Z member joins.',
         ],
         answer: 0,
-        explain: 'Option 0 is the pinned verdict: the filter matches nobody, findFirst still runs to its end, and the terminal hands back Optional.empty — the count on the same filtered walk is 0, and the box says so without lying. Option 1 is the old world — findFirst never returns the null reference, and retiring that answer is the box’s whole purpose. Option 2 confuses the terminal with the blind unwrap: the NoSuchElementException comes from calling get on the empty box afterwards, never from the search itself. Option 3 invents a collection — a search terminal returns a box; an empty list is what a collection-returning method should return instead of wrapping one in a box. Option 4 misreads the laziness census — lazy means nothing runs until the terminal, not that the terminal waits on the future.',
+        explain: 'Option 0 is the pinned verdict. The filter matches nobody. findFirst still runs to its end. And the terminal hands back Optional.empty. The count on the same filtered walk is 0, and the box says so without lying. Option 1 is the old world. findFirst never returns the null reference, and retiring that answer is the box’s whole purpose. Option 2 confuses the terminal with the blind unwrap. The NoSuchElementException comes from calling get on the empty box afterwards — never from the search itself. Option 3 invents a collection. A search terminal returns a box; an empty list is what a collection-returning method should return instead of wrapping one in a box. Option 4 misreads the laziness census. Lazy means nothing runs until the terminal — not that the terminal waits on the future.',
       },
       {
-        q: 'The tier-M search comes back present — the box holds Chetan — and the call ends in a fallback door whose fallback is expensive: a roster report built plate by plate. Which pricing is honest?',
+        q: 'The tier-M search comes back present — the box holds Chetan. The call ends in a fallback door, and the fallback is expensive: a roster report built plate by plate. Which pricing is honest?',
         options: [
           'Both orElse and orElseGet build the report only when the box is empty — the fallback is always deferred.',
           'Neither ever builds it — the box is present, so the fallback argument is ignored and never constructed.',
@@ -744,10 +744,10 @@ export const blocks63c: Block[] = [
           'orElse skips the report when the box holds Chetan, and orElseGet throws because the box is present.',
         ],
         answer: 3,
-        explain: 'Option 3 is the priced split: orElse takes a value, and Java evaluates the argument before the call — so the report is built in full even though Chetan makes it useless, and the eager price is paid on every present box. orElseGet takes 4.2’s Supplier, a recipe the box runs only when it is empty, so the present box never builds anything. Option 0 lends orElse a laziness it does not have — only the supplier defers. Option 1 forgets eager argument evaluation — the orElse fallback is constructed before the door ever looks inside the box. Option 2 swaps the two doors entirely. Option 4 invents a crash — a present box makes orElseGet skip the supplier quietly; nothing throws.',
+        explain: 'Option 3 is the priced split. orElse takes a value, and Java evaluates the argument before the call. So the report is built in full even though Chetan makes it useless — the eager price, paid on every present box. orElseGet takes 4.2’s Supplier, a recipe the box runs only when it is empty. So the present box never builds anything. Option 0 lends orElse a laziness it does not have — only the supplier defers. Option 1 forgets eager argument evaluation — the orElse fallback is constructed before the door ever looks inside the box. Option 2 swaps the two doors entirely. Option 4 invents a crash — a present box makes orElseGet skip the supplier quietly. Nothing throws.',
       },
       {
-        q: 'Following the Effective Java verdict on optionals: which of these five uses is the honest one?',
+        q: 'Following the Effective Java verdict on optionals, which of these five uses is the honest one?',
         options: [
           'An Optional field inside the Member class, holding the member’s assigned trail whenever one exists.',
           'A search method declared with an Optional parameter, so every caller must wrap the candidate member first.',
@@ -756,10 +756,10 @@ export const blocks63c: Block[] = [
           'An ArrayList of Optional of Member, one box per roster seat, so every slot can hold nothing.',
         ],
         answer: 2,
-        explain: 'Option 2 is the item 55 verdict: the return type is where the box lives — a search whose failure is a normal outcome declares it in the signature, and every caller faces the emptiness because the compiler guarantees the facing. Option 0 puts the box in a field — storage holds references, and a getter may box at the door when absence is a real outcome. Option 1 puts it in a parameter — the parameter list is not where absence lives, and forcing every caller to wrap is a tax the verdict refuses. Option 3 makes the empty box a second way to say a key is absent — needless complexity, since the map already has an honest absent key. Option 4 nests boxes inside a collection — the empty list is the honest empty collection, and a list of boxes makes every reader unwrap every seat.',
+        explain: 'Option 2 is the item 55 verdict. The return type is where the box lives. A search whose failure is a normal outcome declares it in the signature, and every caller faces the emptiness — the compiler guarantees the facing. Option 0 puts the box in a field. Storage holds references; a getter may box at the door when absence is a real outcome. Option 1 puts it in a parameter. The parameter list is not where absence lives, and forcing every caller to wrap is a tax the verdict refuses. Option 3 makes the empty box a second way to say a key is absent — needless complexity, since the map already has an honest absent key. Option 4 nests boxes inside a collection. The empty list is the honest empty collection, and a list of boxes makes every reader unwrap every seat.',
       },
       {
-        q: 'The fee census goes primitive: the roster stream maps each member to the fee int and ends in findFirst. What does the terminal hand back, and why?',
+        q: 'The fee census goes primitive. The roster stream maps each member to the fee int and ends in findFirst. What does the terminal hand back, and why?',
         options: [
           'An Optional of Integer — the box wraps the fee exactly as it would wrap any reference.',
           'A plain int — the primitive world cannot fail, so the terminal defaults to 0 when nothing matches.',
@@ -768,7 +768,7 @@ export const blocks63c: Block[] = [
           'Nothing — the primitive streams refuse findFirst and offer only sum, count and average.',
         ],
         answer: 2,
-        explain: 'Option 2 is the 4.3 two-worlds echo: the mapToInt pipeline is a primitive stream, so its search terminal returns the primitive world’s own container — an OptionalInt holding 2,400, Asha’s fee first in roster order, unwrapped through getAsInt rather than get. Option 0 is the double-box trap — an Optional of Integer boxes the fee twice, the exact cost OptionalInt exists to avoid. Option 1 invents a silent default — absence in the primitive world is still a box, and 0 is a fee-shaped lie a real member could actually pay. Option 3 confuses the terminals — average returns an OptionalDouble, but findFirst on an IntStream returns an OptionalInt. Option 4 is backwards — the primitive streams keep the search terminals and give them honest primitive boxes of their own.',
+        explain: 'Option 2 is the 4.3 two-worlds echo. The mapToInt pipeline is a primitive stream, so its search terminal returns the primitive world’s own container — an OptionalInt holding 2,400, Asha’s fee first in roster order, unwrapped through getAsInt rather than get. Option 0 is the double-box trap. An Optional of Integer boxes the fee twice — the exact cost OptionalInt exists to avoid. Option 1 invents a silent default. Absence in the primitive world is still a box, and 0 is a fee-shaped lie a real member could actually pay. Option 3 confuses the terminals. average returns an OptionalDouble, but findFirst on an IntStream returns an OptionalInt. Option 4 is backwards. The primitive streams keep the search terminals, and give them honest primitive boxes of their own.',
       },
     ],
   },
@@ -780,24 +780,24 @@ export const blocks63c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'The factory census, recited. Name the three factories, state what each takes, what each does with a non-null reference, and what each does with null — then say which one the roster desk’s name lookup belongs to, and why.',
+            q: 'The factory census, recited. Name the three factories. Say what each takes, what each does with a non-null reference, and what each does with null. Then say which one the roster desk’s name lookup belongs to — and why.',
             solution: [
-              'Take the three factories as the pins hold them: Optional.of, Optional.ofNullable and Optional.empty — three ways to make a box, and three different verdicts on a null argument.',
-              'So, Optional.of takes a reference and wraps it present — and refuses null at the factory door with the NullPointerException, because a present box must never hold nothing.',
-              'Now, Optional.ofNullable is the honest one: a non-null reference arrives in a present box, and null arrives as the empty box — no exception, no caller-side check, no remembering.',
-              'Check the third: Optional.empty takes no argument at all — the explicit absence, the box that holds nothing on purpose, made in one word.',
-              'Hence the desk: a lookup by name can miss — the miss is a null answer under the old contract — so the honest wrap is ofNullable; the miss becomes the empty box, and no caller ever remembers to check again.',
+              'Take the three factories as the pins hold them: Optional.of, Optional.ofNullable and Optional.empty. Three ways to make a box. Three different verdicts on a null argument.',
+              'So, Optional.of takes a reference and wraps it present. It refuses null at the factory door with the NullPointerException, because a present box must never hold nothing.',
+              'Now, Optional.ofNullable is the honest one. A non-null reference arrives in a present box. Null arrives as the empty box. No exception. No caller-side check. No remembering.',
+              'Check the third. Optional.empty takes no argument at all. It is the explicit absence — the box that holds nothing on purpose, made in one word.',
+              'Hence the desk. A lookup by name can miss. The miss is a null answer under the old contract. So the honest wrap is ofNullable. The miss becomes the empty box, and no caller ever remembers to check again.',
             ],
             answer: 'of refuses null at the door; ofNullable absorbs null into the empty box; empty takes nothing and is the explicit absence — the desk’s maybe-null lookup belongs to ofNullable.',
           },
           {
-            q: 'The findFirst walks, predicted. Before running anything, predict the box each search returns: the first tier-G guide; the first member from Delhi; the first tier-M member. Walk the roster order honestly each time, then say what the tier-Z hunt would return.',
+            q: 'The findFirst walks, predicted. Before running anything, predict the box each search returns: the first tier-G guide; the first member from Delhi; the first tier-M member. Walk the roster order honestly each time. Then say what the tier-Z hunt would return.',
             solution: [
-              'Take the roster order the ArrayList keeps — Asha, Bala, Chetan, Divya, Esha — the 6.1 insertion-order law that survives every walk.',
-              'So, the guide search: the filter keeps tier G, and the encounter order meets Asha first — the box is present, holding Asha, 34, Pune, fee 2,400; Esha, the other guide, waits behind and is never visited after the early stop.',
-              'Now, the Delhi search: the walk refuses Asha from Pune, Bala from Nashik and Chetan from Pune, then meets Divya — the fourth is first, and the box is present, holding Divya, 25, Delhi, fee 1,800; Esha’s Delhi membership never gets its turn.',
-              'Check the tier-M search: the walk refuses Asha and Bala, then meets Chetan — the box is present, holding Chetan, 41, Pune, fee 2,000, the first and only maintenance-tier member.',
-              'Hence the tier-Z hunt: no member of the five carries tier Z, the filter keeps nobody, and findFirst hands back the empty box — Optional.empty, not null, not an exception — the empty pipeline verdict with a match count of 0.',
+              'Take the roster order the ArrayList keeps — Asha, Bala, Chetan, Divya, Esha. That is the 6.1 insertion-order law, and it survives every walk.',
+              'So, the guide search. The filter keeps tier G. The encounter order meets Asha first. The box is present, holding Asha, 34, Pune, fee 2,400. Esha, the other guide, waits behind — never visited after the early stop.',
+              'Now, the Delhi search. The walk refuses Asha from Pune, Bala from Nashik and Chetan from Pune. Then it meets Divya — the fourth is first. The box is present, holding Divya, 25, Delhi, fee 1,800. And Esha’s Delhi membership never gets its turn.',
+              'Check the tier-M search. The walk refuses Asha and Bala, then meets Chetan. The box is present, holding Chetan, 41, Pune, fee 2,000 — the first and only maintenance-tier member.',
+              'Hence the tier-Z hunt. No member of the five carries tier Z. The filter keeps nobody. And findFirst hands back the empty box — Optional.empty, not null, not an exception. The empty pipeline verdict, with a match count of 0.',
             ],
             answer: 'Present boxes holding Asha (guide, fee 2,400), Divya (Delhi, fee 1,800) and Chetan (tier M, fee 2,000) — and the tier-Z hunt returns the empty box, honestly.',
           },
@@ -807,29 +807,29 @@ export const blocks63c: Block[] = [
         level: 'L2',
         questions: [
           {
-            q: 'The tier-Z box through every door. Route the empty box — the one the tier-Z search returns — through the asking doors, the consumer door, both fallback doors and the exception door. Predict what each door does, and say which doors leave a usable value in hand.',
+            q: 'The tier-Z box through every door. Route the empty box — the one the tier-Z search returns — through the asking doors, the consumer door, both fallback doors and the exception door. Predict what each door does. Then say which doors leave a usable value in hand.',
             solution: [
-              'Take the box the tier-Z search returns: the empty Optional — the filter matched nobody, and findFirst wrapped the nothing honestly.',
-              'So, the asking doors: isPresent answers false, and isEmpty answers true — the Java 11 spelling saying the same fact from the other side, so an if statement can branch on the emptiness directly.',
-              'Now, the consumer door: ifPresent takes the lambda — 4.2’s Consumer — and never runs it, because an empty box has no value to ride; the door returns quietly, having done nothing, with no null check anywhere.',
-              'Check the fallback doors: orElse hands back its ready fallback value, and orElseGet runs its supplier now and hands back what the recipe builds — the empty box is exactly the case both doors were made for, and both leave a usable value in hand.',
-              'Hence the exception door: orElseThrow runs its exception factory and throws the caller-named exception — 5.1’s classes reborn — while the no-argument form would throw the NoSuchElementException nobody chose; the door leaves no value in hand, by design.',
+              'Take the box the tier-Z search returns: the empty Optional. The filter matched nobody. findFirst wrapped the nothing honestly.',
+              'So, the asking doors. isPresent answers false. isEmpty answers true — the Java 11 spelling, saying the same fact from the other side. An if statement can branch on the emptiness directly.',
+              'Now, the consumer door. ifPresent takes the lambda — 4.2’s Consumer — and never runs it. An empty box has no value to ride. The door returns quietly, having done nothing, with no null check anywhere.',
+              'Check the fallback doors. orElse hands back its ready fallback value. orElseGet runs its supplier now, and hands back what the recipe builds. The empty box is exactly the case both doors were made for. And both leave a usable value in hand.',
+              'Hence the exception door. orElseThrow runs its exception factory and throws the caller-named exception — 5.1’s classes reborn. The no-argument form would throw the NoSuchElementException nobody chose. The door leaves no value in hand, by design.',
             ],
             answer: 'false and true on the asking doors; the consumer skipped; the fallback doors both hand back a value; the exception door throws the chosen refusal — the fallbacks are the doors that leave a usable value.',
           },
           {
-            q: 'The orElse and orElseGet ledger. Price both doors on both walks: the tier-M search — the box holds Chetan — and the tier-Z search — the box is empty. The fallback is an expensive roster report built plate by plate. For each of the four cases, say whether the report gets built and what the caller receives.',
+            q: 'The orElse and orElseGet ledger. Price both doors on both walks: the tier-M search (the box holds Chetan) and the tier-Z search (the box is empty). The fallback is an expensive roster report, built plate by plate. For each of the four cases, say whether the report gets built — and what the caller receives.',
             solution: [
-              'Take the tier-M walk first: the roster order refuses Asha and Bala, then meets Chetan, the maintenance-tier member with the 2,000-rupee year — the box arrives present, holding Chetan.',
-              'So, price orElse on it: the report is an argument, and Java builds arguments before the call — the report is assembled in full, the door finds Chetan, hands back Chetan, and the report is discarded: the eager price, paid for nothing.',
-              'Now, price orElseGet on the same full box: the supplier is a recipe, not a value, and the present box never runs it — the report is not built, and the caller still receives Chetan.',
-              'Check the tier-Z walk: the box is empty, so both doors need the fallback — orElse hands back the report it already built on the way in, and orElseGet runs its supplier now and hands back the freshly built report; either way the caller receives a value, never null.',
-              'Hence the four-case ledger: the report is built in three of the four cases, and the only saving is orElseGet on the present box — so a cheap fallback makes orElse read fine, and an expensive one makes the supplier the whole point of the door.',
+              'Take the tier-M walk first. The roster order refuses Asha and Bala, then meets Chetan — the maintenance-tier member with the 2,000-rupee year. The box arrives present, holding Chetan.',
+              'So, price orElse on it. The report is an argument, and Java builds arguments before the call. The report is assembled in full. The door finds Chetan. It hands back Chetan. And the report is discarded — the eager price, paid for nothing.',
+              'Now, price orElseGet on the same full box. The supplier is a recipe, not a value. And the present box never runs it. The report is not built, and the caller still receives Chetan.',
+              'Check the tier-Z walk. The box is empty, so both doors need the fallback. orElse hands back the report it already built on the way in. orElseGet runs its supplier now, and hands back the freshly built report. Either way the caller receives a value. Never null.',
+              'Hence the four-case ledger. The report is built in three of the four cases. The only saving is orElseGet on the present box. So a cheap fallback makes orElse read fine. And an expensive one makes the supplier the whole point of the door.',
             ],
             answer: 'Tier-M with orElse: report built and discarded, Chetan received. Tier-M with orElseGet: report never built, Chetan received. Tier-Z with either: report built and received. The saving is orElseGet on a present box — and nothing else.',
             figures: [
               {
-                caption: 'The orElse fallback ladder. Top lane: the tier-M search comes back present — the box holds Chetan — yet the fallback plate was built anyway, the eager price of a value argument. Bottom lane: the tier-Z search comes back empty, and the fallback is exactly what the door is for. Either way the caller receives a value, never null.',
+                caption: 'The orElse fallback ladder. Top lane: the tier-M search comes back present — the box holds Chetan. Yet the fallback plate was built anyway — the eager price of a value argument. Bottom lane: the tier-Z search comes back empty, and the fallback is exactly what the door is for. Either way the caller receives a value. Never null.',
                 svg: jav63OrElseLadderSvg(),
               },
             ],
@@ -840,30 +840,30 @@ export const blocks63c: Block[] = [
         level: 'L3',
         questions: [
           {
-            q: 'The collapse. The guide search returns a box; the trail desk takes a member and returns its own box — the assigned trail when the assignment book lists one, the empty box when it does not. Write both chains in words — the map chain and the flatMap chain — and predict each result for a present desk and for an empty desk.',
+            q: 'The collapse. The guide search returns a box. The trail desk takes a member and returns its own box — the assigned trail when the assignment book lists one, the empty box when it does not. Write both chains in words — the map chain and the flatMap chain. Then predict each result, for a present desk and for an empty desk.',
             solution: [
-              'Take the search first: the guide pipeline ends in findFirst, and the encounter order hands back a present box holding Asha — the first guide, 34, Pune, fee 2,400.',
-              'So, the map chain: map wraps whatever the transform returns, and the desk returns a box — so the caller holds a box holding a box, the inner one carrying the assigned trail; the nest compiles, and reads, miserably.',
-              'Now, the flatMap chain: the same search, the same desk, but the collapse runs — the box the desk returns becomes the box you hold, one level flattened, a single present box carrying the trail.',
-              'Check the empty desk: the assignment book lists nothing, so the desk’s own box is empty — and the collapse carries the absence through, leaving the caller holding one empty box, not a present box holding an empty one.',
-              'Hence the rule: a transform that returns a plain value rides map; a transform that returns a box rides flatMap — and the empty desk is why the rule is honesty rather than style.',
+              'Take the search first. The guide pipeline ends in findFirst. The encounter order hands back a present box holding Asha — the first guide, 34, Pune, fee 2,400.',
+              'So, the map chain. map wraps whatever the transform returns. And the desk returns a box. So the caller holds a box holding a box — the inner one carrying the assigned trail. The nest compiles. It reads, miserably.',
+              'Now, the flatMap chain. The same search. The same desk. But the collapse runs. The box the desk returns becomes the box you hold — one level flattened, a single present box carrying the trail.',
+              'Check the empty desk. The assignment book lists nothing. So the desk’s own box is empty. And the collapse carries the absence through — leaving the caller holding one empty box, not a present box holding an empty one.',
+              'Hence the rule. A transform that returns a plain value rides map. A transform that returns a box rides flatMap. And the empty desk is why the rule is honesty, rather than style.',
             ],
             answer: 'map nests — a box holding the desk’s box; flatMap collapses one level — the desk’s box becomes the caller’s box; an empty desk rides through as one empty box either way.',
             figures: [
               {
-                caption: 'The flatMap collapse. Top row: with map, the transform’s box gets wrapped again — a box holding a box, the nest. Middle row: with flatMap, the box the trail desk returns becomes the box you hold — one level, collapsed. Bottom row: the empty desk rides the collapse unchanged — one empty box, the absence carried through.',
+                caption: 'The flatMap collapse. Top row: with map, the transform’s box gets wrapped again — a box holding a box, the nest. Middle row: with flatMap, the box the trail desk returns becomes the box you hold — one level, collapsed. Bottom row: the empty desk rides the collapse unchanged. One empty box. The absence, carried through.',
                 svg: jav63FlatMapCollapseSvg(),
               },
             ],
           },
           {
-            q: 'The item 55 audit, then the primitive fix. A proposed design gives the Member class an Optional field for the assigned trail; declares a finder with an Optional parameter; and keys a roster map on Optional of Member. Refuse each with the verdict, then fix the numeric end: what container does the fee pipeline’s findFirst return, what does its average terminal hold, and why does the general box fail there?',
+            q: 'The item 55 audit, then the primitive fix. A proposed design gives the Member class an Optional field for the assigned trail. It declares a finder with an Optional parameter. And it keys a roster map on Optional of Member. Refuse each with the verdict. Then fix the numeric end: what container does the fee pipeline’s findFirst return, what does its average terminal hold — and why does the general box fail there?',
             solution: [
-              'Take the field first: the proposal stores the trail desk’s answer inside the object — but the verdict confines the box to the return type; the honest field holds the reference privately, and a getter may return a box when absence is a real outcome.',
-              'So, the parameter: a finder taking an Optional forces every caller to wrap before calling — the parameter list is not where absence lives, so the honest finder takes the plain reference and does its own wrapping on the way out.',
-              'Now, the map key: an empty box as a key becomes a second way to say a row is absent — the map already has an honest absent key, and the needless second spelling is exactly the complexity the verdict refuses.',
-              'Check the numeric end: the fee pipeline maps the roster to the five fees — 2,400, 1,800, 2,000, 1,800, 2,400 — and findFirst returns an OptionalInt holding 2,400, Asha’s fee first in roster order, unwrapped through getAsInt.',
-              'Hence the average: the same pipeline’s average terminal returns an OptionalDouble holding the honest mean — $10{,}400 \\div 5 = 2{,}080$ — because a general Optional of Integer would be a box holding a box, the 4.3 two-worlds echo priced twice.',
+              'Take the field first. The proposal stores the trail desk’s answer inside the object. But the verdict confines the box to the return type. The honest field holds the reference privately. And a getter may return a box when absence is a real outcome.',
+              'So, the parameter. A finder taking an Optional forces every caller to wrap before calling. The parameter list is not where absence lives. So the honest finder takes the plain reference, and does its own wrapping on the way out.',
+              'Now, the map key. An empty box as a key becomes a second way to say a row is absent. The map already has an honest absent key. And the needless second spelling is exactly the complexity the verdict refuses.',
+              'Check the numeric end. The fee pipeline maps the roster to the five fees — 2,400, 1,800, 2,000, 1,800, 2,400. And findFirst returns an OptionalInt holding 2,400 — Asha’s fee, first in roster order, unwrapped through getAsInt.',
+              'Hence the average. The same pipeline’s average terminal returns an OptionalDouble holding the honest mean — $10{,}400 \\div 5 = 2{,}080$. Why not the general box? A general Optional of Integer would be a box holding a box — the 4.3 two-worlds echo, priced twice.',
             ],
             answer: 'Refused: the field, the parameter, the map key — the box belongs to the return type alone. The fee pipeline’s findFirst returns an OptionalInt holding 2,400, its average an OptionalDouble holding the mean 2,080.',
           },
@@ -983,10 +983,10 @@ export const lesson63: Lesson = {
     'the honesty close: the anti-pattern census — never .get() without the check, never a field, never a parameter; the EJ item 55 verdict: return optionals judiciously — never for fields, never for parameters, never as map keys; the primitives honesty: OptionalInt / OptionalDouble / OptionalLong (an Optional of Integer is a box)',
   ],
   objectives: [
-    'price the null-return world against the Optional box',
-    'choose the right factory for a given value and predict the refusal',
-    'route three searches through findFirst and predict the box each returns',
-    'distinguish orElse from orElseGet and price both on the tier-Z walk',
+    'price the old null-return world honestly against the Optional box',
+    'choose the right factory for a given value, and predict the refusal',
+    'send three searches through findFirst and predict the box each returns',
+    'tell orElse from orElseGet, and price both on the tier-Z walk',
     'recite the anti-pattern census and the EJ 55 verdict',
   ],
   prerequisites: [

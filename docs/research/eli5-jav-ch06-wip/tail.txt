@@ -6,7 +6,7 @@ export const chapter6: Chapter = {
   number: 6,
   slug: 'the-collections-and-streams',
   title: 'The Collections and Streams',
-  summary: 'The library spine: the collections census with costs (the two-family split, the List/Set/Map censuses with their orders, the sorted trail walk, the O-table, the fail-fast trap, the equals/hashCode contract cashed), the streams as declarative pipelines (the lazy census, the roster priced with its terminals and groupings, the collectors, the EJ judgement), and the Optional honesty (the three factories, the findFirst walks, the consumption census, the anti-pattern census).',
+  summary: 'Where does the club keep all its lists? This chapter met Java\'s library spine. First the collections census with costs: the two-family split, the List/Set/Map censuses with their orders, the sorted trail walk, the O-table, the fail-fast trap, and the equals/hashCode contract cashed. Then the streams as declarative pipelines — the lazy census, the roster priced with its terminals and groupings, the collectors, and the EJ judgement. Last came the Optional honesty: the three factories, the findFirst walks, the consumption census, and the anti-pattern census. The right shelf, the right walk, the right box — chosen on purpose.',
   status: 'complete',
   lessons: [
   lesson61,
