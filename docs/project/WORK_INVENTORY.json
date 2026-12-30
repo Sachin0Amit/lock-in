@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-30 10:50:27 (Asia/Kolkata)",
+  "generated": "2026-12-30 14:36:59 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -37785,7 +37785,7 @@
             "number": 1,
             "slug": "what-an-operating-system-is",
             "title": "What an Operating System Is",
-            "summary": "The manager layer priced honestly: what it does for programs (the illusion of exclusive machine, files, endless memory), the system-call interface (kernel versus user mode as the boundary of trust — traps and the syscall census, what the shell actually does), the structures census (monolithic, micro, modular, hybrid) and the Linux tour — the system that boots, from firmware to init, as the live example.",
+            "summary": "The manager layer, priced honestly in little words: what it does for programs (the illusion of the exclusive machine, durable named files, endless memory — every program believes things that are not true, and the manager keeps each belief alive with a bridge of machinery), the system-call interface (kernel versus user mode as the boundary of trust — traps and the syscall census, what the shell actually does: every request from above crosses one guarded door), the structures census (monolithic, micro, modular, hybrid) and the Linux tour — the system that boots, from firmware to init, as the live example. Nine services in two halves: six for your convenience, three for the machine’s own efficiency.",
             "status": "complete",
             "lessonsWritten": 5,
             "plannedLessons": [],
@@ -37797,8 +37797,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8286,
-                "readMins": 41,
+                "words": 8339,
+                "readMins": 42,
                 "concepts": [
                   "the manager layer",
                   "the three illusions",
@@ -37855,8 +37855,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10436,
-                "readMins": 52,
+                "words": 10762,
+                "readMins": 54,
                 "concepts": [
                   "dual mode",
                   "the mode bit",
@@ -37918,8 +37918,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8985,
-                "readMins": 45,
+                "words": 9375,
+                "readMins": 47,
                 "concepts": [
                   "monolithic kernel",
                   "the layered approach",
@@ -37977,8 +37977,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9100,
-                "readMins": 46,
+                "words": 9361,
+                "readMins": 47,
                 "concepts": [
                   "firmware",
                   "BIOS and UEFI",
@@ -37992,10 +37992,10 @@
                   "the boot log"
                 ],
                 "objectives": [
-                  "name the six boot stages in order and what each one hands to the next",
-                  "explain why the kernel needs the initramfs detour",
-                  "read a real boot log line",
-                  "say what PID 1 does and why systemd won"
+                  "after this lesson, you can name the six boot stages in order and what each one hands to the next",
+                  "after this lesson, you can explain why the kernel needs the initramfs detour",
+                  "after this lesson, you can read a real boot log line",
+                  "after this lesson, you can say what PID 1 does and why systemd won"
                 ],
                 "prerequisites": [
                   "os-the-structures-census"
@@ -38040,8 +38040,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8305,
-                "readMins": 42,
+                "words": 8719,
+                "readMins": 44,
                 "concepts": [
                   "the manager recap",
                   "the three illusions",
@@ -38097,7 +38097,7 @@
                 "termsDefined": 9
               }
             ],
-            "words": 45112
+            "words": 46556
           },
           {
             "number": 2,
@@ -55892,7 +55892,7 @@
         "description": "The design discipline itself: the design process, codes and standards, factor of safety and its honest choice; design for static loading with the failure theories (maximum principal stress, shear, distortion energy); stress concentration factors; then fatigue — the S-N diagram, endurance limit and its modifying factors, fluctuating stresses by Goodman and Gerber/Soderberg, cumulative damage named; and the element catalogue priced by GATE — bolted, riveted and welded joints; shafts under combined bending and torsion with keys and couplings; spur, helical, bevel and worm gearing as loaded members (the Lewis form factor and wear loads); sliding and rolling-contact bearings with the Petroff/Sommerfeld glimpse and bearing-life arithmetic; springs (tension/compression, torsion); brakes and clutches; and the design synthesis that closes the mechanical branch’s core. Cross-references Strength of Materials (the stress engines), Materials Science (material selection) and Theory of Machines (the kinematics behind every element).",
         "status": "planned",
         "chaptersPlanned": 9,
-        "chaptersWritten": 1,
+        "chaptersWritten": 2,
         "chapters": [
           {
             "number": 1,
@@ -56097,15 +56097,199 @@
             "slug": "static-loading-and-failure-theories",
             "title": "Static Loading and the Failure Theories",
             "summary": "Stress states under combined loading; ductile versus brittle failure read from the material census; the maximum-principal-stress, maximum-shear (Tresca) and distortion-energy (von Mises) theories priced on worked stress states; stress concentration factors in design; and the honest choice between theories by material class.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Ductile versus Brittle Failure",
-              "Tresca and von Mises Priced",
-              "Stress Concentration in Design"
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "md-ductile-brittle-failure",
+                "number": "2.1",
+                "title": "Ductile versus Brittle Failure",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6090,
+                "readMins": 30,
+                "concepts": [
+                  "ductile failure",
+                  "brittle failure",
+                  "yield strength",
+                  "ultimate strength",
+                  "elongation",
+                  "cup-and-cone",
+                  "fracture plane",
+                  "material census"
+                ],
+                "objectives": [
+                  "Read the two witness materials off their stress-strain sketches: the register steel that yields on a flat plateau, necks and tears in a cup-and-cone at 45 degrees, and the gray cast iron that climbs to a flat snap with no warning.",
+                  "Place any material on the elongation ruler: above 5% elongation it is ductile, below it brittle — with the witnesses at 22% and 0.6% and their stretch budget priced at 36.666667.",
+                  "Apply the honest pricing law: a ductile part prices its yield strength S_yt (our steel at 250 MPa), a brittle part prices its ultimate S_ut (our cast iron at 200 MPa) — and the brittle witness takes the bigger safety factor because nothing warns.",
+                  "Match every fracture to its mechanism by the plane it ran on: the 45-degree shear slide of the cup-and-cone against the perpendicular tension-plane snap.",
+                  "Carry the design consequences: the ductile part redistributes (local yield sheds load — priced in 2.3), the brittle part carries its stress state raw (2.2’s theories), and the chapter-one audits are remembered, never re-derived.",
+                  "Walk the real book’s map: Shigley ch.6’s census of static failure from static strength through the ductile and brittle theory groups to the selection law and the fracture-mechanics glimpse."
+                ],
+                "prerequisites": [
+                  "md-from-stress-to-dimension"
+                ],
+                "sources": [
+                  "eng-md-ch2-shigley-ch6",
+                  "eng-md-ch2-theories-web",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 26,
+                  "callout": 3,
+                  "figure": 6,
+                  "example": 7,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 9
+              },
+              {
+                "id": "md-tresca-von-mises-priced",
+                "number": "2.2",
+                "title": "Tresca and von Mises Priced",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6089,
+                "readMins": 30,
+                "concepts": [
+                  "Rankine",
+                  "Tresca",
+                  "von Mises",
+                  "principal stress",
+                  "maximum shear",
+                  "distortion energy",
+                  "equivalent stress",
+                  "Mohr circle",
+                  "hydrostatic stress",
+                  "yield locus"
+                ],
+                "objectives": [
+                  "State the three classical failure theories in their own words: Rankine’s maximum principal stress, Tresca’s maximum shear tau_max = (sigma_max − sigma_min)/2, and von Mises’s distortion energy sigma′ = sqrt(0.5[(s1−s2)² + (s2−s3)² + (s3−s1)²]).",
+                  "Price State A (uniaxial 100 MPa) under all three: 100 / 50 / 100 EXACT — the uniaxial identity that sigma′ equals sigma — with margins n = 2.5 / 5 EXACT / 2.5 on S_yt = 250.",
+                  "Price State B (pure shear 100 MPa): 100 / 100 / 173.205081 = tau·sqrt(3), with n = 2.5 / 2.5 / 1.443375 — the loudest theory split, and the yield pair 125 vs 144.337567 behind it.",
+                  "Build State C’s Mohr circle from sigma_x = 80 and tau_xy = 30: center 40, radius 50 EXACT on the 3-4-5 triangle, principals 90 and −10, readings 90 / 50 EXACT / 95.393920 = sqrt(9100) cross-checked by the plane-stress form.",
+                  "Read the honest spread: Tresca/Mises ratio sqrt(3)/2 = 0.866025, max disagreement 15.470054% at pure shear, the hexagon inscribed in the ellipse, the hydrostatic witness (0 / 0 / 200) and Bridgman’s verdict.",
+                  "Choose the theory by material class: Tresca as the conservative hand check, von Mises as the experiments’ winner for ductile metals, Rankine and Mohr for the brittle camp — the choice law with its bounded caveat."
+                ],
+                "prerequisites": [
+                  "md-ductile-brittle-failure"
+                ],
+                "sources": [
+                  "eng-md-ch2-shigley-ch6",
+                  "eng-md-ch2-theories-web",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 30,
+                  "callout": 2,
+                  "terms": 1,
+                  "figure": 6,
+                  "example": 6,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "md-stress-concentration-design",
+                "number": "2.3",
+                "title": "Stress Concentration in Design",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6026,
+                "readMins": 30,
+                "concepts": [
+                  "stress concentration",
+                  "Kt",
+                  "Kirsch",
+                  "finite-width correction",
+                  "notch sensitivity",
+                  "Kf",
+                  "fillet",
+                  "redistribution",
+                  "brittle design"
+                ],
+                "objectives": [
+                  "Define the stress concentration factor honestly — sigma_max = Kt · sigma_nominal, a property of GEOMETRY alone — and read the Kirsch 1898 register: the small circular hole in a wide plate costs Kt = 3 EXACT.",
+                  "Apply the finite-width correction from our chart fit: Kt = 3.000 − 3.140·q + 3.667·q² − 1.527·q³ at q = d/D, reading 2.506464 at d/D = 0.2 and 2.155875 at d/D = 0.5 — the crowd eases as the hole fills the plate.",
+                  "Carry the elliptical law’s three readings (5 / 3 / 2 EXACT for a/b = 2 / 1 / 0.5) and the slit limit that makes fillets the design’s mercy.",
+                  "Walk the notch-sensitivity bridge Kf = 1 + q·(Kt − 1): ductile steel at q = 0.9 reads 2.8 EXACT at Kt = 3 (4.6 at Kt = 5), gray cast iron at q = 0.2 reads 1.4 EXACT (1.8 at Kt = 5), and the safe-side rule is Kf = Kt when q is unknown.",
+                  "Re-price the chapter-1 tie at the hole — gross 75 EXACT, peak 225 EXACT, n_eff = 1.111111 — and show that all three theories read the SAME margin at the locally uniaxial edge, diverging only in combined states.",
+                  "Apply the design law with its limits: ductile parts local-yield and may often price the gross section in static service; brittle parts carry their geometry raw; fatigue feels the notch in every metal — chapter 3’s hook."
+                ],
+                "prerequisites": [
+                  "md-tresca-von-mises-priced"
+                ],
+                "sources": [
+                  "eng-md-ch2-shigley-ch6",
+                  "eng-md-ch2-notch-web",
+                  "eng-md-ch2-theories-web",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 24,
+                  "callout": 2,
+                  "terms": 1,
+                  "figure": 6,
+                  "example": 6,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 18205
           },
           {
             "number": 3,
@@ -114424,13 +114608,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 747,
-      "totalLines": 935326,
+      "totalLines": 935315,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 890431,
+        "src/data/library (content model + books)": 890420,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -114666,12 +114850,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -225914,33 +226460,316 @@
           "del": 361
         }
       ]
+    },
+    {
+      "sha": "371cccdfb92c5770487901a317015bd2f3d22ad0",
+      "short": "371cccdf",
+      "date": "2026-12-30 05:20",
+      "message": "eli5 retrofit lane: RUN 11 run-end — java-programming FINISHED WHOLE (the campaign's THIRD whole-book fire): ch.5-9 closed at the amendment-20 cadence (d0b6034c / 964544fa / e5e3afa0 after the mid-fire rebase over eng RUN 54 / 77c3e6e8 / 7c3739fd, each ls-remote verified) + THE BOOK CLOSE (the description re-voiced on the four-guide shelf; the ch.1/ch.2 chapter-summary debts cleared — tails re-voiced, ch-01/ch-02 re-assembled, gates green; routes smoke 200 x4 with fresh-content proof); the fire's totals: 20/20 seats landed (19 clean first-try + jav82 verified after its empty gateway death), +6,771 words, every lesson grew, censuses ZERO DRIFT x5, batteries green (ch.5-7 standalone 8/8+8/8+10/10; ch.8-9 on the dev-server instrument 8/8+6/6 after the 12-variant build-OOM wall), VLM light+dark x5 PASS; THE LAWS recorded: the build-OOM ride-down (scripts/e2e-eli5-jav-dev.sh, the dev server serves the same packed DB), the poisoned-route catch (stale .next/dev module, purge not chase), pack-before-serve; ledgers: PROGRESS +eli5Run11, WORKLOG + DETAILED_LOG (root + twins), WORK_INVENTORY regenerated; the pointer -> RUN 12: operating-systems (the CS shelf's 4th book, fresh grounds needed); no token",
+      "filesChanged": 14,
+      "insertions": 458,
+      "deletions": 455,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 83,
+          "del": 9
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 11,
+          "del": 1
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ELI5_RETROFIT_POINTER.json",
+          "add": 22,
+          "del": 16
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 11,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 226,
+          "del": 423
+        },
+        {
+          "path": "docs/research/eli5-jav-ch01-wip/tail.txt",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/eli5-jav-ch02-wip/tail.txt",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/eli5_run11_ledgers.py",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/book.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/ch-01.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/ch-02.ts",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "ea2404a0f73279b442b91fcb590fcc8ede4620a3",
+      "short": "ea2404a0",
+      "date": "2026-12-30 07:18",
+      "message": "eli5 retrofit lane: RUN 12 operating-systems ch.1 'What an Operating System Is' closed COMPLETE 5 of 5 — the wave 4-for-5 first-try (os12/os13/os14/os1R seats green; os11 agent died empty, orchestrator direct-write fallback landed it +53 over floor); +1,444 words, census ZERO DRIFT every lesson, every lesson grew; the OS toolset born (eli5_os.py split/assemble, eli5_os_check_seat.py, bank/gen grounds twins, e2e-eli5-os batteries); gates: scoped tsc 0, eslint 0, pack 9,148,230 words baseline, lib:check PASS, build 0 after native-swc reinstall, battery 10/10 (quiz 5/5 x5 on seated keys, overflow 0 both widths, console 0, eli5-markers present), VLM light+dark PASS; the chapter summary re-voiced",
+      "filesChanged": 28,
+      "insertions": 5820,
+      "deletions": 356,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch01-wip/SPEC-CORE.md",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch01-wip/census-before.json",
+          "add": 450,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch01-wip/header.txt",
+          "add": 129,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch01-wip/manifest.txt",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch01-wip/part-eli5-os11.ts",
+          "add": 598,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch01-wip/part-eli5-os12.ts",
+          "add": 894,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch01-wip/part-eli5-os13.ts",
+          "add": 892,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch01-wip/part-eli5-os14.ts",
+          "add": 440,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch01-wip/part-eli5-os1R.ts",
+          "add": 704,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch01-wip/pins-os11.txt",
+          "add": 74,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch01-wip/pins-os12.txt",
+          "add": 98,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch01-wip/pins-os13.txt",
+          "add": 84,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch01-wip/pins-os14.txt",
+          "add": 99,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch01-wip/pins-os1R.txt",
+          "add": 89,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch01-wip/spec-seat-os11.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch01-wip/spec-seat-os12.md",
+          "add": 25,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch01-wip/spec-seat-os13.md",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch01-wip/spec-seat-os14.md",
+          "add": 25,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch01-wip/spec-seat-os1R.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch01-wip/tail.txt",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "scripts/bank_os_grounds.py",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-eli5-os-dev.sh",
+          "add": 113,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-eli5-os-perlesson.sh",
+          "add": 98,
+          "del": 0
+        },
+        {
+          "path": "scripts/eli5_os.py",
+          "add": 176,
+          "del": 0
+        },
+        {
+          "path": "scripts/eli5_os_check_seat.py",
+          "add": 140,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_os_seat_specs.py",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/ch-01.ts",
+          "add": 356,
+          "del": 356
+        }
+      ]
+    },
+    {
+      "sha": "8c906cb7e2fdb77423715398072c674c8a7ded5e",
+      "short": "8c906cb7",
+      "date": "2026-12-30 08:13",
+      "message": "eng lane RUN 55 bank-first: machine-design ch.2 'Static Loading and the Failure Theories' ground banked whole pre-prose — pin_check_md2.py 74/74 ALL GREEN (M10 the material-census witnesses 22%/0.6% elongation, ratio 36.666667, the 5% boundary; M11 the four stress states under Rankine/Tresca/von Mises: A uniaxial 100/50/100 with n 2.5/5/2.5, B pure shear 100/100/173.205081 = tau*sqrt(3) with n 2.5/2.5/1.443375, C combined (sigma_x 80, tau 30) center 40 + R 50 EXACT 3-4-5 + sigma_1 90 / sigma_2 -10 + Mises 95.393920 = sqrt(9100) cross-checked by the plane-stress form, D biaxial 100/50/100 with the hydrostatic-invisible beat, H hydrostatic 200/200/200 -> Tresca 0 EXACT / Mises 0 EXACT / Rankine 200 EXACT; M11f the yield-locus spread: pure-shear yield 125 EXACT vs 144.337567, ratio sqrt(3)/2 = 0.866025, max disagreement 15.470054%, hexagon inscribed in ellipse; M12 the Kt census: Kirsch 3, the finite-width Roark fit 2.506464 (d/D 0.2) / 2.155875 (d/D 0.5), the elliptical 5/3/2, the notch-sensitivity walk Kf 2.8/1.4 EXACT at Kt 3 and 4.6/1.8 at Kt 5, the ch.1 tie re-priced 75/225/1.111111 with the all-three-theories-agree-at-uniaxial beat; 3 hand-constant slips caught pre-prose); probe_md2_keys.py seated the three keys FREE vs the fresh LIVE census 1,193 lessons / 841 distinct keys dumped 2026-12-30T08:09:01.802Z, disjoint from the md ch.1 bank + the carried tm keys, pairwise spreads 4/3/4: md201 [0,3,1,1,2] / md202 [3,1,0,1,4] / md203 [0,4,2,1,1]; the master plan MD_CH02_MASTER_PLAN.md + the three born-ELI5 specs committed before any prose (the bank-first law); no lesson in flight; no token",
+      "filesChanged": 8,
+      "insertions": 651,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/md-ch02-wip/MD_CH02_MASTER_PLAN.md",
+          "add": 80,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch02-wip/quiz_census.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch02-wip/seated_keys.json",
+          "add": 28,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch02-wip/spec-md201.md",
+          "add": 86,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch02-wip/spec-md202.md",
+          "add": 99,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch02-wip/spec-md203.md",
+          "add": 94,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_md2.py",
+          "add": 186,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe_md2_keys.py",
+          "add": 77,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 268,
+    "chaptersWritten": 269,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1193,
-    "wordsAuthored": 9146786,
-    "termsDefined": 10577,
-    "quizItems": 5965,
-    "exerciseQuestions": 13869,
+    "lessonsWritten": 1196,
+    "wordsAuthored": 9166435,
+    "termsDefined": 10602,
+    "quizItems": 5980,
+    "exerciseQuestions": 13914,
     "blockTotals": {
-      "para": 27710,
-      "callout": 7359,
-      "heading": 7921,
+      "para": 27790,
+      "callout": 7366,
+      "heading": 7941,
       "list": 1017,
-      "terms": 1513,
+      "terms": 1516,
       "image": 157,
       "equation": 1338,
-      "figure": 4546,
+      "figure": 4564,
       "derivation": 1839,
       "table": 2396,
-      "example": 3978,
-      "quiz": 1193,
-      "exercises": 1197,
+      "example": 3997,
+      "quiz": 1196,
+      "exercises": 1200,
       "formula": 3296,
       "algorithm": 587,
       "definition": 3,

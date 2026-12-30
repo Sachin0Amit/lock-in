@@ -1,13 +1,15 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
+import { chapter2 } from './ch-02'
 
 /**
  * Machine Design — the fourth book of the Engineering shelf (Mechanical branch).
  *
- * STATUS: IN PROGRESS (ENG RUN 54, 2026-12-30) — ch.1 'The Design Discipline'
- * COMPLETE (3 of 3 — closed ENG RUN 54, md101 + md102 swarm-staged whole, md103
- * orchestrator direct-write, all three seats BORN ELI5); chs 2-9 planned —
- * 9 chapters /
+ * STATUS: IN PROGRESS (ENG RUN 55, 2026-12-30) — ch.1 'The Design Discipline'
+ * COMPLETE (3 of 3 — closed ENG RUN 54) and ch.2 'Static Loading and the
+ * Failure Theories' COMPLETE (3 of 3 — closed ENG RUN 55, all three seats
+ * orchestrator direct-write on the banked specs, all BORN ELI5);
+ * chs 3-9 planned — 9 chapters /
  * 63 planned lessons, zero written. Lesson ids will use the `md-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -29,20 +31,7 @@ import { chapter1 } from './ch-01'
  */
 const chapters: Chapter[] = [
   chapter1,
-  {
-    number: 2,
-    slug: 'static-loading-and-failure-theories',
-    title: 'Static Loading and the Failure Theories',
-    summary:
-      'Stress states under combined loading; ductile versus brittle failure read from the material census; the maximum-principal-stress, maximum-shear (Tresca) and distortion-energy (von Mises) theories priced on worked stress states; stress concentration factors in design; and the honest choice between theories by material class.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Ductile versus Brittle Failure',
-      'Tresca and von Mises Priced',
-      'Stress Concentration in Design',
-    ],
-  },
+  chapter2,
   {
     number: 3,
     slug: 'fatigue-and-the-s-n-diagram',
