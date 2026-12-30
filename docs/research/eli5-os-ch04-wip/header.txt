@@ -1,0 +1,76 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Operating Systems - chapter 4 "Synchronization"
+ * (whole-chapter 5-of-5: CS RUN 36, 2026-12-08 — opened at lesson 1 and
+ * closed in one run, orchestrator-solo after the degraded-gateway wave
+ * died empty; fifteen part files; the pins engine ran 37/37 GREEN
+ * before any prose). The pins: the race census (start 12, count++ vs
+ * count--, 20 interleavings, outcomes 11/12/13, correct-in-2, the
+ * lost-update witness P0/C0/P1/C1/C2/P2), the critical-section
+ * requirements, the memory-model census, the TAS and CAS witnesses, the
+ * bounded-waiting exit walk (n=3), the S=2 four-waiter FIFO semaphore
+ * census (the negative magnitude counts the queue), the Pathfinder
+ * priority-inversion witness (1997, VxWorks, the flag flip, Sha-
+ * Rajkumar-Lehoczky 1990), the deadlock preview, the monitor census
+ * (the one-active law, release-on-wait, the two disciplines, the 8-slot
+ * walk 6-free -> 0 -> suspend -> 1-free -> 0), the Java echo, the
+ * bounded-buffer census ((8,0,1) -> (3,5,1) -> (6,2,1)), the
+ * readers-writers census ((0,1,1) -> (3,1,0) -> (0,1,1)), the
+ * five-chopstick cycle with the three cures, and the self-test census
+ * (start 20, +6/-2, outcomes 18/24/26 at 9/2/9).
+ *
+ * PROVENANCE: ground = cs-os-osc10e-ch6-7 (Silberschatz OSC 10e ch.6
+ * 'Synchronization Tools' + ch.7 'Synchronization Examples', the banked
+ * extracts osc-ch6-ref.txt + osc-ch7-ref.txt) and cs-os-pathfinder (the
+ * Mars Pathfinder authoritative account, verified and logged in
+ * SOURCE_LOG.md). STUDY-NEVER-REPRODUCE absolute: every roster, figure,
+ * quiz item and exercise below is OUR OWN, engine-pinned in
+ * scripts/pins_os4.py (37 OK / 0 FAIL) and closed per-lesson by the Z
+ * census (verify-cs-os-ch04.ts).
+ */
+// ==================== seat 41 — part-os41-a.ts ====================
+
+// ==================== SVG builders (seat 4.1, self-contained) ====================
+
+function os41InterleavingLedgerSvg(): string {
+  // The lost-update witness: count starts at 12; six machine steps T0..T5;
+  // reg1 lane (producer +1) and reg2 lane (consumer -1); the final store 13 wins,
+  // the consumer's decrement is lost.
+  const W = 760, H = 356
+  const rows = [
+    { id: 'T0', op: 'producer: reg1 = count', reg1: 'reg1 = 12', reg2: '', count: 'count = 12' },
+    { id: 'T1', op: 'consumer: reg2 = count', reg1: 'reg1 = 12', reg2: 'reg2 = 12', count: 'count = 12' },
+    { id: 'T2', op: 'producer: reg1 = reg1 + 1', reg1: 'reg1 = 13', reg2: 'reg2 = 12', count: 'count = 12' },
+    { id: 'T3', op: 'consumer: reg2 = reg2 − 1', reg1: 'reg1 = 13', reg2: 'reg2 = 11', count: 'count = 12' },
+    { id: 'T4', op: 'consumer: count = reg2', reg1: 'reg1 = 13', reg2: 'reg2 = 11', count: 'count = 11' },
+    { id: 'T5', op: 'producer: count = reg1', reg1: 'reg1 = 13', reg2: 'reg2 = 11', count: 'count = 13' },
+  ]
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The lost-update witness: six machine steps T0 to T5 on a shared count of 12; both registers load 12, the consumer stores 11, the producer stores last and count ends at 13">`
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="24" y="28" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">step</text>`
+  s += `<text x="90" y="28" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">machine statement</text>`
+  s += `<text x="440" y="28" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">producer reg</text>`
+  s += `<text x="565" y="28" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">consumer reg</text>`
+  s += `<text x="688" y="28" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">count</text>`
+  rows.forEach((r, i) => {
+    const y = 52 + i * 34
+    s += `<rect x="16" y="${y}" width="728" height="30" fill="#ffffff" opacity="${i % 2 === 0 ? '0.55' : '0.25'}"/>`
+    const stepColor = r.id === 'T4' ? '#dc2626' : r.id === 'T5' ? '#7c3aed' : '#2563eb'
+    s += `<circle cx="30" cy="${y + 15}" r="11" fill="${stepColor}" opacity="0.18" stroke="${stepColor}" stroke-width="1.4"/>`
+    s += `<text x="30" y="${y + 19}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="${stepColor}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.id}</text>`
+    s += `<text x="90" y="${y + 19}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.op}</text>`
+    s += `<text x="430" y="${y + 19}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.reg1}</text>`
+    s += `<text x="556" y="${y + 19}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="${r.id === 'T3' || r.id === 'T4' ? '#d97706' : '#64748b'}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.reg2}</text>`
+    s += `<text x="682" y="${y + 19}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="${r.id === 'T4' || r.id === 'T5' ? '700' : '400'}" fill="${r.id === 'T4' ? '#dc2626' : r.id === 'T5' ? '#7c3aed' : '#64748b'}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.count}</text>`
+  })
+  const vy = 52 + 6 * 34 + 10
+  s += `<rect x="16" y="${vy}" width="728" height="44" rx="6" fill="#7c3aed" opacity="0.12"/>`
+  s += `<rect x="16" y="${vy}" width="728" height="44" rx="6" fill="none" stroke="#7c3aed" stroke-width="1.6"/>`
+  s += `<text x="${W / 2}" y="${vy + 27}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">count ends at 13 — the consumer's decrement (count should read 11) is lost</text>`
+  s += `</svg>`
+  return s
+}
+
+// ==================== blocks41a ====================
+

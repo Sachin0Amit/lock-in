@@ -1,0 +1,81 @@
+lesson_4.3
+{
+ "number": "4.3",
+ "title": "Monitors: the Structured Discipline",
+ "id": "os-monitors-structured-discipline",
+ "prereq": [
+  "os-semaphores-locks-traced",
+  "os-race-problem-computed",
+  "os-thread-libraries-ipc"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch6-7",
+  "cs-os-osc10e-ch3-4"
+ ],
+ "concepts": [
+  "the monitor definition: the ADT whose type enforces the one-active law",
+  "condition variables: x.wait() releases, x.signal() wakes one",
+  "signal-and-wait (Hoare) vs signal-and-continue (Brinch Hansen / Mesa)",
+  "the Mesa recheck law: the while loop is the truth, the signal is a hint",
+  "the monitor walk: the 8-slot buffer through its six states",
+  "the Java echo: every object a monitor, synchronized + wait/notify/notifyAll",
+  "the history census: Dijkstra 1965, Brinch-Hansen 1973, Hoare 1974"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>callout>para>figure>para>para>callout>example>heading>para>para>para>para>heading>para>figure>para>para>callout>para>callout>heading>para>figure>para>para>para>heading>para>figure>para>heading>para>figure>para>heading>para>table>para>callout>para>heading>para>para>callout>exercises>terms>formula>formula>para>heading>para>para>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 9,
+  "para": 29,
+  "callout": 7,
+  "figure": 5,
+  "example": 1,
+  "table": 1,
+  "exercises": 2,
+  "terms": 1,
+  "formula": 2,
+  "quiz": 1
+ },
+ "svgAndImageHashes": [
+  "746546ceed4cafeb",
+  "01139d4b30dc2e6d",
+  "254b6d620a001f6f",
+  "36cd6a338a0083c6",
+  "2e5b02b4267083c2"
+ ],
+ "quizKeys": [
+  0,
+  3,
+  4,
+  1,
+  2
+ ],
+ "exerciseAnswers": [
+  "Cross-object condition reading; the transition happens with no signal; carry the state inside the monitor.",
+  "wait() suspends and releases the monitor; signal() wakes one waiter, who re-competes for admission.",
+  "Entrance = admission competition; condition queue = suspension on a state; different wakeup rules.",
+  "Free: 6 \u2192 0 \u2192 0 \u2192 1 \u2192 1 \u2192 0; P2 parked on notFull between states 3 and 5.",
+  "A correct monitor\u2019s generated exit covers every path; hand-paired semaphores leak the permit on the early return.",
+  "Hoare: signaler suspends, resume is guaranteed-true; Mesa: signaler continues, recheck is mandatory \u2014 Mesa won on cost.",
+  "Free-count + request queue inside; submit waits on printerFree; release signals once; the Mesa recheck keeps it safe.",
+  "Without nextCount the signaler handoff is lost \u2014 parked signalers leak or resume early, violating exclusion; Mesa\u2019s recheck removes the machinery.",
+  "The condition may be consumed before resume; rewrite with while; the Mesa recheck law."
+ ],
+ "termNames": [
+  "monitor",
+  "condition variable",
+  "entrance queue",
+  "signal-and-wait (Hoare)",
+  "signal-and-continue (Brinch Hansen / Mesa)",
+  "the Mesa recheck law",
+  "release-on-wait",
+  "synchronized (Java)",
+  "xSem + xCount"
+ ],
+ "tableShapes": [
+  [
+   4,
+   5
+  ]
+ ],
+ "words": 7260
+}

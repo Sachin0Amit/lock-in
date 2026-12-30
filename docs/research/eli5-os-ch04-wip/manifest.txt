@@ -1,0 +1,5 @@
+part-eli5-os41.ts 41 lesson41 blocks 77-390, lesson 1818-1832 69
+part-eli5-os42.ts 42 lesson42 blocks 391-813, lesson 1833-1847 83
+part-eli5-os43.ts 43 lesson43 blocks 814-1180, lesson 1848-1862 79
+part-eli5-os44.ts 44 lesson44 blocks 1181-1576, lesson 1863-1877 82
+part-eli5-os4R.ts 4R lesson4R blocks 1577-1817, lesson 1878-1891 61

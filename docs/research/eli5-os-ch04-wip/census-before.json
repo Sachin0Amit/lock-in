@@ -1,0 +1,413 @@
+{
+ "chapter": {
+  "number": 4,
+  "slug": "synchronization",
+  "title": "Synchronization",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_4.1": {
+  "number": "4.1",
+  "title": "The Race Problem, Computed",
+  "id": "os-race-problem-computed",
+  "prereq": [
+   "os-the-criteria-defined-honestly",
+   "os-algorithm-census-gantt",
+   "os-unit-3-completion-review"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch6-7",
+   "cs-os-osc10e-ch3-4"
+  ],
+  "concepts": [
+   "the race condition: outcome depends on the interleaving order",
+   "the 12-counter census: 20 schedules, outcomes 11/12/13, correct-in-2",
+   "the lost-update witness: both loads before both stores doom the pair",
+   "one statement, three machine steps: the register decomposition",
+   "the critical-section requirements: mutual exclusion, progress, bounded waiting",
+   "the four-section structure: entry, critical, exit, remainder",
+   "the kernel honesty: nonpreemptive runs to completion, preemptive needs the discipline"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>callout>para>para>para>callout>heading>heading>para>para>para>heading>para>algorithm>para>para>figure>para>para>heading>para>table>para>para>figure>para>para>figure>para>para>heading>para>para>para>heading>heading>para>para>para>para>heading>para>para>para>figure>para>callout>para>para>para>callout>example>heading>para>para>terms>formula>formula>quiz>exercises",
+  "blockCounts": {
+   "heading": 10,
+   "para": 36,
+   "callout": 4,
+   "algorithm": 1,
+   "figure": 4,
+   "table": 1,
+   "example": 1,
+   "terms": 1,
+   "formula": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "edf830673e7d6c0a",
+   "e80eeb7370ae3758",
+   "45863c78a9725659",
+   "e3ef10b823f2598c"
+  ],
+  "quizKeys": [
+   4,
+   1,
+   3,
+   2,
+   0
+  ],
+  "exerciseAnswers": [
+   "None corrupt it; the pair has no writer \u2014 reads are idempotent, so the race is benign.",
+   "reg2 = count; reg2 = reg2 \u2212 1; count = reg2 \u2014 interleaving freedom between statements, none within.",
+   "Outcome depends on the interleaving order; both single-core interleaving and multicore simultaneity race.",
+   "13; the consumer\u2019s decrement was lost; both loaded 12 before either stored.",
+   "(a) mutual exclusion; (b) progress; (c) bounded waiting.",
+   "The failing schedule is one region of the schedule space; correctness must hold on every schedule.",
+   "Fails all three on general schedules: no exclusion, retried livelock can postpone entry, retries unbounded.",
+   "C(7,3) = 35 interleavings; safe only when the two spans do not overlap \u2014 2 of the 35 schedules.",
+   "In-kernel race; nonpreemptive design avoids it; preemptive kernels need in-kernel entry protocols."
+  ],
+  "termNames": [
+   "race condition",
+   "cooperating process",
+   "critical section",
+   "entry / exit section",
+   "mutual exclusion",
+   "progress",
+   "bounded waiting",
+   "lost update",
+   "nonpreemptive / preemptive kernel"
+  ],
+  "tableShapes": [
+   [
+    3,
+    3
+   ]
+  ]
+ },
+ "lesson_4.2": {
+  "number": "4.2",
+  "title": "Semaphores and Locks Traced",
+  "id": "os-semaphores-locks-traced",
+  "prereq": [
+   "os-race-problem-computed",
+   "os-the-process-concept",
+   "os-multilevel-feedback-linux"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch6-7",
+   "cs-os-pathfinder"
+  ],
+  "concepts": [
+   "the memory-model census: strongly vs weakly ordered, the barrier as the visibility cure",
+   "the test_and_set witness: one atomic swap, one false per episode",
+   "the compare_and_swap witness: the returned original is the verdict",
+   "the bounded-waiting exit walk: the j-cycle reaches every waiter in one turn",
+   "the mutex and the spinlock: the multicore honesty and the contention census",
+   "the semaphore census: S=2, four waiters, the dial to \u22122, FIFO wakeup",
+   "the Pathfinder witness: the three tiers, the VxWorks flag flip, Sha-Rajkumar-Lehoczky 1990",
+   "the liveness preview: the two-lock reversal closes the cycle"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>heading>para>callout>para>para>example>callout>heading>para>figure>para>para>example>para>para>heading>para>algorithm>para>heading>para>para>callout>heading>para>para>figure>para>example>heading>para>para>callout>heading>para>para>figure>para>callout>para>para>para>para>heading>para>para>figure>para>callout>para>terms>formula>formula>quiz>exercises",
+  "blockCounts": {
+   "heading": 9,
+   "para": 29,
+   "callout": 6,
+   "example": 3,
+   "figure": 4,
+   "algorithm": 1,
+   "terms": 1,
+   "formula": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "4bcddda7c2748230",
+   "abd47ee162e79b09",
+   "6e33ec1d7e13a419",
+   "fb938ab1c61732fd"
+  ],
+  "quizKeys": [
+   3,
+   2,
+   1,
+   0,
+   4
+  ],
+  "exerciseAnswers": [
+   "Returns the old value, stores true; atomicity guarantees exactly one false per episode.",
+   "A binary semaphore equals a mutex in power; the mutex adds the ownership notion.",
+   "S: 2\u21921\u21920\u2192\u22121\u2192\u22122\u2192\u22121\u21920; queue: empty\u2192empty\u2192W3\u2192W3,W4\u2192W4\u2192empty.",
+   "Returns 11, cell stays 11; retry the read-compute-CAS loop.",
+   "The releaser\u2019s ring walk reaches any waiter within one turn \u2014 the requirement\u2019s bound.",
+   "HIGH bc dist / LOW ASI-MET / MEDIUM comms; the waits-on + preempted-by edges; inheritance boosts the holder above MEDIUM.",
+   "A-hold-then-B-hold interleave cycles; full serialization of one thread first does not \u2014 deadlock is schedule-dependent.",
+   "Lock-guarded counter plus sleep list works; the wake-then-recheck discipline is the subtlety.",
+   "Spin \u2248 40 \u00b5s of CPU vs blocking \u2248 16 \u00b5s of overhead \u2014 beyond ~16 \u00b5s of expected wait, block."
+  ],
+  "termNames": [
+   "memory model",
+   "memory barrier (fence)",
+   "test_and_set",
+   "compare_and_swap (CAS)",
+   "spinlock",
+   "semaphore",
+   "counting / binary semaphore",
+   "priority inversion",
+   "priority inheritance",
+   "liveness"
+  ],
+  "tableShapes": []
+ },
+ "lesson_4.3": {
+  "number": "4.3",
+  "title": "Monitors: the Structured Discipline",
+  "id": "os-monitors-structured-discipline",
+  "prereq": [
+   "os-semaphores-locks-traced",
+   "os-race-problem-computed",
+   "os-thread-libraries-ipc"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch6-7",
+   "cs-os-osc10e-ch3-4"
+  ],
+  "concepts": [
+   "the monitor definition: the ADT whose type enforces the one-active law",
+   "condition variables: x.wait() releases, x.signal() wakes one",
+   "signal-and-wait (Hoare) vs signal-and-continue (Brinch Hansen / Mesa)",
+   "the Mesa recheck law: the while loop is the truth, the signal is a hint",
+   "the monitor walk: the 8-slot buffer through its six states",
+   "the Java echo: every object a monitor, synchronized + wait/notify/notifyAll",
+   "the history census: Dijkstra 1965, Brinch-Hansen 1973, Hoare 1974"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>callout>para>figure>para>para>callout>example>heading>para>para>para>para>heading>para>figure>para>para>callout>para>callout>heading>para>figure>para>para>para>heading>para>figure>para>heading>para>figure>para>heading>para>table>para>callout>para>heading>para>para>callout>exercises>terms>formula>formula>para>heading>para>para>callout>quiz>exercises",
+  "blockCounts": {
+   "heading": 9,
+   "para": 29,
+   "callout": 7,
+   "figure": 5,
+   "example": 1,
+   "table": 1,
+   "exercises": 2,
+   "terms": 1,
+   "formula": 2,
+   "quiz": 1
+  },
+  "svgAndImageHashes": [
+   "746546ceed4cafeb",
+   "01139d4b30dc2e6d",
+   "254b6d620a001f6f",
+   "36cd6a338a0083c6",
+   "2e5b02b4267083c2"
+  ],
+  "quizKeys": [
+   0,
+   3,
+   4,
+   1,
+   2
+  ],
+  "exerciseAnswers": [
+   "Cross-object condition reading; the transition happens with no signal; carry the state inside the monitor.",
+   "wait() suspends and releases the monitor; signal() wakes one waiter, who re-competes for admission.",
+   "Entrance = admission competition; condition queue = suspension on a state; different wakeup rules.",
+   "Free: 6 \u2192 0 \u2192 0 \u2192 1 \u2192 1 \u2192 0; P2 parked on notFull between states 3 and 5.",
+   "A correct monitor\u2019s generated exit covers every path; hand-paired semaphores leak the permit on the early return.",
+   "Hoare: signaler suspends, resume is guaranteed-true; Mesa: signaler continues, recheck is mandatory \u2014 Mesa won on cost.",
+   "Free-count + request queue inside; submit waits on printerFree; release signals once; the Mesa recheck keeps it safe.",
+   "Without nextCount the signaler handoff is lost \u2014 parked signalers leak or resume early, violating exclusion; Mesa\u2019s recheck removes the machinery.",
+   "The condition may be consumed before resume; rewrite with while; the Mesa recheck law."
+  ],
+  "termNames": [
+   "monitor",
+   "condition variable",
+   "entrance queue",
+   "signal-and-wait (Hoare)",
+   "signal-and-continue (Brinch Hansen / Mesa)",
+   "the Mesa recheck law",
+   "release-on-wait",
+   "synchronized (Java)",
+   "xSem + xCount"
+  ],
+  "tableShapes": [
+   [
+    4,
+    5
+   ]
+  ]
+ },
+ "lesson_4.4": {
+  "number": "4.4",
+  "title": "The Classic Problems, Solved Honestly",
+  "id": "os-classic-problems-solved-honestly",
+  "prereq": [
+   "os-monitors-structured-discipline",
+   "os-semaphores-locks-traced",
+   "os-fork-exec-creation"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch6-7",
+   "cs-os-osc10e-ch3-4"
+  ],
+  "concepts": [
+   "the bounded-buffer census: (8,0,1) \u2192 (3,5,1) \u2192 (6,2,1) and the partition invariant",
+   "the mutex-guards-the-touch law: the ordering trap named",
+   "the readers-writers census: (0,1,1) \u2192 (3,1,0) \u2192 (0,1,1) with the guarded readcount",
+   "the starvation honesty: reader-priority vs writer-preference, the trade moved never removed",
+   "the five-chopstick cycle: the deadlock witness and the three cures",
+   "the kernel echo: Windows dispatcher objects, Linux futexes, POSIX named semaphores"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>heading>para>algorithm>para>figure>para>callout>heading>para>para>callout>heading>para>para>figure>para>para>example>heading>para>para>figure>para>para>heading>para>figure>para>heading>para>callout>heading>table>para>heading>para>para>callout>exercises>terms>formula>formula>example>para>heading>para>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 10,
+   "para": 25,
+   "algorithm": 1,
+   "figure": 4,
+   "callout": 4,
+   "example": 2,
+   "table": 1,
+   "exercises": 2,
+   "terms": 1,
+   "formula": 2,
+   "quiz": 1
+  },
+  "svgAndImageHashes": [
+   "ff6588b674da3ebc",
+   "ca4910b97ab27f19",
+   "7de265767547f255",
+   "d3369d3c705cd543"
+  ],
+  "quizKeys": [
+   1,
+   2,
+   3,
+   4,
+   0
+  ],
+  "exerciseAnswers": [
+   "Forward translation closes cleanly; a second-guard monitor translates back to either redundancy or the nested-monitor deadlock.",
+   "Writer-preference: the gate bounds the write within one drain; reader-priority violates the bound; the fair queue over-taxes the 40:1 read path.",
+   "empty=8, full=0, mutex=1; capacity permits, filled permits, touch guard.",
+   "First-in: readcount 0 \u2192 1 takes wrt; last-out: readcount \u2192 0 gives it back.",
+   "(8,0,1) \u2192 (7,1,1) \u2192 (6,2,1) \u2192 (5,3,1) \u2192 (4,4,1) \u2192 (3,5,1) \u2192 (4,4,1) \u2192 (5,3,1) \u2192 (6,2,1); invariant holds on every row.",
+   "W1 starves while readers keep arriving; the writer-preference gate stops the inflow and serves W1 after the drain.",
+   "4 held among 5 leaves a free right-chopstick \u2014 someone always completes; the naive five-cycle waits unboundedly.",
+   "Fast path = one user-space atomic; the kernel is the contended slow path\u2019s park/wake machinery.",
+   "activeReaders + activeWriter with readersQ/writersQ; while-waits per Mesa; reader-priority inherited unless policy state is added.",
+   "Alternating grab senses make the ring\u2019s last hold-and-wait edge unreachable \u2014 the cycle cannot close.",
+   "Raced: nothing forbidden; semaphores: capacity and touch interleavings excluded by wait/signal structure; monitor: same exclusions with the discipline compiled."
+  ],
+  "termNames": [
+   "bounded-buffer problem",
+   "the mutex-guards-the-touch law",
+   "readers-writers problem",
+   "first-in / last-out logic",
+   "the reader-count race",
+   "writer-preference variant",
+   "dining-philosophers problem",
+   "the asymmetric order cure",
+   "futex",
+   "POSIX named semaphore"
+  ],
+  "tableShapes": [
+   [
+    4,
+    3
+   ]
+  ]
+ },
+ "lesson_4.R": {
+  "number": "4.R",
+  "title": "Unit 4 Completion Review",
+  "id": "os-unit-4-completion-review",
+  "prereq": [
+   "os-race-problem-computed",
+   "os-semaphores-locks-traced",
+   "os-monitors-structured-discipline",
+   "os-classic-problems-solved-honestly"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch6-7",
+   "cs-os-pathfinder"
+  ],
+  "concepts": [
+   "the unit census: four seats, four engine-verified flagships",
+   "the concept map: race \u2192 requirements \u2192 tool ladder \u2192 classics \u2192 liveness",
+   "the self-test flagship: start 20, +6/\u22122, outcomes 18/24/26 at 9/2/9",
+   "the four-tool census judged on the three requirements",
+   "the spaced-repetition week over the five movable parts",
+   "the gate radar recited and the ch.5 doorway"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>figure>heading>para>para>heading>para>para>para>callout>heading>para>figure>para>table>heading>para>example>heading>para>heading>para>para>heading>para>figure>figure>para>heading>para>table>para>heading>para>callout>example>heading>para>para>callout>exercises>terms>formula>formula>heading>para>para>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 12,
+   "para": 23,
+   "figure": 4,
+   "callout": 4,
+   "table": 2,
+   "example": 2,
+   "exercises": 2,
+   "terms": 1,
+   "formula": 2,
+   "quiz": 1
+  },
+  "svgAndImageHashes": [
+   "717e1b405e7de950",
+   "dd47a1497635cfce",
+   "94281e921b350329",
+   "a95ba6e0046edc9d"
+  ],
+  "quizKeys": [
+   0,
+   1,
+   2,
+   4,
+   3
+  ],
+  "exerciseAnswers": [
+   "Requirements (1), census arithmetic (2), semaphore walks (3), monitor disciplines (4), classic traces (5-7).",
+   "Bounded waiting (and progress) violated by the hold-and-wait cycle; the minimal cure is a fixed lock order.",
+   "Tests sample one schedule per run; the tools edit the schedule space itself \u2014 impossibility, not probability.",
+   "Mutual exclusion, progress, bounded waiting \u2014 exclusion failure, doorman failure, starvation.",
+   "S = \u22122 means two blocked waiters and zero free permits; two signals drain it FIFO.",
+   "Cap at four; both-or-none monitor; odd/even order \u2014 population, hold-and-wait, uniform order.",
+   "{27: 9, 32: 2, 35: 9} \u2014 correct 32 in the two full serializations.",
+   "3\u21922\u21921\u21920\u2192\u22121\u2192\u22122\u2192\u22121\u21920; queue [W4] then [W4,W5], drained FIFO to empty.",
+   "readcount 0\u21925\u21920 with wrt closing at R1\u2019s first-in and reopening at R5\u2019s last-out; W1 served after the drain.",
+   "Mutex-only forces spin/retry and reintroduces the check-then-act race \u2014 exclusion without correct waiting.",
+   "Five tool rows chained by bug-class removal; three classics mapped to race, starvation, deadlock with their cures.",
+   "A multi-field read-modify-write region races like the census; a monitor owning the object (update + condition signal) is the prescription; per-field atomics leave the region torn.",
+   "The census shapes the racing window; production timing rarely visits the losing subset \u2014 until the environment shifts. The tools remove schedules; probability is not correctness."
+  ],
+  "termNames": [
+   "the unit\u2019s contract",
+   "the census shape",
+   "the pairing census",
+   "the Mesa recheck law",
+   "the three classics",
+   "the five movable parts"
+  ],
+  "tableShapes": [
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    7
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "4.1": 7511,
+  "4.2": 7586,
+  "4.3": 7260,
+  "4.4": 7202,
+  "4.R": 7104
+ }
+}

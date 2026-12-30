@@ -1,0 +1,81 @@
+lesson_4.1
+{
+ "number": "4.1",
+ "title": "The Race Problem, Computed",
+ "id": "os-race-problem-computed",
+ "prereq": [
+  "os-the-criteria-defined-honestly",
+  "os-algorithm-census-gantt",
+  "os-unit-3-completion-review"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch6-7",
+  "cs-os-osc10e-ch3-4"
+ ],
+ "concepts": [
+  "the race condition: outcome depends on the interleaving order",
+  "the 12-counter census: 20 schedules, outcomes 11/12/13, correct-in-2",
+  "the lost-update witness: both loads before both stores doom the pair",
+  "one statement, three machine steps: the register decomposition",
+  "the critical-section requirements: mutual exclusion, progress, bounded waiting",
+  "the four-section structure: entry, critical, exit, remainder",
+  "the kernel honesty: nonpreemptive runs to completion, preemptive needs the discipline"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>callout>para>para>para>callout>heading>heading>para>para>para>heading>para>algorithm>para>para>figure>para>para>heading>para>table>para>para>figure>para>para>figure>para>para>heading>para>para>para>heading>heading>para>para>para>para>heading>para>para>para>figure>para>callout>para>para>para>callout>example>heading>para>para>terms>formula>formula>quiz>exercises",
+ "blockCounts": {
+  "heading": 10,
+  "para": 36,
+  "callout": 4,
+  "algorithm": 1,
+  "figure": 4,
+  "table": 1,
+  "example": 1,
+  "terms": 1,
+  "formula": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "edf830673e7d6c0a",
+  "e80eeb7370ae3758",
+  "45863c78a9725659",
+  "e3ef10b823f2598c"
+ ],
+ "quizKeys": [
+  4,
+  1,
+  3,
+  2,
+  0
+ ],
+ "exerciseAnswers": [
+  "None corrupt it; the pair has no writer \u2014 reads are idempotent, so the race is benign.",
+  "reg2 = count; reg2 = reg2 \u2212 1; count = reg2 \u2014 interleaving freedom between statements, none within.",
+  "Outcome depends on the interleaving order; both single-core interleaving and multicore simultaneity race.",
+  "13; the consumer\u2019s decrement was lost; both loaded 12 before either stored.",
+  "(a) mutual exclusion; (b) progress; (c) bounded waiting.",
+  "The failing schedule is one region of the schedule space; correctness must hold on every schedule.",
+  "Fails all three on general schedules: no exclusion, retried livelock can postpone entry, retries unbounded.",
+  "C(7,3) = 35 interleavings; safe only when the two spans do not overlap \u2014 2 of the 35 schedules.",
+  "In-kernel race; nonpreemptive design avoids it; preemptive kernels need in-kernel entry protocols."
+ ],
+ "termNames": [
+  "race condition",
+  "cooperating process",
+  "critical section",
+  "entry / exit section",
+  "mutual exclusion",
+  "progress",
+  "bounded waiting",
+  "lost update",
+  "nonpreemptive / preemptive kernel"
+ ],
+ "tableShapes": [
+  [
+   3,
+   3
+  ]
+ ],
+ "words": 7511
+}

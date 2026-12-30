@@ -1,0 +1,85 @@
+lesson_4.R
+{
+ "number": "4.R",
+ "title": "Unit 4 Completion Review",
+ "id": "os-unit-4-completion-review",
+ "prereq": [
+  "os-race-problem-computed",
+  "os-semaphores-locks-traced",
+  "os-monitors-structured-discipline",
+  "os-classic-problems-solved-honestly"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch6-7",
+  "cs-os-pathfinder"
+ ],
+ "concepts": [
+  "the unit census: four seats, four engine-verified flagships",
+  "the concept map: race \u2192 requirements \u2192 tool ladder \u2192 classics \u2192 liveness",
+  "the self-test flagship: start 20, +6/\u22122, outcomes 18/24/26 at 9/2/9",
+  "the four-tool census judged on the three requirements",
+  "the spaced-repetition week over the five movable parts",
+  "the gate radar recited and the ch.5 doorway"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>figure>heading>para>para>heading>para>para>para>callout>heading>para>figure>para>table>heading>para>example>heading>para>heading>para>para>heading>para>figure>figure>para>heading>para>table>para>heading>para>callout>example>heading>para>para>callout>exercises>terms>formula>formula>heading>para>para>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 12,
+  "para": 23,
+  "figure": 4,
+  "callout": 4,
+  "table": 2,
+  "example": 2,
+  "exercises": 2,
+  "terms": 1,
+  "formula": 2,
+  "quiz": 1
+ },
+ "svgAndImageHashes": [
+  "717e1b405e7de950",
+  "dd47a1497635cfce",
+  "94281e921b350329",
+  "a95ba6e0046edc9d"
+ ],
+ "quizKeys": [
+  0,
+  1,
+  2,
+  4,
+  3
+ ],
+ "exerciseAnswers": [
+  "Requirements (1), census arithmetic (2), semaphore walks (3), monitor disciplines (4), classic traces (5-7).",
+  "Bounded waiting (and progress) violated by the hold-and-wait cycle; the minimal cure is a fixed lock order.",
+  "Tests sample one schedule per run; the tools edit the schedule space itself \u2014 impossibility, not probability.",
+  "Mutual exclusion, progress, bounded waiting \u2014 exclusion failure, doorman failure, starvation.",
+  "S = \u22122 means two blocked waiters and zero free permits; two signals drain it FIFO.",
+  "Cap at four; both-or-none monitor; odd/even order \u2014 population, hold-and-wait, uniform order.",
+  "{27: 9, 32: 2, 35: 9} \u2014 correct 32 in the two full serializations.",
+  "3\u21922\u21921\u21920\u2192\u22121\u2192\u22122\u2192\u22121\u21920; queue [W4] then [W4,W5], drained FIFO to empty.",
+  "readcount 0\u21925\u21920 with wrt closing at R1\u2019s first-in and reopening at R5\u2019s last-out; W1 served after the drain.",
+  "Mutex-only forces spin/retry and reintroduces the check-then-act race \u2014 exclusion without correct waiting.",
+  "Five tool rows chained by bug-class removal; three classics mapped to race, starvation, deadlock with their cures.",
+  "A multi-field read-modify-write region races like the census; a monitor owning the object (update + condition signal) is the prescription; per-field atomics leave the region torn.",
+  "The census shapes the racing window; production timing rarely visits the losing subset \u2014 until the environment shifts. The tools remove schedules; probability is not correctness."
+ ],
+ "termNames": [
+  "the unit\u2019s contract",
+  "the census shape",
+  "the pairing census",
+  "the Mesa recheck law",
+  "the three classics",
+  "the five movable parts"
+ ],
+ "tableShapes": [
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   7
+  ]
+ ],
+ "words": 7104
+}

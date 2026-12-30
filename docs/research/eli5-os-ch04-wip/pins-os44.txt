@@ -1,0 +1,83 @@
+lesson_4.4
+{
+ "number": "4.4",
+ "title": "The Classic Problems, Solved Honestly",
+ "id": "os-classic-problems-solved-honestly",
+ "prereq": [
+  "os-monitors-structured-discipline",
+  "os-semaphores-locks-traced",
+  "os-fork-exec-creation"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch6-7",
+  "cs-os-osc10e-ch3-4"
+ ],
+ "concepts": [
+  "the bounded-buffer census: (8,0,1) \u2192 (3,5,1) \u2192 (6,2,1) and the partition invariant",
+  "the mutex-guards-the-touch law: the ordering trap named",
+  "the readers-writers census: (0,1,1) \u2192 (3,1,0) \u2192 (0,1,1) with the guarded readcount",
+  "the starvation honesty: reader-priority vs writer-preference, the trade moved never removed",
+  "the five-chopstick cycle: the deadlock witness and the three cures",
+  "the kernel echo: Windows dispatcher objects, Linux futexes, POSIX named semaphores"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>heading>para>algorithm>para>figure>para>callout>heading>para>para>callout>heading>para>para>figure>para>para>example>heading>para>para>figure>para>para>heading>para>figure>para>heading>para>callout>heading>table>para>heading>para>para>callout>exercises>terms>formula>formula>example>para>heading>para>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 10,
+  "para": 25,
+  "algorithm": 1,
+  "figure": 4,
+  "callout": 4,
+  "example": 2,
+  "table": 1,
+  "exercises": 2,
+  "terms": 1,
+  "formula": 2,
+  "quiz": 1
+ },
+ "svgAndImageHashes": [
+  "ff6588b674da3ebc",
+  "ca4910b97ab27f19",
+  "7de265767547f255",
+  "d3369d3c705cd543"
+ ],
+ "quizKeys": [
+  1,
+  2,
+  3,
+  4,
+  0
+ ],
+ "exerciseAnswers": [
+  "Forward translation closes cleanly; a second-guard monitor translates back to either redundancy or the nested-monitor deadlock.",
+  "Writer-preference: the gate bounds the write within one drain; reader-priority violates the bound; the fair queue over-taxes the 40:1 read path.",
+  "empty=8, full=0, mutex=1; capacity permits, filled permits, touch guard.",
+  "First-in: readcount 0 \u2192 1 takes wrt; last-out: readcount \u2192 0 gives it back.",
+  "(8,0,1) \u2192 (7,1,1) \u2192 (6,2,1) \u2192 (5,3,1) \u2192 (4,4,1) \u2192 (3,5,1) \u2192 (4,4,1) \u2192 (5,3,1) \u2192 (6,2,1); invariant holds on every row.",
+  "W1 starves while readers keep arriving; the writer-preference gate stops the inflow and serves W1 after the drain.",
+  "4 held among 5 leaves a free right-chopstick \u2014 someone always completes; the naive five-cycle waits unboundedly.",
+  "Fast path = one user-space atomic; the kernel is the contended slow path\u2019s park/wake machinery.",
+  "activeReaders + activeWriter with readersQ/writersQ; while-waits per Mesa; reader-priority inherited unless policy state is added.",
+  "Alternating grab senses make the ring\u2019s last hold-and-wait edge unreachable \u2014 the cycle cannot close.",
+  "Raced: nothing forbidden; semaphores: capacity and touch interleavings excluded by wait/signal structure; monitor: same exclusions with the discipline compiled."
+ ],
+ "termNames": [
+  "bounded-buffer problem",
+  "the mutex-guards-the-touch law",
+  "readers-writers problem",
+  "first-in / last-out logic",
+  "the reader-count race",
+  "writer-preference variant",
+  "dining-philosophers problem",
+  "the asymmetric order cure",
+  "futex",
+  "POSIX named semaphore"
+ ],
+ "tableShapes": [
+  [
+   4,
+   3
+  ]
+ ],
+ "words": 7202
+}

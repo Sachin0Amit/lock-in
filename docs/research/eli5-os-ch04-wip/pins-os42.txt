@@ -1,0 +1,77 @@
+lesson_4.2
+{
+ "number": "4.2",
+ "title": "Semaphores and Locks Traced",
+ "id": "os-semaphores-locks-traced",
+ "prereq": [
+  "os-race-problem-computed",
+  "os-the-process-concept",
+  "os-multilevel-feedback-linux"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch6-7",
+  "cs-os-pathfinder"
+ ],
+ "concepts": [
+  "the memory-model census: strongly vs weakly ordered, the barrier as the visibility cure",
+  "the test_and_set witness: one atomic swap, one false per episode",
+  "the compare_and_swap witness: the returned original is the verdict",
+  "the bounded-waiting exit walk: the j-cycle reaches every waiter in one turn",
+  "the mutex and the spinlock: the multicore honesty and the contention census",
+  "the semaphore census: S=2, four waiters, the dial to \u22122, FIFO wakeup",
+  "the Pathfinder witness: the three tiers, the VxWorks flag flip, Sha-Rajkumar-Lehoczky 1990",
+  "the liveness preview: the two-lock reversal closes the cycle"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>heading>para>callout>para>para>example>callout>heading>para>figure>para>para>example>para>para>heading>para>algorithm>para>heading>para>para>callout>heading>para>para>figure>para>example>heading>para>para>callout>heading>para>para>figure>para>callout>para>para>para>para>heading>para>para>figure>para>callout>para>terms>formula>formula>quiz>exercises",
+ "blockCounts": {
+  "heading": 9,
+  "para": 29,
+  "callout": 6,
+  "example": 3,
+  "figure": 4,
+  "algorithm": 1,
+  "terms": 1,
+  "formula": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "4bcddda7c2748230",
+  "abd47ee162e79b09",
+  "6e33ec1d7e13a419",
+  "fb938ab1c61732fd"
+ ],
+ "quizKeys": [
+  3,
+  2,
+  1,
+  0,
+  4
+ ],
+ "exerciseAnswers": [
+  "Returns the old value, stores true; atomicity guarantees exactly one false per episode.",
+  "A binary semaphore equals a mutex in power; the mutex adds the ownership notion.",
+  "S: 2\u21921\u21920\u2192\u22121\u2192\u22122\u2192\u22121\u21920; queue: empty\u2192empty\u2192W3\u2192W3,W4\u2192W4\u2192empty.",
+  "Returns 11, cell stays 11; retry the read-compute-CAS loop.",
+  "The releaser\u2019s ring walk reaches any waiter within one turn \u2014 the requirement\u2019s bound.",
+  "HIGH bc dist / LOW ASI-MET / MEDIUM comms; the waits-on + preempted-by edges; inheritance boosts the holder above MEDIUM.",
+  "A-hold-then-B-hold interleave cycles; full serialization of one thread first does not \u2014 deadlock is schedule-dependent.",
+  "Lock-guarded counter plus sleep list works; the wake-then-recheck discipline is the subtlety.",
+  "Spin \u2248 40 \u00b5s of CPU vs blocking \u2248 16 \u00b5s of overhead \u2014 beyond ~16 \u00b5s of expected wait, block."
+ ],
+ "termNames": [
+  "memory model",
+  "memory barrier (fence)",
+  "test_and_set",
+  "compare_and_swap (CAS)",
+  "spinlock",
+  "semaphore",
+  "counting / binary semaphore",
+  "priority inversion",
+  "priority inheritance",
+  "liveness"
+ ],
+ "tableShapes": [],
+ "words": 7586
+}

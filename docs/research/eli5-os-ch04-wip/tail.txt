@@ -1,0 +1,17 @@
+
+export const chapter4: Chapter = {
+  number: 4,
+  slug: 'synchronization',
+  title: 'Synchronization',
+  summary:
+    'The race problem priced on a real counter (the interleaving census computed — two children writing one shared notebook at once), the critical-section requirement (mutual exclusion, progress, bounded waiting), locks and semaphores (their waits traced — the doorkeeper and the counting seats), monitors and condition variables as the structured discipline, and the classic problems solved honestly — producer-consumer, readers-writers, the dining philosophers.',
+  status: 'complete',
+  lessons: [
+    lesson41,
+  lesson42,
+  lesson43,
+  lesson44,
+  lesson4R,
+  ],
+  plannedLessons: [],
+}
