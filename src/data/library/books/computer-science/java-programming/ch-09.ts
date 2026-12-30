@@ -96,27 +96,27 @@ export const blocks91a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'This book opened with a promise and closes with a census. The promise, from chapter 1: source compiles once, and any conforming JVM runs the result — the contract that makes portability the platform’s job instead of the programmer’s. The census, now: nine chapters, thirty-eight lessons — thirty-five shipped before this final trio — and a four-pole home complete, with Core Java 12e as the reference arc, Thinking in Java 4e as the WHY pole, Effective Java 3e as the idioms pole, and Java Concurrency in Practice as the craft pole. Lesson 9.1 introduces nothing. No new keyword, no new library door, no new trap — the whole lesson is the arc itself, recited chapter by chapter with the pinned witnesses each chapter earned.',
+    text: 'Every good trek ends with one long look back at the map. This book ends the same way. It opened with a promise. It closes with a **census** — a counted list you can check. The promise came from chapter 1: source compiles once, and any conforming **JVM** — the engine that runs your program — runs the result. Moving between machines is the platform’s job, not the programmer’s. That is the contract. That was the promise. Now the count. Nine chapters. Thirty-eight lessons. Thirty-five shipped before this final trio. And the four-pole home is complete. **Core Java 12e** is the reference arc. **Thinking in Java 4e** is the WHY pole. **Effective Java 3e** is the idioms pole. And **Java Concurrency in Practice** is the craft pole. Can you guess what lesson 9.1 introduces? Nothing new. Really. No new keyword. No new library door. No new trap. The whole lesson is the arc itself, recited chapter by chapter, with the pinned **witnesses** — small, checkable numbers — each chapter earned.',
   },
   {
     kind: 'para',
-    text: 'Why call it a platform rather than a language? Because a language alone would be syntax, and this book never taught syntax alone. A platform is three things sold as one: a language that says what you mean, a library that has already said what everyone means, and an execution environment — the JVM — that runs the result anywhere the contract holds. Java’s designers built all three, and this book walked them in order: the execution contract first, the language’s fundamental structures second, the objects third, and then the machinery chapters that turn a known language into a working program. The word platform is the honest name for what you now own, and this lesson is its inventory.',
+    text: 'Why call it a platform rather than a language? Think of the trek club. The club is more than its members. It has members, trails and a rulebook — three things, one club. Java is like that. A **platform** — language, library and engine sold as one thing — is three gifts in one box. Gift one: a language that says what you mean. Gift two: a **library** — a big shelf of ready-made code — that has already said what everyone means. Gift three: an **execution environment** — the engine, the JVM again — that runs the result anywhere the contract holds. Java’s designers built all three. This book walked them in order. The execution contract came first. The language’s fundamental structures came second. The objects came third. Then came the machinery chapters — the ones that turn a known language into a working program. So platform is the honest name for what you now own. And this lesson is its inventory.',
   },
   {
     kind: 'para',
-    text: 'The arc, recited in one breath: the JVM contract, the fundamental structures, the objects, the type machinery, the robustness machinery, the library spine, the concurrency craft, the effective craft, the synthesis. Read it as stations on one road rather than nine unrelated shelves. The structures exist because objects need fields; the objects exist because the library needs element types; the library exists because shared state needs managing; the craft exists because all of it can be done badly. Each station owns two or three pinned witnesses — small, checkable numbers — and the recitation ahead names every one.',
+    text: 'Here is the **arc** — the road of chapters, in order. Said in one breath, it runs: the JVM contract, the fundamental structures, the objects, the type machinery, the robustness machinery, the library spine, the concurrency craft, the effective craft, the synthesis. Now breathe again. Read it as stations on one road, not as nine unrelated shelves. Each station feeds the next. The structures exist because objects need fields. The objects exist because the library needs element types. The library exists because shared state needs managing. And the craft exists because all of it can be done badly. Each station owns two or three pinned witnesses — small, checkable numbers — and the recitation ahead names every one.',
   },
   {
     kind: 'list',
     marker: 'decimal',
     items: [
-      'ch.1 — the JVM contract: source compiles once to bytecode, and any conforming JVM runs it; portability is the platform’s promise, kept a layer below the language.',
-      'ch.2 — the fundamental structures: the types, the decisions, the strings, the arrays — the chapter that priced the fee census 10,400 and the honest mean 2,080.',
-      'ch.3 — the objects: one class Member, the blueprint, and five living instances — the constructor census that finally held each roster row whole.',
+      'ch.1 — the JVM contract: source compiles once to **bytecode** — the engine’s own packed instructions — and any conforming JVM runs it. Portability is the platform’s promise, kept a layer below the language.',
+      'ch.2 — the fundamental structures: the types, the decisions, the strings, the arrays. This is the chapter that priced the fee census 10,400 and the honest mean 2,080.',
+      'ch.3 — the objects: one class Member — the blueprint — and five living instances. The constructor census finally held each roster row whole.',
       'ch.4 — the type machinery: inheritance, interfaces, generics and dispatch — the chapter of the Guide discount 2,400 × 0.8 = 1,920 and the abstract Trip census 6,000 / 7,000 / 13,000.',
       'ch.5 — the robustness machinery: exceptions and resources — the refund ladder 8 days → 500, 3 days → 250, the day of departure refused.',
       'ch.6 — the library spine: the collections and the streams — the sorted walk Rajgad 1,318 → Harishchandragad 1,422 → Kalsubai 1,646, the guides filter 4,800, the grouping Pune 2 / Delhi 2 / Nashik 1.',
-      'ch.7 — the concurrency craft: threads, locks and executors — the broken counter against the honest 2,000, the tiny walk 41 → 42 against the honest 43, the Futures merge 13,000.',
+      'ch.7 — the concurrency craft: **threads** — little workers running side by side — locks and executors — the broken counter against the honest 2,000, the tiny walk 41 → 42 against the honest 43, the Futures merge 13,000.',
       'ch.8 — the effective craft: creation, immutability, equality and testing — the builder itinerary 8,400 with its with-pattern sibling 9,400, and the Integer cache −128 to 127.',
       'ch.9 — the synthesis: this page — the arc recited, the craft census at exam level in the next lesson, and the review that closes the book’s books.',
     ],
@@ -128,37 +128,37 @@ export const blocks91a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Read the map from the bottom, because that is the order the book climbed. The ink layer is the JVM contract, and everything above it is portable only because that layer keeps its word; the blue layer at the top is this chapter, which adds no new floor and only looks down the stack. The violet rail is drawn beside the tower rather than inside it on purpose: catch or declare, the reverse close order, the equality laws, the happens-before rules, the creation recipe and red-green-refactor are not chapters — they are habits that guard more than one floor apiece. The final section of this lesson recites that rail as one strip.',
+    text: 'Read the map from the bottom. That is the order the book climbed. The ink layer at the bottom is the JVM contract. Everything above it is portable only because that layer keeps its word. The blue layer at the top is this chapter. It adds no new floor. It only looks down the stack. Now look at the violet rail. It is drawn beside the tower, not inside it. That is on purpose. Catch or declare, the reverse close order, the equality laws, the happens-before rules, the creation recipe and red-green-refactor are not chapters. They are habits. Each habit guards more than one floor. The final section of this lesson recites that rail as one strip.',
   },
   {
     kind: 'callout',
     tone: 'historical',
-    title: 'The four poles, cashed',
-    text: 'Every claim in this book was checked against four ground poles, and the census can name what each one contributed. Core Java 12e is the reference arc — the platform’s own framing of language, library and execution environment. Thinking in Java 4e is the WHY pole — the reasons references, objects and cleanup behave as they do. Effective Java 3e is the idioms pole — the builder, the static factories, the immutability recipe, the equals and hashCode contract. Java Concurrency in Practice is the craft pole — the happens-before rules and the lost update, priced in two desks. The book you hold is our own, but its facts stand on those four.',
+    title: 'The four poles, and what each gave',
+    text: 'Every claim in this book was checked against four ground poles. The census can name what each one gave. Core Java 12e is the reference arc — the platform’s own framing of language, library and execution environment. Thinking in Java 4e is the WHY pole — the reasons references, objects and cleanup behave as they do. Effective Java 3e is the idioms pole — the builder, the static factories, the immutability recipe, the equals and hashCode contract. Java Concurrency in Practice is the craft pole — the happens-before rules and the lost update, priced in two desks. The book you hold is our own. But its facts stand on those four.',
   },
   {
     kind: 'callout',
     tone: 'definition',
     title: 'What a synthesis lesson is',
-    text: 'A synthesis chapter adds no new material — it recites the arc and checks it. The check is real, not decorative: every witness number in this lesson is pinned to the chapter that earned it, so a wrong recitation is detectable. If a number here failed to match its chapter, one of the two would be lying, and the mismatch would be the finding. That is why the lesson reads like an audit — an audit is what synthesis means when the stakes are honest.',
+    text: 'A synthesis chapter adds no new material — it recites the arc and checks it. In five-year-old words: it is the end-of-trek photo — nothing new is bought, but every old thing is counted and shown. The check is real, not decoration. Every witness number in this lesson is pinned to the chapter that earned it. So a wrong recitation can be caught. If a number here failed to match its chapter, one of the two would be lying. The mismatch would be the finding. That is why the lesson reads like an **audit** — a careful re-counting of the books. An audit is what synthesis means when the stakes are honest.',
   },
   {
     kind: 'para',
-    text: 'Recitation has a bad name, because it gets confused with parroting. The difference is the check: a parrot repeats the sound, a recitation re-derives the meaning. When this lesson says the guides pay 1,920 each, it expects you to hear 2,400 × 0.8 underneath; when it says the tiny walk loses one of the honest 43, it expects you to see the interleaving. Read every number below as a small proof that you were there.',
+    text: 'Recitation has a bad name. It gets confused with parroting. The difference is the check. A parrot repeats the sound. A recitation re-derives the meaning. When this lesson says the guides pay 1,920 each, it expects you to hear 2,400 × 0.8 underneath. When it says the tiny walk loses one of the honest 43, it expects you to see the **interleaving**. That is two workers taking turns, their steps mixing. Read every number below as a small proof that you were there.',
   },
   {
     kind: 'example',
-    title: 'Illustration 1. Recite the platform arc, one witness per chapter',
+    title: 'Illustration 1. Say the platform arc out loud, one witness per chapter',
     steps: [
-      'Take the base first: ch.1 owns the JVM contract, and its witness is structural — one public class per file, one compiled class per source, runnable on any conforming JVM. No rupee figure attaches to the contract; the contract is what lets every later figure travel.',
-      'So, ch.2 — the fundamental structures — carries the fee census: 2,400 + 1,800 + 2,000 + 1,800 + 2,400 = 10,400 rupees across the five annual fees, with the honest mean 2,080 — the first pinned arithmetic of the book.',
-      'Now, ch.3 — the objects — carries the blueprint: one class Member with six instance fields, five living instances on the 2026 roster, and the constructor census that held each row whole.',
-      'Take ch.4 — the type machinery — at its pinned price: the Guide discount takes each 2,400 fee to 2,400 × 0.8 = 1,920, so both guides pay 1,920 + 1,920 = 3,840; and the abstract Trip’s two doors pay 500 × 12 = 6,000 and 450 × 10 + 2,500 = 7,000, together 13,000.',
-      'So, ch.5 — the robustness machinery — owns the refund ladder: 8 days of notice returns 500, 3 days returns 250, and the day of departure is refused outright — the honest no, written down.',
-      'Now, ch.6 — the library spine — owns the sorted walk: Rajgad 1,318 → Harishchandragad 1,422 → Kalsubai 1,646, with firstKey Rajgad and lastKey Kalsubai, plus the guides filter at 4,800 and the grouping Pune 2 / Delhi 2 / Nashik 1.',
-      'Take ch.7 — the concurrency craft — at its honest numbers: two desks crediting 1,000 each total 2,000 when serialized and fewer — varying run to run — when raced; the tiny walk’s honest 43 loses one to print 42; and the Futures merge 6,000 + 7,000 = 13,000.',
-      'So, ch.8 — the effective craft — owns the itinerary arithmetic: the builder’s 500 × 12 + 2,400 = 8,400, its 14-seat with-pattern sibling 9,400, and the Integer cache bounds −128 to 127, where two boxed 100s compare true and two boxed 200s compare false.',
-      'Hence the arc closes: ch.9 — the synthesis — owns this page, and its witness is the book census itself, 9 chapters and 38 lessons, with every number above still standing.',
+      'Take the base first: ch.1 owns the JVM contract. Its witness is structural — one public class per file, one compiled class per source, runnable on any conforming JVM. No rupee figure attaches to the contract. The contract is what lets every later figure travel.',
+      'So, ch.2 — the fundamental structures — carries the fee census: 2,400 + 1,800 + 2,000 + 1,800 + 2,400 = 10,400 rupees across the five annual fees. The honest mean is 2,080 — the book’s first pinned arithmetic.',
+      'Now, ch.3 — the objects — carries the blueprint: one class Member with six instance fields. Five living instances sit on the 2026 roster. The constructor census held each row whole.',
+      'Take ch.4 — the type machinery — at its pinned price: the Guide discount takes each 2,400 fee to 2,400 × 0.8 = 1,920. So both guides pay 1,920 + 1,920 = 3,840. And the abstract Trip’s two doors pay 500 × 12 = 6,000 and 450 × 10 + 2,500 = 7,000 — together 13,000.',
+      'So, ch.5 — the robustness machinery — owns the refund ladder: 8 days of notice returns 500. 3 days returns 250. The day of departure is refused outright — the honest no, written down.',
+      'Now, ch.6 — the library spine — owns the sorted walk: Rajgad 1,318 → Harishchandragad 1,422 → Kalsubai 1,646, with firstKey Rajgad and lastKey Kalsubai. Add the guides filter at 4,800, and the grouping Pune 2 / Delhi 2 / Nashik 1.',
+      'Take ch.7 — the concurrency craft — at its honest numbers: two desks crediting 1,000 each total 2,000 when serialized. When raced, they print fewer — and the number varies run to run. The tiny walk’s honest 43 loses one, to print 42. And the Futures merge 6,000 + 7,000 = 13,000.',
+      'So, ch.8 — the effective craft — owns the itinerary arithmetic: the builder’s 500 × 12 + 2,400 = 8,400. Its 14-seat with-pattern sibling is 9,400. And the Integer cache bounds are −128 to 127 — two boxed 100s compare true there, two boxed 200s compare false.',
+      'Hence the arc closes: ch.9 — the synthesis — owns this page. Its witness is the book census itself, 9 chapters and 38 lessons, with every number above still standing.',
     ],
     answer: 'The nine stations with one witness each: the contract itself (ch.1), 10,400 / 2,080 (ch.2), the blueprint and its five instances (ch.3), 1,920 / 3,840 and 6,000 / 7,000 / 13,000 (ch.4), 500 / 250 / refused (ch.5), the sorted walk Rajgad → Harishchandragad → Kalsubai (ch.6), 2,000 and the honest 43 (ch.7), 8,400 / 9,400 / −128 to 127 (ch.8), and the census 9 chapters / 38 lessons (ch.9).',
   },
@@ -167,19 +167,19 @@ export const blocks91a: Block[] = [
     items: [
       {
         term: 'Platform',
-        def: 'A language, a library and an execution environment sold as one thing — the honest name for everything this book taught, taken together.',
+        def: 'A language, a library and an execution environment, sold as one thing. The honest name for everything this book taught, taken together.',
       },
       {
         term: 'The JVM contract',
-        def: 'The base promise: source compiles once to bytecode, and any conforming JVM runs that bytecode — portability is the platform’s job, not the programmer’s.',
+        def: 'The base promise: your source compiles once to bytecode, and any conforming JVM runs that bytecode. Portability is the platform’s job, not the programmer’s.',
       },
       {
         term: 'Census',
-        def: 'A counted, checkable inventory — this book’s word for a list whose total matters as much as its rows, like the fee census 10,400.',
+        def: 'A counted, checkable inventory. This book’s word for a list whose total matters as much as its rows — like the fee census 10,400.',
       },
       {
         term: 'Witness',
-        def: 'A pinned number that vouches for a chapter’s claim — 2,080 for the mean, 1,920 for the discount — so any retelling can be checked against it.',
+        def: 'A pinned number that vouches for a chapter’s claim — 2,080 for the mean, 1,920 for the discount. Any retelling can be checked against it.',
       },
       {
         term: 'The arc',
@@ -187,7 +187,7 @@ export const blocks91a: Block[] = [
       },
       {
         term: 'Synthesis',
-        def: 'The chapter that adds no new material and instead recites the whole arc, checking every pinned number on the way through.',
+        def: 'The chapter that adds no new material. Instead it recites the whole arc, checking every pinned number on the way through.',
       },
     ],
   },
@@ -210,7 +210,7 @@ export const blocks91a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Count the lessons column and the census closes: 4 + 6 + 4 + 4 + 4 + 4 + 5 + 4 + 3 = 38, with 35 shipped before this trio. The count matters because it is the book keeping its own books. A synthesis chapter that could not recite its own table of contents would be a poor synthesis; one that can, can also be checked. The reader who doubts any number on this page is invited to walk back down the arc and find it.',
+    text: 'Count the lessons column with me. 4 + 6 + 4 + 4 + 4 + 4 + 5 + 4 + 3 = 38, with 35 shipped before this trio. The count matters. It is the book keeping its own books. A synthesis chapter that could not recite its own table of contents would be a poor synthesis. One that can, can also be checked. Do you doubt a number on this page? Good — walking is allowed. Walk back down the arc and find it. That is the point.',
   },
   {
     kind: 'heading',
@@ -218,39 +218,39 @@ export const blocks91a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Every census in this book ran on one standing world: the Sahyadri Trek Club, founded in Pune in 2016, in its club year 2026. The roster holds five members — Asha, 34, Pune, tier G, fee 2,400; Bala, 28, Nashik, tier T, fee 1,800; Chetan, 41, Pune, tier M, fee 2,000; Divya, 25, Delhi, tier T, fee 1,800; Esha, 31, Delhi, tier G, fee 2,400. The trail book holds three peaks — Kalsubai at 1,646 metres, Harishchandragad at 1,422, Rajgad at 1,318 — with fees of 500, 450 and 400 respectively. Nothing about this world ever changed while the machinery around it grew nine chapters tall, and that was the point.',
+    text: 'Every census in this book ran on one standing world: the Sahyadri Trek Club, founded in Pune in 2016, in its club year 2026. The roster holds five members. Asha: 34, Pune, tier G, fee 2,400. Bala: 28, Nashik, tier T, fee 1,800. Chetan: 41, Pune, tier M, fee 2,000. Divya: 25, Delhi, tier T, fee 1,800. Esha: 31, Delhi, tier G, fee 2,400. The trail book holds three peaks: Kalsubai at 1,646 metres, Harishchandragad at 1,422, Rajgad at 1,318 — with fees of 500, 450 and 400 respectively. And here is the sweet part. Nothing about this world ever changed, while the machinery around it grew nine chapters tall. That was the point.',
   },
   {
     kind: 'para',
-    text: 'Two censuses anchored the world from ch. 2 onward. The height census: 1,646 + 1,422 + 1,318 = 4,386 metres of trail under the club’s boots — the 4,386-metre roster. The fee census: 2,400 + 1,800 + 2,000 + 1,800 + 2,400 = 10,400 rupees across the five annual fees, for an honest mean of 2,080. Those two numbers — 4,386 and 10,400 — appeared in nearly every chapter, because nearly every chapter needed a list of real things to count, filter, sort, refund, discount or defend. When the recitation below needs an example, it reaches for one of these rows, every time.',
+    text: 'Two censuses anchored the world from ch. 2 onward. First, the height census: 1,646 + 1,422 + 1,318 = 4,386 metres of trail under the club’s boots — the 4,386-metre roster. Second, the fee census: 2,400 + 1,800 + 2,000 + 1,800 + 2,400 = 10,400 rupees across the five annual fees, for an honest mean of 2,080. Now watch those two numbers. 4,386 and 10,400 appeared in nearly every chapter. Why? Because nearly every chapter needed a list of real things — things to count, filter, sort, refund, discount or defend. When the recitation below needs an example, it reaches for one of these rows. Every time.',
   },
   {
     kind: 'equation',
     latex: '1646 + 1422 + 1318 = 4386',
-    note: 'The height census — Kalsubai 1,646 + Harishchandragad 1,422 + Rajgad 1,318 = 4,386 metres of trail under the club’s boots. Ch. 2 priced it by hand and ch. 6 walked it sorted; the number never changed.',
+    note: 'The height census — Kalsubai 1,646 + Harishchandragad 1,422 + Rajgad 1,318 = 4,386 metres of trail under the club’s boots. Ch. 2 priced it by hand. Ch. 6 walked it sorted. The number never changed.',
   },
   {
     kind: 'equation',
     latex: '2400 + 1800 + 2000 + 1800 + 2400 = 10400',
-    note: 'The fee census — the two guides at 2,400, the two trekkers at 1,800, the maintenance lead at 2,000. Ten thousand four hundred rupees across the five annual fees of the 2026 roster.',
+    note: 'The fee census, in five rows: the two guides at 2,400, the two trekkers at 1,800, the maintenance lead at 2,000. Ten thousand four hundred rupees across the five annual fees of the 2026 roster.',
   },
   {
     kind: 'derivation',
     title: 'The honest mean of the annual fees',
-    statement: 'Rebuild the roster’s mean fee from the five pinned fees — the first arithmetic ch. 2 priced and the number every later chapter reused.',
+    statement: 'Rebuild the roster’s mean fee from the five pinned fees — the first arithmetic ch. 2 priced, and the number every later chapter reused.',
     steps: [
       {
         label: 'Sum the five fees',
         formula: '2400 + 1800 + 2000 + 1800 + 2400',
-        explanation: 'The two guides at 2,400, the two trekkers at 1,800, the maintenance lead at 2,000 — the roster’s whole fee column, in roster order.',
+        explanation: 'The two guides at 2,400, the two trekkers at 1,800, the maintenance lead at 2,000. The roster’s whole fee column, in roster order.',
       },
       {
         label: 'Divide by the count',
         formula: '10400 \\div 5',
-        explanation: 'Five members, five fees — the mean is the roster’s honest per-member fee, not the fee any one member actually pays.',
+        explanation: 'Five members, five fees. The mean is the roster’s honest per-member fee — not the fee any one member actually pays.',
       },
     ],
-    result: 'The honest mean is 2,080 rupees — the number ch. 2 priced, and the same number the library spine later printed through its average terminal without a hand-written loop.',
+    result: 'The honest mean is 2,080 rupees. Ch. 2 priced it by hand; the library spine later printed the same number through its average terminal, with no hand-written loop.',
   },
   {
     kind: 'table',
@@ -266,13 +266,13 @@ export const blocks91a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Why one world for the whole book? Because a standing world makes every new piece of machinery falsifiable. When ch. 6 grouped the roster by home city, the answer — Pune 2, Delhi 2, Nashik 1 — was checkable by eye against the table above. When ch. 7 raced the registration counter, the honest 2,000 was checkable by hand. A reader who meets a new structure over numbers they already trust can watch the structure do only what it claims; a reader meeting new numbers and new structures together cannot. The synthesis chapter leans on that trust one last time — every number in the recitation ahead is a number you have already checked.',
+    text: 'Why one world for the whole book? Because a standing world makes every new machine **falsifiable** — checkable, able to be caught in a lie. Think of a kitchen scale you already trust. New things weighed on it stay honest. When ch. 6 grouped the roster by home city, the answer — Pune 2, Delhi 2, Nashik 1 — was checkable by eye against the table above. When ch. 7 raced the registration counter, the honest 2,000 was checkable by hand. A reader who meets a new structure over numbers they already trust can watch the structure do only what it claims. A reader meeting new numbers and new structures together cannot. The synthesis chapter leans on that trust one last time. Every number in the recitation ahead is a number you have already checked.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The world census, recited',
-    text: 'Five members, three trails, one club year — 2026. The height census 4,386 metres (1,646 + 1,422 + 1,318); the fee census 10,400 rupees (2,400 + 1,800 + 2,000 + 1,800 + 2,400); the honest mean 2,080. Asha and Esha are the tier-G guides, Bala and Divya the tier-T trekkers, Chetan the tier-M maintenance lead. Hold those five rows in view — the next sections recite the machinery that read them.',
+    text: 'Five members. Three trails. One club year — 2026. The height census: 4,386 metres (1,646 + 1,422 + 1,318). The fee census: 10,400 rupees (2,400 + 1,800 + 2,000 + 1,800 + 2,400). The honest mean: 2,080. Asha and Esha are the tier-G guides. Bala and Divya are the tier-T trekkers. Chetan is the tier-M maintenance lead. Hold those five rows in view — the next sections recite the machinery that read them.',
   },
 ]
 
@@ -362,7 +362,7 @@ export const blocks91b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The strip is the world on one page; the rest of this lesson is the machinery on a few more. The middle third recites the four machinery readings in order — the type engine, the robustness engine, the library spine and the concurrency craft — each with the witnesses it earned. One rule governs the walk: nothing is merely named. Every census is re-derived in a step or two, because the fastest way to prove you still own a number is to rebuild it.',
+    text: 'The strip is the world on one page. The rest of this lesson is the machinery on a few more. The middle third recites the four machinery readings in order: the type engine, the robustness engine, the library spine and the concurrency craft. Each comes with the witnesses it earned. One rule governs the walk: nothing is merely named. Every census is re-derived in a step or two. Why? Because the fastest way to prove you still own a number is to rebuild it.',
   },
   {
     kind: 'heading',
@@ -370,16 +370,16 @@ export const blocks91b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Ch. 4 priced its machinery with the guides. The club discounts a guide’s annual fee to 80 per cent, so each guide pays 2,400 × 0.8 = 1,920 — and the roster has exactly two guides, Asha and Esha, for a guides’ census of 1,920 + 1,920 = 3,840. The number is not decoration; it is dispatch’s own arithmetic. A Member variable holding a Guide object answers the plain 2,400, but the same pricing call through the Guide’s override answers 1,920 — the compiler checks the static type, the JVM follows the object. Inheritance, interfaces and generics were the chapter’s three doors, and the discount walked through all of them: the Guide subtype inherited the fee field, implemented the pricing contract, and answered through the override.',
+    text: 'Ch. 4 priced its machinery with the guides. The club rule: a guide’s annual fee is discounted to 80 per cent. So each guide pays 2,400 × 0.8 = 1,920. And the roster has exactly two guides, Asha and Esha. So the guides’ census is 1,920 + 1,920 = 3,840. Is that number decoration? No. It is **dispatch** — the engine choosing which version of a method to run — doing its own arithmetic. Watch closely. A Member variable holding a Guide object answers the plain 2,400. But the same pricing call through the Guide’s override answers 1,920. The compiler checks the **static type** — the name written on the box. The JVM follows the object — the thing inside the box. Inheritance, interfaces and generics were the chapter’s three doors. The discount walked through all of them. The Guide subtype inherited the fee field. It implemented the pricing contract. And it answered through the override.',
   },
   {
     kind: 'equation',
     latex: '2400 \\times 0.8 = 1920',
-    note: 'The Guide discount — each of the two tier-G guides pays 1,920, and together they pay 1,920 + 1,920 = 3,840. This is the witness the type machinery earned, and the dispatch verdict the whole book drilled.',
+    note: 'The Guide discount — each of the two tier-G guides pays 1,920. Together they pay 1,920 + 1,920 = 3,840. This is the witness the type machinery earned, and the dispatch verdict the whole book drilled.',
   },
   {
     kind: 'para',
-    text: 'The same chapter priced the abstract Trip and its two concrete doors. The day trip up Kalsubai: 500 per seat for 12 seats, or 6,000. The expedition: 450 per seat for 10 seats — 4,500 — plus the 2,500 base-camp charge, for 7,000. Together the abstract type’s census is 6,000 + 7,000 = 13,000, and the total is the point: an abstract class promises a shape, and the concrete shapes pay the promise in full, each with its own arithmetic. When a Guide held in a Member variable and a DayTrip held in a Trip variable both answer through their own doors, that is the same lesson twice.',
+    text: 'The same chapter priced the abstract Trip and its two concrete doors. An **abstract class** is a promise of a shape — it says what every trip must have, not how each one pays. Door one: the day trip up Kalsubai. 500 per seat for 12 seats — that is 6,000. Door two: the expedition. 450 per seat for 10 seats — that is 4,500 — plus the 2,500 base-camp charge, for 7,000. Together the abstract type’s census is 6,000 + 7,000 = 13,000. And the total is the point. The abstract class promises a shape. The concrete shapes pay the promise in full, each with its own arithmetic. When a Guide sits in a Member variable, it answers through its own door. When a DayTrip sits in a Trip variable, it answers through its own door. That is the same lesson twice.',
   },
   {
     kind: 'table',
@@ -394,17 +394,17 @@ export const blocks91b: Block[] = [
   {
     kind: 'derivation',
     title: 'The trips’ census, re-derived',
-    statement: 'Rebuild the abstract Trip census from its two concrete doors — the arithmetic ch. 4 pinned and this page checks.',
+    statement: 'Rebuild the abstract Trip census from its two concrete doors — the arithmetic ch. 4 pinned, and this page checks.',
     steps: [
       {
         label: 'The day door',
         formula: '500 \\times 12',
-        explanation: 'Kalsubai at 500 per seat with 12 seats booked — the DayTrip, the cheaper door with no overnight charge.',
+        explanation: 'Kalsubai at 500 per seat, with 12 seats booked. The DayTrip — the cheaper door, with no overnight charge.',
       },
       {
         label: 'The expedition door',
         formula: '450 \\times 10 + 2500',
-        explanation: 'Ten expedition seats at 450 — that is 4,500 — plus the 2,500 base-camp charge, for the dearer door.',
+        explanation: 'Ten expedition seats at 450 — that is 4,500 — plus the 2,500 base-camp charge. The dearer door.',
       },
       {
         label: 'Join the doors',
@@ -412,11 +412,11 @@ export const blocks91b: Block[] = [
         explanation: 'The abstract type’s promise is the sum of what its concrete shapes actually collected.',
       },
     ],
-    result: 'The abstract Trip census is 6,000 + 7,000 = 13,000 — the number ch. 4 pinned at the type machinery’s peak, and the same number ch. 7’s Futures later merged from two threads.',
+    result: 'The abstract Trip census is 6,000 + 7,000 = 13,000. Ch. 4 pinned it at the type machinery’s peak; ch. 7’s Futures later merged the same number from two threads.',
   },
   {
     kind: 'para',
-    text: 'Ch. 5 earned its witnesses by refusing money. The refund ladder: cancel with 8 days of notice and the club returns the full 500; cancel with 3 days and it returns 250; cancel on the day of departure and the refund is refused outright — the bottom rung is a door that does not open. The ladder was the exception chapter’s spine, because an honest program must sometimes say no, and the typed way to say no is to throw, to catch, or to declare. The refusal is not an afterthought — it is the rung that makes the ladder a policy instead of a discount schedule.',
+    text: 'Ch. 5 earned its witnesses by refusing money. Listen to the refund ladder. Cancel with 8 days of notice, and the club returns the full 500. Cancel with 3 days, and it returns 250. Cancel on the day of departure, and the refund is refused outright — the bottom rung is a door that does not open. The ladder was the exception chapter’s spine. Why? Because an honest program must sometimes say no. And the typed way to say no is three doors wide. **Throw** — raise the alarm upward. **Catch** — take the alarm and answer it. Or **declare** — write on the method that this may fail. The refusal is not an afterthought. It is the rung that makes the ladder a policy instead of a discount schedule.',
   },
   {
     kind: 'table',
@@ -430,18 +430,18 @@ export const blocks91b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Beside the ladder stood two smaller censuses. The ratings: the five pinned trail ratings {4, 5, 4, 5, 3} sum to 21, for a mean of 4.2 — the numbers ch. 6 would later push through a pipeline. And the roster file: five lines, one member per line, the plain text that the IO door read and wrote. Small numbers, but they carried chapters — the ratings fed the stream lessons, and the five-line file fed every reading and writing lesson that followed. A census does not have to be large to be load-bearing.',
+    text: 'Beside the ladder stood two smaller censuses. First, the ratings: the five pinned trail ratings {4, 5, 4, 5, 3} sum to 21, for a mean of 4.2. These are the numbers ch. 6 would later push through a pipeline. Second, the roster file: five lines, one member per line — the plain text that the IO door read and wrote. Small numbers, yes. But they carried chapters. The ratings fed the stream lessons. The five-line file fed every reading and writing lesson that followed. A census does not have to be large to be load-bearing.',
   },
   {
     kind: 'equation',
     latex: '4 + 5 + 4 + 5 + 3 = 21',
-    note: 'The ratings census — five pinned trail ratings summing to 21, mean 4.2. Ch. 6 recited the same numbers through its mapToInt and average terminals; the arithmetic never changed hands.',
+    note: 'The ratings census — five pinned trail ratings summing to 21, mean 4.2. Ch. 6 recited the same numbers through its mapToInt and average terminals. The arithmetic never changed hands.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'Why the ladder is the chapter',
-    text: 'A refund policy is exception handling with money in it. The day-of-departure refusal is a thrown condition; the 500 and 250 rungs are caught paths; and the policy as a whole is the discipline the chapter pinned — catch or declare, never silence and never swallow. When the recitation says ch. 5 owns 500 / 250 / refused, it means the robustness machinery was priced by a program that had to say no in writing.',
+    text: 'A refund policy is exception handling with money in it. The day-of-departure refusal is a thrown condition. The 500 and 250 rungs are caught paths. And the policy as a whole is the discipline the chapter pinned: catch or declare. Never silence. Never swallow. When the recitation says ch. 5 owns 500 / 250 / refused, it means this: the robustness machinery was priced by a program that had to say no in writing.',
   },
   {
     kind: 'heading',
@@ -449,7 +449,7 @@ export const blocks91b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Ch. 6 read the standing world three ways, and the three reads became its witnesses. The sorted walk: key the three trails by height in the tree map and visit in key order — Rajgad 1,318 → Harishchandragad 1,422 → Kalsubai 1,646 — with firstKey Rajgad and lastKey Kalsubai. The order is the structure’s whole argument: nobody sorted anything by hand, and yet the walk comes out sorted from the first key to the last. The filter read answered the guides question — keep the tier-G guides and 2 of the 5 survive, Asha and Esha, with fees 2,400 + 2,400 = 4,800. And the grouping read answered the city question — collect by home city and the roster falls into Pune 2, Delhi 2, Nashik 1 — three reads, one roster, no loop written by hand.',
+    text: 'Ch. 6 read the standing world three ways, and the three reads became its witnesses. Read one: the sorted walk. Key the three trails by height in the tree map, and visit in key order — Rajgad 1,318 → Harishchandragad 1,422 → Kalsubai 1,646 — with firstKey Rajgad and lastKey Kalsubai. The order is the structure’s whole argument. Nobody sorted anything by hand. Yet the walk comes out sorted, from the first key to the last. Read two: the filter. It answered the guides question — keep the tier-G guides, and 2 of the 5 survive, Asha and Esha, with fees 2,400 + 2,400 = 4,800. Read three: the grouping. It answered the city question — collect by home city, and the roster falls into Pune 2, Delhi 2, Nashik 1. Three reads. One roster. No loop written by hand.',
   },
   {
     kind: 'table',
@@ -471,29 +471,29 @@ export const blocks91b: Block[] = [
       { code: '    .sum();', note: 'the sum terminal — 2,400 + 1,800 + 2,000 + 1,800 + 2,400' },
       { code: 'double mean = total / (double) count;', note: '10,400 divided by 5 — the honest mean' },
     ],
-    note: 'The terminals print 5, 10,400 and 2,080 — the whole-roster census ch. 2 priced by hand, recited here through the library spine: no loop, no index, no mutable accumulator.',
+    note: 'The terminals print 5, 10,400 and 2,080 — the whole-roster census ch. 2 priced by hand, recited here through the library spine. No loop. No index. No mutable accumulator.',
   },
   {
     kind: 'para',
-    text: 'The terminals print the book’s oldest numbers: count 5, sum 10,400, mean 2,080 — the same census ch. 2 priced by hand, arriving now through the library spine with no loop, no index and no mutable accumulator. Notice what did not change: the world. Five members, five fees, one sum — the machinery changed, the census did not. That is the library’s promise in miniature — it answers old questions more safely, not new questions differently.',
+    text: 'The terminals print the book’s oldest numbers. Count: 5. Sum: 10,400. Mean: 2,080. It is the same census ch. 2 priced by hand, arriving now through the library spine — with no loop, no index and no mutable accumulator. Notice what did not change: the world. Five members. Five fees. One sum. The machinery changed. The census did not. That is the library’s promise in miniature — it answers old questions more safely, not new questions differently.',
   },
   {
     kind: 'para',
-    text: 'Ch. 7 earned its witnesses by breaking things on purpose. The broken counter: two registration desks each credit 1,000 updates to one shared tally; run serially, the program prints the honest 2,000; run as written — two threads, one field, no lock — it prints fewer, and the number varies from run to run. The tiny walk makes the loss visible at the smallest possible scale: the tally starts at 41, two desks each record one ascent, and the honest result is 43. Yet the race can print 42 twice, both desks certain their increment landed — one of the honest 43 is simply gone, lost in the interleaving. A lost update is not a rare cosmic event; it is what always waits beside an unguarded read-modify-write.',
+    text: 'Ch. 7 earned its witnesses by breaking things on purpose. Meet the broken counter. Two registration desks each credit 1,000 updates to one shared tally. Run serially, and the program prints the honest 2,000. Run as written — two threads, one field, no lock — and it prints fewer, a number that varies from run to run. The tiny walk makes the loss visible at the smallest possible scale. The tally starts at 41. Two desks each record one ascent. The honest result is 43. Yet the race can print 42 twice, both desks certain their increment landed. One of the honest 43 is simply gone, lost in the interleaving. A **lost update** — a write that another write quietly writes over — is not a rare cosmic event. It is what always waits beside an unguarded read-modify-write.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The lost update, recited',
-    text: 'Two desks, one tally, no lock: the honest 2,000 becomes fewer-and-varies, and the tiny walk’s honest 43 becomes 42. The fix is not luck — it is the memory discipline the chapter pinned: the five happens-before rules, with a synchronized door or an atomic class standing where the shared field lives. A recitation of ch. 7 that omits the lock has recited the bug and not the craft.',
+    text: 'Two desks. One tally. No lock. The honest 2,000 becomes fewer-and-varies. The tiny walk’s honest 43 becomes 42. The fix is not luck. It is the memory discipline the chapter pinned — the five happens-before rules. A synchronized door or an atomic class stands where the shared field lives. A recitation of ch. 7 that omits the lock has recited the bug — and not the craft.',
   },
   {
     kind: 'para',
-    text: 'The tiny walk deserves its own step, because it is the book’s smallest honest demonstration of a large dishonesty. Start at 41 — one tally board at the trailhead gate. Two desks each record one ascent, so the arithmetic everyone can do says 43. But the race interleaves: both desks read 41, both add one, both write 42, and the board settles at 42 while both desks report success — 42 and 42, one of the honest 43 lost forever. Nothing crashed, nothing threw, nothing logged a warning; the program lied quietly, which is the most dangerous way a program can lie.',
+    text: 'The tiny walk deserves its own step. It is the book’s smallest honest demonstration of a large dishonesty. Start at 41 — one tally board at the trailhead gate. Two desks each record one ascent. So the arithmetic everyone can do says 43. But the race interleaves. Both desks read 41. Both add one. Both write 42. The board settles at 42 — while both desks report success: 42 and 42. One of the honest 43 is lost forever. Nothing crashed. Nothing threw. Nothing logged a warning. The program lied quietly. And that is the most dangerous way a program can lie.',
   },
   {
     kind: 'para',
-    text: 'The same chapter closed with the safe shape. The executor service holds two tasks: the DayTrip census task returns 6,000, the Expedition task returns 7,000, and the futures merge to 6,000 + 7,000 = 13,000. Note the echo, because the echo is the synthesis working: 13,000 is the type machinery’s number from ch. 4, arriving again through the concurrency machinery of ch. 7, this time from two threads. When one total can be re-derived down two different chapters and both walks agree, the book has kept its books.',
+    text: 'The same chapter closed with the safe shape. The executor service holds two tasks. The DayTrip census task returns 6,000. The Expedition task returns 7,000. And the futures merge to 6,000 + 7,000 = 13,000. Do you hear the echo? The echo is the synthesis working. 13,000 is the type machinery’s number from ch. 4, arriving again through the concurrency machinery of ch. 7 — this time from two threads. When one total can be re-derived down two different chapters, and both walks agree, the book has kept its books.',
   },
   {
     kind: 'table',
@@ -507,7 +507,7 @@ export const blocks91b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Two machinery chapters recited, and the pattern should be visible by now. Each census is small — two or three numbers — but each number was load-bearing: it appeared in the chapter that earned it, and it reappears here unchanged. The library read the same five rows the structures chapter counted; the concurrency craft merged the same 13,000 the type machinery promised. That is what a platform is — machinery that stacks without contradiction — and one floor remains: the craft.',
+    text: 'Two machinery chapters recited, and the pattern should be visible by now. Each census is small — two or three numbers. But each number was load-bearing. It appeared in the chapter that earned it. It reappears here unchanged. The library read the same five rows the structures chapter counted. The concurrency craft merged the same 13,000 the type machinery promised. That is what a platform is: machinery that stacks without contradiction. One floor remains. The craft.',
   },
 ]
 
@@ -648,21 +648,21 @@ export const blocks91c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Ch. 8 recited begins at a construction site. The telescoping constructor was priced and rejected: let Trip grow from 2 parameters to 4 to 6, and a call carrying Kalsubai, 500, 12 and Asha leaves everyone guessing which number is the fee and which the seats. The builder answered with names — a fresh TripItinerary.Builder carrying the trail Kalsubai, 12 seats and the guide Asha through named call sites, then building an immutable result. Its census: the trail fee 500 × 12 = 6,000 for the seats, plus the guide fee 2,400, for an itinerary of 8,400. Every term is named at the call site, nothing positional is left to misread, and the result is frozen — no setters, final fields, a final class, defensive copies at the doors.',
+    text: 'Ch. 8 recited begins at a construction site. First, the **telescoping constructor** — a constructor that grows a parameter at a time — was priced and rejected. Let Trip grow from 2 parameters to 4 to 6. Now a call carrying Kalsubai, 500, 12 and Asha leaves everyone guessing. Which number is the fee? Which is the seats? Nobody can tell. The **builder** — a helper that takes named calls, then builds one frozen result — answered with names. A fresh TripItinerary.Builder carries the trail Kalsubai, 12 seats and the guide Asha through named call sites. Then it builds an **immutable** result — a frozen object, safe to share. Its census: the trail fee 500 × 12 = 6,000 for the seats, plus the guide fee 2,400, for an itinerary of 8,400. Every term is named at the call site. Nothing positional is left to misread. And the result is frozen: no setters, final fields, a final class, defensive copies at the doors.',
   },
   {
     kind: 'para',
-    text: 'The with-pattern answered the change problem. Ask the built itinerary for 14 seats and you do not edit it — you receive a fresh itinerary at 500 × 14 + 2,400 = 9,400, with the original 8,400 untouched. Immutable things are not updated; they are superseded. And the Integer cache closed the chapter’s trap census: the platform may cache boxed values from −128 to 127, so two boxed 100s compared with == can read true while two boxed 200s read false. The comparison is unreliable by design, and equals is the only honest door — the craft chapter’s last lesson in writing what you mean.',
+    text: 'The **with-pattern** — ask for a change, receive a fresh object — answered the change problem. Ask the built itinerary for 14 seats, and you do not edit it. You receive a fresh itinerary at 500 × 14 + 2,400 = 9,400, with the original 8,400 untouched. Immutable things are not updated. They are superseded. And the **Integer cache** — the platform’s small shelf of ready-made boxed numbers — closed the chapter’s trap census. The platform may cache boxed values from −128 to 127. So two boxed 100s compared with == can read true, while two boxed 200s read false. The comparison is unreliable by design. equals is the only honest door — the craft chapter’s last lesson in writing what you mean.',
   },
   {
     kind: 'equation',
     latex: '500 \\times 12 + 2400 = 8400',
-    note: 'The builder itinerary — the trail fee 500 × 12 seats plus the guide fee 2,400, every term named at the call site. The census the effective craft earned.',
+    note: 'The builder itinerary — the trail fee 500 × 12 seats plus the guide fee 2,400, with every term named at the call site. The census the effective craft earned.',
   },
   {
     kind: 'equation',
     latex: '500 \\times 14 + 2400 = 9400',
-    note: 'The with-pattern sibling — 14 seats build a fresh 9,400, and the original 8,400 is untouched. Immutability priced: a new object per change, and the old one still true.',
+    note: 'The with-pattern sibling — 14 seats build a fresh 9,400, and the original 8,400 is untouched. Immutability, priced: a new object per change, and the old one still true.',
   },
   {
     kind: 'figure',
@@ -671,18 +671,18 @@ export const blocks91c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The ladder is the book’s cheque stub. Down the rungs: 4,386 metres of trail; 10,400 rupees of fees and the mean 2,080; the discount 1,920 doubling to 3,840; the trips 6,000, 7,000 and 13,000; the refunds 500 and 250 beside the ratings 21 and 4.2; the guides 4,800; the honest 2,000 and the honest 43; the itineraries 8,400 and 9,400. Each rung names the chapter that earned it, and no rung was invented for this page. A synthesis that needed new numbers would be a confession — this one needs none.',
+    text: 'The ladder is the book’s cheque stub. Walk down the rungs with me. 4,386 metres of trail. 10,400 rupees of fees, and the mean 2,080. The discount 1,920, doubling to 3,840. The trips 6,000, 7,000 and 13,000. The refunds 500 and 250, beside the ratings 21 and 4.2. The guides 4,800. The honest 2,000 and the honest 43. The itineraries 8,400 and 9,400. Each rung names the chapter that earned it, and no rung was invented for this page. A synthesis that needed new numbers would be a confession. This one needs none.',
   },
   {
     kind: 'example',
-    title: 'Illustration 2. Walk the synthesis number strip',
+    title: 'Illustration 2. Walk the synthesis number strip, rung by rung',
     steps: [
-      'Take the world first: the trails stand at 1,646, 1,422 and 1,318 metres — 4,386 in all — and the fees at 2,400, 1,800, 2,000, 1,800 and 2,400, summing to 10,400 with the honest mean 2,080.',
-      'So, the type machinery: the Guide discount takes each 2,400 fee to 1,920 — 3,840 for both guides — and the abstract Trip’s doors pay 500 × 12 = 6,000 and 450 × 10 + 2,500 = 7,000, together 13,000.',
-      'Now, the robustness: the refund ladder returns 500 at 8 days of notice and 250 at 3, and refuses the day of departure; the ratings {4, 5, 4, 5, 3} sum to 21 with mean 4.2, read from a roster file of 5 lines.',
-      'Check the library: the sorted walk runs Rajgad 1,318 → Harishchandragad 1,422 → Kalsubai 1,646, the guides filter keeps 2 of 5 for 4,800, and the grouping lands Pune 2, Delhi 2, Nashik 1.',
-      'Take the concurrency: the counter’s honest total is 2,000 — the race prints fewer and varies; the tiny walk’s honest 43 loses one to print 42; and the Futures merge 6,000 + 7,000 = 13,000.',
-      'Hence the craft: the builder’s itinerary 500 × 12 + 2,400 = 8,400 with its 14-seat sibling 9,400, and the cache bounds −128 to 127, where two boxed 100s compare true and two boxed 200s compare false. The strip is complete, and every number on it has now been recited twice — once earned, once checked.',
+      'Take the world first: the trails stand at 1,646, 1,422 and 1,318 metres — 4,386 in all. The fees stand at 2,400, 1,800, 2,000, 1,800 and 2,400. They sum to 10,400, with the honest mean 2,080.',
+      'So, the type machinery: the Guide discount takes each 2,400 fee to 1,920 — 3,840 for both guides. And the abstract Trip’s doors pay 500 × 12 = 6,000 and 450 × 10 + 2,500 = 7,000 — together 13,000.',
+      'Now, the robustness: the refund ladder returns 500 at 8 days of notice, and 250 at 3. The day of departure is refused. The ratings {4, 5, 4, 5, 3} sum to 21, with mean 4.2, read from a roster file of 5 lines.',
+      'Check the library: the sorted walk runs Rajgad 1,318 → Harishchandragad 1,422 → Kalsubai 1,646. The guides filter keeps 2 of 5, for 4,800. The grouping lands Pune 2, Delhi 2, Nashik 1.',
+      'Take the concurrency: the counter’s honest total is 2,000 — the race prints fewer, and varies. The tiny walk’s honest 43 loses one, to print 42. And the Futures merge 6,000 + 7,000 = 13,000.',
+      'Hence the craft: the builder’s itinerary 500 × 12 + 2,400 = 8,400, with its 14-seat sibling 9,400. The cache bounds are −128 to 127 — two boxed 100s compare true there, two boxed 200s compare false. The strip is complete. Every number on it has now been recited twice: once earned, once checked.',
     ],
     answer: 'The full strip: 4,386 · 10,400 / 2,080 · 1,920 / 3,840 · 6,000 / 7,000 / 13,000 · 500 / 250 · 21 / 4.2 · 4,800 · Pune 2 / Delhi 2 / Nashik 1 · 2,000 / 43 · 8,400 / 9,400 · −128 to 127.',
   },
@@ -691,23 +691,23 @@ export const blocks91c: Block[] = [
     items: [
       {
         term: 'Telescoping constructor',
-        def: 'A constructor that grows a parameter at a time until its call sites are unreadable — the 2 → 4 → 6 parameter walk that the builder replaces.',
+        def: 'A constructor that grows a parameter at a time, until its call sites are unreadable. The 2 → 4 → 6 parameter walk that the builder replaces.',
       },
       {
         term: 'Builder',
-        def: 'A creation pattern that takes named calls for every parameter and then builds one immutable result — the TripItinerary whose census is 8,400.',
+        def: 'A creation pattern that takes named calls for every parameter, then builds one immutable result. The TripItinerary whose census is 8,400.',
       },
       {
         term: 'The with-pattern',
-        def: 'A change idiom for immutable objects: request a variation and receive a fresh object — 14 seats build 9,400 — leaving the original untouched.',
+        def: 'A change idiom for immutable objects. Request a variation, receive a fresh object — 14 seats build 9,400 — and the original stays untouched.',
       },
       {
         term: 'The Integer cache',
-        def: 'The platform’s small cache of boxed values, −128 to 127: inside it two boxed 100s can compare true with ==; outside it two boxed 200s compare false.',
+        def: 'The platform’s small cache of boxed values, −128 to 127. Inside it, two boxed 100s can compare true with ==. Outside it, two boxed 200s compare false.',
       },
       {
         term: 'Immutable object',
-        def: 'An object whose state cannot change after construction — no setters, final fields, a final class, defensive copies — safe to share and safe to read concurrently.',
+        def: 'An object whose state cannot change after construction: no setters, final fields, a final class, defensive copies. Safe to share, and safe to read concurrently.',
       },
       {
         term: 'Discipline',
@@ -717,41 +717,41 @@ export const blocks91c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Beside the arc, not inside it, stand the six disciplines the book pinned as habits rather than chapters. They are recited as one strip because each one guards more than one floor of the tower. Here is the strip, whole:',
+    text: 'Beside the arc — not inside it — stand the six disciplines the book pinned as habits rather than chapters. Why one strip? Because each one guards more than one floor of the tower. Here is the strip, whole:',
   },
   {
     kind: 'list',
     marker: 'decimal',
     items: [
-      'The exception discipline — catch or declare: a checked condition is either handled where it stands or declared upward; never silenced, never swallowed.',
-      'The resource discipline — the reverse close order: resources acquired first close last, and try-with-resources writes the close for you.',
-      'The equality discipline — the 5 equals laws plus the hash law: reflexive, symmetric, transitive, consistent, and false against null — and equal objects must share hash codes, computed from the same fields on both sides.',
-      'The memory discipline — the five happens-before rules: program order, the monitor lock, the volatile field, thread start and thread join; a read that must see a write needs one of the five.',
-      'The creation discipline — the recipe: prefer a static factory when a name helps, reach for the builder when parameters crowd, keep the constructor honest when neither applies.',
-      'The test discipline — red-green-refactor: watch the test fail for the right reason, make it pass, then clean up with the suite still green.',
+      'The exception discipline — catch or declare: a checked condition is either handled where it stands, or declared upward. Never silenced. Never swallowed.',
+      'The resource discipline — the reverse close order: resources acquired first close last. And try-with-resources writes the close for you.',
+      'The equality discipline — the 5 equals laws plus the hash law: reflexive, symmetric, transitive, consistent, and false against null. And equal objects must share hash codes — computed from the same fields on both sides.',
+      'The memory discipline — the five happens-before rules: program order, the monitor lock, the volatile field, thread start and thread join. A read that must see a write needs one of the five.',
+      'The creation discipline — the recipe: prefer a static factory when a name helps. Reach for the builder when parameters crowd. Keep the constructor honest when neither applies.',
+      'The test discipline — red-green-refactor: watch the test fail for the right reason. Make it pass. Then clean up, with the suite still green.',
     ],
   },
   {
     kind: 'para',
-    text: 'None of the six belongs to a single chapter, which is why the map draws them as a rail beside the tower. The exception discipline was pinned in the robustness chapter but pays daily in the library spine, where the honest door returns empty rather than null. The happens-before rules were pinned in the concurrency chapter but stand behind every immutable object the craft chapter built — an object safely published needs no lock to read. The equality laws pay the moment any roster member goes into a set or a map, and the creation recipe pays the moment any constructor grows past three honest parameters. A discipline is a promise that survives the chapter that taught it; the arc is what you know, the disciplines are how you behave.',
+    text: 'None of the six belongs to a single chapter. That is why the map draws them as a rail beside the tower. The exception discipline was pinned in the robustness chapter, but it pays daily in the library spine, where the honest door returns empty rather than null. The happens-before rules were pinned in the concurrency chapter. But they stand behind every immutable object the craft chapter built. An object safely published needs no lock to read. The equality laws pay the moment any roster member goes into a set or a map. The creation recipe pays the moment any constructor grows past three honest parameters. So remember: a discipline is a promise that survives the chapter that taught it. The arc is what you know. The disciplines are how you behave.',
   },
   {
     kind: 'para',
-    text: 'So the page is full, and honesty demands an inventory. You own a language: the types and operators of ch. 2, the objects and references of ch. 3. You own the machinery that makes it large: inheritance, interfaces and generics from ch. 4; exceptions and resources from ch. 5. You own a library — the collections and streams of ch. 6 — that answers most everyday questions without a hand-written loop. You own the concurrency craft of ch. 7, or at least its honest beginnings: what races, what synchronizes, and what a future hands over. And you own the effective craft of ch. 8: how to create, how to freeze, how to compare, how to test. That is the platform on one page — and not one number on the page was invented to fill it.',
+    text: 'So the page is full, and honesty demands an inventory — a count of what is yours. You own a language: the types and operators of ch. 2, the objects and references of ch. 3. You own the machinery that makes it large: inheritance, interfaces and generics from ch. 4; exceptions and resources from ch. 5. You own a library — the collections and streams of ch. 6 — that answers most everyday questions without a hand-written loop. You own the concurrency craft of ch. 7, or at least its honest beginnings: what races, what synchronizes, and what a future hands over. And you own the effective craft of ch. 8: how to create, how to freeze, how to compare, how to test. That is the platform on one page. And not one number on the page was invented to fill it.',
   },
   {
     kind: 'para',
-    text: 'The page ends; the platform does not — three doors stand open from here, and every one of them is made of things you already own. Door one: Backend Engineering’s Spring ecosystem, the dependency-injection world — the wiring of the craft chapter and the annotations of the robustness chapter, cashed into a framework where the container builds and hands you the objects. Door two: the JVM’s modern language family — Kotlin, Groovy and Scala — different syntaxes above the same bytecode, the ch. 1 contract paying out one more time. Door three is a return: the shelf resumes with the DBMS book at 2 of 10, its ch. 3 bank standing. The next lessons of this chapter come first — the exam census, then the review — and the OCA and OCP registers are the lens they use.',
+    text: 'The page ends. The platform does not. Three doors stand open from here, and every one of them is made of things you already own. Door one: Backend Engineering’s Spring ecosystem, the **dependency-injection** world — a container builds the objects and hands them to you. It is the wiring of the craft chapter and the annotations of the robustness chapter, cashed into a framework. Door two: the JVM’s modern language family — Kotlin, Groovy and Scala. Different syntaxes, above the same bytecode — the ch. 1 contract paying out one more time. Door three is a return: the shelf resumes with the DBMS book at 2 of 10, its ch. 3 bank standing. The next lessons of this chapter come first — the exam census, then the review. And the OCA and OCP registers are the lens they use.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The doors, named',
-    text: 'Backend Engineering owns the first door: the Spring ecosystem, where dependency injection and annotations become the framework’s daily grammar. The JVM’s language family owns the second: Kotlin, Groovy and Scala compile to the same bytecode the contract promised you. The shelf owns the third: the DBMS book waits at 2 of 10 with its ch. 3 bank standing, and the standing directive never stops. None of these doors requires a new platform — that is precisely the point of having one.',
+    text: 'Backend Engineering owns the first door: the Spring ecosystem, where dependency injection and annotations become the framework’s daily grammar. The JVM’s language family owns the second: Kotlin, Groovy and Scala compile to the same bytecode the contract promised you. The shelf owns the third: the DBMS book waits at 2 of 10 with its ch. 3 bank standing, and the standing directive never stops. And here is the lovely part. None of these doors requires a new platform. That is precisely the point of having one.',
   },
   {
     kind: 'para',
-    text: 'This lesson introduced nothing, and that was its design. Nine chapters recited, every witness checked against the pins, the disciplines stacked beside the arc, and the world still standing — five members, three trails, 4,386 metres, 10,400 rupees. The next lesson prices the craft census at exam level: the predict-the-output shapes, the find-the-bug traps and the recognition families the whole book drilled. The review that follows closes the book’s books and hands you the registers. The platform is on one page now; the rest of the chapter teaches you to defend it.',
+    text: 'This lesson introduced nothing — and that was its design. Nine chapters recited. Every witness checked against the pins. The disciplines stacked beside the arc. And the world still standing: five members, three trails, 4,386 metres, 10,400 rupees. The next lesson prices the craft census at exam level — the predict-the-output shapes, the find-the-bug traps and the recognition families the whole book drilled. The review that follows closes the book’s books and hands you the registers. The platform is on one page now. The rest of the chapter teaches you to defend it.',
   },
   {
     kind: 'quiz',
@@ -761,31 +761,31 @@ export const blocks91c: Block[] = [
         q: 'The five annual fees of the 2026 roster are 2,400, 1,800, 2,000, 1,800 and 2,400 rupees. What is the honest mean fee?',
         options: ['2,080', '2,400', '10,400', '1,920', '4,386'],
         answer: 0,
-        explain: 'The sum is 2,400 + 1,800 + 2,000 + 1,800 + 2,400 = 10,400, and 10,400 ÷ 5 = 2,080 — the honest mean, the number ch. 2 priced. The 2,400 option is one guide’s fee, a single row rather than the roster’s statistic. The 10,400 option is the sum, so it answers a different question — it forgets the division. The 1,920 option is a guide’s fee after the 80-per-cent discount, a ch. 4 number, not ch. 2’s mean. The 4,386 option is the trail-height census in metres, not a fee at all.',
+        explain: 'Add them up: 2,400 + 1,800 + 2,000 + 1,800 + 2,400 = 10,400. Then divide: 10,400 ÷ 5 = 2,080. That is the honest mean — the number ch. 2 priced. The 2,400 option is one guide’s fee, a single row rather than the roster’s statistic. The 10,400 option is the sum — it answers a different question, and forgets the division. The 1,920 option is a guide’s fee after the 80-per-cent discount — a ch. 4 number, not ch. 2’s mean. The 4,386 option is the trail-height census in metres, not a fee at all.',
       },
       {
         q: 'A guide’s 2,400-rupee annual fee is discounted to 80 per cent through the Guide subtype. What does each guide pay?',
         options: ['1,840', '1,920', '2,080', '3,840', '2,400'],
         answer: 1,
-        explain: '2,400 × 0.8 = 1,920 per guide — the dispatch witness of the type machinery, and both guides together pay 1,920 + 1,920 = 3,840. The 1,840 option is a slip: 0.8 × 2,300 would be 1,840, but the fee is 2,400. The 2,080 option is the roster’s mean fee from ch. 2, imported from the wrong census. The 3,840 option is both guides added — the census sum, not one guide’s price. The 2,400 option is the undiscounted fee the discount starts from, so it describes the wrong door.',
+        explain: 'Do the tiny sum: 2,400 × 0.8 = 1,920 per guide. That is the dispatch witness of the type machinery. Both guides together pay 1,920 + 1,920 = 3,840. The 1,840 option is a slip — 0.8 × 2,300 would be 1,840, but the fee is 2,400. The 2,080 option is the roster’s mean fee from ch. 2 — imported from the wrong census. The 3,840 option is both guides added — the census sum, not one guide’s price. The 2,400 option is the undiscounted fee the discount starts from — the wrong door.',
       },
       {
         q: 'Two registration desks each credit 1,000 updates to one shared tally. What does the honest, serialized program print?',
         options: ['1,000', '2,000', 'Fewer than 2,000, and it varies run to run', '43', '42'],
         answer: 1,
-        explain: 'Serialized, the two desks’ credits land one after the other: 1,000 + 1,000 = 2,000, the honest serial total. The 1,000 option counts one desk alone, half the work. The fewer-and-varies option describes the raced outcome — the lost update the unguarded version prints — and the question asks about the honest program, so it is the right description of the wrong program. The 43 option is the tiny walk’s honest total, a different witness from the same chapter. The 42 option is the tiny walk’s raced result, with one of the honest 43 lost.',
+        explain: 'Serialized, the two desks’ credits land one after the other: 1,000 + 1,000 = 2,000. That is the honest serial total. The 1,000 option counts one desk alone — half the work. The fewer-and-varies option describes the raced outcome, the lost update the unguarded version prints. But the question asks about the honest program — so it is the right description of the wrong program. The 43 option is the tiny walk’s honest total, a different witness from the same chapter. The 42 option is the tiny walk’s raced result, with one of the honest 43 lost.',
       },
       {
         q: 'A built itinerary carries Kalsubai at 500 per seat, 12 seats and the guide Asha at 2,400. What is the itinerary’s census?',
         options: ['7,000', '9,400', '8,400', '6,000', '13,000'],
         answer: 2,
-        explain: 'The seats cost 500 × 12 = 6,000, and adding the guide fee 2,400 gives 6,000 + 2,400 = 8,400 — the builder itinerary the craft chapter pinned. The 7,000 option is the Expedition census from the type machinery, imported from the wrong chapter. The 9,400 option is the with-pattern sibling at 14 seats — 500 × 14 + 2,400 — a fresh itinerary, not this one. The 6,000 option stops at the trail fee and forgets the guide. The 13,000 option is the two trips merged — the DayTrip 6,000 plus the Expedition 7,000 — the Futures number, not the builder’s.',
+        explain: 'The seats cost 500 × 12 = 6,000. Add the guide fee 2,400: 6,000 + 2,400 = 8,400. That is the builder itinerary the craft chapter pinned. The 7,000 option is the Expedition census from the type machinery — imported from the wrong chapter. The 9,400 option is the with-pattern sibling at 14 seats — 500 × 14 + 2,400 — a fresh itinerary, not this one. The 6,000 option stops at the trail fee, and forgets the guide. The 13,000 option is the two trips merged — the DayTrip 6,000 plus the Expedition 7,000 — the Futures number, not the builder’s.',
       },
       {
         q: 'Within which bounds may the platform cache boxed Integer values, so that two boxed 100s compared with == can read true?',
         options: ['0 to 100', '−127 to 128', '0 to 127', '−128 to 127', '−128 to 256'],
         answer: 3,
-        explain: 'The cache spans −128 to 127: 100 boxes inside it, so two boxed 100s can be the same cached object and compare true, while two boxed 200s sit outside and compare false. The 0 to 100 option forgets the negative half and the values above 100. The −127 to 128 option is the off-by-one mirror of the true bounds on both ends. The 0 to 127 option keeps the upper bound but drops the negatives, where the cache also lives. The −128 to 256 option invents an upper bound the platform never pinned.',
+        explain: 'The cache spans −128 to 127. 100 boxes inside it — so two boxed 100s can be the same cached object, and compare true. Two boxed 200s sit outside, and compare false. The 0 to 100 option forgets the negative half and the values above 100. The −127 to 128 option is the off-by-one mirror of the true bounds, on both ends. The 0 to 127 option keeps the upper bound but drops the negatives — where the cache also lives. The −128 to 256 option invents an upper bound the platform never pinned.',
       },
     ],
   },
@@ -799,22 +799,22 @@ export const blocks91c: Block[] = [
           {
             q: 'Recite the fee census of the 2026 roster and derive the honest mean. Every number must match the pins.',
             solution: [
-              'Take the five fees in roster order: Asha 2,400, Bala 1,800, Chetan 2,000, Divya 1,800, Esha 2,400 — two guides, two trekkers, one maintenance lead.',
-              'So, sum them: 2,400 + 1,800 = 4,200; 4,200 + 2,000 = 6,200; 6,200 + 1,800 = 8,000; 8,000 + 2,400 = 10,400.',
-              'Now, divide by the count of members: 10,400 ÷ 5 = 2,080 — the honest per-member fee.',
-              'Check the mean against the rows: no member actually pays 2,080 — the trekkers pay 1,800 and the guides 2,400 — which is exactly what a mean is, the roster’s statistic rather than a person’s bill.',
-              'Hence the world census stands recited: fees 10,400, mean 2,080 — the numbers ch. 2 priced and every chapter since has reused.',
+              'Take the five fees in roster order: Asha 2,400, Bala 1,800, Chetan 2,000, Divya 1,800, Esha 2,400. Two guides, two trekkers, one maintenance lead.',
+              'So, sum them step by step: 2,400 + 1,800 = 4,200; 4,200 + 2,000 = 6,200; 6,200 + 1,800 = 8,000; 8,000 + 2,400 = 10,400.',
+              'Now, divide by the count of members: 10,400 ÷ 5 = 2,080. The honest per-member fee.',
+              'Check the mean against the rows. No member actually pays 2,080 — the trekkers pay 1,800, the guides 2,400. That is exactly what a mean is: the roster’s statistic, not a person’s bill.',
+              'Hence the world census stands recited: fees 10,400, mean 2,080. Ch. 2 priced them; every chapter since has reused them.',
             ],
             answer: 'The fees sum to 10,400 rupees; the honest mean is 2,080.',
           },
           {
             q: 'Recite the refund ladder. One member cancels a Kalsubai booking with 9 days of notice; another with 3 days; a third on the day of departure. What does each receive?',
             solution: [
-              'Take the ladder as ch. 5 pinned it: 8 days of notice or more returns the full 500; 3 days returns 250; the day of departure is refused outright.',
-              'So, the 9-day cancellation clears the top rung — 9 days is at least 8 — and the full 500 comes back.',
-              'Now, the 3-day cancellation lands exactly on the middle rung: 250 returned, half the fee.',
-              'Check the day-of-departure case: the bottom rung does not open — no refund, and the honest program says so in writing rather than returning a silent 0.',
-              'Hence the ladder is 500 / 250 / refused — the robustness machinery priced as a policy, with its refusal as explicit as its payouts.',
+              'Take the ladder as ch. 5 pinned it: 8 days of notice or more returns the full 500. 3 days returns 250. The day of departure is refused outright.',
+              'So, the 9-day cancellation clears the top rung. 9 days is at least 8. The full 500 comes back.',
+              'Now, the 3-day cancellation lands exactly on the middle rung: 250 returned — half the fee.',
+              'Check the day-of-departure case. The bottom rung does not open — no refund. The honest program says so in writing, rather than returning a silent 0.',
+              'Hence the ladder is 500 / 250 / refused — the robustness machinery priced as a policy, its refusal as explicit as its payouts.',
             ],
             answer: '9 days → 500; 3 days → 250; the day of departure → refused.',
           },
@@ -826,12 +826,12 @@ export const blocks91c: Block[] = [
           {
             q: 'Re-derive the type machinery’s census: the Guide discount and the abstract Trip total. Draw the retelling map if it helps.',
             solution: [
-              'Take the guides first: Asha and Esha, the two tier-G members, each carrying the 2,400 annual fee before any machinery touches it.',
-              'So, apply the discount: 2,400 × 0.8 = 1,920 per guide, and both guides together pay 1,920 + 1,920 = 3,840.',
-              'Now, the abstract Trip’s day door: Kalsubai at 500 per seat with 12 seats booked is 500 × 12 = 6,000.',
-              'Take the expedition door: 450 per seat for 10 seats — 4,500 — plus the 2,500 base-camp charge, for 7,000.',
-              'Check the join: 6,000 + 7,000 = 13,000 — the abstract type’s promise, paid in full by its two concrete doors.',
-              'Hence the type machinery’s census reads 1,920 / 3,840 for the guides and 6,000 / 7,000 / 13,000 for the trips — every number the chapter pinned, none changed by the retelling.',
+              'Take the guides first: Asha and Esha, the two tier-G members. Each carries the 2,400 annual fee, before any machinery touches it.',
+              'So, apply the discount: 2,400 × 0.8 = 1,920 per guide. Both guides together pay 1,920 + 1,920 = 3,840.',
+              'Now, the abstract Trip’s day door: Kalsubai at 500 per seat, with 12 seats booked, is 500 × 12 = 6,000.',
+              'Take the expedition door: 450 per seat for 10 seats — that is 4,500 — plus the 2,500 base-camp charge, for 7,000.',
+              'Check the join: 6,000 + 7,000 = 13,000. The abstract type’s promise, paid in full by its two concrete doors.',
+              'Hence the type machinery’s census reads 1,920 / 3,840 for the guides, and 6,000 / 7,000 / 13,000 for the trips. Every number the chapter pinned — none changed by the retelling.',
             ],
             answer: 'The guides pay 1,920 each, 3,840 together; the trips pay 6,000 and 7,000, totalling 13,000.',
             figures: [
@@ -845,10 +845,10 @@ export const blocks91c: Block[] = [
             q: 'Recite the library spine’s three reads: the sorted walk, the guides filter and the city grouping.',
             solution: [
               'Take the three trails with their heights: Kalsubai 1,646, Harishchandragad 1,422, Rajgad 1,318.',
-              'So, the sorted walk keys them by height: Rajgad 1,318 → Harishchandragad 1,422 → Kalsubai 1,646, with firstKey Rajgad and lastKey Kalsubai — no hand-written sort anywhere.',
+              'So, the sorted walk keys them by height: Rajgad 1,318 → Harishchandragad 1,422 → Kalsubai 1,646, with firstKey Rajgad and lastKey Kalsubai. No hand-written sort anywhere.',
               'Now, the filter keeps only the tier-G guides: Asha and Esha survive — 2 of 5 — with fees 2,400 + 2,400 = 4,800.',
-              'Check the grouping by home city: Pune holds Asha and Chetan for 2, Delhi holds Divya and Esha for 2, Nashik holds Bala alone for 1.',
-              'Hence the spine’s census: the walk Rajgad → Harishchandragad → Kalsubai, the guides 2 of 5 for 4,800, and the grouping Pune 2 / Delhi 2 / Nashik 1 — three reads, one roster, no loop.',
+              'Check the grouping by home city: Pune holds Asha and Chetan, for 2. Delhi holds Divya and Esha, for 2. Nashik holds Bala alone, for 1.',
+              'Hence the spine’s census: the walk Rajgad → Harishchandragad → Kalsubai; the guides 2 of 5 for 4,800; and the grouping Pune 2 / Delhi 2 / Nashik 1. Three reads, one roster, no loop.',
             ],
             answer: 'Rajgad 1,318 → Harishchandragad 1,422 → Kalsubai 1,646; the guides filter 4,800; the grouping Pune 2 / Delhi 2 / Nashik 1.',
           },
@@ -861,11 +861,11 @@ export const blocks91c: Block[] = [
             q: 'Re-derive the concurrency census: the broken counter, the tiny walk and the Futures merge. Draw the retelling map if it helps.',
             solution: [
               'Take the counter: two desks, each crediting 1,000 updates to one shared tally, with no lock in sight.',
-              'So, the honest serialized run totals 1,000 + 1,000 = 2,000 — but the raced run loses updates and prints fewer, a number that varies from run to run.',
-              'Now, the tiny walk at the smallest scale: the tally starts at 41, two desks each record one ascent, and the honest total is 43.',
-              'Check the raced outcome: the walk can print 42 with both desks believing their ascent landed — one of the honest 43 is lost to the interleaving.',
-              'Take the safe shape: the executor holds the DayTrip task returning 6,000 and the Expedition task returning 7,000, and the futures merge to 6,000 + 7,000 = 13,000.',
-              'Hence the concurrency census: 2,000 honest against fewer-that-varies, 43 honest against 42, and the merge 13,000 — the same 13,000 the type machinery promised, arriving safely from two threads.',
+              'So, the honest serialized run totals 1,000 + 1,000 = 2,000. But the raced run loses updates and prints fewer — a number that varies from run to run.',
+              'Now, the tiny walk at the smallest scale: the tally starts at 41. Two desks each record one ascent. The honest total is 43.',
+              'Check the raced outcome: the walk can print 42, with both desks believing their ascent landed. One of the honest 43 is lost to the interleaving.',
+              'Take the safe shape: the executor holds the DayTrip task returning 6,000, and the Expedition task returning 7,000. The futures merge to 6,000 + 7,000 = 13,000.',
+              'Hence the concurrency census: 2,000 honest against fewer-that-varies; 43 honest against 42; and the merge 13,000. The same 13,000 the type machinery promised, arriving safely from two threads.',
             ],
             answer: 'The counter: honest 2,000, raced fewer-and-varies; the walk: honest 43, raced 42; the merge: 13,000.',
             figures: [
@@ -878,11 +878,11 @@ export const blocks91c: Block[] = [
           {
             q: 'Recite the effective craft: the builder itinerary, its with-pattern sibling and the Integer cache bounds.',
             solution: [
-              'Take the builder’s call site, every term named: the trail Kalsubai at 500 per seat, 12 seats, and the guide Asha at 2,400 — nothing positional left to misread.',
-              'So, the itinerary’s census: 500 × 12 = 6,000 for the seats, plus 2,400 for the guide, is 8,400 — an immutable result, no setters, final fields, a final class, defensive copies at the doors.',
-              'Now, the with-pattern: ask for 14 seats and a fresh itinerary is built at 500 × 14 + 2,400 = 9,400, with the original 8,400 untouched.',
-              'Check the cache: the platform may box from −128 to 127, so two boxed 100s can compare true with == while two boxed 200s compare false — equals is the only honest door.',
-              'Hence the craft’s census: 8,400 / 9,400 / −128 to 127 — creation named, change safe, comparison honest.',
+              'Take the builder’s call site, every term named: the trail Kalsubai at 500 per seat; 12 seats; and the guide Asha at 2,400. Nothing positional left to misread.',
+              'So, the itinerary’s census: 500 × 12 = 6,000 for the seats, plus 2,400 for the guide, is 8,400. An immutable result — no setters, final fields, a final class, defensive copies at the doors.',
+              'Now, the with-pattern: ask for 14 seats, and a fresh itinerary is built at 500 × 14 + 2,400 = 9,400. The original 8,400 stays untouched.',
+              'Check the cache: the platform may box from −128 to 127. So two boxed 100s can compare true with ==, while two boxed 200s compare false. equals is the only honest door.',
+              'Hence the craft’s census: 8,400 / 9,400 / −128 to 127. Creation named, change safe, comparison honest.',
             ],
             answer: '8,400 for the built itinerary; 9,400 for the 14-seat sibling; the cache spans −128 to 127.',
           },
@@ -980,29 +980,29 @@ function jav92CensusSvg(): string {
 export const blocks92a: Block[] = [
   {
     kind: 'heading',
-    text: 'The craft census: the book priced as the registers ask it',
+    text: 'The craft census: the book priced the way the registers ask it',
   },
   {
     kind: 'para',
-    text: 'Lesson 9.1 set the whole platform on one page — nine chapters recited, every pinned witness carried forward, the arc from the JVM contract to the craft itself. This lesson turns the same book to its second page: the page the examinations read. The registers that price Java craft — the Java SE Programmer I exam (the OCA), the Java SE Programmer II exam (the OCP), and the AP Computer Science A course — do not ask for essays. They speak three dialects: predict what this program prints, find the bug in this fragment, recognize which law this line obeys. The craft census is the whole book drilled in those three dialects, and it is a census in the strict sense of the word: every row counted, named, and pinned to its home unit.',
+    text: 'Close your eyes and picture the club desk. Lesson 9.1 set the whole platform on one page there. Nine chapters were recited. Every pinned witness was carried forward. The story ran from the JVM contract all the way to the craft itself. Now this lesson turns the same book to its second page. This is the page the examinations read. Who are the examiners? They are the **registers** — the official exams that price Java craft. The Java SE Programmer I exam is one of them. Its short name is the OCA. The Java SE Programmer II exam is the OCP. The AP Computer Science A course is the third. Here is the funny part. Not one of them asks for essays. They speak three dialects. Predict what this program prints. Find the bug in this fragment. Recognize which law this line obeys. The craft census is the whole book drilled in those three dialects. And **census** is the right word — a careful count: every row counted, named, and pinned to its home unit. Take a breath. You already know every fact on this page.',
   },
   {
     kind: 'para',
-    text: 'The census has one admission rule, and the rule is the lesson’s spine: a row without its unit and its pinned witness is not admitted. The unit is the chapter that shipped the row — the lesson of this book where the material was built, walked and priced. The witness is the number or verdict the club’s own programs already answered there — never a new fact, always a re-billed one. Lesson 9.1 recited the platform the way a teacher tells the story; this lesson re-bills the same material the way a register buys it, question by question. The arithmetic is fixed at the outset: eight question shapes from the predict-the-output world, eight find-the-bug traps, and six recognition families.',
+    text: 'The census has one admission rule. The rule is the lesson’s spine. A row without its **unit** and its pinned **witness** is not admitted. What is a unit? It is the chapter that shipped the row — the lesson of this book where the material was built, walked and priced. And what is a witness? It is the number or verdict the club’s own programs already answered there. Never a new fact. Always a re-billed one. Lesson 9.1 recited the platform the way a teacher tells the story. This lesson re-bills the same material the way a register buys it, question by question. And the arithmetic is fixed at the outset. Eight question shapes from the predict-the-output world. Eight find-the-bug traps. Six recognition families. That is the whole board, and you will walk all of it.',
   },
   {
     kind: 'para',
-    text: 'Why price the book this way at all, one lesson from the end? Because the registers mix their material cold. A constructor-order question sits beside a streams question; a concurrency fragment sits beside a generics fragment; nothing on the page announces which chapter a card came from — the candidate supplies that context, or fails for the lack of it. Each of the eight unit reviews of this book ended with an exam-lens callout that named the standing questions of its own chapter. This lesson gathers all eight lenses onto one board, so the context is rehearsed exactly where the marks are won: on a mixed, unlabelled page, under time, from memory.',
+    text: 'Why price the book this way at all, one lesson from the end? Because the registers mix their material cold. Picture a shuffled deck of cards. A constructor-order question sits beside a streams question. A concurrency fragment sits beside a generics fragment. Nothing on the page announces which chapter a card came from. You supply that context yourself — or you fail for the lack of it. Each of the eight unit reviews of this book ended with an exam-lens callout. That callout named the standing questions of its own chapter. This lesson gathers all eight lenses onto one board. So the context is rehearsed exactly where the marks are won: on a mixed, unlabelled page, under time, from memory. You have done this before. The census only makes it official.',
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'Why a census and not another review',
-    text: 'Each unit review recited its own chapter and drilled its own pins — that was revision with the labels still on. The registers ask all of it at once, mixed and unlabelled, and the OCA, the OCP and the AP CS A course weight it differently: the Programmer I register bills chs 1-6, the Programmer II bills chs 4-8, and the AP units ride chs 1-4. The census method is therefore the honest final drill: if you can predict the output, name the trap, and cite the law on all 22 rows of this board — cold, without the unit chips in view — you can sit any of the three registers. The week plans of the eight reviews (one seat per day, the map redrawn, the doorstep marked on the final day) built toward exactly this board.',
+    text: 'Each unit review recited its own chapter. It drilled its own pins. That was revision with the labels still on. The registers ask all of it at once, mixed and unlabelled. And the three of them weight it differently. The Programmer I register — the OCA — bills chs 1-6. The Programmer II — the OCP — bills chs 4-8. The AP units ride chs 1-4. One board, three price lists. The census method is therefore the honest final drill. In five-year-old words: go through all 22 rows of this board cold, with no unit chips in view. Predict the output. Name the trap. Cite the law. If you can do that, you can sit any of the three registers. The week plans of the eight reviews built toward exactly this board. One seat per day. The map redrawn. The doorstep marked on the final day.',
   },
   {
     kind: 'table',
-    caption: 'The eight question shapes — the predict-the-output census, every row carrying its unit and the pinned witness the club’s programs already answered.',
+    caption: 'The eight question shapes — the predict-the-output census. Every row carries its unit, and the pinned witness the club’s programs already answered.',
     head: ['The question shape', 'Home unit', 'The pinned witness'],
     rows: [
       ['the constructor order', 'ch.3-4', 'the static counter reaching 5 — the super rungs first'],
@@ -1017,11 +1017,11 @@ export const blocks92a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Read the witness column again and notice what it is: every number is a shipped number. The 5 is the static counter the roster lifted in ch. 3, one increment per construction in the one room every door shares. The 1,920 is the guide discount the ch. 4 dispatch priced — $2,400 \\times 0.8 = 1,920$ — answering through a Member variable. The 41 → 42/42 walk is the lost update ch. 7 timed on its two desks. The cache bounds −128 to 127 came from ch. 8’s creation craft. The census adds no facts to the book; it prices the facts the book already owns, in the shape the registers buy them.',
+    text: 'Read the witness column again. Notice what it is: every number is a shipped number. Nothing here is new. The 5 is the static counter the roster lifted in ch. 3 — one increment per construction, in the one room every door shares. The 1,920 is the guide discount the ch. 4 dispatch priced — $2,400 \\times 0.8 = 1,920$ — answering through a Member variable. The 41 → 42/42 walk is the lost update ch. 7 timed on its two desks. The cache bounds −128 to 127 came from ch. 8’s creation craft. So the census adds no facts to the book. It prices the facts the book already owns, in the shape the registers buy them.',
   },
   {
     kind: 'figure',
-    caption: 'The census board — the lesson’s 22 rows in three bands. Band one (blue): the eight question shapes, units ch.3-4 through ch.8. Band two (amber): the eight find-the-bug traps, from the empty catch of ch.5 to the exposure bug of ch.8. Band three (violet): the six recognition families. Every row carries its unit chip; the bottom strip states the census law — 8 + 8 + 6 = 22 rows, every row carrying its unit and its pinned witness.',
+    caption: 'The census board — the lesson’s 22 rows in three bands. Band one is blue: the eight question shapes, units ch.3-4 through ch.8. Band two is amber: the eight find-the-bug traps, from the empty catch of ch.5 to the exposure bug of ch.8. Band three is violet: the six recognition families. Every row carries its unit chip. And the bottom strip states the census law — 8 + 8 + 6 = 22 rows, every row carrying its unit and its pinned witness.',
     svg: jav92CensusSvg(),
   },
   {
@@ -1029,35 +1029,35 @@ export const blocks92a: Block[] = [
     items: [
       {
         term: 'Question shape',
-        def: 'A recurring predict-the-output pattern the registers draw from a unit — the constructor order, the dispatch, the erasure verdict and the rest. The shape names the pattern; the walk supplies the verdict.',
+        def: 'A predict-the-output pattern that keeps coming back, drawn from one unit — the constructor order, the dispatch, the erasure verdict and the rest. The shape names the pattern. The walk supplies the verdict.',
       },
       {
         term: 'Pinned witness',
-        def: 'The number or verdict a club program already answered in the unit that shipped the row — 5 for the static counter, 1,920 for the dispatch, 22 for the census itself. The witness is re-billed by the census, never newly invented.',
+        def: 'The number or verdict a club program already answered in the unit that shipped the row — 5 for the static counter, 1,920 for the dispatch, 22 for the census itself. The census re-bills the witness. It never invents a new one.',
       },
       {
         term: 'The census table',
-        def: 'The 22-row board this lesson assembles: 8 question shapes + 8 find-the-bug traps + 6 recognition families, every row carrying its unit and its pinned witness.',
+        def: 'The 22-row board this lesson assembles: 8 question shapes + 8 find-the-bug traps + 6 recognition families. Every row carries its unit and its pinned witness.',
       },
       {
         term: 'Predict-the-output battery',
-        def: 'The first bench of the census: short programs with no prose, answered by a number, an order or a verdict — read cold, walked on paper before anything is run.',
+        def: 'The first bench of the census. Short programs, no prose. The answer is a number, an order or a verdict. You read the card cold and walk it on paper before anything is run.',
       },
       {
         term: 'Find-the-bug battery',
-        def: 'The second bench: fragments that compile but fail — eight traps from the empty catch to the this-escape, each answered by naming the trap and writing the one-line fix.',
+        def: 'The second bench. Fragments that compile but fail — eight traps, from the empty catch to the this-escape. Each card is answered by naming the trap and writing the one-line fix.',
       },
       {
         term: 'Recognition battery',
-        def: 'The third bench: six families of law questions — override versus overload, checked versus unchecked, the O-table, PECS, the five happens-before rules, the three concurrent collections.',
+        def: 'The third bench. Six families of law questions — override versus overload, checked versus unchecked, the O-table, PECS, the five happens-before rules, and the three concurrent collections.',
       },
       {
         term: 'The registers (OCA / OCP)',
-        def: 'The Java SE Programmer I exam (the OCA), which bills chs 1-6 of this book, and the Java SE Programmer II exam (the OCP), which bills chs 4-8 — the professional registers the census serves.',
+        def: 'The Java SE Programmer I exam (the OCA), which bills chs 1-6 of this book, and the Java SE Programmer II exam (the OCP), which bills chs 4-8. These are the professional registers the census serves.',
       },
       {
         term: 'AP CS A',
-        def: 'The Advanced Placement Computer Science A course, whose units ride chs 1-4 of this book — the classroom register the same census also serves.',
+        def: 'The Advanced Placement Computer Science A course. Its units ride chs 1-4 of this book. It is the classroom register the same census also serves.',
       },
     ],
   },
@@ -1067,11 +1067,11 @@ export const blocks92a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The first bench holds the eight question shapes, and the battery drills the four classic cards: the constructor order, the dispatch, the erasure verdict, and the close order with its suppressed rider. A predict-the-output card is a short program with no explanation and one question — what does this print? The discipline the book has drilled since its first worked example applies twice over here: never run first. The rungs are read on paper, the order is decided, the verdict is written, and only then — if at all — is the program run to confirm. The answer itself is always short: a number, an order, a single word. The marks live in the walk, and the walk is where the battery trains.',
+    text: 'The first bench holds the eight question shapes. The battery drills the four classic cards. They are the constructor order, the dispatch, the erasure verdict, and the close order with its suppressed rider. A predict-the-output card is a short program with no explanation and one question — what does this print? The discipline is an old friend by now. Never run first. Read the rungs on paper. Decide the order. Write the verdict. Only then — if at all — run the program to confirm. The answer itself is always short: a number, an order, a single word. The marks live in the walk. And the walk is where the battery trains. You will get very good at it.',
   },
   {
     kind: 'para',
-    text: 'The constructor-order card is the oldest shape in the book, and it is the one shape shipped from two chapters at once — which is why its census chip reads ch.3-4. Chapter 3 built the constructor census: the static rung that runs once at class load, the instance rungs that run for every construction, the one room where every field is assigned. Chapter 4 added the inheritance ladder: the super rung climbs into the parent body before the child body runs, and when you write no super call at all, the compiler inserts the free super() — the parent is still climbed first. Put the two chapters together and the card writes itself: a shared static counter, a parent body that increments it, a child body that prints a second line.',
+    text: 'The constructor-order card is the oldest shape in the book. It is also the one shape shipped from two chapters at once. That is why its census chip reads ch.3-4. Chapter 3 built the constructor census. It gave us the static rung that runs once at class load. It gave us the instance rungs that run for every construction. And it gave us the one room where every field is assigned. Chapter 4 added the inheritance ladder. The **super rung** — the climb into the parent’s body — goes up before the child body runs. And when you write no super call at all? The compiler inserts the free super() anyway. The parent is still climbed first. Put the two chapters together and the card writes itself: a shared static counter, a parent body that increments it, a child body that prints a second line.',
   },
   {
     kind: 'algorithm',
@@ -1092,7 +1092,7 @@ export const blocks92a: Block[] = [
       { code: '  }', note: '' },
       { code: '}', note: '' },
     ],
-    note: 'The desk then constructs the roster in roster order — Asha and Esha through the Guide door, Bala, Chetan and Divya through the Member door — and prints the counter last. The card reduces each member to name and fee so the rungs, not the paperwork, stay in view; the full six-fact doors walk exactly the same ladder.',
+    note: 'The desk then constructs the roster in roster order — Asha and Esha through the Guide door, Bala, Chetan and Divya through the Member door — and prints the counter last. Why the tiny doors? The card reduces each member to name and fee, so the rungs, not the paperwork, stay in view. The full six-fact doors walk exactly the same ladder.',
   },
   {
     kind: 'algorithm',
@@ -1109,23 +1109,23 @@ export const blocks92a: Block[] = [
       { code: '  }', note: '' },
       { code: '}', note: '' },
     ],
-    note: 'Predict before running: the two Guide constructions print two lines each — parent first, child second — the three plain constructions print one line each, and the shared counter takes one increment per construction. Eight console lines in all, seven births and certifications plus the counter line.',
+    note: 'Predict before running. The two Guide constructions print two lines each — parent first, child second. The three plain constructions print one line each. And the shared counter takes one increment per construction. Eight console lines in all: seven births and certifications, plus the counter line.',
   },
   {
     kind: 'example',
     title: 'Illustration 1. Walk the constructor-order card cold',
     steps: [
-      'Take the card exactly as the register hands it over: two classes, one shared static counter, and five constructions in roster order — Asha and Esha through the Guide door, Bala, Chetan and Divya through the Member door. No prose is offered, so none is needed: the ladder alone decides the answer.',
-      'So, walk the first construction. new Guide("Asha", 2400) climbs the ch.4 ladder — the super rung runs the Member body first, lifting the counter 0 → 1 and printing member Asha born — and only then does the Guide body run, printing guide Asha certified. Two lines, parent before child, because the free super(name, fee) call stands first even when you had written none.',
-      'Now, the three plain constructions: Bala, Chetan and Divya each walk only the Member door, so each prints a single member line and lifts the counter once — 1 → 2, 2 → 3, 3 → 4. No guide line appears, because the Guide body is not on the Member door’s road.',
-      'Check the last construction: new Guide("Esha", 2400) walks the ladder again — the super rung first, the counter 4 → 5, member Esha born, then guide Esha certified. The counter has now taken one increment per construction, five constructions, five increments, all in the one room.',
-      'Hence the console in order: member Asha born, guide Asha certified, member Bala born, member Chetan born, member Divya born, member Esha born, guide Esha certified — and the final line reads count 5, the pinned witness answering through the roster’s own names.',
+      'Take the card exactly as the register hands it over. Two classes. One shared static counter. Five constructions in roster order — Asha and Esha through the Guide door, Bala, Chetan and Divya through the Member door. No prose is offered, so none is needed. The ladder alone decides the answer.',
+      'So, walk the first construction. new Guide("Asha", 2400) climbs the ch.4 ladder. The super rung runs the Member body first. It lifts the counter 0 → 1 and prints member Asha born. Only then does the Guide body run, printing guide Asha certified. Two lines, parent before child. Why? Because the free super(name, fee) call stands first — even when you had written none.',
+      'Now, the three plain constructions. Bala, Chetan and Divya each walk only the Member door. Each prints a single member line. Each lifts the counter once — 1 → 2, 2 → 3, 3 → 4. No guide line appears. The Guide body is simply not on the Member door’s road.',
+      'Check the last construction. new Guide("Esha", 2400) walks the ladder again. The super rung goes first. The counter lifts 4 → 5. Then come member Esha born and guide Esha certified. Count it up: one increment per construction, five constructions, five increments, all in the one room.',
+      'Hence the console in order: member Asha born, guide Asha certified, member Bala born, member Chetan born, member Divya born, member Esha born, guide Esha certified. The final line reads count 5 — the pinned witness, answering through the roster’s own names.',
     ],
-    answer: 'Seven construction lines: the two Guide constructions print the member line first (the super rung), then the guide line; the three plain constructions print one member line each. The final line prints count 5 — five constructions, one increment each, in the one room.',
+    answer: 'Seven construction lines. The two Guide constructions print the member line first (the super rung), then the guide line. The three plain constructions print one member line each. The final line prints count 5 — five constructions, one increment each, in the one room.',
   },
   {
     kind: 'table',
-    caption: 'The console verdict, line by line — the rung that printed each line, read cold before any run.',
+    caption: 'The console verdict, line by line — the rung that printed each line. Read it cold, before any run.',
     head: ['The printed line', 'The rung that printed it'],
     rows: [
       ['member Asha born', 'the super rung — the Member body of Asha’s Guide construction'],
@@ -1142,11 +1142,11 @@ export const blocks92a: Block[] = [
     kind: 'callout',
     tone: 'warn',
     title: 'The two ways this card is missed',
-    text: 'First, the rung reversal: writing the child line before the parent line. The child body cannot run before the parent body it extends — the super rung is inserted first, written or not, and every predict-the-output answer must honor it. Second, the counter arithmetic: double-counting the Guide constructions (paying the parent room twice) or excusing them from it (letting them dodge the increment). Neither happens — a Guide construction is one construction, its super call walks into the one room, and the increment is paid exactly once. The static rung itself is a once-per-class-load event, not a per-construction one: the counter is set to 0 when the class loads, and only the body’s increments move it, 5 for the five-name roster of this card.',
+    text: 'First, the rung reversal. That means writing the child line before the parent line. It cannot happen. The child body cannot run before the parent body it extends. The super rung is inserted first, written or not, and every predict-the-output answer must honor it. Second, the counter arithmetic. Some solvers double-count the Guide constructions. They pay the parent room twice. Others excuse them, letting them dodge the increment. Neither happens. A Guide construction is one construction. Its super call walks into the one room, and the increment is paid exactly once. One more small thing. The static rung is a once-per-class-load event, not a per-construction one. The counter is set to 0 when the class loads. Only the body’s increments move it — 5 for the five-name roster of this card. Read the card twice. Walk it once. The order never lies.',
   },
   {
     kind: 'para',
-    text: 'Notice what the battery is training, because it is not memory. The card never says the words constructor order — it simply prints, and the candidate who owns the ladder reads the parent line before the child line without being told. That is the census method in miniature: the shape is recognized from the fragment alone, the unit chip is supplied from memory, and the witness is computed from the rungs. The battery’s other three cards — the dispatch, the erasure verdict, the close order — train the same recognition on the ch.4 and ch.5 material, and they wait on the next bench.',
+    text: 'Notice what the battery is training. It is not memory. The card never says the words constructor order. It simply prints. And the candidate who owns the ladder reads the parent line before the child line without being told. That is the census method in miniature. The shape is recognized from the fragment alone. The unit chip is supplied from memory. The witness is computed from the rungs. The battery’s other three cards — the dispatch, the erasure verdict, the close order — train the same recognition on the ch.4 and ch.5 material. They wait on the next bench. Ready? Let us climb.',
   },
 ]
 
@@ -1239,7 +1239,7 @@ function jav92BatterySvg(): string {
 export const blocks92b: Block[] = [
   {
     kind: 'para',
-    text: 'The second card on the bench is the dispatch, and it is the shortest walk in the battery. A variable of the parent type holds a child object, an overridden method is called through it, and the question is what the console shows. The two-sided law from ch. 4 decides it in one breath: the compiler checks the call against the variable’s declared type — the method must exist on Member — while dispatch prices the call on the actual object on the heap — the Guide override runs. The card’s fragment and its verdict follow.',
+    text: 'The second card on the bench is the dispatch. It is the shortest walk in the battery. Here is the scene. A variable of the parent type holds a child object. An overridden method is called through it. The question is what the console shows. The two-sided law from ch. 4 decides it in one breath. The compiler checks the call against the variable’s declared type — the method must exist on Member. And **dispatch** — the run-time choosing of which version runs — prices the call on the actual object on the heap. The Guide override runs. The card’s fragment and its verdict follow. Short, remember?',
   },
   {
     kind: 'algorithm',
@@ -1261,7 +1261,7 @@ export const blocks92b: Block[] = [
       { code: 'Member m = new Guide("Asha", 34, "Pune", 2400, 412);', note: 'a Member variable holding a Guide' },
       { code: 'System.out.println(m.annualFee());', note: 'the question: which door answers?' },
     ],
-    note: 'The override multiplies by four and divides by five — exact integer arithmetic that lands the pinned witness: $2,400 \\times 0.8 = 1,920$. The fee FIELD still holds the filed 2,400; construction never re-prices a fact. The override is a method, and methods answer per call.',
+    note: 'The override multiplies by four and divides by five. That is exact integer arithmetic, and it lands the pinned witness: $2,400 \\times 0.8 = 1,920$. The fee FIELD still holds the filed 2,400. Construction never re-prices a fact. The override is a method, and methods answer per call.',
   },
   {
     kind: 'table',
@@ -1278,11 +1278,11 @@ export const blocks92b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The verdict generalizes across the whole roster. Run the same call on both guides and the override answers twice: Asha 1,920 and Esha 1,920, a combined 3,840 against the 4,800 the two would pay at full price. Run it on the three plain members and the parent door answers the filed fees: 1,800, 2,000, 1,800. The census row carries the short form — 1,920 through the override — because that is the number the register prints and the number the candidate must produce cold. The full renewal ledger the dispatch produces, 9,440 across five members, was ch. 4’s own worked census; the register only ever asks for one line of it.',
+    text: 'The verdict generalizes across the whole roster. Try it. Run the same call on both guides, and the override answers twice: Asha 1,920 and Esha 1,920. That is a combined 3,840, against the 4,800 the two would pay at full price. Now run it on the three plain members. The parent door answers the filed fees: 1,800, 2,000, 1,800. The census row carries the short form — 1,920 through the override. Why so short? Because that is the number the register prints, and the number the candidate must produce cold. The full renewal ledger the dispatch produces — 9,440 across five members — was ch. 4’s own worked census. The register only ever asks for one line of it.',
   },
   {
     kind: 'para',
-    text: 'The third card is the erasure verdict, and it is the one card whose answer surprises everyone the first time. Two lists of two different element types are asked their class at run time, and the question is what prints. Ch. 4’s two-sided honesty decides it: the compiler knows the difference between a shelf of Trail and a shelf of Member — it checks every add at the boundary and refuses the wrong cargo — but the type argument is a compile-time label, not a runtime fact. Erasure strikes it through before the program ever runs.',
+    text: 'The third card is the erasure verdict. It is the one card whose answer surprises everyone the first time. Really, everyone. Two lists of two different element types are asked their class at run time. The question is what prints. Ch. 4’s two-sided honesty decides it. The compiler knows the difference between a shelf of Trail and a shelf of Member. It checks every add at the boundary and refuses the wrong cargo. But the type argument is a compile-time label, not a runtime fact. **Erasure** — the compiler wiping the type label off before the program runs — strikes it through before the program ever runs.',
   },
   {
     kind: 'algorithm',
@@ -1295,7 +1295,7 @@ export const blocks92b: Block[] = [
       { code: 'System.out.println(trails.getClass());', note: 'ask the trail shelf its class at run time' },
       { code: 'System.out.println(members.getClass());', note: 'ask the member shelf the same question' },
     ],
-    note: 'The question is put to the objects themselves, after erasure has done its work — so both answers come from the one class the two shelves share. Predict before running: the element types are gone, and only the raw container class remains to answer.',
+    note: 'The question is put to the objects themselves, after erasure has done its work. So both answers come from the one class the two shelves share. Predict before running. The element types are gone. Only the raw container class remains to answer.',
   },
   {
     kind: 'table',
@@ -1308,11 +1308,11 @@ export const blocks92b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Both lines print the same class, because at run time both shelves ARE the same class — java.util.ArrayList — and the elements inside are plain Object references. That is the erasure verdict, and the register prices it in exactly this shape: two lists, one runtime identity. The second half of the card is the honest follow-up — the checks were real, they simply happened earlier. The compiler refuses trails.add(asha) at the boundary, before any code runs; the runtime then carries no memory of the refusal’s reason. The candidate who can hold both halves at once — compile-time checking, runtime forgetting — owns the card.',
+    text: 'Both lines print the same class. Why? Because at run time both shelves ARE the same class — java.util.ArrayList. The elements inside are plain Object references. That is the erasure verdict. And the register prices it in exactly this shape: two lists, one runtime identity. Now the second half of the card, the honest follow-up. The checks were real. They simply happened earlier. The compiler refuses trails.add(asha) at the boundary, before any code runs. The runtime then carries no memory of the refusal’s reason. The candidate who can hold both halves at once — compile-time checking, runtime forgetting — owns the card.',
   },
   {
     kind: 'para',
-    text: 'The fourth card is the close-order walk, and it is ch. 5’s discipline shipped as one fragment: two resources in one try-with-resources header, a body that throws, and a close that throws too. The header’s law is short — resources are closed in the REVERSE of their creation order — and the rider law completes it: when the body throws the primary and a close throws as well, the close’s exception is not lost and not primary; it rides alongside as a suppressed exception, carried out by getSuppressed()[0].',
+    text: 'The fourth card is the close-order walk. It is ch. 5’s discipline shipped as one fragment. The scene: two resources in one try-with-resources header. A body that throws. And a close that throws too. The header’s law is short. Resources are closed in the REVERSE of their creation order. And the rider law completes it. When the body throws the primary and a close throws as well, the close’s exception is not lost and not primary. It rides alongside as a **suppressed exception** — a rider carried next to the main one — and you carry it out with getSuppressed()[0].',
   },
   {
     kind: 'algorithm',
@@ -1329,7 +1329,7 @@ export const blocks92b: Block[] = [
       { code: '  System.out.println(ex.getSuppressed()[0].getMessage());', note: 'log jam — the close’s rider, carried alongside' },
       { code: '}', note: '' },
     ],
-    note: 'AuditWriter is the club’s own AutoCloseable from ch. 5 — and its close throws IOException("log jam") on this card. On the way out of the body, B is closed first (its exception is suppressed), then A (clean). The caller catches one primary and finds one rider: both stories reach the log.',
+    note: 'AuditWriter is the club’s own AutoCloseable from ch. 5. Its close throws IOException("log jam") on this card. On the way out of the body, B is closed first — its exception is suppressed — then A, which is clean. The caller catches one primary and finds one rider. Both stories reach the log.',
   },
   {
     kind: 'table',
@@ -1348,7 +1348,7 @@ export const blocks92b: Block[] = [
     kind: 'callout',
     tone: 'exam',
     title: 'The four verdicts are short — the walk is the answer',
-    text: 'Look at what the battery’s four cards actually print: 1920; class java.util.ArrayList, twice; ledger torn with log jam riding alongside; and the constructor card’s seven lines ending count 5. The verdicts are one line each — the marks are not in them. The marks live in the walk that produces them: the super rung before the child rung, the heap object over the declared type, the erased runtime over the checked boundary, the reverse close over the creation order. Practise the walk until the verdict falls out of it; a memorized verdict fails the first time a register re-dresses the card, and an owned walk never does.',
+    text: 'Look at what the battery’s four cards actually print. One: 1920. Two: class java.util.ArrayList, twice. Three: ledger torn, with log jam riding alongside. Four: the constructor card’s seven lines ending count 5. The verdicts are one line each. The marks are not in them. The marks live in the walk that produces them. The super rung before the child rung. The heap object over the declared type. The erased runtime over the checked boundary. The reverse close over the creation order. Practise the walk until the verdict falls out of it. A memorized verdict fails the first time a register re-dresses the card. An owned walk never does.',
   },
   {
     kind: 'heading',
@@ -1356,16 +1356,16 @@ export const blocks92b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The second bench changes the dialect. A find-the-bug card hands you a fragment that compiles — every trap on this bench is legal Java — and a symptom: an exception at run time, a wrong number, a silent failure. The answer has exactly two parts: NAME the trap, and WRITE the fix, and the fix is one line on every card on this bench. There is no partial credit for recognizing the smell without the cure; the registers and the craft agree on this one, because a bug you can name but not fix is a bug you still have.',
+    text: 'The second bench changes the dialect. A find-the-bug card hands you a fragment that compiles. Yes — every trap on this bench is legal Java. It also hands you a symptom. An exception at run time. A wrong number. A silent failure. The answer has exactly two parts. NAME the trap. WRITE the fix. And the fix is one line on every card on this bench. There is no partial credit for recognizing the smell without the cure. The registers and the craft agree on this one. A bug you can name but not fix is a bug you still have. Two little jobs. You can do both.',
   },
   {
     kind: 'figure',
-    caption: 'The battery bench — the census as three benches of question cards. Bench 1 (blue): the four predict-the-output walks with their witnesses. Bench 2 (amber): the eight find-the-bug traps, each card carrying its unit. Bench 3 (violet): the six recognition families with their one-line laws. The footer strip states the bench law: every card was shipped in a unit — the census only re-bills it.',
+    caption: 'The battery bench — the census drawn as three benches of question cards. Bench 1 is blue: the four predict-the-output walks with their witnesses. Bench 2 is amber: the eight find-the-bug traps, each card carrying its unit. Bench 3 is violet: the six recognition families with their one-line laws. The footer strip states the bench law: every card was shipped in a unit — the census only re-bills it.',
     svg: jav92BatterySvg(),
   },
   {
     kind: 'para',
-    text: 'The traps are spread across the book the way the registers spread them — no unit owns the bench. Chapter 5 shipped the exception-discipline pair: the empty catch, which the craft counsel priced at its own item 77, and the forgotten close, the leak the old way could not prevent. Chapter 6 shipped the container-discipline pair: the for-each remove and the mutable key. Chapter 7 shipped the publication trap: the this-escape. Chapter 8 shipped the absence pair and the exposure bug: the blind Optional get, the null-returning find, and the mutable list that walked out through a getter. Walk them pair by pair, trap and fix together.',
+    text: 'The traps are spread across the book the way the registers spread them. No unit owns the bench. Chapter 5 shipped the exception-discipline pair. That is the empty catch — which the craft counsel priced at its own item 77 — and the forgotten close, the leak the old way could not prevent. Chapter 6 shipped the container-discipline pair: the for-each remove and the mutable key. Chapter 7 shipped the publication trap: the this-escape. Chapter 8 shipped the absence pair and the exposure bug — the blind Optional get, the null-returning find, and the mutable list that walked out through a getter. Walk them pair by pair, trap and fix together.',
   },
   {
     kind: 'algorithm',
@@ -1386,7 +1386,7 @@ export const blocks92b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The first pair fails on opposite sides of the same discipline. The empty catch catches too much: the exception is seized and then ignored, so the program continues in a state it no longer understands — the counsel’s own verdict is that this is tantamount to omitting the check, with one line of code as the whole difference. The forgotten close fails the other way: it never seizes anything, it simply leaves the door open behind it. The two fixes share a shape — move the responsibility somewhere it cannot be forgotten, whether into an honest rethrow or into the header that owns the close.',
+    text: 'The first pair fails on opposite sides of the same discipline. The empty catch catches too much. The exception is seized — and then ignored. So the program continues in a state it no longer understands. The counsel’s own verdict: this is tantamount to omitting the check, with one line of code as the whole difference. The forgotten close fails the other way. It never seizes anything. It simply leaves the door open behind it. The two fixes share a shape. Move the responsibility somewhere it cannot be forgotten — into an honest rethrow, or into the header that owns the close. Two small doors, two honest fixes.',
   },
   {
     kind: 'algorithm',
@@ -1409,7 +1409,7 @@ export const blocks92b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The second pair is the container chapter’s twin warning: the structures are honest, but they trust you to keep your promises. The for-each remove breaks a promise the enhanced for made on your behalf — the hidden iterator expects the list it is walking, and a structural change mid-loop voids the contract at the very next question it asks. The mutable key breaks a promise the hash table depends on: the bucket was chosen by a hash code that the mutation silently changed, so the entry is not deleted — it is stranded, present in the map and unreachable by every lookup. The fixes are one line and one law respectively: removeIf for the loop, immutability for the key.',
+    text: 'The second pair is the container chapter’s twin warning. The structures are honest. But they trust you to keep your promises. The for-each remove breaks a promise the enhanced for made on your behalf. The hidden iterator expects the list it is walking. A structural change mid-loop voids the contract at the very next question it asks. The mutable key breaks a promise the hash table depends on. The bucket was chosen by a hash code. The mutation silently changed that code. So the entry is not deleted — it is stranded. It is present in the map and unreachable by every lookup. The fixes are one line and one law. removeIf for the loop. Immutability for the key.',
   },
   {
     kind: 'algorithm',
@@ -1434,7 +1434,7 @@ export const blocks92b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The third pair leaks in two directions. The this-escape leaks an unfinished object outward: the constructor hands this to a registry before the body has finished, and any reader — another thread, another desk, a callback fired at once — can observe the half-built state. The exposure bug leaks the club’s own state outward in a quieter way: the getter returns the live list, private and final though the field is, and every caller’s add lands directly in the club’s census. The final keyword never promised immutability; it promised one assignment, and the mutable list assigned once is still mutable. The fixes mirror the leaks: publish only after construction, and hand out copies, never the live state.',
+    text: 'The third pair leaks in two directions. The this-escape leaks an unfinished object outward. The constructor hands this to a registry before the body has finished. Any reader — another thread, another desk, a callback fired at once — can observe the half-built state. The exposure bug leaks the club’s own state outward in a quieter way. The getter returns the live list. Yes, the field is private and final. Still, every caller’s add lands directly in the club’s census. The final keyword never promised immutability. It promised one assignment. And a mutable list assigned once is still mutable. The fixes mirror the leaks. Publish only after construction. Hand out copies, never the live state. Two leaks, two fixes. Both are one line each.',
   },
   {
     kind: 'algorithm',
@@ -1459,7 +1459,7 @@ export const blocks92b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The absence pair is one lesson wearing two coats. A method that returns null pushes the absence onto every caller, invisibly — the type says Member and the value says nothing, and the first caller who forgets to check pays with a NullPointerException at their own desk, far from the method that caused it. The blind get inverts the failure: the Optional door makes the absence visible, and then the caller kicks it shut with get(). The two fixes are the same fix — treat absence as a value the type can carry, and handle it at the point of call. Empty, never null; asked, never assumed.',
+    text: 'The absence pair is one lesson wearing two coats. A method that returns null pushes the absence onto every caller, invisibly. The type says Member. The value says nothing. The first caller who forgets to check pays with a NullPointerException at their own desk — far from the method that caused it. The blind get inverts the failure. The Optional door makes the absence visible. Then the caller kicks it shut with get(). The two fixes are the same fix. Treat absence as a value the type can carry. Handle it at the point of call. Empty, never null. Asked, never assumed. Two coats, one warm lesson.',
   },
   {
     kind: 'table',
@@ -1480,11 +1480,11 @@ export const blocks92b: Block[] = [
     kind: 'example',
     title: 'Illustration 2. Solve one card from each battery, cold',
     steps: [
-      'Take the drill as the register sets it: three cards, three benches, no unit chips in view. Card one comes from the predict bench — Integer a = 100, Integer b = 100, Integer c = 200, Integer d = 200, then print a == b and c == d. Card two comes from the find-the-bug bench — a TrailCatalog whose trails() getter returns the live list, and a caller who adds a fourth trail. Card three comes from the recognition bench — which structure answers contains in O(1).',
-      'So, card one: the two boxed 100s are served from the Integer cache — the shared object handed back for every value from −128 to 127 — so a == b compares one object with itself and prints true. The two boxed 200s stand outside the cache, so each boxing stamps a fresh object, and c == d compares two references that merely hold equal numbers: false.',
-      'Now, card two: name the trap first — the exposure bug. The getter hands out the live list, the caller’s add lands in the club’s own census, and the next count reads 3 + 1 = 4 trails where the club shipped three. The one-line fix is the defensive copy — return List.copyOf(trails) — and the caller’s add now corrupts only the copy.',
-      'Check card three: the recognition question is answered by the O-table, not by walking any code. ArrayList answers indexed get in O(1); TreeMap answers contains and put in O(log n) on the sorted keys; and HashSet answers contains in O(1) — the hash lands the question directly in one bucket. The answer is HashSet, cited by table, in one line.',
-      'Hence the drill’s shape: the predict card was computed from the rungs, the bug card was named and fixed in one line, and the recognition card was answered from the table without a single run. Three dialects, one census — and every number used is a number the book already shipped.',
+      'Take the drill as the register sets it. Three cards. Three benches. No unit chips in view. Card one comes from the predict bench: Integer a = 100, Integer b = 100, Integer c = 200, Integer d = 200, then print a == b and c == d. Card two comes from the find-the-bug bench — a TrailCatalog whose trails() getter returns the live list, and a caller who adds a fourth trail. Card three comes from the recognition bench: which structure answers contains in O(1)?',
+      'So, card one. The two boxed 100s are served from the Integer cache — the shared object handed back for every value from −128 to 127. So a == b compares one object with itself, and prints true. The two boxed 200s stand outside the cache. Each boxing stamps a fresh object. And c == d compares two references that merely hold equal numbers: false.',
+      'Now, card two. Name the trap first: the exposure bug. The getter hands out the live list. The caller’s add lands in the club’s own census. The next count reads 3 + 1 = 4 trails, where the club shipped three. The one-line fix is the defensive copy — return List.copyOf(trails). Now the caller’s add corrupts only the copy.',
+      'Check card three. A recognition question is answered by the O-table, not by walking any code. ArrayList answers indexed get in O(1). TreeMap answers contains and put in O(log n), on the sorted keys. HashSet answers contains in O(1) — the hash lands the question directly in one bucket. So the answer is HashSet, cited by table, in one line.',
+      'Hence the drill’s shape. The predict card was computed from the rungs. The bug card was named and fixed in one line. The recognition card was answered from the table, without a single run. Three dialects, one census. And every number used is a number the book already shipped.',
     ],
     answer: 'Card one prints true then false — the Integer cache serves −128 to 127. Card two is the exposure bug, fixed with the defensive copy: List.copyOf. Card three is HashSet — contains in O(1), straight from the O-table.',
   },
@@ -1647,11 +1647,11 @@ export const blocks92c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The third bench changes the dialect again, more quietly than the second. A recognition card neither runs a program nor fixes a fragment — it hands you a line, a signature or a name and asks which law governs it. There is nothing to compute and nothing to repair; the answer is a citation, delivered in one line, from memory. The registers love these cards because they are cheap to ask and expensive to fake: either the law is on your bench or it is not. Six families cover the census, and every one of them was shipped in a unit of this book.',
+    text: 'The third bench changes the dialect again, more quietly than the second. A recognition card neither runs a program nor fixes a fragment. It hands you a line, a signature or a name. Then it asks which law governs it. There is nothing to compute. There is nothing to repair. The answer is a **citation** — naming the law that rules — delivered in one line, from memory. The registers love these cards. They are cheap to ask and expensive to fake. Either the law is on your bench, or it is not. Six families cover the census. Every one of them was shipped in a unit of this book. Can you name the six yet? Be patient. They arrive now, one by one.',
   },
   {
     kind: 'para',
-    text: 'The first two families are the oldest recognition questions in the language, and they sit together because both are decided by one inspection. Override versus overload is decided by the signature — the method name plus the parameter types, in order: an identical signature in a subclass is an override, the child version replacing the parent plate in the dispatch table, and the @Override annotation verifies it at compile time; anything different in the parameter list is an overload, a new door beside the old one, never a replacement. Checked versus unchecked is decided by the family tree: a checked exception extends Exception outside RuntimeException — IOException is the book’s standing example — and the compiler enforces catch or declare on every call; an unchecked exception extends RuntimeException, and the compiler stays silent — NullPointerException, IllegalStateException and ConcurrentModificationException all live there.',
+    text: 'The first two families are the oldest recognition questions in the language. They sit together, because both are decided by one inspection. Override versus overload is decided by the **signature** — the method name plus the parameter types, in order. An identical signature in a subclass is an **override**: the child version replaces the parent plate in the dispatch table. The @Override annotation verifies it at compile time. Anything different in the parameter list is an **overload** — a new door beside the old one, never a replacement. Checked versus unchecked is decided by the family tree. A checked exception extends Exception outside RuntimeException. IOException is the book’s standing example. The compiler enforces catch or declare on every call. An unchecked exception extends RuntimeException, and the compiler stays silent. NullPointerException, IllegalStateException and ConcurrentModificationException all live there.',
   },
   {
     kind: 'list',
@@ -1664,11 +1664,11 @@ export const blocks92c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The third family is the O-table — the cost census of the structures chapter, and the most-quoted recognition table on any register. The book’s roster lived in an ArrayList because indexed get answers in O(1); the guides were counted through a HashSet because contains answers in O(1) — the hash lands the question directly in one bucket; the sorted trail walk rode a TreeMap because contains, get and put all answer in O(log n) on the sorted keys. The contrast row is the list that the array beat: a LinkedList answers indexed get in O(n), walking node by node from the head. Recognition here is pure recall — the structure is named, the operation is named, and the cell of the table is the answer.',
+    text: 'The third family is the O-table — the cost census of the structures chapter, and the most-quoted recognition table on any register. The book’s roster lived in an ArrayList, because indexed get answers in O(1). The guides were counted through a HashSet, because contains answers in O(1) — the hash lands the question directly in one bucket. The sorted trail walk rode a TreeMap, because contains, get and put all answer in O(log n) on the sorted keys. The contrast row is the list that the array beat. A LinkedList answers indexed get in O(n), walking node by node from the head. Recognition here is pure recall. The structure is named. The operation is named. The cell of the table is the answer. Keep the table close. It answers fast.',
   },
   {
     kind: 'table',
-    caption: 'The O-table — the cost census of the structures, as the recognition battery asks it: structure, question, answer.',
+    caption: 'The O-table — the cost census of the structures, exactly as the recognition battery asks it: the structure, the question, the answer.',
     head: ['The structure', 'The question', 'The answer'],
     rows: [
       ['ArrayList', 'indexed get', 'O(1)'],
@@ -1680,7 +1680,7 @@ export const blocks92c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The fourth family is PECS, the generics mnemonic of the type-machinery chapter: producer extends, consumer super. The question a parameter asks is direction — does it feed you values, or receive them from you? A parameter that produces T for your code is declared with extends, and the whole DayTrip-plus-Expedition family of lists is accepted through it; a parameter that consumes the values you write is declared with super. The mnemonic prices both directions in four letters, and the register asks it as a fill-the-boundary card: given a copy helper, which wildcard belongs on which parameter. The fifth family is the five happens-before rules of the concurrency chapter — the memory discipline that restores order between threads: program order within a thread; an unlock before every subsequent lock of the same monitor; a volatile write before every subsequent read of that field; Thread.start before every action in the started thread; and all actions in a thread before the join that returns. The rules chain transitively — a before-edge that piggy-backs through a common action still orders the ends.',
+    text: 'The fourth family is PECS — the generics mnemonic of the type-machinery chapter: producer extends, consumer super. The question a parameter asks is direction. Does it feed you values? Or receive them from you? A parameter that produces T for your code is declared with extends. The whole DayTrip-plus-Expedition family of lists is accepted through it. A parameter that consumes the values you write is declared with super. The mnemonic prices both directions in four letters. And the register asks it as a fill-the-boundary card: given a copy helper, which wildcard belongs on which parameter? The fifth family is the five happens-before rules of the concurrency chapter — the memory discipline that restores order between threads. Program order within a thread. An unlock before every subsequent lock of the same monitor. A volatile write before every subsequent read of that field. Thread.start before every action in the started thread. And all actions in a thread before the join that returns. The rules chain transitively — a before-edge that piggy-backs through a common action still orders the ends. Five rules, one promise: order returns.',
   },
   {
     kind: 'list',
@@ -1694,7 +1694,7 @@ export const blocks92c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The sixth family is the three concurrent collections — the library’s answer to the traps the plain collections set. ConcurrentHashMap is the lock-striped map: no full-table lock, get is lock-free, putIfAbsent is atomic, and iteration is weakly consistent — it does not throw ConcurrentModificationException. CopyOnWriteArrayList answers the fail-fast trap directly: every iteration walks a snapshot, so removal during iteration is safe. BlockingQueue is the producer-consumer handoff: put blocks when the queue is full, take blocks when it is empty, and the two desks of the club’s ledger never race the counter again. Name the three, cite the one-line law of each, and the sixth family is owned.',
+    text: 'The sixth family is the three concurrent collections — the library’s answer to the traps the plain collections set. ConcurrentHashMap is the lock-striped map. No full-table lock. get is lock-free. putIfAbsent is atomic. Iteration is weakly consistent — it does not throw ConcurrentModificationException. CopyOnWriteArrayList answers the fail-fast trap directly. Every iteration walks a snapshot. So removal during iteration is safe. BlockingQueue is the producer-consumer handoff. put blocks when the queue is full. take blocks when it is empty. And the two desks of the club’s ledger never race the counter again. Name the three. Cite the one-line law of each. The sixth family is owned. Three doors, and the traps close behind you.',
   },
   {
     kind: 'list',
@@ -1708,16 +1708,16 @@ export const blocks92c: Block[] = [
     kind: 'callout',
     tone: 'exam',
     title: 'Recognition is the fastest point on the register — and the cheapest to keep',
-    text: 'The six families answer in one line each: the signature decides; catch or declare; the O-table cell; producer extends, consumer super; the five happens-before rules; the three collections. That is roughly thirty seconds of recall for six marks, and the same recall reappears inside the other two batteries — the for-each remove trap is answered by the fail-fast law, the lost update by the happens-before rules, the erasure verdict by the generics discipline. Drill the census table until the one-line answers come without the walk; the walk is for the cards that compute.',
+    text: 'The six families answer in one line each. The signature decides. Catch or declare. The O-table cell. Producer extends, consumer super. The five happens-before rules. The three collections. That is roughly thirty seconds of recall for six marks. And the same recall reappears inside the other two batteries. The for-each remove trap is answered by the fail-fast law. The lost update by the happens-before rules. The erasure verdict by the generics discipline. Drill the census table until the one-line answers come without the walk. The walk is for the cards that compute. In five-year-old words: the verdict is the prize ribbon; the walk is how you win it.',
   },
   {
     kind: 'para',
-    text: 'Now assemble the board. The census table is the whole lesson on one page: eight question shapes, eight find-the-bug traps, six recognition families — twenty-two rows, every row carrying its unit and its pinned witness. The table is the register’s-eye view of the book: each row is a question a register has asked or will ask, each unit chip is the chapter that shipped the answer, and each witness is the number or verdict the club’s own programs already produced there. Nothing in the table is new; that is the point of a census.',
+    text: 'Now assemble the board. The census table is the whole lesson on one page. Eight question shapes. Eight find-the-bug traps. Six recognition families. Twenty-two rows, every row carrying its unit and its pinned witness. The table is the register’s-eye view of the book. Each row is a question a register has asked or will ask. Each unit chip is the chapter that shipped the answer. Each witness is the number or verdict the club’s own programs already produced there. Nothing in the table is new. That is the point of a census. Twenty-two rows. That is all.',
   },
   {
     kind: 'equation',
     latex: '8 + 8 + 6 = 22',
-    note: 'The census arithmetic — eight question shapes, eight find-the-bug traps, six recognition families: twenty-two rows on the board, every one carrying its unit and its pinned witness.',
+    note: 'The census arithmetic. Eight question shapes, eight find-the-bug traps, six recognition families: twenty-two rows on the board, every one carrying its unit and its pinned witness.',
   },
   {
     kind: 'table',
@@ -1750,7 +1750,7 @@ export const blocks92c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The census closes with its own arithmetic — the two pipelines that carried the book’s numbers through the library spine. The ratings pipeline is the shorter one: the five post-trek ratings, one per member, recited from the robustness chapter and streamed through the library chapter’s terminals. The whole-roster pipeline is the fee census the book has totalled since its second chapter — count, sum, mean — answered by three terminals on one source. Both pipelines are pinned; both are asked cold.',
+    text: 'The census closes with its own arithmetic — the two pipelines that carried the book’s numbers through the library spine. The ratings pipeline is the shorter one. It holds the five post-trek ratings, one per member, recited from the robustness chapter and streamed through the library chapter’s terminals. The whole-roster pipeline is the fee census the book has totalled since its second chapter. Count, sum, mean — answered by three terminals on one source. Both pipelines are pinned. Both are asked cold. Try both on paper first. The numbers are old friends.',
   },
   {
     kind: 'derivation',
@@ -1764,12 +1764,12 @@ export const blocks92c: Block[] = [
       },
       {
         label: 'The map',
-        explanation: 'mapToInt converts each rating to an int and hands the pipeline an IntStream — the intermediate is a recipe, built lazily and run only when a terminal pulls.',
+        explanation: 'mapToInt converts each rating to an int. It hands the pipeline an IntStream. The intermediate is a recipe — built lazily, run only when a terminal pulls.',
       },
       {
         label: 'The sum',
         formula: '4 + 5 + 4 + 5 + 3 = 21',
-        explanation: 'The sum terminal pulls the pipeline once, and the five ratings total 21 — the pinned witness of the ratings census.',
+        explanation: 'The sum terminal pulls the pipeline once. The five ratings total 21 — the pinned witness of the ratings census.',
       },
       {
         label: 'The average',
@@ -1781,7 +1781,7 @@ export const blocks92c: Block[] = [
   },
   {
     kind: 'table',
-    caption: 'The census arithmetic — the two pipelines recited, their sources, terminals and verdicts, every number pinned.',
+    caption: 'The census arithmetic — the two pipelines recited, with their sources, their terminals and their verdicts. Every number is pinned.',
     head: ['The pipeline', 'The source', 'The terminals', 'The verdict'],
     rows: [
       ['the ratings pipeline', 'the five ratings {4, 5, 4, 5, 3}', 'mapToInt · sum · average', 'sum 21 — average 4.2'],
@@ -1800,11 +1800,11 @@ export const blocks92c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Name the registers, because the census serves three of them and weights none of them. The Java SE Programmer I exam — the OCA — covers chs 1-6 of this book: the platform through the library spine. The Java SE Programmer II exam — the OCP — covers chs 4-8: the type machinery through the effective craft. The AP Computer Science A course rides chs 1-4: the platform through the type machinery. One book, three bills of lading, one census that serves all three — the rows are simply weighted differently by each register: the AP course never asks the lost update; the OCP leans on the recognition families and the traps; the OCA asks the constructor order, the close order and the laziness verdicts.',
+    text: 'Name the registers. The census serves three of them, and it weights none of them. The Java SE Programmer I exam — the OCA — covers chs 1-6 of this book. That is the platform through the library spine. The Java SE Programmer II exam — the OCP — covers chs 4-8. That is the type machinery through the effective craft. The AP Computer Science A course rides chs 1-4. That is the platform through the type machinery. One book. Three bills of lading. One census that serves all three. The rows are simply weighted differently by each register. The AP course never asks the lost update. The OCP leans on the recognition families and the traps. The OCA asks the constructor order, the close order and the laziness verdicts.',
   },
   {
     kind: 'para',
-    text: 'Read the map and notice the double billing: chs 4-6 sit on two registers at once, the type machinery, the robustness machinery and the library spine being the ground both professional exams price. Chapter 9 stands outside all three — the synthesis is the book’s own unit, billed by no register and serving every one of them. That asymmetry is the honest last word on the book’s shape: the registers price the material, the synthesis prices the understanding, and the reader who owns both can sit any exam the platform’s ecosystem sets — the same doorsteps lesson 9.1 named: Backend Engineering’s Spring ecosystem beyond, the JVM’s language family beside, and the shelf’s next book waiting.',
+    text: 'Read the map and notice the double billing. Chs 4-6 sit on two registers at once. The type machinery, the robustness machinery and the library spine are the ground both professional exams price. Chapter 9 stands outside all three. The synthesis is the book’s own unit — billed by no register, serving every one of them. That asymmetry is the honest last word on the book’s shape. The registers price the material. The synthesis prices the understanding. And the reader who owns both can sit any exam the platform’s ecosystem sets. These are the same doorsteps lesson 9.1 named. Backend Engineering’s Spring ecosystem beyond. The JVM’s language family beside. And the shelf’s next book waiting. One map. Learn its lanes.',
   },
   {
     kind: 'figure',
@@ -1813,24 +1813,24 @@ export const blocks92c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The study method is the one the eight reviews shipped and this census completes: one unit per week, one seat per day, the map redrawn on the middle day, the doorstep marked on the last. Walk a chapter’s lessons; re-run its worked programs on paper; drill its pinned numbers cold; rest before the next week begins. The final week is this board: cover the unit chips, read each row’s name, and recite its witness from memory — then uncover the chip and confirm the unit. Twenty-two rows at thirty seconds a row is eleven minutes a day for a week, and at the end of it the census is not revision any more; it is reflex.',
+    text: 'The study method is the one the eight reviews shipped, and this census completes it. One unit per week. One seat per day. The map redrawn on the middle day. The doorstep marked on the last. Walk a chapter’s lessons. Re-run its worked programs on paper. Drill its pinned numbers cold. Rest before the next week begins. The final week is this board. Cover the unit chips. Read each row’s name. Recite its witness from memory. Then uncover the chip and confirm the unit. Twenty-two rows at thirty seconds a row is eleven minutes a day for a week. And at the end of it, the census is not revision any more. It is reflex. You already own the rows. Now own the calendar.',
   },
   {
     kind: 'para',
-    text: 'One doorstep remains inside the book. The next lesson is 9.R — the whole-book review, the last lesson of the last chapter: the platform recited one final time with every witness on one page, the four poles’ provenance cashed, and the reader handed to the doors — the server ecosystem of Backend Engineering, where the dependency injection of ch. 8 and the annotations of ch. 5 become a living framework; the JVM’s modern language family; and the shelf’s resumption, the DBMS book standing at 2 of 10. This census is the review’s drill book: 9.R will ask the rows one last time, and the reader who owns this lesson answers from reflex, not from recall.',
+    text: 'One doorstep remains inside the book. The next lesson is 9.R — the whole-book review, the last lesson of the last chapter. The platform is recited one final time, every witness on one page. The four poles’ provenance is cashed. And the reader is handed to the doors. One door is the server ecosystem of Backend Engineering. There the dependency injection of ch. 8 and the annotations of ch. 5 become a living framework. Another door is the JVM’s modern language family. The third is the shelf’s resumption — the DBMS book, standing at 2 of 10. This census is the review’s drill book. 9.R will ask the rows one last time. And the reader who owns this lesson answers from reflex, not from recall.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The census stands',
-    text: 'The book taught nine chapters in thirty-eight lessons, and the registers will price that material in three dialects — predict, find, recognize — forever. The census is the standing answer: 8 shapes + 8 traps + 6 families, 22 rows, every row carrying its unit and its pinned witness. Learn the rows and you do not need the book to pass the registers; own the walks and you do not need the rows. Both, and the platform is yours for a career — which was the point of the whole book.',
+    text: 'The book taught nine chapters in thirty-eight lessons. The registers will price that material in three dialects — predict, find, recognize — forever. The census is the standing answer: 8 shapes + 8 traps + 6 families, 22 rows, every row carrying its unit and its pinned witness. Learn the rows, and you do not need the book to pass the registers. Own the walks, and you do not need the rows. Do both, and the platform is yours for a career. That was the point of the whole book. You have carried it well.',
   },
   {
     kind: 'quiz',
     title: 'Check yourself',
     items: [
       {
-        q: 'The card hands over the two classes — Member with a static counter incremented in its constructor, Guide extending Member and printing a second line after its super call — and five constructions in roster order: Asha and Esha through the Guide door, Bala, Chetan and Divya through the Member door. What does the console show for the two Guide constructions, and what does count read at the end?',
+        q: 'The card hands over the two classes. Member holds a static counter, incremented in its constructor. Guide extends Member and prints a second line after its super call. Then come five constructions in roster order: Asha and Esha through the Guide door, Bala, Chetan and Divya through the Member door. What does the console show for the two Guide constructions? And what does count read at the end?',
         options: [
           'guide Asha certified, then member Asha born — the child body prints first — and count ends at 5.',
           'member Asha born only — the Guide body never runs — and count ends at 3.',
@@ -1839,10 +1839,10 @@ export const blocks92c: Block[] = [
           'member Asha born, then guide Asha certified — but each Guide construction pays the increment twice, so count ends at 7.',
         ],
         answer: 3,
-        explain: 'Option 3 is the honest walk: the super rung runs the Member body before the Guide body — the compiler inserts the free super(name, fee) call even when none is written — so member Asha born precedes guide Asha certified, and five constructions pay five increments in the one room, landing count at 5. Option 0 reverses the ladder: the child body cannot run before the parent body it extends. Option 1 invents a silent child body — the Guide body runs after the super rung — and drops the two Guide increments, two errors in one option. Option 2 gets the printing right but invents a dodged increment: the Guide door’s super call walks straight into the one room where the increment lives. Option 4 invents a double increment — a Guide construction is one construction; the super rung is where the increment lives, not an extra fee on top of it.',
+        explain: 'Option 3 is the honest walk. The super rung runs the Member body before the Guide body. The compiler inserts the free super(name, fee) call even when none is written. So member Asha born comes before guide Asha certified. And five constructions pay five increments in the one room, landing count at 5. Option 0 reverses the ladder. The child body cannot run before the parent body it extends. Option 1 invents a silent child body — the Guide body runs after the super rung — and drops the two Guide increments. Two errors in one option. Option 2 gets the printing right but invents a dodged increment. The Guide door’s super call walks straight into the one room where the increment lives. Option 4 invents a double increment. A Guide construction is one construction. The super rung is where the increment lives, not an extra fee on top of it.',
       },
       {
-        q: 'A Member variable holds a Guide — Member m = new Guide("Asha", 34, "Pune", 2400, 412) — and the Guide overrides annualFee() to return the 80 percent guide discount, while Member’s version returns the filed fee. What does System.out.println(m.annualFee()) print?',
+        q: 'A Member variable holds a Guide — Member m = new Guide("Asha", 34, "Pune", 2400, 412). The Guide overrides annualFee() to return the 80 percent guide discount. Member’s version returns the filed fee. What does System.out.println(m.annualFee()) print?',
         options: [
           '1,920 — the compiler checks the call against Member, but dispatch prices it on the Guide object on the heap: the override answers.',
           '2,400 — the variable’s declared type is Member, so the parent method answers.',
@@ -1851,7 +1851,7 @@ export const blocks92c: Block[] = [
           '4,800 — the call runs both bodies, parent then child, and the answers add.',
         ],
         answer: 0,
-        explain: 'Option 0 states the two-sided law: the declared type decides what COMPILES — annualFee() must exist on Member — while the heap object decides what RUNS, so the Guide override answers 1,920, the pinned discount $2,400 \\times 0.8 = 1,920$. Option 1 prices the call by the variable — the classic error this card exists to catch; the override replaced the parent plate in the dispatch table the moment it compiled. Option 2 invents a cast requirement: through a parent variable an override answers directly — a cast is needed only for child-only methods, which annualFee() is not. Option 3 invents a compile failure: a Guide IS-A Member, so the assignment is legal by the substitution the whole inheritance ladder built. Option 4 invents double dispatch — Java runs exactly one version, chosen by the dynamic type; the parent body is replaced, not stacked.',
+        explain: 'Option 0 states the two-sided law. The declared type decides what COMPILES — annualFee() must exist on Member. The heap object decides what RUNS. So the Guide override answers 1,920, the pinned discount $2,400 \\times 0.8 = 1,920$. Option 1 prices the call by the variable. That is the classic error this card exists to catch. The override replaced the parent plate in the dispatch table the moment it compiled. Option 2 invents a cast requirement. Through a parent variable an override answers directly. A cast is needed only for child-only methods, which annualFee() is not. Option 3 invents a compile failure. A Guide IS-A Member, so the assignment is legal by the substitution the whole inheritance ladder built. Option 4 invents double dispatch. Java runs exactly one version, chosen by the dynamic type. The parent body is replaced, not stacked.',
       },
       {
         q: 'The card declares an ArrayList of Trail and an ArrayList of Member, then prints trails.getClass() == members.getClass(). What does the console show?',
@@ -1863,10 +1863,10 @@ export const blocks92c: Block[] = [
           'false — one side is ArrayList and the other is a compiler-generated List-of-Trail class.',
         ],
         answer: 0,
-        explain: 'Option 0 is the erasure verdict: both getClass() calls answer the one raw class java.util.ArrayList, so the Class objects are identical and == prints true — the element types were compile-time labels, struck through before run time. Option 1 describes reification, the design Java does not use: the runtime carries no memory of the type argument. Option 2 invents a compile error — the comparison is between two Class objects, which is perfectly legal. Option 3 invents state-dependent types — emptiness changes nothing; the class of a list is settled at construction, not by its contents. Option 4 invents a compiler-generated class per type argument — that is exactly what erasure prevents; there is one ArrayList class, not a family of them.',
+        explain: 'Option 0 is the erasure verdict. Both getClass() calls answer the one raw class java.util.ArrayList. So the Class objects are identical, and == prints true. The element types were compile-time labels, struck through before run time. Option 1 describes reification — the design Java does not use. The runtime carries no memory of the type argument. Option 2 invents a compile error. The comparison is between two Class objects, which is perfectly legal. Option 3 invents state-dependent types. Emptiness changes nothing. The class of a list is settled at construction, not by its contents. Option 4 invents a compiler-generated class per type argument. That is exactly what erasure prevents. There is one ArrayList class, not a family of them.',
       },
       {
-        q: 'The tiny walk: the shared counter holds 41. Desk A reads 41, adds one and writes 42. Desk B — holding the same stale 41 it read before A’s write landed — adds one and writes 42 too. What does the counter hold, and what never arrives?',
+        q: 'The tiny walk. The shared counter holds 41. Desk A reads 41, adds one, and writes 42. Desk B — holding the same stale 41 it read before A’s write landed — adds one and writes 42 too. What does the counter hold? And what never arrives?',
         options: [
           '43 — the second write builds on the first, so both increments land.',
           '42 — both desks wrote 42 from the same stale 41: one sign-up is lost, and the honest 43 never arrives.',
@@ -1875,7 +1875,7 @@ export const blocks92c: Block[] = [
           'Either 42 or 43 — the outcome is random, so no honest prediction exists.',
         ],
         answer: 1,
-        explain: 'Option 1 is the pinned tiny walk: the read-modify-write is three steps, not one; desk B read the 41 that desk A was about to replace, so B’s write lands 42 over A’s 42 — two sign-ups, one lost, the honest 43 never arrives. Option 0 assumes the writes compose — they do not; the second write clobbers the first, it does not build on it. Option 2 double-counts — only one increment per desk ever happens, and both desks wrote 42. Option 3 invents language-level collision detection — the race is silent by design, which is precisely the trap. Option 4 is half honest and wholly wrong for this card: other interleavings can indeed reach 43, which is why the race is dangerous, but the walk as printed — both desks holding 41, both writing 42 — deterministically holds 42, and that is the verdict the register asks for.',
+        explain: 'Option 1 is the pinned tiny walk. The read-modify-write is three steps, not one. Desk B read the 41 that desk A was about to replace. So B’s write lands 42 over A’s 42. Two sign-ups, one lost, the honest 43 never arrives. Option 0 assumes the writes compose. They do not. The second write clobbers the first; it does not build on it. Option 2 double-counts. Only one increment per desk ever happens, and both desks wrote 42. Option 3 invents language-level collision detection. The race is silent by design — that is precisely the trap. Option 4 is half honest and wholly wrong for this card. Other interleavings can indeed reach 43, which is why the race is dangerous. But the walk as printed — both desks holding 41, both writing 42 — deterministically holds 42. And that is the verdict the register asks for.',
       },
       {
         q: 'The card boxes four ints — Integer a = 100, Integer b = 100, Integer c = 200, Integer d = 200 — then prints a == b and c == d. What do the two lines show?',
@@ -1887,7 +1887,7 @@ export const blocks92c: Block[] = [
           'The program does not compile — == cannot be applied to Integer references.',
         ],
         answer: 2,
-        explain: 'Option 2 is the pinned cache verdict: the Integer cache hands back one shared object for every value from −128 to 127, so the two boxed 100s are the same object and == prints true; 200 stands outside the cache, so the two boxing conversions stamp two distinct objects and == prints false. Option 0 describes unboxing semantics — if one side of the comparison were the primitive int, the boxed side would unbox and the numbers would compare; between two Integer references, == is identity, not arithmetic. Option 1 overstates — within the cache the two references genuinely are one object, so true is not merely possible there but guaranteed. Option 3 inverts the cache bounds — the small values are shared, the large values fresh. Option 4 invents a compile error — == is legal on references; it compares identities, which is exactly why the register sets the card on it.',
+        explain: 'Option 2 is the pinned cache verdict. The Integer cache hands back one shared object for every value from −128 to 127. So the two boxed 100s are the same object, and == prints true. 200 stands outside the cache. So the two boxing conversions stamp two distinct objects, and == prints false. Option 0 describes unboxing semantics. If one side of the comparison were the primitive int, the boxed side would unbox and the numbers would compare. Between two Integer references, == is identity, not arithmetic. Option 1 overstates. Within the cache the two references genuinely are one object. So true is not merely possible there — it is guaranteed. Option 3 inverts the cache bounds. The small values are shared; the large values fresh. Option 4 invents a compile error. == is legal on references. It compares identities — which is exactly why the register sets the card on it.',
       },
     ],
   },
@@ -1899,24 +1899,24 @@ export const blocks92c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'The close-order card, cold: a try-with-resources header opens roster.txt (A) then audit.txt (B); the body throws IOException("ledger torn"); on the way out B’s close throws IOException("log jam") and A’s close is clean. (a) In which order do the closes run? (b) Which exception does the caller catch, and which role does the other play? (c) How is the second one carried out?',
+            q: 'The close-order card, cold. A try-with-resources header opens roster.txt (A), then audit.txt (B). The body throws IOException("ledger torn"). On the way out, B’s close throws IOException("log jam"), and A’s close is clean. (a) In which order do the closes run? (b) Which exception does the caller catch, and which role does the other play? (c) How is the second one carried out?',
             solution: [
-              'Take the header as the law: resources are closed in the REVERSE of their creation order, so A then B at creation means B then A at the close — audit.txt’s writer closes first, the roster reader closes second.',
-              'So, the body’s throw is the primary: ledger torn is the exception that propagates to the caller’s arm — the body’s story is always the leading one.',
-              'Now, B’s close throws on the way out: because a primary is already in flight, log jam is not lost and not primary — it is attached as a suppressed exception, riding alongside.',
-              'Check the close that follows: A’s close runs second and is clean, so no third story is added — one primary, one rider, both preserved.',
+              'Take the header as the law. Resources are closed in the REVERSE of their creation order. So A then B at creation means B then A at the close. audit.txt’s writer closes first. The roster reader closes second.',
+              'So, the body’s throw is the primary. ledger torn is the exception that propagates to the caller’s arm. The body’s story is always the leading one.',
+              'Now, B’s close throws on the way out. Because a primary is already in flight, log jam is not lost and not primary. It is attached as a suppressed exception, riding alongside.',
+              'Check the close that follows. A’s close runs second and is clean. So no third story is added — one primary, one rider, both preserved.',
               'Hence the caller catches ledger torn, and log jam is carried out by ex.getSuppressed()[0] — the reverse close order and the suppressed rider, both on one card.',
             ],
             answer: 'Closed B then A — the reverse of creation; the caller catches the primary ledger torn; log jam rides alongside as suppressed, carried out by getSuppressed()[0].',
           },
           {
-            q: 'The laziness card, cold: the desk writes roster.stream().filter(m -> m.getTier() == \'G\') and stops — no terminal anywhere. (a) What runs when that statement executes? (b) How many passes over the roster happen? (c) What changes when .count() is appended? (d) What does the count answer, and what would the two survivors’ fees total?',
+            q: 'The laziness card, cold. The desk writes roster.stream().filter(m -> m.getTier() == \'G\') and stops. No terminal anywhere. (a) What runs when that statement executes? (b) How many passes over the roster happen? (c) What changes when .count() is appended? (d) What does the count answer, and what would the two survivors’ fees total?',
             solution: [
-              'Take the fragment exactly as written: a source, one intermediate operation, and no terminal — the pipeline is a recipe, assembled and never cooked.',
+              'Take the fragment exactly as written. A source. One intermediate operation. And no terminal. The pipeline is a recipe — assembled, never cooked.',
               'So, nothing runs: intermediates are lazy, and a filter without a terminal does nothing — the pinned laziness verdict.',
-              'Now, append .count(): the terminal is the tap — it pulls the source once, and only then does the filter’s test run, member by member, in one pass.',
+              'Now, append .count(). The terminal is the tap. It pulls the source once, and only then does the filter’s test run — member by member, in one pass.',
               'Check the roster the filter walks: five members, two of tier G — Asha and Esha — so count answers 2.',
-              'Hence the verdicts: 0 passes with no terminal, one pass with it; the count is 2, and the two guides’ filed fees total 2,400 + 2,400 = 4,800 — the guides filter of the census.',
+              'Hence the verdicts: 0 passes with no terminal, one pass with it. The count is 2. And the two guides’ filed fees total 2,400 + 2,400 = 4,800 — the guides filter of the census.',
             ],
             answer: 'Nothing runs and zero passes happen with no terminal; with .count() appended, one pass runs, count answers 2 (Asha and Esha), and the two guides’ fees total 4,800.',
           },
@@ -1926,29 +1926,29 @@ export const blocks92c: Block[] = [
         level: 'L2',
         questions: [
           {
-            q: 'The find-the-bug card: the desk wants Chetan — the one maintenance-tier member — off the roster copy, and writes for (Member m : roster) { if (m.getTier() == \'M\') roster.remove(m); }. (a) Name the trap. (b) Why does the very next iteration throw ConcurrentModificationException? (c) Write the one-line fix. (d) How many members remain, and why does the fixed line not throw?',
+            q: 'The find-the-bug card. The desk wants Chetan — the one maintenance-tier member — off the roster copy. It writes for (Member m : roster) { if (m.getTier() == \'M\') roster.remove(m); }. (a) Name the trap. (b) Why does the very next iteration throw ConcurrentModificationException? (c) Write the one-line fix. (d) How many members remain, and why does the fixed line not throw?',
             solution: [
               'Take the fragment as the register hands it over: an enhanced for over roster, with a structural remove from the same roster inside the loop body.',
               'So, name the trap: the for-each remove — a standing row of the census’s trap bench, unit ch.6.',
-              'Now, why it throws: the enhanced for walks a hidden iterator, and that iterator expects the list it was handed; the structural change invalidates it, and the very next hasNext or next ask detects the change and throws ConcurrentModificationException.',
-              'Check the fix, one line: roster.removeIf(m -> m.getTier() == \'M\'); — the library’s own door removes every match in a single managed pass.',
-              'Hence the outcome: Chetan removed, 4 of the 5 members remain, and no exception — removeIf makes its structural changes on its own terms, never under an iterator’s feet.',
+              'Now, why it throws. The enhanced for walks a hidden iterator. That iterator expects the list it was handed. The structural change invalidates it. And the very next hasNext or next ask detects the change and throws ConcurrentModificationException.',
+              'Check the fix, one line: roster.removeIf(m -> m.getTier() == \'M\'); — the library’s own door. It removes every match in a single managed pass.',
+              'Hence the outcome: Chetan removed, 4 of the 5 members remain, and no exception. removeIf makes its structural changes on its own terms, never under an iterator’s feet.',
             ],
             answer: 'The trap is the for-each remove; the hidden iterator detects the mid-loop structural change and throws on the next ask; the fix is roster.removeIf(m -> m.getTier() == \'M\'); and 4 of 5 members remain.',
           },
           {
-            q: 'The constructor-order card, restored to the full doors: Member declares private static int count = 0, its 6-arg room increments it, and its six fields are assigned there; Guide extends Member, confers the G tier itself through a 5-fact door, and its body adds leadCount 3. The desk constructs the roster in roster order — Asha and Esha through the Guide door, Bala, Chetan and Divya through the Member door — and each construction prints its rung lines as in Illustration 1. (a) Trace new Guide("Asha", 34, "Pune", 2400, 412) rung by rung and predict all seven fields of the newborn. (b) Give the console order. (c) What does count read at the end?',
+            q: 'The constructor-order card, restored to the full doors. Member declares private static int count = 0. Its 6-arg room increments it, and its six fields are assigned there. Guide extends Member. It confers the G tier itself through a 5-fact door, and its body adds leadCount 3. The desk constructs the roster in roster order — Asha and Esha through the Guide door, Bala, Chetan and Divya through the Member door. Each construction prints its rung lines as in Illustration 1. (a) Trace new Guide("Asha", 34, "Pune", 2400, 412) rung by rung, and predict all seven fields of the newborn. (b) Give the console order. (c) What does count read at the end?',
             solution: [
-              'Take the ladder in order: the static rung ran once at class load — count set to 0 — and Asha’s construction then climbs rung by rung, the super rung first.',
-              'So, the super call is super("Asha", 34, "Pune", \'G\', 2400, 412): the Guide class confers the guide tier itself, and the Member room assigns all six parent fields — name Asha, age 34, city Pune, tier G, fee 2,400, km 412 — then increments count 0 → 1 and prints member Asha born.',
-              'Now, the child rung runs last: the Guide body adds leadCount 3 and prints guide Asha certified — seven fields on the newborn, the parent half complete before the child half began.',
-              'Check the remaining constructions: Bala, Chetan and Divya walk the plain 6-arg door — count 2, 3, 4 — and Esha’s Guide door lifts the counter to 5, printing her member line then her guide line.',
-              'Hence the console: member Asha born, guide Asha certified, member Bala born, member Chetan born, member Divya born, member Esha born, guide Esha certified — and count reads 5, one increment per construction in the one room.',
+              'Take the ladder in order. The static rung ran once at class load — count set to 0. Asha’s construction then climbs rung by rung, the super rung first.',
+              'So, the super call is super("Asha", 34, "Pune", \'G\', 2400, 412). The Guide class confers the guide tier itself. The Member room assigns all six parent fields — name Asha, age 34, city Pune, tier G, fee 2,400, km 412. Then it increments count 0 → 1 and prints member Asha born.',
+              'Now, the child rung runs last. The Guide body adds leadCount 3 and prints guide Asha certified. Seven fields on the newborn. The parent half was complete before the child half began.',
+              'Check the remaining constructions. Bala, Chetan and Divya walk the plain 6-arg door — count 2, 3, 4. Esha’s Guide door lifts the counter to 5, printing her member line, then her guide line.',
+              'Hence the console in order: member Asha born, guide Asha certified, member Bala born, member Chetan born, member Divya born, member Esha born, guide Esha certified. And count reads 5 — one increment per construction, in the one room.',
             ],
             answer: 'Asha’s newborn carries name Asha, age 34, city Pune, tier G, fee 2,400, km 412, leadCount 3 — the six parent fields assigned in the Member room before the Guide body ran. The console prints the two Guide constructions parent-line-first; count ends at 5.',
             figures: [
               {
-                caption: 'The constructor-order trace: the ladder for one Guide construction — the static rung once at class load, the super rung (the Member body) running first with the increment, the child rung (the Guide body) running last — beside the shared counter’s walk 0 → 5 across the five roster constructions.',
+                caption: 'The constructor-order trace. The ladder for one Guide construction: the static rung once at class load; the super rung (the Member body) first, with the increment; the child rung (the Guide body) last. Beside it, the shared counter’s walk 0 → 5 across the five roster constructions.',
                 svg: jav92TraceSvg(),
               },
             ],
@@ -1959,18 +1959,18 @@ export const blocks92c: Block[] = [
         level: 'L3',
         questions: [
           {
-            q: 'The lost-update card, cold: the shared registration counter holds 41; desk A in Pune reads 41; desk B in Nashik reads 41 before A’s write lands; A adds one and writes 42; B adds one and writes 42. (a) Name the three-step census that failed. (b) What does the counter hold, and what happened to the honest 43? (c) Name the two doors that restore honesty, and state the broken counter at scale — the two-desk 1,000-each walk and its honest total.',
+            q: 'The lost-update card, cold. The shared registration counter holds 41. Desk A in Pune reads 41. Desk B in Nashik reads 41 before A’s write lands. A adds one and writes 42. B adds one and writes 42. (a) Name the three-step census that failed. (b) What does the counter hold, and what happened to the honest 43? (c) Name the two doors that restore honesty, and state the broken counter at scale — the two-desk 1,000-each walk and its honest total.',
             solution: [
-              'Take the walk as printed: read — modify — write, three separate steps; the language never promised that the three-step sequence was atomic, and the two desks interleaved inside it.',
-              'So, both desks held the same stale 41: A’s write of 42 landed first, then B’s write of 42 landed on top of it — the second write clobbers, it does not compose.',
+              'Take the walk as printed. Read — modify — write: three separate steps. The language never promised that the three-step sequence was atomic. And the two desks interleaved inside it.',
+              'So, both desks held the same stale 41. A’s write of 42 landed first. Then B’s write of 42 landed on top of it. The second write clobbers; it does not compose.',
               'Now, the verdict: the counter holds 42; two sign-ups happened; one is lost; the honest 43 never arrives — the pinned tiny walk of the census.',
-              'Check the two doors that restore honesty: the lock door — synchronized makes the read-modify-write one indivisible step per desk, so each desk’s 1,000 lands whole and the total is the honest 2,000; the CAS door — the compare-and-swap write retries when the expected value has moved underneath it, so desk B cannot write 42 over 42 unnoticed.',
-              'Hence the card’s lesson: the race is silent — no exception, no log, just a wrong number — which is exactly why the concurrency census bills it as the standing trap, and why the two doors are drilled until they are reflex.',
+              'Check the two doors that restore honesty. The lock door: synchronized makes the read-modify-write one indivisible step per desk. So each desk’s 1,000 lands whole, and the total is the honest 2,000. The CAS door: the compare-and-swap write retries when the expected value has moved underneath it. So desk B cannot write 42 over 42 unnoticed.',
+              'Hence the card’s lesson. The race is silent — no exception, no log, just a wrong number. That is exactly why the concurrency census bills it as the standing trap. And it is why the two doors are drilled until they are reflex.',
             ],
             answer: 'The failed sequence is the non-atomic read-modify-write; the counter holds 42 with the honest 43 never arriving; the lock door and the CAS door both restore honesty, and at scale the two desks’ 1,000-each totals land as the honest 2,000.',
             figures: [
               {
-                caption: 'The lost-update trace: the shared counter at 41, both desks reading the same 41, both writing 42 — the three-step read → modify → write census on the left strip, the honest 43 struck through on the right, never arriving.',
+                caption: 'The lost-update trace. The shared counter sits at 41. Both desks read the same 41, and both write 42. The left strip carries the three-step read → modify → write census. On the right, the honest 43 is struck through — never arriving.',
                 svg: jav92LostSvg(),
               },
             ],
@@ -1978,11 +1978,11 @@ export const blocks92c: Block[] = [
           {
             q: 'The census arithmetic, cold. (a) State the census table’s row count and its three bands. (b) The ratings pipeline: give the source, the sum and the average. (c) The whole-roster terminals: give the count, the sum and the mean. (d) Name the register that bills chs 4-8, and the span that is billed on two registers at once.',
             solution: [
-              'Take the board band by band: 8 question shapes + 8 find-the-bug traps + 6 recognition families — the census table carries 22 rows, every row with its unit and its pinned witness.',
+              'Take the board band by band: 8 question shapes + 8 find-the-bug traps + 6 recognition families. The census table carries 22 rows, every row with its unit and its pinned witness.',
               'So, the ratings pipeline: the five ratings {4, 5, 4, 5, 3} ride mapToInt, the sum terminal answers 21, and the average is $21 / 5 = 4.2$.',
               'Now, the whole-roster terminals on the five filed fees: count answers 5, sum answers 10,400, and the mean is $10,400 / 5 = 2,080$.',
-              'Check the registers: the Java SE Programmer II — the OCP — bills chs 4-8; the OCA bills chs 1-6 and the AP CS A units ride chs 1-4, so the span billed on two registers at once is chs 4-6.',
-              'Hence the arithmetic and the map in one recitation: 8 + 8 + 6 = 22 rows; 21 and 4.2 on the ratings pipeline; 5, 10,400 and 2,080 on the whole roster; the OCP over chs 4-8; chs 4-6 double-billed.',
+              'Check the registers. The Java SE Programmer II — the OCP — bills chs 4-8. The OCA bills chs 1-6, and the AP CS A units ride chs 1-4. So the span billed on two registers at once is chs 4-6.',
+              'Hence the arithmetic and the map in one recitation. 8 + 8 + 6 = 22 rows; 21 and 4.2 on the ratings pipeline; 5, 10,400 and 2,080 on the whole roster; the OCP over chs 4-8; chs 4-6 double-billed.',
             ],
             answer: '8 + 8 + 6 = 22 rows. The ratings: {4, 5, 4, 5, 3}, sum 21, average 4.2. The whole roster: count 5, sum 10,400, mean 2,080. The OCP bills chs 4-8; the OCA chs 1-6; the AP units chs 1-4 — so chs 4-6 are billed on two registers at once.',
           },
@@ -2053,36 +2053,36 @@ export const blocks9Ra: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Unit 9 is the shortest unit in the book and the last: two content seats plus this completion review make three lessons — the unit census 2 + 1. Lesson 9.1 drew the whole platform on one page, and lesson 9.2 took the craft census at exam level; this review closes the unit, the chapter and the book itself. THE BOOK CLOSES HERE: nine of nine chapters delivered, thirty-eight lessons written, the four-pole home complete. The Sahyadri Trek Club of Pune — founded 2016, walking its club year 2026 — carried every one of those lessons: Asha, Bala, Chetan, Divya and Esha on the three trails Kalsubai, Harishchandragad and Rajgad. The completion review is the book’s own last ritual: recite the census, cash the provenance, walk the doorsteps, and close the covers honestly.',
+    text: 'Unit 9 is the shortest unit in the book. It is the last one too. Two content lessons plus this **completion review** — the review seat that closes a unit — make three lessons. That count is the **unit census**: the counted recital of a unit’s lessons. Here it is 2 + 1. Lesson 9.1 drew the whole platform on one page. Lesson 9.2 took the craft census at exam level. And this review closes the unit, the chapter and the book itself. Say it out loud: THE BOOK CLOSES HERE. Nine of nine chapters delivered. Thirty-eight lessons written. The four-pole home complete. Who carried every one of those lessons? The Sahyadri Trek Club of Pune — founded 2016, walking its club year 2026. Asha, Bala, Chetan, Divya and Esha walked them, on the three trails Kalsubai, Harishchandragad and Rajgad. The completion review is the book’s own last ritual. It recites the census. It cashes the **provenance** — the record of what a work stood on. It walks the doorsteps. And it closes the covers honestly.',
   },
   {
     kind: 'para',
-    text: 'The review runs in five moves, and the order is the pedagogy. First the census: the unit’s three lessons and the book’s nine chapters recited with every lesson counted, so that anything unfamiliar is flagged for one more pass. Second the provenance: the four poles cashed — what each ground book contributed to the shape of these chapters — and the synthesis strip priced, the whole book’s most-quoted witnesses summed on one bar. Third the unit review proper: 9.1’s platform recited, 9.2’s twenty-two-row craft census recited, and the exam craft drilled through one worked chain of each shape — a predict-the-output, a find-the-bug and a recognition. Fourth the doorsteps: the roads the book opens from its last page. Fifth the close: the shelf resumes, and the reader walks on. Take the five moves in order, and grade yourself honestly at every door.',
+    text: 'The review runs in five moves. The order is the pedagogy itself. First, the census. The unit’s three lessons and the book’s nine chapters are recited, with every lesson counted. Anything unfamiliar is flagged for one more pass. Second, the provenance. The four poles are cashed — what each ground book gave to the shape of these chapters. Then **the synthesis strip** — the whole book’s most-quoted witnesses summed on one bar — is priced. Third, the unit review proper. Lesson 9.1’s platform is recited. Lesson 9.2’s twenty-two-row craft census is recited. Then the exam craft is drilled, through one worked chain of each shape. A predict-the-output. A find-the-bug. A recognition. Fourth, **the doorsteps** — the roads a finished book opens from its last page. Fifth, the close. The shelf resumes, and the reader walks on. Can you guess why the census comes first? Because you cannot recite what you do not yet hold. Take the five moves in order. Grade yourself honestly at every door.',
   },
   {
     kind: 'para',
-    text: 'The book census first, counted chapter by chapter. The platform chapter owns 4 lessons; the vocabulary chapter 6; the objects chapter 4; the type machinery 4; the robustness machinery 4; the library spine 4; the concurrency craft 5; the effective craft 4; the synthesis 3. The census sums 4 + 6 + 4 + 4 + 4 + 4 + 5 + 4 + 3 = 38 lessons, of which 35 shipped before this chapter’s three — the book closes at 9 of 9, and it closes complete. No chapter was left part-written and no lesson skipped: the arc that opened with the JVM contract ends with this review, and every rung between is standing.',
+    text: 'The **book census** — the counted recital of the whole book — comes first. Count it chapter by chapter. The platform chapter owns 4 lessons. The vocabulary chapter owns 6. The objects chapter owns 4. The type machinery owns 4. The robustness machinery owns 4. The library spine owns 4. The concurrency craft owns 5. The effective craft owns 4. The synthesis owns 3. Now sum the rungs: 4 + 6 + 4 + 4 + 4 + 4 + 5 + 4 + 3 = 38 lessons. Of those, 35 shipped before this chapter’s three. So the book closes at 9 of 9. And it closes complete. No chapter was left part-written. No lesson was skipped. The arc that opened with the JVM contract ends with this review. Every rung between is standing.',
   },
   {
     kind: 'para',
-    text: 'And the world census, because the book’s numbers were never decoration. Five members: Asha and Esha the guides at 2,400 rupees a year, Bala and Divya the trekkers at 1,800, Chetan the maintenance lead at 2,000 — the fees sum 10,400, the honest mean 2,080. Three trails: Kalsubai at 1,646 metres, Harishchandragad at 1,422, Rajgad at 1,318 — the roster stands at 4,386 metres altogether. Every chapter priced its laws on this world, from the first fee ledger to the last itinerary, and the close will price the book’s last word on it too: the world that carried the book is the world the reader now owns.',
+    text: 'Now the world census. Why does it get a census too? Because the book’s numbers were never decoration. Five members carry the club. Asha and Esha are the guides, at 2,400 rupees a year each. Bala and Divya are the trekkers, at 1,800 each. Chetan is the maintenance lead, at 2,000. Add the fees: 2,400 + 1,800 + 2,000 + 1,800 + 2,400 = 10,400. The honest mean is 2,080. Three trails carry the roster. Kalsubai stands at 1,646 metres. Harishchandragad stands at 1,422. Rajgad stands at 1,318. Sum the heights: the roster stands at 4,386 metres altogether. Every chapter priced its laws on this world. The first fee ledger used it. The last itinerary used it too. And the close will price the book’s last word on it as well. The world that carried the book is the world the reader now owns.',
   },
   {
     kind: 'example',
     title: 'Illustration 1. Recite the book census chapter by chapter',
     steps: [
-      'Take the census as the book’s final count, and recite it the way an exam room demands — chapter number, chapter name, lesson count, one standing witness — before checking any line against the map.',
-      'So, the opening rungs: the platform chapter (ch.1, 4 lessons) — the JVM contract, the compiler writing bytecode and the virtual machine reading it, with the file census standing beside it; the vocabulary chapter (ch.2, 6 lessons) — the fundamental structures, with the fees 2,400 + 1,800 + 2,000 + 1,800 + 2,400 = 10,400 and the honest mean 2,080 pinned on the roster.',
-      'Now, the object rungs: the objects chapter (ch.3, 4 lessons) — the constructor census stamping the five roster objects; the type machinery (ch.4, 4 lessons) — the dispatch verdict 1,920 and the abstract Trip census, DayTrip 500 × 12 = 6,000 and Expedition 450 × 10 + 2,500 = 7,000.',
-      'Check the middle rungs: the robustness machinery (ch.5, 4 lessons) — the refunds 500 and 250 with the day-of-departure refusal, the ratings 21 with the mean 4.2; the library spine (ch.6, 4 lessons) — the sorted walk from Rajgad 1,318 through Harishchandragad 1,422 to Kalsubai 1,646, the guides filtered at 4,800.',
-      'Now, the craft rungs: the concurrency craft (ch.7, 5 lessons) — the honest counter 2,000, the tiny walk from 41 landing 42 / 42 against the honest 43, the Futures merging 6,000 + 7,000 = 13,000; the effective craft (ch.8, 4 lessons) — the builder’s 8,400 itinerary with its 9,400 sibling, the Integer cache from −128 to 127.',
-      'Hence the synthesis (ch.9, 3 lessons) — the platform on one page, the craft census of 22 rows, and this completion review — and the census closes: 4 + 6 + 4 + 4 + 4 + 4 + 5 + 4 + 3 = 38 lessons, the book complete at 9 of 9.',
+      'Take the census as the book’s final count. Recite it the way an exam room demands: chapter number, chapter name, lesson count, one standing witness. Only then check any line against the map.',
+      'So, the opening rungs. The platform chapter (ch.1, 4 lessons) — the JVM contract, the compiler writing bytecode and the virtual machine reading it, with the file census standing beside it. Then the vocabulary chapter (ch.2, 6 lessons) — the fundamental structures, with the fees 2,400 + 1,800 + 2,000 + 1,800 + 2,400 = 10,400 and the honest mean 2,080 pinned on the roster.',
+      'Now, the object rungs. The objects chapter (ch.3, 4 lessons) — the constructor census stamping the five roster objects. Then the type machinery (ch.4, 4 lessons) — the dispatch verdict 1,920, and the abstract Trip census: DayTrip 500 × 12 = 6,000 and Expedition 450 × 10 + 2,500 = 7,000.',
+      'Check the middle rungs. The robustness machinery (ch.5, 4 lessons) — the refunds 500 and 250, with the day-of-departure refusal, and the ratings 21 with the mean 4.2. Then the library spine (ch.6, 4 lessons) — the sorted walk from Rajgad 1,318 through Harishchandragad 1,422 to Kalsubai 1,646, with the guides filtered at 4,800.',
+      'Now, the craft rungs. The concurrency craft (ch.7, 5 lessons) — the honest counter 2,000; the tiny walk from 41 landing 42 / 42 against the honest 43; the Futures merging 6,000 + 7,000 = 13,000. Then the effective craft (ch.8, 4 lessons) — the builder’s 8,400 itinerary with its 9,400 sibling, and the Integer cache from −128 to 127.',
+      'Hence the synthesis (ch.9, 3 lessons) — the platform on one page, the craft census of 22 rows, and this completion review. And the census closes: 4 + 6 + 4 + 4 + 4 + 4 + 5 + 4 + 3 = 38 lessons. The book stands complete at 9 of 9.',
     ],
     answer: 'Nine chapters — 4, 6, 4, 4, 4, 4, 5, 4 and 3 lessons — total 38; every chapter carrying its standing witness, from the JVM contract of ch.1 to the synthesis strip of ch.9.',
   },
   {
     kind: 'figure',
-    caption: 'The book map: the nine chapters as one closing map — each bar’s length carries its lesson census (4 / 6 / 4 / 4 / 4 / 4 / 5 / 4 / 3 = 38), and each bar names its standing witness, from the JVM contract to the synthesis strip; beneath, the four cornerstones — Core Java 12e the reference arc, Thinking in Java 4e the WHY pole, Effective Java 3e the idioms, Java Concurrency in Practice the craft; the closing strip prices the census: the book closes at 9 of 9 with 38 lessons, the four-pole home complete.',
+    caption: 'The book map: the nine chapters drawn as one closing map. Each bar’s length carries its lesson census — 4 / 6 / 4 / 4 / 4 / 4 / 5 / 4 / 3 = 38. Each bar names its standing witness, from the JVM contract to the synthesis strip. Beneath stand the four cornerstones: Core Java 12e the reference arc, Thinking in Java 4e the WHY pole, Effective Java 3e the idioms, and Java Concurrency in Practice the craft. The closing strip prices the census: the book closes at 9 of 9 with 38 lessons, the four-pole home complete.',
     svg: jav9RBookSvg(),
   },
   {
@@ -2105,7 +2105,7 @@ export const blocks9Ra: Block[] = [
     kind: 'callout',
     tone: 'historical',
     title: 'Thirty-eight lessons, one arc',
-    text: 'The book’s shape was not an accident of drafting; it was a census kept from the first chapter. The platform chapter opened at four lessons because the JVM contract, the tools and the first program needed exactly that much room; the vocabulary chapter grew to six because the fundamental structures — the book’s widest vocabulary — earned the widest chapter; the concurrency craft took five because the memory contract deserves its own weather. When a chapter closed, its count was banked; when this chapter opened, the ledger read 35 shipped and 3 to write. The completion review is the ledger’s last page: every count honoured, none rounded.',
+    text: 'The book’s shape was not an accident of drafting. It was a census kept from the first chapter. The platform chapter opened at four lessons, because the JVM contract, the tools and the first program needed exactly that much room. The vocabulary chapter grew to six, because the fundamental structures — the book’s widest vocabulary — earned the widest chapter. The concurrency craft took five, because the memory contract deserves its own weather. When a chapter closed, its count was banked. When this chapter opened, the ledger read 35 shipped and 3 to write. The completion review is the ledger’s last page. Every count is honoured. None is rounded. In five-year-old words: the book kept a height chart, like the one a teacher marks on the classroom wall. Every chapter stood against it once. Nobody stretched a height. Nobody rounded a number up. The chart says 38, and the chart is honest.',
   },
   {
     kind: 'terms',
@@ -2142,21 +2142,21 @@ export const blocks9Ra: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Every lesson in this book stood on four ground books, and the close is the place to say so plainly. Core Java 12e is the reference arc: the platform told with a reference’s patience — the chapters on the JVM contract, the fundamental structures and the library spine kept checking their claims against its pages. Thinking in Java 4e is the WHY pole: the reasons beneath the rules, the explanations that turn a syntax fact into a design instinct — the object chapters leaned on it hardest. Effective Java 3e is the idioms pole: the creation doors, the immutability playbook, the pitfalls census — chapter 8 is its cashing in full. Java Concurrency in Practice is the craft pole: the memory contract, the happens-before rules, the executor discipline — chapter 7 walked its ground throughout. Four poles, one home: the book’s provenance, recited.',
+    text: 'Every lesson in this book stood on four ground books — **the four poles**. The close is the place to say so plainly. Core Java 12e is the reference arc. It tells the platform with a reference’s patience. The chapters on the JVM contract, the fundamental structures and the library spine kept checking their claims against its pages. Thinking in Java 4e is the WHY pole. It gives the reasons beneath the rules — the explanations that turn a syntax fact into a design instinct. The object chapters leaned on it hardest. Effective Java 3e is the idioms pole. It owns the creation doors, the immutability playbook and the pitfalls census. Chapter 8 is its cashing in full. Java Concurrency in Practice is the craft pole. It owns the memory contract, the happens-before rules and the executor discipline. Chapter 7 walked its ground throughout. Four poles. One home. That is the book’s provenance, recited.',
   },
   {
     kind: 'para',
-    text: 'The provenance carries a law, and the law deserves its own sentence at the close: the study-never-reproduce discipline. The ground books were read, absorbed and verified — and never copied. Every roster, every program, every figure, every output in these thirty-eight lessons is the club’s own: the numbers are pinned, the walks are ours, the sentences are ours. The ground supplied the laws; the world supplied the numbers; the book supplied the join. That is why the synthesis strip can be summed at all — every witness on it was priced in our own walks first, then checked against the poles.',
+    text: 'The provenance carries a law, and the law deserves its own sentence at the close: the study-never-reproduce discipline. What does it mean? The ground books were read, absorbed and verified — and never copied. Every roster in these thirty-eight lessons is the club’s own. Every program is the club’s own. Every figure, every output, every sentence is the club’s own. The numbers are pinned. The walks are ours. The sentences are ours. So who supplied what? The ground supplied the laws. The world supplied the numbers. The book supplied the join. That is why the synthesis strip can be summed at all. Every witness on it was priced in our own walks first. Then it was checked against the poles.',
   },
   {
     kind: 'para',
-    text: 'Which brings the review to the synthesis number. The whole book’s most-quoted witnesses — the numbers the chapters reached for again and again — can be recited on one strip: 4,386 the roster; 10,400 and 2,080 the fees; 1,920 the discount; 6,000, 7,000 and 13,000 the trips; 500 and 250 the refunds; 21 and 4.2 the ratings; 2,000 and 43 the counter; 8,400 and 9,400 the itineraries. The next section prices that strip honestly: twelve counted witnesses, one closing bar, and the sum the pins close on — 52,400. The four poles taught the laws; the strip is what the laws earned on the world.',
+    text: 'Which brings the review to the synthesis number. The whole book has most-quoted witnesses — the numbers the chapters reached for again and again. Recite them on one strip: 4,386 the roster; 10,400 and 2,080 the fees; 1,920 the discount; 6,000, 7,000 and 13,000 the trips; 500 and 250 the refunds; 21 and 4.2 the ratings; 2,000 and 43 the counter; 8,400 and 9,400 the itineraries. The next section prices that strip honestly. Twelve counted witnesses. One closing bar. And the sum the pins close on is 52,400. The four poles taught the laws. The strip is what the laws earned on the world.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'Why provenance is a study skill, not a bibliography',
-    text: 'Naming the poles is not decoration; it tells the reader where to go deeper on any rung of the ladder. When the platform chapters need a reference’s patience again, the reference arc is the shelf to reach for; when the WHY behind a rule itches, the WHY pole answers it; when the professional idioms matter at work, the idioms pole is the desk book; when the concurrency craft turns serious, the craft pole is the one to read slowly. The book closes by handing its reader four more doors — one per pole — and the doorsteps section at the end of this review opens them wider.',
+    text: 'Naming the poles is not decoration. It tells the reader where to go deeper on any rung of the ladder. Need a reference’s patience again? The reference arc is the shelf to reach for. Does the WHY behind a rule itch? The WHY pole answers it. Do the professional idioms matter at work? The idioms pole is the desk book. Has the concurrency craft turned serious? The craft pole is the one to read slowly. In five-year-old words: each pole is a different grown-up you can ask. One knows all the facts. One knows the reasons. One knows the professional habits. One knows the threads. When a question grows too big, you know exactly which door to knock on. The book closes by handing its reader four more doors — one per pole. And the doorsteps section at the end of this review opens them wider.',
   },
 ]
 
@@ -2232,20 +2232,20 @@ export const blocks9Rb: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The strip recites the book’s most-quoted witnesses, each with the chapter that priced it. The roster 4,386 is the world census of the opening chapters — the three trails summed, 1,646 + 1,422 + 1,318. The fees 10,400 with the honest mean 2,080 are the vocabulary chapter’s ledger, five annual fees summed and averaged. The discount 1,920 is the type machinery’s guide pricing — 2,400 × 0.8 — and both guides carry it, their discounts summing 3,840. The trips 6,000 and 7,000 are the abstract Trip census: the DayTrip at 500 × 12, the Expedition at 450 × 10 + 2,500, merged as 13,000 — the number the concurrency chapter’s Futures carried to their own merge.',
+    text: 'The strip recites the book’s most-quoted witnesses. Each one arrives with the chapter that priced it. The roster 4,386 is the world census of the opening chapters. It is the three trails summed: 1,646 + 1,422 + 1,318. The fees 10,400, with the honest mean 2,080, are the vocabulary chapter’s ledger. Five annual fees were summed, then averaged. The discount 1,920 is the type machinery’s guide pricing: 2,400 × 0.8. Both guides carry it. Their discounts sum 3,840. The trips 6,000 and 7,000 are the abstract Trip census. The DayTrip is priced at 500 × 12. The Expedition is priced at 450 × 10 + 2,500. Merged, they are 13,000 — the number the concurrency chapter’s Futures carried to their own merge.',
   },
   {
     kind: 'para',
-    text: 'The second half of the strip walks the machinery’s later rungs. The refunds 500 and 250 are the robustness census: eight days out the walk refunds 500, three days out 250, and the day-of-departure refusal stands beside them unpriced. The ratings 21 with the mean 4.2 are the {4, 5, 4, 5, 3} pipeline, summed and averaged. The counter 2,000 and the honest 43 are the concurrency chapter’s twin honesty checks: two desks at 1,000 each for the honest total, and the tiny walk from 41 whose crossed read lands 42 / 42 against the honest 43. The itineraries 8,400 and 9,400 are the effective craft’s builder arithmetic — 500 × 12 + 2,400 and its with-pattern sibling 500 × 14 + 2,400 — the immutable’s original beside its rebirth.',
+    text: 'The second half of the strip walks the machinery’s later rungs. The refunds 500 and 250 are the robustness census. Cancel eight days out, and the walk refunds 500. Cancel three days out, and it refunds 250. The day-of-departure refusal stands beside them, unpriced. The ratings 21, with the mean 4.2, are the {4, 5, 4, 5, 3} pipeline, summed and averaged. The counter 2,000 and the honest 43 are the concurrency chapter’s twin honesty checks. Two desks sold 1,000 each, for the honest total. And the tiny walk from 41? Its crossed read lands 42 / 42, against the honest 43. The itineraries 8,400 and 9,400 are the effective craft’s builder arithmetic: 500 × 12 + 2,400, and its with-pattern sibling 500 × 14 + 2,400. The immutable’s original stands beside its rebirth.',
   },
   {
     kind: 'para',
-    text: 'The strip counts twelve witnesses, and the counting has rules worth stating before the sum. The trips ride merged: their 6,000 and 7,000 components are pinned in ch.4, but the strip counts their 13,000 merge once — counting both the components and the merge would price the trips twice. The ratings’ mean 4.2 rides as a label beside the counted 21, not as a counted term: a fractional star-average is not a rupee, and the strip is honest about units. The fee mean 2,080, by contrast, counts — it is one of the book’s most-quoted witnesses in its own right, the honest average of the five fees. With the rules set, the strip sums, and the sum is the synthesis number: 52,400.',
+    text: 'The strip counts twelve witnesses. Before the sum, the counting has rules worth stating. Rule one: the trips ride merged. Their 6,000 and 7,000 components are pinned in ch.4. But the strip counts their 13,000 merge once. Why? Counting the components AND the merge would price the trips twice. Rule two: the ratings’ mean 4.2 rides as a label, beside the counted 21. It is not a counted term. A fractional star-average is not a rupee, and the strip is honest about units. The fee mean 2,080, by contrast, counts. It is one of the book’s most-quoted witnesses in its own right — the honest average of the five fees. With the rules set, the strip sums. And the sum is the synthesis number: 52,400.',
   },
   {
     kind: 'equation',
     latex: '4386 + 10400 + 2080 + 1920 + 13000 + 500 + 250 + 21 + 2000 + 43 + 8400 + 9400 = 52400',
-    note: 'The synthesis strip: twelve counted witnesses — the roster, the fees and their mean, the discount, the merged trips, the two refunds, the ratings, the honest counter with its honest 43, and the two itineraries — summing to the book’s closing number, 52,400.',
+    note: 'The synthesis strip, read slowly: twelve counted witnesses — the roster, the fees and their mean, the discount, the merged trips, the two refunds, the ratings, the honest counter with its honest 43, and the two itineraries — summing to the book’s closing number, 52,400.',
   },
   {
     kind: 'table',
@@ -2273,11 +2273,11 @@ export const blocks9Rb: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Lesson 9.1 drew the platform on one page, and the review recites its arc whole: the JVM contract → the fundamental structures → the objects → the type machinery → the robustness machinery → the library spine → the concurrency craft → the effective craft → the synthesis. Read it as a ladder: the contract of ch.1 rides beneath everything; the structures of ch.2 build on it; the objects of ch.3 wrap the structures in blueprints; the type machinery of ch.4 wires the blueprints together; the robustness machinery of ch.5 arms them against failure; the library spine of ch.6 hands them the collections and the streams; the concurrency craft of ch.7 takes them to many threads; the effective craft of ch.8 teaches them the professional’s choices; and the synthesis of ch.9 gathers all of it for the exam shelf. The disciplines stood beside the arc the whole way — catch or declare; the reverse close order; the 5 equals laws with the hash law; the five happens-before rules; the creation recipe; red-green-refactor — six disciplines, one guard rail.',
+    text: 'Lesson 9.1 drew the platform on one page. The review recites its arc whole: the JVM contract → the fundamental structures → the objects → the type machinery → the robustness machinery → the library spine → the concurrency craft → the effective craft → the synthesis. Read it as a ladder. The contract of ch.1 rides beneath everything. The structures of ch.2 build on it. The objects of ch.3 wrap the structures in blueprints. The type machinery of ch.4 wires the blueprints together. The robustness machinery of ch.5 arms them against failure. The library spine of ch.6 hands them the collections and the streams. The concurrency craft of ch.7 takes them to many threads. The effective craft of ch.8 teaches them the professional’s choices. And the synthesis of ch.9 gathers all of it for the exam shelf. The disciplines stood beside the arc the whole way. Catch or declare. The reverse close order. The 5 equals laws with the hash law. The five happens-before rules. The creation recipe. Red-green-refactor. Six disciplines, one guard rail.',
   },
   {
     kind: 'para',
-    text: 'Lesson 9.2 took the craft census — twenty-two rows priced the way the registers ask them, every row drawn from the eight shipped units and every row carrying its witness. The census recites in three batteries: eight question shapes, eight planted bugs, six recognition families. Recite each battery cold before the exam craft walks one shape from each.',
+    text: 'Lesson 9.2 took the craft census. Twenty-two rows, priced the way **the registers** — the exam lenses the whole book rode — ask them. Every row is drawn from the eight shipped units. Every row carries its witness. The census recites in three batteries. Eight question shapes. Eight planted bugs. Six recognition families. Recite each battery cold. Then the exam craft walks one shape from each.',
   },
   {
     kind: 'list',
@@ -2337,21 +2337,21 @@ export const blocks9Rb: Block[] = [
       { code: 'Member m = new Guide(2400);', note: 'THE BENCH: a Member variable, a Guide object — the dispatch question itself.' },
       { code: 'System.out.println(m.fee());', note: 'predict the line before the chain walks it.' },
     ],
-    note: 'The override applies the guide discount — the 2,400 × 0.8 of ch.4, priced here as integer arithmetic: 2,400 × 4 ÷ 5. The variable’s type decides what compiles; the object’s type decides what runs.',
+    note: 'The override applies the guide discount — the 2,400 × 0.8 of ch.4, priced here as integer arithmetic: 2,400 × 4 ÷ 5. The variable’s type decides what compiles. The object’s type decides what runs.',
   },
   {
     kind: 'list',
     items: [
-      'Take the bench cold: read the declaration first — a Member variable — and the construction second — a Guide object built on 2,400 — and predict the printed line before walking any rule.',
-      'So, the compile-time check rides the declared type: the call m.fee() must exist on Member, and it does — the base class promises the read.',
-      'Now, the runtime dispatch rides the object: the object is a Guide, and Guide overrides the read, so the override runs — super.fee() reads the base 2,400 and the discount applies: 2,400 × 4 ÷ 5 = 1,920.',
-      'Check the arithmetic against the pin: the guide discount is 2,400 × 0.8 = 1,920 — the same number both guides of the roster carry, their discounts summing 3,840.',
-      'Hence the printed line is 1920 — the dispatch verdict: a Member variable holding a Guide prices the fee through the override, never the base read.',
+      'Take the bench cold. Read the declaration first — a Member variable. Read the construction second — a Guide object built on 2,400. Predict the printed line before walking any rule.',
+      'So, the compile-time check rides the declared type. The call m.fee() must exist on Member. It does — the base class promises the read.',
+      'Now, the runtime dispatch rides the object. The object is a Guide, and Guide overrides the read, so the override runs. super.fee() reads the base 2,400, and the discount applies: 2,400 × 4 ÷ 5 = 1,920.',
+      'Check the arithmetic against the pin: the guide discount is 2,400 × 0.8 = 1,920. Both guides of the roster carry the same number, their discounts summing 3,840.',
+      'Hence the printed line is 1920. That is the dispatch verdict: a Member variable holding a Guide prices the fee through the override, never the base read.',
     ],
   },
   {
     kind: 'para',
-    text: 'The find-the-bug shape is won by naming laws, not by staring at characters. The planted snippet below breaks one law in one line — and it compiles, which is exactly what makes it an exam plant. The law is the empty catch, the ignored exception Effective Java’s item 77 names: a failure caught and dropped leaves the program running in a state nobody understands.',
+    text: 'How is the find-the-bug shape won? By naming laws, not by staring at characters. The planted snippet below breaks one law in one line. And it compiles — which is exactly what makes it an exam plant. The law is the empty catch. Effective Java’s item 77 names it: the ignored exception. A failure caught and dropped leaves the program running in a state nobody understands.',
   },
   {
     kind: 'algorithm',
@@ -2365,37 +2365,37 @@ export const blocks9Rb: Block[] = [
       { code: '  System.out.println("stored " + roster.size());', note: 'the success line prints anyway — the program reports a store that may never have happened.' },
       { code: '}', note: '' },
     ],
-    note: 'The empty catch is the EJ 77 plant: the exception is caught and ignored, the failure swallowed whole. The fix is the item’s own sentence — never ignore an exception: at minimum log it; honestly, handle the failure or declare it up the chain so a caller who can fix it sees it.',
+    note: 'The empty catch is the EJ 77 plant. The exception is caught and ignored. The failure is swallowed whole. The fix is the item’s own sentence: never ignore an exception. At minimum, log it. Honestly, handle the failure or declare it up the chain — so a caller who can fix it sees it.',
   },
   {
     kind: 'list',
     items: [
-      'Take the snippet as the exam prints it: a store method, a guarded write, a catch with nothing inside it, and a success line that prints regardless.',
-      'So, name the broken law: the exception discipline of ch.5 — catch or declare — is obeyed to the letter and betrayed in spirit: the catch exists, but its block is empty.',
-      'Now, price the symptom honestly: the write fails, the IOException is caught and dropped, and the line prints stored 5 — the program continues in a state nobody understands, reporting a store that may never have happened.',
-      'Check the fix, one line: never ignore an exception — at minimum the catch logs the failure; the honest repair handles it or declares it up the chain, where a caller who can respond sees it.',
-      'Hence the audit: the law is named, the plant is the empty block, and the repair gives the failure a voice — the exam’s favourite version of this bug is exactly this silence.',
+      'Take the snippet as the exam prints it. A store method. A guarded write. A catch with nothing inside it. And a success line that prints regardless.',
+      'So, name the broken law. The exception discipline of ch.5 — catch or declare — is obeyed to the letter and betrayed in spirit. The catch exists. But its block is empty.',
+      'Now, price the symptom honestly. The write fails. The IOException is caught and dropped. The line prints stored 5. The program continues in a state nobody understands, reporting a store that may never have happened.',
+      'Check the fix, one line: never ignore an exception. At minimum, the catch logs the failure. The honest repair handles it or declares it up the chain, where a caller who can respond sees it.',
+      'Hence the audit. The law is named. The plant is the empty block. The repair gives the failure a voice. The exam’s favourite version of this bug is exactly this silence.',
     ],
   },
   {
     kind: 'para',
-    text: 'The recognition shape prices doors, and the library spine’s O-table is its standing bench. Three club jobs, three structures, three complexity verdicts — the chain below prices all three at exam speed, with the sorted walk of ch.6 standing as the third job’s own witness.',
+    text: 'The recognition shape prices doors. The library spine’s O-table is its standing bench. Three club jobs. Three structures. Three complexity verdicts. The chain below prices all three at exam speed. And the sorted walk of ch.6 stands as the third job’s own witness.',
   },
   {
     kind: 'list',
     items: [
-      'Take the three jobs as they arrive: look up the fifth roster row by its position; ask whether Asha is on the roster; keep the three trails sorted by altitude at all times.',
-      'So, job one is an index read — the ArrayList answers get in constant time, O(1), because an index is exactly what an array-backed list is built to serve.',
-      'Now, job two is a membership test — the HashSet answers contains at O(1), the hash leading straight to the bucket, no walk required.',
-      'Check job three against the library spine’s own witness: the sorted walk ran Rajgad 1,318 first to Kalsubai 1,646 last — the TreeMap keeps that order at O(log n) per put, with firstKey and lastKey reading the ends.',
-      'Hence the O-table recited: ArrayList get O(1), HashSet contains O(1), TreeMap O(log n) — three doors, three jobs, the recognition shape answered before it is asked.',
+      'Take the three jobs as they arrive. Look up the fifth roster row by its position. Ask whether Asha is on the roster. Keep the three trails sorted by altitude at all times.',
+      'So, job one is an index read. The ArrayList answers get in constant time, O(1). An index is exactly what an array-backed list is built to serve.',
+      'Now, job two is a membership test. The HashSet answers contains at O(1). The hash leads straight to the bucket — no walk required.',
+      'Check job three against the library spine’s own witness. The sorted walk ran Rajgad 1,318 first to Kalsubai 1,646 last. The TreeMap keeps that order at O(log n) per put, with firstKey and lastKey reading the ends.',
+      'Hence the O-table recited: ArrayList get O(1), HashSet contains O(1), TreeMap O(log n). Three doors. Three jobs. The recognition shape is answered before it is asked.',
     ],
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The registers, named for the whole book',
-    text: 'The Java SE Programmer I — the OCA — covers chs 1-6: the platform, the vocabulary, the objects, the type machinery, the robustness machinery and the library spine. The Java SE Programmer II — the OCP — covers chs 4-8: the type machinery through the effective craft. The AP CS A units ride chs 1-4. The standing shapes the whole book drilled — the constructor order, the dispatch, the erasure verdict, the close order with the suppressed rider, the pipeline laziness, the lost update, the Integer cache, the boxed comparison — are the registers’ recurring plants; this completion review is the last rehearsal before the exam shelf.',
+    text: 'The Java SE Programmer I — the OCA — covers chs 1-6. That is the platform, the vocabulary, the objects, the type machinery, the robustness machinery and the library spine. The Java SE Programmer II — the OCP — covers chs 4-8: the type machinery through the effective craft. The AP CS A units ride chs 1-4. The standing shapes the whole book drilled are the registers’ recurring plants. The constructor order. The dispatch. The erasure verdict. The close order with the suppressed rider. The pipeline laziness. The lost update. The Integer cache. The boxed comparison. In five-year-old words: the registers are exam rooms, and each room keeps a list of chapters it asks about. Before you walk into a room, check its list. This completion review is the last rehearsal before the exam shelf.',
   },
   {
     kind: 'heading',
@@ -2403,30 +2403,30 @@ export const blocks9Rb: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The book’s last content lessons named their doorsteps, and the review walks them one by one. The first door is Backend Engineering’s Spring ecosystem — the framework world where the server craft lives. Two of the book’s own lessons cash directly into it: the dependency-injection verdict of 8.1 — a class receives its resources as parameters rather than reaching out to build its own — becomes the framework’s whole architecture, the container wiring the objects together; and the annotation discipline of 5.3 — metadata the compiler and the tools read — becomes the wiring itself, the framework reading annotated fields and methods and assembling the application from them. The reader who owns those two lessons already speaks the framework’s grammar.',
+    text: 'The book’s last content lessons named their doorsteps. The review walks them one by one. The first door is Backend Engineering’s Spring ecosystem. That is the framework world where the server craft lives. Two of the book’s own lessons cash directly into it. The first is the dependency-injection verdict of 8.1: a class receives its resources as parameters, rather than reaching out to build its own. In the framework, that idea becomes the whole architecture — the container wires the objects together. The second is the annotation discipline of 5.3: metadata the compiler and the tools read. In the framework, annotations become the wiring itself. The framework reads annotated fields and methods. It assembles the application from them. Own those two lessons, and you already speak the framework’s grammar.',
   },
   {
     kind: 'para',
-    text: 'The second door is the JVM’s modern language family: Kotlin, Groovy and Scala — three languages that compile to the same bytecode the reader has been writing since ch.1. The same platform, the same virtual machine contract, the same library spine: a Kotlin class calls the club’s Java classes, a Groovy script rides the same jars, and the family’s compilers target the same class files. Groovy has already crossed the reader’s path once — the Gradle build scripts of ch.8’s ecosystem tour were written in the Groovy DSL, with the Kotlin DSL standing beside it. The language family door costs nothing to open: the platform is already owned.',
+    text: 'The second door is the JVM’s modern language family: Kotlin, Groovy and Scala. Three languages. And here is the quiet trick: all three compile to the same bytecode the reader has been writing since ch.1. The same platform. The same virtual machine contract. The same library spine. A Kotlin class can call the club’s Java classes. A Groovy script rides the same jars. The family’s compilers target the same class files. Groovy has already crossed the reader’s path once. The Gradle build scripts of ch.8’s ecosystem tour were written in the Groovy DSL, with the Kotlin DSL standing beside it. So what does the language family door cost to open? Nothing. The platform is already owned.',
   },
   {
     kind: 'para',
-    text: 'The third door is the shelf’s own next book. The DBMS book waits at 2 of 10 with its ch.3 bank standing — the SKS 7e arc — and the CS shelf’s remaining planned books continue per the standing never-stop directive. The book that closes here does not end the shelf; it ends one lane of it. The next section takes the close itself: the shelf resumes, and the reader’s hand-off is named in three hands.',
+    text: 'The third door is the shelf’s own next book. The DBMS book waits at 2 of 10. Its ch.3 bank is standing — the **SKS 7e arc**, the DBMS book’s standing ground. And the CS shelf’s remaining planned books continue per the standing **never-stop directive**: the shelf does not stop when a book closes; it takes the next volume down. Notice what does not happen when this book closes. The shelf does not end. Only one lane of it ends. The next section takes the close itself. The shelf resumes. And the reader’s **hand-off** — the book’s last act of teaching — is named in three hands.',
   },
   {
     kind: 'figure',
-    caption: 'The doorstep: the reader standing at the book’s edge — the closed Java book at the left (complete, 9 of 9, 38 lessons, the platform owned), and the three doors standing open at the right: Backend Engineering’s Spring ecosystem (the DI of 8.1 cashed into the framework, the annotations of 5.3 cashed into the wiring), the JVM’s modern language family (Kotlin, Groovy, Scala — the same bytecode, the same platform), and the shelf’s next book (the DBMS volume waiting at 2 of 10 with its ch.3 bank standing).',
+    caption: 'The doorstep: the reader stands at the book’s edge. At the left, the closed Java book — complete, 9 of 9, 38 lessons, the platform owned. At the right, three doors stand open. Door one: Backend Engineering’s Spring ecosystem — the DI of 8.1 cashed into the framework, the annotations of 5.3 cashed into the wiring. Door two: the JVM’s modern language family — Kotlin, Groovy, Scala — the same bytecode, the same platform. Door three: the shelf’s next book — the DBMS volume waiting at 2 of 10 with its ch.3 bank standing.',
     svg: jav9RDoorSvg(),
   },
   {
     kind: 'example',
     title: 'Illustration 2. Walk the doorsteps and choose a road',
     steps: [
-      'Take the doorsteps the way the club takes a fork in a trail: stand at the marker, read all three boards, and choose with the season — the reader’s season — in mind.',
-      'So, board one, the server doorstep: Backend Engineering’s Spring ecosystem — the dependency-injection verdict of 8.1 cashed into the framework, the annotation discipline of 5.3 cashed into the wiring — the road where the book’s idioms meet production soonest: the creation doors, the immutability playbook and the test discipline are the framework world’s daily bread.',
-      'Now, board two, the language doorstep: Kotlin, Groovy and Scala — the same bytecode, the same platform — the road for a reader who wants new syntax on old foundations; the JVM contract of ch.1 carries every language in the family, so nothing owned is lost by walking through it.',
-      'Check board three, the shelf doorstep: the DBMS book waiting at 2 of 10 with its ch.3 bank standing — the road for a reader who wants breadth next, and the data layer the server doorstep will eventually need anyway.',
-      'Hence the choice, priced honestly: the server doorstep first — the idioms of ch.8 are production-shaped, and the framework world pays the book’s craft back soonest — with the language family ridden whenever it calls and the shelf’s next book waiting in reserve; three roads, one reader, and none of them closed.',
+      'Take the doorsteps the way the club takes a fork in a trail. Stand at the marker. Read all three boards. Then choose with the season — the reader’s season — in mind.',
+      'So, board one, the server doorstep: Backend Engineering’s Spring ecosystem. The dependency-injection verdict of 8.1 is cashed into the framework. The annotation discipline of 5.3 is cashed into the wiring. This is the road where the book’s idioms meet production soonest. The creation doors, the immutability playbook and the test discipline are the framework world’s daily bread.',
+      'Now, board two, the language doorstep: Kotlin, Groovy and Scala — the same bytecode, the same platform. This is the road for a reader who wants new syntax on old foundations. The JVM contract of ch.1 carries every language in the family. So nothing owned is lost by walking through it.',
+      'Check board three, the shelf doorstep: the DBMS book waiting at 2 of 10 with its ch.3 bank standing. This is the road for a reader who wants breadth next. And it is the data layer the server doorstep will eventually need anyway.',
+      'Hence the choice, priced honestly. The server doorstep goes first — the idioms of ch.8 are production-shaped, and the framework world pays the book’s craft back soonest. The language family is ridden whenever it calls. The shelf’s next book waits in reserve. Three roads. One reader. And none of them closed.',
     ],
     answer: 'Three doors — the Spring ecosystem (the DI of 8.1, the annotations of 5.3), the JVM language family (Kotlin, Groovy, Scala — the same bytecode), and the shelf’s next book (the DBMS volume at 2 of 10 with its ch.3 bank standing); the honest first road is the server doorstep, where the book’s idioms meet production soonest.',
   },
@@ -2589,21 +2589,21 @@ export const blocks9Rc: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The book closes, and the shelf resumes. The owner directive that opened this lane paused the DBMS book at 2 of 10 — its ch.3 bank standing, the SKS 7e arc — and the Java book now returns the shelf to it: the database chapters wait exactly where they stood, the bank intact, the resumption a matter of schedule rather than repair. The CS shelf’s remaining planned books continue per the standing never-stop directive: the shelf does not stop when a book closes; it takes the next volume down. This book was the shelf’s most urgent lane; it is now its most recently finished one.',
+    text: 'The book closes. And the shelf resumes. The owner directive that opened this lane paused the DBMS book at 2 of 10. Its ch.3 bank is standing — the SKS 7e arc. The Java book now returns the shelf to it. The database chapters wait exactly where they stood. The bank is intact. The resumption is a matter of schedule, not repair. And the CS shelf’s remaining planned books continue per the standing never-stop directive. What does the shelf do when a book closes? It does not stop. It takes the next volume down. This book was the shelf’s most urgent lane. It is now its most recently finished one.',
   },
   {
     kind: 'para',
-    text: 'The reader’s hand-off is named in three hands, and the close states them plainly. The first hand is the server doorstep: Backend Engineering’s Spring ecosystem, where the dependency-injection verdict and the annotation discipline become a working framework — the road the review priced first. The second hand is the idioms in production: the creation doors, the immutability playbook, the pitfalls census and the test discipline of ch.8 carried into real code — the craft that marks a professional, used where professionals use it. The third hand is the next book: the shelf’s own resumption, the DBMS volume with its ch.3 bank standing — because the engineer who owns the platform needs the data layer beside it. Three hands, one hand-off: the book ends by handing the reader onward, not inward.',
+    text: 'The reader’s hand-off is named in three hands. The close states them plainly. The first hand is the server doorstep: Backend Engineering’s Spring ecosystem. There, the dependency-injection verdict and the annotation discipline become a working framework. That is the road the review priced first. The second hand is the idioms in production. The creation doors, the immutability playbook, the pitfalls census and the test discipline of ch.8 — carried into real code. That is the craft that marks a professional, used where professionals use it. The third hand is the next book: the shelf’s own resumption. The DBMS volume, with its ch.3 bank standing. Why? Because the engineer who owns the platform needs the data layer beside it. Three hands, one hand-off. The book ends by handing the reader onward — not inward.',
   },
   {
     kind: 'para',
-    text: 'And the book’s last word is priced on the world that carried it. Thirty-eight lessons walked the Sahyadri Trek Club of Pune — founded 2016, club year 2026 — through the platform: five members and their fees 10,400 with the mean 2,080; three trails standing 4,386 metres altogether; refunds honoured at 500 and 250; ratings summed to 21 with the mean 4.2; a counter that reached its honest 2,000 only through discipline, and its honest 43 only when the interleaving was kind; itineraries built at 8,400 and reborn at 9,400. The synthesis strip sums the witnesses at 52,400, and that sum is the last word in one number: every figure in these pages was earned on a world the reader now owns. The book closes as it opened — on the club, on the trail, on the honest ledger. The door is open; walk on.',
+    text: 'And the book’s last word is priced on the world that carried it. Thirty-eight lessons walked the Sahyadri Trek Club of Pune — founded 2016, club year 2026 — through the platform. Five members, and their fees 10,400 with the mean 2,080. Three trails, standing 4,386 metres altogether. Refunds honoured at 500 and 250. Ratings summed to 21, with the mean 4.2. A counter that reached its honest 2,000 only through discipline. And its honest 43 only when the interleaving was kind. Itineraries built at 8,400 and reborn at 9,400. The synthesis strip sums the witnesses at 52,400. That sum is the last word in one number. Every figure in these pages was earned on a world the reader now owns. The book closes as it opened — on the club, on the trail, on the honest ledger. The door is open. Walk on.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The close’s three hands',
-    text: 'Ask what a finished textbook owes its reader: a road, a craft and a next book. The road is the server doorstep — the Spring ecosystem, where the DI of 8.1 and the annotations of 5.3 become a working framework. The craft is the idioms in production — ch.8’s playbook carried into real code, policed by the test discipline. The next book is the shelf’s own resumption — the DBMS volume at 2 of 10, its ch.3 bank standing. A book that closes without handing its reader onward has not closed; it has stopped. This one hands off.',
+    text: 'Ask what a finished textbook owes its reader. The answer is three things: a road, a craft and a next book. The road is the server doorstep — the Spring ecosystem, where the DI of 8.1 and the annotations of 5.3 become a working framework. The craft is the idioms in production — ch.8’s playbook carried into real code, policed by the test discipline. The next book is the shelf’s own resumption — the DBMS volume at 2 of 10, its ch.3 bank standing. In five-year-old words: a good bedtime story ends by pointing at tomorrow. It hands you the toy box. It shows you how to play well. And it tells you which story comes next. A book that closes without handing its reader onward has not closed. It has stopped. This one hands off.',
   },
   {
     kind: 'terms',
@@ -2632,7 +2632,7 @@ export const blocks9Rc: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The census is recited, the poles are cashed, the strip is summed, the doorsteps are walked and the close is named. The quiz below checks the whole book’s spine — take it cold, and let the misses name the chapter to reopen. The exercises are the final review bar: three sets spanning every chapter of the book, each solution a worked chain. After them, the covers close — 9 of 9, 38 lessons, the four-pole home complete.',
+    text: 'The census is recited. The poles are cashed. The strip is summed. The doorsteps are walked. And the close is named. The quiz below checks the whole book’s spine. Take it cold. Let the misses name the chapter to reopen. The exercises are the final review bar. Three sets span every chapter of the book. Each solution is a worked chain. After them, the covers close — 9 of 9, 38 lessons, the four-pole home complete.',
   },
   {
     kind: 'quiz',
@@ -2648,7 +2648,7 @@ export const blocks9Rc: Block[] = [
           'Unit 9 is 2 content seats plus this review — 3 lessons; the book closes at 9 of 9 with 38 lessons — but the census runs 4 + 6 + 4 + 4 + 4 + 4 + 4 + 5 + 3, the concurrency craft carrying 4 and the effective craft 5.',
         ],
         answer: 1,
-        explain: 'Option 1 is the pinned census: the unit is 2 + 1 = 3 lessons, the book closes at 9 of 9 with 38 lessons — 4 + 6 + 4 + 4 + 4 + 4 + 5 + 4 + 3 — and 35 of them shipped before this chapter’s three. Option 0 undercounts the synthesis chapter at 2 lessons and lands a 37-lesson book; the synthesis owns 3. Option 2 invents a third content seat and a 39th lesson no chapter claims. Option 3 refuses the close — 35 was the pre-chapter-9 count, and this review is the 38th lesson itself. Option 4 keeps the total but swaps the rungs: the concurrency craft owns 5 lessons and the effective craft 4, not the other way round.',
+        explain: 'Option 1 is the pinned census. The unit is 2 + 1 = 3 lessons. The book closes at 9 of 9 with 38 lessons — 4 + 6 + 4 + 4 + 4 + 4 + 5 + 4 + 3. And 35 of them shipped before this chapter’s three. Option 0 undercounts the synthesis chapter at 2 lessons and lands a 37-lesson book. The synthesis owns 3. Option 2 invents a third content seat and a 39th lesson no chapter claims. Option 3 refuses the close — 35 was the pre-chapter-9 count, and this review is the 38th lesson itself. Option 4 keeps the total but swaps the rungs: the concurrency craft owns 5 lessons and the effective craft 4, not the other way round.',
       },
       {
         q: 'The close recites the book’s provenance. Which pairing of the four poles is the honest one?',
@@ -2660,7 +2660,7 @@ export const blocks9Rc: Block[] = [
           'The four poles are the four review lessons of the book’s even chapters — one pole per review, the provenance a unit census.',
         ],
         answer: 2,
-        explain: 'Option 2 is the pinned provenance: Core Java 12e the reference arc, Thinking in Java 4e the WHY pole, Effective Java 3e the idioms, Java Concurrency in Practice the craft. Option 0 swaps both pairs — the reference arc and the WHY pole trade places, and so do the idioms and the craft. Option 1 gets the first pair right and swaps the second: Effective Java 3e is the idioms pole and Java Concurrency in Practice the craft pole — chapter 8 cashed the former, chapter 7 the latter. Option 3 scrambles all four roles at once. Option 4 mistakes the poles for lessons — they are the four ground books the whole house stood on, not units of this book.',
+        explain: 'Option 2 is the pinned provenance. Core Java 12e the reference arc. Thinking in Java 4e the WHY pole. Effective Java 3e the idioms. Java Concurrency in Practice the craft. Option 0 swaps both pairs — the reference arc and the WHY pole trade places, and so do the idioms and the craft. Option 1 gets the first pair right and swaps the second: Effective Java 3e is the idioms pole and Java Concurrency in Practice the craft pole — chapter 8 cashed the former, chapter 7 the latter. Option 3 scrambles all four roles at once. Option 4 mistakes the poles for lessons. They are the four ground books the whole house stood on, not units of this book.',
       },
       {
         q: 'The synthesis strip prices the book’s most-quoted witnesses on one bar. Which report is the honest one?',
@@ -2672,7 +2672,7 @@ export const blocks9Rc: Block[] = [
           'The strip sums 43,000 — the with-pattern sibling 9,400 left off the bar, because only the builder’s original itinerary is a witness the book quotes.',
         ],
         answer: 2,
-        explain: 'Option 2 is the pinned strip: twelve counted witnesses — 4,386 + 10,400 + 2,080 + 1,920 + 13,000 + 500 + 250 + 21 + 2,000 + 43 + 8,400 + 9,400 = 52,400 — with the trips merged (their components 6,000 and 7,000 pinned in ch.4) and the ratings’ mean 4.2 riding beside the counted 21 as a label. Option 0 excludes the fee mean 2,080 and lands 50,320 — but the mean is one of the book’s most-quoted witnesses, and the pin counts it. Option 1 cannot trade the means: dropping the counted 2,080 and adding the label 4.2 lands 50,324.2, not 52,400. Option 3 double-prices the trips — 13,000 already is the 6,000 + 7,000 merge, so counting both adds 13,000 twice and lands 65,400. Option 4 drops the with-pattern sibling — the 9,400 fresh itinerary is a pinned witness of ch.8, the immutable’s change ritual, and the strip without it sums 43,000.',
+        explain: 'Option 2 is the pinned strip. Twelve counted witnesses — 4,386 + 10,400 + 2,080 + 1,920 + 13,000 + 500 + 250 + 21 + 2,000 + 43 + 8,400 + 9,400 = 52,400 — with the trips merged (their components 6,000 and 7,000 pinned in ch.4) and the ratings’ mean 4.2 riding beside the counted 21 as a label. Option 0 excludes the fee mean 2,080 and lands 50,320. But the mean is one of the book’s most-quoted witnesses, and the pin counts it. Option 1 cannot trade the means: dropping the counted 2,080 and adding the label 4.2 lands 50,324.2, not 52,400. Option 3 double-prices the trips — 13,000 already is the 6,000 + 7,000 merge, so counting both adds 13,000 twice and lands 65,400. Option 4 drops the with-pattern sibling — the 9,400 fresh itinerary is a pinned witness of ch.8, the immutable’s change ritual, and the strip without it sums 43,000.',
       },
       {
         q: 'The book hands its reader to the doorsteps. Which statement is the honest doorstep census?',
@@ -2684,7 +2684,7 @@ export const blocks9Rc: Block[] = [
           'The doorsteps lead back into this book — the close reopens ch.1 for a second pass, and no road leaves the page: the completion review is the last lesson of a loop, not a launch.',
         ],
         answer: 0,
-        explain: 'Option 0 is the pinned doorstep census: the Spring ecosystem cashes the DI of 8.1 into the framework and the annotations of 5.3 into the wiring, and the language family — Kotlin, Groovy, Scala — rides the same bytecode on the same platform. Option 1 swaps the lesson pins: the DI verdict is 8.1’s and the annotation discipline is 5.3’s. Option 2 fabricates Clojure — the pinned family is Kotlin, Groovy and Scala — and inverts the family’s whole point: the languages compile to the SAME bytecode, with no shared translator. Option 3 collapses the doorsteps to one: the server doorstep and the language family are pinned doors in their own right, and the shelf’s next book is the third, not the only. Option 4 turns the close into a loop — the book ends by opening roads outward (the server ecosystem, the language family, the shelf), not by reopening its first chapter.',
+        explain: 'Option 0 is the pinned doorstep census. The Spring ecosystem cashes the DI of 8.1 into the framework and the annotations of 5.3 into the wiring. And the language family — Kotlin, Groovy, Scala — rides the same bytecode on the same platform. Option 1 swaps the lesson pins: the DI verdict is 8.1’s and the annotation discipline is 5.3’s. Option 2 fabricates Clojure — the pinned family is Kotlin, Groovy and Scala — and inverts the family’s whole point: the languages compile to the SAME bytecode, with no shared translator. Option 3 collapses the doorsteps to one. The server doorstep and the language family are pinned doors in their own right, and the shelf’s next book is the third, not the only. Option 4 turns the close into a loop. The book ends by opening roads outward — the server ecosystem, the language family, the shelf — not by reopening its first chapter.',
       },
       {
         q: 'The book closes and the shelf resumes. Which report is the honest close?',
@@ -2696,7 +2696,7 @@ export const blocks9Rc: Block[] = [
           'The DBMS book waits at 2 of 10 with its ch.3 bank standing — the SKS 7e arc — the CS shelf’s remaining planned books continue per the standing never-stop directive, and the reader’s hand-off runs the server doorstep, the idioms in production, and the next book.',
         ],
         answer: 4,
-        explain: 'Option 4 is the pinned close: the DBMS book waits at 2 of 10 with its ch.3 bank standing (the SKS 7e arc), the shelf continues per the never-stop directive, and the hand-off runs the three hands. Option 0 invents a completed DBMS book — it stands at 2 of 10, mid-arc, with its bank intact. Option 1 moves the bank to ch.2 — the pin is ch.3. Option 2 contradicts the standing never-stop directive: the shelf’s remaining planned books continue; nothing pauses. Option 3 turns every hand inward — the doorstep is the SERVER ecosystem, the idioms live in PRODUCTION, and the third hand is the NEXT BOOK, not a reread: the close hands the reader onward.',
+        explain: 'Option 4 is the pinned close. The DBMS book waits at 2 of 10 with its ch.3 bank standing (the SKS 7e arc), the shelf continues per the never-stop directive, and the hand-off runs the three hands. Option 0 invents a completed DBMS book — it stands at 2 of 10, mid-arc, with its bank intact. Option 1 moves the bank to ch.2 — the pin is ch.3. Option 2 contradicts the standing never-stop directive: the shelf’s remaining planned books continue; nothing pauses. Option 3 turns every hand inward — the doorstep is the SERVER ecosystem, the idioms live in PRODUCTION, and the third hand is the NEXT BOOK, not a reread: the close hands the reader onward.',
       },
     ],
   },
@@ -2708,24 +2708,24 @@ export const blocks9Rc: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'Recite the book census chapter by chapter — every chapter’s name, its lesson count and one standing witness — and give the total the close pins.',
+            q: 'Recite the book census chapter by chapter. Every chapter’s name, its lesson count and one standing witness. Then give the total the close pins.',
             solution: [
-              'Take the census as an exam-room recital: nine chapters, each with its name, its count and one witness, delivered before any checking.',
-              'So, the first rungs: the platform chapter, 4 lessons, the JVM contract with the file census; the vocabulary chapter, 6 lessons, the fees 2,400 + 1,800 + 2,000 + 1,800 + 2,400 = 10,400 with the honest mean 2,080; the objects chapter, 4 lessons, the constructor census stamping the five roster objects.',
-              'Now, the middle rungs: the type machinery, 4 lessons, the dispatch 1,920 and the abstract Trip census 500 × 12 = 6,000 with 450 × 10 + 2,500 = 7,000; the robustness machinery, 4 lessons, the refunds 500 and 250 with the ratings 21 and the mean 4.2; the library spine, 4 lessons, the sorted walk from Rajgad 1,318 through Harishchandragad 1,422 to Kalsubai 1,646.',
-              'Check the last rungs: the concurrency craft, 5 lessons, the honest counter 2,000, the tiny walk from 41 landing 42 / 42 against the honest 43, the Futures merging 13,000; the effective craft, 4 lessons, the itinerary 8,400 with its 9,400 sibling and the cache from −128 to 127; the synthesis, 3 lessons, the platform on one page with the 22-row craft census.',
-              'Hence the total: 4 + 6 + 4 + 4 + 4 + 4 + 5 + 4 + 3 = 38 lessons — the book complete at 9 of 9, with 35 of the 38 shipped before this chapter’s three.',
+              'Take the census as an exam-room recital. Nine chapters. Each with its name, its count and one witness. Deliver the whole recital before any checking.',
+              'So, the first rungs. The platform chapter, 4 lessons — the JVM contract with the file census. The vocabulary chapter, 6 lessons — the fees 2,400 + 1,800 + 2,000 + 1,800 + 2,400 = 10,400, with the honest mean 2,080. The objects chapter, 4 lessons — the constructor census stamping the five roster objects.',
+              'Now, the middle rungs. The type machinery, 4 lessons — the dispatch 1,920, and the abstract Trip census 500 × 12 = 6,000 with 450 × 10 + 2,500 = 7,000. The robustness machinery, 4 lessons — the refunds 500 and 250, with the ratings 21 and the mean 4.2. The library spine, 4 lessons — the sorted walk from Rajgad 1,318 through Harishchandragad 1,422 to Kalsubai 1,646.',
+              'Check the last rungs. The concurrency craft, 5 lessons — the honest counter 2,000; the tiny walk from 41 landing 42 / 42 against the honest 43; the Futures merging 13,000. The effective craft, 4 lessons — the itinerary 8,400 with its 9,400 sibling, and the cache from −128 to 127. The synthesis, 3 lessons — the platform on one page, with the 22-row craft census.',
+              'Hence the total: 4 + 6 + 4 + 4 + 4 + 4 + 5 + 4 + 3 = 38 lessons. The book stands complete at 9 of 9. And 35 of the 38 shipped before this chapter’s three.',
             ],
             answer: 'Nine chapters — 4, 6, 4, 4, 4, 4, 5, 4, 3 — total 38 lessons; the book closes at 9 of 9, every chapter carrying its standing witness.',
           },
           {
-            q: 'The synthesis strip prices the book’s most-quoted witnesses on one bar. Name the twelve counted witnesses, show the sum, and state which numbers ride as labels or components rather than counted terms.',
+            q: 'The synthesis strip prices the book’s most-quoted witnesses on one bar. Name the twelve counted witnesses. Show the sum. And state which numbers ride as labels or components, rather than counted terms.',
             solution: [
-              'Take the strip as the book’s closing ledger: the witnesses the chapters quoted most, counted once each, on one bar.',
-              'So, the world’s witnesses: the roster 4,386 (the trails 1,646 + 1,422 + 1,318); the fees 10,400 (2,400 + 1,800 + 2,000 + 1,800 + 2,400) with the honest mean 2,080; the guide discount 1,920 (2,400 × 0.8).',
-              'Now, the machinery’s witnesses: the trips merged at 13,000 — the DayTrip 6,000 and the Expedition 7,000 riding as the merge’s components; the refunds 500 and 250; the ratings 21, with the mean 4.2 riding as a label; the honest counter 2,000 with the honest 43.',
-              'Check the craft’s witnesses: the builder’s itinerary 8,400 (500 × 12 + 2,400) and the with-pattern sibling 9,400 (500 × 14 + 2,400) — twelve counted terms in all.',
-              'Hence the sum, term by term: 4,386 + 10,400 + 2,080 + 1,920 + 13,000 + 500 + 250 + 21 + 2,000 + 43 + 8,400 + 9,400 = 52,400 — with the ratings’ 4.2 a label, and the trips’ 6,000 with 7,000 the components inside the counted 13,000.',
+              'Take the strip as the book’s closing ledger. The witnesses the chapters quoted most, counted once each, on one bar.',
+              'So, the world’s witnesses. The roster 4,386 (the trails 1,646 + 1,422 + 1,318). The fees 10,400 (2,400 + 1,800 + 2,000 + 1,800 + 2,400), with the honest mean 2,080. The guide discount 1,920 (2,400 × 0.8).',
+              'Now, the machinery’s witnesses. The trips merged at 13,000 — the DayTrip 6,000 and the Expedition 7,000 riding as the merge’s components. The refunds 500 and 250. The ratings 21, with the mean 4.2 riding as a label. The honest counter 2,000, with the honest 43.',
+              'Check the craft’s witnesses: the builder’s itinerary 8,400 (500 × 12 + 2,400) and the with-pattern sibling 9,400 (500 × 14 + 2,400). Twelve counted terms in all.',
+              'Hence the sum, term by term: 4,386 + 10,400 + 2,080 + 1,920 + 13,000 + 500 + 250 + 21 + 2,000 + 43 + 8,400 + 9,400 = 52,400. The ratings’ 4.2 rides as a label. And the trips’ 6,000 with 7,000 are the components inside the counted 13,000.',
             ],
             answer: 'The twelve witnesses — 4,386; 10,400; 2,080; 1,920; 13,000; 500; 250; 21; 2,000; 43; 8,400; 9,400 — sum 52,400; the ratings’ mean 4.2 rides as a label and the trips’ 6,000 and 7,000 as components of the counted 13,000.',
             figures: [
@@ -2736,24 +2736,24 @@ export const blocks9Rc: Block[] = [
             ],
           },
           {
-            q: 'The world census carried the book. Recite the club, the roster and the trails, price the annual fees, and verify the roster’s altitude census.',
+            q: 'The world census carried the book. Recite the club, the roster and the trails. Price the annual fees. And verify the roster’s altitude census.',
             solution: [
-              'Take the world as pinned: the Sahyadri Trek Club of Pune, founded 2016, walking its club year 2026 — five members, Asha, Bala, Chetan, Divya and Esha; three trails, Kalsubai, Harishchandragad and Rajgad.',
-              'So, the fees by tier: the guides Asha and Esha at 2,400 each, the trekkers Bala and Divya at 1,800 each, and Chetan the maintenance lead at 2,000 — the ledger the vocabulary chapter priced first.',
-              'Now, the fee census: 2,400 + 1,800 + 2,000 + 1,800 + 2,400 = 10,400 rupees, and the honest mean 10,400 ÷ 5 = 2,080.',
-              'Check the trails: Kalsubai 1,646 metres, Harishchandragad 1,422, Rajgad 1,318 — 1,646 + 1,422 + 1,318 = 4,386 metres, the roster’s standing census.',
-              'Hence the world census recited whole: five members, three trails, 10,400 in fees with the mean 2,080, and the 4,386-metre roster — the numbers every chapter priced its laws on.',
+              'Take the world as pinned: the Sahyadri Trek Club of Pune, founded 2016, walking its club year 2026. Five members — Asha, Bala, Chetan, Divya and Esha. Three trails — Kalsubai, Harishchandragad and Rajgad.',
+              'So, the fees by tier. The guides Asha and Esha at 2,400 each. The trekkers Bala and Divya at 1,800 each. And Chetan the maintenance lead at 2,000. That is the ledger the vocabulary chapter priced first.',
+              'Now, the fee census: 2,400 + 1,800 + 2,000 + 1,800 + 2,400 = 10,400 rupees. And the honest mean 10,400 ÷ 5 = 2,080.',
+              'Check the trails: Kalsubai 1,646 metres, Harishchandragad 1,422, Rajgad 1,318. Sum them: 1,646 + 1,422 + 1,318 = 4,386 metres — the roster’s standing census.',
+              'Hence the world census recited whole. Five members. Three trails. 10,400 in fees, with the mean 2,080. And the 4,386-metre roster. Those are the numbers every chapter priced its laws on.',
             ],
             answer: 'Five members (fees 2,400 + 1,800 + 2,000 + 1,800 + 2,400 = 10,400, mean 2,080); three trails (1,646 + 1,422 + 1,318 = 4,386 metres) — the club census whole.',
           },
           {
-            q: 'The craft census prices everything the book taught the way the registers ask it. Recite the 22 rows — the eight question shapes, the eight planted bugs and the six recognition families — with one pinned witness each.',
+            q: 'The craft census prices everything the book taught, the way the registers ask it. Recite the 22 rows — the eight question shapes, the eight planted bugs and the six recognition families — with one pinned witness each.',
             solution: [
-              'Take the census as 8 + 8 + 6 = 22 rows, every row carrying its unit and its witness.',
-              'So, the eight shapes: the constructor order (the static counter walks to 5, the super rungs first); the dispatch (a Member variable holding a Guide prints 1,920); the erasure verdict (both lists are java.util.ArrayList at runtime); the close order with the suppressed rider (two resources, closed in reverse); the pipeline laziness (nothing runs until a terminal asks); the lost update (the walk from 41 lands 42 / 42 against the honest 43); the Integer cache (two boxed 100s true, two boxed 200s false); the boxed comparison (== reads references on boxes, equals reads values).',
-              'Now, the eight bugs: the empty catch (EJ 77); the forgotten close; the for-each remove (the ConcurrentModificationException); the blind Optional get; the null-returning find; the mutable key; the exposure bug (the caller’s 4th trail makes the census read 4); the this-escape.',
-              'Check the six recognition families: override versus overload; checked versus unchecked; the O-table (ArrayList get O(1), HashSet contains O(1), TreeMap O(log n)); PECS; the five happens-before rules; the three concurrent collections.',
-              'Hence the census table recited: 8 shapes + 8 bugs + 6 families = 22 rows — the whole book priced the way the exam shelf asks it.',
+              'Take the census as 8 + 8 + 6 = 22 rows. Every row carries its unit and its witness.',
+              'So, the eight shapes. The constructor order — the static counter walks to 5, the super rungs first. The dispatch — a Member variable holding a Guide prints 1,920. The erasure verdict — both lists are java.util.ArrayList at runtime. The close order with the suppressed rider — two resources, closed in reverse. The pipeline laziness — nothing runs until a terminal asks. The lost update — the walk from 41 lands 42 / 42 against the honest 43. The Integer cache — two boxed 100s true, two boxed 200s false. The boxed comparison — == reads references on boxes, equals reads values.',
+              'Now, the eight bugs. The empty catch (EJ 77). The forgotten close. The for-each remove (the ConcurrentModificationException). The blind Optional get. The null-returning find. The mutable key. The exposure bug (the caller’s 4th trail makes the census read 4). And the this-escape.',
+              'Check the six recognition families. Override versus overload. Checked versus unchecked. The O-table — ArrayList get O(1), HashSet contains O(1), TreeMap O(log n). PECS. The five happens-before rules. And the three concurrent collections.',
+              'Hence the census table recited: 8 shapes + 8 bugs + 6 families = 22 rows. The whole book, priced the way the exam shelf asks it.',
             ],
             answer: '8 + 8 + 6 = 22 rows — the shapes from the constructor order to the boxed comparison, the bugs from the empty catch to the this-escape, the families from override versus overload to the three concurrent collections.',
           },
@@ -2763,46 +2763,46 @@ export const blocks9Rc: Block[] = [
         level: 'L2',
         questions: [
           {
-            q: 'Predict-the-output, the constructor-order walk: a Member class keeps a static census counter and prints member plus the count at every construction; a Guide subclass prints guide plus the count after its own super rung; the program constructs Member, then Guide, then Member, then Guide, then Member. Predict all seven printed lines, and say where the static counter ends.',
+            q: 'Predict-the-output, the constructor-order walk. A Member class keeps a static census counter and prints member plus the count at every construction. A Guide subclass prints guide plus the count after its own super rung. The program constructs Member, then Guide, then Member, then Guide, then Member. Predict all seven printed lines, and say where the static counter ends.',
             solution: [
-              'Take the bench apart before predicting: the counter is static — one copy for the whole class, shared by every construction — and each construction runs the super rung first, the subclass body second.',
+              'Take the bench apart before predicting. The counter is static — one copy for the whole class, shared by every construction. And each construction runs the super rung first, the subclass body second.',
               'So, the first new Member(): the counter moves 0 to 1, and the line prints member 1.',
-              'Now, the first new Guide(): the super rung runs first — the Member constructor moves the counter 1 to 2 and prints member 2 — and only then the Guide body prints guide 2.',
-              'Check the remaining constructions the same way: new Member() prints member 3; new Guide() prints member 4 then guide 4; new Member() prints member 5.',
-              'Hence the seven lines — member 1; member 2; guide 2; member 3; member 4; guide 4; member 5 — and the static counter ends at 5: five constructions, five increments, the super rungs first every time.',
+              'Now, the first new Guide(). The super rung runs first — the Member constructor moves the counter 1 to 2 and prints member 2. Only then does the Guide body print guide 2.',
+              'Check the remaining constructions the same way. new Member() prints member 3. new Guide() prints member 4, then guide 4. new Member() prints member 5.',
+              'Hence the seven lines — member 1; member 2; guide 2; member 3; member 4; guide 4; member 5. And the static counter ends at 5. Five constructions, five increments, the super rungs first every time.',
             ],
             answer: 'member 1 · member 2 · guide 2 · member 3 · member 4 · guide 4 · member 5 — the static counter ends at 5, the super rung printing before each Guide line.',
           },
           {
-            q: 'Predict-the-output, the mixed bench: the program declares a Member variable holding a Guide constructed on the fee 2,400 (the Guide override applies the discount as 2,400 × 4 ÷ 5); boxes Integer a = 100, b = 100, c = 200, d = 200; builds the itinerary through the builder — Kalsubai, then 12 seats, then the guide Asha, then built — and keeps the with-pattern sibling at 14 seats; then prints four lines: the fee read, then a == b, then c == d, then the two totals side by side.',
+            q: 'Predict-the-output, the mixed bench. The program declares a Member variable holding a Guide constructed on the fee 2,400 (the Guide override applies the discount as 2,400 × 4 ÷ 5). It boxes Integer a = 100, b = 100, c = 200, d = 200. It builds the itinerary through the builder — Kalsubai, then 12 seats, then the guide Asha, then built — and keeps the with-pattern sibling at 14 seats. Then it prints four lines: the fee read, then a == b, then c == d, then the two totals side by side.',
             solution: [
-              'Take the first line through the dispatch: the variable is a Member but the object is a Guide, so the override runs — 2,400 × 4 ÷ 5 = 1,920, and the line prints 1920.',
-              'So, the second line through the cache: Integer.valueOf keeps one shared box for each value from −128 to 127, so both 100-boxings receive the SAME cached object — a == b prints true.',
-              'Now, the third line: 200 sits beyond the cache, so each boxing builds a fresh object and == compares two references — c == d prints false.',
-              'Check the fourth line through the builder’s arithmetic: the original totals 500 × 12 + 2,400 = 8,400, and the with-pattern sibling totals 500 × 14 + 2,400 = 9,400 — the line prints 8400 9400, the original untouched beside its fresh rebirth.',
-              'Hence the four lines: 1920, true, false, 8400 9400 — the dispatch, the cache and the immutable’s change ritual priced in one bench.',
+              'Take the first line through the dispatch. The variable is a Member, but the object is a Guide, so the override runs — 2,400 × 4 ÷ 5 = 1,920. The line prints 1920.',
+              'So, the second line through the cache. Integer.valueOf keeps one shared box for each value from −128 to 127. So both 100-boxings receive the SAME cached object — a == b prints true.',
+              'Now, the third line. 200 sits beyond the cache, so each boxing builds a fresh object, and == compares two references — c == d prints false.',
+              'Check the fourth line through the builder’s arithmetic. The original totals 500 × 12 + 2,400 = 8,400. The with-pattern sibling totals 500 × 14 + 2,400 = 9,400. The line prints 8400 9400 — the original untouched beside its fresh rebirth.',
+              'Hence the four lines: 1920, true, false, 8400 9400. The dispatch, the cache and the immutable’s change ritual, priced in one bench.',
             ],
             answer: '1920 · true · false · 8400 9400 — the override’s discount, the cache’s range −128 to 127, and the builder’s two totals, the original untouched by its sibling’s rebirth.',
           },
           {
-            q: 'The robustness census, priced: a member cancels 8 days before departure, another 3 days before, a third on the day of departure itself — and the five post-walk ratings arrive as {4, 5, 4, 5, 3}. State each refund verdict, sum the honoured refunds, and price the ratings pipeline.',
+            q: 'The robustness census, priced. A member cancels 8 days before departure, another 3 days before, a third on the day of departure itself. And the five post-walk ratings arrive as {4, 5, 4, 5, 3}. State each refund verdict, sum the honoured refunds, and price the ratings pipeline.',
             solution: [
-              'Take the refund ladder as the robustness chapter pinned it: the refund shrinks as departure nears, and the day of departure refuses altogether.',
-              'So, the verdicts: 8 days out the walk refunds 500; 3 days out it refunds 250; the day-of-departure cancellation is refused — no refund row, the refusal standing as the ladder’s honest floor.',
-              'Now, the honoured refunds sum 500 + 250 = 750 — two verdicts paid, one refused, the ladder walked without a special case.',
-              'Check the ratings pipeline: mapToInt over {4, 5, 4, 5, 3} sums 4 + 5 + 4 + 5 + 3 = 21, and the mean 21 ÷ 5 = 4.2 — the honest average the robustness census quoted.',
-              'Hence the census recited: refunds 500 / 250 / refused, the honoured sum 750, the ratings 21 with the mean 4.2 — the robustness machinery priced on the club’s own season.',
+              'Take the refund ladder as the robustness chapter pinned it. The refund shrinks as departure nears. And the day of departure refuses altogether.',
+              'So, the verdicts. 8 days out, the walk refunds 500. 3 days out, it refunds 250. The day-of-departure cancellation is refused — no refund row, the refusal standing as the ladder’s honest floor.',
+              'Now, the honoured refunds sum 500 + 250 = 750. Two verdicts paid, one refused — the ladder walked without a special case.',
+              'Check the ratings pipeline. mapToInt over {4, 5, 4, 5, 3} sums 4 + 5 + 4 + 5 + 3 = 21. And the mean 21 ÷ 5 = 4.2 — the honest average the robustness census quoted.',
+              'Hence the census recited. Refunds 500 / 250 / refused. The honoured sum 750. The ratings 21, with the mean 4.2. The robustness machinery, priced on the club’s own season.',
             ],
             answer: '500 (8 days out), 250 (3 days out), refused on the day — the honoured refunds sum 750; the ratings sum 21 with the mean 4.2.',
           },
           {
-            q: 'The concurrency census, priced: two desks each sell 1,000 tickets off one shared counter standing at 41; two Futures carry a 6,000 trip and a 7,000 trip to a merge. State the honest totals, the broken counter’s verdict, and the merged result.',
+            q: 'The concurrency census, priced. Two desks each sell 1,000 tickets off one shared counter standing at 41; two Futures carry a 6,000 trip and a 7,000 trip to a merge. State the honest totals, the broken counter’s verdict, and the merged result.',
             solution: [
-              'Take the broken counter first: two desks, each incrementing 1,000 times — the honest total is 1,000 + 1,000 = 2,000, and the broken run lands somewhere fewer, varying by interleaving.',
-              'So, the tiny walk prices the loss exactly: the counter stands at 41, two desks each add one — the honest arrival is 43 — and the crossed read, both desks reading 41 before either writes, lands 42 / 42, one sign-up lost.',
-              'Now, the verdict’s cause: the increment is three steps — read, add, write — and the scheduler may pause between any two, so the lost update is the standing trap the memory contract legitimises.',
-              'Check the Futures: one task carries the 6,000 trip, another the 7,000 trip, and the merge sums 6,000 + 7,000 = 13,000 — the executor’s honest payoff when the tasks are independent.',
-              'Hence the census: the honest 2,000 against the broken fewer; the honest 43 against the landed 42 / 42; and the merge 13,000 — the concurrency chapter’s three witnesses in one walk.',
+              'Take the broken counter first. Two desks, each incrementing 1,000 times. The honest total is 1,000 + 1,000 = 2,000. And the broken run lands somewhere fewer, varying by interleaving.',
+              'So, the tiny walk prices the loss exactly. The counter stands at 41. Two desks each add one — the honest arrival is 43. And the crossed read, both desks reading 41 before either writes, lands 42 / 42. One sign-up lost.',
+              'Now, the verdict’s cause. The increment is three steps — read, add, write — and the scheduler may pause between any two. So the lost update is the standing trap the memory contract legitimises.',
+              'Check the Futures. One task carries the 6,000 trip, another the 7,000 trip. And the merge sums 6,000 + 7,000 = 13,000 — the executor’s honest payoff when the tasks are independent.',
+              'Hence the census. The honest 2,000 against the broken fewer. The honest 43 against the landed 42 / 42. And the merge 13,000. The concurrency chapter’s three witnesses, in one walk.',
             ],
             answer: 'The honest counter 2,000 (the broken run lands fewer, varying); the tiny walk from 41 lands 42 / 42 against the honest 43; the Futures merge 6,000 + 7,000 = 13,000.',
           },
@@ -2812,24 +2812,24 @@ export const blocks9Rc: Block[] = [
         level: 'L3',
         questions: [
           {
-            q: 'The doorsteps audit: name the book’s doorsteps, match each to the lesson that cashed into it, and state what the JVM language family shares that makes it a doorstep rather than a departure.',
+            q: 'The doorsteps audit. Name the book’s doorsteps, match each to the lesson that cashed into it, and state what the JVM language family shares that makes it a doorstep rather than a departure.',
             solution: [
               'Take the doorsteps as the book’s roads out: the server doorstep, the language doorstep and the shelf doorstep.',
-              'So, the server doorstep: Backend Engineering’s Spring ecosystem — the dependency-injection verdict of 8.1, a class receiving its resources rather than building its own, cashed into the framework’s architecture, and the annotation discipline of 5.3 cashed into the wiring the framework reads.',
-              'Now, the language doorstep: the JVM’s modern family — Kotlin, Groovy and Scala — sharing the SAME bytecode and the SAME platform: the ch.1 JVM contract carries them all, so the family is a doorstep, not a departure; Groovy already crossed the path in the Gradle DSL of ch.8’s ecosystem tour.',
-              'Check the shelf doorstep: the DBMS book waiting at 2 of 10 with its ch.3 bank standing — the resumption the close names.',
-              'Hence the audit: DI from 8.1 and annotations from 5.3 cash into the framework; the shared bytecode makes the language family a doorstep; and the shelf’s next book stands as the third road — three doors, all open from the last page.',
+              'So, the server doorstep. Backend Engineering’s Spring ecosystem. The dependency-injection verdict of 8.1 — a class receiving its resources rather than building its own — cashed into the framework’s architecture. And the annotation discipline of 5.3 cashed into the wiring the framework reads.',
+              'Now, the language doorstep. The JVM’s modern family — Kotlin, Groovy and Scala — sharing the SAME bytecode and the SAME platform. The ch.1 JVM contract carries them all, so the family is a doorstep, not a departure. And Groovy already crossed the path, in the Gradle DSL of ch.8’s ecosystem tour.',
+              'Check the shelf doorstep: the DBMS book waiting at 2 of 10 with its ch.3 bank standing. That is the resumption the close names.',
+              'Hence the audit. DI from 8.1 and annotations from 5.3 cash into the framework. The shared bytecode makes the language family a doorstep. And the shelf’s next book stands as the third road. Three doors, all open from the last page.',
             ],
             answer: 'The Spring ecosystem (the DI of 8.1, the annotations of 5.3); the JVM language family — Kotlin, Groovy, Scala — sharing the same bytecode and platform; and the shelf’s next book, the DBMS volume at 2 of 10 with its ch.3 bank standing.',
           },
           {
-            q: 'The exam-craft close: name the three worked shapes with their methods and standing plants, then map the book’s chapters onto the registers — the Java SE Programmer I, the Java SE Programmer II and the AP CS A units.',
+            q: 'The exam-craft close. Name the three worked shapes with their methods and standing plants. Then map the book’s chapters onto the registers — the Java SE Programmer I, the Java SE Programmer II and the AP CS A units.',
             solution: [
               'Take the three shapes as the registers’ whole grammar: recognition, predict-the-output and find-the-bug.',
-              'So, the recognition method — name the door or the family: the O-table (ArrayList get O(1), HashSet contains O(1), TreeMap O(log n)), override versus overload, checked versus unchecked, PECS, the five happens-before rules, the three concurrent collections.',
-              'Now, the predict-the-output method — walk every line, never guess: the constructor order (the static counter to 5, the super rungs first), the dispatch (1,920 through the override), the Integer cache (two 100s true, two 200s false).',
-              'Check the find-the-bug method — name the law, then write the repair: the empty catch (EJ 77), the forgotten close, the for-each remove, the exposure (3 + 1 = 4), the this-escape.',
-              'Hence the register map: the Java SE Programmer I — the OCA — covers chs 1-6; the Programmer II — the OCP — covers chs 4-8; the AP CS A units ride chs 1-4 — the whole book seated on the exam shelf, three shapes and three registers named.',
+              'So, the recognition method — name the door or the family. The O-table — ArrayList get O(1), HashSet contains O(1), TreeMap O(log n). Override versus overload. Checked versus unchecked. PECS. The five happens-before rules. The three concurrent collections.',
+              'Now, the predict-the-output method — walk every line, never guess. The constructor order — the static counter to 5, the super rungs first. The dispatch — 1,920 through the override. The Integer cache — two 100s true, two 200s false.',
+              'Check the find-the-bug method — name the law, then write the repair. The empty catch (EJ 77). The forgotten close. The for-each remove. The exposure — 3 + 1 = 4. And the this-escape.',
+              'Hence the register map. The Java SE Programmer I — the OCA — covers chs 1-6. The Programmer II — the OCP — covers chs 4-8. The AP CS A units ride chs 1-4. The whole book, seated on the exam shelf — three shapes and three registers named.',
             ],
             answer: 'Recognition (name the family), predict-the-output (walk every line), find-the-bug (name the law, write the repair); the OCA covers chs 1-6, the OCP chs 4-8, and the AP CS A units ride chs 1-4.',
             figures: [
@@ -2840,13 +2840,13 @@ export const blocks9Rc: Block[] = [
             ],
           },
           {
-            q: 'Stand at the close and audit the shelf: where does the DBMS book wait, what stands banked, what does the never-stop directive promise — and what are the reader’s three hands?',
+            q: 'Stand at the close and audit the shelf. Where does the DBMS book wait? What stands banked? What does the never-stop directive promise? And what are the reader’s three hands?',
             solution: [
-              'Take the shelf at the moment the book closes: the Java book complete — 9 of 9, 38 lessons, the four-pole home finished — and the shelf already holding its next volumes.',
-              'So, the DBMS book waits at 2 of 10, its ch.3 bank standing — the SKS 7e arc — the pause that opened this lane ending exactly where it stood: the bank intact, the resumption a matter of schedule.',
-              'Now, the never-stop directive: the CS shelf’s remaining planned books continue — the shelf does not pause when a book closes; it takes the next volume down.',
-              'Check the reader’s hand-off, three hands: the server doorstep (Backend Engineering’s Spring ecosystem), the idioms in production (ch.8’s craft carried into real code), and the next book (the shelf’s own resumption).',
-              'Hence the close audited: one book complete, one book waiting with its bank standing, a shelf that never stops, and a reader handed onward with three hands — the book’s last word, priced honestly.',
+              'Take the shelf at the moment the book closes. The Java book complete — 9 of 9, 38 lessons, the four-pole home finished. And the shelf already holding its next volumes.',
+              'So, the DBMS book waits at 2 of 10, its ch.3 bank standing — the SKS 7e arc. The pause that opened this lane ends exactly where it stood: the bank intact, the resumption a matter of schedule.',
+              'Now, the never-stop directive. The CS shelf’s remaining planned books continue. The shelf does not pause when a book closes; it takes the next volume down.',
+              'Check the reader’s hand-off, three hands. The server doorstep — Backend Engineering’s Spring ecosystem. The idioms in production — ch.8’s craft carried into real code. And the next book — the shelf’s own resumption.',
+              'Hence the close audited. One book complete. One book waiting, with its bank standing. A shelf that never stops. And a reader handed onward with three hands. The book’s last word, priced honestly.',
             ],
             answer: 'The DBMS book waits at 2 of 10 with its ch.3 bank standing (the SKS 7e arc); the shelf continues per the never-stop directive; the hand-off runs the server doorstep, the idioms in production and the next book.',
             figures: [
@@ -2857,13 +2857,13 @@ export const blocks9Rc: Block[] = [
             ],
           },
           {
-            q: 'Price the book’s last word: recite the synthesis strip’s sum with the twelve witnesses, and name the six disciplines that walked beside the arc the whole way.',
+            q: 'Price the book’s last word. Recite the synthesis strip’s sum with the twelve witnesses, and name the six disciplines that walked beside the arc the whole way.',
             solution: [
               'Take the last word as the book’s own ledger — the witnesses the world earned, summed once, honestly.',
-              'So, the strip: the roster 4,386; the fees 10,400 with the mean 2,080; the discount 1,920; the trips merged 13,000; the refunds 500 and 250; the ratings 21; the counter 2,000 with the honest 43; the itineraries 8,400 and 9,400 — twelve counted witnesses, the labels and components riding beside them.',
-              'Now, the sum, term by term: 4,386 + 10,400 + 2,080 + 1,920 + 13,000 + 500 + 250 + 21 + 2,000 + 43 + 8,400 + 9,400 = 52,400 — the synthesis number.',
-              'Check the disciplines beside the arc: the exception discipline (catch or declare); the resource discipline (the reverse close order); the equality discipline (the 5 laws plus the hash law); the memory discipline (the five happens-before rules); the creation discipline (the recipe); the test discipline (red-green-refactor).',
-              'Hence the last word: the book closes priced on the world that carried it — five members, three trails, the strip at 52,400 — with six disciplines standing guard, and the door open.',
+              'So, the strip. The roster 4,386. The fees 10,400, with the mean 2,080. The discount 1,920. The trips merged 13,000. The refunds 500 and 250. The ratings 21. The counter 2,000, with the honest 43. The itineraries 8,400 and 9,400. Twelve counted witnesses, the labels and components riding beside them.',
+              'Now, the sum, term by term: 4,386 + 10,400 + 2,080 + 1,920 + 13,000 + 500 + 250 + 21 + 2,000 + 43 + 8,400 + 9,400 = 52,400. The synthesis number.',
+              'Check the disciplines beside the arc. The exception discipline — catch or declare. The resource discipline — the reverse close order. The equality discipline — the 5 laws plus the hash law. The memory discipline — the five happens-before rules. The creation discipline — the recipe. The test discipline — red-green-refactor.',
+              'Hence the last word. The book closes priced on the world that carried it — five members, three trails, the strip at 52,400 — with six disciplines standing guard, and the door open.',
             ],
             answer: 'The strip sums 52,400 over its twelve witnesses; the six disciplines — catch or declare, the reverse close order, the 5 equals laws plus the hash law, the five happens-before rules, the creation recipe, red-green-refactor — walked the whole arc; the book closes priced on the world that carried it.',
           },
@@ -2889,11 +2889,11 @@ export const lesson91: Lesson = {
     'the craft and the disciplines beside: the builder itinerary 500 × 12 + 2,400 = 8,400 with the with-pattern sibling 9,400; the Integer cache −128 to 127 (100 true, 200 false); the six disciplines on one strip — catch or declare; the reverse close order; the 5 equals laws + the hash law; the five happens-before rules; the recipe; red-green-refactor. The platform on one page, honestly: what the reader now owns',
   ],
   objectives: [
-    'recite the platform arc chapter by chapter with one witness each',
-    'recite the world census cold (the roster, the trails, the fees)',
-    'walk the synthesis number strip and say which chapter owns each',
-    'recite the six disciplines and name the chapter that taught each',
-    'say what the reader now owns and what the doorsteps are',
+    'recite the platform arc chapter by chapter, naming one witness for each',
+    'recite the world census cold — the roster, the trails, the fees',
+    'walk the synthesis number strip and say which chapter owns each number',
+    'recite the six disciplines and name the chapter that taught each one',
+    'say what you now own, and what the three doors from here are',
   ],
   prerequisites: [],
   sources: [
@@ -2982,7 +2982,7 @@ export const chapter9: Chapter = {
   number: 9,
   slug: 'the-synthesis-and-the-doorstep',
   title: 'The Synthesis and the Doorstep',
-  summary: 'The synthesis: the platform on one page (the nine-chapter arc recited with every pinned witness, the disciplines beside it), the craft census at exam level (the 22-row table — eight predict-the-output shapes, eight find-the-bug traps, six recognition families — mapped onto the OCA/OCP registers), and the doorsteps — Spring\'s ecosystem, the JVM\'s language family, and the shelf\'s resumption. The book closes at 9 of 9 chapters, 38 lessons.',
+  summary: 'The whole platform, on one page. This chapter was the synthesis. First the platform on one page — the nine-chapter arc recited with every pinned witness, the disciplines beside it. Then the craft census at exam level — the 22-row table, eight predict-the-output shapes, eight find-the-bug traps, and six recognition families, all mapped onto the OCA/OCP registers. Last, the doorsteps: Spring\'s ecosystem, the JVM\'s language family, and the shelf\'s resumption. The book closes at 9 of 9 chapters, 38 lessons. You walked the whole trail. Take a bow.',
   status: 'complete',
   lessons: [
   lesson91,
