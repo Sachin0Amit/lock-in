@@ -1,0 +1,99 @@
+lesson_1.4
+{
+ "number": "1.4",
+ "title": "A Linux Boots: the Live Tour",
+ "id": "os-a-linux-boots-the-live-tour",
+ "prereq": [
+  "os-the-structures-census"
+ ],
+ "sources": [
+  "cs-os-hlw3e-ch1-5-6",
+  "cs-os-web-the-systemd"
+ ],
+ "concepts": [
+  "firmware",
+  "BIOS and UEFI",
+  "MBR and GPT",
+  "the bootloader",
+  "GRUB2",
+  "vmlinuz and initramfs",
+  "early user space",
+  "PID 1",
+  "systemd units",
+  "the boot log"
+ ],
+ "objectivesCount": 4,
+ "blockKindSeq": "heading>para>para>para>para>list>para>figure>callout>callout>para>heading>para>para>para>example>para>para>figure>terms>heading>para>para>algorithm>para>para>callout>heading>para>para>callout>para>para>para>figure>example>callout>terms>heading>para>para>para>table>para>para>callout>heading>para>para>para>example>para>para>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 30,
+  "list": 1,
+  "figure": 3,
+  "callout": 6,
+  "example": 3,
+  "terms": 3,
+  "algorithm": 1,
+  "table": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "2b6a6a46844beafb",
+  "b24ff75355dfd648",
+  "806342be0f59c3aa"
+ ],
+ "quizKeys": [
+  1,
+  0,
+  4,
+  2,
+  3
+ ],
+ "exerciseAnswers": [
+  "b \u2192 f \u2192 d \u2192 e \u2192 a \u2192 c \u2014 firmware, bootloader, kernel startup, initramfs, init and PID 1, login.",
+  "446 bytes \u2014 and that is why GRUB2's first leg does nothing but load the second.",
+  "Stage 2's hand-off (the command line) and the start of stage 5 (systemd running as PID 1) \u2014 with root= naming the real root and ro deferring writes until fsck passes.",
+  "A: UEFI \u2192 GPT, with grubx64.efi on the FAT32 ESP; B and C: BIOS \u2192 MBR, with boot.img starting in sector 0's 446 bootstrap bytes and core.img after it.",
+  "Units activate along a dependency graph as they become ready; Wants is preferred because it starts dependencies without propagating their failures, so one broken service cannot cascade into an unbootable machine.",
+  "The PID-file era lost the forked workers; cgroups keep every descendant in the unit's control group, so stopping the unit really stops all of it."
+ ],
+ "termNames": [
+  "firmware",
+  "BIOS",
+  "POST",
+  "UEFI",
+  "EFI System Partition (ESP)",
+  "Secure Boot",
+  "MBR",
+  "GPT",
+  "boot loader",
+  "efibootmgr",
+  "GRUB2",
+  "boot.img",
+  "core.img",
+  "vmlinuz",
+  "kernel command line",
+  "initramfs",
+  "pivot_root",
+  "PID",
+  "PID 0",
+  "PID 1",
+  "init",
+  "systemd",
+  "unit",
+  "target",
+  "default.target",
+  "cgroup",
+  "getty",
+  "display manager",
+  "dmesg",
+  "journalctl -b"
+ ],
+ "tableShapes": [
+  [
+   3,
+   11
+  ]
+ ],
+ "words": 9100
+}

@@ -1,0 +1,98 @@
+lesson_1.2
+{
+ "number": "1.2",
+ "title": "System Calls: Kernel versus User",
+ "id": "os-system-calls-kernel-versus-user",
+ "prereq": [
+  "os-the-manager-layer-and-its-illusions"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch1-2",
+  "cs-os-web-syscalls"
+ ],
+ "concepts": [
+  "dual mode",
+  "the mode bit",
+  "privileged instructions",
+  "the trap",
+  "system call interface",
+  "the six categories",
+  "parameter passing",
+  "POSIX API versus syscall",
+  "strace",
+  "the shell as a program"
+ ],
+ "objectivesCount": 4,
+ "blockKindSeq": "heading>para>para>para>para>callout>heading>para>para>table>para>para>para>callout>para>heading>para>para>para>para>para>figure>para>callout>para>heading>para>para>para>para>callout>para>table>para>figure>example>para>heading>para>table>para>para>para>table>example>formula>heading>para>algorithm>para>figure>para>para>para>callout>example>para>para>para>table>para>para>para>para>callout>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 40,
+  "callout": 6,
+  "table": 5,
+  "figure": 3,
+  "example": 3,
+  "formula": 1,
+  "algorithm": 1,
+  "terms": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "c57c3d5a74f38589",
+  "948f0adde9afaba3",
+  "6072f19df6254e94"
+ ],
+ "quizKeys": [
+  0,
+  4,
+  3,
+  1,
+  2
+ ],
+ "exerciseAnswers": [
+  "the instruction is refused, the refusal traps, and the kernel terminates the program abnormally.",
+  "device management \u2014 its roster (request/release, attach/detach, get/set device attributes) is exactly what ioctl carries.",
+  "call = write (number 1) \u00b7 descriptor 1 (standard output) \u00b7 buffer \"hello\\n\" \u00b7 count 6 \u00b7 return 6 bytes written.",
+  "a six-byte greeting to standard output, a clean close of the first-opened descriptor, and a clean exit \u2014 with ? marking the call that has no one left to answer.",
+  "three flips \u2014 1 \u2192 0, then 0 \u2192 1, then 1 \u2192 0 with no return, because the process is gone.",
+  "the shell runs a program called rm: fork (57, on clone 56) plus execve (59) in the child; rm deletes through its own traps; the shell stays small and unchanged."
+ ],
+ "termNames": [
+  "dual mode",
+  "mode bit",
+  "privileged instruction",
+  "trap",
+  "exception (error trap)",
+  "system call",
+  "application programming interface (API)",
+  "run-time environment (RTE)",
+  "system-call interface",
+  "syscall table",
+  "parameter block",
+  "shell",
+  "strace"
+ ],
+ "tableShapes": [
+  [
+   4,
+   2
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   4,
+   13
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   4,
+   2
+  ]
+ ],
+ "words": 10436
+}

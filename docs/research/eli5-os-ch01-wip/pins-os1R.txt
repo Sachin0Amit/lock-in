@@ -1,0 +1,89 @@
+lesson_1.R
+{
+ "number": "1.R",
+ "title": "Unit 1 Completion Review",
+ "id": "os-unit-1-completion-review",
+ "prereq": [
+  "os-the-manager-layer-and-its-illusions",
+  "os-system-calls-kernel-versus-user",
+  "os-the-structures-census",
+  "os-a-linux-boots-the-live-tour"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch1-2",
+  "cs-os-hlw3e-ch1-5-6",
+  "cs-os-web-syscalls",
+  "cs-os-web-the-systemd"
+ ],
+ "concepts": [
+  "the manager recap",
+  "the three illusions",
+  "the nine services",
+  "dual mode and the trap",
+  "the six syscall categories",
+  "the five structures",
+  "the six boot stages",
+  "the exam map"
+ ],
+ "objectivesCount": 4,
+ "blockKindSeq": "heading>para>para>para>para>para>para>list>callout>example>heading>para>para>terms>table>figure>para>callout>heading>para>figure>para>para>callout>example>heading>callout>table>para>para>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 4,
+  "para": 15,
+  "list": 1,
+  "callout": 4,
+  "example": 2,
+  "terms": 1,
+  "table": 2,
+  "figure": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "de83163c12f77c03",
+  "0c59a7cb9567bb21"
+ ],
+ "quizKeys": [
+  2,
+  3,
+  1,
+  0,
+  4
+ ],
+ "exerciseAnswers": [
+  "getpid 39 \u2192 information maintenance \u00b7 pipe 22 \u2192 communications \u00b7 ioctl 16 \u2192 device management \u00b7 chmod 90 \u2192 protection \u00b7 exit_group 231 \u2192 process control.",
+  "firmware \u2192 bootloader (GRUB2) \u2192 kernel startup \u2192 initramfs \u2192 init, PID 1 (systemd) \u2192 login.",
+  "the exclusive machine \u2192 ch.2 + ch.3 \u00b7 endless memory \u2192 ch.6 \u00b7 durable named files \u2192 ch.7.",
+  "clone = 56 came first; fork = 57 is the alias built on it \u2014 the flashcard swapped the two.",
+  "The hops: the call in user mode (bit 1) \u2192 the trap (bit flips 1 \u2192 0) \u2192 table dispatch to write \u2192 the driver writes 6 bytes \u2192 return 6 with the bit back to 1 \u2192 and hello finally ends through exit_group = 231.",
+  "446 + 64 + 2 = 512 bytes; the 64 table bytes = 4 \u00d7 16-byte entries (4 primary partitions); GPT answers with 128 entries of 128 bytes in LBA 2-33 behind a protective MBR.",
+  "(a) 0 \u00b7 (b) 1 \u00b7 (c) 2 \u00b7 (d) 3 \u00b7 (e) 4 \u00b7 (f) 5.",
+  "(a) error detection, user-facing \u00b7 (b) protection and security, system-facing \u00b7 (c) resource allocation, system-facing \u00b7 (d) logging (accounting), system-facing \u00b7 (e) file-system manipulation, user-facing.",
+  "journalctl -b \u2014 systemd's boot log for the current boot; dmesg \u2014 the live kernel ring buffer; /var/log/ \u2014 the classic logs; read them in that order on a systemd machine.",
+  "Monolithic for single-address-space speed; modules (insmod, lsmod, modprobe) for run-time extensibility without rebuild or reboot; the microkernel's reliability win was traded away because message passing taxes every service call.",
+  "The circularity: root-disk drivers are loadable modules (files), and files need a mounted filesystem. The initramfs breaks it as a first, memory-resident root carrying the drivers, then pivots (pivot_root) to the real root.",
+  "Two levels suffice because the trust decision is binary (privileged or not) and the mode bit is portable hardware; intermediate rings would isolate drivers but add per-crossing overhead and hardware coupling \u2014 which is why rings 1 and 2 stay empty in mainstream systems."
+ ],
+ "termNames": [
+  "census",
+  "load-bearing sentence",
+  "illusion",
+  "trust boundary",
+  "trap",
+  "syscall category",
+  "kernel structure",
+  "boot stage",
+  "systemd unit"
+ ],
+ "tableShapes": [
+  [
+   4,
+   16
+  ],
+  [
+   3,
+   4
+  ]
+ ],
+ "words": 8305
+}

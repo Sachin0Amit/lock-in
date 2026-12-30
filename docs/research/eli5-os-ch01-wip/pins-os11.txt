@@ -1,0 +1,74 @@
+lesson_1.1
+{
+ "number": "1.1",
+ "title": "The Manager Layer and Its Illusions",
+ "id": "os-the-manager-layer-and-its-illusions",
+ "prereq": null,
+ "sources": [
+  "cs-os-osc10e-ch1-2",
+  "cs-os-hlw3e-ch1-5-6"
+ ],
+ "concepts": [
+  "the manager layer",
+  "the three illusions",
+  "kernel versus operating system",
+  "the four-layer sandwich",
+  "the services census",
+  "resource management",
+  "user view and system view",
+  "control program"
+ ],
+ "objectivesCount": 4,
+ "blockKindSeq": "heading>para>para>para>callout>para>terms>heading>para>para>para>para>table>para>callout>para>heading>para>para>para>para>figure>para>equation>example>callout>heading>para>para>para>figure>para>para>callout>example>para>heading>para>table>figure>para>para>para>para>para>example>para>callout>heading>para>para>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 31,
+  "callout": 6,
+  "terms": 1,
+  "table": 2,
+  "figure": 3,
+  "equation": 1,
+  "example": 3,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "33a56a3715d18bd3",
+  "e270d1b186d25646",
+  "7ec376bde59d67e8"
+ ],
+ "quizKeys": [
+  4,
+  1,
+  3,
+  0,
+  2
+ ],
+ "exerciseAnswers": [
+  "8,589,934,592 bytes (= 2\u00b3\u00b3); the gigabyte rung is 2\u00b3\u2070 = 1,073,741,824 bytes; the 2\u2074\u2076 promise is 2\u00b9\u00b3 = 8,192 \u00d7 the RAM \u2014 the endless-memory illusion, cashed in chapter 6",
+  "4,096 interrupts versus 1 \u2014 DMA moves the entire block and signals once per block",
+  "program execution (user-facing); logging (system-facing); communications (user-facing); resource allocation (system-facing); protection and security (system-facing)",
+  "hardware \u2192 kernel \u2192 compiler (system programs) \u2192 web browser (application programs); the door sits on the kernel\u2013system-programs boundary; the browser lives in the user-applications level",
+  "printer (I/O device, error code/retry); memory error (hardware, halt); illegal access (user program, terminate); dropped connection (I/O device, error code)",
+  "taps \u2192 the exclusive machine \u2192 chapters 2 and 3; the buffer \u2192 endless memory \u2192 chapter 6; the photos \u2192 durable named files \u2192 chapter 7",
+  "Less than 16\u00d7 \u2014 the hidden costs are coordination overhead and contention for shared resources; the peer architecture is symmetric multiprocessing (SMP)"
+ ],
+ "termNames": [
+  "manager layer",
+  "kernel",
+  "system program",
+  "application program",
+  "middleware"
+ ],
+ "tableShapes": [
+  [
+   2,
+   2
+  ],
+  [
+   3,
+   9
+  ]
+ ],
+ "words": 8286
+}

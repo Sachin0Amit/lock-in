@@ -1,0 +1,84 @@
+lesson_1.3
+{
+ "number": "1.3",
+ "title": "The Structures Census",
+ "id": "os-the-structures-census",
+ "prereq": [
+  "os-system-calls-kernel-versus-user"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch1-2",
+  "cs-os-web-the-systemd"
+ ],
+ "concepts": [
+  "monolithic kernel",
+  "the layered approach",
+  "THE system",
+  "microkernel",
+  "message passing",
+  "loadable kernel modules",
+  "hybrid structure",
+  "XNU",
+  "the design-space trade"
+ ],
+ "objectivesCount": 4,
+ "blockKindSeq": "heading>para>para>callout>para>para>heading>para>para>para>para>callout>callout>para>terms>heading>para>para>callout>figure>para>para>table>para>example>heading>para>para>figure>para>para>para>para>example>callout>terms>heading>para>para>para>para>example>para>callout>para>terms>heading>para>table>figure>para>para>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 30,
+  "callout": 7,
+  "terms": 3,
+  "figure": 3,
+  "table": 2,
+  "example": 3,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "7dd1e26669aed3d7",
+  "a6cd56335f55645b",
+  "ae49c37ff0970518"
+ ],
+ "quizKeys": [
+  3,
+  0,
+  2,
+  1,
+  4
+ ],
+ "exerciseAnswers": [
+  "Monolithic \u2014 traditional UNIX \u00b7 layered \u2014 THE \u00b7 microkernel \u2014 QNX (and Mach) \u00b7 modules \u2014 Linux LKMs (pioneered by Solaris) \u00b7 hybrid \u2014 macOS XNU (and Windows NT).",
+  "(a) level 1 \u00b7 (b) level 2 \u00b7 (c) level 3 \u00b7 (d) level 4 \u00b7 (e) level 5.",
+  "Monolith: one crossing each way and nothing else structural. Microkernel: multiple crossings, a copy and a context switch at every hop \u2014 the tax, paid on every read.",
+  "modprobe resolves dependencies, insmod links the object code into the running kernel, lsmod confirms the load \u2014 and the crash blast radius is NOT reduced: the loaded module still lives in kernel space.",
+  "Monolithic: kernel panic, repaired by a rebuild and a reboot. Modular: the same panic, but repaired by unloading and reloading the module. Microkernel: a dead user-space server, restarted while everything else runs on.",
+  "Performance pulls in and reliability pushes out; NT moved its layers in, XNU merged two kernels into one address space, and Linux modularized its monolith \u2014 every shipped kernel is a negotiated settlement, not a pure structure."
+ ],
+ "termNames": [
+  "monolithic structure",
+  "single address space",
+  "tight coupling",
+  "kernel panic",
+  "layered approach",
+  "THE system",
+  "abstract device",
+  "microkernel",
+  "message passing",
+  "context switch",
+  "loadable kernel module (LKM)",
+  "kernel extension (kext)",
+  "hybrid structure",
+  "operating-system personality"
+ ],
+ "tableShapes": [
+  [
+   3,
+   6
+  ],
+  [
+   6,
+   5
+  ]
+ ],
+ "words": 8985
+}

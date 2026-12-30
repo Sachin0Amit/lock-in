@@ -1,0 +1,11 @@
+
+export const chapter1: Chapter = {
+  number: 1,
+  slug: 'what-an-operating-system-is',
+  title: 'What an Operating System Is',
+  summary:
+    'The manager layer, priced honestly in little words: what it does for programs (the illusion of the exclusive machine, durable named files, endless memory — every program believes things that are not true, and the manager keeps each belief alive with a bridge of machinery), the system-call interface (kernel versus user mode as the boundary of trust — traps and the syscall census, what the shell actually does: every request from above crosses one guarded door), the structures census (monolithic, micro, modular, hybrid) and the Linux tour — the system that boots, from firmware to init, as the live example. Nine services in two halves: six for your convenience, three for the machine\u2019s own efficiency.',
+  status: 'complete',
+  lessons: [lesson11, lesson12, lesson13, lesson14, lesson1R],
+  plannedLessons: [],
+}

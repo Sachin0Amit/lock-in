@@ -1,0 +1,450 @@
+{
+ "chapter": {
+  "number": 1,
+  "slug": "what-an-operating-system-is",
+  "title": "What an Operating System Is",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_1.1": {
+  "number": "1.1",
+  "title": "The Manager Layer and Its Illusions",
+  "id": "os-the-manager-layer-and-its-illusions",
+  "prereq": null,
+  "sources": [
+   "cs-os-osc10e-ch1-2",
+   "cs-os-hlw3e-ch1-5-6"
+  ],
+  "concepts": [
+   "the manager layer",
+   "the three illusions",
+   "kernel versus operating system",
+   "the four-layer sandwich",
+   "the services census",
+   "resource management",
+   "user view and system view",
+   "control program"
+  ],
+  "objectivesCount": 4,
+  "blockKindSeq": "heading>para>para>para>callout>para>terms>heading>para>para>para>para>table>para>callout>para>heading>para>para>para>para>figure>para>equation>example>callout>heading>para>para>para>figure>para>para>callout>example>para>heading>para>table>figure>para>para>para>para>para>example>para>callout>heading>para>para>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 31,
+   "callout": 6,
+   "terms": 1,
+   "table": 2,
+   "figure": 3,
+   "equation": 1,
+   "example": 3,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "33a56a3715d18bd3",
+   "e270d1b186d25646",
+   "7ec376bde59d67e8"
+  ],
+  "quizKeys": [
+   4,
+   1,
+   3,
+   0,
+   2
+  ],
+  "exerciseAnswers": [
+   "8,589,934,592 bytes (= 2\u00b3\u00b3); the gigabyte rung is 2\u00b3\u2070 = 1,073,741,824 bytes; the 2\u2074\u2076 promise is 2\u00b9\u00b3 = 8,192 \u00d7 the RAM \u2014 the endless-memory illusion, cashed in chapter 6",
+   "4,096 interrupts versus 1 \u2014 DMA moves the entire block and signals once per block",
+   "program execution (user-facing); logging (system-facing); communications (user-facing); resource allocation (system-facing); protection and security (system-facing)",
+   "hardware \u2192 kernel \u2192 compiler (system programs) \u2192 web browser (application programs); the door sits on the kernel\u2013system-programs boundary; the browser lives in the user-applications level",
+   "printer (I/O device, error code/retry); memory error (hardware, halt); illegal access (user program, terminate); dropped connection (I/O device, error code)",
+   "taps \u2192 the exclusive machine \u2192 chapters 2 and 3; the buffer \u2192 endless memory \u2192 chapter 6; the photos \u2192 durable named files \u2192 chapter 7",
+   "Less than 16\u00d7 \u2014 the hidden costs are coordination overhead and contention for shared resources; the peer architecture is symmetric multiprocessing (SMP)"
+  ],
+  "termNames": [
+   "manager layer",
+   "kernel",
+   "system program",
+   "application program",
+   "middleware"
+  ],
+  "tableShapes": [
+   [
+    2,
+    2
+   ],
+   [
+    3,
+    9
+   ]
+  ]
+ },
+ "lesson_1.2": {
+  "number": "1.2",
+  "title": "System Calls: Kernel versus User",
+  "id": "os-system-calls-kernel-versus-user",
+  "prereq": [
+   "os-the-manager-layer-and-its-illusions"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch1-2",
+   "cs-os-web-syscalls"
+  ],
+  "concepts": [
+   "dual mode",
+   "the mode bit",
+   "privileged instructions",
+   "the trap",
+   "system call interface",
+   "the six categories",
+   "parameter passing",
+   "POSIX API versus syscall",
+   "strace",
+   "the shell as a program"
+  ],
+  "objectivesCount": 4,
+  "blockKindSeq": "heading>para>para>para>para>callout>heading>para>para>table>para>para>para>callout>para>heading>para>para>para>para>para>figure>para>callout>para>heading>para>para>para>para>callout>para>table>para>figure>example>para>heading>para>table>para>para>para>table>example>formula>heading>para>algorithm>para>figure>para>para>para>callout>example>para>para>para>table>para>para>para>para>callout>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 40,
+   "callout": 6,
+   "table": 5,
+   "figure": 3,
+   "example": 3,
+   "formula": 1,
+   "algorithm": 1,
+   "terms": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "c57c3d5a74f38589",
+   "948f0adde9afaba3",
+   "6072f19df6254e94"
+  ],
+  "quizKeys": [
+   0,
+   4,
+   3,
+   1,
+   2
+  ],
+  "exerciseAnswers": [
+   "the instruction is refused, the refusal traps, and the kernel terminates the program abnormally.",
+   "device management \u2014 its roster (request/release, attach/detach, get/set device attributes) is exactly what ioctl carries.",
+   "call = write (number 1) \u00b7 descriptor 1 (standard output) \u00b7 buffer \"hello\\n\" \u00b7 count 6 \u00b7 return 6 bytes written.",
+   "a six-byte greeting to standard output, a clean close of the first-opened descriptor, and a clean exit \u2014 with ? marking the call that has no one left to answer.",
+   "three flips \u2014 1 \u2192 0, then 0 \u2192 1, then 1 \u2192 0 with no return, because the process is gone.",
+   "the shell runs a program called rm: fork (57, on clone 56) plus execve (59) in the child; rm deletes through its own traps; the shell stays small and unchanged."
+  ],
+  "termNames": [
+   "dual mode",
+   "mode bit",
+   "privileged instruction",
+   "trap",
+   "exception (error trap)",
+   "system call",
+   "application programming interface (API)",
+   "run-time environment (RTE)",
+   "system-call interface",
+   "syscall table",
+   "parameter block",
+   "shell",
+   "strace"
+  ],
+  "tableShapes": [
+   [
+    4,
+    2
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    4,
+    13
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    2
+   ]
+  ]
+ },
+ "lesson_1.3": {
+  "number": "1.3",
+  "title": "The Structures Census",
+  "id": "os-the-structures-census",
+  "prereq": [
+   "os-system-calls-kernel-versus-user"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch1-2",
+   "cs-os-web-the-systemd"
+  ],
+  "concepts": [
+   "monolithic kernel",
+   "the layered approach",
+   "THE system",
+   "microkernel",
+   "message passing",
+   "loadable kernel modules",
+   "hybrid structure",
+   "XNU",
+   "the design-space trade"
+  ],
+  "objectivesCount": 4,
+  "blockKindSeq": "heading>para>para>callout>para>para>heading>para>para>para>para>callout>callout>para>terms>heading>para>para>callout>figure>para>para>table>para>example>heading>para>para>figure>para>para>para>para>example>callout>terms>heading>para>para>para>para>example>para>callout>para>terms>heading>para>table>figure>para>para>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 30,
+   "callout": 7,
+   "terms": 3,
+   "figure": 3,
+   "table": 2,
+   "example": 3,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "7dd1e26669aed3d7",
+   "a6cd56335f55645b",
+   "ae49c37ff0970518"
+  ],
+  "quizKeys": [
+   3,
+   0,
+   2,
+   1,
+   4
+  ],
+  "exerciseAnswers": [
+   "Monolithic \u2014 traditional UNIX \u00b7 layered \u2014 THE \u00b7 microkernel \u2014 QNX (and Mach) \u00b7 modules \u2014 Linux LKMs (pioneered by Solaris) \u00b7 hybrid \u2014 macOS XNU (and Windows NT).",
+   "(a) level 1 \u00b7 (b) level 2 \u00b7 (c) level 3 \u00b7 (d) level 4 \u00b7 (e) level 5.",
+   "Monolith: one crossing each way and nothing else structural. Microkernel: multiple crossings, a copy and a context switch at every hop \u2014 the tax, paid on every read.",
+   "modprobe resolves dependencies, insmod links the object code into the running kernel, lsmod confirms the load \u2014 and the crash blast radius is NOT reduced: the loaded module still lives in kernel space.",
+   "Monolithic: kernel panic, repaired by a rebuild and a reboot. Modular: the same panic, but repaired by unloading and reloading the module. Microkernel: a dead user-space server, restarted while everything else runs on.",
+   "Performance pulls in and reliability pushes out; NT moved its layers in, XNU merged two kernels into one address space, and Linux modularized its monolith \u2014 every shipped kernel is a negotiated settlement, not a pure structure."
+  ],
+  "termNames": [
+   "monolithic structure",
+   "single address space",
+   "tight coupling",
+   "kernel panic",
+   "layered approach",
+   "THE system",
+   "abstract device",
+   "microkernel",
+   "message passing",
+   "context switch",
+   "loadable kernel module (LKM)",
+   "kernel extension (kext)",
+   "hybrid structure",
+   "operating-system personality"
+  ],
+  "tableShapes": [
+   [
+    3,
+    6
+   ],
+   [
+    6,
+    5
+   ]
+  ]
+ },
+ "lesson_1.4": {
+  "number": "1.4",
+  "title": "A Linux Boots: the Live Tour",
+  "id": "os-a-linux-boots-the-live-tour",
+  "prereq": [
+   "os-the-structures-census"
+  ],
+  "sources": [
+   "cs-os-hlw3e-ch1-5-6",
+   "cs-os-web-the-systemd"
+  ],
+  "concepts": [
+   "firmware",
+   "BIOS and UEFI",
+   "MBR and GPT",
+   "the bootloader",
+   "GRUB2",
+   "vmlinuz and initramfs",
+   "early user space",
+   "PID 1",
+   "systemd units",
+   "the boot log"
+  ],
+  "objectivesCount": 4,
+  "blockKindSeq": "heading>para>para>para>para>list>para>figure>callout>callout>para>heading>para>para>para>example>para>para>figure>terms>heading>para>para>algorithm>para>para>callout>heading>para>para>callout>para>para>para>figure>example>callout>terms>heading>para>para>para>table>para>para>callout>heading>para>para>para>example>para>para>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 30,
+   "list": 1,
+   "figure": 3,
+   "callout": 6,
+   "example": 3,
+   "terms": 3,
+   "algorithm": 1,
+   "table": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "2b6a6a46844beafb",
+   "b24ff75355dfd648",
+   "806342be0f59c3aa"
+  ],
+  "quizKeys": [
+   1,
+   0,
+   4,
+   2,
+   3
+  ],
+  "exerciseAnswers": [
+   "b \u2192 f \u2192 d \u2192 e \u2192 a \u2192 c \u2014 firmware, bootloader, kernel startup, initramfs, init and PID 1, login.",
+   "446 bytes \u2014 and that is why GRUB2's first leg does nothing but load the second.",
+   "Stage 2's hand-off (the command line) and the start of stage 5 (systemd running as PID 1) \u2014 with root= naming the real root and ro deferring writes until fsck passes.",
+   "A: UEFI \u2192 GPT, with grubx64.efi on the FAT32 ESP; B and C: BIOS \u2192 MBR, with boot.img starting in sector 0's 446 bootstrap bytes and core.img after it.",
+   "Units activate along a dependency graph as they become ready; Wants is preferred because it starts dependencies without propagating their failures, so one broken service cannot cascade into an unbootable machine.",
+   "The PID-file era lost the forked workers; cgroups keep every descendant in the unit's control group, so stopping the unit really stops all of it."
+  ],
+  "termNames": [
+   "firmware",
+   "BIOS",
+   "POST",
+   "UEFI",
+   "EFI System Partition (ESP)",
+   "Secure Boot",
+   "MBR",
+   "GPT",
+   "boot loader",
+   "efibootmgr",
+   "GRUB2",
+   "boot.img",
+   "core.img",
+   "vmlinuz",
+   "kernel command line",
+   "initramfs",
+   "pivot_root",
+   "PID",
+   "PID 0",
+   "PID 1",
+   "init",
+   "systemd",
+   "unit",
+   "target",
+   "default.target",
+   "cgroup",
+   "getty",
+   "display manager",
+   "dmesg",
+   "journalctl -b"
+  ],
+  "tableShapes": [
+   [
+    3,
+    11
+   ]
+  ]
+ },
+ "lesson_1.R": {
+  "number": "1.R",
+  "title": "Unit 1 Completion Review",
+  "id": "os-unit-1-completion-review",
+  "prereq": [
+   "os-the-manager-layer-and-its-illusions",
+   "os-system-calls-kernel-versus-user",
+   "os-the-structures-census",
+   "os-a-linux-boots-the-live-tour"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch1-2",
+   "cs-os-hlw3e-ch1-5-6",
+   "cs-os-web-syscalls",
+   "cs-os-web-the-systemd"
+  ],
+  "concepts": [
+   "the manager recap",
+   "the three illusions",
+   "the nine services",
+   "dual mode and the trap",
+   "the six syscall categories",
+   "the five structures",
+   "the six boot stages",
+   "the exam map"
+  ],
+  "objectivesCount": 4,
+  "blockKindSeq": "heading>para>para>para>para>para>para>list>callout>example>heading>para>para>terms>table>figure>para>callout>heading>para>figure>para>para>callout>example>heading>callout>table>para>para>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 4,
+   "para": 15,
+   "list": 1,
+   "callout": 4,
+   "example": 2,
+   "terms": 1,
+   "table": 2,
+   "figure": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "de83163c12f77c03",
+   "0c59a7cb9567bb21"
+  ],
+  "quizKeys": [
+   2,
+   3,
+   1,
+   0,
+   4
+  ],
+  "exerciseAnswers": [
+   "getpid 39 \u2192 information maintenance \u00b7 pipe 22 \u2192 communications \u00b7 ioctl 16 \u2192 device management \u00b7 chmod 90 \u2192 protection \u00b7 exit_group 231 \u2192 process control.",
+   "firmware \u2192 bootloader (GRUB2) \u2192 kernel startup \u2192 initramfs \u2192 init, PID 1 (systemd) \u2192 login.",
+   "the exclusive machine \u2192 ch.2 + ch.3 \u00b7 endless memory \u2192 ch.6 \u00b7 durable named files \u2192 ch.7.",
+   "clone = 56 came first; fork = 57 is the alias built on it \u2014 the flashcard swapped the two.",
+   "The hops: the call in user mode (bit 1) \u2192 the trap (bit flips 1 \u2192 0) \u2192 table dispatch to write \u2192 the driver writes 6 bytes \u2192 return 6 with the bit back to 1 \u2192 and hello finally ends through exit_group = 231.",
+   "446 + 64 + 2 = 512 bytes; the 64 table bytes = 4 \u00d7 16-byte entries (4 primary partitions); GPT answers with 128 entries of 128 bytes in LBA 2-33 behind a protective MBR.",
+   "(a) 0 \u00b7 (b) 1 \u00b7 (c) 2 \u00b7 (d) 3 \u00b7 (e) 4 \u00b7 (f) 5.",
+   "(a) error detection, user-facing \u00b7 (b) protection and security, system-facing \u00b7 (c) resource allocation, system-facing \u00b7 (d) logging (accounting), system-facing \u00b7 (e) file-system manipulation, user-facing.",
+   "journalctl -b \u2014 systemd's boot log for the current boot; dmesg \u2014 the live kernel ring buffer; /var/log/ \u2014 the classic logs; read them in that order on a systemd machine.",
+   "Monolithic for single-address-space speed; modules (insmod, lsmod, modprobe) for run-time extensibility without rebuild or reboot; the microkernel's reliability win was traded away because message passing taxes every service call.",
+   "The circularity: root-disk drivers are loadable modules (files), and files need a mounted filesystem. The initramfs breaks it as a first, memory-resident root carrying the drivers, then pivots (pivot_root) to the real root.",
+   "Two levels suffice because the trust decision is binary (privileged or not) and the mode bit is portable hardware; intermediate rings would isolate drivers but add per-crossing overhead and hardware coupling \u2014 which is why rings 1 and 2 stay empty in mainstream systems."
+  ],
+  "termNames": [
+   "census",
+   "load-bearing sentence",
+   "illusion",
+   "trust boundary",
+   "trap",
+   "syscall category",
+   "kernel structure",
+   "boot stage",
+   "systemd unit"
+  ],
+  "tableShapes": [
+   [
+    4,
+    16
+   ],
+   [
+    3,
+    4
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "1.1": 8286,
+  "1.2": 10436,
+  "1.3": 8985,
+  "1.4": 9100,
+  "1.R": 8305
+ }
+}
