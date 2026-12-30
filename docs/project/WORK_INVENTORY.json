@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-30 07:12:11 (Asia/Kolkata)",
+  "generated": "2026-12-30 08:56:51 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -55892,22 +55892,205 @@
         "description": "The design discipline itself: the design process, codes and standards, factor of safety and its honest choice; design for static loading with the failure theories (maximum principal stress, shear, distortion energy); stress concentration factors; then fatigue — the S-N diagram, endurance limit and its modifying factors, fluctuating stresses by Goodman and Gerber/Soderberg, cumulative damage named; and the element catalogue priced by GATE — bolted, riveted and welded joints; shafts under combined bending and torsion with keys and couplings; spur, helical, bevel and worm gearing as loaded members (the Lewis form factor and wear loads); sliding and rolling-contact bearings with the Petroff/Sommerfeld glimpse and bearing-life arithmetic; springs (tension/compression, torsion); brakes and clutches; and the design synthesis that closes the mechanical branch’s core. Cross-references Strength of Materials (the stress engines), Materials Science (material selection) and Theory of Machines (the kinematics behind every element).",
         "status": "planned",
         "chaptersPlanned": 9,
-        "chaptersWritten": 0,
+        "chaptersWritten": 1,
         "chapters": [
           {
             "number": 1,
             "slug": "the-design-discipline",
             "title": "The Design Discipline",
             "summary": "Design versus analysis; the design process from specification to drawing; standards and codes as the profession’s memory; the factor of safety priced honestly against uncertainty in material, load and manufacture; allowable stresses and the design equation; and the economic and manufacturing considerations that make a sized part a real part.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Design Process and Its Codes",
-              "Factor of Safety Priced Honestly",
-              "From Stress to Dimension"
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "md-design-process-and-codes",
+                "number": "1.1",
+                "title": "The Design Process and Its Codes",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7347,
+                "readMins": 37,
+                "concepts": [
+                  "machine design",
+                  "design process",
+                  "specification",
+                  "synthesis",
+                  "analysis",
+                  "codes and standards",
+                  "standard parts",
+                  "preferred sizes",
+                  "design factor"
+                ],
+                "objectives": [
+                  "Name the seven rungs of the design process in order so you can place any machine task on the right rung.",
+                  "Sort designs into the three species so you can declare how much proof a project still owes.",
+                  "Spin the twelve considerations over any design so you can catch the forgotten spoke before the shop does.",
+                  "Read the codes landscape (ISO, ASME with B1.1, B18, B30, AGMA, SAE, AISC, BIS) and walk a computed size UP the R10 stock ladder so you can buy honest sizes."
+                ],
+                "prerequisites": [
+                  "tom-critical-speed-whirling"
+                ],
+                "sources": [
+                  "eng-md-ch1-shigley-toc",
+                  "eng-md-ch1-khurmi-considerations",
+                  "eng-md-ch1-codes-landscape",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "para": 20,
+                  "figure": 6,
+                  "heading": 10,
+                  "callout": 6,
+                  "example": 5,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 4,
+                  "insight": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 9
+              },
+              {
+                "id": "md-factor-of-safety-priced",
+                "number": "1.2",
+                "title": "Factor of Safety Priced Honestly",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7395,
+                "readMins": 37,
+                "concepts": [
+                  "factor of safety",
+                  "allowable stress",
+                  "working stress",
+                  "yield strength",
+                  "ultimate strength",
+                  "design factor",
+                  "uncertainty",
+                  "reliability",
+                  "margin"
+                ],
+                "objectives": [
+                  "State n = S/σ with the ductile/brittle strength switch so you can price any part honestly.",
+                  "Run the design route σ_w = S/n so you can turn a chosen n into a permitted stress and an area.",
+                  "Audit a bought part (A_act, σ_act, n_act) so you can prove the rounding bought margin.",
+                  "Apply the design factor nd on the load and the identity n_real = n_static × nd so you can promise and then measure safety.",
+                  "Recite the uncertainty ladder and the cost truth so you can defend your chosen n as priced, never guessed."
+                ],
+                "prerequisites": [
+                  "md-design-process-and-codes"
+                ],
+                "sources": [
+                  "eng-md-ch1-shigley-toc",
+                  "eng-md-ch1-khurmi-considerations",
+                  "eng-md-ch1-fos-web",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "para": 14,
+                  "heading": 7,
+                  "callout": 4,
+                  "figure": 6,
+                  "example": 4,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 4
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 9
+              },
+              {
+                "id": "md-from-stress-to-dimension",
+                "number": "1.3",
+                "title": "From Stress to Dimension",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6388,
+                "readMins": 32,
+                "concepts": [
+                  "design equation",
+                  "axial sizing",
+                  "double shear",
+                  "bending stress",
+                  "section modulus",
+                  "stress concentration",
+                  "Kt",
+                  "preferred sizes",
+                  "audit"
+                ],
+                "objectives": [
+                  "Price an area FIRST from the design equation — A = P ÷ σw for the axial tie, A = P ÷ (2·τw) per plane for the pin in double shear, Z = M ÷ σw for the beam in bending — and say why the equation runs backward from the analysis book’s forward walk.",
+                  "Walk the full sizing ladder three times on one frame: the tie bar 192 mm² EXACT to d 15.635280 to the 16 mm shelf size, the pin 96 mm² EXACT to d 11.055813 to the 12 mm shelf size, the beam 12,000 mm³ EXACT to the 30 × 60 plate at 18,000 mm³ EXACT.",
+                  "Close every walk with the audit: buy the preferred size, re-compute the real stress (119.366207, 53.051648, 83.333333 MPa) and re-read the real safety factor (2.094395, 2.356194, 3.0 EXACT).",
+                  "Glimpse the geometry tax: a cotter hole reads Kt = 3 by Kirsch 1898, so the 40 × 8 tie peaks at 225 MPa EXACT and its margin drops to 1.111111 — then fix it honestly by upsizing to 50 × 8 (1.388889) and name the elliptical law Kt = 1 + 2a ÷ b.",
+                  "Buy from the stock ladder, never from the calculator: the R10 step of 1.258925, the ladder 10 to 50 mm, and the four rounding walks 15.635280 → 16, 11.055813 → 12, 18.499913 → 20, 22.111626 → 25.",
+                  "Carry the chapter close: the ladder walked end to end from need to codes to n to dimension, and the next chapter named — static loading and the failure theories."
+                ],
+                "prerequisites": [
+                  "md-factor-of-safety-priced"
+                ],
+                "sources": [
+                  "eng-md-ch1-shigley-toc",
+                  "eng-md-ch1-kt-kirsch",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 18,
+                  "callout": 4,
+                  "terms": 1,
+                  "figure": 6,
+                  "example": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 1,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 21130
           },
           {
             "number": 2,
@@ -114241,13 +114424,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 746,
-      "totalLines": 933469,
+      "totalLines": 933460,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 888574,
+        "src/data/library (content model + books)": 888565,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -114483,12 +114666,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -225291,33 +225836,135 @@
           "del": 548
         }
       ]
+    },
+    {
+      "sha": "687efcf0977dd1e47d964dc2f59244555a849c09",
+      "short": "687efcf0",
+      "date": "2026-12-30 01:42",
+      "message": "eli5 retrofit lane: RUN 10 run-end — java-programming stands 4 of 9 (ch.3 + ch.4 closed and shipped at their own gates this fire: 0dd005dd, 44cd9b2d, both ls-remote verified); ledgers: PROGRESS +eli5Run10, WORKLOG + DETAILED_LOG entries (root + twins), WORK_INVENTORY regenerated; the pointer -> RUN 11 DEBT-FIRST: finish the book (ch.5-9 + the book close + the ch.1/ch.2 summary debts; all grounds banked); the laws learned recorded (the anchor gate catches missing 'In five-year-old words:' glosses; the pack-before-build law: the reader serves packed payloads); the campaign wave 69-for-70 across the four books; no token",
+      "filesChanged": 8,
+      "insertions": 2379,
+      "deletions": 2133,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 1043,
+          "del": 1033
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ELI5_RETROFIT_POINTER.json",
+          "add": 9,
+          "del": 7
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 1045,
+          "del": 1035
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 262,
+          "del": 58
+        }
+      ]
+    },
+    {
+      "sha": "b2ad8f1763e6539a670cb9c6d7e84905512cc31b",
+      "short": "b2ad8f17",
+      "date": "2026-12-30 02:23",
+      "message": "eng lane RUN 54 bank-first: machine-design ch.1 'The Design Process and Its Codes' ground banked whole pre-prose — pin_check_md1.py 87/87 ALL GREEN (M1 the crate-lift frame: W = 12 kN declared, rope legs 6000 N, pin 12 kN double shear, tie 24 kN EXACT at 30 deg, jib 20.784610 kN, M = 1,500,000 N·mm EXACT; M2 the working-stress law: sigma_w = 125 EXACT, tau_w = 62.5 EXACT by the Tresca half-yield; M3 the tie walk 192 EXACT -> 15.635280 -> 16 -> 119.366207 -> 2.094395; M4 the pin walk 96 EXACT -> 11.055813 -> 12 -> 53.051648 -> 2.356194 (3·pi/4) with the single-shear contrast 192 EXACT; M5 the beam walk Z 12,000 EXACT -> b^3 18,000 EXACT -> 26.207414/52.414827 -> 30x60 -> 83.333333 -> 3.0 EXACT; M6 the Kt witness 75 -> 225 EXACT -> 1.111111 + the 50x8 upsize 1.388889 + the elliptical law 5/3/2; M7 the FoS witnesses 2.094395 / 5 EXACT / shock 384 EXACT -> 22.111626 -> 25 / the nd = 1.4 walk 33.6 EXACT -> 268.8 EXACT -> 18.499913 -> 20 with the n_real = 2.8 EXACT identity; M8 the R10 codes ladder 1.258925 + the raw series + the four rounding walks; M9 the 7-rung process + 3 species + 12 considerations + Shigley's 15 sections; 5 hand-constant slips CAUGHT pre-prose); probe_md1_keys.py seated the three keys FREE vs the fresh LIVE census 1,190 lessons / 838 distinct keys dumped 2026-12-30T02:15:39.250Z, disjoint from the carried tm seated keys, pairwise spreads 3/5/3: md101 [4,4,3,2,0] / md102 [4,3,1,4,0] / md103 [1,3,2,4,2]; the master plan MD_CH01_MASTER_PLAN.md + the three born-ELI5 specs (spec-md101/102/103.md) committed before any prose (the bank-first law); no lesson in flight; no token",
+      "filesChanged": 8,
+      "insertions": 761,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/md-ch01-wip/MD_CH01_MASTER_PLAN.md",
+          "add": 112,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch01-wip/quiz_census.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch01-wip/seated_keys.json",
+          "add": 28,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch01-wip/spec-md101.md",
+          "add": 101,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch01-wip/spec-md102.md",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch01-wip/spec-md103.md",
+          "add": 104,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_md1.py",
+          "add": 243,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe_md1_keys.py",
+          "add": 80,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 267,
+    "chaptersWritten": 268,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1190,
-    "wordsAuthored": 9118885,
-    "termsDefined": 10551,
-    "quizItems": 5950,
-    "exerciseQuestions": 13824,
+    "lessonsWritten": 1193,
+    "wordsAuthored": 9140015,
+    "termsDefined": 10577,
+    "quizItems": 5965,
+    "exerciseQuestions": 13869,
     "blockTotals": {
-      "para": 27658,
-      "callout": 7345,
-      "heading": 7897,
+      "para": 27710,
+      "callout": 7359,
+      "heading": 7921,
       "list": 1017,
-      "terms": 1510,
+      "terms": 1513,
       "image": 157,
       "equation": 1338,
-      "figure": 4528,
+      "figure": 4546,
       "derivation": 1839,
       "table": 2396,
-      "example": 3964,
-      "quiz": 1190,
-      "exercises": 1194,
+      "example": 3978,
+      "quiz": 1193,
+      "exercises": 1197,
       "formula": 3296,
       "algorithm": 587,
       "definition": 3,

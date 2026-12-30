@@ -1,9 +1,13 @@
 import type { Book, Chapter } from '../../../types'
+import { chapter1 } from './ch-01'
 
 /**
  * Machine Design — the fourth book of the Engineering shelf (Mechanical branch).
  *
- * STATUS: PLANNED (Engineering full-shelf planning pass, 2026-11-16) — 9 chapters /
+ * STATUS: IN PROGRESS (ENG RUN 54, 2026-12-30) — ch.1 'The Design Discipline'
+ * COMPLETE (3 of 3 — closed ENG RUN 54, md101 + md102 swarm-staged whole, md103
+ * orchestrator direct-write, all three seats BORN ELI5); chs 2-9 planned —
+ * 9 chapters /
  * 63 planned lessons, zero written. Lesson ids will use the `md-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -24,20 +28,7 @@ import type { Book, Chapter } from '../../../types'
  *   confirmed via the open PDF TOC read this pass).
  */
 const chapters: Chapter[] = [
-  {
-    number: 1,
-    slug: 'the-design-discipline',
-    title: 'The Design Discipline',
-    summary:
-      'Design versus analysis; the design process from specification to drawing; standards and codes as the profession\u2019s memory; the factor of safety priced honestly against uncertainty in material, load and manufacture; allowable stresses and the design equation; and the economic and manufacturing considerations that make a sized part a real part.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Design Process and Its Codes',
-      'Factor of Safety Priced Honestly',
-      'From Stress to Dimension',
-    ],
-  },
+  chapter1,
   {
     number: 2,
     slug: 'static-loading-and-failure-theories',
