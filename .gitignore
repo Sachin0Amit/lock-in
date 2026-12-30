@@ -2790,3 +2790,6 @@ docs/research/tm-ch05-wip/*.expanded.json
 !/scripts/e2e-macro5.sh
 !/scripts/e2e-macro5-lesson.page.js
 !/tsconfig.macro-ch05.json
+
+# exam-gap RUN 60: the hindi ch.6 bank (the ground + seat A staged whole; seats B/C/D deferred to RUN 61 per the 35-minute law)
+!/docs/research/hindi-ch06-wip/

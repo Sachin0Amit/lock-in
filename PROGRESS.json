@@ -6434,5 +6434,21 @@
    "vlm": "dark CLEAN x4"
   },
   "notes": "the wave died empty 4-for-4 + the solo relaunch died empty (degraded-gateway law, 7th cycle) — all four seats orchestrator direct-write on the banked specs; the duplicate planned ch.9 stub RUN 52 left behind repaired out of book.ts; the book status flipped to complete"
+ },
+ "examGapRun60": {
+  "run": "examGapRun60",
+  "date": "2026-12-30",
+  "job": "555249",
+  "fire": "07:20 IST scheduled (trace cron-agent-loop-202612300720)",
+  "chapter": "hindi ch.6 'The Reading and Writing' OPENED — the ground banked whole (pin_check_hindi6.py 54/54 pre-prose) + seat A staged COMPLETE (6.1 'The Reading Ladder', part-hin601 + v-hin601, ENGINE 95/95, 7,300 counted words, 3,839 Devanagari codepoints); seats B/C/D died empty twice (the degraded-gateway law, eighth cycle) and are deferred to RUN 61 per the retry-once + 35-minute laws; book.ts untouched — ch.6 stays planned, no lesson in flight, the bank assembles at RUN 61's open",
+  "ground": "REFERENCE pins: the 4-rung drill ladder (बुनियाद 8/200 -> कहानी 15/600 -> प्रेमचंद -> समाचार), the Premchand census (1880/1936, गोदान 1936, 5 real tales + canonical witnesses), the 6 headline moves + 3 composed 13->7/14->7/13->7 pairs, the personal-letter 6-part + official 8-part frames, the nibandh 60/180/60 fifths split, the story's 5 beats, the précis's 5 disciplines + the VERBATIM 120->40 worked pair, the dictionary's 5 fields + CSTT 1961/OLA 1963, the wpm arithmetic 120/160 + the 4-band rubric + the 3-reading protocol; 4 quiz keys free vs the LIVE census (1,190 lessons / 838 distinct keys)",
+  "seats": {
+   "6.1": "hin-reading-ladder BANKED STAGED-WHOLE, 7,300 counted words, key [4,4,1,0,2], 5 body figures + 4 solution-figure minis, engine 95/95, born ELI5",
+   "6.2": "hin-letter-nibandh SPEC BANKED (key [0,4,0,3,2], personal 6-part/official 8-part frames, 60/180/60 fifths) — seat died empty twice, authors at RUN 61",
+   "6.3": "hin-story-precis SPEC BANKED (key [2,4,2,4,1], 5 beats + 5 disciplines + the verbatim 120->40 pair) — seat died empty twice, authors at RUN 61",
+   "6.4": "hin-dictionary-fluency SPEC BANKED (key [1,2,3,3,0], 5 fields + CSTT 1961 + wpm 120/160 + 4 bands) — seat died empty twice, authors at RUN 61"
+  },
+  "research": "cbse-boards row extended add-only (the OFFICIAL CBSE class 9-10 Hindi Course A 002 2025-26 PDF: the खंड census 14/16/30/20, the ~100-word informal letter, the ~250-word अपठित गद्यांश); upsc-cse row extended add-only (Paper A compulsory-language census: 300 marks qualifying, comprehension/précis/usage/essay/translation); SOURCE_LOG key hin-ch06-ground",
+  "next": "RUN 61 resumes hindi ch.6: seats B/C/D on the banked specs (STAGE-EARLY), then assemble_hindi6.py + verify-hindi-ch06.ts + the full gate battery per the RUN 59 method; then the pointer -> the rotation's slot 6 (humanities) with the hss-lane collision check"
  }
 }

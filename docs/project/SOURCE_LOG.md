@@ -62,3 +62,10 @@ STUDY-NEVER-REPRODUCE absolute: every register, construction, figure and exercis
 - **ugc-net** (registry row add-only extension): the Economics paper-II unit-2 inflation-unemployment register
   now maps to the WRITTEN macro ch.5 lessons (the AD-AS assembly, the AS register, the Phillips arithmetic with
   the NAIRU name, the sacrifice ratio at SR = 1/β) — no topic gap; the bibliographic anchors above banked.
+
+## hin-ch06-ground (exam-gap RUN 60, 2026-12-30)
+- **cbse-hindi-a-002-2025-26** — the OFFICIAL CBSE class 9-10 Hindi Course A (code 002) 2025-26 curriculum PDF, cbseacademic.nic.in/web_material/CurriculumMain26/Sec/Hindi_A_Sec_2025-26.pdf (verified live this fire): the class-10 four-section structure (अपठित बोध 14 / व्यावहारिक व्याकरण 16 / पाठ्यपुस्तक 30 / रचनात्मक लेखन 20), the अनौपचारिक पत्र at ~100 words on one topic, the अपठित गद्यांश at ~250 words — the reading-ladder + letter/nibandh lessons' exam frame (registry row cbse-boards extended add-only).
+- **upsc-paper-a-compulsory** — the UPSC compulsory Indian-language Paper A register (upsc.gov.in CSE mains rules; corroborated live across VisionIAS/Testbook/IASExamPortal 2025-26): 300 marks qualifying, comprehension + précis + usage/vocabulary + short essay + translation — the précis lesson's exam frame (registry row upsc-cse extended add-only).
+- **premchand-census** — the real anchors: Munshi Premchand born 1880, died 1936; गोदान 1936; the five starter tales ईदगाह / पंच परमेश्वर / बड़े भाई साहब / पूस की रात / नमक का दारोगा with the canonical witnesses (हामिद's चिमटा for अमीना; जुम्मन शेख and अलगू चौधरी) — standard literary registers, plot detail kept to the canonical.
+- **cstt-1961-ola-1963** — the real dictionary-era anchors: the केंद्रीय वैज्ञानिक तथा औद्योगिक शब्दावली आयोग (CSTT) set up 1961; the Official Languages Act 1963 — standard Rajbhasha references.
+- The drill ladders, headline moves, letter/nibandh frames, précis disciplines, dictionary field anatomy, wpm rubric and band labels are the BOOK'S OWN composed frames, labelled honestly as such in every lesson (never attributed to a real study or a real dated headline).
