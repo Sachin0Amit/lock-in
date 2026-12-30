@@ -1,15 +1,17 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
+import { chapter3 } from './ch-03'
 
 /**
  * Machine Design — the fourth book of the Engineering shelf (Mechanical branch).
  *
- * STATUS: IN PROGRESS (ENG RUN 55, 2026-12-30) — ch.1 'The Design Discipline'
- * COMPLETE (3 of 3 — closed ENG RUN 54) and ch.2 'Static Loading and the
- * Failure Theories' COMPLETE (3 of 3 — closed ENG RUN 55, all three seats
+ * STATUS: IN PROGRESS (ENG RUN 56, 2026-12-31) — ch.1 'The Design Discipline'
+ * COMPLETE (3 of 3 — closed ENG RUN 54), ch.2 'Static Loading and the
+ * Failure Theories' COMPLETE (3 of 3 — closed ENG RUN 55) and ch.3 'Fatigue
+ * and the S-N Diagram' COMPLETE (3 of 3 — closed ENG RUN 56, all three seats
  * orchestrator direct-write on the banked specs, all BORN ELI5);
- * chs 3-9 planned — 9 chapters /
+ * chs 4-9 planned — 9 chapters /
  * 63 planned lessons, zero written. Lesson ids will use the `md-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -32,20 +34,7 @@ import { chapter2 } from './ch-02'
 const chapters: Chapter[] = [
   chapter1,
   chapter2,
-  {
-    number: 3,
-    slug: 'fatigue-and-the-s-n-diagram',
-    title: 'Fatigue and the S-N Diagram',
-    summary:
-      'Fatigue as a named mechanism (crack initiation and growth); the S-N diagram and the endurance limit; the modifying factors — surface, size, load, temperature; fluctuating stress vocabulary (mean and amplitude); the Goodman line, Soderberg and Gerber designs; stress concentration under fatigue; and cumulative damage by Miner\u2019s rule priced.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Endurance Limit and Its Modifiers',
-      'Goodman, Soderberg, Gerber',
-      'Cumulative Damage by Miner\u2019s Rule',
-    ],
-  },
+  chapter3,
   {
     number: 4,
     slug: 'joints-bolted-riveted-welded',

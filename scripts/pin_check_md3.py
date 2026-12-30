@@ -225,6 +225,36 @@ try:
 except FileNotFoundError:
     chk_true("seated_keys.json present", False)
 
+print("== M17: the prose-secondary reads (the student-checkable arithmetic on the QUOTED 6-dp factors) ==")
+ka_r = round(ka, 6)
+kb_r = round(kb, 6)
+Se_r = round(Se, 6)
+chk_true("quoted ka agrees with engine to 6dp", ka_r == 0.827878)
+chk_true("quoted kb agrees with engine to 6dp", kb_r == 0.855797)
+chk_true("quoted Se agrees with engine to 6dp", Se_r == 190.656140)
+kb8 = 1.24 * 8 ** -0.107
+near("kb at 8 mm", kb8, 0.992638)
+kb16 = 1.24 * 16 ** -0.107
+near("kb at 16 mm", kb16, 0.921681)
+kb51 = 1.24 * 51 ** -0.107
+near("kb at 51 mm", kb51, 0.814164)
+chain_HR_1 = 300.0 * 0.495626
+near("hot-rolled chain step 1: 300*0.495626", chain_HR_1, 148.687800)
+chain_HR_2 = chain_HR_1 * kb_r
+near("hot-rolled chain step 2: *0.855797", chain_HR_2, 127.246573)
+chain_HR_3 = chain_HR_2 * kc_torsion
+near("hot-rolled chain step 3: *0.59 torsion", chain_HR_3, 75.075478)
+shelf_HR_tors = chain_HR_3 * ke
+near("hot-rolled torsion shelf: *ke 0.897", shelf_HR_tors, 67.342704)
+shelf_polished = 300.0 * kb_r * ke
+near("polished shelf: 300*0.855797*0.897", shelf_polished, 230.294973)
+shelf_ke99 = Se_r * ke99 / ke
+near("99 percent shelf: 190.656140*0.814/0.897", shelf_ke99, 173.014602)
+shelf_barB = Se_r * 0.495626 / 0.827878
+near("bar B shelf: 190.656140*0.495626/0.827878", shelf_barB, 114.140175)
+shelf_tors = Se_r * kc_torsion
+near("torsion shelf: 190.656140*0.59", shelf_tors, 112.487123)
+
 print(f"\nTOTAL {count[0]} checks, {len(fails)} FAIL")
 if fails:
     print("FAILURES:")
