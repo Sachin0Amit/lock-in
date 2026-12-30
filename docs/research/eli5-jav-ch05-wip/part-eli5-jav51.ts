@@ -6,15 +6,15 @@ export const blocks51a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The Kalsubai van leaves the Pune stand at dawn, and on the morning of the departure Divya — 25, Delhi, tier T, the trekker who booked the 500-rupee seat — calls the desk to say she cannot come. The 2026 season of the Sahyadri Trek Club has run clean so far: ch. 1 filed the roster, ch. 2 typed every column and taught the mean craft, ch. 3 built the Member objects through the constructor census, and ch. 4 signed the contracts and cashed the Refundable default. Every one of those chapters had one quiet assumption baked into it: when a method is asked a question, it answers with a value. Now the club meets the case that breaks the assumption, because the honest answer to Divya’s call is not a number at all. It is a refusal — and this chapter, the robustness chapter, is about what a Java program does when the trip goes wrong.',
+    text: 'Here is the club’s morning. The Kalsubai van leaves the Pune stand at dawn. On the morning of the departure the phone rings. It is Divya — 25, Delhi, tier T, the trekker who booked the 500-rupee seat. She cannot come. Can you feel the desk go quiet? The 2026 season of the Sahyadri Trek Club has run clean so far. Ch. 1 filed the roster. Ch. 2 typed every column and taught the mean craft. Ch. 3 built the Member objects through the constructor census. Ch. 4 signed the contracts and cashed the Refundable default. But every one of those chapters had one quiet assumption baked into it. When a method is asked a question, it answers with a value. Now the club meets the case that breaks the assumption. The honest answer to Divya’s call is not a number at all. It is a refusal. And this chapter, the robustness chapter, is about what a Java program does when the trip goes wrong.',
   },
   {
     kind: 'para',
-    text: 'The old instinct is to smuggle the refusal through the return type. The desk’s first draft of the refund method returned an int, so the natural move was to reserve a special number: return -1 to mean "refused". Price that instinct honestly. A method’s return type is a promise about every value it can produce, and -1 is not a rupee amount any ledger will accept — yet nothing in the int type says so. The convention lives entirely in the programmers’ heads: every caller must remember to test for the magic number, the compiler cannot check a memory, and the one caller who forgets lets the -1 flow straight into the season’s arithmetic. A fee census that should read 10,400 quietly becomes 10,399, and nobody can say where the season lost a rupee.',
+    text: 'What did the old desk do with a refusal? It tried to sneak it out through the return type. The first draft of the refund method returned an int. So the natural move was to keep one special number aside: return -1 to mean "refused". Price that trick honestly. A method’s return type is a promise about every value it can produce. And -1 is not a rupee amount any ledger will accept. Yet nothing in the int type says so. The deal lives entirely in the programmers’ heads. Every caller must remember to test for the magic number. The compiler cannot check a memory. And the one caller who forgets lets the -1 flow straight into the season’s arithmetic. A fee census that should read 10,400 quietly becomes 10,399. Then nobody can say where the season lost a rupee.',
   },
   {
     kind: 'para',
-    text: 'The deeper trap is that a reserved number only works while it stays impossible as a real answer. A method that returns -1 to mean failure is honest only while -1 can never be a legal result — and the moment a ledger adds adjustment entries, or a distance method uses negative values for direction, the magic number collides with the domain. The second old instinct, returning null, prices no better: it pushes the same check onto every caller, and a forgotten null check does not fail at the line that returned the null — it fails three methods later as a NullPointerException, one of the five standard doors this lesson will name in the craft close. The stack trace then points at the innocent line that tripped over the reference, not at the guilty line that manufactured it. Both instincts share one flaw: the failure travels through the same door as the answer, wearing the same clothes.',
+    text: 'The trap gets deeper. A reserved number only works while it stays impossible as a real answer. Say a method returns -1 to mean failure. That is honest only while -1 can never be a legal result. The moment a ledger adds adjustment entries, the magic number collides with the domain. Or say a distance method uses negative values for direction. Collision again. The second old instinct, returning null, prices no better. It pushes the same check onto every caller. And a forgotten null check does not fail at the line that returned the null. It fails three methods later, as a **NullPointerException** — the failure that jumps out when code leans on a reference pointing at nothing. That is one of the five standard doors this lesson will name in the craft close. The **stack trace** — the printed diary of the failure’s journey — then points at the innocent line that tripped over the reference. Not at the guilty line that made the null. Both instincts share one flaw. The failure travels through the same door as the answer, wearing the same clothes.',
   },
   {
     kind: 'algorithm',
@@ -36,30 +36,30 @@ export const blocks51a: Block[] = [
     kind: 'callout',
     tone: 'definition',
     title: 'The exception, defined',
-    text: 'An exception is an object that carries failure information out of a method through an exit path separate from the return. When a method throws, it does not return a value at all: it exits immediately, execution does not resume at the caller’s next statement, and the runtime begins a search for an exception handler — code that can deal with this particular failure. The mission of the whole mechanism is exactly this transfer of control, from where the error occurred to a handler that can cope with it. And because an exception is a full-fledged object, it can carry more than a name: fields, accessors, a detailed message — the failure story in writing.',
+    text: 'An exception is an object that carries failure information out of a method through an exit path separate from the return. In five-year-old words: an exception is a parcel the method throws instead of answering. It leaves by its own door, not the return door. And inside the parcel rides the story of what went wrong. When a method throws, it does not return a value at all. It exits immediately. Execution does not resume at the caller’s next statement. Instead, the runtime begins a search for an **exception handler** — code that can deal with this particular failure. The mission of the whole mechanism is exactly this transfer of control: from where the error occurred, to a handler that can cope with it. And because an exception is a full-fledged object, it can carry more than a name. It can carry fields, accessors, and a detailed message. The failure story, in writing.',
   },
   {
     kind: 'para',
-    text: 'Java’s answer, then, is a second exit path. A method that cannot complete its task does not fabricate a number; it throws an object that encapsulates the error information. The throw happens in one breath — construct the exception object, hand it to the throw keyword — and from that moment the method’s own remaining statements are skipped, its return value is never produced, and control belongs to the exception-handling mechanism. The runtime walks down the call stack looking for a handler that matches the thrown object’s type, and if it finds one, the handler runs; if it finds none, the thread halts and the console receives the failure story — the exception’s class name, its message, and the stack trace of every method that was on the way. Ch. 2 taught that a program’s control flow was decisions and loops; this is the third kind, the one that travels.',
+    text: 'Java’s answer, then, is a second exit path. Think of a fire exit beside the front door. A method that cannot complete its task does not fabricate a number. It **throws** an object — the word means: hand the failure to the runtime, and leave at once. The throw happens in one breath. Construct the exception object. Hand it to the throw keyword. From that moment the method’s own remaining statements are skipped. Its return value is never produced. Control belongs to the exception-handling mechanism. The runtime walks down the call stack, looking for a handler that matches the thrown object’s type. If it finds one, the handler runs. If it finds none, the thread halts, and the console receives the failure story: the exception’s class name, its message, and the stack trace of every method that was on the way. Ch. 2 taught that a program’s control flow was decisions and loops. This is the third kind. The one that travels.',
   },
   {
     kind: 'terms',
     items: [
       {
         term: 'Exception',
-        def: 'An object thrown out of a method when the method cannot complete its task — the alternative exit path. Every exception object descends from the class Throwable, the single root of the hierarchy.',
+        def: 'An object thrown out of a method when the method cannot complete its task — the other exit path, beside the return. Every exception object descends from the class Throwable, the single root of the whole family.',
       },
       {
         term: 'Throw',
-        def: 'The act of handing an exception object to the runtime with the throw keyword: throw new RefundDeniedException("the van leaves"). The method exits immediately and returns no value.',
+        def: 'The act of handing an exception object to the runtime with the throw keyword: throw new RefundDeniedException("the van leaves"). The method exits at once and returns no value.',
       },
       {
         term: 'Exception handler',
-        def: 'A catch clause prepared to receive a thrown exception of a matching type and deal with it — the code the search is looking for. Catching an exception transfers control to the handler instead of letting the thread halt.',
+        def: 'A catch clause ready to receive a thrown exception of a matching type and deal with it — the code the search is looking for. Catching an exception hands control to the handler instead of letting the thread halt.',
       },
       {
         term: 'Uncaught exception',
-        def: 'A thrown exception for which no handler exists anywhere down the call stack. The thread of execution terminates and the console prints the exception’s type, message and stack trace.',
+        def: 'A thrown exception with no handler anywhere down the call stack. The thread of execution stops, and the console prints the exception’s type, message and stack trace.',
       },
       {
         term: 'Stack trace',
@@ -69,7 +69,7 @@ export const blocks51a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Before the hierarchy arrives, take the census of the doors through which an exception can leave a method — the ground book’s four situations, in the club’s own words. First, the method calls another method that declares a checked exception, and does not handle it: the failure passes straight through. Second, the method detects a condition it refuses to paper over and throws a checked exception itself, with a throw statement of its own. Third, the method commits a programming error — a bad cast, an out-of-bounds index, a null dereference — and the runtime throws on its behalf. Fourth, the runtime itself fails internally, which is nobody’s code and nobody’s fault to fix. The first two doors belong to the checked half of the tree and the compiler watches them; the third is the unchecked half, your responsibility in code; the fourth is the Error branch, and the next section prices all three honestly.',
+    text: 'Before the hierarchy arrives, count the doors. An exception can leave a method in four ways — the ground book’s four situations, in the club’s own words. Door one: the method calls another method that declares a checked exception, and does not handle it. The failure passes straight through. Door two: the method meets a condition it refuses to paper over, and throws a checked exception itself. Door three: the method commits a programming error — a bad cast, an out-of-bounds index, a null dereference — and the runtime throws on its behalf. Door four: the runtime itself fails internally. Nobody’s code. Nobody’s door to fix. The first two doors belong to the checked half of the tree, and the compiler watches them. The third is the unchecked half — your responsibility, in code. The fourth is the Error branch. The next section prices all three honestly.',
   },
   {
     kind: 'list',
@@ -86,20 +86,20 @@ export const blocks51a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Every exception object in Java, thrown by anyone anywhere, is an instance of a class descended from Throwable — that is the law of the root, and the name is honest: if it can be thrown, it is a Throwable. Below the root the tree splits exactly once into two branches: Error and Exception. The split is not decorative; it is the whole classification. Error describes the internal failures and resource-exhaustion situations of the Java runtime system itself — the virtual machine’s own collapse — and the ground book’s verdict is blunt: you should not throw an object of this type, there is little you can do when one occurs beyond notifying the user and trying to terminate gracefully, and such situations are rare. When doing ordinary Java programming, the branch that matters is Exception — and Exception immediately splits again.',
+    text: 'Every exception object in Java, thrown by anyone anywhere, is an instance of a class descended from **Throwable** — the one root of the whole family. Picture the tree on the club noticeboard. One grandparent at the top. Two children below. The grandchildren under them. The name is honest: if it can be thrown, it is a Throwable. Below the root, the tree splits exactly once, into two branches: **Error** and **Exception**. That split is not decoration. It is the whole classification. Error describes the internal failures and resource-exhaustion troubles of the Java runtime system itself — the virtual machine’s own collapse. The ground book’s verdict is blunt: you should not throw an object of this type. When one occurs, there is little you can do beyond notifying the user and trying to terminate gracefully. And such situations are rare. When doing ordinary Java programming, the branch that matters is Exception. And Exception immediately splits again.',
   },
   {
     kind: 'para',
-    text: 'The second split is the one this lesson prices: Exception divides into the exceptions that derive from RuntimeException and those that do not. The general rule of the ground book is the sharpest sentence in the chapter: a RuntimeException happens because you made a programming error; any other exception occurs because a bad thing, such as an I/O error, happened to your otherwise good program. Under RuntimeException live the failures that are your fault — a bad cast, an out-of-bounds array access, a null dereference — each one avoidable by a test the code could have run. Under the checked rest live the failures of the environment: trying to open a file that does not exist, trying to read past the end of a file, a network that went down between one sentence and the next. The distinction is honest even at the edges: you can check whether a file exists before opening it, but the file can be deleted in the instant after your check — existence depends on the environment, not just on your code.',
+    text: 'The second split is the one this lesson prices. **Exception** divides into the exceptions that derive from **RuntimeException** and those that do not. The general rule of the ground book is the sharpest sentence in the chapter. A RuntimeException happens because you made a programming error. Any other exception occurs because a bad thing, such as an I/O error, happened to your otherwise good program. Under RuntimeException live the failures that are your fault. A bad cast. An out-of-bounds array access. A null dereference. Each one avoidable by a test the code could have run. Under the checked rest live the failures of the environment. Trying to open a file that does not exist. Trying to read past the end of a file. A network that went down between one sentence and the next. The distinction is honest even at the edges. You can check whether a file exists before opening it. But the file can be deleted in the instant after your check. Existence depends on the environment, not just on your code.',
   },
   {
     kind: 'figure',
-    caption: 'The exception tree. Throwable is the single root; it splits into Error and Exception, and Exception splits again into RuntimeException and the checked rest. The club’s two classes hang where the design put them: RefundDeniedException on the checked side — a recoverable refusal — and RatingBugException on the RuntimeException side — a programming error. The law strip carries the census: Error and RuntimeException are unchecked, the checked rest is checked.',
+    caption: 'The exception tree — the family tree of failures. Throwable is the single root. It splits into Error and Exception, and Exception splits again into RuntimeException and the checked rest. The club’s two classes hang where the design put them. RefundDeniedException sits on the checked side — a refusal you can recover from. RatingBugException sits on the RuntimeException side — a programming error. The law strip carries the census: Error and RuntimeException are unchecked, the checked rest is checked.',
     svg: jav51TreeSvg(),
   },
   {
     kind: 'table',
-    caption: 'The hierarchy census — four names, one verdict each, and the club’s own classes placed on their branches.',
+    caption: 'The hierarchy census, one row per name — four official names, one verdict each, and the club’s own classes placed on their branches. Read it row by row: every row is a promise about who fixes what.',
     head: ['Name', 'Parent', 'The verdict', 'What it means for the club'],
     rows: [
       ['Throwable', 'the root', 'everything thrown descends from it', 'the one root of every failure object the club will ever throw'],
@@ -114,26 +114,26 @@ export const blocks51a: Block[] = [
     kind: 'callout',
     tone: 'historical',
     title: 'The name that lies: RuntimeException is a fossil',
-    text: 'The name RuntimeException confuses everyone who first meets it, because of course all exceptions happen at run time — the name cannot possibly mean "exceptions that occur at run time". The fossil record explains it: the name survives from the prehistory of Oak, the language that became Java, whose run-time component itself generated the out-of-bounds and null failures, while the I/O failures came from some other component. The name records who threw first, not when things happen. The modern reading is the verdict that matters: RuntimeException means "your fault — a programming error", and its precise legal meaning is simply unchecked. Every exam register cashes this: RuntimeException, unchecked, programming error — three facts, one name.',
+    text: 'The name RuntimeException confuses everyone who first meets it. Of course all exceptions happen at run time! So the name cannot possibly mean "exceptions that occur at run time". The fossil record explains it. The name survives from the prehistory of Oak, the language that became Java. In Oak, the run-time component itself generated the out-of-bounds and null failures, while the I/O failures came from some other component. The name records who threw first. Not when things happen. Names often outlive their reasons. The modern reading is the verdict that matters: RuntimeException means "your fault — a programming error". And its precise legal meaning is simply unchecked. Every exam register cashes this: RuntimeException, unchecked, programming error — three facts, one name.',
   },
   {
     kind: 'para',
-    text: 'The Java Language Specification turns the shape of the tree into the two-word vocabulary the rest of this book uses. Any exception that derives from the class Error or the class RuntimeException is an unchecked exception; every other exception — everything under Exception that is not under RuntimeException — is a checked exception. The names are literal: checked exceptions are checked, by the compiler, which verifies that you provide handlers for all of them; unchecked exceptions are exempt from that check, because they are either beyond your control or conditions you should never have allowed in the first place. That single sentence is the pinned compiler census of this lesson: an unhandled checked exception is a compile error, and an unhandled unchecked exception compiles happily and dies at run time — if and when it is ever thrown.',
+    text: 'Now for the law itself, in the grown-up book’s own words. The Java Language Specification turns the shape of the tree into the two-word vocabulary the rest of this book uses. Any exception that derives from the class Error or the class RuntimeException is an **unchecked exception**. Every other exception — everything under Exception that is not under RuntimeException — is a **checked exception**. The names are literal. Checked exceptions are checked, by the compiler. It verifies that you provide handlers for all of them. Unchecked exceptions are exempt from that check. They are either beyond your control, or conditions you should never have allowed in the first place. That single idea is the pinned compiler census of this lesson. An unhandled checked exception is a compile error. An unhandled unchecked exception compiles happily and dies at run time — if and when it is ever thrown.',
   },
   {
     kind: 'terms',
     items: [
       {
         term: 'Checked exception',
-        def: 'An exception under Exception but not under RuntimeException — RefundDeniedException, the whole I/O family. The compiler checks that every method that might throw one either catches it or declares it: catch or declare.',
+        def: 'An exception under Exception but not under RuntimeException — RefundDeniedException, the whole I/O family. The compiler checks that every method that might throw one either catches it or declares it: catch or declare. Think of it as a parcel the post office will not move without a signature: the compiler wants your catch or your throws, in writing, before the parcel goes anywhere.',
       },
       {
         term: 'Unchecked exception',
-        def: 'An exception deriving from Error or from RuntimeException — the club’s RatingBugException among them. The compiler never demands a handler; the code compiles and the failure, if it happens, strikes at run time.',
+        def: 'An exception deriving from Error or from RuntimeException — the club’s RatingBugException among them. The compiler never demands a handler; the code compiles and the failure, if it happens, strikes at run time. No signature is demanded at this door — the parcel simply flies, and if it hits something, it hits at run time.',
       },
       {
         term: 'Error',
-        def: 'The Throwable branch reserved for the runtime’s own internal failures and resource exhaustion. Unchecked by the language, and by strong convention never thrown by application code — not a door your program opens.',
+        def: 'The Throwable branch kept for the runtime’s own internal failures and resource exhaustion. Unchecked by the language, and by strong convention never thrown by application code — not a door your program opens.',
       },
     ],
   },
@@ -141,11 +141,11 @@ export const blocks51a: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'Two club classes, two branches — a design decision, not an accident',
-    text: 'Where a class sits in the tree is a choice the club makes once and every caller lives with. RefundDeniedException extends Exception, the checked branch, because a refused refund is a recoverable condition: the member can rebook the next departure, and the desk wants every caller forced to confront that possibility — the compiler itself will do the forcing. RatingBugException extends RuntimeException, the unchecked branch, because a rating bug is a programming error: no handler on earth fixes a wrong index, the fix is in the code, and demanding handlers everywhere would only bury the bug under ceremony. Effective Java’s item 70 says exactly this: use checked exceptions for conditions from which the caller can reasonably be expected to recover, and runtime exceptions for programming errors. The club’s two classes are that verdict, priced.',
+    text: 'Where a class sits in the tree is a choice. The club makes it once, and every caller lives with it. RefundDeniedException extends Exception, the checked branch. Why? A refused refund is a recoverable condition: the member can rebook the next departure. The desk wants every caller forced to confront that possibility. The compiler itself will do the forcing. RatingBugException extends RuntimeException, the unchecked branch. Why? A rating bug is a programming error. No handler on earth fixes a wrong index. The fix is in the code. Demanding handlers everywhere would only bury the bug under ceremony. Effective Java’s item 70 says exactly this: use checked exceptions for conditions from which the caller can reasonably be expected to recover, and runtime exceptions for programming errors. The club’s two classes are that verdict, priced.',
   },
   {
     kind: 'para',
-    text: 'So the tree is drawn and the vocabulary is fixed, and the lesson now does what every pin in this chapter does: it prices the census on the club’s own ledger. First comes the checked half — the refund desk, the throws declaration that advertises the failure door beside the return type, and the catch-or-declare rule that makes the compiler itself a party to every cancellation. Then comes the unchecked half — the ratings board, the honest mean of the census, and the index-5 walk that dies on a length-5 array. Both halves end at the same place, the craft close: one handler for two unrelated types, a cause chained through getCause, and five standard doors to reach for before inventing a sixth.',
+    text: 'So the tree is drawn and the vocabulary is fixed. Now the lesson does what every page in this chapter does: it prices the census on the club’s own ledger. First comes the checked half. The refund desk. The throws declaration that advertises the failure door beside the return type. The catch-or-declare rule that makes the compiler itself a party to every cancellation. Then comes the unchecked half. The ratings board. The honest mean of the census. The index-5 walk that dies on a length-5 array. Both halves end at the same place, the craft close. One handler for two unrelated types. A cause chained through getCause. And five standard doors to reach for before inventing a sixth.',
   },
 ]
 
@@ -211,7 +211,7 @@ export const blocks51b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The committee meets the morning after Divya’s call and writes the club’s first exception class. The declaration is one line of inheritance and a whole design decision: class RefundDeniedException extends Exception. Choosing Exception — not RuntimeException, not Error — is choosing the checked branch, and the choice is a claim about the caller: a refused refund is a recoverable condition, because the member can rebook the next departure. The desk does not want callers forgetting that the possibility exists; it wants the compiler itself standing at every call site, refusing to look away. That is the entire trade of the checked half of the tree: the class author pays a small declaration tax, and every caller is forced to confront the failure in writing, at compile time, before a single rupee moves.',
+    text: 'The committee meets the morning after Divya’s call. It writes the club’s first exception class. The declaration is one line of inheritance — and a whole design decision: class RefundDeniedException extends Exception. One short line of code, and a promise about every caller who will ever live. Choosing Exception, not RuntimeException, not Error, is choosing the checked branch. And the choice is a claim about the caller: a refused refund is a recoverable condition, because the member can rebook the next departure. The desk does not want callers forgetting that the possibility exists. It wants the compiler itself standing at every call site, refusing to look away. That is the entire trade of the checked half of the tree. The class author pays a small declaration tax. Every caller is forced to confront the failure in writing, at compile time, before a single rupee moves.',
   },
   {
     kind: 'algorithm',
@@ -229,7 +229,7 @@ export const blocks51b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Now the desk rewrites the refund method, and the header itself changes shape. The declaration reads: public int refund(int daysBefore) throws RefundDeniedException. The throws clause sits beside the return type, and it is just as much a part of the method’s contract: the return type says what comes back when all goes well, and the throws clause says what can fly out when it does not. A caller reading this header knows, before writing a single line of the call, that the day of departure is a named possibility — the failure door is advertised in the method’s own signature. This is the honest repair of the return-code instinct from the opening section: instead of smuggling the refusal through the return type, the method declares a second, unmistakable exit.',
+    text: 'Now the desk rewrites the refund method, and the header itself changes shape. The declaration reads: public int refund(int daysBefore) throws RefundDeniedException. The **throws clause** — the failure list after the word throws in a method header — sits beside the return type. It is just as much a part of the method’s contract. The return type says what comes back when all goes well. The throws clause says what can fly out when it does not. Read this header as a caller. Before writing a single line of the call, you know the day of departure is a named possibility. The failure door is advertised in the method’s own signature. This is the honest repair of the return-code instinct from the opening section. Instead of smuggling the refusal through the return type, the method declares a second, unmistakable exit.',
   },
   {
     kind: 'algorithm',
@@ -248,33 +248,33 @@ export const blocks51b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The moment the throws clause is written, the compiler acquires a rule to enforce — the rule this lesson pins as catch-or-declare. Any method that calls refund, anywhere in the club’s code, must do one of exactly two things about the advertised RefundDeniedException: catch it, by wrapping the call in a try block with a matching catch clause; or declare it, by adding throws RefundDeniedException to its own header and letting the failure travel further up. A caller that does neither — that calls refund bare, with no try and no throws — simply does not compile: the unhandled checked exception is a compile error, reported at the call site, in writing, before the program ever runs. The rule has no exceptions of its own: the compiler checks every checked exception, everywhere, every time.',
+    text: 'The moment the throws clause is written, the compiler gets a rule to enforce. This lesson pins it as **catch-or-declare**. Any method that calls refund, anywhere in the club’s code, must do one of exactly two things about the advertised RefundDeniedException. Catch it: wrap the call in a try block with a matching catch clause. Or declare it: add throws RefundDeniedException to your own header, and let the failure travel further up. And a caller that does neither? A caller that calls refund bare — no try, no throws? It simply does not compile. The unhandled checked exception is a compile error, reported at the call site, in writing, before the program ever runs. The rule has no exceptions of its own. The compiler checks every checked exception, everywhere, every time.',
   },
   {
     kind: 'figure',
-    caption: 'The refund ladder on one 500-rupee Kalsubai seat. Eight days before departure lands on the full window — 100 percent, 500 rupees back, a plain return. Three days out lands on the half window — 50 percent, 250 rupees back, again a plain return. The day of departure lands on the refusal floor: no bar at all, a thrown RefundDeniedException, the van leaving and the seat released with no rupees back.',
+    caption: 'The refund ladder, drawn on one 500-rupee Kalsubai seat. Eight days before departure lands on the full window — 100 percent, 500 rupees back, a plain return. Three days out lands on the half window — 50 percent, 250 rupees back, a plain return again. And the day of departure lands on the refusal floor. No bar at all there: a thrown RefundDeniedException, the van leaving, the seat released, no rupees back.',
     svg: jav51RefundSvg(),
   },
   {
     kind: 'equation',
     latex: '500 \\times 50/100 = 250',
-    note: 'The half window priced: the 500-rupee Kalsubai seat times the Refundable default’s 50 percent. The full window is the same arithmetic at 100 percent — $500 \\times 100/100 = 500$ — and the refusal floor is not arithmetic at all: it is a throw.',
+    note: 'The half window, priced: the 500-rupee Kalsubai seat times the Refundable default’s 50 percent. The full window is the same arithmetic at 100 percent — $500 \\times 100/100 = 500$ — and the refusal floor is not arithmetic at all. It is a throw.',
   },
   {
     kind: 'example',
     title: 'Illustration 1. Walk the refund ladder on all three windows and say which throws',
     steps: [
-      'Take the ladder as the desk now prices it: two windows inherited from ch. 4’s Refundable default — more than 7 days out pays 100 percent, a week or less pays 50 — and one refusal floor added by the 2026 rule at zero days.',
-      'So, the first call, refund(8): the test 8 greater than 7 is true, the percent is 100, and the rupees back are $500 \\times 100/100 = 500$ — the full window, an ordinary return value, and no exception anywhere in sight.',
-      'Now, the second call, refund(3): the test 3 greater than 7 is false, the percent is 50, and the rupees back are $500 \\times 50/100 = 250$ — the half window, again a plain return, and again nothing thrown.',
-      'Check the third call, refund(0): the day of departure — the refusal floor. The method does not return at all; it constructs a RefundDeniedException carrying the detailed message, hands it to throw, and exits. The van leaves, the seat is released, and no rupees come back.',
-      'Hence the census of the three windows reads: 500 back at eight days, 250 back at three days, refused at zero days — and only the refusal is an exception, which is exactly why every caller of refund meets the catch-or-declare rule.',
+      'Take the ladder as the desk now prices it: two windows inherited from ch. 4’s Refundable default — more than 7 days out pays 100 percent, a week or less pays 50 — plus one refusal floor, added by the 2026 rule, at zero days.',
+      'So, the first call, refund(8). Is 8 greater than 7? Yes. The percent is 100, and the rupees back are $500 \\times 100/100 = 500$ — the full window, an ordinary return value, and no exception anywhere in sight.',
+      'Now, the second call, refund(3). Is 3 greater than 7? No. The percent is 50, and the rupees back are $500 \\times 50/100 = 250$ — the half window, a plain return again, and nothing thrown again.',
+      'Check the third call, refund(0): the day of departure — the refusal floor. The method does not return at all. It constructs a RefundDeniedException carrying the detailed message, hands it to throw, and exits. The van leaves. The seat is released. And no rupees come back.',
+      'Hence the census of the three windows: 500 back at eight days, 250 back at three days, refused at zero days. Only the refusal is an exception. That is exactly why every caller of refund meets the catch-or-declare rule.',
     ],
     answer: 'refund(8) returns 500 — the full window; refund(3) returns 250 — the half window; refund(0) throws the checked RefundDeniedException — the van leaves, the seat is released, no rupees back.',
   },
   {
     kind: 'table',
-    caption: 'The refund walk on the 500-rupee Kalsubai seat — two windows that return, one floor that throws.',
+    caption: 'The refund walk on the 500-rupee Kalsubai seat — two windows that return, one floor that throws. This table is the ladder told in words.',
     head: ['The window', 'The percent', 'The rupees back', 'What the method does'],
     rows: [
       ['8 days before departure', '100', '500 back', 'a plain return — the full window from the Refundable default'],
@@ -286,32 +286,32 @@ export const blocks51b: Block[] = [
     kind: 'callout',
     tone: 'exam',
     title: 'The predict-the-compile trap: the compiler reads the clause, not the argument',
-    text: 'The OCA register loves this one. A method calls refund(8) bare — no try, no throws — and the candidate reasons: eight days clears the window, nothing will be thrown, so it should compile. It does not. The compiler enforces the throws clause as a statement of possibility: refund declares that it can throw RefundDeniedException, so every call is treated as a possible throw, whatever the argument happens to be. Bare refund(8) fails the compile exactly as bare refund(0) does. The rule is about the door, not the weather through it — and the standing exam question is phrased precisely to tempt you into confusing the two.',
+    text: 'The OCA register loves this one. A method calls refund(8) bare — no try, no throws. The candidate reasons: eight days clears the window, nothing will be thrown, so it should compile. It does not. The compiler reads the throws clause as a statement of possibility. Refund declares that it can throw RefundDeniedException. So every call is treated as a possible throw, whatever the argument happens to be. Bare refund(8) fails the compile exactly as bare refund(0) does. The rule is about the door, not the weather through it. And the standing exam question is phrased precisely to tempt you into confusing the two.',
   },
   {
     kind: 'terms',
     items: [
       {
         term: 'Throws clause',
-        def: 'The part of a method header that declares the checked exceptions the method can send out — public int refund(int daysBefore) throws RefundDeniedException. The failure door, advertised beside the return type.',
+        def: 'The part of a method header that declares the checked exceptions the method can send out — public int refund(int daysBefore) throws RefundDeniedException. The failure door, advertised beside the return type. A sign on the door, saying what can fly out.',
       },
       {
         term: 'Catch-or-declare rule',
-        def: 'The compiler’s law for checked exceptions: any method that might receive one must either catch it in a try block with a matching catch clause, or declare it in its own throws clause. An unhandled checked exception is a compile error.',
+        def: 'The compiler’s law for checked exceptions: any method that might receive one must either catch it in a try block with a matching catch clause, or declare it in its own throws clause. An unhandled checked exception is a compile error. The compiler stands at every door and asks one question: where is your handler, or your declaration?',
       },
       {
         term: 'Recoverable condition',
-        def: 'A failure the caller can reasonably be expected to ride out — the member can rebook the next departure. Effective Java’s item 70 verdict: signal these with checked exceptions, so the caller is forced to confront the recovery path.',
+        def: 'A failure the caller can reasonably be expected to ride out — the member can rebook the next departure. Effective Java’s item 70 verdict: signal these with checked exceptions, so the caller is forced to confront the recovery path. One test decides it: can the caller do something sensible when it happens? If yes, the condition is recoverable.',
       },
       {
         term: 'Detail message',
-        def: 'The string an exception object carries for later analysis — the values that caused the failure, not prose for the end user. Read back through the exception’s getMessage accessor when the stack trace is printed.',
+        def: 'The string an exception object carries for later analysis — the values that caused the failure, not prose for the end user. Read back through the exception’s getMessage accessor when the stack trace is printed. Numbers first, story second — the message is written for the detective, not for the reader.',
       },
     ],
   },
   {
     kind: 'para',
-    text: 'One honest caveat before the lesson turns to the other half of the tree: checked exceptions are a burden, and the burden is the point. Every throws clause ripples upward — a caller that declares is a callee whose callers now face the same rule — and the ground book itself notes the standing controversy, with programmers divided over whether the safety is worth the ceremony. This lesson’s verdict, and Effective Java’s, is that the burden is worth carrying exactly when recovery is genuinely possible: the refund desk wants the rebooking question asked at every call site, in compiler-enforced writing. When recovery is not possible — when the failure is a bug in the code itself — the ceremony buys nothing, and the club’s second class prices that case on the RuntimeException branch.',
+    text: 'One honest caveat before the lesson turns to the other half of the tree. Checked exceptions are a burden. And the burden is the point. Every throws clause ripples upward. A caller that declares becomes a callee whose callers now face the same rule. The ground book itself notes the standing controversy: programmers are divided over whether the safety is worth the ceremony. This lesson’s verdict — and Effective Java’s — is that the burden is worth carrying exactly when recovery is genuinely possible. The refund desk wants the rebooking question asked at every call site, in compiler-enforced writing. When recovery is not possible — when the failure is a bug in the code itself — the ceremony buys nothing. The club’s second class prices that case on the RuntimeException branch.',
   },
   {
     kind: 'heading',
@@ -319,7 +319,7 @@ export const blocks51b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The second census lives on the ratings board. The club asks every walker to score the guide after a trek, and the 2026 board carries five guide ratings — the entries 4, 5, 4, 5 and 3, held in a length-5 array the way ch. 2 taught arrays to hold a column whole. The honest mean of that board is the ch. 2 mean craft riding again: sum the entries, divide by the count, and report the result without rounding to flatter anyone. The sum is $4 + 5 + 4 + 5 + 3 = 21$, the count is 5, and the honest mean is 4.2. Nothing about that arithmetic is exceptional — it is the same census the club has run since ch. 2 — but the code that computes it is about to meet the exception that names this half of the tree.',
+    text: 'The second census lives on the ratings board. After every trek, the club asks each walker to score the guide. The 2026 board carries five guide ratings — the entries 4, 5, 4, 5 and 3 — held in a length-5 array, the way ch. 2 taught arrays to hold a column whole. The honest mean of that board is the ch. 2 mean craft riding again. Sum the entries. Divide by the count. Report the result without rounding to flatter anyone. The sum is $4 + 5 + 4 + 5 + 3 = 21$. The count is 5. The honest mean is 4.2. Nothing about that arithmetic is exceptional. It is the same census the club has run since ch. 2. But the code that computes it is about to meet the exception that names this half of the tree.',
   },
   {
     kind: 'derivation',
@@ -346,7 +346,7 @@ export const blocks51b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The club’s second exception class prices the failure mode of that board, and again the declaration is the design decision: class RatingBugException extends RuntimeException. The unchecked branch is the right home because a rating bug is a programming error, not a piece of bad luck — the fix is in the code, not in a handler. When the loop that walks the board asks for index 5 of a length-5 array, no handler can repair the asking; the honest response is to fail loudly, at the scene, with the failure story printed. Effective Java’s item 70 says it in one line: use runtime exceptions to indicate programming errors. The compiler’s silence about RatingBugException is not neglect — it is the language trusting the author to fix the bug rather than ceremonially catch it.',
+    text: 'The club’s second exception class prices the failure mode of that board. Again, the declaration is the design decision: class RatingBugException extends RuntimeException. Why is the unchecked branch the right home? Because a rating bug is a programming error, not a piece of bad luck. The fix is in the code, not in a handler. Picture it. The loop that walks the board asks for index 5 of a length-5 array. No handler can repair the asking. The honest response is to fail loudly, at the scene, with the failure story printed. Effective Java’s item 70 says it in one line: use runtime exceptions to indicate programming errors. And the compiler’s silence about RatingBugException is not neglect. It is the language trusting the author to fix the bug rather than ceremonially catch it.',
   },
   {
     kind: 'algorithm',
@@ -364,7 +364,7 @@ export const blocks51b: Block[] = [
   },
   {
     kind: 'table',
-    caption: 'The ratings census — five guide ratings on a length-5 board, summed and averaged honestly.',
+    caption: 'The ratings census — five guide ratings on a length-5 board, summed and averaged honestly. Count the rows yourself: four, five, four, five, three.',
     head: ['Board entry', 'The rating'],
     rows: [
       ['entry 1', '4'],
@@ -377,7 +377,7 @@ export const blocks51b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The board, then, is an honest length-5 array holding {4, 5, 4, 5, 3}, and its mean is an honest 4.2 — but the loop that computes the mean is one character away from the lesson’s other pinned walk. Java checks every array access against the bounds, ch. 2 said so and the runtime meant it; the walk that asks one step too far is about to meet that check in its most famous costume. What exactly happens at index 5, what the console prints, and why the compiler never said a word about it — that is the unchecked half of the census, and it opens the final third of this lesson.',
+    text: 'So the board is an honest length-5 array holding {4, 5, 4, 5, 3}, and its mean is an honest 4.2. But the loop that computes the mean is one character away from the lesson’s other pinned walk. Java checks every array access against the bounds. Ch. 2 said so, and the runtime meant it. The walk that asks one step too far is about to meet that check in its most famous costume. What exactly happens at index 5? What does the console print? And why did the compiler never say a word about it? That is the unchecked half of the census. It opens the final third of this lesson.',
   },
 ]
 
@@ -534,7 +534,7 @@ function jav51DoorsSvg(): string {
 export const blocks51c: Block[] = [
   {
     kind: 'para',
-    text: 'The index-5 walk is the shortest famous program in this book. The board holds five ratings in an array of length 5, the honest mean wants every entry visited, and the loop is drafted with the classic fencepost slip — it asks for one index too many. The moment the loop counter reaches 5, the runtime performs the bounds check ch. 2 promised on every array access, finds that 5 is not a legal index into a length-5 array, and throws ArrayIndexOutOfBoundsException with the pinned message: Index 5 out of bounds for length 5. This is your fault in the precise sense the tree assigns: a test could have prevented it, the test was yours to write, and no handler anywhere repairs a wrong question.',
+    text: 'The index-5 walk is the shortest famous program in this book. The board holds five ratings in an array of length 5. Five boxes, so five legal places to stand: indexes 0, 1, 2, 3 and 4. The honest mean wants every entry visited. But the loop is drafted with the classic fencepost slip: it asks for one index too many. The moment the loop counter reaches 5, the runtime performs the bounds check ch. 2 promised on every array access. It finds that 5 is not a legal index into a length-5 array. And it throws **ArrayIndexOutOfBoundsException** — the runtime’s own refusal when an index steps outside the array — with the pinned message: Index 5 out of bounds for length 5. This is your fault, in the precise sense the tree assigns. A test could have prevented it. The test was yours to write. And no handler anywhere repairs a wrong question.',
   },
   {
     kind: 'algorithm',
@@ -553,15 +553,15 @@ export const blocks51c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Now the half of the rule that startles every newcomer: the compiler says nothing about any of this. ArrayIndexOutOfBoundsException descends from RuntimeException, so it is unchecked — the catch-or-declare rule does not apply, and the loop above compiles without a murmur. The compiler is not being careless; it is being consistent. Checked exceptions are the ones the language promises to police because the caller might recover; unchecked exceptions are the ones it deliberately leaves alone, because the failure is a bug in the code and the honest fix is a better test, not a handler. The pinned verdict says it flat: an unhandled unchecked exception compiles and dies at run time. The compiler trusts you; the run time does not.',
+    text: 'Now the half of the rule that startles every newcomer: the compiler says nothing about any of this. ArrayIndexOutOfBoundsException descends from RuntimeException. So it is unchecked. The catch-or-declare rule does not apply, and the loop above compiles without a murmur. Is the compiler being careless? No. It is being consistent. Checked exceptions are the ones the language promises to police, because the caller might recover. Unchecked exceptions are the ones it deliberately leaves alone, because the failure is a bug in the code. The honest fix is a better test, not a handler. The pinned verdict says it flat: an unhandled unchecked exception compiles and dies at run time. The compiler trusts you. The run time does not.',
   },
   {
     kind: 'para',
-    text: 'When the unchecked exception is thrown and no handler waits anywhere down the stack, the thread halts and the console receives the stack trace — and learning to read that trace is a survival skill, not a formality. The top line names the exception class and its message: here, ArrayIndexOutOfBoundsException followed by Index 5 out of bounds for length 5, which alone tells you the failing index and the true length. Below the top line, the frames name each method that was on the stack, innermost first, with file and line numbers — the failure’s travel diary from the throw to the deepest caller. The trace is a friend wearing a frightening costume: it is not the program dying at random, it is the machine telling you exactly which question was wrong.',
+    text: 'Now suppose the unchecked exception is thrown, and no handler waits anywhere down the stack. The thread halts. The console receives the stack trace. Learning to read that trace is a survival skill, not a formality. The top line names the exception class and its message. Here: ArrayIndexOutOfBoundsException, followed by Index 5 out of bounds for length 5. That line alone tells you the failing index and the true length. Below the top line, the frames name each method that was on the stack, innermost first, with file and line numbers — the failure’s travel diary, from the throw to the deepest caller. The trace is a friend wearing a frightening costume. It is not the program dying at random. It is the machine telling you exactly which question was wrong.',
   },
   {
     kind: 'table',
-    caption: 'The index-5 refusal, read line by line — what the console actually prints when the walk goes one step too far.',
+    caption: 'The index-5 refusal, read line by line — what the console actually prints when the walk goes one step too far. Three lines, and the reading starts at the top.',
     head: ['The line of the trace', 'What it says here', 'Why it matters'],
     rows: [
       ['the type line', 'ArrayIndexOutOfBoundsException', 'the runtime’s own class for the bounds refusal — under RuntimeException, unchecked'],
@@ -571,12 +571,12 @@ export const blocks51c: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'The catch-or-declare gate. On the checked path, a method calling refund(0) faces the compiler with exactly two legal doors: catch the advertised RefundDeniedException in a try block, or declare it on the caller’s own header — the bare third option is a compile error. On the unchecked path, the index-5 walk passes the same gate free, compiles, and dies at run time when thrown, printing the pinned refusal.',
+    caption: 'The catch-or-declare gate: one compiler, two very different paths. On the checked path, a method calling refund(0) faces the compiler with exactly two legal doors. Catch the advertised RefundDeniedException in a try block. Or declare it on the caller’s own header. The bare third option is a compile error. On the unchecked path, the index-5 walk passes the same gate free, compiles, and dies at run time when thrown, printing the pinned refusal.',
     svg: jav51GateSvg(),
   },
   {
     kind: 'table',
-    caption: 'The compile-verdict census — what happens to each unhandled situation when the compiler reads the file.',
+    caption: 'The compile-verdict census — what happens to each unhandled situation when the compiler reads the file. Every row is a bet the compiler has already priced.',
     head: ['The situation', 'The kind', 'Left unhandled, the verdict'],
     rows: [
       ['a bare call to refund(0) — or refund(8)', 'checked — RefundDeniedException', 'compile error, at the call site, in writing'],
@@ -588,7 +588,7 @@ export const blocks51c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Both halves of the census are now priced on the club’s ledger, and the pattern worth carrying forward is the asymmetry itself. The checked half buys safety with ceremony: every throws clause ripples upward, every caller writes either a handler or a declaration, and the compiler audits it all forever after. The unchecked half buys brevity with trust: nothing ripples, nothing is audited, and the payment arrives at run time, in full, with a stack trace attached. Neither half is a mistake — they are two different bets about who will fix what, and the club has now made both bets on purpose: the refund desk bets the caller can rebook, the ratings board bets the programmer can write the honest test.',
+    text: 'Both halves of the census are now priced on the club’s ledger. The pattern worth carrying forward is the asymmetry itself. The checked half buys safety with ceremony. Every throws clause ripples upward. Every caller writes either a handler or a declaration. The compiler audits it all, forever after. The unchecked half buys brevity with trust. Nothing ripples. Nothing is audited. And the payment arrives at run time, in full, with a stack trace attached. Neither half is a mistake. They are two different bets about who will fix what. The club has now made both bets on purpose: the refund desk bets the caller can rebook; the ratings board bets the programmer can write the honest test.',
   },
   {
     kind: 'heading',
@@ -596,7 +596,7 @@ export const blocks51c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The season report wants to print one honest sentence whether the refund desk refused a seat or the ratings board betrayed a bug — one response, two unrelated failure types. Java 7’s multi-catch is drafted for exactly this: a single catch clause naming both types, joined by a pipe — catch (RefundDeniedException | RatingBugException e). The clause is one handler, not two: one body, one response, executed when either type flies. The pipe has a law of its own — it joins types that are not subclasses of one another, because a parent and its child in one clause would be redundant: the parent alone already matches both. And the multi-catch variable is implicitly final: e is handed to the body for reading, not for reassignment — the compiler enforces that too, because letting you swap the exception mid-handler would let you lie about what was caught.',
+    text: 'The season report wants to print one honest sentence — whether the refund desk refused a seat or the ratings board betrayed a bug. One response, two unrelated failure types. Java 7’s **multi-catch** is drafted for exactly this: a single catch clause naming both types, joined by a pipe — catch (RefundDeniedException | RatingBugException e). The clause is one handler, not two. One body, one response, run when either type flies. The pipe has a law of its own. It joins types that are not subclasses of one another. A parent and its child in one clause would be redundant: the parent alone already matches both. And the multi-catch variable is implicitly final. e is handed to the body for reading, not for reassignment. The compiler enforces that too. Why? Because letting you swap the exception mid-handler would let you lie about what was caught.',
   },
   {
     kind: 'algorithm',
@@ -614,7 +614,7 @@ export const blocks51c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The second piece of craft answers a subtler question: what happens when a low-level failure must cross into a high-level class. The seat-release subsystem fails with its own exception — the van manifest says the van is full, a state failure — but the caller up at the booking desk should not have to know the manifest’s vocabulary; the caller speaks RefundDeniedException. Exception chaining lets the desk catch the low-level failure, wrap it in its own high-level type, and rethrow — new RefundDeniedException("seat 500 lost: the van is full", cause) — with the original exception attached as the cause. The high-level type is what the caller catches; the layered story stays one call away, through getCause(). Nothing is lost in the translation, and nothing low-level leaks into the caller’s vocabulary — the wrap is the honest translation, and the cause is the receipt.',
+    text: 'The second piece of craft answers a quieter question. What happens when a low-level failure must cross into a high-level class? The seat-release subsystem fails with its own exception — the van manifest says the van is full, a state failure. But the caller up at the booking desk should not have to know the manifest’s vocabulary. The caller speaks RefundDeniedException. **Exception chaining** — tucking one failure inside another as you rethrow — lets the desk catch the low-level failure, wrap it in its own high-level type, and rethrow: new RefundDeniedException("seat 500 lost: the van is full", cause), with the original exception attached as the **cause** — the inner, earlier failure that the outer one carries along. The high-level type is what the caller catches. The layered story stays one call away, through getCause(). Nothing is lost in the translation. Nothing low-level leaks into the caller’s vocabulary. The wrap is the honest translation, and the cause is the receipt.',
   },
   {
     kind: 'algorithm',
@@ -635,7 +635,7 @@ export const blocks51c: Block[] = [
   },
   {
     kind: 'table',
-    caption: 'The five Effective Java verdicts this lesson cashes — the craft close, in one census.',
+    caption: 'The five Effective Java verdicts this lesson cashes — the craft close, in one census. Five rules, five club witnesses, one ledger.',
     head: ['The item', 'The verdict', 'The club’s witness'],
     rows: [
       ['item 69', 'exceptions only for exceptional conditions — never ordinary control flow', 'the refund at three days is an ordinary return; only the day of departure is exceptional'],
@@ -647,11 +647,11 @@ export const blocks51c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The five standard doors deserve their own walk, because item 72’s census is a standing exam question wearing five familiar names: IllegalArgumentException, for a non-null parameter value that is inappropriate — the caller who passes a negative seat count into the DayTrip cost arithmetic the ch. 4 book priced. IllegalStateException is the next: the receiving object’s state is wrong for the call — the ledger consulted before its season was opened. NullPointerException: null passed in a parameter where null is prohibited — the forgotten member reference. IndexOutOfBoundsException: an index parameter out of range — the index-5 walk’s standard face, which is why the runtime’s own message reads the way it does. UnsupportedOperationException: the object does not support the attempted operation — the append-only trip log asked to delete an entry. All five descend from RuntimeException — unchecked, every one — and the verdict is to reach for them before inventing a sixth class, because familiar exceptions make APIs easier to learn and programs easier to read.',
+    text: 'The five **standard exceptions** — the ready-made doors every Java programmer knows — deserve their own walk, because item 72’s census is a standing exam question wearing five familiar names. **IllegalArgumentException**, for a non-null parameter value that is inappropriate: the caller who passes a negative seat count into the DayTrip cost arithmetic the ch. 4 book priced. **IllegalStateException** is next: the receiving object’s state is wrong for the call — the ledger consulted before its season was opened. **NullPointerException**: null passed in a parameter where null is prohibited — the forgotten member reference. **IndexOutOfBoundsException**: an index parameter out of range — the index-5 walk’s standard face, which is why the runtime’s own message reads the way it does. **UnsupportedOperationException**: the object does not support the attempted operation — the append-only trip log asked to delete an entry. All five descend from RuntimeException. Unchecked, every one. And the verdict is to reach for them before inventing a sixth class, because familiar exceptions make APIs easier to learn and programs easier to read.',
   },
   {
     kind: 'para',
-    text: 'One more verdict closes the census, and it is the one the season actually paid for. A caller on deadline meets the compiler’s demand for a handler, sighs, and writes the shortest legal catch clause in the language — an empty one. The compile passes; the exception is caught; nothing happens. Effective Java’s item 77 prices this honestly: an empty catch block defeats the purpose of exceptions, which is to force you to handle exceptional conditions — ignoring one is like ignoring a fire alarm and turning it off so no one else hears it either. The member is told nothing; the rebooking never happens; the program continues silently in the face of error and fails later, at a point bearing no visible relation to the cause. If ignoring truly is correct — and it almost never is — the craft demands a comment saying why, and a variable named ignored to confess it in writing.',
+    text: 'One more verdict closes the census. It is the one the season actually paid for. A caller on deadline meets the compiler’s demand for a handler. He sighs, and writes the shortest legal catch clause in the language — an empty one. The compile passes. The exception is caught. Nothing happens. Effective Java’s item 77 prices this honestly: an empty catch block defeats the purpose of exceptions, which is to force you to handle exceptional conditions. Ignoring one is like ignoring a fire alarm — and switching it off, so no one else hears it either. The member is told nothing. The rebooking never happens. The program continues silently in the face of error, and fails later, at a point bearing no visible relation to the cause. If ignoring truly is correct — and it almost never is — the craft demands a comment saying why, and a variable named ignored to confess it in writing.',
   },
   {
     kind: 'algorithm',
@@ -676,19 +676,19 @@ export const blocks51c: Block[] = [
     items: [
       {
         term: 'Multi-catch clause',
-        def: 'A single catch clause naming two or more unrelated exception types, joined by pipes: catch (RefundDeniedException | RatingBugException e). One handler, one body — and the variable is implicitly final.',
+        def: 'A single catch clause naming two or more unrelated exception types, joined by pipes: catch (RefundDeniedException | RatingBugException e). One handler, one body — and the variable is implicitly final. One net, two kinds of fish — but never a parent type together with its own child.',
       },
       {
         term: 'Exception chaining',
-        def: 'Wrapping a low-level exception as the cause of a high-level one — new RefundDeniedException("seat 500 lost: the van is full", cause) — so the caller catches the vocabulary it knows and reads the layered story through getCause().',
+        def: 'Wrapping a low-level exception as the cause of a high-level one — new RefundDeniedException("seat 500 lost: the van is full", cause) — so the caller catches the vocabulary it knows and reads the layered story through getCause(). The receipt rides inside the envelope.',
       },
       {
         term: 'Cause',
-        def: 'The original, lower-level exception carried inside the exception rethrown at a subsystem boundary. It rides along, appears in the stack trace, and answers to getCause() — never lost, never the primary.',
+        def: 'The original, lower-level exception carried inside the exception rethrown at a subsystem boundary. It rides along, appears in the stack trace, and answers to getCause() — never lost, never the primary. The story inside the story.',
       },
       {
         term: 'Standard exceptions',
-        def: 'The five doors of Effective Java’s item 72 — IllegalArgumentException, IllegalStateException, NullPointerException, IndexOutOfBoundsException, UnsupportedOperationException — all unchecked, all to be favored before inventing a new class.',
+        def: 'The five doors of Effective Java’s item 72 — IllegalArgumentException, IllegalStateException, NullPointerException, IndexOutOfBoundsException, UnsupportedOperationException — all unchecked, all to be favored before inventing a new class. Doors every Java house already has — use them before building a new one.',
       },
     ],
   },
@@ -697,10 +697,10 @@ export const blocks51c: Block[] = [
     title: 'Illustration 2. Predict the compile verdict on five unhandled calls',
     steps: [
       'Take the caller as drafted: one method, no try block anywhere inside it, no throws clause on its header. The compiler reads the file with one question for every checked door — where is your handler or your declaration? — and with no question at all for the unchecked ones.',
-      'So, the first draft, desk.refund(8); written bare: the throws clause on refund advertises RefundDeniedException, and the compiler treats every call as a possible throw whatever the argument says — the clause is the contract, not the calendar. The verdict is a compile error, even though eight days would never actually refuse.',
-      'Now, the second and third drafts: desk.refund(0); inside a try whose catch names RefundDeniedException compiles — the catch door — and at run time the refusal flies and the handler runs; the same call in a method that declares throws RefundDeniedException on its own header also compiles — the declare door — and the failure travels upward to that method’s callers instead.',
-      'Check the fourth draft, the ratings loop for (int i = 0; i <= 5; i++) sum += board[i];: the walk can throw only ArrayIndexOutOfBoundsException, a RuntimeException — unchecked — so the compiler waves it through and the verdict is: compiles. At run time the thread halts at i = 5 with the pinned refusal on the console.',
-      'Hence the fifth draft is the trap that grades the whole lesson: desk.refund(0); wrapped in a try whose catch names only RatingBugException. The clause is legal, the try is legal — but the checked RefundDeniedException is still unhandled, so the verdict is a compile error. The catch door was open, but it was open to the wrong house.',
+      'So, the first draft: desk.refund(8); written bare. The throws clause on refund advertises RefundDeniedException. The compiler treats every call as a possible throw, whatever the argument says — the clause is the contract, not the calendar. The verdict is a compile error, even though eight days would never actually refuse.',
+      'Now, the second and third drafts. desk.refund(0); inside a try whose catch names RefundDeniedException compiles — the catch door — and at run time the refusal flies and the handler runs. The same call in a method that declares throws RefundDeniedException on its own header also compiles — the declare door — and the failure travels upward to that method’s callers instead.',
+      'Check the fourth draft, the ratings loop for (int i = 0; i <= 5; i++) sum += board[i];. The walk can throw only ArrayIndexOutOfBoundsException, a RuntimeException — unchecked. So the compiler waves it through, and the verdict is: compiles. At run time the thread halts at i = 5, with the pinned refusal on the console.',
+      'Hence the fifth draft is the trap that grades the whole lesson: desk.refund(0); wrapped in a try whose catch names only RatingBugException. The clause is legal. The try is legal. But the checked RefundDeniedException is still unhandled, so the verdict is a compile error. The catch door was open — but it was open to the wrong house.',
     ],
     answer: 'Draft 1: compile error — the clause, not the argument. Draft 2: compiles, handler runs. Draft 3: compiles, the failure travels upward. Draft 4: compiles — dies at run time at index 5. Draft 5: compile error — the catch names the wrong type.',
   },
@@ -708,24 +708,24 @@ export const blocks51c: Block[] = [
     kind: 'callout',
     tone: 'exam',
     title: 'The OCA lens — three standing question shapes',
-    text: 'First, hierarchy trivia: which class extends which — Error and Exception under Throwable, RuntimeException under Exception, everything else checked. Second, the predict-the-compile: a bare call to a checked-throwing method fails the compile regardless of the argument, while an unchecked-throwing loop compiles and dies at run time. Third, standard-exception recognition: given a mistake — a null parameter, an out-of-range index, a wrong-state call, an unsupported operation — name the door from the item 72 census. All three shapes are drilled in the quiz and exercises below, because all three are what the registers actually ask.',
+    text: 'Three standing question shapes. First, tree trivia: which class extends which? Error and Exception sit under Throwable; RuntimeException sits under Exception; everything else is checked. Second, the predict-the-compile: a bare call to a checked-throwing method fails the compile, whatever the argument says; an unchecked-throwing loop compiles, and dies at run time. Third, standard-exception recognition: given a mistake — a null parameter, an out-of-range index, a wrong-state call, an unsupported operation — name the door from the item 72 census. All three shapes are drilled in the quiz and exercises below. Why? Because all three are what the registers actually ask.',
   },
   {
     kind: 'para',
-    text: 'One cross-reference before the quiz. The Operating Systems volume on this shelf owns the THEORY of abrupt control transfer — signals, interrupts, the hardware origins of the idea that a running computation can be diverted to a handler and told why. This chapter owns the Java of it: the throw, the catch, the gate the compiler keeps. And the next lesson in this chapter owns the biggest checked family of all: the roster file. Lesson 5.2 reads roster.txt — the five member lines whose fees sum to 10,400 with the honest mean 2,080 — through the I/O doors, every one of which declares the checked IOException; there the old try/finally way, the try-with-resources way, the reverse close order and the suppressed exception are priced on the same ledger this lesson built. The ch. 2 Scanner and printf census rides forward into it, and the refund desk’s rule rides along: catch or declare, in writing, at compile time.',
+    text: 'One cross-reference before the quiz. The Operating Systems volume on this shelf owns the THEORY of abrupt control transfer — signals, interrupts, the hardware origins of the idea that a running computation can be diverted to a handler and told why. This chapter owns the Java of it: the throw, the catch, the gate the compiler keeps. And the next lesson owns the biggest checked family of all: the roster file. Lesson 5.2 reads roster.txt — the five member lines whose fees sum to 10,400, honest mean 2,080 — through the I/O doors. Every one of those doors declares the checked IOException. There, the old try/finally way, the try-with-resources way, the reverse close order and the suppressed exception are priced on the same ledger this lesson built. The ch. 2 Scanner and printf census rides forward into it. And the refund desk’s rule rides along: catch or declare, in writing, at compile time.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'What the two club classes teach together',
-    text: 'RefundDeniedException and RatingBugException are deliberately identical in craft and opposite in meaning: both carry a detailed message, both hand it to super, and the single word that differs — Exception versus RuntimeException — flips the compiler’s entire verdict. That is the lesson’s one-sentence summary: the branch you choose is the bet you make. Choose the checked branch when the caller can recover, and the compiler becomes your enforcer; choose the unchecked branch when the failure is a bug, and the run time becomes your examiner. Everything else — the multi-catch, the chained cause, the five standard doors — is craft riding on that one decision.',
+    text: 'RefundDeniedException and RatingBugException are twins in craft and opposites in meaning. Both carry a detailed message. Both hand it to super. And the single word that differs — Exception versus RuntimeException — flips the compiler’s entire verdict. That is the lesson’s one-sentence summary: the branch you choose is the bet you make. Choose the checked branch when the caller can recover, and the compiler becomes your enforcer. Choose the unchecked branch when the failure is a bug, and the run time becomes your examiner. Everything else — the multi-catch, the chained cause, the five standard doors — is craft riding on that one decision.',
   },
   {
     kind: 'quiz',
     title: 'Check yourself',
     items: [
       {
-        q: 'The exception hierarchy census — which statement is the true one?',
+        q: 'The exception hierarchy census — can you pick the one true statement about the tree?',
         options: [
           'Throwable splits directly into Error and RuntimeException, and Exception hangs below RuntimeException',
           'Exception splits into Error and RuntimeException, so every Error is also an Exception',
@@ -734,7 +734,7 @@ export const blocks51c: Block[] = [
           'Error descends from RuntimeException, which is why internal failures count as programming errors',
         ],
         answer: 3,
-        explain: 'Right: the tree has Throwable at the root, Error and Exception directly below it, and Exception splitting again into RuntimeException and the checked rest — the JLS calls Error and RuntimeException unchecked and everything else checked. The first option inverts the first split: Exception, not RuntimeException, is Throwable’s direct child. The second option makes Error a child of Exception, but Error and Exception are siblings. The third option misses the whole point of the RuntimeException branch — it is precisely the unchecked Exception, the one the compiler never polices. The fifth option invents a parent link that does not exist: Error hangs directly under Throwable, and its failures are the runtime’s own, not yours.',
+        explain: 'Right: the tree has Throwable at the root, Error and Exception directly below it, and Exception splitting again into RuntimeException and the checked rest. The JLS calls Error and RuntimeException unchecked, and everything else checked. The first option inverts the first split: Exception, not RuntimeException, is Throwable’s direct child. The second option makes Error a child of Exception — but Error and Exception are siblings. The third option misses the whole point of the RuntimeException branch. It is precisely the unchecked Exception, the one the compiler never polices. The fifth option invents a parent link that does not exist: Error hangs directly under Throwable, and its failures are the runtime’s own, not yours.',
       },
       {
         q: 'The club’s refund desk: public int refund(int daysBefore) throws RefundDeniedException, on a Kalsubai seat priced at 500 rupees. A member cancels 3 days before departure. What happens?',
@@ -746,7 +746,7 @@ export const blocks51c: Block[] = [
           'The method does not compile — a throws clause may only name unchecked classes',
         ],
         answer: 2,
-        explain: 'Right: the pinned refund walk prices three days out in the half window — 50 percent of 500 is 250 rupees back, a plain return with no exception anywhere. The full window needs more than 7 days, so the first option fails. The second option names the wrong class entirely: RatingBugException is the club’s unchecked programming-error class, and nothing about a three-day cancellation is a bug. The fourth option prices the wrong channel — a quiet zero is exactly the return-code ambiguity this chapter retired, and in any case three days pays 250, not nothing. The fifth option inverts the rule: the throws clause exists precisely to name checked classes like RefundDeniedException, which extends Exception.',
+        explain: 'Right: the pinned refund walk prices three days out in the half window — 50 percent of 500 is 250 rupees back, a plain return with no exception anywhere. The full window needs more than 7 days, so the first option fails. The second option names the wrong class entirely. RatingBugException is the club’s unchecked programming-error class, and nothing about a three-day cancellation is a bug. The fourth option prices the wrong channel: a quiet zero is exactly the return-code ambiguity this chapter retired. And in any case, three days pays 250, not nothing. The fifth option inverts the rule — the throws clause exists precisely to name checked classes like RefundDeniedException, which extends Exception.',
       },
       {
         q: 'A method body calls refund(0) — whose header declares throws RefundDeniedException — with no try block around the call and no throws clause on the caller’s own header. The verdict?',
@@ -758,7 +758,7 @@ export const blocks51c: Block[] = [
           'It compiles with a warning, exactly the way a raw type warned in ch. 4',
         ],
         answer: 0,
-        explain: 'Right: the pinned compiler census is unambiguous — an unhandled checked exception is a compile error, reported at the call site, and the caller must take one of the two doors: catch or declare. The second option describes the unchecked fate, which does not apply to a class extending Exception. The third option is the return-code world the chapter priced and retired at dawn. The fourth option invents a conversion that does not exist — Error is the runtime’s own branch and never a destination for your exceptions. The fifth option confuses two different compiler behaviors: ch. 4’s raw type drew a warning, but an unhandled checked exception is a hard error, not advice.',
+        explain: 'Right: the pinned compiler census is unambiguous. An unhandled checked exception is a compile error, reported at the call site, and the caller must take one of the two doors: catch or declare. The second option describes the unchecked fate — it does not apply to a class extending Exception. The third option is the return-code world the chapter priced and retired at dawn. The fourth option invents a conversion that does not exist: Error is the runtime’s own branch, never a destination for your exceptions. The fifth option confuses two different compiler behaviors. Ch. 4’s raw type drew a warning, but an unhandled checked exception is a hard error, not advice.',
       },
       {
         q: 'The multi-catch clause catch (RefundDeniedException | RatingBugException e) — which statement is true?',
@@ -770,7 +770,7 @@ export const blocks51c: Block[] = [
           'It is ONE handler for TWO unrelated types — and each named type must not be a subclass of the other',
         ],
         answer: 4,
-        explain: 'Right: the pinned verdict — one handler, two unrelated types, the pipe never a hierarchy. One clause, one body, one response when either type flies. The first option miscounts: it is a single catch clause with a single body, not two handlers. The second option inverts the pipe’s law: the feature exists precisely for types that are not subclasses of one another, and a parent with its child in one clause is refused as redundant. The third option misses the implicit final: e is read-only in a multi-catch, precisely so the handler cannot lie about what it caught. The fourth option invents a hierarchy link — RefundDeniedException extends Exception, RatingBugException extends RuntimeException, and neither is the other’s ancestor.',
+        explain: 'Right: the pinned verdict — one handler, two unrelated types, the pipe never a hierarchy. One clause, one body, one response when either type flies. The first option miscounts: it is a single catch clause with a single body, not two handlers. The second option inverts the pipe’s law. The feature exists precisely for types that are not subclasses of one another; a parent with its child in one clause is refused as redundant. The third option misses the implicit final: e is read-only in a multi-catch, precisely so the handler cannot lie about what it caught. The fourth option invents a hierarchy link. RefundDeniedException extends Exception, RatingBugException extends RuntimeException, and neither is the other’s ancestor.',
       },
       {
         q: 'Effective Java’s item 70 verdict on choosing the kind of throwable: a condition the caller can reasonably be expected to recover from — the member can rebook the next departure — should be signalled by —',
@@ -782,7 +782,7 @@ export const blocks51c: Block[] = [
           'a runtime exception, because checked exceptions are never worth their burden',
         ],
         answer: 1,
-        explain: 'Right: item 70’s cardinal rule — checked exceptions for conditions from which the caller can recover, runtime exceptions for programming errors — and a forced confrontation is the point: the throws clause makes the rebooking question un-skippable. The Error branch is the runtime’s own collapse, never a recovery door, so the first option fails. The third option swaps the two halves of the verdict: runtime exceptions signal bugs, the fix for which is code. The fourth option re-opens the return-code world priced at dawn — the magic number is ambiguous and the check is forgettable. The fifth option states a real controversy but not the verdict: the burden of a checked exception is the price of forced recovery, and item 70 keeps it exactly when recovery is real.',
+        explain: 'Right: item 70’s cardinal rule — checked exceptions for conditions from which the caller can recover, runtime exceptions for programming errors. And a forced confrontation is the point: the throws clause makes the rebooking question un-skippable. The Error branch is the runtime’s own collapse, never a recovery door, so the first option fails. The third option swaps the two halves of the verdict: runtime exceptions signal bugs, and the fix for bugs is code. The fourth option re-opens the return-code world priced at dawn — the magic number is ambiguous and the check is forgettable. The fifth option states a real controversy, but not the verdict: the burden of a checked exception is the price of forced recovery, and item 70 keeps it exactly when recovery is real.',
       },
     ],
   },
@@ -794,23 +794,23 @@ export const blocks51c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'Walk the club’s 2026 refund rule on the 500-rupee Kalsubai seat through all three windows. The desk’s method is declared public int refund(int daysBefore) throws RefundDeniedException, its two percent windows come from ch. 4’s Refundable default — more than 7 days out pays 100 percent, a week or less pays 50 — and the 2026 rule adds a refusal floor: the day of departure itself. (a) What does refund(8) return? (b) What does refund(3) return? (c) What does refund(0) do, and what exactly does the caller face because of it?',
+            q: 'Walk the club’s 2026 refund rule on the 500-rupee Kalsubai seat, window by window. The desk’s method is declared public int refund(int daysBefore) throws RefundDeniedException. Its two percent windows come from ch. 4’s Refundable default — more than 7 days out pays 100 percent, a week or less pays 50 — and the 2026 rule adds a refusal floor: the day of departure itself. (a) What does refund(8) return? (b) What does refund(3) return? (c) What does refund(0) do, and what exactly does the caller face because of it?',
             solution: [
               'Take the ladder as the desk prices it: two percent windows inherited from the Refundable default, and one refusal floor the 2026 rule added at zero days — the day the van leaves.',
-              'So, refund(8): the test is 8 greater than 7, the percent is 100, and the rupees back are $500 \\times 100/100 = 500$ — an ordinary return, nothing thrown.',
-              'Now, refund(3): the test is 3 greater than 7, false, the percent is 50, and the rupees back are $500 \\times 50/100 = 250$ — again an ordinary return, no exception in sight.',
-              'Check, refund(0): the day of departure — the refusal floor. The method does not return; it throws the checked RefundDeniedException, the van leaves, the seat is released, and no rupees come back.',
-              'Hence the caller faces the catch-or-declare rule on every call — the failure door is advertised in the header, so every caller must either catch the refusal or declare it upward, at compile time, in writing.',
+              'So, refund(8): the test is 8 greater than 7. The percent is 100, and the rupees back are $500 \\times 100/100 = 500$ — an ordinary return, nothing thrown.',
+              'Now, refund(3): the test is 3 greater than 7 — false. The percent is 50, and the rupees back are $500 \\times 50/100 = 250$ — an ordinary return again, no exception in sight.',
+              'Check, refund(0): the day of departure — the refusal floor. The method does not return. It throws the checked RefundDeniedException, the van leaves, the seat is released, and no rupees come back.',
+              'Hence the caller faces the catch-or-declare rule on every call. The failure door is advertised in the header, so every caller must either catch the refusal or declare it upward — at compile time, in writing.',
             ],
             answer: 'refund(8) returns 500; refund(3) returns 250; refund(0) throws the checked RefundDeniedException — the van leaves, the seat released, no rupees back — and every caller must catch or declare it.',
           },
           {
-            q: 'Classify the six names of the hierarchy census: Throwable, Error, Exception, RuntimeException, RefundDeniedException, RatingBugException. For each, give its parent and the verdict — checked or unchecked — and one sentence on whose failure it represents.',
+            q: 'Classify the six names of the hierarchy census: Throwable, Error, Exception, RuntimeException, RefundDeniedException, RatingBugException. For each one, give its parent and the verdict — checked or unchecked — and one sentence on whose failure it represents.',
             solution: [
-              'Take the tree from the root down: Throwable is the root itself, the ancestor of everything thrown; it is neither checked nor unchecked, it is the whole family.',
-              'So, Error and Exception are Throwable’s two direct children: Error is unchecked — the runtime’s internal failures and resource exhaustion, never a door your code opens; Exception is the branch your code lives in.',
-              'Now, under Exception come the two halves: RuntimeException, unchecked — your fault, a programming error like a bad cast, an out-of-bounds index or a null dereference; and the checked rest — a bad thing happened to an otherwise good program, the environment failed.',
-              'Check the club’s classes against the branches: RefundDeniedException extends Exception, so it is checked — a recoverable refusal, the member can rebook; RatingBugException extends RuntimeException, so it is unchecked — a programming error whose fix is code, not a handler.',
+              'Take the tree from the root down. Throwable is the root itself, the ancestor of everything thrown — neither checked nor unchecked, but the whole family.',
+              'So, Error and Exception are Throwable’s two direct children. Error is unchecked — the runtime’s internal failures and resource exhaustion, never a door your code opens. Exception is the branch your code lives in.',
+              'Now, under Exception come the two halves. RuntimeException is unchecked — your fault, a programming error like a bad cast, an out-of-bounds index or a null dereference. The checked rest: a bad thing happened to an otherwise good program — the environment failed.',
+              'Check the club’s classes against the branches. RefundDeniedException extends Exception, so it is checked — a recoverable refusal; the member can rebook. RatingBugException extends RuntimeException, so it is unchecked — a programming error whose fix is code, not a handler.',
               'Hence the one-line census: Throwable the root · Error unchecked, not yours · Exception the split · RuntimeException unchecked, yours · RefundDeniedException checked and recoverable · RatingBugException unchecked and a bug.',
             ],
             answer: 'Throwable — the root; Error — child of Throwable, unchecked, the runtime’s own; Exception — child of Throwable, the code’s branch; RuntimeException — child of Exception, unchecked, your fault; RefundDeniedException — checked, recoverable; RatingBugException — unchecked, a programming error.',
@@ -821,24 +821,24 @@ export const blocks51c: Block[] = [
         level: 'L2',
         questions: [
           {
-            q: 'Predict the compile verdict on four drafts of a caller, given refund’s header throws RefundDeniedException. (a) A method that calls desk.refund(3); bare — no try, no throws. (b) The same call wrapped in a try whose catch names RefundDeniedException. (c) A method whose own header declares throws RefundDeniedException and which calls desk.refund(0); bare. (d) The draft from (b) with the catch clause left empty. For each: does it compile, and what happens?',
+            q: 'Predict the compile verdict on four drafts of a caller, given refund’s header throws RefundDeniedException. (a) A method that calls desk.refund(3); bare — no try, no throws. (b) The same call wrapped in a try whose catch names RefundDeniedException. (c) A method whose own header declares throws RefundDeniedException, and which calls desk.refund(0); bare. (d) The draft from (b) with the catch clause left empty. For each: does it compile, and what happens?',
             solution: [
               'Take the gate as the rule: the compiler asks one question of every call to a checked-throwing method — where is your handler or your declaration? — and reads the clause, never the argument.',
-              'So, draft (a) fails the compile: the bare call leaves the advertised RefundDeniedException unhandled, and the three-day argument changes nothing — the compiler enforces possibility, not prediction.',
-              'Now, draft (b) compiles — the catch door is taken; at run time the three-day call simply returns 250, so the handler stands ready and never runs.',
-              'Check draft (c): it compiles too — the declare door — and the failure, if the day-of-departure call flies, travels upward out of this method to whatever called it, which must then face the same rule.',
-              'Hence draft (d) also compiles — the door is technically taken — but Effective Java’s item 77 prices the empty body: the refusal is silenced, the member is told nothing, and the failure resurfaces later where nobody can trace it.',
+              'So, draft (a) fails the compile. The bare call leaves the advertised RefundDeniedException unhandled, and the three-day argument changes nothing — the compiler enforces possibility, not prediction.',
+              'Now, draft (b) compiles — the catch door is taken. At run time the three-day call simply returns 250, so the handler stands ready and never runs.',
+              'Check draft (c): it compiles too — the declare door. The failure, if the day-of-departure call flies, travels upward out of this method to whatever called it, which must then face the same rule.',
+              'Hence draft (d) also compiles — the door is technically taken. But Effective Java’s item 77 prices the empty body: the refusal is silenced, the member is told nothing, and the failure resurfaces later where nobody can trace it.',
             ],
             answer: '(a) Compile error — unhandled checked exception. (b) Compiles; the handler waits but refund(3) returns 250 without incident. (c) Compiles; any refusal travels upward to the caller. (d) Compiles — but the empty catch is the item 77 failure: caught, silenced, never answered.',
           },
           {
-            q: 'The ratings census and the walk off its edge. The 2026 board holds the five guide ratings {4, 5, 4, 5, 3} in a length-5 array. (a) Compute the sum and the honest mean. (b) A loop is drafted with the condition i <= 5 to total the board — what exactly happens when it runs? (c) Which kind of exception is this, what did the compiler say about it beforehand, and what is the one-character fix?',
+            q: 'The ratings census, and the walk off its edge. The 2026 board holds the five guide ratings {4, 5, 4, 5, 3} in a length-5 array. (a) Compute the sum and the honest mean. (b) A loop is drafted with the condition i <= 5 to total the board — what exactly happens when it runs? (c) Which kind of exception is this, what did the compiler say about it beforehand, and what is the one-character fix?',
             solution: [
               'Take the census first, the ch. 2 mean craft riding: the entries are 4, 5, 4, 5 and 3, and the sum is $4 + 5 + 4 + 5 + 3 = 21$.',
               'So, the honest mean is $\\frac{21}{5} = 4.2$ — five entries, no rounding, one decimal, the same arithmetic the club has trusted since ch. 2.',
-              'Now, the walk: the condition i <= 5 asks the loop to visit indexes 0 through 5, but a length-5 array’s legal indexes stop at 4 — the fifth visit asks index 5, and the runtime’s bounds check refuses: ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5.',
-              'Check the classification: ArrayIndexOutOfBoundsException descends from RuntimeException — unchecked — so the compiler said nothing beforehand; the loop compiled cleanly and died at run time the moment i reached 5, the thread halting with the stack trace printed.',
-              'Hence the fix is one character, because the failure was yours to prevent: change the condition to i < 5, the honest walk visits indexes 0 through 4, and the sum 21 and the mean 4.2 come out exactly as the census promised.',
+              'Now, the walk. The condition i <= 5 asks the loop to visit indexes 0 through 5, but a length-5 array’s legal indexes stop at 4. The fifth visit asks for index 5, and the runtime’s bounds check refuses: ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5.',
+              'Check the classification. ArrayIndexOutOfBoundsException descends from RuntimeException — unchecked — so the compiler said nothing beforehand. The loop compiled cleanly and died at run time the moment i reached 5, the thread halting with the stack trace printed.',
+              'Hence the fix is one character, because the failure was yours to prevent. Change the condition to i < 5. The honest walk visits indexes 0 through 4, and the sum 21 and the mean 4.2 come out exactly as the census promised.',
             ],
             answer: 'Sum 21, honest mean 4.2; the index-5 walk throws ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5 — unchecked, so it compiled and died at run time; the fix is the condition i < 5.',
           },
@@ -848,18 +848,18 @@ export const blocks51c: Block[] = [
         level: 'L3',
         questions: [
           {
-            q: 'The season desk wants one honest response whether the refund is refused or the ratings board is corrupt, and it wants the refusal wrapped with its cause preserved. (a) Write the catch clause that handles both RefundDeniedException and RatingBugException in one handler. (b) Explain the pipe’s law — what two kinds of type pair does it refuse, and why? (c) The van-release subsystem fails with IllegalStateException — wrap it in the desk’s vocabulary as a chained RefundDeniedException carrying the message "seat 500 lost: the van is full", and show how the caller reads both layers.',
+            q: 'The season desk wants one honest response whether the refund is refused or the ratings board is corrupt. It also wants the refusal wrapped with its cause preserved. (a) Write the catch clause that handles both RefundDeniedException and RatingBugException in one handler. (b) Explain the pipe’s law — what two kinds of type pair does it refuse, and why? (c) The van-release subsystem fails with IllegalStateException. Wrap it in the desk’s vocabulary as a chained RefundDeniedException carrying the message "seat 500 lost: the van is full", and show how the caller reads both layers.',
             solution: [
               'Take the requirement literally: one response for two unrelated failures — a single catch clause naming both types, joined by the pipe: catch (RefundDeniedException | RatingBugException e), with the one response printed inside.',
-              'So, the pipe’s law: it joins types that are not subclasses of one another — RefundDeniedException under Exception, RatingBugException under RuntimeException, no shared line below Throwable except the root itself — and it refuses a parent with its child in one clause, because the parent alone already matches both and the union is redundant.',
-              'Now, the chaining: at the subsystem boundary, catch the low-level failure and rethrow it wrapped — catch (IllegalStateException cause) { throw new RefundDeniedException("seat 500 lost: the van is full", cause); } — the high-level type for the caller, the original as the attached cause.',
-              'Check the caller’s read: e.getMessage() returns the high-level story — seat 500 lost: the van is full — and e.getCause().getMessage() returns the manifest’s own words, the layered story one call away; the stack trace even prints the cause in its own frame, so no layer of the diagnosis is lost.',
-              'Hence the bench is honest on both counts: one handler for the two front doors, and one wrapped cause for the depth of the failure — the desk speaks its own vocabulary and keeps the receipt.',
+              'So, the pipe’s law: it joins types that are not subclasses of one another. RefundDeniedException hangs under Exception, RatingBugException under RuntimeException — no shared line below Throwable except the root itself. And it refuses a parent with its child in one clause, because the parent alone already matches both and the union is redundant.',
+              'Now, the chaining. At the subsystem boundary, catch the low-level failure and rethrow it wrapped: catch (IllegalStateException cause) { throw new RefundDeniedException("seat 500 lost: the van is full", cause); } — the high-level type for the caller, the original as the attached cause.',
+              'Check the caller’s read. e.getMessage() returns the high-level story — seat 500 lost: the van is full. e.getCause().getMessage() returns the manifest’s own words, the layered story one call away. The stack trace even prints the cause in its own frame, so no layer of the diagnosis is lost.',
+              'Hence the bench is honest on both counts: one handler for the two front doors, and one wrapped cause for the depth of the failure. The desk speaks its own vocabulary and keeps the receipt.',
             ],
             answer: 'catch (RefundDeniedException | RatingBugException e) — one handler, the pipe joining types that are not subclasses of one another; the wrap is new RefundDeniedException("seat 500 lost: the van is full", cause), read up top through e.getMessage() and e.getCause().getMessage().',
             figures: [
               {
-                caption: 'The multi-catch bench: RefundDeniedException and RatingBugException — unrelated by design — join through the pipe into one handler with one body, the variable e implicitly final; a parent and its child in one clause is refused as redundant.',
+                caption: 'The multi-catch bench: RefundDeniedException and RatingBugException — unrelated by design — join through the pipe into one handler with one body, the variable e implicitly final. A parent and its child in one clause is refused as redundant.',
                 svg: jav51BenchSvg(),
               },
             ],
@@ -867,11 +867,11 @@ export const blocks51c: Block[] = [
           {
             q: 'Effective Java’s item 72 census — match each club mistake to its standard door, and say why the standard door beats inventing a new class. (a) A caller passes a negative seat count into the DayTrip cost arithmetic. (b) The ledger is consulted before its season is opened. (c) null is passed where a Member is required. (d) The walk asks for index 5 of the length-5 ratings board. (e) The append-only trip log is asked to delete an entry. Then state which of the five doors are checked, if any.',
             solution: [
-              'Take the census one door at a time: (a) a negative seat count is a non-null parameter value that is inappropriate — IllegalArgumentException, the most-reused door of the five.',
-              'So, (b) the unopened season is not a bad argument — no argument would have worked while the state is wrong — it is IllegalStateException, the receiving object’s state failing the call.',
-              'Now, (c) null where null is prohibited is its own door by convention — NullPointerException — and (d) the index-5 walk is IndexOutOfBoundsException, the standard face the runtime itself wears when the bounds check refuses.',
+              'Take the census one door at a time. (a) A negative seat count is a non-null parameter value that is inappropriate — IllegalArgumentException, the most-reused door of the five.',
+              'So, (b) the unopened season is not a bad argument — no argument would have worked while the state is wrong. It is IllegalStateException, the receiving object’s state failing the call.',
+              'Now, (c) null where null is prohibited is its own door by convention — NullPointerException. And (d) the index-5 walk is IndexOutOfBoundsException, the standard face the runtime itself wears when the bounds check refuses.',
               'Check, (e) the append-only log asked to delete is UnsupportedOperationException — the object simply does not support the operation, the rarest door of the five.',
-              'Hence the why and the census: the standard doors are familiar — programs reading them need no new vocabulary, and the API is easier to learn — and none of the five is checked: all hang on the RuntimeException branch, every one, so the compiler demands no handler for any of them.',
+              'Hence the why and the census. The standard doors are familiar — programs reading them need no new vocabulary, and the API is easier to learn. And none of the five is checked: all hang on the RuntimeException branch, every one, so the compiler demands no handler for any of them.',
             ],
             answer: 'IllegalArgumentException for the negative seats; IllegalStateException for the unopened ledger; NullPointerException for the prohibited null; IndexOutOfBoundsException for index 5 on length 5; UnsupportedOperationException for the append-only delete; all five are unchecked — RuntimeException branch.',
             figures: [
@@ -952,7 +952,7 @@ export const lesson51: Lesson = {
   ],
   objectives: [
     'price the return-code world against the throw on the dawn cancellation',
-    'read the hierarchy and place any exception on its branch (Error, RuntimeException, checked)',
+    'read the family tree and place any exception on its branch (Error, RuntimeException, checked)',
     'walk the refund ladder on all three windows and say which throws',
     'predict the compile verdict on five unhandled calls (the catch-or-declare gate)',
     'choose the honest door for a given mistake from the five standard exceptions',

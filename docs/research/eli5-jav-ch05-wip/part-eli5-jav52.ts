@@ -2,19 +2,19 @@ import type { Block, Lesson } from '../../src/data/library/types'
 export const blocks52a: Block[] = [
   {
     kind: 'heading',
-    text: 'The roster graduates to a file',
+    text: 'The roster moves into a file',
   },
   {
     kind: 'para',
-    text: 'For ten lessons the Sahyadri Trek Club kept its roster alive only inside a running program. Chapter 2 priced the roster’s columns with primitives, chapter 3 bundled each row into a Member object, and lesson 5.1 walked the exception doors that swing open when a trip goes wrong. But a program’s memory is a campsite — the moment the program ends, everything is struck and gone. The 2026 committee therefore did what real clubs do: it wrote the roster down. A file named roster.txt now lies on the club’s disk, and every tool that needs the members — the fee collector, the trail assigner, the refund walker of lesson 5.1 — reads them back from that one file. This lesson owns the whole discipline of that read: how Java opens a file door, how the compiler prices the door’s failures, and — the heart of it — how the door gets closed no matter what goes wrong on the way out.',
+    text: 'For ten lessons the Sahyadri Trek Club kept its roster alive only inside a running program. Chapter 2 priced the roster’s columns with primitives. Chapter 3 bundled each row into a Member object. Lesson 5.1 walked the exception doors that swing open when a trip goes wrong. But a program’s memory is a campsite. The moment the program ends, the whole camp is struck and gone. So the 2026 committee did what real clubs do. It wrote the roster down into a **file** — a named box of bytes that stays on the disk after the program ends. A file named roster.txt now lies on the club’s disk. Every tool that needs the members reads them back from that one file — the fee collector, the trail assigner, the refund walker of lesson 5.1. This lesson owns the whole discipline of that read. How does Java open a file door? How does the compiler price the door’s failures? And — the heart of it — how does the door get closed no matter what goes wrong on the way out? Those are our three questions.',
   },
   {
     kind: 'para',
-    text: 'A file is a named sequence of bytes on a storage device that outlives the program that wrote it. The club’s file is deliberately boring, and boring is good: roster.txt carries exactly five lines, one per member, and each line carries exactly five fields separated by single spaces — the name, the age, the home city, the tier letter, and the annual fee in rupees. There is no header row, no footer, no decoration of any kind. The first line is Asha 34 Pune G 2400 and the fifth line is Esha 31 Delhi G 2400, and nothing in between is a surprise. The five members are the same five the whole book has walked — Asha, Bala, Chetan, Divya and Esha — so every number this lesson prints is a number the club already knows.',
+    text: 'Here is the grown-up definition, taken slowly. A file is a named sequence of bytes on a storage device that outlives the program that wrote it. In five-year-old words: a file is a lunchbox. You pack it, you close it, and tomorrow the food is still there. The club’s file is deliberately boring, and boring is good. roster.txt carries exactly five lines, one per member. Each line carries exactly five fields separated by single spaces — the name, the age, the home city, the tier letter, and the annual fee in rupees. There is no header row. No footer. No decoration of any kind. The first line is Asha 34 Pune G 2400. The fifth line is Esha 31 Delhi G 2400. Nothing in between is a surprise. The five members are the same five the whole book has walked — Asha, Bala, Chetan, Divya and Esha. So every number this lesson prints is a number the club already knows.',
   },
   {
     kind: 'table',
-    caption: 'roster.txt as it lies on the club’s disk — five lines, one per member, five space-separated fields per line. The file spells its fees plain (2400); our prose adds the house comma (2,400) when it talks about them.',
+    caption: 'roster.txt as it lies on the club’s disk — five lines, one per member, five space-separated fields per line. Look closely: the file spells its fees plain (2400). Our prose adds the house comma (2,400) when it talks about them.',
     head: ['Line', 'name', 'age', 'home city', 'tier', 'annual fee'],
     rows: [
       ['1', 'Asha', '34', 'Pune', 'G', '2400'],
@@ -26,7 +26,7 @@ export const blocks52a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Reading a file back gives the club one honest test, and the lesson returns to it after every mechanism. Chapter 3 pinned the fee sum at 10,400 rupees — 2,400 for Asha, 1,800 for Bala, 2,000 for Chetan, 1,800 for Divya and 2,400 for Esha — and the honest mean at 2,080. A read that lands anywhere else is not a different opinion; it is a bug — a skipped line, a mis-parsed field, a door closed too early. So the read-back census is this lesson’s touchstone: the old try/finally walk must land on it, the try-with-resources walk must land on it, and the modern Files short doors must land on it. Three very different programs, one pinned pair of numbers.',
+    text: 'Reading a file back gives the club one honest test, and the lesson returns to it after every mechanism. Chapter 3 pinned the fee sum at 10,400 rupees — 2,400 for Asha, 1,800 for Bala, 2,000 for Chetan, 1,800 for Divya and 2,400 for Esha — and the honest mean at 2,080. A read that lands anywhere else is not a different opinion. It is a bug — a skipped line, a mis-parsed field, a door closed too early. So the read-back census is this lesson’s touchstone. The old try/finally walk must land on it. The try-with-resources walk must land on it. The modern Files short doors must land on it. Three very different programs, one pinned pair of numbers.',
   },
   {
     kind: 'derivation',
@@ -36,17 +36,17 @@ export const blocks52a: Block[] = [
       {
         label: 'Sum the five fees',
         formula: '2400 + 1800 + 2000 + 1800 + 2400 = 10400',
-        explanation: 'The fees as they lie in the file, one per line: Asha’s 2,400, Bala’s 1,800, Chetan’s 2,000, Divya’s 1,800 and Esha’s 2,400, accumulated by whatever walk is doing the reading.',
+        explanation: 'The fees as they lie in the file, one per line: Asha’s 2,400, Bala’s 1,800, Chetan’s 2,000, Divya’s 1,800 and Esha’s 2,400. Whatever walk is doing the reading, the five fees must land on this one total.',
       },
       {
         label: 'Count the lines',
         formula: '5',
-        explanation: 'One member per line and five members — Asha, Bala, Chetan, Divya and Esha — so the line count the walk lands on must be exactly five.',
+        explanation: 'One member per line, and five members — Asha, Bala, Chetan, Divya and Esha. So the line count the walk lands on must be exactly five.',
       },
       {
         label: 'Divide for the mean',
         formula: '\\frac{10400}{5} = 2080',
-        explanation: 'The honest mean — the fee sum spread evenly over the five members, the same 2,080 chapter 3 computed when the roster lived in an array of objects.',
+        explanation: 'The honest mean — the fee sum spread evenly over the five members. It is the same 2,080 chapter 3 computed when the roster lived in an array of objects.',
       },
     ],
     result: 'The read-back census lands on the fee sum $10{,}400$ and the honest mean $2{,}080$ — the pair chapter 3 pinned, now riding a file.',
@@ -54,14 +54,14 @@ export const blocks52a: Block[] = [
   {
     kind: 'equation',
     latex: '2400 + 1800 + 2000 + 1800 + 2400 = 10400 = 5 \\times 2080',
-    note: 'The census in one line: the five fees total 10,400, and the total is exactly five honest means — each member’s fee measured against the same 2,080 yardstick.',
+    note: 'The census in one line: the five fees total 10,400. And that total is exactly five honest means — each member’s fee measured against the same 2,080 yardstick.',
   },
   {
     kind: 'terms',
     items: [
       {
         term: 'File',
-        def: 'A named sequence of bytes on a storage device that outlives the program that wrote it. roster.txt is the club’s file: five lines, one per member, lying on the disk between program runs.',
+        def: 'A named sequence of bytes on a storage device that outlives the program that wrote it. In five-year-old words: the club’s lunchbox on the disk — packed one day, still good the next. roster.txt is the club’s file: five lines, one per member, lying on the disk between program runs.',
       },
       {
         term: 'Line',
@@ -69,21 +69,21 @@ export const blocks52a: Block[] = [
       },
       {
         term: 'Field',
-        def: 'One value inside a line, separated from its neighbours by a delimiter — single spaces in roster.txt. Each line carries five fields: name, age, home city, tier letter and annual fee.',
+        def: 'One value inside a line, separated from its neighbours by a **delimiter** — the little mark that says where one value ends and the next begins. In roster.txt the delimiter is a single space. Each line carries five fields: name, age, home city, tier letter and annual fee.',
       },
       {
         term: 'Resource',
-        def: 'An object the program holds that the garbage collector cannot be trusted to reclaim promptly on its own — an open file door in this lesson. Releasing a resource is done by calling its close method, and the discipline of guaranteeing that call is the lesson’s center.',
+        def: 'An object the program holds that the garbage collector cannot be trusted to tidy up promptly on its own — an open file door in this lesson. Releasing a resource means calling its close method, and the discipline of guaranteeing that call is the lesson’s center. In five-year-old words: a borrowed torch. The club expects it back, every single time.',
       },
       {
         term: 'Read-back census',
-        def: 'The verification that a file read lands on the numbers the club already knows: five lines, the fee sum 10,400, the honest mean 2,080. A walk that misses the census is a bug, not an interpretation.',
+        def: 'The check that a file read lands on the numbers the club already knows: five lines, the fee sum 10,400, the honest mean 2,080. A walk that misses the census is a bug, not an interpretation.',
       },
     ],
   },
   {
     kind: 'figure',
-    caption: 'The roster file plate. The file roster.txt lies on the club’s disk as five lines — one per member — each carrying the five fields name, age, home city, tier letter and annual fee; the read walk below opens the character door with a Scanner over Path.of("roster.txt") and walks it with hasNext and nextInt; the census strip lands on the pinned pair — the five fees total 10,400 and the honest mean is 2,080.',
+    caption: 'The roster file plate. The file roster.txt lies on the club’s disk as five lines — one per member — each carrying the five fields name, age, home city, tier letter and annual fee. The read walk below opens the character door with a Scanner over Path.of("roster.txt") and walks it with hasNext and nextInt. The census strip lands on the pinned pair — the five fees total 10,400 and the honest mean is 2,080.',
     svg: jav52FileSvg(),
   },
   {
@@ -92,11 +92,11 @@ export const blocks52a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Java never lets a program reach past itself and touch a disk directly; every byte that moves, moves through a door. The census of those doors is small enough to memorise, and the whole book’s file work walks it. There are two families. The BYTE doors — InputStream for reading and OutputStream for writing — carry raw 8-bit chunks, the binary world, and they are the right doors for photos, sounds and zip archives. The CHARACTER doors — Reader for reading and Writer for writing — carry characters, the text world, and they are the doors for rosters, letters and logs. Two families, four abstract roots: every concrete file door in the JDK descends from one of the four, and naming the root tells you what the door carries.',
+    text: 'Java never lets a program reach past itself and touch a disk directly. Every byte that moves, moves through a door. The census of those doors is small enough to memorise, and the whole book’s file work walks it. There are two families. The BYTE doors — **InputStream** for reading and **OutputStream** for writing — carry raw 8-bit chunks, the binary world. They are the right doors for photos, sounds and zip archives. The CHARACTER doors — **Reader** for reading and **Writer** for writing — carry characters, the text world. They are the doors for rosters, letters and logs. Two families, four abstract roots: every concrete file door in the JDK descends from one of the four. Name the root, and you know what the door carries.',
   },
   {
     kind: 'para',
-    text: 'Why two families at all? Because a disk only holds numbers — each byte is a value from 0 to 255 — and text is an interpretation laid on top of those numbers. A charset is the agreed mapping that turns bytes into characters and back again, and the character doors apply it on every pass. A club photo from the Kalsubai climb is not text under any charset; it is pixels, and it walks the byte doors unchanged. The five lines of roster.txt are text — the committee typed them as letters and digits — so they walk the character doors, where the charset is applied on the way in and the way out. Choosing the family is choosing the cargo: characters for text, bytes for everything else.',
+    text: 'Why two families at all? Because a disk only holds numbers. Each **byte** is a value from 0 to 255. Text is an interpretation laid on top of those numbers. A **charset** is the agreed mapping that turns bytes into characters and back again — the club’s code book for turning numbers into letters. The character doors apply it on every pass. A club photo from the Kalsubai climb is not text under any charset. It is pixels, and it walks the byte doors unchanged. The five lines of roster.txt are text — the committee typed them as letters and digits. So they walk the character doors, where the charset is applied on the way in and the way out. Choosing the family is choosing the cargo: characters for text, bytes for everything else.',
   },
   {
     kind: 'table',
@@ -111,11 +111,11 @@ export const blocks52a: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'The census law — name the root, know the cargo',
-    text: 'Two families, four abstract roots: InputStream and OutputStream on the byte side, Reader and Writer on the character side. Every concrete file door in the JDK — the Scanner’s channel, BufferedReader, the Files short doors this lesson closes with — descends from one of the four, so the census never grows. The working rule is to choose by cargo: text is characters, and everything that is not text is bytes. When in doubt, ask what one read hands you — a byte is a number from 0 to 255, while a character is a letter, a digit or a mark. The recognition question ("which family does this door walk?") is standing exam material, and it is really the cargo question in disguise.',
+    text: 'Two families, four abstract roots: InputStream and OutputStream on the byte side, Reader and Writer on the character side. Every concrete file door in the JDK — the Scanner’s channel, BufferedReader, the Files short doors this lesson closes with — descends from one of the four. So the census never grows. The working rule is to choose by cargo: text is characters, and everything that is not text is bytes. When in doubt, ask what one read hands you. A byte is a number from 0 to 255. A character is a letter, a digit or a mark. The recognition question ("which family does this door walk?") is standing exam material, and it is really the cargo question in disguise. In five-year-old words: the club cupboard has two kinds of lunchboxes. The byte boxes carry marbles. The character boxes carry letters. Peek inside one box, and you know its family.',
   },
   {
     kind: 'para',
-    text: 'Which family does the club’s roster read walk? The character family, without exception: the file is text, so the door is a Reader-side door with the charset applied, and the tool that carves it into fields is the Scanner chapter 2 cashed. That Scanner returns in the next section with its full ch. 2 equipment — hasNextLine, nextLine and nextInt — because the compiler has a verdict to deliver about every file door first. And the census pays forward: chapter 6’s collections will receive the roster through Files.lines, a character-side door that streams the file lazily — the doorstep this lesson’s last section opens.',
+    text: 'Which family does the club’s roster read walk? The character family, without exception. The file is text. So the door is a Reader-side door with the charset applied, and the tool that carves it into fields is the **Scanner** — the reading tool chapter 2 cashed. That Scanner returns in the next section with its full ch. 2 equipment — hasNextLine, nextLine and nextInt — because the compiler has a verdict to deliver about every file door first. Why the detour? Because a file can fail before the first character is read. And the census pays forward: chapter 6’s collections will receive the roster through Files.lines, a character-side door that streams the file lazily — the doorstep this lesson’s last section opens.',
   },
   {
     kind: 'heading',
@@ -123,11 +123,11 @@ export const blocks52a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Lesson 5.1 established the verdict this lesson stands on: the compiler sorts every exception type into the checked and the unchecked, demanding catch-or-declare for the checked and nothing for the unchecked. The club priced the divide on its own doors — RefundDeniedException checked, because the member can rebook; RatingBugException unchecked, because the fix is in the code. So where does a file failure sit? Squarely on the checked side: IOException is CHECKED, and every file door in the census declares it. The reasoning is the same as the refund’s — a missing file, a locked file, a full disk are conditions a program can sensibly plan around, so the compiler forces the planning. A method that opens a door either catches the failure or advertises it with a throws clause; there is no third option.',
+    text: 'Lesson 5.1 established the verdict this lesson stands on: the compiler sorts every exception type into the checked and the unchecked. It demands catch-or-declare for the checked. It demands nothing for the unchecked. The club priced the divide on its own doors — RefundDeniedException checked, because the member can rebook; RatingBugException unchecked, because the fix is in the code. So where does a file failure sit? Squarely on the checked side. **IOException** — the file family’s failure name — is CHECKED, and every file door in the census declares it. The reasoning is the same as the refund’s. A missing file, a locked file, a full disk are conditions a program can sensibly plan around. So the compiler forces the planning. A method that opens a door either catches the failure or advertises it with a throws clause. There is no third option.',
   },
   {
     kind: 'para',
-    text: 'The family has a face every trekker meets: FileNotFoundException, a subclass of IOException, thrown the day the club points a read at a file that is not on the disk. Because it is a subclass, the arm order lesson 5.1 priced on the hierarchy applies exactly: catch the FileNotFoundException arm first and the IOException arm after it, or the parent arm swallows every case and the subclass arm becomes unreachable — a compile error, not a warning. A missing roster.txt is caught by its own arm first; every other file failure — the locked file, the cut stream, the unwritable disk — walks the parent arm. One family, one verdict, two honest arms.',
+    text: 'The family has a face every trekker meets: **FileNotFoundException** — the failure for a file that is not on the disk — a subclass of IOException, thrown the day the club points a read at a file that is not there. Because it is a subclass, the arm order lesson 5.1 priced on the hierarchy applies exactly. Catch the FileNotFoundException arm first and the IOException arm after it. Reverse them, and the parent arm swallows every case — the subclass arm becomes unreachable, a compile error, not a warning. A missing roster.txt is caught by its own arm first. Every other file failure — the locked file, the cut stream, the unwritable disk — walks the parent arm. One family, one verdict, two honest arms.',
   },
   {
     kind: 'algorithm',
@@ -147,7 +147,7 @@ export const blocks52a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Now the walk itself, with the chapter 2 equipment cashed and deepened. A Scanner over a Path reads text: the constructor new Scanner(Path.of("roster.txt")) opens the character door, and it declares the checked IOException family we just priced. Two gates walk the file. The line gate — hasNextLine with nextLine — hands over whole members, one String per line, exactly as the plate shows them. The token gate — hasNext with next and nextInt — carves the file into fields, because the Scanner’s default delimiter is whitespace, and the file’s single spaces already are whitespace: twenty-five tokens in five groups, the fee always the fifth token of its group. Chapter 2 used both gates on typed input; the only change on a file is where the characters come from.',
+    text: 'Now the walk itself, with the chapter 2 equipment cashed and deepened. A Scanner over a **Path** — a disk location’s modern name — reads text. The constructor new Scanner(Path.of("roster.txt")) opens the character door, and it declares the checked IOException family we just priced. Two gates walk the file. The line gate — hasNextLine with nextLine — hands over whole members, one String per line, exactly as the plate shows them. The token gate — hasNext with next and nextInt — carves the file into fields. Why does the carving work? The Scanner’s default delimiter is whitespace, and the file’s single spaces already are whitespace: twenty-five tokens in five groups, the fee always the fifth token of its group. Chapter 2 used both gates on typed input. The only change on a file is where the characters come from.',
   },
   {
     kind: 'algorithm',
@@ -164,7 +164,7 @@ export const blocks52a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The walk works, and the census will land — but notice what the program never does: guarantee the close. The last line is in.close(), written by hand, and in this straight-line shape it runs only if every line before it ran. If the read throws on the third line, the close is never reached at all — the door stays open while the exception flies past it. The garbage collector will eventually notice the abandoned object, but eventually is not a discipline; it is a hope. Java has given two real answers to exactly this problem — the old try/finally answer with its three honest failures, and the modern try-with-resources answer — and the next section prices them both, honestly, on this same roster read.',
+    text: 'The walk works, and the census will land — but notice what the program never does: guarantee the close. The last line is in.close(), written by hand. In this straight-line shape it runs only if every line before it ran. If the read throws on the third line, the close is never reached at all. The door stays open while the exception flies past it. The garbage collector will eventually notice the abandoned object. But eventually is not a discipline; it is a hope. Java has given two real answers to exactly this problem. The old try/finally answer, with its three honest failures. And the modern **try-with-resources** answer — the form where the header itself writes the close. The next section prices them both, honestly, on this same roster read.',
   },
 ]
 
@@ -226,20 +226,20 @@ function jav52CloseSvg(): string {
 export const blocks52b: Block[] = [
   {
     kind: 'example',
-    title: 'Illustration 1. Read the roster file back and verify the fee census',
+    title: 'Illustration 1. Read the roster file back and check the fee census',
     steps: [
-      'Take the pinned file as the ground truth: five lines, one per member — Asha 34 Pune G 2400, Bala 28 Nashik T 1800, Chetan 41 Pune M 2000, Divya 25 Delhi T 1800 and Esha 31 Delhi G 2400 — and open the character door with the Scanner chapter 2 cashed: the constructor over Path.of("roster.txt"), the door to stay closed by hand at the end.',
-      'So, predict the token walk before running anything: the default delimiter is whitespace, so the file reads as twenty-five tokens in five groups — name, age, city, tier, fee — and each group walks next, nextInt, next, next and then nextInt again for the fee, the fifth token of every group.',
-      'Now, accumulate the fees as the groups pass: 2,400 for Asha alone; 2,400 + 1,800 = 4,200 once Bala’s group lands; 4,200 + 2,000 = 6,200 with Chetan’s; 6,200 + 1,800 = 8,000 with Divya’s; and 8,000 + 2,400 = 10,400 with Esha’s — five members counted.',
+      'Take the pinned file as the ground truth: five lines, one per member — Asha 34 Pune G 2400, Bala 28 Nashik T 1800, Chetan 41 Pune M 2000, Divya 25 Delhi T 1800 and Esha 31 Delhi G 2400. Open the character door with the Scanner chapter 2 cashed: the constructor over Path.of("roster.txt"). One rule for the walk: the door stays open until a hand-written close shuts it at the end.',
+      'So, predict the token walk before running anything. The default delimiter is whitespace, so the file reads as twenty-five tokens in five groups — name, age, city, tier, fee. Each group walks next, nextInt, next, next and then nextInt again for the fee, the fifth token of every group.',
+      'Now, accumulate the fees as the groups pass. 2,400 for Asha alone. 2,400 + 1,800 = 4,200 once Bala’s group lands. 4,200 + 2,000 = 6,200 with Chetan’s. 6,200 + 1,800 = 8,000 with Divya’s. And 8,000 + 2,400 = 10,400 with Esha’s — five members counted.',
       'Check the census against the pin: the fee sum is 10,400 rupees — the chapter 3 number riding the file unchanged — and the honest mean is $10{,}400 \\div 5 = 2{,}080$, exactly the pair the derivation priced.',
-      'Hence the printed census lands in two lines — the fee census 10,400 and the honest mean 2,080 — with the comma-grouping and platform-separator specifiers doing their chapter 2 work inside the code lines; any other output means the walk skipped a line or mis-parsed a field.',
+      'Hence the printed census lands in two lines — the fee census 10,400 and the honest mean 2,080. The comma-grouping and platform-separator specifiers do their chapter 2 work inside the code lines. Any other output means the walk skipped a line or mis-parsed a field.',
     ],
     answer:
       'The read-back census lands on the pinned pair: five lines read as twenty-five tokens in five groups, the fees totalling 10,400 rupees and the honest mean 2,080 — and the door was closed by hand, on nothing but discipline.',
   },
   {
     kind: 'para',
-    text: 'The illustration’s walk worked because nothing threw — and its last line, the hand-written close, worked because somebody typed it. Both of those are hopes, not guarantees, and files do not run on hopes. An open file door is a real resource: the operating system counts handles, a database connection holds a slot, a socket holds a port, and the program that forgets to release them leaks. The garbage collector will eventually reclaim the abandoned objects, but eventually is a schedule, not a discipline, and a busy tool cannot wait for it. The rest of this lesson is about turning the close from a hope into a guarantee — first by pricing the honest old answer, then by walking the modern one that the exams assume.',
+    text: 'The illustration’s walk worked because nothing threw. Its last line, the hand-written close, worked because somebody typed it. Both of those are hopes, not guarantees — and files do not run on hopes. An open file door is a real **resource** — a thing the program borrows and must give back. The operating system counts handles. A database connection holds a slot. A socket holds a port. The program that forgets to release them leaks. The garbage collector will eventually reclaim the abandoned objects. But eventually is a schedule, not a discipline, and a busy tool cannot wait for it. The rest of this lesson is about turning the close from a hope into a guarantee. First we price the honest old answer. Then we walk the modern one that the exams assume.',
   },
   {
     kind: 'heading',
@@ -247,7 +247,7 @@ export const blocks52b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Before the modern header existed, Java’s discipline was the finally clause: open the door, do the work inside a try, and close the door in a finally that runs on every exit path. The shape is honest — the finally really does run on normal completion, on a thrown exception, even on an early return — and for a generation it was the only discipline there was, so the club’s older tools are full of it. It is worth walking once on the roster read, because the modern form is easiest to price against it. Here is the old shape, doing the census honestly.',
+    text: 'Before the modern header existed, Java’s discipline was the **finally** clause — the little cleanup block that runs no matter how the try ends. Open the door. Do the work inside a try. Close the door in a finally that runs on every exit path. The shape is honest — the finally really does run on normal completion, on a thrown exception, even on an early return. For a generation it was the only discipline there was, so the club’s older tools are full of it. It is worth walking once on the roster read, because the modern form is easiest to price against it. Here is the old shape, doing the census honestly.',
   },
   {
     kind: 'algorithm',
@@ -268,15 +268,15 @@ export const blocks52b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Failure one: the close forgotten. Nothing in the language forces a finally to exist — the compiler is entirely happy with an open, a read and a return, and the door simply stays open. An open door holds an operating-system handle, and handles are counted: a tool that leaks a door per report will eventually be refused new ones, and the refusal arrives far from the code that caused it. The leak never announces itself in a message; it just quietly spends the program’s allowance. Every programmer who has written this shape has forgotten a finally at least once, which is precisely why the language grew a form where forgetting is impossible.',
+    text: 'Failure one: the close forgotten. Nothing in the language forces a finally to exist. The compiler is entirely happy with an open, a read and a return — and the door simply stays open. An open door holds an operating-system handle, and handles are counted. A tool that leaks a door per report will eventually be refused new ones. And the refusal arrives far from the code that caused it. The leak never announces itself in a message. It just quietly spends the program’s allowance. This is the **leak** — the club’s borrowed torch, never given back. Every programmer who has written this shape has forgotten a finally at least once. That is precisely why the language grew a form where forgetting is impossible.',
   },
   {
     kind: 'para',
-    text: 'Failure two: the close itself throws. Suppose the read fails mid-walk — the body throws an IOException on the third group — and then the finally runs in.close(), and the close throws its own exception too. Java must hand the caller one exception, and in the hand-written shape it hands over the second: the close’s throw replaces the body’s, and the real failure — the read — vanishes from the story entirely. This is the masked exception, and it is not a rare corner; the Effective Java verdict on the whole pattern is blunt, priced on the confession that even the standard libraries got the manual close wrong most of the time before the modern form existed. When both throws happen, you want to see the first one — the one that started the trouble — and the old shape destroys exactly that one.',
+    text: 'Failure two: the close itself throws. Suppose the read fails mid-walk — the body throws an IOException on the third group. Then the finally runs in.close(), and the close throws its own exception too. Java must hand the caller one exception. In the hand-written shape it hands over the second. The close’s throw replaces the body’s, and the real failure — the read — vanishes from the story entirely. This is the **masked exception** — the second story covering the first. And it is not a rare corner. The Effective Java verdict on the whole pattern is blunt, priced on the confession that even the standard libraries got the manual close wrong most of the time before the modern form existed. When both throws happen, you want to see the first one — the one that started the trouble. The old shape destroys exactly that one.',
   },
   {
     kind: 'para',
-    text: 'Failure three: the pyramid. The moment a task needs two doors — read one file, write another — the old shape needs two nested try blocks: the outer resource opens first, the inner try opens the second, each resource gets its own finally, and the closes only come out in the right order if the nesting is right. Every additional resource adds another layer of braces, and each layer is another place to forget a close or to mask a throw. The discipline was learnable — generations learned it — but it was discipline the compiler could not check, and code the compiler cannot check is code that will eventually be written wrong. The census of the three failures is worth a ledger.',
+    text: 'Failure three: the pyramid. The moment a task needs two doors — read one file, write another — the old shape needs two nested try blocks. The outer resource opens first. The inner try opens the second. Each resource gets its own finally. And the closes only come out in the right order if the nesting is right. Every additional resource adds another layer of braces. Each layer is another place to forget a close or to mask a throw. The discipline was learnable — generations learned it. But it was discipline the compiler could not check, and code the compiler cannot check is code that will eventually be written wrong. The census of the three failures is worth a ledger.',
   },
   {
     kind: 'table',
@@ -292,7 +292,7 @@ export const blocks52b: Block[] = [
     kind: 'callout',
     tone: 'warn',
     title: 'The ledger — never hand-write the close',
-    text: 'The three failures priced: a forgotten close is the leak (a handle per abandoned door); a throwing close is the masked exception (the second story replaces the first, and the first was the diagnosis); a second resource is the pyramid (a nested try per door, closing correctly only if the nesting is right). The modern header answers all three at once — the close is generated rather than typed, guaranteed on every exit path, and suppression-safe when both throws fire. The standing rule follows: if a class owns a resource that must be released, give the class AutoCloseable and let the header do the closing. Hand-write a finally only for cleanup that is not a resource close.',
+    text: 'The three failures priced. A forgotten close is the **leak** — a handle per abandoned door. A throwing close is the **masked exception** — the second story replaces the first, and the first was the diagnosis. A second resource is the pyramid — a nested try per door, closing correctly only if the nesting is right. The modern header answers all three at once: the close is generated rather than typed, guaranteed on every exit path, and suppression-safe when both throws fire. The standing rule follows: if a class owns a resource that must be released, give the class **AutoCloseable** — the one-promise interface that lets the header own its close — and let the header do the closing. Hand-write a finally only for cleanup that is not a resource close. In five-year-old words: do not ask the tired hiker to remember the torch. Tape the torch to the tent door, so leaving the tent always returns it.',
   },
   {
     kind: 'heading',
@@ -300,7 +300,7 @@ export const blocks52b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The modern answer moves the close into the statement itself. A try-with-resources statement declares the resource in the try’s own parentheses — try (var in = new Scanner(Path.of("roster.txt"))) — and the block that follows is just the body. When the block exits, however it exits, the close is called automatically: on normal completion, on a thrown exception, on an early return. The resource’s class must implement AutoCloseable — the one-method interface whose single close() the header now owns — and Scanner implements it, as does every serious door in the JDK. Nobody in your club writes the close; the compiler writes it once, correctly, on every exit path, and forgetting it becomes impossible because there is nothing to forget.',
+    text: 'The modern answer moves the close into the statement itself. A try-with-resources statement declares the resource in the try’s own parentheses — try (var in = new Scanner(Path.of("roster.txt"))) — and the block that follows is just the body. When the block exits, however it exits, the close is called automatically: on normal completion, on a thrown exception, on an early return. The resource’s class must implement AutoCloseable — the one-method interface whose single close() the header now owns. Scanner implements it. So does every serious door in the JDK. Nobody in your club writes the close. The compiler writes it once, correctly, on every exit path. Forgetting it becomes impossible, because there is nothing to forget. In five-year-old words: you still pack the lunchbox. But the lunchbox now closes itself — every time, all by itself.',
   },
   {
     kind: 'algorithm',
@@ -327,18 +327,18 @@ export const blocks52b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'One header can declare more than one door, and that is where the law everyone quotes lives. The census tool wants a reader and a writer, so the header lists both — the read door first, the write door second, separated by a semicolon — and the doors open left to right, in the order written: A, then B, then C if there is a third. On exit the closes run in the exact reverse order — C, then B, then A — and the reversal is not a quirk but an unwinding. C was opened last, knowing A and B were already open, so C is released first; A was opened first and is the foundation, so A is released last. The header winds the stack; the exit unwinds it, innermost first.',
+    text: 'One header can declare more than one door, and that is where the law everyone quotes lives. The census tool wants a reader and a writer, so the header lists both — the read door first, the write door second, separated by a semicolon. The doors open left to right, in the order written: A, then B, then C if there is a third. On exit the closes run in the exact reverse order — C, then B, then A. And the reversal is not a quirk. It is an unwinding. C was opened last, knowing A and B were already open, so C is released first. A was opened first and is the foundation, so A is released last. The header winds the stack. The exit unwinds it, innermost first.',
   },
   {
     kind: 'figure',
-    caption: 'The close-order stack. One try-with-resources header declares three doors A, B and C, opened left to right — A first, B second, C third and innermost. On exit the automatic close walk runs in the exact reverse: C first, B second, A last — the reverse of creation, the innermost resource released first.',
+    caption: 'The close-order stack. One try-with-resources header declares three doors A, B and C, opened left to right — A first, B second, C third and innermost. On exit the automatic close walk runs in the exact reverse: C first, B second, A last. That is the reverse of creation — the innermost resource released first.',
     svg: jav52CloseSvg(),
   },
   {
     kind: 'callout',
     tone: 'theorem',
     title: 'THE CLOSE-ORDER LAW',
-    text: 'Resources opened A then B then C are closed C then B then A. The closes run in the exact reverse of the header’s left-to-right order: the last door opened is the first door closed, and the first door opened is the last door closed — the innermost resource is released first, the outermost last. Read the header left to right for the open order and right to left for the close order, and remember that the letters are positions, not names — a header declaring in, out and log closes log, then out, then in, whatever the doors are called.',
+    text: 'Resources opened A then B then C are closed C then B then A. The closes run in the exact reverse of the header’s left-to-right order: the last door opened is the first door closed, and the first door opened is the last door closed — the innermost resource is released first, the outermost last. Read the header left to right for the open order and right to left for the close order. And remember that the letters are positions, not names — a header declaring in, out and log closes log, then out, then in, whatever the doors are called. In five-year-old words: stack three plates — A at the bottom, C on top. Washing up always starts from the top. The last plate on is the first plate off.',
   },
   {
     kind: 'terms',
@@ -371,7 +371,7 @@ export const blocks52b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Now the failure the old way could not survive: the body throws, and the close throws too. The header’s rule is already fixed — the body’s exception happened first, so it is the primary, and it is the one that propagates to the caller. The close still runs, because the guarantee does not pause for exceptions, and when the close throws, its exception is caught by the exit machinery and attached to the primary as a suppressed exception: not discarded, not the primary, riding alongside. The caller catches one exception and can ask it for its riders with getSuppressed() — an array, with the first rider at index 0. Compare the two exits honestly: the old way’s masked exception had the second throw replace the first, while the header’s suppressed rider has the first throw carry the second. That difference is the entire reason the form exists.',
+    text: 'Now the failure the old way could not survive: the body throws, and the close throws too. The header’s rule is already fixed — the body’s exception happened first, so it is the primary, and it is the one that propagates to the caller. The close still runs, because the guarantee does not pause for exceptions. And when the close throws, its exception is caught by the exit machinery and attached to the primary as a **suppressed exception** — a rider that travels beside the main story: not lost, not the primary, riding alongside. The caller catches one exception and can ask it for its riders with getSuppressed() — an array, with the first rider at index 0. Compare the two exits honestly. The old way’s masked exception had the second throw replace the first. The header’s suppressed rider has the first throw carry the second. That difference is the entire reason the form exists. In five-year-old words: the main story rides the bus. The close’s story rides in the seat behind it, on the same bus. getSuppressed()[0] is the ticket that finds it.',
   },
   {
     kind: 'algorithm',
@@ -395,24 +395,24 @@ export const blocks52b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'A try-with-resources statement may still carry its own catch arms — the missing-file walk earlier in this lesson already showed a header with two — and even a finally clause; all of them run after the closes, never before. That ordering is the last piece of the machinery: the exit walk owns the block’s border, the arms come after the border is crossed, and the resources are never open while an arm is running. With the whole mechanism now on the table — the generated close, the reverse order, the suppressed rider — the second illustration walks a two-door census tool end to end.',
+    text: 'A try-with-resources statement may still carry its own catch arms — the missing-file walk earlier in this lesson already showed a header with two — and even a finally clause. All of them run after the closes, never before. That ordering is the last piece of the machinery: the exit walk owns the block’s border. The arms come after the border is crossed. The resources are never open while an arm is running. With the whole mechanism now on the table — the generated close, the reverse order, the suppressed rider — the second illustration walks a two-door census tool end to end.',
   },
   {
     kind: 'example',
     title: 'Illustration 2. Walk a two-resource close order and name the suppressed exception',
     steps: [
-      'Take the census tool’s shape: one header, two doors — the read door in, a Scanner over Path.of("roster.txt"), opened first; then the write door out, a FileWriter for the report, opened second — so in is the A of the law and out is the B, opened left to right as written.',
-      'So, predict the close order by the law alone: opened A then B, closed B then A — the FileWriter releases first and the Scanner last, the innermost released first and the outermost last, the exact reverse of the header’s order.',
-      'Now, make the exit honest: the body throws an IOException on the read — say the third group fails — so the primary exception is the body’s, and the close of B, the FileWriter, throws its own IOException on the way out.',
-      'Check what survives the exit: the primary propagates to the caller; the FileWriter’s close does not mask it — its exception rides alongside as suppressed, sitting at getSuppressed()[0]; and the read door A still closes afterwards, in its guaranteed last position.',
-      'Hence the caller’s log carries both stories — read failed as the primary, close failed as the suppressed rider at index 0 — and the close order was B then A all along, unchanged by the exception: the law holds on every exit path.',
+      'Take the census tool’s shape: one header, two doors. The read door in — a Scanner over Path.of("roster.txt") — opens first. Then the write door out — a FileWriter for the report — opens second. So in is the A of the law, and out is the B, opened left to right as written.',
+      'So, predict the close order by the law alone: opened A then B, closed B then A. The FileWriter releases first. The Scanner releases last. The innermost is released first and the outermost last — the exact reverse of the header’s order.',
+      'Now, make the exit honest: the body throws an IOException on the read — say the third group fails. So the primary exception is the body’s. And the close of B, the FileWriter, throws its own IOException on the way out.',
+      'Check what survives the exit: the primary propagates to the caller. The FileWriter’s close does not mask it — its exception rides alongside as suppressed, sitting at getSuppressed()[0]. And the read door A still closes afterwards, in its guaranteed last position.',
+      'Hence the caller’s log carries both stories — read failed as the primary, close failed as the suppressed rider at index 0. And the close order was B then A all along, unchanged by the exception: the law holds on every exit path.',
     ],
     answer:
       'Closed B (the writer) then A (the reader) — the reverse of the header order; the body’s IOException is the primary and the writer’s close exception rides alongside as suppressed, carried by getSuppressed()[0] — nothing masked, nothing lost.',
   },
   {
     kind: 'para',
-    text: 'The discipline is now complete on the mechanism side: the resource is declared in the header, the close is generated and guaranteed, the order is the reverse of creation, and the double throw loses nothing. Priced against the ledger, all three old failures are answered — nothing to forget, nothing to mask, no pyramid to nest. What remains is ceremony, and Java has been quietly removing the ceremony too: the last section prices the modern short doors, where even the walk shrinks to a line and the roster file hands chapter 6 its doorstep.',
+    text: 'The discipline is now complete on the mechanism side. The resource is declared in the header. The close is generated and guaranteed. The order is the reverse of creation. The double throw loses nothing. Priced against the ledger, all three old failures are answered — nothing to forget, nothing to mask, no pyramid to nest. What remains is ceremony, and Java has been quietly removing the ceremony too. The last section prices the modern short doors, where even the walk shrinks to a line and the roster file hands chapter 6 its doorstep.',
   },
 ]
 
@@ -550,11 +550,11 @@ export const blocks52c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'With the discipline guaranteed, the remaining cost of a file read is ceremony — and the modern API removes most of it. The modern name for a location is a Path: Path.of("data/roster.txt") names the roster inside the club’s data folder, and the operations on that name live in the Files class; the two together carry the NIO package that this whole generation of file code walks. The File class is the legacy door, the 1996 generation, and old club tools still hold it — nothing stops it opening — but new code names its files with Path and lets Files do the walking. The pair also splits the labor honestly: a Path is only a name, a handle on a location; Files is where the reading, the writing, the checking and the streaming live.',
+    text: 'With the discipline guaranteed, the remaining cost of a file read is ceremony — and the modern API removes most of it. The modern name for a location is a **Path**: Path.of("data/roster.txt") names the roster inside the club’s data folder. The operations on that name live in the **Files** class. Together the two carry the NIO package that this whole generation of file code walks. The **File** class is the legacy door, the 1996 generation, and old club tools still hold it — nothing stops it opening. But new code names its files with Path and lets Files do the walking. The pair also splits the labor honestly. A Path is only a name, a handle on a location. Files is where the reading, the writing, the checking and the streaming live. In five-year-old words: Path is the label on the drawer. Files is the hand that opens it.',
   },
   {
     kind: 'para',
-    text: 'The short doors are four, and each answers one standing question. Files.exists(path) answers "is the roster there?" without throwing at all — a question, priced as a question. Files.readString(path) returns the WHOLE file as one String — all five roster lines together, from Asha’s 34 to Esha’s 2400 — the right door when the file is small and you want all of it; Files.writeString(path, text) writes a whole String back in one call, the backup door. Files.lines(path) streams the file lazily, handing over one line at a time and never holding the whole file in memory — the doorstep chapter 6 receives, and the right door when the file is large or the walk is one pass. The choice is honest housekeeping: read it whole when it is small, stream it when it is not.',
+    text: 'The short doors are four, and each answers one standing question. Files.exists(path) answers "is the roster there?" without throwing at all — a question, priced as a question. Files.readString(path) returns the WHOLE file as one String — all five roster lines together, from Asha’s 34 to Esha’s 2400. That is the right door when the file is small and you want all of it. Files.writeString(path, text) writes a whole String back in one call — the backup door. Files.lines(path) streams the file lazily, handing over one line at a time and never holding the whole file in memory. That is the doorstep chapter 6 receives, and the right door when the file is large or the walk is one pass. The choice is honest housekeeping: read it whole when it is small, stream it when it is not.',
   },
   {
     kind: 'algorithm',
@@ -573,7 +573,7 @@ export const blocks52c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The printf census chapter 2 cashed rides the IO close unchanged, because a read that lands on numbers still has to report them. The comma-grouping specifier turns 10400 into 10,400 for the reader, and the platform-separator specifier ends the line the way the host system expects — both living inside code lines only, exactly as chapter 2 wrote them. The census tool therefore closes with the two pinned prints, one for the sum and one for the mean.',
+    text: 'The printf census chapter 2 cashed rides the IO close unchanged, because a read that lands on numbers still has to report them. The comma-grouping specifier turns 10400 into 10,400 for the reader. The platform-separator specifier ends the line the way the host system expects. Both live inside code lines only, exactly as chapter 2 wrote them. The census tool therefore closes with the two pinned prints, one for the sum and one for the mean.',
   },
   {
     kind: 'algorithm',
@@ -596,18 +596,18 @@ export const blocks52c: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'The IO door census. Two families, four abstract roots: the byte doors InputStream and OutputStream carry raw 8-bit chunks — binary cargo, no charset — while the character doors Reader and Writer carry characters with the charset applied — text cargo. roster.txt reads walk the character family; a club photo walks the byte family.',
+    caption: 'The IO door census. Two families, four abstract roots. The byte doors InputStream and OutputStream carry raw 8-bit chunks — binary cargo, no charset. The character doors Reader and Writer carry characters with the charset applied — text cargo. roster.txt reads walk the character family; a club photo walks the byte family.',
     svg: jav52DoorsSvg(),
   },
   {
     kind: 'para',
-    text: 'Where do the short doors sit in the census? On the character side, every one of them: readString, writeString and lines are text doors — the charset applied, the Reader and Writer families underneath — because their whole job is reading the club’s text. The byte doors are not retired; they are simply waiting for the cargo they were built for. When the club archives its Kalsubai photographs, no readString will do — that walk belongs to the InputStream family, raw 8-bit chunks, charset unapplied. So the census closes the way it opened: two families, four roots, and the choice is the cargo. A lesson that opened with a file of five lines ends with the whole map of Java’s doors in one figure.',
+    text: 'Where do the short doors sit in the census? On the character side, every one of them. readString, writeString and lines are text doors — the charset applied, the Reader and Writer families underneath — because their whole job is reading the club’s text. The byte doors are not retired. They are simply waiting for the cargo they were built for. When the club archives its Kalsubai photographs, no readString will do. That walk belongs to the InputStream family — raw 8-bit chunks, charset unapplied. So the census closes the way it opened: two families, four roots, and the choice is the cargo. A lesson that opened with a file of five lines ends with the whole map of Java’s doors in one figure.',
   },
   {
     kind: 'callout',
     tone: 'historical',
     title: 'The 1996 door and the modern name',
-    text: 'The File class arrived with Java’s first generation in 1996 — a file was a path-shaped object, and the IO walks lived in java.io. The modern generation names a location with a Path, built by Path.of, and moved the operations to the Files class — the NIO package that carries this lesson’s short doors. The legacy door still opens everywhere — the club’s oldest tools hold it — but new code names its files with Path and lets Files do the walking. Two generations, one lesson: the discipline changed hands from the programmer to the compiler, and the ceremony from the loop to the one-line call.',
+    text: 'The File class arrived with Java’s first generation in 1996 — a file was a path-shaped object, and the IO walks lived in java.io. The modern generation names a location with a Path, built by Path.of, and moved the operations to the Files class — the NIO package that carries this lesson’s short doors. The legacy door still opens everywhere — the club’s oldest tools hold it. But new code names its files with Path and lets Files do the walking. Two generations, one lesson: the discipline changed hands from the programmer to the compiler, and the ceremony from the loop to the one-line call. In five-year-old words: Grandpa’s filing cabinet still works. But the new cabinet finds the folder for you, in one move.',
   },
   {
     kind: 'callout',
@@ -617,7 +617,7 @@ export const blocks52c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The chapter’s arc runs from failure doors to resource discipline to wiring, and this lesson was the discipline leg: the roster moved from memory to file, the file walked through its doors, and the close became a guarantee. The next lesson prices the wiring layer — the annotations that mark classes for tools to read — and chapter 6 receives what this lesson opened: Files.lines hands the collections chapter a lazily streamed roster, and the pipelines begin. Everything the club now owns is pinned and honest: five lines on disk, a fee sum of 10,400, an honest mean of 2,080, and a door that closes itself on every exit path there is.',
+    text: 'The chapter’s arc runs from failure doors to resource discipline to wiring, and this lesson was the discipline leg. The roster moved from memory to file. The file walked through its doors. The close became a guarantee. The next lesson prices the wiring layer — the annotations that mark classes for tools to read. And chapter 6 receives what this lesson opened: Files.lines hands the collections chapter a lazily streamed roster, and the pipelines begin. Everything the club now owns is pinned and honest: five lines on disk, a fee sum of 10,400, an honest mean of 2,080, and a door that closes itself on every exit path there is.',
   },
   {
     kind: 'quiz',
@@ -634,7 +634,7 @@ export const blocks52c: Block[] = [
         ],
         answer: 4,
         explain:
-          'The close-order law is pinned: doors opened A then B then C are closed C then B then A — the closes run in the exact reverse of the header’s left-to-right order, so the last-opened door (the innermost, C) is released first and the first-opened (A) last. Option 0 reverses the law — same-order closing is precisely what Java does not do. Option 1 prices an outermost-first schedule, the exact opposite of the real one. Option 2 invents a middle-first rule that exists nowhere in the language. Option 4 is the law itself, stated in the two forms the exam uses. Option 3 is the standing trap: the order is not left to the JVM — the language fixes it, which is exactly why the question can be asked at all.',
+          'The close-order law is pinned: doors opened A then B then C are closed C then B then A. The closes run in the exact reverse of the header’s left-to-right order — so the last-opened door, the innermost C, is released first, and the first-opened A last. Option 0 reverses the law; same-order closing is precisely what Java does not do. Option 1 prices an outermost-first schedule — the exact opposite of the real one. Option 2 invents a middle-first rule that exists nowhere in the language. Option 4 is the law itself, stated in the two forms the exam uses. Option 3 is the standing trap: the order is not left to the JVM — the language fixes it, which is exactly why the question can be asked at all.',
       },
       {
         q: 'In a try-with-resources read of roster.txt, the body throws an IOException on the read, and the automatic close then throws an IOException of its own. What reaches the caller, and where is the other exception?',
@@ -647,7 +647,7 @@ export const blocks52c: Block[] = [
         ],
         answer: 3,
         explain:
-          'The body’s throw happened first, so it is the primary — the exception that propagates to the caller. The header still runs the close (that is its whole guarantee), and when the close throws too, the exit machinery catches that second exception and attaches it to the primary as a SUPPRESSED exception — not lost, not the primary — reachable through ex.getSuppressed()[0]. Option 0 describes the old way’s masking, the exact failure the header form was built to remove. Option 1 is wrong twice over — nothing is swallowed, and a swallowed exception would be a bug rather than a feature. Option 2 invents a two-exception catch that the language does not have: one arm receives one primary. Option 4 contradicts the guarantee — the close runs on every exit path, the exception path included.',
+          'The body’s throw happened first, so it is the primary — the exception that propagates to the caller. The header still runs the close; that is its whole guarantee. And when the close throws too, the exit machinery catches that second exception and attaches it to the primary as a SUPPRESSED exception — not lost, not the primary — reachable through ex.getSuppressed()[0]. Option 0 describes the old way’s masking, the exact failure the header form was built to remove. Option 1 is wrong twice over — nothing is swallowed, and a swallowed exception would be a bug rather than a feature. Option 2 invents a two-exception catch that the language does not have: one arm receives one primary. Option 4 contradicts the guarantee — the close runs on every exit path, the exception path included.',
       },
       {
         q: 'The club reads roster.txt with new Scanner(Path.of("roster.txt")). Which family — and which root — does the text read walk?',
@@ -673,7 +673,7 @@ export const blocks52c: Block[] = [
         ],
         answer: 1,
         explain:
-          'In the hand-written finally, the second throw wins: the close’s exception replaces the body’s on the way out, the read’s story is masked away, and the caller diagnoses the close when the real failure was the read. This is the masked exception, the second of the old way’s three honest failures, and the reason the header form exists. Option 0 prices a queuing that does not exist — the old shape never lines exceptions up. Option 2 describes the try-with-resources machinery (the suppressed rider) that the hand-written finally precisely lacks. Option 3 — a finally swallows nothing unless it catches, and here it only throws. Option 4 is a compile-time fantasy — the shape compiles; it is the run time that loses the story.',
+          'In the hand-written finally, the second throw wins. The close’s exception replaces the body’s on the way out, the read’s story is masked away, and the caller diagnoses the close when the real failure was the read. This is the masked exception, the second of the old way’s three honest failures, and the reason the header form exists. Option 0 prices a queuing that does not exist — the old shape never lines exceptions up. Option 2 describes the try-with-resources machinery, the suppressed rider, that the hand-written finally precisely lacks. Option 3 — a finally swallows nothing unless it catches, and here it only throws. Option 4 is a compile-time fantasy — the shape compiles; it is the run time that loses the story.',
       },
       {
         q: 'What does Files.readString(Path.of("roster.txt")) return?',
@@ -686,7 +686,7 @@ export const blocks52c: Block[] = [
         ],
         answer: 2,
         explain:
-          'The short door reads the whole file into a single String in one call — all five roster lines, from Asha’s to Esha’s, in one object; that is the pinned behavior of Files.readString, and it is the right door when the file is small and the program wants all of it. Option 0 is the LAZY door — Files.lines, the ch. 6 doorstep, which streams one line at a time and never holds the whole file. Option 1 is the byte family’s cargo — an array of raw 8-bit chunks with no charset applied, right for a photo, wrong for text. Option 3 is the ch. 2 walk — the Scanner is the token-carving reader, and readString does not position anything. Option 4 invents a List — readString returns one String, not a collection; a line-per-entry walk is what Files.lines is for.',
+          'The short door reads the whole file into a single String in one call — all five roster lines, from Asha’s to Esha’s, in one object. That is the pinned behavior of Files.readString, and it is the right door when the file is small and the program wants all of it. Option 0 is the LAZY door — Files.lines, the ch. 6 doorstep, which streams one line at a time and never holds the whole file. Option 1 is the byte family’s cargo — an array of raw 8-bit chunks with no charset applied, right for a photo, wrong for text. Option 3 is the ch. 2 walk — the Scanner is the token-carving reader, and readString does not position anything. Option 4 invents a List — readString returns one String, not a collection; a line-per-entry walk is what Files.lines is for.',
       },
     ],
   },
@@ -714,8 +714,8 @@ export const blocks52c: Block[] = [
             solution: [
               'Take the census as the ground: two families, four abstract roots — the BYTE doors, InputStream and OutputStream, carrying raw 8-bit chunks with no charset; and the CHARACTER doors, Reader and Writer, carrying characters with the charset applied.',
               'So, classify by cargo rather than by name: text is characters, and everything that is not text is bytes.',
-              'Now, walk the four cargos: roster.txt is text — the character family, the Reader side for the read; the Kalsubai photo is pixels — binary, the byte family, the InputStream side to read it and the OutputStream side to write it.',
-              'Check the other two: the club’s letterhead is text again — Reader and Writer; the zip of trail maps is compressed binary — the byte family on whichever side it flows.',
+              'Now, walk the four cargos. roster.txt is text — the character family, the Reader side for the read. The Kalsubai photo is pixels — binary, the byte family, the InputStream side to read it and the OutputStream side to write it.',
+              'Check the other two. The club’s letterhead is text again — Reader and Writer. The zip of trail maps is compressed binary — the byte family on whichever side it flows.',
               'Hence the census closes on its law: two families, four roots, choose by cargo — the roster’s five lines are characters, and nothing in the club’s data is binary except the photo and the zip.',
             ],
             answer:
@@ -742,10 +742,10 @@ export const blocks52c: Block[] = [
             q: 'Price the old way on its three failures: the club’s legacy tool opened roster.txt with a Scanner before a try, read the walk inside the try, and closed the door in a finally. Name the three honest failures of that shape, and for each say what the try-with-resources header does instead.',
             solution: [
               'Take the old shape as it stood: the door opened before the try, the read walk inside, and the close written by hand in a finally that runs on every exit path — the discipline of a whole generation.',
-              'So, failure one — the close forgotten: nothing in the language forces the finally to exist, a hasty edit removes it, and the door stays open with an operating-system handle spent on it — the leak.',
-              'Now, failure two — the close itself throws: the body throws an IOException on the read, the finally runs, the close throws its own, and the second exception replaces the first — the masked exception, the read’s diagnosis lost.',
+              'So, failure one — the close forgotten: nothing in the language forces the finally to exist. A hasty edit removes it, and the door stays open with an operating-system handle spent on it — the leak.',
+              'Now, failure two — the close itself throws: the body throws an IOException on the read, the finally runs, the close throws its own. The second exception replaces the first — the masked exception, the read’s diagnosis lost.',
               'Check failure three — the pyramid: a second resource means a second, nested try block, and every further door adds another layer of braces the compiler cannot check.',
-              'Hence the header’s answer to all three: the close is generated instead of typed, guaranteed on every exit path, and the close’s throw rides alongside as suppressed rather than masking the body’s — and one header holds any number of doors without a single extra nesting.',
+              'Hence the header’s answer to all three: the close is generated instead of typed, guaranteed on every exit path. And the close’s throw rides alongside as suppressed rather than masking the body’s. One header holds any number of doors without a single extra nesting.',
             ],
             answer:
               'The leak (the forgotten close), the masked exception (the close’s throw replaces the body’s) and the nested-try pyramid (one more block per resource) — all three removed by declaring the resource in the try-with-resources header.',
@@ -765,9 +765,9 @@ export const blocks52c: Block[] = [
           {
             q: 'A custom door RosterDoor implements AutoCloseable, and its close is priced to throw an IOException of its own. The body reads three lines fine and then throws an IOException on the read. Walk the exit: which exception is the primary, where does the other live, and what do the two printed lines of the catch arm say?',
             solution: [
-              'Take the walk in order: the door opens in the header, the body reads three lines and then throws — and because the body’s throw happened first, it is the PRIMARY, the one that will propagate.',
+              'Take the walk in order: the door opens in the header, the body reads three lines and then throws. Because the body’s throw happened first, it is the PRIMARY — the one that will propagate.',
               'So, the exit machinery runs anyway: the block is leaving with an exception in hand, and the header still closes the door — the close is guaranteed even on the exception path.',
-              'Now, the close throws its own exception; the old way would let it mask the primary, but the header catches it and attaches it alongside — SUPPRESSED, not discarded and not primary.',
+              'Now, the close throws its own exception. The old way would let it mask the primary, but the header catches it and attaches it alongside — SUPPRESSED, not discarded and not primary.',
               'Check the catch arm’s two prints: the primary’s message prints first — read failed, the diagnosis — and the rider at getSuppressed()[0] prints second — close failed, the story that would have been lost.',
               'Hence both throws survive one exit: the primary diagnoses the read, the suppressed carries the close, and the caller loses neither — the exact opposite of the masked old way.',
             ],
@@ -874,7 +874,7 @@ export const lesson52: Lesson = {
     'THE MODERN SHORT DOORS: Path.of the modern name (the File class the legacy door); Files.readString returns the WHOLE file as one String; Files.writeString writes it back; Files.lines streams it lazily (the ch.6 streams doorstep); Files.exists; the printf census cashed from ch.2',
   ],
   objectives: [
-    'read the roster file back and verify the fee census 10,400 / 2,080',
+    'read the roster file back and check it against the fee census 10,400 / 2,080',
     'choose the byte or the character door for a given file and justify it',
     'price the old try/finally way’s three failures on the roster read',
     'walk a two-resource close order and name the suppressed exception',
