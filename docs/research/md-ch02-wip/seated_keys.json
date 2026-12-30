@@ -1,0 +1,28 @@
+{
+ "dumpedAt": "2026-12-30T08:09:01.802Z",
+ "keys": {
+  "md201": [
+   0,
+   3,
+   1,
+   1,
+   2
+  ],
+  "md202": [
+   3,
+   1,
+   0,
+   1,
+   4
+  ],
+  "md203": [
+   0,
+   4,
+   2,
+   1,
+   1
+  ]
+ },
+ "vs_live_min_spread": 1,
+ "laws": "pairwise spread >= 3, >= 4 distinct digits, disjoint from LIVE census + md bank (ch.1) + carried md/tm seated keys"
+}
