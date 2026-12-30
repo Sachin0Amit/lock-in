@@ -2,18 +2,17 @@ import type { Book, Chapter } from '../../../types'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
+import { chapter6 } from './ch-06'
 import { chapter2 } from './ch-02'
 import { chapter1 } from './ch-01'
 
 /**
  * Hindi — the second book of the Languages shelf.
  *
- * STATUS: IN-PROGRESS (exam-gap lane RUN 35, 2026-12-19) — ch.1 'The Devanagari and
- * the Sounds' COMPLETE (4 written lessons, run 14), ch.2 'The Nominal System'
- * COMPLETE (5 written lessons, run 18) and ch.3 'The Verbal System' COMPLETE
- * (4 written lessons, run 23) and ch.4 'The Sentence\u2019s Craft' COMPLETE
- * (4 written lessons, run 35) and ch.5 'The Vocabulary\u2019s
- * Registers' COMPLETE (4 written lessons, exam-gap RUN 47); chapters 6-9 planned.
+ * STATUS: IN-PROGRESS (exam-gap lane RUN 61, 2026-12-31) — ch.1 'The Devanagari and
+ * the Sounds' + ch.2 'The Nominal System' + ch.3 'The Verbal System' + ch.4 'The
+ * Sentence’s Craft' + ch.5 'The Vocabulary’s Registers' + ch.6 'The Reading and
+ * Writing' COMPLETE (21 written lessons in 6 written chapters); chapters 7-9 planned.
  * Lesson ids use the `hin-` prefix (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Hindi owns the Hindi register (the standard Khari Boli line and its registers). Sanskrit owns the classical parent (the two share Devanagari — the script’s lessons cross-referenced; the tatsama vocabulary’s deep etymons live in the Sanskrit book); the Urdu register’s shared Khari Boli base is named honestly (the future Urdu book, if promoted, will cross-reference — the Hindustani’s one-spoken-two-written register priced); the Cultural Studies book’s Indian popular register cross-references for the media’s Hindi; the Indian History book’s culture thread names the Bhakti literature’s Hindi antecedents.
@@ -30,21 +29,7 @@ const chapters: Chapter[] = [
   chapter3,
   chapter4,
   chapter5,
-  {
-    number: 6,
-    slug: 'reading-writing',
-    title: 'The Reading and Writing',
-    summary:
-      'The literacy\u2019s craft: the reading\u2019s ladder (the graded stories from the Buniyaad-simple to the news\u2019s register; the Premchand\u2019s simplest tales as the first real books; the newspaper\u2019s craft — the headline\u2019s telegraphic Hindi); the writing\u2019s forms (the letter\u2019s saral register — the personal and the official\u2019s frames; the nibandh\u2019s essay architecture — the Hindi composition\u2019s three-part craft with the vyayaan\u2019s conclusion; the story\u2019s aavdaan; the precis\u2019s sandhaan); the dictionary\u2019s craft (the Hindi-Hindi turn as the milestone); and the reading\u2019s fluency drill (the speed\u2019s honest measurement).',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Reading Ladder',
-      'The Letter and the Nibandh',
-      'The Story and the Precis',
-      'The Dictionary and the Fluency Drill',
-    ],
-  },
+  chapter6,
   {
     number: 7,
     slug: 'listening-speaking',

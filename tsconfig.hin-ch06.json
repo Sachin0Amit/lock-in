@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": [
+    "src/data/library/types.ts",
+    "src/data/library/books/languages/hindi/book.ts",
+    "src/data/library/books/languages/hindi/ch-06.ts",
+    "scripts/verify-hindi-ch06.ts"
+  ]
+}

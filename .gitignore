@@ -2811,3 +2811,10 @@ docs/research/tm-ch05-wip/*.expanded.json
 !/docs/research/eli5-os-ch05-wip/
 !/docs/research/eli5-os-ch07-wip/
 !/docs/research/eli5-os-ch08-wip/
+
+# exam-gap RUN 61: the hindi ch.6 close chain (the per-run pattern)
+!/scripts/assemble_hin6.py
+!/scripts/verify-hindi-ch06.ts
+!/scripts/e2e-hin6.sh
+!/scripts/e2e-hin6-lesson.page.js
+!/tsconfig.hin-ch06.json

@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-31 02:59:23 (Asia/Kolkata)",
+  "generated": "2026-12-31 03:31:11 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -70275,7 +70275,7 @@
         "description": "Hindi as a complete course for the learner who wants the real thing. The Devanagari script first (the vowels and consonants’ full census, the matras, the conjuncts — the script’s celebrated one-sound-one-letter honesty priced as the learner’s luck); the phonetics (the nasalisation, the aspirated’s pairs, the stress); the nominal system (the gender’s logic with its honest exceptions, the case’s postpositional engine — the vibhakti census, the pronouns’ forms, the adjectives’s agreement); the verbal system (the root and stem, the tense-aspect-mood census — the habitual, continuous, perfect family, the participles, the compound verbs’ craft); the sentence’s order (the SOV core, the negation and interrogation, the complex sentence’s conjunctive participle craft); the vocabulary’s registers (the tadbhava-tatsama-deshaja triad as Hindi’s own three-storey house, the synonyms’ craft, the idioms and proverbs’ census); the reading and writing (the story and essay’s craft, the letter and nibandh’s frames); the listening and speaking (the media’s Hindi, the conversation’s registers — the honorifics’ tum-tum-aap ladder); the literature’s survey (the Adi kal to the present — Kabir, Tulsidas, Premchand, the Nayi Kavita named); and the exam door (the boards, the competitive Hindi register). Cross-references Sanskrit (the parent’s script and the tatsama treasury) and hands off to the reader’s own Hindustani ear.",
         "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 5,
+        "chaptersWritten": 6,
         "chapters": [
           {
             "number": 1,
@@ -71665,16 +71665,267 @@
             "slug": "reading-writing",
             "title": "The Reading and Writing",
             "summary": "The literacy’s craft: the reading’s ladder (the graded stories from the Buniyaad-simple to the news’s register; the Premchand’s simplest tales as the first real books; the newspaper’s craft — the headline’s telegraphic Hindi); the writing’s forms (the letter’s saral register — the personal and the official’s frames; the nibandh’s essay architecture — the Hindi composition’s three-part craft with the vyayaan’s conclusion; the story’s aavdaan; the precis’s sandhaan); the dictionary’s craft (the Hindi-Hindi turn as the milestone); and the reading’s fluency drill (the speed’s honest measurement).",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Reading Ladder",
-              "The Letter and the Nibandh",
-              "The Story and the Precis",
-              "The Dictionary and the Fluency Drill"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "hin-reading-ladder",
+                "number": "6.1",
+                "title": "The Reading Ladder",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7300,
+                "readMins": 37,
+                "concepts": [
+                  "पढ़ाई की सीढ़ी — the four-rung reading ladder",
+                  "बुनियाद (buniyaad) — the base rung, 8 words / 200 words",
+                  "कहानी (kahaani) — the tale rung, the past joins in",
+                  "the Premchand starter shelf — five real tales",
+                  "समाचार (samaachaar) — the news register",
+                  "the six headline moves (सुर्ख़ी के छह तरीके)",
+                  "the compression discipline (संक्षेपण)"
+                ],
+                "objectives": [
+                  "climb the four rungs of the reading ladder and state each rung’s caps from memory",
+                  "read a rung-one line aloud and prove it stays inside the 8-word and present-tense caps",
+                  "name the five real Premchand starter tales and retell the two canonical witnesses",
+                  "hunt all six headline moves on any newspaper front page and name each one",
+                  "compress a composed body paragraph into a headline that holds the word-count discipline",
+                  "plan an honest reading week that climbs one rung per day, no rung skipped"
+                ],
+                "prerequisites": [
+                  "hin-gender-memory-method"
+                ],
+                "sources": [
+                  "hin-ch06-ground"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 24,
+                  "figure": 5,
+                  "table": 3,
+                  "callout": 6,
+                  "terms": 1,
+                  "list": 2,
+                  "example": 3,
+                  "formula": 2,
+                  "derivation": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 2,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              },
+              {
+                "id": "hin-letter-nibandh",
+                "number": "6.2",
+                "title": "The Letter and the Nibandh",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6401,
+                "readMins": 32,
+                "concepts": [
+                  "the personal letter frame",
+                  "the official letter frame",
+                  "विषय the subject line",
+                  "the nibandh architecture",
+                  "the 1-3-1 fifths split",
+                  "the letter-vs-nibandh contrast"
+                ],
+                "objectives": [
+                  "You can lay out the personal letter’s six parts in order, from प्रेषक का पता to हस्ताक्षर व नाम.",
+                  "You can lay out the official letter’s eight parts and name the two it adds — सेवा में + पदनाम and विषय.",
+                  "You can split any nibandh’s word budget by the 1-3-1 fifths rule and check it with (n/5) + (3n/5) + (n/5) = n.",
+                  "You can answer the five contrast rows — audience, order, length, closing, register — for a letter and a nibandh.",
+                  "You can write a short composed letter and a short composed nibandh opening in the right register, exam-style."
+                ],
+                "prerequisites": [
+                  "hin-reading-ladder"
+                ],
+                "sources": [
+                  "hin-ch06-ground"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 25,
+                  "figure": 4,
+                  "table": 3,
+                  "example": 2,
+                  "callout": 5,
+                  "formula": 2,
+                  "derivation": 1,
+                  "list": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "hin-story-precis",
+                "number": "6.3",
+                "title": "The Story and the Precis",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6519,
+                "readMins": 33,
+                "concepts": [
+                  "कहानी के पाँच चरण — the story’s five beats (आगमन → समापन)",
+                  "सारलेखन (saar-lekhan) — the précis craft",
+                  "एक-तिहाई नियम — the one-third rule (120 → 40)",
+                  "मूल क्रम — the author order kept",
+                  "उदाहरण-छँटाई — the examples cut",
+                  "अपनी आवाज़ नहीं — no own commentary",
+                  "अपना शीर्षक — the precis carries its own title"
+                ],
+                "objectives": [
+                  "name the story’s five beats in order and spot each beat inside a small passage",
+                  "apply the one-third rule: turn a counted passage length into the précis’s target length",
+                  "run the five précis disciplines over a composed drill passage and print both word counts",
+                  "trace every précis sentence back to the passage line it keeps, quoting verbatim",
+                  "give a précis its own small title and keep your own voice out of it"
+                ],
+                "prerequisites": [
+                  "hin-letter-nibandh"
+                ],
+                "sources": [
+                  "hin-ch06-ground"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 22,
+                  "table": 3,
+                  "figure": 5,
+                  "callout": 5,
+                  "terms": 1,
+                  "list": 1,
+                  "formula": 2,
+                  "example": 2,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 2,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "hin-dictionary-fluency",
+                "number": "6.4",
+                "title": "The Dictionary and the Fluency Drill",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6801,
+                "readMins": 34,
+                "concepts": [
+                  "शब्दकोश — the Hindi-Hindi dictionary",
+                  "the entry’s five fields — मुख्य शब्द, व्याकरणिक निशान, अर्थ, प्रयोग, सगे-संबंधी",
+                  "सुख — the worked entry and its family (पर्याय, विलोम)",
+                  "the CSTT — the Rajbhasha’s word coiners, set up in 1961",
+                  "wpm = words ÷ minutes — the fluency arithmetic",
+                  "the four-band drill rubric — धीरे, सहज, तेज़, प्रवाह",
+                  "the 3-reading protocol"
+                ],
+                "objectives": [
+                  "name the entry’s five fields in order and work each field on a new headword",
+                  "recite the worked सुख entry: its grammar tag, its three पर्याय and its विलोम",
+                  "state the two real anchors — the CSTT set up in 1961 and the Official Languages Act of 1963",
+                  "compute any reading rate with wpm = words ÷ minutes and place it in the four-band rubric",
+                  "run the 3-reading protocol on the 240-word passage and log all three rates"
+                ],
+                "prerequisites": [
+                  "hin-story-precis"
+                ],
+                "sources": [
+                  "hin-ch06-ground"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 21,
+                  "figure": 5,
+                  "table": 3,
+                  "callout": 6,
+                  "terms": 1,
+                  "example": 3,
+                  "derivation": 1,
+                  "equation": 1,
+                  "formula": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "exam": 1,
+                  "insight": 2,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 7
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 27021
           },
           {
             "number": 7,
@@ -114782,14 +115033,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 749,
-      "totalLines": 937743,
+      "srcFilesTracked": 751,
+      "totalLines": 941640,
       "byArea": {
         "src/app (routes, pages)": 3527,
         "other": 16705,
         "src/components/library (reader platform)": 9069,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 892114,
+        "src/data/library (content model + books)": 896011,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -115029,374 +115280,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -228193,34 +228082,193 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "9851237d31749388c8dbe16864b73458fbc646ba",
+      "short": "9851237d",
+      "date": "2026-12-30 21:30",
+      "message": "ENG RUN 56 ship: machine-design ch.3 'Fatigue and the S-N Diagram' CLOSED COMPLETE (3 of 3) — ALL THREE SEATS ORCHESTRATOR DIRECT-WRITTEN on the banked specs after BOTH swarm waves died empty (the degraded-gateway law, tenth cycle; wave 1 + the haiku solo relaunch both 3-for-3 empty; no third wave per the retry-once law) — md301 'The Endurance Limit and Its Modifiers' 6,008 counted words / key [4,0,4,3,2], md302 'Goodman, Soderberg, Gerber' 6,002 / [2,4,3,4,1], md303 'Cumulative Damage by Miner's Rule' 6,006 / [4,4,2,0,3]; all BORN ELI5 (amendment 17) with the formal-callout + 'In five-year-old words' anchors and the Sol./Now,/So,/Hence staircase kept; the fatigue register M13-M17 pinned by pin_check_md3.py 97/97 pre-prose (S_ut 600/S_y 380 declared, Se' 300 EXACT, 540 EXACT at 1e3, knee 1e6, Se 190.656140, funnel 0.635520, ka/kb/kc/ke walked, cycle W 150/200, Goodman 0.769818 / Soderberg 0.692643 / Gerber 0.904533 ALL-UNSAFE + ordering law, load-line 115.472644/153.963526, de-rate 0.6 -> SAFE x3, gap 0.086842, Kf 2.8 EXACT, notch n 0.458225 = n/Kf EXACT, Miner 0.8/0.2 + 1.3 first-passage + the free lunch 0 EXACT); assembly ch-03.ts (184,391 B, the JSDoc '*/' terminator caught) + book.ts swap (chs 1-3 COMPLETE, chs 4-9 planned); GATES: verify-md-ch03 54/54, scoped tsc 0, eslint 0, lib:pack 1,199 (+3 exact) + lib:check PASS, BUILD 0, e2e-md3 3/3 LESSON OK x3 modes, amendment-16 audit 0 after two at-source cycles — the audit CAUGHT the real y=/cy= dot-helper bug (every figure dot at the viewBox top edge) fixed at source; the dark screenshot caught 50 literal double-escaped u2019 sequences in 3.2's paras — fixed at source and the served page verified clean; VLM dark sample CLEAN; keys free vs the LIVE census 1,196/844 dumped 2026-12-30T20:13:44Z; ledgers appended both twins; pointer -> RUN 57 (md ch.4 'Joints: Bolted, Riveted and Welded' WHOLE, 4 planned lessons); every lane script force-added past the /scripts/* whitelist (the RUN 55 recycle law). No token in any file.",
+      "filesChanged": 11,
+      "insertions": 3792,
+      "deletions": 18,
+      "files": [
+        {
+          "path": "docs/research/md-ch03-wip/part-md301.ts",
+          "add": 560,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch03-wip/part-md302.ts",
+          "add": 524,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch03-wip/part-md303.ts",
+          "add": 521,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_md3.py",
+          "add": 163,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-md3.sh",
+          "add": 124,
+          "del": 0
+        },
+        {
+          "path": "scripts/ledger_md3.py",
+          "add": 78,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_md3.py",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-md-ch03.ts",
+          "add": 96,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/machine-design/book.ts",
+          "add": 7,
+          "del": 18
+        },
+        {
+          "path": "src/data/library/books/engineering/machine-design/ch-03.ts",
+          "add": 1677,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.md-ch03.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "d7eb9b67e03a55510b22f0ce7850a948a6eb7e65",
+      "short": "d7eb9b67",
+      "date": "2026-12-30 21:30",
+      "message": "ENG RUN 56 push record: first-try sync 91849f9d..9851237d, ls-remote verified refs/heads/main == 9851237d == local HEAD; tree clean; md ch.3 CLOSED COMPLETE 3 of 3; pointer at RUN 57 (md ch.4 whole). No token in any file.",
+      "filesChanged": 2,
+      "insertions": 63,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 26,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 37,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "6c212ddb1351917fe362f58ceca35ec0cbf27530",
+      "short": "6c212ddb",
+      "date": "2026-12-30 21:30",
+      "message": "ENG RUN 56 sync commit: the ledgers + pointer + inventory that the record commit's first git add missed (bad 'src/research' pathspec aborted that batch) — PROGRESS +engRun56 both copies, WORKLOG/DETAILED_LOG RUN 56 records both copies, the ENG pointer -> RUN 57 (md ch.4 'Joints: Bolted, Riveted and Welded' WHOLE, 4 seats), WORK_INVENTORY regenerated (2026-12-31 02:58 IST); the push record amended honestly to name the two-commit close. No token in any file.",
+      "filesChanged": 8,
+      "insertions": 1670,
+      "deletions": 175,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 5
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 1618,
+          "del": 168
+        }
+      ]
+    },
+    {
+      "sha": "622cd1a132d62b5562077680984acbfdcbd2be1a",
+      "short": "622cd1a1",
+      "date": "2026-12-30 21:31",
+      "message": "ENG RUN 56 terminal: sync commit 6c212ddb is the terminal HEAD, ls-remote verified, tree clean; md ch.3 CLOSED COMPLETE 3 of 3; pointer at RUN 57. No token in any file.",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 270,
+    "chaptersWritten": 271,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1199,
-    "wordsAuthored": 9196374,
-    "termsDefined": 10602,
-    "quizItems": 5995,
-    "exerciseQuestions": 13959,
+    "lessonsWritten": 1203,
+    "wordsAuthored": 9223395,
+    "termsDefined": 10631,
+    "quizItems": 6015,
+    "exerciseQuestions": 14019,
     "blockTotals": {
-      "para": 27875,
-      "callout": 7372,
-      "heading": 7960,
-      "list": 1017,
-      "terms": 1516,
+      "para": 27967,
+      "callout": 7394,
+      "heading": 7983,
+      "list": 1022,
+      "terms": 1520,
       "image": 157,
-      "equation": 1338,
-      "figure": 4583,
-      "derivation": 1839,
-      "table": 2396,
-      "example": 4009,
-      "quiz": 1199,
-      "exercises": 1203,
-      "formula": 3296,
+      "equation": 1339,
+      "figure": 4602,
+      "derivation": 1844,
+      "table": 2408,
+      "example": 4019,
+      "quiz": 1203,
+      "exercises": 1207,
+      "formula": 3303,
       "algorithm": 587,
       "definition": 3,
       "theorem": 1,

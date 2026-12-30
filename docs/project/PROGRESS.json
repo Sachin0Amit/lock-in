@@ -554,7 +554,7 @@
  },
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2026-12-29 (exam-gap lane RUN 58 — anatomy ch.7 'The Embryology for the Clinic' CLOSED COMPLETE 4/4; the ledger repair below recorded; the pointer -> RUN 59 slot 4 macroeconomics ch.5)",
+ "updated": "2026-12-31 (exam-gap lane RUN 61 — hindi ch.6 CLOSED COMPLETE 4/4, the ALL-SUBJECTS rotation slot 5 languages; the pointer -> RUN 62 slot 6 humanities)",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {
@@ -980,7 +980,7 @@
   "completionReview": "BOOK_FORMAT checklist 7/7; exam corners 3/3; ids unique book-wide 48/48; ch-11 flipped complete + plannedLessons emptied; book.ts status → complete; totals recomputed by scripts/build_work_inventory.ts",
   "citationKeys": "NEW ncert-math7-gp-ch4 (gegp104) + ncert-math6-ch11 (matchstick charter) + ncert-math7-ch4 (Simple Equations, the balance-method charter); zero downloads"
  },
- "lastCompleted": "EXAM-GAP RUN 49 (2026-12-25)",
+ "lastCompleted": "EXAM-GAP RUN 61 (2026-12-31)",
  "run55Extras": {
   "fired": "2026-11-05 23:11 IST from job 504365 (the correct two-lesson job; job 498279 idle this window — no ninth fire logged)",
   "delivered": "ANS ch. 4 opens 2/4: 4.1 The Primes Never End: Euclid's Proof and the Sieve (5,233 words) + 4.2 The Fundamental Theorem of Arithmetic (5,117 words), verify-first with 167 checks (sections A–V)",
@@ -6570,5 +6570,12 @@
   "keys": "md301 [4,0,4,3,2] / md302 [2,4,3,4,1] / md303 [4,4,2,0,3] — free vs the LIVE census 1,196/844 dumped 2026-12-30T20:13:44Z, disjoint from the md ch.1 + ch.2 banks + carried tm keys, pairwise 5/4/4",
   "refs": "eng-md-ch3-shigley-ch7 (REAL BOOK ch.7 register, LoC ECIP live) / eng-md-ch3-marin-web (the a-to-f ladder + the 0.828 corroboration) / eng-md-ch3-lines-web (Haigh arena, Gerber bulge, Soderberg strict) / eng-md-ch3-miner-web (Wohler 1860-1870, Basquin 1910, Palmgren 1924, Miner 1945)",
   "next": "ENG RUN 57: machine-design ch.4 'Joints: Bolted, Riveted and Welded' WHOLE (4 planned lessons: The Bolt as a Preloaded Spring / Riveted Joints and Their Efficiency / Fillet and Butt Welds Priced / Eccentric Loads on Weld Groups)"
+ },
+ "examGapRun61": {
+  "run": "examGapRun61",
+  "date": "2026-12-31",
+  "job": "555249",
+  "fire": "03:20 IST scheduled (trace cron-agent-loop-202612310320)",
+  "chapter": "hindi ch.6 'The Reading and Writing' CLOSED COMPLETE 4 of 4 — 26,787 chapter words (6.1 7,300 banked RUN 60 / 6.2 6,167 orchestrator-direct-written after seat B died empty twice — the ninth degraded-gateway cycle / 6.3 6,519 seat C first-try / 6.4 6,801 seat D first-try); engines 95/95 + 99/99 + 107/107 + 118/118; verify-hindi-ch06.ts 102/102; keys [4,4,1,0,2]/[0,4,0,3,2]/[2,4,2,4,1]/[1,2,3,3,0] whole-book 25 distinct (the four sequences FIRST-SHIPPED at bd5be626 — sibling lanes' post-RUN-60 keys ate the live-census freeness; the binding whole-book gate holds); e2e-hin6 180 PASS / 0 FAIL on the MERGED tree (quiz 5/5 live x12 on the pinned keys, overflow 0 at 390+1280, dark clean); SVG audit 20 SVGs / 0 issues after 12 source fixes; lint 0 new; scoped tsc 0 in the touched files; pack v5 1,200 written (+4 exactly over the merged 1,196) + lib:check PASS; routes 200 x4 on the PROD standalone (the hin-letter-nibandh 500 CAUGHT AND FIXED — the stale pack's string derivation steps vs the reader's DerivationStep objects; the pack-after-every-source-fix law born); the 4 GB build wall ridden (two exit-137 kills + a silent turbopack death before the clean-fleet 3600-cap build landed); coverage 874/874; toc 4023/4023; RESEARCH DUTY: ielts + the OFFICIAL British Council Writing census (Task 1 >=150 words/20 min, Task 2 >=250 words/40 min, double weight) + cambridge-b2first-c1adv + the OFFICIAL cambridgeenglish.org fetch the row's own caveat rode (4 papers ~3.5h; R&UE 1h15m/7 parts; Writing 1h20m/2 parts; Listening ~40m); pointer -> RUN 62"
  }
 }

@@ -1165,7 +1165,7 @@
    "category": "language",
    "conductor": "British Council/IDP/Cambridge",
    "status": "not-applicable",
-   "researched": "2026-12-19 — slot-5 flagship verification duty (exam-gap RUN 35): the row re-checked from ielts.org official sources; the four-section census + the band reporting law recorded add-only in coverageDetail | 2026-12-24 — slot-5 flagship verification rider (exam-gap RUN 47): the row LIVE re-verified from ielts.org/take-a-test/test-types/ielts-academic-test (fetched 2026-12-24): the 2h45m total, the four sections (Listening ~30, Reading 60, Writing 60, Speaking 11-14) all confirmed on the page; the 0-9 band-scale detail stands on the RUN 35 fetch of ielts.org/take-a-test/your-results/ielts-scoring-in-detail. Add-only.",
+   "researched": "2026-12-19 — slot-5 flagship verification duty (exam-gap RUN 35): the row re-checked from ielts.org official sources; the four-section census + the band reporting law recorded add-only in coverageDetail | 2026-12-24 — slot-5 flagship verification rider (exam-gap RUN 47): the row LIVE re-verified from ielts.org/take-a-test/test-types/ielts-academic-test (fetched 2026-12-24): the 2h45m total, the four sections (Listening ~30, Reading 60, Writing 60, Speaking 11-14) all confirmed on the page; the 0-9 band-scale detail stands on the RUN 35 fetch of ielts.org/take-a-test/your-results/ielts-scoring-in-detail. Add-only. | 2026-12-31 — exam-gap RUN 61 (the hindi ch.6 reading-writing unit): the OFFICIAL British Council IELTS Academic Writing census (takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-practice-tests/writing/academic, fetched 2026-12-31) — Writing 60 minutes, TWO compulsory tasks: Task 1 the visual-data description (graph/chart/table/process) with the MINIMUM 150 words, suggested 20 minutes; Task 2 the academic essay (point of view / argument / social issue) with the MINIMUM 250 words, suggested 40 minutes; Task 2 carries DOUBLE the weight toward the score. The word-budget discipline (a set minimum, a suggested split of the hour) is the exam frame the nibandh's 1-3-1 fifths lesson serves. Add-only.",
    "mathSection": "-",
    "mathUnits": [],
    "coverageMap": [],
@@ -1201,6 +1201,25 @@
      "scale": "band scores reported in whole and half bands (e.g. 5.5, 7.0) on the 0-9 band scale",
      "overall": "an overall band score alongside the four section band scores",
      "halves": "half bands are reported, not quarter bands"
+    },
+    "officialWritingFormat": {
+     "source": "takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-practice-tests/writing/academic (fetched 2026-12-31)",
+     "minutes": 60,
+     "tasks": [
+      {
+       "task": 1,
+       "kind": "visual-data description (graph, chart, table or process diagram)",
+       "minimumWords": 150,
+       "suggestedMinutes": 20
+      },
+      {
+       "task": 2,
+       "kind": "academic essay (point of view, argument or social issue)",
+       "minimumWords": 250,
+       "suggestedMinutes": 40,
+       "note": "carries double the weight toward the final score"
+      }
+     ]
     }
    }
   },
@@ -1961,13 +1980,13 @@
    "category": "language",
    "conductor": "Cambridge Assessment English",
    "status": "not-applicable",
-   "researched": "2026-12-24 — slot-5 flagship verification duty (exam-gap RUN 47): the row ADDED this pass; cambridgeenglish.org was unreachable from the run sandbox (timeout + moved-page responses on three fetch attempts), so the format/scoring facts below are recorded from the official-exam-format register as corroborated across independent preparation guides, and the official-page re-fetch RIDES the 2027-01 quarterly window (the EAPCET re-verify precedent). Add-only.",
+   "researched": "2026-12-24 — slot-5 flagship verification duty (exam-gap RUN 47): the row ADDED this pass; cambridgeenglish.org was unreachable from the run sandbox (timeout + moved-page responses on three fetch attempts), so the format/scoring facts below are recorded from the official-exam-format register as corroborated across independent preparation guides, and the official-page re-fetch RIDES the 2027-01 quarterly window (the EAPCET re-verify precedent). Add-only. | 2026-12-31 — exam-gap RUN 61: the OFFICIAL cambridgeenglish.org pages FETCHED at last (the row's own stated 2027-01 debt paid early): cambridgeenglish.org/exams-and-tests/first/ confirms FOUR papers, total about 3.5 hours; cambridgeenglish.org/exams-and-tests/first/how-to-prepare/ confirms the structure verbatim — Reading and Use of English 1 hour 15 minutes / 7 parts, Writing 1 hour 20 minutes / 2 parts, Listening approximately 40 minutes (the Speaking duration stays register-carried at 14 minutes, not re-stated on the fetched page). The B2 First Writing's two-part frame (a prompted task then a choice task) is the exam frame the letter-and-nibandh lesson's two-frames craft serves. The register-corroborated caveat on the 4-paper/3.5-hour block is hereby upgraded to OFFICIAL-fetched. Add-only.",
    "mathSection": "-",
    "mathUnits": [],
    "coverageMap": [],
    "coverageDetail": {
     "b2FirstFormat": {
-     "source": "the official B2 First format register, corroborated via independent guides this pass (cambridgeenglish.org direct fetch blocked; official re-fetch rides 2027-01)",
+     "source": "cambridgeenglish.org/exams-and-tests/first/ + cambridgeenglish.org/exams-and-tests/first/how-to-prepare/ (both fetched 2026-12-31 — the official re-fetch the RUN 47 caveat rode)",
      "papers": [
       {
        "paper": "Reading and Use of English",
@@ -1986,7 +2005,27 @@
        "minutes": 14
       }
      ],
-     "note": "four papers; the Speaking test is face-to-face with two candidates and two examiners (the paired format)"
+     "note": "four papers; the Speaking test is face-to-face with two candidates and two examiners (the paired format)",
+     "structure": [
+      {
+       "paper": "Reading and Use of English",
+       "minutes": "1 hour 15 minutes",
+       "parts": 7
+      },
+      {
+       "paper": "Writing",
+       "minutes": "1 hour 20 minutes",
+       "parts": 2
+      },
+      {
+       "paper": "Listening",
+       "minutes": "approximately 40 minutes"
+      },
+      {
+       "paper": "Speaking",
+       "minutes": "14 (register-carried; not re-stated on the fetched page)"
+      }
+     ]
     },
     "scoring": {
      "source": "the Cambridge English Scale register as corroborated this pass",
