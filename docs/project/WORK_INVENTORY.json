@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-30 14:36:59 (Asia/Kolkata)",
+  "generated": "2026-12-31 02:59:23 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -38103,7 +38103,7 @@
             "number": 2,
             "slug": "processes-and-threads",
             "title": "Processes and Threads",
-            "summary": "The program in motion: the process concept and its PCB, states and transitions (the diagram priced on real traces), the fork/exec discipline of creation, threads as address-space sharing (their own stacks and registers — multicore programming priced, the multithreading models with thread libraries and implicit threading named, interprocess communication’s census — pipes, shared memory, signals; Java’s concurrency craft cross-referenced), and the practical census — TLPI’s processes and Linux’s /proc window.",
+            "summary": "The program in motion, told in little words: the process concept and its PCB (a recipe being cooked, with a bookmark that remembers everything), states and transitions (the diagram priced on real traces), the fork/exec discipline of creation (one call, two returns — the family tree of Unix), threads as address-space sharing (many cooks, one kitchen — their own stacks and registers; multicore programming priced, the multithreading models with thread libraries and implicit threading named, interprocess communication’s census — pipes, shared memory, signals; Java’s concurrency craft cross-referenced), and the practical census — TLPI’s processes and Linux’s /proc window.",
             "status": "complete",
             "lessonsWritten": 5,
             "plannedLessons": [],
@@ -38115,8 +38115,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8702,
-                "readMins": 44,
+                "words": 8980,
+                "readMins": 45,
                 "concepts": [
                   "the program versus the process: the passive file and the active entity",
                   "the five-state census: new, ready, running, waiting, terminated",
@@ -38179,8 +38179,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9111,
-                "readMins": 46,
+                "words": 9375,
+                "readMins": 47,
                 "concepts": [
                   "the fork census: the address-space copy, both continue, 0/child-pid/-1",
                   "the exec census: the overlay that does not return",
@@ -38246,8 +38246,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9939,
-                "readMins": 50,
+                "words": 10192,
+                "readMins": 51,
                 "concepts": [
                   "the own/share census: owned stack, registers, PC; shared code, data, heap, files",
                   "the four benefits: responsiveness, resource sharing, economy, scalability",
@@ -38257,12 +38257,12 @@
                   "the heavyweight/lightweight pair: process and thread"
                 ],
                 "objectives": [
-                  "recite the own/share census and audit any thread layout with it",
-                  "price the four benefits on real examples",
-                  "distinguish concurrent from parallel execution honestly",
-                  "explain why the UI stays responsive when a worker blocks",
-                  "compare thread-switch and process-switch costs",
-                  "name the race problem without solving it"
+                  "recite the own/share census — what a thread owns and what it shares — and audit any thread layout with it",
+                  "price the four benefits — responsiveness, resource sharing, economy, scalability — on real examples",
+                  "tell concurrent and parallel execution apart, honestly",
+                  "explain why the UI stays responsive when a worker thread blocks",
+                  "compare the cost of a thread switch with the cost of a process switch",
+                  "name the race problem that sharing creates, without solving it"
                 ],
                 "prerequisites": [
                   "os-fork-exec-creation",
@@ -38310,8 +38310,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10513,
-                "readMins": 53,
+                "words": 10839,
+                "readMins": 54,
                 "concepts": [
                   "the library census: Pthreads IEEE 1003.1c, the Windows API, Java on the host library",
                   "the summation flagship: 15, 36, 55 and 5,050 across the libraries",
@@ -38322,12 +38322,12 @@
                   "the 4-slot ring walk 0-1-2-3-0"
                 ],
                 "objectives": [
-                  "name the three libraries and their host relationships",
+                  "name the three libraries and the hosts beneath them",
                   "walk the summation split across two threads",
                   "audit the three models for the blocking question",
                   "explain what implicit threading buys and where",
                   "walk the bounded-buffer ring producer-step by producer-step",
-                  "state the pipe census including the two-pipe duplex"
+                  "state the pipe census, two-pipe duplex and all"
                 ],
                 "prerequisites": [
                   "os-threads-sharing",
@@ -38376,8 +38376,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10942,
-                "readMins": 55,
+                "words": 11259,
+                "readMins": 56,
                 "concepts": [
                   "the unit census: four seats, four engine-verified flagships",
                   "the concept map: the syscall doorway to fork to the tree to the thread to the libraries to the guarded buffer",
@@ -38436,13 +38436,13 @@
                 "termsDefined": 13
               }
             ],
-            "words": 49207
+            "words": 50645
           },
           {
             "number": 3,
             "slug": "cpu-scheduling",
             "title": "CPU Scheduling",
-            "summary": "The queue discipline: scheduling criteria (turnaround, waiting, response — defined honestly), the algorithm census (FCFS, SJF, priority, round-robin with their Gantt-trace arithmetic), the preemptive question, multilevel queues and feedback, and the real-time echo with Linux’s actual scheduler named.",
+            "summary": "The queue discipline, in little words: scheduling criteria (turnaround, waiting, response — defined honestly: who waits, how long, how soon a turn starts), the algorithm census (FCFS, SJF, priority, round-robin with their Gantt-trace arithmetic — one swing, a line of children, and a sand timer), the preemptive question (may the teacher take the swing back mid-ride?), multilevel queues and feedback (short lines that learn), and the real-time echo with Linux’s actual scheduler named.",
             "status": "complete",
             "lessonsWritten": 4,
             "plannedLessons": [],
@@ -38454,8 +38454,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8348,
-                "readMins": 42,
+                "words": 8769,
+                "readMins": 44,
                 "concepts": [
                   "the five criteria: utilization, throughput, turnaround, waiting, response",
                   "the optimization directions: maximize two, minimize three",
@@ -38467,11 +38467,11 @@
                 ],
                 "objectives": [
                   "define each criterion honestly with its exact window",
-                  "state the optimization direction of each",
-                  "decompose a turnaround into its parts",
-                  "read the burst histogram and say what it implies for scheduling",
-                  "classify each scheduling moment as forced or by choice",
-                  "price the dispatcher on the mode-switch work"
+                  "say which way each one is pushed — up or down",
+                  "take a turnaround apart into its pieces",
+                  "read the burst histogram and say what it means for scheduling",
+                  "sort each scheduling moment into forced or by choice",
+                  "price the dispatcher on its mode-switch work"
                 ],
                 "prerequisites": [
                   "os-the-process-concept",
@@ -38520,8 +38520,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8759,
-                "readMins": 44,
+                "words": 9101,
+                "readMins": 46,
                 "concepts": [
                   "the flagship workload: A 20, B 4, C 6 ms, priced on every algorithm",
                   "FCFS 44/3 with the convoy witness 14/3",
@@ -38532,9 +38532,9 @@
                   "the census table: one workload, three honest prices"
                 ],
                 "objectives": [
-                  "draw a Gantt chart for any of the census algorithms",
+                  "draw a Gantt chart — the who-ran-when picture — for any algorithm in the census",
                   "compute waits, turnarounds and averages from the walk",
-                  "show the convoy effect with one reordering",
+                  "show the convoy effect with one clever reordering",
                   "decide when SRTF switches and when it does not",
                   "apply the aging rule to a starving priority",
                   "choose a quantum against the trade honestly"
@@ -38587,8 +38587,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8622,
-                "readMins": 43,
+                "words": 9080,
+                "readMins": 45,
                 "concepts": [
                   "the multilevel queue census: partitioned queues and the among-queues question",
                   "the feedback flagship: promotion of the starved, demotion of the long",
@@ -38599,12 +38599,12 @@
                   "the policy census: SCHED_OTHER, FIFO, RR, BATCH, IDLE"
                 ],
                 "objectives": [
-                  "partition a ready queue and name each queue’s algorithm",
-                  "walk a job down the feedback ladder and a starved job up it",
-                  "explain vruntime as normalized runtime",
-                  "read the CFS tree and name the pick",
+                  "split a ready queue into queues and name each queue’s algorithm",
+                  "walk a job down the feedback ladder and walk a starved job back up it",
+                  "explain vruntime as runtime normalized by weight",
+                  "read the CFS tree and point at the leftmost pick",
                   "price the nice race between two tasks",
-                  "name the policies and their classes"
+                  "name the scheduling policies and the classes they live in"
                 ],
                 "prerequisites": [
                   "os-algorithm-census-gantt",
@@ -38652,8 +38652,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 12354,
-                "readMins": 62,
+                "words": 12678,
+                "readMins": 63,
                 "concepts": [
                   "the unit census: three seats, three engine-verified flagships",
                   "the concept map: the ready queue to the criteria panel to the priced algorithms to the two roads",
@@ -38713,13 +38713,13 @@
                 "termsDefined": 8
               }
             ],
-            "words": 38083
+            "words": 39628
           },
           {
             "number": 4,
             "slug": "synchronization",
             "title": "Synchronization",
-            "summary": "The race problem priced on a real counter (the interleaving census computed), the critical-section requirement (mutual exclusion, progress, bounded waiting), locks and semaphores (their waits traced), monitors and condition variables as the structured discipline, and the classic problems solved honestly — producer-consumer, readers-writers, the dining philosophers.",
+            "summary": "The race problem priced on a real counter (the interleaving census computed — two children writing one shared notebook at once), the critical-section requirement (mutual exclusion, progress, bounded waiting), locks and semaphores (their waits traced — the doorkeeper and the counting seats), monitors and condition variables as the structured discipline, and the classic problems solved honestly — producer-consumer, readers-writers, the dining philosophers.",
             "status": "complete",
             "lessonsWritten": 5,
             "plannedLessons": [],
@@ -38731,8 +38731,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7511,
-                "readMins": 38,
+                "words": 7741,
+                "readMins": 39,
                 "concepts": [
                   "the race condition: outcome depends on the interleaving order",
                   "the 12-counter census: 20 schedules, outcomes 11/12/13, correct-in-2",
@@ -38793,8 +38793,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7586,
-                "readMins": 38,
+                "words": 8077,
+                "readMins": 40,
                 "concepts": [
                   "the memory-model census: strongly vs weakly ordered, the barrier as the visibility cure",
                   "the test_and_set witness: one atomic swap, one false per episode",
@@ -38855,8 +38855,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7260,
-                "readMins": 36,
+                "words": 7612,
+                "readMins": 38,
                 "concepts": [
                   "the monitor definition: the ADT whose type enforces the one-active law",
                   "condition variables: x.wait() releases, x.signal() wakes one",
@@ -38867,10 +38867,10 @@
                   "the history census: Dijkstra 1965, Brinch-Hansen 1973, Hoare 1974"
                 ],
                 "objectives": [
-                  "state the monitor definition with both halves (ADT + one-active law)",
-                  "explain why wait() must release the monitor and what breaks without it",
-                  "contrast the two signaling disciplines and write the Mesa wait form",
-                  "walk the 8-slot monitor census and name the law at work in each state",
+                  "state the monitor definition with both halves — the ADT half and the one-active law",
+                  "explain why wait() must release the monitor, and name what breaks without that release",
+                  "contrast the two signaling disciplines by name and write the Mesa wait form",
+                  "walk the 8-slot monitor census and name the law at work in each of the six states",
                   "map the monitor onto Java’s synchronized/wait/notify machinery"
                 ],
                 "prerequisites": [
@@ -38918,8 +38918,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7202,
-                "readMins": 36,
+                "words": 7533,
+                "readMins": 38,
                 "concepts": [
                   "the bounded-buffer census: (8,0,1) → (3,5,1) → (6,2,1) and the partition invariant",
                   "the mutex-guards-the-touch law: the ordering trap named",
@@ -38977,8 +38977,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7104,
-                "readMins": 36,
+                "words": 7466,
+                "readMins": 37,
                 "concepts": [
                   "the unit census: four seats, four engine-verified flagships",
                   "the concept map: race → requirements → tool ladder → classics → liveness",
@@ -39030,13 +39030,13 @@
                 "termsDefined": 6
               }
             ],
-            "words": 36663
+            "words": 38429
           },
           {
             "number": 5,
             "slug": "deadlocks",
             "title": "Deadlocks",
-            "summary": "The system that stops: the four conditions derived (why each is necessary), the resource-allocation graph as the diagnostic picture, prevention and avoidance (the Banker’s algorithm worked honestly through its tables), detection and recovery, and starvation’s separate disease named.",
+            "summary": "The deadlock set, in little words: the four conditions derived (hold-and-wait, no-preemption, mutual exclusion, circular wait — the four rooms of one disease), the resource-allocation graph (arrows that answer: is there a ring?), the Banker’s algorithm worked (a loan bank that only lends when every child could still finish), and detection and recovery (find the ring, then untangle it — the teacher’s spare-toy box).",
             "status": "complete",
             "lessonsWritten": 5,
             "plannedLessons": [],
@@ -39048,8 +39048,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8465,
-                "readMins": 42,
+                "words": 8712,
+                "readMins": 44,
                 "concepts": [
                   "the system model: request, use, release; sharable vs dedicated, preemptible vs not",
                   "the deadlock witness: P1 holds R1 and waits for R2, P2 holds R2 and waits for R1",
@@ -39115,8 +39115,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8185,
-                "readMins": 41,
+                "words": 8635,
+                "readMins": 43,
                 "concepts": [
                   "the RAG grammar: circles for processes, rectangles with instance dots for resources, request and assignment edges",
                   "the single-instance law: a cycle in the RAG is deadlock",
@@ -39126,7 +39126,7 @@
                   "the verdict table: on a cycle dead, off a cycle at worst starving"
                 ],
                 "objectives": [
-                  "read a resource-allocation graph aloud: who wants what, who holds what",
+                  "read a resource-allocation graph aloud: say who wants what and who holds what",
                   "draw the two-cycle witness graph with its instance dots",
                   "walk the multi-instance counterexample and say why the cycle is not a verdict there",
                   "project a RAG onto its wait-for graph",
@@ -39179,8 +39179,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8926,
-                "readMins": 45,
+                "words": 9200,
+                "readMins": 46,
                 "concepts": [
                   "the methods census: ignore, prevent, avoid, detect and recover",
                   "the prevention arcs priced: share it, ask atomically, preempt it, order the total",
@@ -39191,12 +39191,12 @@
                   "the unsafe witness: P0 requests (2,1,1), zero B remain, zero safe sequences"
                 ],
                 "objectives": [
-                  "recite the four methods and say which systems actually pick each",
-                  "price each prevention arc against the condition it breaks",
-                  "compute the need table from max and allocation",
-                  "walk the safety algorithm on a fresh ledger and print the work vector at each step",
-                  "apply the three checks to a request and decide grant or wait",
-                  "explain why the banker refuses a legal request"
+                  "name the four methods out loud and say which systems actually pick each",
+                  "say what each prevention arc costs, against the condition it breaks",
+                  "work out the need table from max and allocation",
+                  "walk the safety algorithm on a fresh ledger and say the work vector at each step",
+                  "run the three checks on a request and decide grant or wait",
+                  "tell why the banker says no to a legal request"
                 ],
                 "prerequisites": [
                   "os-the-four-conditions-derived",
@@ -39244,8 +39244,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10067,
-                "readMins": 50,
+                "words": 10351,
+                "readMins": 52,
                 "concepts": [
                   "the wait-for ring: the 3-cycle with hungry P4 outside it",
                   "the detection matrix walk: Work and Finish, scan, add, repeat",
@@ -39305,8 +39305,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10582,
-                "readMins": 53,
+                "words": 10824,
+                "readMins": 54,
                 "concepts": [
                   "the unit census: four seats, four engine-verified flagships",
                   "the concept map: the ghost named to the anatomy to the picture to the cures to the confession",
@@ -39361,13 +39361,13 @@
                 "termsDefined": 8
               }
             ],
-            "words": 46225
+            "words": 47722
           },
           {
             "number": 6,
             "slug": "memory-management",
             "title": "Memory Management",
-            "summary": "The illusion of endless memory: contiguous allocation and its fragmentation disease, paging (the address translation walked through the MMU, TLB as the cache of translations), segmentation named, and virtual memory — demand paging, page-replacement census (FIFO, LRU, clock with fault-rate arithmetic), thrashing and working sets.",
+            "summary": "The illusion of endless memory, in little words: contiguous allocation and its fragmentation disease (the shoe boxes that leave gaps), paging (the address translation walked through the MMU — the page number finds the frame, the offset walks inside it; the TLB as the little notebook of translations), segmentation named, and virtual memory — demand paging, the page-replacement census, Belady’s surprise, thrashing and the working set (a desk that only fits four books).",
             "status": "complete",
             "lessonsWritten": 5,
             "plannedLessons": [],
@@ -39379,8 +39379,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8903,
-                "readMins": 45,
+                "words": 9414,
+                "readMins": 47,
                 "concepts": [
                   "the two addresses: logical versus physical, the MMU as the run-time mapper",
                   "the base and limit registers: the simplest MMU, the relocation walk",
@@ -39443,8 +39443,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8597,
-                "readMins": 43,
+                "words": 8794,
+                "readMins": 44,
                 "concepts": [
                   "the move: pages on one side, frames on the other, any page in any frame",
                   "the page table and the translation walk: split, look up, re-glue",
@@ -39509,8 +39509,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8451,
-                "readMins": 42,
+                "words": 8693,
+                "readMins": 43,
                 "concepts": [
                   "demand paging: the resident set does not have to be the whole address space",
                   "the page-fault walk: trap, check, find, read, update, restart",
@@ -39575,8 +39575,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8709,
-                "readMins": 44,
+                "words": 9028,
+                "readMins": 45,
                 "concepts": [
                   "the frame-allocation ladder: equal, proportional, working-set demand",
                   "thrashing defined: more time paging than executing",
@@ -39639,8 +39639,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 11559,
-                "readMins": 58,
+                "words": 12081,
+                "readMins": 60,
                 "concepts": [
                   "the unit census: four seats, four engine-verified flagships",
                   "the concept map: the address space to the MMU to the disease to the cure to the census to the admission",
@@ -39695,13 +39695,13 @@
                 "termsDefined": 8
               }
             ],
-            "words": 46219
+            "words": 48010
           },
           {
             "number": 7,
             "slug": "file-systems-and-io",
             "title": "File Systems and I/O",
-            "summary": "The durable half of the manager: files and their metadata (the inode census), directory structures, allocation methods (contiguous, linked, indexed — the FAT/ext echo), the page cache and the write path, disk scheduling’s small census, and the file-system implementation trilogy journaling pays for.",
+            "summary": "What a file is, told small: a named bunch of bytes with a card that remembers everything (the inode — the school registration card of the file world), the three ways to lay bytes on the disk (contiguous, linked, indexed — one shelf, a treasure hunt, clues on one card), the directories as the name-tag machinery of a DAG, the write path walked from your write() call down to the platter (the DMA honesty), the disk-scheduling fairways (FCFS, SSTF, SCAN and friends — the water-tap line), and the durability ledger — journaling and recovery, the promise note that survives the power cut.",
             "status": "complete",
             "lessonsWritten": 5,
             "plannedLessons": [],
@@ -39713,8 +39713,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9189,
-                "readMins": 46,
+                "words": 9669,
+                "readMins": 48,
                 "concepts": [
                   "the file census: name, identifier, type, location, size, protection, owner, times",
                   "the open-file table: the descriptor, the offset pointer, the share count",
@@ -39778,8 +39778,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10098,
-                "readMins": 50,
+                "words": 10428,
+                "readMins": 52,
                 "concepts": [
                   "the three methods priced: contiguous, linked, indexed",
                   "the FAT echo: the chain pulled into one table",
@@ -39790,11 +39790,11 @@
                 ],
                 "objectives": [
                   "price each allocation method on random access, growth and fragmentation",
-                  "explain the FAT improvement over the linked method",
-                  "walk a bitmap placement for a given file size",
-                  "exhibit the first-fit refusal on a fragmenting map",
-                  "compare the linear and hashed directory implementations",
-                  "explain why hard links make the directory tree a DAG"
+                  "explain what the FAT improves over the linked method",
+                  "walk a bitmap placement, step by step, for a given file size",
+                  "show the first-fit refusal on a map broken into pieces",
+                  "compare the linear-list and hash-table directory implementations",
+                  "explain why hard links bend the directory tree into a DAG"
                 ],
                 "prerequisites": [
                   "os-files-metadata-inode-census",
@@ -39842,8 +39842,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8879,
-                "readMins": 44,
+                "words": 9254,
+                "readMins": 46,
                 "concepts": [
                   "the I/O stack: system call to page cache to driver to controller to device",
                   "the DMA honesty: the controller moves the block, the CPU waits once",
@@ -39853,12 +39853,12 @@
                   "the SSD honesty: no seek arm, the scheduler degenerates"
                 ],
                 "objectives": [
-                  "walk a read or write down the I/O stack naming each layer",
-                  "explain what DMA saves and what the interrupt still does",
+                  "walk a read or a write down the I/O stack, naming each layer",
+                  "explain what DMA saves and what the one interrupt still does",
                   "price write-through against write-back honestly",
-                  "compute total head movement for each scheduler on a fresh queue",
+                  "compute the total head movement for each scheduler on a fresh queue",
                   "explain the LOOK refinement and the C-SCAN uniformity",
-                  "say which schedulers starve and why"
+                  "say which schedulers can starve a request, and why"
                 ],
                 "prerequisites": [
                   "os-allocation-methods-directories",
@@ -39903,8 +39903,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9762,
-                "readMins": 49,
+                "words": 10019,
+                "readMins": 50,
                 "concepts": [
                   "the crash-consistency witness: the two-structure write and the window between",
                   "the two corruptions: the orphaned block, the garbage claim",
@@ -39967,8 +39967,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 12385,
-                "readMins": 62,
+                "words": 12742,
+                "readMins": 64,
                 "concepts": [
                   "the unit census: four seats, four engine-verified flagships",
                   "the concept map: the file to the inode to the layout to the write path to the journal",
@@ -40022,13 +40022,13 @@
                 "termsDefined": 10
               }
             ],
-            "words": 50313
+            "words": 52112
           },
           {
             "number": 8,
             "slug": "the-linux-practice-pole",
             "title": "The Linux Practice Pole",
-            "summary": "The manager touched by hand (the How-Linux-Works/TLPI arc): the command line and the directory hierarchy, devices as files, the signals discipline and IPC census (pipes, FIFOs, sockets — the local family), the shell as the user’s lever into the kernel’s services, and the other pole the syllabi name — Windows’s design principles and system components (the registry, NTFS, terminal services and fast user switching, its networking stack) priced as the same discipline in a different dress.",
+            "summary": "The practice pole, told small: one tree from / down (the single-root law, mount as hanging a smaller tree on a branch, PATH as the rule for finding doors), devices as files (a door with a worker behind it — block and character, major and minor, dd, mount, fstab, udev), signals and the local IPC census (the doorbell, the mail slot, the named mailbox, the toy telephone — kill, pipes, FIFOs, unix domain sockets), and the Windows pole across the room (the Registry as one big binder, NTFS and its journal, Terminal Services as the video-call room).",
             "status": "complete",
             "lessonsWritten": 5,
             "plannedLessons": [],
@@ -40040,8 +40040,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10048,
-                "readMins": 50,
+                "words": 10311,
+                "readMins": 52,
                 "concepts": [
                   "the single tree: one root, mount grafts, the drive-letter contrast",
                   "the path resolution walk: /var/log/syslog read root down",
@@ -40105,8 +40105,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8989,
-                "readMins": 45,
+                "words": 9302,
+                "readMins": 47,
                 "concepts": [
                   "the device-file census: reads and writes routed to drivers",
                   "block devices against character devices",
@@ -40165,8 +40165,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8475,
-                "readMins": 42,
+                "words": 8786,
+                "readMins": 44,
                 "concepts": [
                   "the signal census: 2 SIGINT, 9 SIGKILL, 15 SIGTERM, 18 SIGCONT, 19 SIGSTOP",
                   "the disposition census: default, catch, block, ignore — the two exceptions",
@@ -40176,12 +40176,12 @@
                   "the exit honesty: the pipeline status is the LAST command exit"
                 ],
                 "objectives": [
-                  "recite the signal numbers with their catchability and defaults",
-                  "explain the four dispositions and the two exceptions",
-                  "walk kill -15 against kill -9 on a pid",
-                  "choose among the three IPC families for a given need",
-                  "trace the shell construction of a pipeline",
-                  "explain the block conditions on the pipe ends"
+                  "you can recite the signal numbers with their catchability and defaults",
+                  "you can explain the four dispositions and the two exceptions",
+                  "you can walk kill -15 against kill -9 on a pid",
+                  "you can choose among the three IPC families for a given need",
+                  "you can trace the shell construction of a pipeline",
+                  "you can explain the block conditions on the pipe ends"
                 ],
                 "prerequisites": [
                   "os-devices-as-files",
@@ -40225,8 +40225,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9895,
-                "readMins": 49,
+                "words": 10626,
+                "readMins": 53,
                 "concepts": [
                   "the design census: HAL, kernel, executive, subsystems — the hybrid honesty",
                   "the registry: five HKEY roots, keys and values, against /etc scattered text",
@@ -40235,10 +40235,10 @@
                   "the two-pole ledger: file-tree-text-pipes against object-registry-graph"
                 ],
                 "objectives": [
-                  "recite the Windows layers and the five executive managers",
-                  "walk the registry tree and contrast it with /etc honestly",
+                  "say from memory the Windows layers and the five executive managers",
+                  "walk the registry tree and give /etc its honest contrast",
                   "explain the MFT one-row-per-file and the small-file win",
-                  "connect NTFS journaling back to ch.7 durability ledger",
+                  "connect NTFS journaling back to the ch.7 durability ledger",
                   "price the two poles as disciplined answers to the same problems"
                 ],
                 "prerequisites": [
@@ -40284,8 +40284,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 11842,
-                "readMins": 59,
+                "words": 12311,
+                "readMins": 62,
                 "concepts": [
                   "the unit census: four seats, four engine-verified flagships",
                   "the concept map: the boot tour to the shell to the tree to the devices to the signals to the pipeline to the Windows pole",
@@ -40295,11 +40295,11 @@
                   "the drill week and the doorstep to protection and security"
                 ],
                 "objectives": [
-                  "recite the unit census and match each flagship to its engine verdict",
+                  "say the unit census from memory and match each flagship to its engine verdict",
                   "walk the concept map edge by edge and name each bridge",
                   "walk the three bloodlines the full width of the unit",
-                  "re-price the honest trades across the two poles",
-                  "work the self-test ladder cold and check the keys",
+                  "price the honest trades again across the two poles, both bills named",
+                  "climb the self-test ladder cold and check the keys",
                   "schedule the drill week against the keepers and forgettables"
                 ],
                 "prerequisites": [
@@ -40341,7 +40341,7 @@
                 "termsDefined": 10
               }
             ],
-            "words": 49249
+            "words": 51336
           },
           {
             "number": 9,
@@ -55892,7 +55892,7 @@
         "description": "The design discipline itself: the design process, codes and standards, factor of safety and its honest choice; design for static loading with the failure theories (maximum principal stress, shear, distortion energy); stress concentration factors; then fatigue — the S-N diagram, endurance limit and its modifying factors, fluctuating stresses by Goodman and Gerber/Soderberg, cumulative damage named; and the element catalogue priced by GATE — bolted, riveted and welded joints; shafts under combined bending and torsion with keys and couplings; spur, helical, bevel and worm gearing as loaded members (the Lewis form factor and wear loads); sliding and rolling-contact bearings with the Petroff/Sommerfeld glimpse and bearing-life arithmetic; springs (tension/compression, torsion); brakes and clutches; and the design synthesis that closes the mechanical branch’s core. Cross-references Strength of Materials (the stress engines), Materials Science (material selection) and Theory of Machines (the kinematics behind every element).",
         "status": "planned",
         "chaptersPlanned": 9,
-        "chaptersWritten": 2,
+        "chaptersWritten": 3,
         "chapters": [
           {
             "number": 1,
@@ -56296,15 +56296,190 @@
             "slug": "fatigue-and-the-s-n-diagram",
             "title": "Fatigue and the S-N Diagram",
             "summary": "Fatigue as a named mechanism (crack initiation and growth); the S-N diagram and the endurance limit; the modifying factors — surface, size, load, temperature; fluctuating stress vocabulary (mean and amplitude); the Goodman line, Soderberg and Gerber designs; stress concentration under fatigue; and cumulative damage by Miner’s rule priced.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Endurance Limit and Its Modifiers",
-              "Goodman, Soderberg, Gerber",
-              "Cumulative Damage by Miner’s Rule"
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "md-endurance-limit-modifiers",
+                "number": "3.1",
+                "title": "The Endurance Limit and Its Modifiers",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6008,
+                "readMins": 30,
+                "concepts": [
+                  "fatigue",
+                  "S-N diagram",
+                  "endurance limit",
+                  "stress-life method",
+                  "Marin factors",
+                  "surface factor",
+                  "size factor",
+                  "reliability factor"
+                ],
+                "objectives": [
+                  "Say what fatigue is in one breath: a crack born on the skin, fed a little by every cycle, until the last cycle finds the part too thin to carry even the load it carried a million times before.",
+                  "Draw the S-N diagram from its two cutpoints: the 1e3 anchor at S_f = 0.9·S_ut = 540 EXACT and the knee at 1e6, joined by the Basquin log-log line of slope -0.150714.",
+                  "Read lives off our line honestly: amplitude 381.662 means N = 1e4 EXACT, amplitude 269.752 means N = 1e5 EXACT, amplitude 300 MPa means N = 49402.72 cycles — and anything at or below Se never fails at all.",
+                  "Price the specimen promise Se′ = 0.5·S_ut = 300 EXACT and walk the funnel of discounts ka·kb·kc·kd·ke to our part’s real Se = 190.656140 MPa, only 0.635520 of the promise.",
+                  "Name the six Marin discounts in order — surface, size, load, temperature, reliability, miscellaneous — and know which ones our walk prices (machined skin 0.827878, 32 mm size 0.855797, bending load 1 EXACT, room temperature 1 EXACT, 90% reliability 0.897).",
+                  "Carry the design habits home: polish the skin, respect the size, keep the everyday amplitude under Se, and hand the mean-stress question to 3.2 and the damage counting to 3.3."
+                ],
+                "prerequisites": [
+                  "md-stress-concentration-design"
+                ],
+                "sources": [
+                  "eng-md-ch3-shigley-ch7",
+                  "eng-md-ch3-marin-web",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 30,
+                  "callout": 3,
+                  "figure": 7,
+                  "example": 4,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 0
+              },
+              {
+                "id": "md-goodman-soderberg-gerber",
+                "number": "3.2",
+                "title": "Goodman, Soderberg, Gerber",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6002,
+                "readMins": 30,
+                "concepts": [
+                  "mean stress",
+                  "stress amplitude",
+                  "R ratio",
+                  "Goodman line",
+                  "Soderberg line",
+                  "Gerber parabola",
+                  "Haigh diagram",
+                  "load line"
+                ],
+                "objectives": [
+                  "Split any repeated load into its two numbers: the steady middle sigma_m and the swing sigma_a — and tag the cycle with its papers, R = sigma_min/sigma_max and A = sigma_a/sigma_m.",
+                  "Read cycle W like a professional: sigma_max 350 and sigma_min -50 give sigma_m = 150 EXACT, sigma_a = 200 EXACT, R = -0.142857, A = 1.333333.",
+                  "Place any cycle on the Haigh diagram — mean across, swing up — and draw the three fences: the Goodman line to S_ut, the Soderberg line to S_y, and the Gerber parabola bulging beyond both.",
+                  "Price cycle W on all three fences: n = 0.692643 (Soderberg), 0.769818 (Goodman), 0.904533 (Gerber) — all below 1, the honest UNSAFE verdict, with the ordering law n_S < n_G < n_Ger holding.",
+                  "Derive n twice — once from the line equation, once from the load-line walk (sigma_m*/sigma_m = 115.472644/150) — and see the two answers agree to six decimals.",
+                  "Walk the honest de-rate: scale the whole cycle by 0.6 and watch all three verdicts flip SAFE (1.154405 / 1.283029 / 1.507556), with the scaling law n -> n/0.6 and the yield line checked at the new peak."
+                ],
+                "prerequisites": [
+                  "md-endurance-limit-modifiers"
+                ],
+                "sources": [
+                  "eng-md-ch3-shigley-ch7",
+                  "eng-md-ch3-lines-web",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 27,
+                  "callout": 2,
+                  "figure": 6,
+                  "example": 4,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 0
+              },
+              {
+                "id": "md-miners-rule-cumulative",
+                "number": "3.3",
+                "title": "Cumulative Damage by Miner’s Rule",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6006,
+                "readMins": 30,
+                "concepts": [
+                  "variable amplitude",
+                  "load spectrum",
+                  "damage fraction",
+                  "Miner’s rule",
+                  "Palmgren-Miner",
+                  "linear damage",
+                  "first passage",
+                  "sequence effects"
+                ],
+                "objectives": [
+                  "Say why real machines need this lesson: no truck meets one pothole forever — loads arrive as SPECTRA of blocks, and a life read for one amplitude does not answer a life for many.",
+                  "Read each block’s life off 3.1’s line: amplitude 540 means N = 1e3 EXACT, amplitude 381.662 means N = 1e4 EXACT, amplitude 269.752 means N = 1e5 EXACT.",
+                  "Price the damage fraction n_i/N_i for every block and add the fractions linearly — Miner’s rule — declaring failure at the FIRST passage of the sum through 1.",
+                  "Walk the safe spectrum: 300 of 1,000 + 3,000 of 10,000 + 20,000 of 100,000 gives M = 0.8 EXACT with a 0.2 EXACT reserve; and the over-schedule 300/4,000/60,000 gives 1.3 EXACT — quit mid-schedule.",
+                  "Claim the free lunch precisely: a block at amplitude 180 < Se = 190.656140 runs 500,000 cycles and adds ZERO damage — the knee law, spent.",
+                  "Price the notch’s bill and the reserve: Kf = 2.8 EXACT divides the margin (1.283029 -> 0.458225 EXACT), and scheduling at half the over-counts buys M = 0.65 with a 0.35 reserve."
+                ],
+                "prerequisites": [
+                  "md-goodman-soderberg-gerber"
+                ],
+                "sources": [
+                  "eng-md-ch3-shigley-ch7",
+                  "eng-md-ch3-miner-web",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 28,
+                  "callout": 1,
+                  "figure": 6,
+                  "example": 4,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 0
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 18016
           },
           {
             "number": 4,
@@ -114607,14 +114782,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 747,
-      "totalLines": 935315,
+      "srcFilesTracked": 749,
+      "totalLines": 937743,
       "byArea": {
-        "src/app (routes, pages)": 3001,
-        "other": 16696,
-        "src/components/library (reader platform)": 8870,
+        "src/app (routes, pages)": 3527,
+        "other": 16705,
+        "src/components/library (reader platform)": 9069,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 890420,
+        "src/data/library (content model + books)": 892114,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -114629,7 +114804,7 @@
         },
         {
           "file": "blocks.tsx",
-          "lines": 976
+          "lines": 978
         },
         {
           "file": "latex-plot.ts",
@@ -114656,11 +114831,11 @@
           "lines": 367
         },
         {
-          "file": "command-palette.tsx",
-          "lines": 301
+          "file": "site-chrome.tsx",
+          "lines": 307
         },
         {
-          "file": "site-chrome.tsx",
+          "file": "command-palette.tsx",
           "lines": 301
         },
         {
@@ -114676,6 +114851,10 @@
           "lines": 215
         },
         {
+          "file": "glass.tsx",
+          "lines": 183
+        },
+        {
           "file": "glossary-view.tsx",
           "lines": 156
         },
@@ -114689,7 +114868,7 @@
         },
         {
           "file": "on-this-page.tsx",
-          "lines": 62
+          "lines": 64
         },
         {
           "file": "bits.tsx",
@@ -114697,7 +114876,7 @@
         },
         {
           "file": "reading-progress.tsx",
-          "lines": 24
+          "lines": 30
         }
       ]
     },
@@ -226743,33 +226922,1304 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "90f2382f5f3259119090b81e49681a07f95233e0",
+      "short": "90f2382f",
+      "date": "2026-12-30 08:16",
+      "message": "eli5 retrofit lane: RUN 12 operating-systems ch.2 'Processes and Threads' closed COMPLETE 5 of 5 — the wave 5-for-8 launches (os24/os2R first-try; os21/os23 relaunch-2 green; os22 relaunch-3 green after two empty gateway deaths, the jav4R precedent); +1,438 words, census ZERO DRIFT, every lesson grew (278/264/253/326/317); gates: scoped tsc 0, eslint 0, pack + lib:check PASS, battery 10/10 (quiz 5/5 x5 on seated keys, overflow 0 both widths, console 0, eli5-markers 2-12 per lesson, boot-fail retry pattern), VLM light+dark captured; the chapter summary re-voiced",
+      "filesChanged": 22,
+      "insertions": 5764,
+      "deletions": 405,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch02-wip/SPEC-CORE.md",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch02-wip/census-before.json",
+          "add": 456,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch02-wip/header.txt",
+          "add": 150,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch02-wip/manifest.txt",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch02-wip/part-eli5-os21.ts",
+          "add": 913,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch02-wip/part-eli5-os22.ts",
+          "add": 964,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch02-wip/part-eli5-os23.ts",
+          "add": 914,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch02-wip/part-eli5-os24.ts",
+          "add": 809,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch02-wip/part-eli5-os2R.ts",
+          "add": 433,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch02-wip/pins-os21.txt",
+          "add": 87,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch02-wip/pins-os22.txt",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch02-wip/pins-os23.txt",
+          "add": 86,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch02-wip/pins-os24.txt",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch02-wip/pins-os2R.txt",
+          "add": 101,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch02-wip/spec-seat-os21.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch02-wip/spec-seat-os22.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch02-wip/spec-seat-os23.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch02-wip/spec-seat-os24.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch02-wip/spec-seat-os2R.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch02-wip/tail.txt",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/ch-02.ts",
+          "add": 405,
+          "del": 405
+        }
+      ]
+    },
+    {
+      "sha": "018984eb070b3926205a4e3da4793a25a0771246",
+      "short": "018984eb",
+      "date": "2026-12-30 09:03",
+      "message": "eli5 retrofit lane: RUN 12 operating-systems ch.3 'CPU Scheduling' closed COMPLETE 4 of 4 — the wave 3-for-4 first-try (os31/os32/os3R green; os33 landed on relaunch-3 after two empty gateway deaths); +1,545 words, census ZERO DRIFT, every lesson grew (421/342/458/324); gates: scoped tsc 0, eslint 0, pack 9,151,213 words (+2,983), lib:check PASS, battery 8/8 (quiz 5/5 x4 on seated keys, overflow 0 both widths, console 0, eli5-markers 2-14), VLM light+dark captured; the chapter summary re-voiced",
+      "filesChanged": 19,
+      "insertions": 4751,
+      "deletions": 315,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch03-wip/SPEC-CORE.md",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch03-wip/census-before.json",
+          "add": 371,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch03-wip/header.txt",
+          "add": 134,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch03-wip/manifest.txt",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch03-wip/part-eli5-os31.ts",
+          "add": 963,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch03-wip/part-eli5-os32.ts",
+          "add": 1032,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch03-wip/part-eli5-os33.ts",
+          "add": 791,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch03-wip/part-eli5-os3R.ts",
+          "add": 534,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch03-wip/pins-os31.txt",
+          "add": 91,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch03-wip/pins-os32.txt",
+          "add": 89,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch03-wip/pins-os33.txt",
+          "add": 86,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch03-wip/pins-os3R.txt",
+          "add": 98,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch03-wip/spec-seat-os31.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch03-wip/spec-seat-os32.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch03-wip/spec-seat-os33.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch03-wip/spec-seat-os3R.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch03-wip/tail.txt",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/ch-03.ts",
+          "add": 315,
+          "del": 315
+        }
+      ]
+    },
+    {
+      "sha": "c842c1108400ab2a3ee70b472a673d407c1fb1f1",
+      "short": "c842c110",
+      "date": "2026-12-30 09:07",
+      "message": "eng lane RUN 55 run-end — machine-design ch.2 'Static Loading and the Failure Theories' CLOSED COMPLETE 3 of 3: ALL THREE seats orchestrator direct-written on the banked specs after the swarm wave died empty 3-for-3 (the degraded-gateway wall returned; RUN 54's landing was the exception) — md201 'Ductile versus Brittle Failure' 6,090 words / key [0,3,1,1,2], md202 'Tresca and von Mises Priced' 6,089 / [3,1,0,1,4], md203 'Stress Concentration in Design' 6,026 / [0,4,2,1,1], all BORN ELI5 (chapter 18,205 words); the pin engine 74/74 pre-prose (3 hand-constant slips caught: the S_yt/S_ut check, C n Mises 2.620712, the d/D 0.5 fit 2.155875); registers M10-M12: the material-census witnesses 22%/0.6% + ratio 36.666667 + the 5% boundary; the four stress states under Rankine/Tresca/von Mises (A 100/50/100 EXACT with the uniaxial identity, B 100/100/173.205081 = tau·sqrt(3), C Mohr center 40 + radius 50 EXACT 3-4-5 + principals 90/−10 + Mises 95.393920 = sqrt(9100) cross-checked by the plane-stress form, D 100/50 EXACT/100 hydrostatic-invisible, H 0/0/200 with Bridgman's verdict); the yield-locus spread 125 EXACT vs 144.337567 (sqrt(3)/2 = 0.866025, the 15.470054% bound, hexagon inscribed in ellipse); the Kt census (Kirsch 3, the fit 2.506464/2.155875, the ellipse 5/3/2, Kf 2.8/1.4 + 4.6/1.8, Kf = Kt safe-side, the tie re-priced 75/225 -> 1.111111 all-theories-agree, the three-clause design law); assemble_md2.py + book.ts swap (STATUS -> ch.1 AND ch.2 COMPLETE, chs 3-9 planned); verify-md-ch02.ts 54/54 FIRST-TRY; scoped tsc 0 (tsconfig.md-ch02.json; bun install re-run after the node_modules wipe); eslint 0; lib:pack 1,196 (+3 EXACT) + lib:check PASS (kill-fleet-first, no SIGKILL); BUILD 0; e2e-md2.sh 3/3 LESSON OK x3 modes (quiz 5/5 on the seated keys, overflow 0 at 1280+390, console 0, caret 0, raw-$ 0); amendment-16 audit 0 across 25 SVGs after two at-source cycles (6 + 4 flags ridden: the neck-halo re-seat, the map chips' one-per-row zigzag, the tiny-badge bump, the Kt axis label); VLM dark sample CLEAN; reference-scan-first: 3 SOURCE_LOG keys (the Shigley ch.6 REAL-BOOK register carried, the theory-history/yield-locus register, the notch-sensitivity register); bank-first 8c906cb7 pushed pre-prose; THE RECYCLE LAW born: the mid-run recycle ate the untracked RUN 54 lane scripts (e2e-md1/verify-md-ch01/assemble_md1/ledger_md1 — outputs all committed, zero content loss) so every lane script is force-added at run-end commits henceforth (this commit carries them); ledgers: PROGRESS +engRun55 (both copies), WORKLOG + SOURCE_LOG + DETAILED_LOG (root + twins), WORK_INVENTORY regenerated; the pointer -> RUN 56 (md ch.3 'Fatigue and the S-N Diagram' WHOLE); no token",
+      "filesChanged": 20,
+      "insertions": 4751,
+      "deletions": 68,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 875,
+          "del": 46
+        },
+        {
+          "path": "docs/research/md-ch02-wip/part-md201.ts",
+          "add": 533,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch02-wip/part-md202.ts",
+          "add": 573,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch02-wip/part-md203.ts",
+          "add": 529,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_md2.py",
+          "add": 161,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-md2.sh",
+          "add": 102,
+          "del": 0
+        },
+        {
+          "path": "scripts/ledger_md2.py",
+          "add": 72,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-md-ch02.ts",
+          "add": 96,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/machine-design/book.ts",
+          "add": 7,
+          "del": 18
+        },
+        {
+          "path": "src/data/library/books/engineering/machine-design/ch-02.ts",
+          "add": 1704,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.md-ch02.json",
+          "add": 11,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "bfdd517f2d17af7e16cbb59277430f87b5c047c2",
+      "short": "bfdd517f",
+      "date": "2026-12-30 09:08",
+      "message": "eng lane RUN 55 push record — attempt 2 synced 018984eb..c842c110, anonymous ls-remote == HEAD verified; no token",
+      "filesChanged": 2,
+      "insertions": 6,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 3,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "fdf4e9a0e47dc031ff517b52a5284b4dd0634e30",
+      "short": "fdf4e9a0",
+      "date": "2026-12-30 09:54",
+      "message": "eli5 retrofit lane: RUN 12 operating-systems ch.4 'Process Synchronization' closed COMPLETE 5 of 5 — the wave 4-for-6 launches (os42/os43/os44/os4R first-try; os41 landed on relaunch-3 after two empty gateway deaths); +1,766 words, census ZERO DRIFT, every lesson grew (230/491/352/331/362); os43's pre-existing BACKTICK LAW fail fixed at source (2 reader strings); gates: scoped tsc 0, eslint 0, pack 9,152,979 words (+1,766), lib:check PASS, battery 10/10 (quiz 5/5 x5 on seated keys, overflow 0 both widths, console 0, eli5-markers 4-12), VLM light+dark captured; the chapter summary re-voiced",
+      "filesChanged": 22,
+      "insertions": 3306,
+      "deletions": 315,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch04-wip/SPEC-CORE.md",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch04-wip/census-before.json",
+          "add": 413,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch04-wip/header.txt",
+          "add": 76,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch04-wip/manifest.txt",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch04-wip/part-eli5-os41.ts",
+          "add": 331,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch04-wip/part-eli5-os42.ts",
+          "add": 440,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch04-wip/part-eli5-os43.ts",
+          "add": 384,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch04-wip/part-eli5-os44.ts",
+          "add": 413,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch04-wip/part-eli5-os4R.ts",
+          "add": 257,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch04-wip/pins-os41.txt",
+          "add": 81,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch04-wip/pins-os42.txt",
+          "add": 77,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch04-wip/pins-os43.txt",
+          "add": 81,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch04-wip/pins-os44.txt",
+          "add": 83,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch04-wip/pins-os4R.txt",
+          "add": 85,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch04-wip/spec-seat-os41.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch04-wip/spec-seat-os42.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch04-wip/spec-seat-os43.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch04-wip/spec-seat-os44.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch04-wip/spec-seat-os4R.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch04-wip/tail.txt",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/ch-04.ts",
+          "add": 315,
+          "del": 315
+        }
+      ]
+    },
+    {
+      "sha": "39ff2b54a43245f01f7e1ac2052b9023bde34a39",
+      "short": "39ff2b54",
+      "date": "2026-12-30 10:40",
+      "message": "eli5 retrofit lane: RUN 12 operating-systems ch.5 'Deadlocks' closed COMPLETE 5 of 5 — the wave 3-for-5 first-try (os51/os54/os5R green; os52/os53 landed on relaunch-2 after one empty gateway death each); +1,497 words, census ZERO DRIFT, every lesson grew (247/450/274/284/242); gates: scoped tsc 0, eslint 0, pack 9,172,681 words (+19,702 over ch.4 incl. ch.5's +1,497), lib:check PASS, battery 10/10 (quiz 5/5 x5 on seated keys, overflow 0 both widths, console 0, eli5-markers 4-12), VLM light+dark captured; the chapter summary re-voiced (the tail apostrophe escape law honored after one broken-assemble catch: literal apostrophes inside single-quoted strings must be \\u2019 escapes)",
+      "filesChanged": 22,
+      "insertions": 5452,
+      "deletions": 378,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch05-wip/SPEC-CORE.md",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch05-wip/census-before.json",
+          "add": 479,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch05-wip/header.txt",
+          "add": 86,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch05-wip/manifest.txt",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch05-wip/part-eli5-os51.ts",
+          "add": 850,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch05-wip/part-eli5-os52.ts",
+          "add": 837,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch05-wip/part-eli5-os53.ts",
+          "add": 545,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch05-wip/part-eli5-os54.ts",
+          "add": 751,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch05-wip/part-eli5-os5R.ts",
+          "add": 786,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch05-wip/pins-os51.txt",
+          "add": 91,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch05-wip/pins-os52.txt",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch05-wip/pins-os53.txt",
+          "add": 95,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch05-wip/pins-os54.txt",
+          "add": 104,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch05-wip/pins-os5R.txt",
+          "add": 95,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch05-wip/spec-seat-os51.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch05-wip/spec-seat-os52.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch05-wip/spec-seat-os53.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch05-wip/spec-seat-os54.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch05-wip/spec-seat-os5R.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch05-wip/tail.txt",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/ch-05.ts",
+          "add": 378,
+          "del": 378
+        }
+      ]
+    },
+    {
+      "sha": "b2dd6f3b00ca74a3490f04ab1372aa5f1ef1dd2a",
+      "short": "b2dd6f3b",
+      "date": "2026-12-30 12:58",
+      "message": "eli5 retrofit lane: RUN 12 operating-systems ch.6 'Memory Management' closed COMPLETE 5 of 5 — the wave 3-for-6 launches (os61/os63/os64 first-try; os62 relaunch-2; os6R finished across a server-shutdown kill: the killed launch-3 landed the voice mid-run, the finish pass audited the whole lesson, added the 7 missing 'In five-year-old words:' glosses and took it 11,559 -> 12,081 (+522)); +1,791 words, census ZERO DRIFT, every lesson grew (511/197/242/319/522); survived a hard box recycle: local HEAD regressed to e9e08356, 96 root-owned foreign wip dirs renamed aside (rename-only, lossless), ff-merged back to 39ff2b54; gates: scoped tsc 0, eslint 0, pack 9,174,472 words, lib:check PASS, build 0, battery 10/10 (2 boot-fail retries green), eli5-markers 6-20; the chapter summary re-voiced",
+      "filesChanged": 21,
+      "insertions": 6216,
+      "deletions": 331,
+      "files": [
+        {
+          "path": "docs/research/eli5-os-ch06-wip/SPEC-CORE.md",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch06-wip/census-before.json",
+          "add": 462,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch06-wip/header.txt",
+          "add": 155,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch06-wip/manifest.txt",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch06-wip/part-eli5-os61.ts",
+          "add": 741,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch06-wip/part-eli5-os62.ts",
+          "add": 873,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch06-wip/part-eli5-os63.ts",
+          "add": 1074,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch06-wip/part-eli5-os64.ts",
+          "add": 921,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch06-wip/part-eli5-os6R.ts",
+          "add": 935,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch06-wip/pins-os61.txt",
+          "add": 91,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch06-wip/pins-os62.txt",
+          "add": 90,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch06-wip/pins-os63.txt",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch06-wip/pins-os64.txt",
+          "add": 91,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch06-wip/pins-os6R.txt",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch06-wip/spec-seat-os61.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch06-wip/spec-seat-os62.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch06-wip/spec-seat-os63.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch06-wip/spec-seat-os64.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch06-wip/spec-seat-os6R.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch06-wip/tail.txt",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/ch-06.ts",
+          "add": 331,
+          "del": 331
+        }
+      ]
+    },
+    {
+      "sha": "2a786f8f8f9b3fbab5cbfe71df2337289f7a735f",
+      "short": "2a786f8f",
+      "date": "2026-12-30 13:39",
+      "message": "eli5 retrofit lane: RUN 12 operating-systems ch.7 'File Systems and I/O' closed COMPLETE 5 of 5 — the wave 3-for-6 launches (os71/os74/os7R first-try; os73 relaunch-2; os72 relaunch-3 after two empty gateway deaths); +1,799 words, census ZERO DRIFT, every lesson grew (480/330/375/257/357); gates: scoped tsc 0, eslint 0, pack 9,176,271 words, lib:check PASS, battery 10/10 (1 boot-fail retry green; quiz 5/5 x5 on seated keys, overflow 0 both widths, console 0, eli5-markers 4-10), VLM light+dark captured; the chapter summary re-voiced",
+      "filesChanged": 22,
+      "insertions": 6366,
+      "deletions": 450,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch07-wip/SPEC-CORE.md",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch07-wip/census-before.json",
+          "add": 444,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch07-wip/header.txt",
+          "add": 159,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch07-wip/manifest.txt",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch07-wip/part-eli5-os71.ts",
+          "add": 801,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch07-wip/part-eli5-os72.ts",
+          "add": 891,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch07-wip/part-eli5-os73.ts",
+          "add": 982,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch07-wip/part-eli5-os74.ts",
+          "add": 901,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch07-wip/part-eli5-os7R.ts",
+          "add": 1032,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch07-wip/pins-os71.txt",
+          "add": 97,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch07-wip/pins-os72.txt",
+          "add": 85,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch07-wip/pins-os73.txt",
+          "add": 85,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch07-wip/pins-os74.txt",
+          "add": 79,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch07-wip/pins-os7R.txt",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch07-wip/spec-seat-os71.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch07-wip/spec-seat-os72.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch07-wip/spec-seat-os73.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch07-wip/spec-seat-os74.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch07-wip/spec-seat-os7R.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch07-wip/tail.txt",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/ch-07.ts",
+          "add": 450,
+          "del": 450
+        }
+      ]
+    },
+    {
+      "sha": "c878559f2d018ed81a137f1b0860507c9badbbff",
+      "short": "c878559f",
+      "date": "2026-12-30 14:22",
+      "message": "eli5 retrofit lane: RUN 12 operating-systems ch.8 'The Linux Practice Pole' closed COMPLETE 5 of 5 — the wave 3-for-5 first-try (os83/os84/os8R green; os81/os82 relaunch-2 green); +2,087 words, census ZERO DRIFT, every lesson grew (263/313/311/731/469); the mobile-overflow gate CAUGHT AND FIXED: 8.1's census list carried the unbreakable 64-char PATH token (/usr/local/sbin:...) past 390px — zero-width break opportunities added after every / and : in all 5 occurrences (pins visually unchanged), rebuild + battery re-run green 2/2; gates: scoped tsc 0, eslint 0, pack 9,178,358 words, lib:check PASS, build 0, battery 10/10, eli5-markers 4-34; the chapter summary re-voiced",
+      "filesChanged": 22,
+      "insertions": 5867,
+      "deletions": 283,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch08-wip/SPEC-CORE.md",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch08-wip/census-before.json",
+          "add": 441,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch08-wip/header.txt",
+          "add": 146,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch08-wip/manifest.txt",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch08-wip/part-eli5-os81.ts",
+          "add": 859,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch08-wip/part-eli5-os82.ts",
+          "add": 756,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch08-wip/part-eli5-os83.ts",
+          "add": 914,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch08-wip/part-eli5-os84.ts",
+          "add": 1015,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch08-wip/part-eli5-os8R.ts",
+          "add": 753,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch08-wip/pins-os81.txt",
+          "add": 85,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch08-wip/pins-os82.txt",
+          "add": 81,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch08-wip/pins-os83.txt",
+          "add": 83,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch08-wip/pins-os84.txt",
+          "add": 89,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch08-wip/pins-os8R.txt",
+          "add": 97,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch08-wip/spec-seat-os81.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch08-wip/spec-seat-os82.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch08-wip/spec-seat-os83.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch08-wip/spec-seat-os84.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch08-wip/spec-seat-os8R.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch08-wip/tail.txt",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/ch-08.ts",
+          "add": 283,
+          "del": 283
+        }
+      ]
+    },
+    {
+      "sha": "6d1fdd7a324118a6a69edd8d13987979c6354402",
+      "short": "6d1fdd7a",
+      "date": "2026-12-31 02:08",
+      "message": "full-site liquid glass redesign: the iOS 26 design language across every layer — aurora backdrop, true SVG refraction bezel (Snell-Descartes squircle displacement map, Chromium-enhanced, graceful blur fallback), pointer-reactive specular rims/glare/sheen, floating capsule header, glass cards/TOCs/palette/dialogs/tabs/buttons, near-opaque paper-glass reading pane so text/KaTeX/SVGs stay crisp (VLM-audited ~13:1), SF-style sans app surfaces with serif kept for reading, light+dark aurora recipes, Reduce Transparency/Contrast/Motion honored; production build green, VLM-verified light+dark on every major route",
+      "filesChanged": 48,
+      "insertions": 1350,
+      "deletions": 458,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "README.md",
+          "add": 40,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen-glass-displacement.py",
+          "add": 81,
+          "del": 0
+        },
+        {
+          "path": "scripts/inject-glass-map.mjs",
+          "add": 25,
+          "del": 0
+        },
+        {
+          "path": "src/app/globals.css",
+          "add": 713,
+          "del": 193
+        },
+        {
+          "path": "src/app/layout.tsx",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "src/app/not-found.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/builder/builder-app.tsx",
+          "add": 12,
+          "del": 12
+        },
+        {
+          "path": "src/components/builder/my-books-view.tsx",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "src/components/builder/reader-view.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/builder/review-matches.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/builder/signin-view.tsx",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/components/focus/floating-pomodoro.tsx",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/components/focus/focus-hub.tsx",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/components/focus/stats-tab.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/focus/task-list.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/library/blocks.tsx",
+          "add": 24,
+          "del": 22
+        },
+        {
+          "path": "src/components/library/book-view.tsx",
+          "add": 15,
+          "del": 15
+        },
+        {
+          "path": "src/components/library/command-palette.tsx",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/components/library/flashcards.tsx",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/components/library/glass.tsx",
+          "add": 182,
+          "del": 0
+        },
+        {
+          "path": "src/components/library/glossary-view.tsx",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "src/components/library/highlight-layer.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/library/home-view.tsx",
+          "add": 23,
+          "del": 23
+        },
+        {
+          "path": "src/components/library/lesson-view.tsx",
+          "add": 20,
+          "del": 20
+        },
+        {
+          "path": "src/components/library/on-this-page.tsx",
+          "add": 26,
+          "del": 24
+        },
+        {
+          "path": "src/components/library/reading-progress.tsx",
+          "add": 11,
+          "del": 5
+        },
+        {
+          "path": "src/components/library/site-chrome.tsx",
+          "add": 23,
+          "del": 17
+        },
+        {
+          "path": "src/components/library/sticky-layer.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/practice/bits.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/practice/drill-runner.tsx",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/components/practice/exam-runner.tsx",
+          "add": 20,
+          "del": 20
+        },
+        {
+          "path": "src/components/practice/launch-deck.tsx",
+          "add": 18,
+          "del": 9
+        },
+        {
+          "path": "src/components/practice/mistakes-zone.tsx",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "src/components/practice/practice-hub.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/practice/progress-zone.tsx",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/components/revision/forecast-strip.tsx",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/components/revision/insights-tab.tsx",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "src/components/revision/knowledge-graph.tsx",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "src/components/revision/overview-tab.tsx",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "src/components/revision/progress-tab.tsx",
+          "add": 10,
+          "del": 10
+        },
+        {
+          "path": "src/components/revision/revision-hub.tsx",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/components/revision/revision-session.tsx",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/components/ui/button.tsx",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "src/components/ui/card.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/ui/progress.tsx",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/components/ui/tabs.tsx",
+          "add": 2,
+          "del": 2
+        }
+      ]
+    },
+    {
+      "sha": "91849f9dc34ee044e3bdd4fae73c7f88e1ee7735",
+      "short": "91849f9d",
+      "date": "2026-12-30 20:17",
+      "message": "ENG RUN 56 bank: machine-design ch.3 'Fatigue and the S-N Diagram' — the verify-first ground before any prose — reference-scan-first pass banked (SOURCE_LOG eng-md-ch3-ground: Shigley ch.7 the EXACT live 7.1-7.17 register via the LoC ECIP TOC (REAL BOOK), the Marin a-to-f ladder + machined 4.51/-0.265 + size 1.24/d^-0.107 + reliability 0.897/0.814 corroborated, the Haigh-arena Goodman/Soderberg/Gerber geometry, the damage history Wohler 1860-1870 / Basquin 1910 / Palmgren 1924 / Miner 1945 sum n/N = 1); MD_CH03_MASTER_PLAN (3 seats md301/md302/md303, prereq chain md-stress-concentration-design -> 3.1 -> 3.2 -> 3.3, helper families mdJ/mdK/mdL palettes c742/c752/c762); pin_check_md3.py 83/83 ALL GREEN pre-prose (5 hand-constant slips CAUGHT incl. the orchestrator's own Miner spectrum magnitude slip 30000->3000); registers M13-M16 (S_ut 600/S_y 380 declared, Se' 300 EXACT, 10^3 anchor 540 EXACT, knee 10^6, Basquin slope -0.150714, N=10^4 at 381.662 / 10^5 at 269.752, ka 0.827878 / kb 0.855797 / ke 0.897, Se 190.656140, funnel 0.635520; cycle W 150/200 R -0.142857 A 1.333333; Goodman 0.769818 / Soderberg 0.692643 / Gerber 0.904533 ALL-UNSAFE verdict + ordering law; load-line 115.472644/153.963526; de-rate 0.6 -> 1.283029/1.154405/1.507556 SAFE, gap 0.086842; Kf 2.8 EXACT, local 336/252, notch n 0.458225 = n/Kf EXACT; Miner safe 0.3+0.3+0.2 = 0.8 reserve 0.2, over 1.3, free lunch 180 < Se zero damage); keys seated FREE vs the FRESH LIVE census (1,196 lessons / 844 distinct, dumped 2026-12-30T20:13:44.728Z) md301 [4,0,4,3,2] / md302 [2,4,3,4,1] / md303 [4,4,2,0,3] spreads 5/4/4; 3 born-ELI5 specs banked",
+      "filesChanged": 10,
+      "insertions": 685,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch03-wip/MD_CH03_MASTER_PLAN.md",
+          "add": 98,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch03-wip/quiz_census.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch03-wip/seated_keys.json",
+          "add": 28,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch03-wip/spec-md301.md",
+          "add": 73,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch03-wip/spec-md302.md",
+          "add": 76,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch03-wip/spec-md303.md",
+          "add": 83,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_md3.py",
+          "add": 234,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe_md3_keys.py",
+          "add": 78,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 269,
+    "chaptersWritten": 270,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1196,
-    "wordsAuthored": 9166435,
+    "lessonsWritten": 1199,
+    "wordsAuthored": 9196374,
     "termsDefined": 10602,
-    "quizItems": 5980,
-    "exerciseQuestions": 13914,
+    "quizItems": 5995,
+    "exerciseQuestions": 13959,
     "blockTotals": {
-      "para": 27790,
-      "callout": 7366,
-      "heading": 7941,
+      "para": 27875,
+      "callout": 7372,
+      "heading": 7960,
       "list": 1017,
       "terms": 1516,
       "image": 157,
       "equation": 1338,
-      "figure": 4564,
+      "figure": 4583,
       "derivation": 1839,
       "table": 2396,
-      "example": 3997,
-      "quiz": 1196,
-      "exercises": 1200,
+      "example": 4009,
+      "quiz": 1199,
+      "exercises": 1203,
       "formula": 3296,
       "algorithm": 587,
       "definition": 3,
