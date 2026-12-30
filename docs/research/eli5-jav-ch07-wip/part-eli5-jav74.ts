@@ -6,52 +6,52 @@ export const blocks74a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Lessons 7.1 through 7.3 taught the Sahyadri Trek Club what concurrency costs. The broken sign-up counter showed two desks silently losing registrations to a race; the memory model showed that even an honest read needs the happens-before contract behind it; the immutable answer showed that the cleanest escape is state nobody can change. One craft question was quietly postponed each time: who actually runs the work? Until now the club’s answer has been the raw thread — new Thread, then start, one fresh worker hired for every batch — the very door 4.2 priced when Runnable first appeared as a task contract. That answer carries two desks and two batches comfortably. It strains badly the day the club faces two thousand small jobs, because a thread is expensive to hire and expensive to keep: each one costs memory, each one costs the operating system’s attention, and nothing in the pattern bounds how many exist at once.',
+    text: 'Lessons 7.1 through 7.3 taught the Sahyadri Trek Club what concurrency costs. The broken sign-up counter showed two desks silently losing registrations to a race. The memory model showed that even an honest read needs the happens-before contract behind it. The immutable answer showed that the cleanest escape is state nobody can change. But one craft question was quietly postponed each time. Who actually runs the work? Until now the club’s answer has been the raw **thread** — one fresh worker hired for every batch. You write new Thread, then start, and off the helper goes. That is the very door 4.2 priced when Runnable first appeared as a task contract. Two desks and two batches? The pattern carries that comfortably. Now picture the harder day: the club faces two thousand small jobs, and the pattern strains badly. Why? A thread is expensive to hire and expensive to keep. Each one costs memory. Each one costs the operating system’s attention. And nothing in the pattern bounds how many threads exist at once. The club needs a steadier door.',
   },
   {
     kind: 'para',
-    text: 'The executor verdict is the chapter’s fourth answer: tasks, not threads. A task is a unit of work — a logical thing the club wants done, like stamping one sign-up or costing one trip. A thread is a mechanism, one way of running a task, and from this lesson onward the mechanism is the pool’s business rather than the club’s. The Executor is the object that owns the whole lifecycle: the club describes work and submits it; the Executor decides which thread runs it, when it runs, and how many threads exist at all. Submission is decoupled from execution — the desks become producers of work, the pool’s workers become its consumers, and the shape underneath is the producer-consumer hand-off the Operating Systems volume priced from the scheduling side. Java’s own Executor interface is almost embarrassingly small — a single execute method accepting a Runnable — and yet the entire framework of this lesson stands on it.',
+    text: 'The executor verdict is the chapter’s fourth answer: tasks, not threads. Say it slowly. A **task** is a unit of work — one logical thing the club wants done, like stamping one sign-up or costing one trip. A thread is a mechanism, one way of running a task. From this lesson onward the mechanism is the pool’s business rather than the club’s. The **Executor** is the object that owns the whole lifecycle. The club describes work and submits it. The Executor decides which thread runs it, when it runs, and how many threads exist at all. Submission is decoupled from execution. The desks become producers of work. The pool’s workers become its consumers. The shape underneath is the producer-consumer hand-off the Operating Systems volume priced from the scheduling side. And Java’s own Executor interface is almost embarrassingly small — a single execute method accepting a Runnable. Yet the entire framework of this lesson stands on it. A very small door can hold up a very big house.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The executor verdict — own the work, rent the mechanism',
-    text: 'The novice’s reflex is to hire a thread per job: new Thread, start, hope. The craft’s reflex is to describe the job and hand it to an ExecutorService. The pool reuses its workers across the whole season of tasks, bounds how many threads exist, and owns the lifecycle so the club never writes join, never names a worker, never retires one by hand. The thread is an implementation detail of the execution policy — the task is the thing the program actually means.',
+    text: 'The novice’s reflex is to hire a thread per job: new Thread, start, hope. The craft’s reflex is different. Describe the job. Hand it to an **ExecutorService** — the Executor’s grown-up door, the one that carries the receipts and the close. The pool reuses its workers across the whole season of tasks. It bounds how many threads exist. It owns the lifecycle, so the club never writes join, never names a worker, never retires one by hand. The thread is an implementation detail of the execution policy. The task is the thing the program actually means. In five-year-old words: do not hire a brand-new helper for every little chore. Keep two steady helpers instead. Write each chore on a small note and hand it over. The helpers swap notes all season, and nobody hires anybody new.',
   },
   {
     kind: 'para',
-    text: 'The task census has exactly two contracts, and 4.2 already owns the first. Runnable is the one-abstract-method interface whose run takes nothing and returns nothing — the fire-and-forget contract, the right shape when the work is its own point: stamp the ledger, log the arrival, publish the snapshot. Callable is the value-returning contract, new to this lesson: its single method call returns a value of the chosen type and is allowed to throw checked exceptions, which run is not. That makes Callable the honest shape whenever the club wants an answer back — a cost, a count, a found trailhead — and the entire second half of this lesson is about what happens to that answer between submit and get. In prose we say a Callable of Integer or a Future of Integer; the angle brackets live in the code, where the compiler can check them.',
+    text: 'The task census has exactly two contracts, and 4.2 already owns the first. **Runnable** is the one-abstract-method interface whose run takes nothing and returns nothing. That is the fire-and-forget contract — the right shape when the work is its own point. Stamp the ledger. Log the arrival. Publish the snapshot. Nobody needs an answer back. **Callable** is the value-returning contract, and it is new to this lesson. Its single method call returns a value of the chosen type. It is also allowed to throw checked exceptions, which run is not. That makes Callable the honest shape whenever the club wants an answer back. A cost. A count. A found trailhead. The entire second half of this lesson is about what happens to that answer between submit and get. In prose we say a Callable of Integer or a Future of Integer. The angle brackets live in the code, where the compiler can check them.',
   },
   {
     kind: 'terms',
     items: [
       {
         term: 'Executor',
-        def: 'The interface that owns task execution: it accepts work — a Runnable — and decides how, where and when it runs. One method, execute, and a whole framework standing on it.',
+        def: 'The interface that owns task execution. It accepts work — a Runnable — and decides how, where and when it runs. One tiny method, execute. A whole framework stands on that one door.',
       },
       {
         term: 'ExecutorService',
-        def: 'The Executor extended with the lifecycle and the receipts: submit and invokeAll for work, shutdown, awaitTermination and isTerminated for the close.',
+        def: 'The Executor grown up. It carries the receipts — submit and invokeAll for the work — and the lifecycle doors: shutdown, awaitTermination and isTerminated for the honest close.',
       },
       {
         term: 'Runnable',
-        def: 'The fire-and-forget task contract from 4.2 — one abstract method, run, that takes nothing and returns nothing. The work is the point.',
+        def: 'The fire-and-forget task contract from 4.2. One abstract method, run. It takes nothing and returns nothing — the work itself is the point.',
       },
       {
         term: 'Callable',
-        def: 'The value-returning task contract — one abstract method, call, that returns a value of the chosen type and may throw checked exceptions.',
+        def: 'The value-returning task contract. One abstract method, call. It returns a value of the chosen type and may throw checked exceptions. Ask this one for an answer.',
       },
       {
         term: 'Thread pool',
-        def: 'A bounded crew of worker threads reused across many tasks. The club’s census is newFixedThreadPool(2) — two desks, two workers, one submission queue.',
+        def: 'A bounded crew of worker threads, reused across many tasks instead of hired fresh each time. The club’s census is newFixedThreadPool(2) — two desks, two workers, one submission queue.',
       },
       {
         term: 'Worker',
-        def: 'One pool thread. Its whole life is a loop: take the next task from the queue, run it to completion, return for the next — it never dies between tasks.',
+        def: 'One pool thread. Its whole life is one loop: take the next task from the queue, run it to completion, go back for the next. It never dies between tasks.',
       },
       {
         term: 'Execution policy',
-        def: 'The answers to what runs where: how many threads, how many queued tasks, in what order. The policy belongs to the Executor, not to the code that submits.',
+        def: 'The answers to what runs where: how many threads, how many queued tasks, in what order. The policy belongs to the Executor — never to the code that submits.',
       },
     ],
   },
@@ -77,7 +77,7 @@ export const blocks74a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The pool census for the club is newFixedThreadPool(2). The factory builds an ExecutorService with exactly two worker threads — two desks, two workers, the same pair 7.1 opened the chapter with — and nothing more: no unbounded growth, no hiring spree. The two workers have a simple life, as figure 1 draws it: take the next task from the submission queue, run it to completion, return for the next. When a worker finishes a task it does not die; it goes back to the queue, because the whole economics of the pool is reuse — the cost of hiring a thread is paid once and amortised across the season. And the fixed pool bounds the damage: submit 2,000 tasks and it does not hire 2,000 threads; it queues the work and drains it two at a time, which is exactly the bounded, honest behaviour the raw thread-per-task pattern cannot promise.',
+    text: 'The pool census for the club is newFixedThreadPool(2). The factory builds an ExecutorService with exactly two **worker** threads — the steady helpers who take tasks and never die between them. Two desks, two workers, the same pair 7.1 opened the chapter with. And nothing more. No unbounded growth. No hiring spree. The two workers have a simple life, as figure 1 draws it: take the next task from the submission queue, run it to completion, return for the next. When a worker finishes a task it does not die. It goes back to the queue. Why? The whole economics of the pool is reuse. The cost of hiring a thread is paid once and amortised across the season. And the fixed pool bounds the damage. Submit 2,000 tasks and it does not hire 2,000 threads. It queues the work and drains it two at a time. That is exactly the bounded, honest behaviour the raw thread-per-task pattern cannot promise.',
   },
   {
     kind: 'figure',
@@ -86,7 +86,7 @@ export const blocks74a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The submit census has two doors, plus a batch door. The plain door is execute, inherited from the Executor interface itself: it accepts a Runnable and hands back nothing, because the fire-and-forget contract has nothing to hand back. The receipted door is submit: it accepts a Runnable or a Callable and returns a Future immediately — before the work has run, often before it has even started. The batch door is invokeAll: hand it a whole collection of callables and it submits every one, waits for all of them, and returns the list of receipts in the same order the tasks were given. Three verbs, three intents — and the OCP register drills all three, so the census is worth reciting cold: execute the fire-and-forget, submit the receipted single, invokeAll the batch.',
+    text: 'The submit census has two doors, plus a batch door. The plain door is **execute**, inherited from the Executor interface itself. It accepts a Runnable and hands back nothing. The fire-and-forget contract has nothing to hand back. The receipted door is **submit**. It accepts a Runnable or a Callable, and it returns a **Future** immediately — the receipt for an answer still in flight. It comes back before the work has run. Often it comes back before the work has even started. The batch door is **invokeAll**. Hand it a whole collection of callables. It submits every one, waits for all of them, and returns the list of receipts in the same order the tasks were given. Three verbs, three intents. The OCP register drills all three, so the census is worth reciting cold: execute the fire-and-forget, submit the receipted single, invokeAll the batch. Can you say the three doors without peeking?',
   },
   {
     kind: 'algorithm',
@@ -103,11 +103,11 @@ export const blocks74a: Block[] = [
     kind: 'callout',
     tone: 'exam',
     title: 'The OCP lens — the executor census is standing exam material',
-    text: 'Three recognition families recur on the OCP register. First the doors: execute takes a Runnable and returns void, while submit takes a Runnable or a Callable and returns a Future — the single most drilled distinction in the executor unit. Second the lifecycle: what shutdown refuses, what awaitTermination waits for, what isTerminated answers — the next section prices all three. Third the pool factories: newFixedThreadPool for the bounded crew, newCachedThreadPool for the elastic one that grows on demand, newSingleThreadExecutor for the one-worker line — the club’s answer is the fixed pool of 2, and the exam expects you to say why.',
+    text: 'Three recognition families recur on the OCP register. First, the doors: execute takes a Runnable and returns void, while submit takes a Runnable or a Callable and returns a Future. That is the single most drilled distinction in the executor unit. Second, the lifecycle: what shutdown refuses, what awaitTermination waits for, what isTerminated answers. The next section prices all three. Third, the pool factories: newFixedThreadPool for the bounded crew, newCachedThreadPool for the elastic one that grows on demand, newSingleThreadExecutor for the one-worker line. The club’s answer is the fixed pool of 2, and the exam expects you to say why. In five-year-old words: the exam likes to ask about doors. One door gives no receipt. One door gives a receipt at once. One door takes a whole basket of jobs in one go. And the club’s pool is the small steady one — two helpers, no surprises, all season long.',
   },
   {
     kind: 'para',
-    text: 'Something new slipped into the submit census: submit hands back a Future, and the club has not yet met that type properly. It is the receipt for an in-flight result — proof that the pool owes the club a value, collectable the moment the value exists. The receipt is the subject of the next section, because the two-callable walk that anchors this lesson runs entirely on receipts: two costs computed in parallel, two Futures honoured at their own pace, and one merged census at the end.',
+    text: 'Something new slipped into the submit census. submit hands back a Future, and the club has not yet met that type properly. It is the receipt for an in-flight result — proof that the pool owes the club a value, collectable the moment the value exists. Think of the token from the tea stall. You order and pay now. The snack is still cooking. The token is your proof that something is coming. The receipt is the subject of the next section, because the two-callable walk that anchors this lesson runs entirely on receipts: two costs computed in parallel, two Futures honoured at their own pace, and one merged census at the end.',
   },
 ]
 
@@ -181,11 +181,11 @@ export const blocks74b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The moment the club calls submit, the pool hands back a Future — and the first thing to understand about it is that it is not the answer. It is the receipt for an answer that does not exist yet: the task may still be waiting in the queue or running on a worker, and the receipt is the club’s proof that the pool owes it a value. The receipted door exists because the calling desk should not have to stand still while the work runs — submit returns at once, the desk gets on with its own paperwork, and the value is collected later. Collection is the job of get, the door this whole census turns on: it blocks until the answer exists, hands the value over the moment it does, and returns immediately if the task has already finished. The receipt can also be asked politely — isDone reports whether the answer exists yet — and a submitted task can be cancelled, but get is the door the pinned walk uses.',
+    text: 'The moment the club calls submit, the pool hands back a Future. And the first thing to understand about it is this: it is not the answer. It is the receipt for an answer that does not exist yet. The task may still be waiting in the queue. It may be running on a worker right now. Either way, the receipt is the club’s proof that the pool owes it a value. Why does the receipted door exist at all? Because the calling desk should not have to stand still while the work runs. submit returns at once. The desk gets on with its own paperwork. The value is collected later. Collection is the job of **get** — the door this whole census turns on. It blocks until the answer exists. It hands the value over the moment it does. And it returns immediately if the task has already finished. The receipt can also be asked politely: isDone reports whether the answer exists yet. A submitted task can even be cancelled. But get is the door the pinned walk uses.',
   },
   {
     kind: 'para',
-    text: 'The pinned walk prices the whole census. The club is costing next weekend: a Kalsubai DayTrip — fee 500 with 12 seats, the fee-times-seats arithmetic ch. 4 pinned — and a Harishchandragad Expedition — fee 450 with 10 seats plus the 2,500 expedition base. Each cost becomes a Callable of Integer, and both are submitted to the pool of 2: two workers, two tasks, genuine parallelism. The Kalsubai lambda computes 500 × 12; the Harishchandragad lambda computes 450 × 10 + 2,500; the two receipts come back in an instant, and neither desk has waited for anyone’s arithmetic but its own.',
+    text: 'The pinned walk prices the whole census. The club is costing next weekend. One job is a Kalsubai DayTrip — fee 500 with 12 seats, the fee-times-seats arithmetic ch. 4 pinned. The other is a Harishchandragad Expedition — fee 450 with 10 seats, plus the 2,500 expedition base. Each cost becomes a Callable of Integer. Both are submitted to the pool of 2: two workers, two tasks, genuine parallelism. The Kalsubai lambda computes 500 × 12. The Harishchandragad lambda computes 450 × 10 + 2,500. The two receipts come back in an instant. Neither desk has waited for anyone’s arithmetic but its own. That is the whole prize, and it is worth saying twice.',
   },
   {
     kind: 'algorithm',
@@ -202,13 +202,13 @@ export const blocks74b: Block[] = [
   },
   {
     kind: 'example',
-    title: 'Illustration 1. Route two trip-cost callables through the pool and predict the merged census',
+    title: 'Illustration 1. Send the two trip-cost callables through the pool and predict the merged census',
     steps: [
-      'Take the two pinned trips: the Kalsubai DayTrip — fee 500, 12 seats — and the Harishchandragad Expedition — fee 450, 10 seats, plus the 2,500 expedition base from ch. 4’s Trip arithmetic.',
-      'So, wrap each cost as a Callable of Integer — the Kalsubai lambda computes $500 \\times 12$, the Harishchandragad lambda computes $450 \\times 10 + 2{,}500$ — and submit both to the pool of 2: each submit hands back its Future receipt at once, before either cost exists.',
-      'Now, the two workers run the two callables in parallel: neither desk waits for the other’s arithmetic, and each receipt is honoured the moment its own answer exists — the fast cost lands first, whatever order they were submitted in.',
-      'Check the arithmetic cold: $500 \\times 12 = 6{,}000$ — the DayTrip census — and $450 \\times 10 + 2{,}500 = 7{,}000$ — the Expedition census; the merged get() fold collects the two answers and adds them.',
-      'Hence the merged census prints 13,000 — two Futures, one merge, and every number was pinned before the program ran.',
+      'Take the two pinned trips. The Kalsubai DayTrip: fee 500, 12 seats. The Harishchandragad Expedition: fee 450, 10 seats, plus the 2,500 expedition base from ch. 4’s Trip arithmetic.',
+      'So, wrap each cost as a Callable of Integer. The Kalsubai lambda computes $500 \\times 12$. The Harishchandragad lambda computes $450 \\times 10 + 2{,}500$. Submit both to the pool of 2, and each submit hands back its Future receipt at once — before either cost exists.',
+      'Now, the two workers run the two callables in parallel. Neither desk waits for the other’s arithmetic. Each receipt is honoured the moment its own answer exists, and the fast cost lands first, whatever order they were submitted in.',
+      'Check the arithmetic cold. $500 \\times 12 = 6{,}000$ — the DayTrip census. And $450 \\times 10 + 2{,}500 = 7{,}000$ — the Expedition census. The merged get() fold collects the two answers and adds them.',
+      'Hence the merged census prints 13,000. Two Futures. One merge. And every number was pinned before the program ran.',
     ],
     answer: 'The Kalsubai receipt carries 6,000, the Harishchandragad receipt carries 7,000, and the merged census is 13,000.',
   },
@@ -226,7 +226,7 @@ export const blocks74b: Block[] = [
     kind: 'formula',
     name: 'The merged census of the two-callable walk',
     latex: '500 \\times 12 + (450 \\times 10 + 2500) = 6000 + 7000 = 13000',
-    note: 'DayTrip = fee × seats; Expedition = fee × seats + the 2,500 base — the two receipts merge by plain addition, and the pool only decides WHEN each term exists, never what the terms are.',
+    note: 'DayTrip = fee × seats. Expedition = fee × seats + the 2,500 base. The two receipts merge by plain addition. The pool only decides WHEN each term exists — never what the terms are. The arithmetic stays the club’s.',
   },
   {
     kind: 'table',
@@ -244,7 +244,7 @@ export const blocks74b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'An ExecutorService has a life: it is born open, and it should die closed — never abandoned mid-season. While it is open, submit is welcome: the club submits registrations all morning, 1,000 tasks from each desk, 2,000 through the pool, and the queue simply grows behind the two workers. The close is a discipline of two calls in a fixed order. shutdown is the graceful door: after it, the pool refuses all new work — a late submission is turned away with a RejectedExecutionException — but every task already submitted, running or queued, still runs to completion. awaitTermination is the honest close: the calling thread waits out the drain, bounded by a timeout the club chooses; and isTerminated is the all-done verdict, true only when shutdown has been called and the very last task has finished. The pinned discipline is the pair in order — shutdown, then awaitTermination — the graceful refusal first, the honest wait second.',
+    text: 'An ExecutorService has a life. It is born open, and it should die closed — never abandoned mid-season. While it is open, submit is welcome. The club submits registrations all morning: 1,000 tasks from each desk, 2,000 through the pool, and the queue simply grows behind the two workers. The close is a discipline of two calls in a fixed order. **shutdown** is the graceful door. After it, the pool refuses all new work — a late submission is turned away with a RejectedExecutionException. But every task already submitted, running or queued, still runs to completion. **awaitTermination** is the honest close: the calling thread waits out the drain, bounded by a timeout the club chooses. And **isTerminated** is the all-done verdict — true only when shutdown has been called and the very last task has finished. The pinned discipline is the pair in order: shutdown, then awaitTermination. The graceful refusal first. The honest wait second.',
   },
   {
     kind: 'algorithm',
@@ -270,11 +270,11 @@ export const blocks74b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Price the drain with figure 1’s census: 2,000 tasks, 2 workers. At any instant at most two tasks run; the rest wait in the queue; and each worker finishes one task and immediately takes the next. The honesty is the ORDER: the pool drains in order of completion, not submission — a fast task submitted late can finish before a slow task submitted early, and nothing in the contract promises any arrival order at all. When the last task finishes, the pool crosses to terminated, the two workers are retired by the pool itself, and isTerminated answers true. The club never wrote join, never named a thread, never retired a worker by hand — the Executor owned the lifecycle from the first submit to the last breath.',
+    text: 'Price the drain with figure 1’s census: 2,000 tasks, 2 workers. At any instant at most two tasks run. The rest wait in the queue. Each worker finishes one task and immediately takes the next. And the honesty is the ORDER. The pool drains in order of completion, not submission. A fast task submitted late can finish before a slow task submitted early. Nothing in the contract promises any arrival order at all. When the last task finishes, the pool crosses to terminated. The two workers are retired by the pool itself. isTerminated answers true. Now notice what the club never did. It never wrote join. It never named a thread. It never retired a worker by hand. The Executor owned the lifecycle from the first submit to the last breath.',
   },
   {
     kind: 'para',
-    text: 'The executor owns the threads, but the club still owns the locks — and here is the warning that earns its own family of exam questions. Suppose desk one needs the roster and the ledger together, and takes the roster’s monitor first, then the ledger’s. Suppose desk two needs the same two and takes them the other way round: ledger first, then roster. With unlucky timing — desk one holding the roster and reaching for the ledger at the very moment desk two holds the ledger and reaches for the roster — each desk holds one lock and waits forever for the other. Neither moves, neither throws, no error is printed: the two workers simply stand still for as long as the program lives. The database world can detect a deadlocked cycle and abort one transaction to save the rest; the Java runtime does neither — no detection, no victim, no recovery — and the only rescue is to restart the program and hope the unlucky timing does not return.',
+    text: 'The executor owns the threads, but the club still owns the locks — and here is the warning that earns its own family of exam questions. Suppose desk one needs the roster and the ledger together. It takes the roster’s monitor first, then the ledger’s. Now suppose desk two needs the same two, and takes them the other way round: ledger first, then roster. Watch the unlucky timing. Desk one holds the roster and reaches for the ledger. At that very moment, desk two holds the ledger and reaches for the roster. Each desk holds one lock and waits forever for the other. Neither moves. Neither throws. No error is printed. The two workers simply stand still for as long as the program lives. This is **deadlock** — the closed circle where each holds one, each waits, and neither moves. The database world can detect a deadlocked cycle and abort one transaction to save the rest. The Java runtime does neither — no detection, no victim, no recovery. The only rescue is to restart the program and hope the unlucky timing does not return.',
   },
   {
     kind: 'algorithm',
@@ -299,11 +299,11 @@ export const blocks74b: Block[] = [
     kind: 'callout',
     tone: 'warn',
     title: 'The deadlock warning — two locks, opposite orders, neither moves',
-    text: 'If two desks can each hold a lock the other needs, they must take those locks in ONE agreed order, everywhere — all-or-nothing. It is not enough that each method looks reasonable on its own, because both orders look reasonable and only one of them is safe; the left hand must know what the right hand is doing. The cycle, once closed, is permanent: no exception, no warning, no rescue from the JVM — only a restart and a quieter hope. The rule is a census question too: whenever you see two nested synchronized blocks, ask whether any other path takes the same two monitors in the opposite order.',
+    text: 'If two desks can each hold a lock the other needs, they must take those locks in ONE agreed order, everywhere — all-or-nothing. It is not enough that each method looks reasonable on its own. Both orders look reasonable. Only one of them is safe. The left hand must know what the right hand is doing. And the cycle, once closed, is permanent: no exception, no warning, no rescue from the JVM — only a restart and a quieter hope. The rule is a census question too. Whenever you see two nested synchronized blocks, ask: does any other path take the same two monitors in the opposite order? In five-year-old words: two friends each grabbed one toy, and each wants the other’s toy too. Neither lets go. Neither asks for help — and no grown-up is coming. The fix is simple. Everyone agrees to pick up the toys in the same order, every single time. Then nobody ever waits forever.',
   },
   {
     kind: 'para',
-    text: 'Locks, then, remain the club’s sharpest tool even under the pool’s management — which is exactly why the next section reaches for doors that need no locks of ours at all. The java.util.concurrent package ships collections that arrive thread-safe by construction: striped, copied, and queueing behind the scenes, so the fee ledger, the subscriber list and the registration hand-off can all live without a single synchronized block written by the club. The concurrent census has three doors, and each one fits a club job exactly.',
+    text: 'Locks, then, remain the club’s sharpest tool even under the pool’s management. And that is exactly why the next section reaches for doors that need no locks of ours at all. The java.util.concurrent package ships collections that arrive thread-safe by construction. They are striped, copied, and queueing behind the scenes. So the fee ledger, the subscriber list and the registration hand-off can all live without a single synchronized block written by the club. The concurrent census has three doors, and each one fits a club job exactly. Ready to walk through all three?',
   },
 ]
 
@@ -470,19 +470,19 @@ export const blocks74c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The chapter’s earlier census of shared mutable state ended with three treatments: confine it to one thread, guard it with a lock, or remove it by making it immutable — and 7.3 argued hard for the third. But some state refuses to be removed. The fee ledger must accept new registrations all season; the subscriber list must admit a new member now and then; the work queue must absorb whatever the desks produce. For state like that, the library offers a fourth answer the club could not have built by hand in one lesson: collections that arrive thread-safe by construction, guarded so thoroughly that the guard never shows in the club’s code. The census has three doors, and each one fits a club job exactly.',
+    text: 'The chapter’s earlier census of shared mutable state ended with three treatments. Confine it to one thread. Guard it with a lock. Or remove it by making it immutable — and 7.3 argued hard for the third. But some state refuses to be removed. The fee ledger must accept new registrations all season. The subscriber list must admit a new member now and then. The work queue must absorb whatever the desks produce. For state like that, the library offers a fourth answer — one the club could not have built by hand in a single lesson. Collections that arrive thread-safe by construction, guarded so thoroughly that the guard never shows in the club’s code. The census has three doors, and each one fits a club job exactly. Let us meet them one at a time.',
   },
   {
     kind: 'para',
-    text: 'The first door is ConcurrentHashMap — the striped map, the fee ledger read and written by both desks. Its craft is lock striping: the map’s interior is divided into stripes, and a write locks only the stripe it touches, never the whole table — two desks writing different stripes never wait for each other, and a reader never waits at all, because get is lock-free. putIfAbsent is the door’s atomic compound: check whether the key is present and install it if not, one indivisible step — the promise a plain HashMap cannot make, even though the same two calls exist on it, because between a separate check and a separate put another desk can always act. And the map is honest about its limits: under concurrent writes, size is an estimate, not a census — the number is computed while the map is changing, and the class does not pretend otherwise.',
+    text: 'The first door is **ConcurrentHashMap** — the striped map, the fee ledger read and written by both desks. Its craft is **lock striping**. The map’s interior is divided into stripes, like lanes in a pool. A write locks only the stripe it touches, never the whole table. So two desks writing different stripes never wait for each other. And a reader never waits at all, because get is lock-free. **putIfAbsent** is the door’s atomic compound: check whether the key is present and install it if not — one indivisible step, like a single stamp of one inked stamp. That is the promise a plain HashMap cannot make, even though the same two calls exist on it. Why not? Because between a separate check and a separate put, another desk can always act. And the map is honest about its limits. Under concurrent writes, size is an estimate, not a census. The number is computed while the map is changing, and the class does not pretend otherwise.',
   },
   {
     kind: 'para',
-    text: 'The second door is CopyOnWriteArrayList — the subscriber list. The discipline is in the name: every mutation copies the underlying array, writes into the fresh copy, and swaps the reference over; a reader never locks, never blocks, and never sees a half-written list — it simply holds the snapshot that existed when it started reading. The club’s subscriber list is this door’s perfect customer: five members, read on every page the desks render, edited only when someone joins or leaves — a multitude of readers, a handful of writers. The door would be the wrong answer for a list mutated in a tight loop, because every write pays for a whole copy; the census is always about matching the door to the job.',
+    text: 'The second door is **CopyOnWriteArrayList** — the subscriber list. The discipline is in the name. Every mutation copies the underlying array, writes into the fresh copy, and swaps the reference over. It is like redrawing the sign-up sheet on a fresh page, then pinning the new page over the old one. So a reader never locks, never blocks, and never sees a half-written list. It simply holds the snapshot that existed when it started reading. The club’s subscriber list is this door’s perfect customer: five members, read on every page the desks render, edited only when someone joins or leaves. A multitude of readers. A handful of writers. The door would be the wrong answer for a list mutated in a tight loop, because every write pays for a whole copy. The census is always about matching the door to the job.',
   },
   {
     kind: 'para',
-    text: 'The third door is BlockingQueue — the registration queue. Its three verbs are a courtesy census. offer is the honest attempt: true if the item went in, false if it did not, never an exception for a full or empty queue. poll is the honest peek: the head of the queue, or nothing when the queue is empty. take is the patient door: it waits until work actually arrives. Behind it, the desks and the trip desk finally have the hand-off 7.1 lacked — a registration desk offers finished sign-ups into the queue, the trip desk takes the next one, and the queue itself is the synchronisation, with not one lock written by either side. The producers produce, the consumers consume, and the work crosses safely between them.',
+    text: 'The third door is **BlockingQueue** — the registration queue. Its three verbs are a courtesy census. **offer** is the honest attempt: true if the item went in, false if it did not — never an exception for a full or empty queue. **poll** is the honest peek: the head of the queue, or nothing when the queue is empty. **take** is the patient door: it waits until work actually arrives. Behind it, the desks and the trip desk finally have the hand-off 7.1 lacked. A registration desk offers finished sign-ups into the queue. The trip desk takes the next one. And the queue itself is the synchronisation, with not one lock written by either side. The producers produce. The consumers consume. The work crosses safely between them, desk to desk.',
   },
   {
     kind: 'figure',
@@ -526,11 +526,11 @@ export const blocks74c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Chapter 6.1 priced the fail-fast door: a plain collection’s iterator keeps a modification count, and if the collection changes under the iteration, the very next step throws ConcurrentModificationException — loudly, on purpose, because a walk over a shifting structure is a walk over a lie. The echo prices that door again on the concurrent stage. A plain HashMap iterated by one desk while the other writes throws — the fail-fast contract doing its work in the middle of registration week. The ConcurrentHashMap iterated under the same race does not throw: its iterators are weakly consistent — they may or may not reflect writes made after the walk began, but they never return the same entry twice and never throw. A quiet, approximate walk of a changing map is often the honest choice; an exception at the busiest moment of the season rarely is.',
+    text: 'Chapter 6.1 priced the fail-fast door. A plain collection’s iterator keeps a modification count. If the collection changes under the iteration, the very next step throws ConcurrentModificationException — loudly, on purpose, because a walk over a shifting structure is a walk over a lie. The echo prices that door again on the concurrent stage. A plain HashMap iterated by one desk while the other writes? It throws — the fail-fast contract doing its work in the middle of registration week. The ConcurrentHashMap iterated under the same race does not throw. Its iterators are **weakly consistent**: they may or may not reflect writes made after the walk began, but they never return the same entry twice and never throw. A quiet, approximate walk of a changing map is often the honest choice. An exception at the busiest moment of the season rarely is.',
   },
   {
     kind: 'para',
-    text: 'The legacy door deserves its name in full: Collections.synchronizedMap. It exists, it works, and for years it was the standard answer — every call wrapped in one lock, so each get and put is individually safe. But the lock is global: every reader waits for every other reader, and iteration, being a sequence of calls rather than one call, still needs the manual synchronized block on the map or the fail-fast exception returns. The concurrent classes are the modern census — striped instead of global, lock-free where they can be, honest about what they cannot promise. When an exam shows a synchronizedMap and calls its iteration safe because every call is locked, that is the tell: safe calls do not add up to a safe compound.',
+    text: 'The legacy door deserves its name in full: **Collections.synchronizedMap**. It exists. It works. For years it was the standard answer — every call wrapped in one lock, so each get and put is individually safe. But the lock is global. Every reader waits for every other reader. And iteration, being a sequence of calls rather than one call, still needs the manual synchronized block on the map, or the fail-fast exception returns. The concurrent classes are the modern census — striped instead of global, lock-free where they can be, honest about what they cannot promise. And when an exam shows a synchronizedMap and calls its iteration safe because every call is locked, that is the tell. Safe calls do not add up to a safe compound.',
   },
   {
     kind: 'table',
@@ -546,11 +546,11 @@ export const blocks74c: Block[] = [
     kind: 'example',
     title: 'Illustration 2. Choose the right concurrent collection for three club jobs',
     steps: [
-      'Take the three jobs as pinned: the fee ledger that both desks read and write all through registration week; the subscriber list of five members that every rendered page reads but only the committee edits; the registration queue through which the desks hand finished sign-ups to the trip desk.',
-      'So, price the ledger first: it is written concurrently from two desks, and a registration sometimes needs a check-and-put — the striped map is the door, with no full-table lock, lock-free get, putIfAbsent the atomic compound, and an honest size estimate.',
-      'Now, price the subscriber list: readers vastly outnumber writers — five members, edits rare — so copying the array on each mutation costs little and every reader holds a stable snapshot without ever locking: the copy-on-write list.',
-      'Check the registration queue: the desks produce work, the trip desk consumes it, and the hand-off needs a door that waits — offer the honest attempt, poll the honest peek, take the waiting consumer: the blocking queue.',
-      'Hence the census: the ledger to the striped map, the subscribers to the copy-on-write list, the hand-off to the blocking queue — three doors, three jobs, and not one synchronized block written by the club.',
+      'Take the three jobs as pinned. The fee ledger: both desks read and write it all through registration week. The subscriber list: five members that every rendered page reads but only the committee edits. The registration queue: the desks hand finished sign-ups to the trip desk through it.',
+      'So, price the ledger first. It is written concurrently from two desks, and a registration sometimes needs a check-and-put — the striped map is the door: no full-table lock, lock-free get, putIfAbsent the atomic compound, and an honest size estimate.',
+      'Now, price the subscriber list. Readers vastly outnumber writers — five members, edits rare. Copying the array on each mutation costs little, and every reader holds a stable snapshot without ever locking: the copy-on-write list.',
+      'Check the registration queue. The desks produce work, the trip desk consumes it, and the hand-off needs a door that waits — offer the honest attempt, poll the honest peek, take the waiting consumer: the blocking queue.',
+      'Hence the census: the ledger to the striped map, the subscribers to the copy-on-write list, the hand-off to the blocking queue. Three doors, three jobs — and not one synchronized block written by the club.',
     ],
     answer: 'The ledger goes to ConcurrentHashMap, the subscriber list to CopyOnWriteArrayList, and the work hand-off to BlockingQueue.',
   },
@@ -560,7 +560,7 @@ export const blocks74c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The Future census has one honest limitation: get blocks. The calling thread spends its wait doing nothing, and if the answer feeds a second computation and that feeds a third, the receipts pile up into a ladder of blocking waits. The modern doorstep is CompletableFuture — the compositional future. It implements Future, so get still exists, but it adds the pipeline doors: thenApply is the map — hand it a function and it returns a new future holding that function’s answer, computed when the first answer exists; thenCombine is the merge — hand it a second future and a combining function, and it returns a future holding both answers joined. The shape is 6.2’s stream pipeline reborn on the asynchronous stage — source, stage, stage, terminal — described once, run when the answers exist, with no thread blocking anywhere in the describing code.',
+    text: 'The Future census has one honest limitation: get blocks. The calling thread spends its wait doing nothing. And if the answer feeds a second computation, and that feeds a third, the receipts pile up into a ladder of blocking waits. The modern doorstep is **CompletableFuture** — the compositional future. It implements Future, so get still exists. But it adds the pipeline doors. **thenApply** is the map: hand it a function, and it returns a new future holding that function’s answer, computed when the first answer exists. **thenCombine** is the merge: hand it a second future and a combining function, and it returns a future holding both answers joined. The shape is 6.2’s stream pipeline reborn on the asynchronous stage — source, stage, stage, terminal. You describe the pipeline once. It runs when the answers exist. No thread blocks anywhere in the describing code.',
   },
   {
     kind: 'algorithm',
@@ -578,24 +578,24 @@ export const blocks74c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The second doorstep is the platform’s own direction: the virtual threads, Java 21’s Thread.ofVirtual. A virtual thread is a thread the JVM manages itself instead of asking the operating system — light enough that a program can hold millions of them, each waiting patiently on its own answer. The LTS honesty cuts both ways: virtual threads arrived in Java 21, the long-term-support line, and they change the economics of thread-per-task without changing one syllable of this chapter’s discipline — a virtual thread that shares mutable state still races, still needs the happens-before contract, still wants the immutable answer first. The pool remains the honest default for the club’s bounded work; the doorstep is named because the platform is walking toward it, and an engineer who meets it in a later season should recognise where it came from.',
+    text: 'The second doorstep is the platform’s own direction: the virtual threads, Java 21’s Thread.ofVirtual. A **virtual thread** is a thread the JVM manages itself, instead of asking the operating system. It is light enough that a program can hold millions of them, each waiting patiently on its own answer. The LTS honesty cuts both ways. Virtual threads arrived in Java 21, the long-term-support line. They change the economics of thread-per-task without changing one syllable of this chapter’s discipline. A virtual thread that shares mutable state still races. It still needs the happens-before contract. It still wants the immutable answer first. The pool remains the honest default for the club’s bounded work. The doorstep is named because the platform is walking toward it — and an engineer who meets it in a later season should recognise where it came from.',
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The OCP lens — the standing exams of this lesson',
-    text: 'Three recognition families recur from this lesson. The executor lifecycle — what shutdown refuses, what awaitTermination waits for, what isTerminated answers. The putIfAbsent recognition — the atomic compound against the two-step race, with the size-is-an-estimate honesty beside it. The lock-ordering question — spotting the two paths that take the same locks in opposite orders. Add the Future census — what submit returns and when get returns — and the fail-fast echo — which map throws under concurrent iteration and which never does. These are drills, not trivia: each one is a production bug wearing an exam mask.',
+    text: 'Three recognition families recur from this lesson. The executor lifecycle — what shutdown refuses, what awaitTermination waits for, what isTerminated answers. The putIfAbsent recognition — the atomic compound against the two-step race, with the size-is-an-estimate honesty beside it. The lock-ordering question — spotting the two paths that take the same locks in opposite orders. Add the Future census — what submit returns and when get returns — and the fail-fast echo: which map throws under concurrent iteration and which never does. These are drills, not trivia. Each one is a production bug wearing an exam mask. In five-year-old words: the exam asks three little questions. How does the pool close its shop? Which map keeps its promises under a race? And which two friends must always pick up their toys in the same order?',
   },
   {
     kind: 'para',
-    text: 'That closes the chapter’s arc. The broken counter taught atomicity; the memory model taught visibility; the immutable answer taught the design escape; and the executor craft taught the club to run its work through a pool it never has to manage, behind collections that guard themselves. Chapter 8 — The Effective Craft — cashes all of it: the creation idioms that produce immutable carriers safely, the equals and hashCode discipline deepened, the immutability playbook of 7.3 turned into a daily habit, and a final census of the pitfalls that collect careless programs. The two desks close for the season; the craft opens.',
+    text: 'That closes the chapter’s arc. The broken counter taught atomicity. The memory model taught visibility. The immutable answer taught the design escape. And the executor craft taught the club to run its work through a pool it never has to manage, behind collections that guard themselves. Chapter 8 — The Effective Craft — cashes all of it: the creation idioms that produce immutable carriers safely, the equals and hashCode discipline deepened, the immutability playbook of 7.3 turned into a daily habit, and a final census of the pitfalls that collect careless programs. The two desks close for the season. The craft opens. Take a breath — you have earned it.',
   },
   {
     kind: 'quiz',
     title: 'Check yourself',
     items: [
       {
-        q: 'The club builds its pool with newFixedThreadPool(2) and submits a Callable that computes a trip cost. What does the call to submit hand back, and when?',
+        q: 'The club builds its pool with newFixedThreadPool(2), then submits a Callable that computes a trip cost. What does the call to submit hand back — and when does it come?',
         options: [
           'The computed cost itself — submit runs the Callable on the calling desk and returns its value synchronously',
           'Nothing at all — submit is a void door; the pool logs the result internally for later',
@@ -605,10 +605,10 @@ export const blocks74c: Block[] = [
         ],
         answer: 3,
         explain:
-          'The Future census is pinned: submit returns at once, before the work has run, and what it returns is the Future — the receipt for an answer that does not exist yet, collected later through get(). Option 0 describes the synchronous world — if submit ran the work on the calling desk there would be no concurrency to buy, and the whole point of the receipt is that the desk does not wait. Option 1 confuses submit with execute, the plain fire-and-forget door that returns void. Option 2 is the pre-executor world: the pool owns its threads, and the club never receives one to join. Option 4 names the wrong container — the Optional of 6.3 is the absence box, while the Future is the in-flight receipt, two contracts for two different problems.',
+          'The Future census is pinned: submit returns at once, before the work has run. What it returns is the Future — the receipt for an answer that does not exist yet, collected later through get(). Option 0 describes the synchronous world. If submit ran the work on the calling desk, there would be no concurrency to buy, and the whole point of the receipt is that the desk does not wait. Option 1 confuses submit with execute — the plain fire-and-forget door that returns void. Option 2 is the pre-executor world: the pool owns its threads, and the club never receives one to join. Option 4 names the wrong container. The Optional of 6.3 is the absence box; the Future is the in-flight receipt. Two contracts, two different problems.',
       },
       {
-        q: 'The two desks have submitted their 2,000 tasks and the committee calls shutdown() on the pool. What is the pinned effect?',
+        q: 'The two desks have submitted their 2,000 tasks. Now the committee calls shutdown() on the pool. What is the pinned effect?',
         options: [
           'New submissions are refused, but every already-submitted task — running or queued — still runs to completion',
           'Every queued task is cancelled at once and the running tasks are interrupted mid-flight',
@@ -618,10 +618,10 @@ export const blocks74c: Block[] = [
         ],
         answer: 0,
         explain:
-          'The lifecycle census is pinned: shutdown is the graceful door — it refuses all new work, turning a late submit away with a RejectedExecutionException, while every submitted task, running or queued, completes. Option 1 describes shutdownNow, the abrupt door that cancels the un-started — a different tool for a different day. Option 2 understates the state change: after shutdown the pool is closing, and the refusal at the door is real, not a recorded preference. Option 3 swaps the two calls — shutdown returns immediately, and the waiting is exactly what awaitTermination exists to do, which is why the pinned discipline is the pair in order. Option 4 invents a rule with the order backwards; the pinned order is shutdown first, then awaitTermination.',
+          'The lifecycle census is pinned. shutdown is the graceful door: it refuses all new work, turning a late submit away with a RejectedExecutionException, while every submitted task, running or queued, completes. Option 1 describes shutdownNow — the abrupt door that cancels the un-started, a different tool for a different day. Option 2 understates the state change. After shutdown the pool is closing, and the refusal at the door is real, not a recorded preference. Option 3 swaps the two calls. shutdown returns immediately, and the waiting is exactly what awaitTermination exists to do — which is why the pinned discipline is the pair in order. Option 4 invents a rule with the order backwards. The pinned order is shutdown first, then awaitTermination.',
       },
       {
-        q: 'Two desks race to register the same trail fee. On a plain HashMap each runs containsKey, then put. What does putIfAbsent on a ConcurrentHashMap promise that the two-step door cannot?',
+        q: 'Two desks race to register the same trail fee. On a plain HashMap, each desk runs containsKey, then put. What does putIfAbsent on a ConcurrentHashMap promise that the two-step door cannot?',
         options: [
           'It locks the entire map for the whole call, so no other desk can even read while it runs',
           'The check-and-put happens as ONE atomic compound — if the key is absent it is installed exactly once, the promise the two-step door cannot make',
@@ -631,10 +631,10 @@ export const blocks74c: Block[] = [
         ],
         answer: 1,
         explain:
-          'The putIfAbsent census is pinned: the compound is one indivisible step — check whether the key is present and install it if not — so exactly one claim lands, while the same two calls made separately leave a window between the check and the put in which another desk can act. Option 0 is the opposite of the striped design: the whole point is that there is no full-table lock, and get is lock-free. Option 2 invents a copy-and-retry protocol that exists nowhere in the door. Option 3 contradicts the honesty pin — size is an ESTIMATE under concurrency, not an exact census. Option 4 prices the wrong map: the concurrent map never throws the fail-fast exception, because its iteration is weakly consistent.',
+          'The putIfAbsent census is pinned. The compound is one indivisible step — check whether the key is present and install it if not — so exactly one claim lands. The same two calls made separately leave a window between the check and the put, and in that window another desk can act. Option 0 is the opposite of the striped design: the whole point is that there is no full-table lock, and get is lock-free. Option 2 invents a copy-and-retry protocol that exists nowhere in the door. Option 3 contradicts the honesty pin — size is an ESTIMATE under concurrency, not an exact census. Option 4 prices the wrong map. The concurrent map never throws the fail-fast exception, because its iteration is weakly consistent.',
       },
       {
-        q: 'Desk one takes the roster lock and then the ledger lock; desk two takes the ledger lock and then the roster lock. With unlucky timing, what happens — and what is the fix?',
+        q: 'Desk one takes the roster lock, then the ledger lock. Desk two takes the ledger lock, then the roster lock. With unlucky timing, what happens — and what is the fix?',
         options: [
           'Nothing bad — mutual exclusion keeps the two desks politely serialised, so one waits its turn and both finish',
           'Each desk holds one lock and waits forever for the other — the deadlock; the fix is the all-or-nothing rule: every desk takes the two locks in one agreed order',
@@ -644,10 +644,10 @@ export const blocks74c: Block[] = [
         ],
         answer: 1,
         explain:
-          'The deadlock warning is pinned: with the two opposite orders and unlucky timing, each desk holds one monitor and blocks forever waiting for the other — neither moves, neither throws — and the fix is one fixed lock order, taken by every desk without exception. Option 0 mistakes the mechanism for the cure: mutual exclusion is exactly what lets each desk KEEP its lock while it waits, which is how the cycle closes. Option 2 credits the JVM with a rescue it does not perform — no detection, no victim, no recovery, only a restart. Option 3 invents an exception; the deadlock is silent, which is precisely what makes it dangerous. Option 4 miscounts: two threads and two locks are all a cycle needs, and the pool size has nothing to do with the monitors.',
+          'The deadlock warning is pinned. With the two opposite orders and unlucky timing, each desk holds one monitor and blocks forever waiting for the other. Neither moves. Neither throws. And the fix is one fixed lock order, taken by every desk without exception. Option 0 mistakes the mechanism for the cure: mutual exclusion is exactly what lets each desk KEEP its lock while it waits, which is how the cycle closes. Option 2 credits the JVM with a rescue it does not perform — no detection, no victim, no recovery, only a restart. Option 3 invents an exception. The deadlock is silent, and that silence is precisely what makes it dangerous. Option 4 miscounts. Two threads and two locks are all a cycle needs, and the pool size has nothing to do with the monitors.',
       },
       {
-        q: 'The pool of 2 computes the two pinned costs in parallel: the Kalsubai DayTrip — fee 500, 12 seats — and the Harishchandragad Expedition — fee 450, 10 seats, plus the 2,500 expedition base. What merged census do the two receipts carry to the fold?',
+        q: 'The pool of 2 computes the two pinned costs in parallel. The Kalsubai DayTrip: fee 500, 12 seats. The Harishchandragad Expedition: fee 450, 10 seats, plus the 2,500 expedition base. What merged census do the two receipts carry to the fold?',
         options: [
           '10,500 — the DayTrip arithmetic applied to both: 500 × 12 and 450 × 10, the base forgotten',
           '12,900 — the seats swapped between the trails: 500 × 10 and 450 × 12, plus the base',
@@ -657,7 +657,7 @@ export const blocks74c: Block[] = [
         ],
         answer: 4,
         explain:
-          'The two-callable walk is pinned: the DayTrip is fee times seats, 500 × 12 = 6,000; the Expedition is fee times seats plus the base, 450 × 10 + 2,500 = 7,000; and the merged census is 6,000 + 7,000 = 13,000. Option 0 forgets the 2,500 base — 6,000 + 4,500 = 10,500, the DayTrip arithmetic forced onto an Expedition. Option 1 swaps the seats, 5,000 + 5,400 + 2,500 = 12,900 — plausible arithmetic over the wrong inputs. Option 2 double-charges the base, 8,500 + 7,000 = 15,500 — the Expedition surcharge paid twice. Option 3 substitutes Rajgad’s pinned fee 400 for Harishchandragad’s 450, landing 6,000 + 4,000 = 10,000 — the right shape over the wrong trail.',
+          'The two-callable walk is pinned. The DayTrip is fee times seats: 500 × 12 = 6,000. The Expedition is fee times seats plus the base: 450 × 10 + 2,500 = 7,000. And the merged census is 6,000 + 7,000 = 13,000. Option 0 forgets the 2,500 base — 6,000 + 4,500 = 10,500, the DayTrip arithmetic forced onto an Expedition. Option 1 swaps the seats: 5,000 + 5,400 + 2,500 = 12,900 — plausible arithmetic over the wrong inputs. Option 2 double-charges the base: 8,500 + 7,000 = 15,500 — the Expedition surcharge paid twice. Option 3 substitutes Rajgad’s pinned fee 400 for Harishchandragad’s 450, landing 6,000 + 4,000 = 10,000 — the right shape over the wrong trail.',
       },
     ],
   },
@@ -669,25 +669,25 @@ export const blocks74c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'Route the pinned two-callable walk through the pool of 2 and predict every number the program prints: what each receipt carries, and the merged census.',
+            q: 'Route the pinned two-callable walk through the pool of 2. Predict every number the program prints: what each receipt carries, and the merged census.',
             solution: [
-              'Take the two pinned trips: the Kalsubai DayTrip — fee 500, 12 seats, the fee-times-seats arithmetic — and the Harishchandragad Expedition — fee 450, 10 seats, plus the 2,500 expedition base from ch. 4.',
-              'So, wrap each cost as a Callable of Integer and submit both to the pool built with newFixedThreadPool(2): two workers, two tasks, and each submit hands back its Future receipt at once, before either cost exists.',
-              'Now, the workers compute in parallel: the Kalsubai call runs 500 × 12 and the Harishchandragad call runs 450 × 10 + 2,500 — neither desk waits for the other’s arithmetic, and each receipt is honoured the moment its own answer exists.',
-              'Check the arithmetic cold: 500 × 12 is 6,000, and 450 × 10 + 2,500 is 4,500 + 2,500 = 7,000 — the DayTrip and Expedition censuses exactly as ch. 4 pinned them.',
-              'Hence the merged fold: get() on the first receipt hands back 6,000, get() on the second hands back 7,000, and the printed merged census is 6,000 + 7,000 = 13,000.',
+              'Take the two pinned trips. The Kalsubai DayTrip: fee 500, 12 seats — the fee-times-seats arithmetic. The Harishchandragad Expedition: fee 450, 10 seats, plus the 2,500 expedition base from ch. 4.',
+              'So, wrap each cost as a Callable of Integer and submit both to the pool built with newFixedThreadPool(2). Two workers, two tasks. Each submit hands back its Future receipt at once, before either cost exists.',
+              'Now, the workers compute in parallel. The Kalsubai call runs 500 × 12. The Harishchandragad call runs 450 × 10 + 2,500. Neither desk waits for the other’s arithmetic, and each receipt is honoured the moment its own answer exists.',
+              'Check the arithmetic cold. 500 × 12 is 6,000. And 450 × 10 + 2,500 is 4,500 + 2,500 = 7,000 — the DayTrip and Expedition censuses exactly as ch. 4 pinned them.',
+              'Hence the merged fold. get() on the first receipt hands back 6,000. get() on the second hands back 7,000. And the printed merged census is 6,000 + 7,000 = 13,000.',
             ],
             answer:
               'The Kalsubai receipt carries 6,000, the Harishchandragad receipt carries 7,000, and the merged census prints 13,000.',
           },
           {
-            q: 'The 2,000-task drain: each of the two desks submits 1,000 tasks to the open pool of 2, then the committee calls shutdown — and one late task arrives after the close. Predict what the workers do, what happens to the late task, and the order the finishes arrive in.',
+            q: 'The 2,000-task drain. Each of the two desks submits 1,000 tasks to the open pool of 2. Then the committee calls shutdown — and one late task arrives after the close. Predict what the workers do, what happens to the late task, and the order the finishes arrive in.',
             solution: [
               'Take the census: 1,000 tasks from each desk, 2,000 tasks total, and a pool built with newFixedThreadPool(2) — two workers and one submission queue.',
-              'So, at any instant at most two tasks run; the other 1,998 wait in the queue, and each worker takes the next task the moment it finishes one — the pool owns the pacing, and the desks do not steer it.',
-              'Now, shutdown closes the door: every one of the 2,000 already-submitted tasks still runs to completion — the graceful close — but the late arrival is refused at the door with a RejectedExecutionException, because shutdown accepts no new work.',
-              'Check the order: the pool drains in order of completion, not submission — a fast task submitted late finishes before a slow task submitted early, and no arrival order is promised at all.',
-              'Hence the close itself: awaitTermination waits out the drain, isTerminated turns true only when the last of the 2,000 has finished, and the pool retires its own two workers — the Executor owned the lifecycle throughout.',
+              'So, at any instant at most two tasks run. The other 1,998 wait in the queue. Each worker takes the next task the moment it finishes one. The pool owns the pacing, and the desks do not steer it.',
+              'Now, shutdown closes the door. Every one of the 2,000 already-submitted tasks still runs to completion — the graceful close. But the late arrival is refused at the door with a RejectedExecutionException, because shutdown accepts no new work.',
+              'Check the order. The pool drains in order of completion, not submission. A fast task submitted late finishes before a slow task submitted early, and no arrival order is promised at all.',
+              'Hence the close itself. awaitTermination waits out the drain. isTerminated turns true only when the last of the 2,000 has finished. And the pool retires its own two workers — the Executor owned the lifecycle throughout.',
             ],
             answer:
               'At most 2 run at a time; all 2,000 submitted tasks complete; the late task is rejected; the finishes arrive in completion order, never submission order.',
@@ -698,13 +698,13 @@ export const blocks74c: Block[] = [
         level: 'L2',
         questions: [
           {
-            q: 'The trip-lead claim: two desks race to claim the weekend’s Kalsubai lead slot. Desk one runs the two-step door on a plain HashMap — containsKey, then put; desk two runs the very same two steps a moment later. Walk the unlucky interleaving, then walk the same race through putIfAbsent on the concurrent ledger, and name the promise only the second door can make.',
+            q: 'The trip-lead claim. Two desks race to claim the weekend’s Kalsubai lead slot. Desk one runs the two-step door on a plain HashMap — containsKey, then put. Desk two runs the very same two steps a moment later. Walk the unlucky interleaving. Then walk the same race through putIfAbsent on the concurrent ledger, and name the promise only the second door can make.',
             solution: [
-              'Take the race: both desks aim at the same key — the Kalsubai lead slot — and the plain HashMap door is two steps: check whether the key is absent, then put.',
-              'So, the unlucky interleaving: desk one checks and sees absent; before it puts, desk two checks and also sees absent; now both desks put — desk one’s claim lands, then desk two’s put silently overwrites it, and the first claim is lost with no exception and no warning.',
-              'Now, the atomic compound: putIfAbsent on the ConcurrentHashMap checks and installs in ONE indivisible step — desk one’s call finds the key absent and installs its claim; desk two’s call, whenever it runs, finds the key present and leaves it untouched.',
-              'Check the extra honesty: putIfAbsent hands back the value already present when the key exists — the losing desk reads the winner’s name instead of overwriting it, so the race resolves to exactly one claim.',
-              'Hence the promise: the check-and-put compound is atomic — the guarantee a plain HashMap cannot make even though it offers both calls — and no lock of the club’s own appears anywhere in the winning code.',
+              'Take the race. Both desks aim at the same key — the Kalsubai lead slot. And the plain HashMap door is two steps: check whether the key is absent, then put.',
+              'So, the unlucky interleaving. Desk one checks and sees absent. Before it puts, desk two checks and also sees absent. Now both desks put. Desk one’s claim lands. Then desk two’s put silently overwrites it, and the first claim is lost — no exception, no warning.',
+              'Now, the atomic compound. putIfAbsent on the ConcurrentHashMap checks and installs in ONE indivisible step. Desk one’s call finds the key absent and installs its claim. Desk two’s call, whenever it runs, finds the key present and leaves it untouched.',
+              'Check the extra honesty. putIfAbsent hands back the value already present when the key exists. The losing desk reads the winner’s name instead of overwriting it, so the race resolves to exactly one claim.',
+              'Hence the promise. The check-and-put compound is atomic — the guarantee a plain HashMap cannot make even though it offers both calls. And no lock of the club’s own appears anywhere in the winning code.',
             ],
             answer:
               'The plain HashMap loses the first claim to a silent overwrite; putIfAbsent installs exactly one claim and tells the loser — the atomic compound is the promise.',
@@ -717,13 +717,13 @@ export const blocks74c: Block[] = [
             ],
           },
           {
-            q: 'The deadlock walk: the roster lock and the ledger lock. Desk one takes the roster first and then the ledger; desk two takes the ledger first and then the roster. Name the unlucky timing, what each desk holds and waits for, why the JVM never rescues the pair, and the all-or-nothing fix.',
+            q: 'The deadlock walk: the roster lock and the ledger lock. Desk one takes the roster first, then the ledger. Desk two takes the ledger first, then the roster. Name the unlucky timing, what each desk holds and waits for, why the JVM never rescues the pair, and the all-or-nothing fix.',
             solution: [
-              'Take the two locks as pinned: the roster’s monitor and the ledger’s monitor, both needed by both desks for the season’s reconciliation.',
-              'So, the unlucky timing: desk one acquires the roster lock and, in the same breath, desk two acquires the ledger lock; now desk one reaches for the ledger — held by desk two — and blocks, while desk two reaches for the roster — held by desk one — and blocks too.',
-              'Now, the verdict: each desk holds one lock and waits forever for the other; neither moves, neither throws, no error is printed — the cycle is closed and both workers stand still for as long as the program lives.',
-              'Check the platform’s honesty: the JVM does not detect the cycle and does not pick a victim — unlike a database server, which aborts one deadlocked transaction — so the only rescue is to restart the program.',
-              'Hence the fix, all-or-nothing: every desk that needs both locks takes them in ONE agreed order — roster first, ledger second, everywhere in the program — and the cycle can never close.',
+              'Take the two locks as pinned: the roster’s monitor and the ledger’s monitor. Both are needed by both desks for the season’s reconciliation.',
+              'So, the unlucky timing. Desk one acquires the roster lock. In the same breath, desk two acquires the ledger lock. Now desk one reaches for the ledger — held by desk two — and blocks. And desk two reaches for the roster — held by desk one — and blocks too.',
+              'Now, the verdict. Each desk holds one lock and waits forever for the other. Neither moves. Neither throws. No error is printed. The cycle is closed, and both workers stand still for as long as the program lives.',
+              'Check the platform’s honesty. The JVM does not detect the cycle and does not pick a victim — unlike a database server, which aborts one deadlocked transaction. So the only rescue is to restart the program.',
+              'Hence the fix, all-or-nothing. Every desk that needs both locks takes them in ONE agreed order — roster first, ledger second, everywhere in the program. Then the cycle can never close.',
             ],
             answer:
               'Each desk holds one lock and waits forever for the other, silently; the JVM neither detects nor rescues; the fix is one fixed global lock order, taken by every desk without exception.',
@@ -741,25 +741,25 @@ export const blocks74c: Block[] = [
         level: 'L3',
         questions: [
           {
-            q: 'The fail-fast echo: one desk iterates the trail-fee map — Kalsubai 500, Harishchandragad 450, Rajgad 400 — while the other desk writes a new fee into it. Predict the plain HashMap’s behaviour, the ConcurrentHashMap’s behaviour, and what Collections.synchronizedMap would still demand of the iterating desk.',
+            q: 'The fail-fast echo. One desk iterates the trail-fee map — Kalsubai 500, Harishchandragad 450, Rajgad 400 — while the other desk writes a new fee into it. Predict the plain HashMap’s behaviour, the ConcurrentHashMap’s behaviour, and what Collections.synchronizedMap would still demand of the iterating desk.',
             solution: [
-              'Take the map as pinned: three trails and their fees — Kalsubai 500, Harishchandragad 450, Rajgad 400 — being walked by one desk’s iterator while the other desk adds a fourth entry.',
-              'So, the plain HashMap: the iterator is fail-fast by 6.1’s contract — the structural write bumps the modification count, and the iterator’s very next step throws ConcurrentModificationException, loudly, mid-walk.',
-              'Now, the ConcurrentHashMap under the same race: no throw — its iterators are weakly consistent, so the walk may or may not see the new entry, but it never returns an entry twice and never raises the fail-fast exception.',
-              'Check the legacy door: Collections.synchronizedMap locks every individual call, so each get and put is safe alone — but iteration is a compound, so the iterating desk must still wrap the whole loop in a synchronized block on the map, or the fail-fast exception returns.',
-              'Hence the census: throw on the plain map, quiet consistency on the striped map, and a manual synchronized block on the legacy wrapper — the concurrent classes are the modern answer, priced by exactly this race.',
+              'Take the map as pinned: three trails and their fees — Kalsubai 500, Harishchandragad 450, Rajgad 400. One desk’s iterator is walking it while the other desk adds a fourth entry.',
+              'So, the plain HashMap. The iterator is fail-fast by 6.1’s contract. The structural write bumps the modification count, and the iterator’s very next step throws ConcurrentModificationException — loudly, mid-walk.',
+              'Now, the ConcurrentHashMap under the same race: no throw. Its iterators are weakly consistent, so the walk may or may not see the new entry. But it never returns an entry twice, and never raises the fail-fast exception.',
+              'Check the legacy door. Collections.synchronizedMap locks every individual call, so each get and put is safe alone. But iteration is a compound, so the iterating desk must still wrap the whole loop in a synchronized block on the map, or the fail-fast exception returns.',
+              'Hence the census: throw on the plain map, quiet consistency on the striped map, and a manual synchronized block on the legacy wrapper. The concurrent classes are the modern answer, priced by exactly this race.',
             ],
             answer:
               'The plain HashMap throws ConcurrentModificationException; the ConcurrentHashMap iterates weakly consistently without throwing; the synchronized wrapper still needs the manual synchronized block around the iteration.',
           },
           {
-            q: 'The compositional doorstep: route the same two pinned costs through CompletableFuture — the day trip started with supplyAsync, the expedition started with supplyAsync and then mapped with thenApply to add the 2,500 base, and the two futures merged with thenCombine. Predict the merged census, and name the stream-pipeline stages the two composition doors echo.',
+            q: 'The compositional doorstep. Route the same two pinned costs through CompletableFuture: the day trip started with supplyAsync; the expedition started with supplyAsync and then mapped with thenApply to add the 2,500 base; the two futures merged with thenCombine. Predict the merged census, and name the stream-pipeline stages the two composition doors echo.',
             solution: [
-              'Take the two costs as pinned: the Kalsubai DayTrip 500 × 12 and the Harishchandragad Expedition 450 × 10 plus the 2,500 base — the same two callables the pool walked earlier in the lesson.',
-              'So, supplyAsync starts each computation on the pool and hands back a CompletableFuture at once: the day-trip future will hold 500 × 12, and the expedition future starts as 450 × 10 — neither thread blocks, and neither value exists yet.',
-              'Now, thenApply is the map door: it returns a new future holding the function of the first — here, the function that adds the 2,500 base — so the mapped future will hold 4,500 + 2,500 = 7,000, arranged without any thread waiting.',
-              'Check thenCombine, the merge door: given both futures and a summing function, it returns a future holding 6,000 + 7,000 — the compositional census, collected once at the end.',
-              'Hence the echo: thenApply maps like the stream pipeline’s map stage and thenCombine folds two answers like a terminal merge — 6.2’s source-stage-stage-terminal shape reborn on the asynchronous stage, with the merged census printing 13,000.',
+              'Take the two costs as pinned: the Kalsubai DayTrip 500 × 12, and the Harishchandragad Expedition 450 × 10 plus the 2,500 base — the same two callables the pool walked earlier in the lesson.',
+              'So, supplyAsync starts each computation on the pool and hands back a CompletableFuture at once. The day-trip future will hold 500 × 12. The expedition future starts as 450 × 10. Neither thread blocks. Neither value exists yet.',
+              'Now, thenApply is the map door. It returns a new future holding the function of the first — here, the function that adds the 2,500 base. So the mapped future will hold 4,500 + 2,500 = 7,000, arranged without any thread waiting.',
+              'Check thenCombine, the merge door. Given both futures and a summing function, it returns a future holding 6,000 + 7,000 — the compositional census, collected once at the end.',
+              'Hence the echo. thenApply maps like the stream pipeline’s map stage, and thenCombine folds two answers like a terminal merge — 6.2’s source-stage-stage-terminal shape reborn on the asynchronous stage, with the merged census printing 13,000.',
             ],
             answer:
               'The merged census is 13,000 — thenApply echoes the pipeline’s map stage, thenCombine the terminal merge.',
@@ -878,11 +878,11 @@ export const lesson74: Lesson = {
     'the modern doorsteps: CompletableFuture (thenApply the map, thenCombine the merge — the 6.2 pipeline echo); the virtual threads named (Java 21: Thread.ofVirtual — the platform’s direction, the LTS honesty); the fail-fast echo: 6.1’s ConcurrentModificationException priced again — the plain HashMap iterated while written throws, the ConcurrentHashMap iterates WITHOUT throwing (weakly consistent); Collections.synchronizedMap the legacy door',
   ],
   objectives: [
-    'route two trip-cost callables through the pool and predict the merged census 13,000',
-    'recite the lifecycle discipline and close a pool honestly',
-    'spot the deadlock diamond in opposite lock orders and name the fix (the agreed order)',
-    'choose the right concurrent collection for a given club job and justify it',
-    'state the fail-fast echo and the weakly consistent verdict',
+    'route two trip-cost callables through the pool of 2 and predict the merged census 13,000',
+    'recite the lifecycle discipline — the graceful refusal, then the honest wait — and close a pool honestly',
+    'spot the deadlock diamond in opposite lock orders and name the fix (the one agreed order every desk takes)',
+    'choose the right concurrent collection for a given club job — ledger, subscribers, queue — and justify it',
+    'state the fail-fast echo and the weakly consistent verdict, map by map',
   ],
   prerequisites: [
     'jav-atomicity-visibility',
