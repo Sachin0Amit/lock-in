@@ -1,0 +1,88 @@
+lesson_5.2
+{
+ "number": "5.2",
+ "title": "The Resource-Allocation Graph",
+ "id": "os-the-resource-allocation-graph",
+ "prereq": [
+  "os-the-four-conditions-derived",
+  "os-classic-problems-solved"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch8",
+  "cs-os-hlw3e-ch1-5-6"
+ ],
+ "concepts": [
+  "the RAG grammar: circles for processes, rectangles with instance dots for resources, request and assignment edges",
+  "the single-instance law: a cycle in the RAG is deadlock",
+  "the multiple-instance honesty: a cycle is necessary but not sufficient",
+  "the wait-for projection: delete the resource nodes, keep process-to-process edges",
+  "the depth-first cycle walk: mark, recurse, unmark",
+  "the verdict table: on a cycle dead, off a cycle at worst starving"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>para>para>callout>heading>para>para>para>para>para>terms>figure>example>table>heading>para>para>callout>derivation>para>para>example>para>para>figure>callout>callout>table>formula>para>heading>para>para>figure>para>equation>callout>terms>para>list>heading>para>para>algorithm>para>example>table>callout>callout>para>para>heading>para>para>para>para>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 29,
+  "callout": 8,
+  "terms": 2,
+  "figure": 3,
+  "example": 3,
+  "table": 3,
+  "derivation": 1,
+  "formula": 1,
+  "equation": 1,
+  "list": 1,
+  "algorithm": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "131d543e86abd6d7",
+  "00be0c604405010a",
+  "4a93ca4b4547d217"
+ ],
+ "quizKeys": [
+  4,
+  0,
+  3,
+  2,
+  1
+ ],
+ "exerciseAnswers": [
+  "Circles P1, P2; rectangles R1, R2 with one dot each; assignments R1 \u2192 P1 and R2 \u2192 P2; requests P1 \u2192 R2 and P2 \u2192 R1 \u2014 a closed ring.",
+  "P4 is isolated in the wait-for graph \u2014 outside the ring P1 \u2192 P2 \u2192 P3 \u2192 P1, never deadlocked, at most merely hungry.",
+  "Deadlocked set {P1, P2}; P3 survives \u2014 its request is satisfied by the free instance of R3.",
+  "Wait-for graph: P1 \u2192 P2 \u2192 P1 \u2014 a two-cycle; verdict: deadlock.",
+  "Cycle P1 \u2192 P2 \u2192 P3 \u2192 P1; deadlocked set {P1, P2, P3}; P4 hungry \u2014 outside every cycle.",
+  "The graph cannot know whether a holder can release; with multiple instances the cycle is necessary but not sufficient \u2014 the arithmetic decides."
+ ],
+ "termNames": [
+  "resource-allocation graph",
+  "process node",
+  "resource node",
+  "instance dot",
+  "request edge",
+  "assignment edge",
+  "wait-for graph",
+  "projection",
+  "cycle",
+  "current path",
+  "finished node"
+ ],
+ "tableShapes": [
+  [
+   4,
+   4
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   4,
+   7
+  ]
+ ],
+ "words": 8185
+}

@@ -1,0 +1,91 @@
+lesson_5.1
+{
+ "number": "5.1",
+ "title": "The Four Conditions, Derived",
+ "id": "os-the-four-conditions-derived",
+ "prereq": [
+  "os-classic-problems-solved",
+  "os-semaphores-locks-traced",
+  "os-the-race-problem-computed"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch8",
+  "cs-os-hlw3e-ch1-5-6"
+ ],
+ "concepts": [
+  "the system model: request, use, release; sharable vs dedicated, preemptible vs not",
+  "the deadlock witness: P1 holds R1 and waits for R2, P2 holds R2 and waits for R1",
+  "the four conditions: mutual exclusion, hold and wait, no preemption, circular wait",
+  "the counterfactual escapes: share it, ask atomically, preempt it, order the total",
+  "the necessity logic: all four necessary, break any one and the deadlock cannot form",
+  "the starvation distinction: indefinite waiting without a cycle against the frozen set"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>list>heading>para>para>list>para>para>table>callout>terms>callout>heading>para>figure>example>para>para>algorithm>para>callout>para>heading>para>figure>para>para>para>para>para>para>para>para>derivation>example>callout>equation>para>callout>terms>para>heading>para>para>table>example>terms>para>heading>para>para>callout>formula>para>quiz>exercises",
+ "blockCounts": {
+  "para": 28,
+  "list": 2,
+  "heading": 5,
+  "table": 2,
+  "callout": 6,
+  "terms": 3,
+  "figure": 2,
+  "example": 3,
+  "algorithm": 1,
+  "derivation": 1,
+  "equation": 1,
+  "formula": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "a2f946d39e7ebaf3",
+  "4f12c64d2f729cc8"
+ ],
+ "quizKeys": [
+  1,
+  0,
+  4,
+  3,
+  2
+ ],
+ "exerciseAnswers": [
+  "The set {P1, P2} is deadlocked: mutual exclusion, hold and wait, no preemption and circular wait all hold at once.",
+  "Both threads block forever, each holding one lock \u2014 the same deadlock as the witness; the cure is a shared total order on the locks.",
+  "Each counterfactual breaks its own condition and completes: mutual exclusion, hold and wait, no preemption, circular wait \u2014 all four must hold at once for the freeze.",
+  "J starves (no cycle, others proceed); {P1, P2} is deadlocked (a frozen ring) \u2014 deadlock implies starvation, and starvation does not imply deadlock.",
+  "The thread must release R2, take R1, and re-climb; upward-only waits force the held classes to strictly increase along any chain, so the chain cannot close \u2014 circular wait is broken.",
+  "Circular wait makes every ring member both holder and waiter, so it implies hold and wait; the four stay separate because prevention prices them separately; necessity means deadlock implies all four \u2014 never that four imply deadlock."
+ ],
+ "termNames": [
+  "resource",
+  "resource type (class)",
+  "instance",
+  "sharable resource",
+  "dedicated resource",
+  "preemptible resource",
+  "non-preemptible resource",
+  "deadlock",
+  "mutual exclusion (condition 1)",
+  "hold and wait (condition 2)",
+  "no preemption (condition 3)",
+  "circular wait (condition 4)",
+  "counterfactual walk",
+  "jointly necessary",
+  "starvation",
+  "frozen set",
+  "liveness failure",
+  "livelock"
+ ],
+ "tableShapes": [
+  [
+   4,
+   4
+  ],
+  [
+   3,
+   5
+  ]
+ ],
+ "words": 8465
+}

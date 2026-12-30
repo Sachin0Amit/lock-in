@@ -1,0 +1,17 @@
+
+export const chapter5: Chapter = {
+  number: 5,
+  slug: 'deadlocks',
+  title: 'Deadlocks',
+  summary:
+    'The deadlock set, in little words: the four conditions derived (hold-and-wait, no-preemption, mutual exclusion, circular wait — the four rooms of one disease), the resource-allocation graph (arrows that answer: is there a ring?), the Banker\u2019s algorithm worked (a loan bank that only lends when every child could still finish), and detection and recovery (find the ring, then untangle it — the teacher\u2019s spare-toy box).',
+  status: 'complete',
+  lessons: [
+    lesson51,
+  lesson52,
+  lesson53,
+  lesson54,
+  lesson5R,
+  ],
+  plannedLessons: [],
+}

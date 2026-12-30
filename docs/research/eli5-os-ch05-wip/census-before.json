@@ -1,0 +1,479 @@
+{
+ "chapter": {
+  "number": 5,
+  "slug": "deadlocks",
+  "title": "Deadlocks",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_5.1": {
+  "number": "5.1",
+  "title": "The Four Conditions, Derived",
+  "id": "os-the-four-conditions-derived",
+  "prereq": [
+   "os-classic-problems-solved",
+   "os-semaphores-locks-traced",
+   "os-the-race-problem-computed"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch8",
+   "cs-os-hlw3e-ch1-5-6"
+  ],
+  "concepts": [
+   "the system model: request, use, release; sharable vs dedicated, preemptible vs not",
+   "the deadlock witness: P1 holds R1 and waits for R2, P2 holds R2 and waits for R1",
+   "the four conditions: mutual exclusion, hold and wait, no preemption, circular wait",
+   "the counterfactual escapes: share it, ask atomically, preempt it, order the total",
+   "the necessity logic: all four necessary, break any one and the deadlock cannot form",
+   "the starvation distinction: indefinite waiting without a cycle against the frozen set"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>para>list>heading>para>para>list>para>para>table>callout>terms>callout>heading>para>figure>example>para>para>algorithm>para>callout>para>heading>para>figure>para>para>para>para>para>para>para>para>derivation>example>callout>equation>para>callout>terms>para>heading>para>para>table>example>terms>para>heading>para>para>callout>formula>para>quiz>exercises",
+  "blockCounts": {
+   "para": 28,
+   "list": 2,
+   "heading": 5,
+   "table": 2,
+   "callout": 6,
+   "terms": 3,
+   "figure": 2,
+   "example": 3,
+   "algorithm": 1,
+   "derivation": 1,
+   "equation": 1,
+   "formula": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "a2f946d39e7ebaf3",
+   "4f12c64d2f729cc8"
+  ],
+  "quizKeys": [
+   1,
+   0,
+   4,
+   3,
+   2
+  ],
+  "exerciseAnswers": [
+   "The set {P1, P2} is deadlocked: mutual exclusion, hold and wait, no preemption and circular wait all hold at once.",
+   "Both threads block forever, each holding one lock \u2014 the same deadlock as the witness; the cure is a shared total order on the locks.",
+   "Each counterfactual breaks its own condition and completes: mutual exclusion, hold and wait, no preemption, circular wait \u2014 all four must hold at once for the freeze.",
+   "J starves (no cycle, others proceed); {P1, P2} is deadlocked (a frozen ring) \u2014 deadlock implies starvation, and starvation does not imply deadlock.",
+   "The thread must release R2, take R1, and re-climb; upward-only waits force the held classes to strictly increase along any chain, so the chain cannot close \u2014 circular wait is broken.",
+   "Circular wait makes every ring member both holder and waiter, so it implies hold and wait; the four stay separate because prevention prices them separately; necessity means deadlock implies all four \u2014 never that four imply deadlock."
+  ],
+  "termNames": [
+   "resource",
+   "resource type (class)",
+   "instance",
+   "sharable resource",
+   "dedicated resource",
+   "preemptible resource",
+   "non-preemptible resource",
+   "deadlock",
+   "mutual exclusion (condition 1)",
+   "hold and wait (condition 2)",
+   "no preemption (condition 3)",
+   "circular wait (condition 4)",
+   "counterfactual walk",
+   "jointly necessary",
+   "starvation",
+   "frozen set",
+   "liveness failure",
+   "livelock"
+  ],
+  "tableShapes": [
+   [
+    4,
+    4
+   ],
+   [
+    3,
+    5
+   ]
+  ]
+ },
+ "lesson_5.2": {
+  "number": "5.2",
+  "title": "The Resource-Allocation Graph",
+  "id": "os-the-resource-allocation-graph",
+  "prereq": [
+   "os-the-four-conditions-derived",
+   "os-classic-problems-solved"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch8",
+   "cs-os-hlw3e-ch1-5-6"
+  ],
+  "concepts": [
+   "the RAG grammar: circles for processes, rectangles with instance dots for resources, request and assignment edges",
+   "the single-instance law: a cycle in the RAG is deadlock",
+   "the multiple-instance honesty: a cycle is necessary but not sufficient",
+   "the wait-for projection: delete the resource nodes, keep process-to-process edges",
+   "the depth-first cycle walk: mark, recurse, unmark",
+   "the verdict table: on a cycle dead, off a cycle at worst starving"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>para>para>callout>heading>para>para>para>para>para>terms>figure>example>table>heading>para>para>callout>derivation>para>para>example>para>para>figure>callout>callout>table>formula>para>heading>para>para>figure>para>equation>callout>terms>para>list>heading>para>para>algorithm>para>example>table>callout>callout>para>para>heading>para>para>para>para>callout>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 29,
+   "callout": 8,
+   "terms": 2,
+   "figure": 3,
+   "example": 3,
+   "table": 3,
+   "derivation": 1,
+   "formula": 1,
+   "equation": 1,
+   "list": 1,
+   "algorithm": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "131d543e86abd6d7",
+   "00be0c604405010a",
+   "4a93ca4b4547d217"
+  ],
+  "quizKeys": [
+   4,
+   0,
+   3,
+   2,
+   1
+  ],
+  "exerciseAnswers": [
+   "Circles P1, P2; rectangles R1, R2 with one dot each; assignments R1 \u2192 P1 and R2 \u2192 P2; requests P1 \u2192 R2 and P2 \u2192 R1 \u2014 a closed ring.",
+   "P4 is isolated in the wait-for graph \u2014 outside the ring P1 \u2192 P2 \u2192 P3 \u2192 P1, never deadlocked, at most merely hungry.",
+   "Deadlocked set {P1, P2}; P3 survives \u2014 its request is satisfied by the free instance of R3.",
+   "Wait-for graph: P1 \u2192 P2 \u2192 P1 \u2014 a two-cycle; verdict: deadlock.",
+   "Cycle P1 \u2192 P2 \u2192 P3 \u2192 P1; deadlocked set {P1, P2, P3}; P4 hungry \u2014 outside every cycle.",
+   "The graph cannot know whether a holder can release; with multiple instances the cycle is necessary but not sufficient \u2014 the arithmetic decides."
+  ],
+  "termNames": [
+   "resource-allocation graph",
+   "process node",
+   "resource node",
+   "instance dot",
+   "request edge",
+   "assignment edge",
+   "wait-for graph",
+   "projection",
+   "cycle",
+   "current path",
+   "finished node"
+  ],
+  "tableShapes": [
+   [
+    4,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    7
+   ]
+  ]
+ },
+ "lesson_5.3": {
+  "number": "5.3",
+  "title": "The Banker\u2019s Algorithm, Worked",
+  "id": "os-the-bankers-algorithm-worked",
+  "prereq": [
+   "os-the-four-conditions-derived",
+   "os-the-resource-allocation-graph"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch8",
+   "cs-os-hlw3e-ch1-5-6"
+  ],
+  "concepts": [
+   "the methods census: ignore, prevent, avoid, detect and recover",
+   "the prevention arcs priced: share it, ask atomically, preempt it, order the total",
+   "the safe state: a sequence exists that lets every process finish",
+   "the unsafe state: no such sequence \u2014 and unsafe does not mean deadlocked",
+   "the safety walk on our own ledger: available (4,1,2), P3 the only first move",
+   "the resource-request protocol: three checks, the pretend-grant, the rollback",
+   "the unsafe witness: P0 requests (2,1,1), zero B remain, zero safe sequences"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>para>callout>para>heading>para>para>para>callout>para>para>derivation>para>table>heading>para>para>callout>para>para>terms>heading>para>figure>table>table>formula>formula>formula>callout>example>para>algorithm>para>example>table>figure>para>callout>heading>para>list>algorithm>para>example>table>figure>para>para>para>para>callout>heading>para>para>para>list>formula>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 28,
+   "callout": 7,
+   "derivation": 1,
+   "table": 5,
+   "terms": 1,
+   "figure": 3,
+   "formula": 4,
+   "example": 3,
+   "algorithm": 2,
+   "list": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "67368d3ff85183d6",
+   "da4b763c892f4532",
+   "e4a6eb4647df5bea"
+  ],
+  "quizKeys": [
+   2,
+   4,
+   3,
+   0,
+   1
+  ],
+  "exerciseAnswers": [
+   "Available = (4,1,2); Need P1 = (2,0,3).",
+   "shareability (limited by the resource) \u00b7 the all-or-nothing ask (idle units and starvation) \u00b7 repossession (preemptible state only) \u00b7 the total order (discipline) \u2014 the last is the affordable door.",
+   "only P3\u2019s need fits (4,1,2); every safe sequence opens with P3.",
+   "(2,0,3): legal but unavailable \u2192 P1 waits at check 2. (4,1,3): exceeds the claim \u2192 error at check 1.",
+   "Work climbs (4,1,2) \u2192 (4,2,3) \u2192 (6,3,3) \u2192 (7,3,4) \u2192 (8,3,5) \u2192 (9,4,7): safe.",
+   "grant P3\u2019s (0,1,1): the pretend state is safe (P3, P0, P1, P2, P4 rejoins the walk); P0\u2019s (2,1,1) remains refused.",
+   "no deadlock \u2014 the restored state is safe; the pretend state (2,0,1) was unsafe but not deadlocked, and the rollback is exactly what kept the system out of the ring."
+  ],
+  "termNames": [
+   "deadlock prevention",
+   "deadlock avoidance",
+   "maximum claim",
+   "resource-allocation state",
+   "safe sequence",
+   "safe state",
+   "unsafe state",
+   "claim edge",
+   "Banker\u2019s algorithm"
+  ],
+  "tableShapes": [
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    6,
+    5
+   ],
+   [
+    4,
+    5
+   ]
+  ]
+ },
+ "lesson_5.4": {
+  "number": "5.4",
+  "title": "Detection and Recovery",
+  "id": "os-detection-and-recovery",
+  "prereq": [
+   "os-the-bankers-algorithm-worked",
+   "os-the-resource-allocation-graph"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch8",
+   "cs-os-hlw3e-ch1-5-6"
+  ],
+  "concepts": [
+   "the wait-for ring: the 3-cycle with hungry P4 outside it",
+   "the detection matrix walk: Work and Finish, scan, add, repeat",
+   "the twin shapes: the detection walk is the safety walk wearing current requests",
+   "the two states: healthy to Work (4,4,3), stuck at (1,0,0) with four deadlocked",
+   "the recovery census: abort all, abort one at a time, preempt a victim",
+   "the victim rules: select by cost, roll back, guard the victim against starvation"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>para>para>para>terms>heading>para>para>example>figure>para>list>callout>heading>para>para>table>para>para>heading>para>para>table>para>algorithm>figure>terms>para>example>table>figure>para>callout>heading>para>example>table>para>callout>para>para>formula>callout>para>heading>para>para>para>figure>table>para>example>para>callout>para>para>example>figure>para>para>para>terms>quiz>exercises",
+  "blockCounts": {
+   "para": 31,
+   "terms": 3,
+   "heading": 5,
+   "example": 5,
+   "figure": 5,
+   "list": 1,
+   "callout": 5,
+   "table": 5,
+   "algorithm": 1,
+   "formula": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "ea9e216f38fe41a6",
+   "94a0b9c11606288b",
+   "312f78495c72b21d",
+   "d44fb96516662a2d",
+   "26391772bf3f3a53"
+  ],
+  "quizKeys": [
+   3,
+   2,
+   4,
+   1,
+   0
+  ],
+  "exerciseAnswers": [
+   "totals (4,4,3), all allocated; Available (0,0,0) \u2014 the pool starts empty, so a zero request must open every walk.",
+   "deadlocked {P1, P2, P3}; P4 waits for nobody \u2014 merely hungry, never convicted.",
+   "admissions P0, P2, P3, P4, P1; Work (0,0,0) \u2192 (1,0,0) \u2192 (3,0,1) \u2192 (4,1,1) \u2192 (4,2,2) \u2192 (4,4,3); every Finish true \u2014 no deadlock.",
+   "P0 finishes; {P1, P2, P3, P4} are deadlocked \u2014 P1 and P3 refused by C, P2 by B and C, P4 by B.",
+   "eager: exact, m\u00d7n\u00b2 paid on every wait \u00b7 timer: cheap, but the damage window grows the victim list \u00b7 utilization: symptom-led \u2014 the walk still decides.",
+   "aborting P0 leaves {P1, P2, P3, P4} frozen; aborting P1 thaws every survivor to Work (4,4,3) \u2014 choose victims from the convicted set, never the healthy.",
+   "yes \u2014 one preempted C breaks the freeze: the walk finishes everyone at (4,4,3), including the rolled-back P2; one A would not \u2014 it frees no one refused on B or C."
+  ],
+  "termNames": [
+   "detection",
+   "recovery",
+   "snapshot",
+   "deadlocked set",
+   "trigger",
+   "detection walk",
+   "Finish flag",
+   "Work vector",
+   "stall",
+   "damage window",
+   "victim",
+   "termination",
+   "preemption",
+   "rollback",
+   "checkpoint",
+   "total restart",
+   "selection cost",
+   "starvation guard"
+  ],
+  "tableShapes": [
+   [
+    4,
+    2
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    5
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    2,
+    7
+   ]
+  ]
+ },
+ "lesson_5.R": {
+  "number": "5.R",
+  "title": "Unit 5 Completion Review",
+  "id": "os-unit-5-completion-review",
+  "prereq": [
+   "os-the-four-conditions-derived",
+   "os-the-resource-allocation-graph",
+   "os-the-bankers-algorithm-worked",
+   "os-detection-and-recovery"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch8",
+   "cs-os-hlw3e-ch1-5-6"
+  ],
+  "concepts": [
+   "the unit census: four seats, four engine-verified flagships",
+   "the concept map: the ghost named to the anatomy to the picture to the cures to the confession",
+   "the three bloodlines: the condition line, the state line, the cost line",
+   "the honest trades recap: prevention, avoidance, detection priced",
+   "the self-test ladder: recall, combine, synthesize with worked answers",
+   "the drill week and the doorstep to memory management"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>list>table>para>para>callout>terms>heading>para>figure>para>para>para>heading>para>para>para>para>figure>example>callout>heading>para>para>para>formula>para>para>table>callout>para>heading>para>list>para>example>table>callout>heading>para>para>table>para>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 24,
+   "list": 2,
+   "table": 4,
+   "callout": 5,
+   "terms": 1,
+   "figure": 2,
+   "example": 2,
+   "formula": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "1ac2cfac39e9cb96",
+   "5f3b7dddd65c3589"
+  ],
+  "quizKeys": [
+   0,
+   3,
+   1,
+   2,
+   4
+  ],
+  "exerciseAnswers": [
+   "All four necessary; each escape is a prevention door, and breaking any one wall dissolves the deadlock.",
+   "",
+   "Need P2 = (5,1,2); held (5,3,5); the vault verifies as (4,1,2).",
+   "",
+   "The printer queue is starvation (waiting without a cycle); the witness is deadlock (a frozen set); deadlock implies starvation of its members, never the converse.",
+   "",
+   "P3 opens alone; Work walks (4,1,2) \u2192 (4,2,3) \u2192 (5,2,4) \u2192 (7,3,4) \u2192 (8,4,6) \u2192 (9,4,7).",
+   "Refused \u2014 both pre-checks pass, the pretend-grant leaves zero safe sequences; rollback, P0 waits.",
+   "Healthy: Work to (4,4,3). Stuck: Work (1,0,0), deadlocked set {P1,P2,P3,P4}; outsiders are waiting, not deadlocked.",
+   "Controller \u2192 the third door (preemption), bill: checkpoint machinery. File server \u2192 the fourth door (the staircase), bill: global discipline, forever.",
+   "",
+   "",
+   "",
+   "A week in which keepers are re-derived on days 1, 2, 4 and 6, names drilled once on days 3 and 5, and day 7 re-runs the ten-question ladder cold."
+  ],
+  "termNames": [
+   "deadlock",
+   "the four conditions",
+   "resource-allocation graph",
+   "wait-for graph",
+   "safe state",
+   "unsafe state",
+   "detection walk",
+   "victim"
+  ],
+  "tableShapes": [
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    2,
+    7
+   ],
+   [
+    3,
+    7
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "5.1": 8465,
+  "5.2": 8185,
+  "5.3": 8926,
+  "5.4": 10067,
+  "5.R": 10582
+ }
+}

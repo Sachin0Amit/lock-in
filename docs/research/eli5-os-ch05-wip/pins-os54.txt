@@ -1,0 +1,104 @@
+lesson_5.4
+{
+ "number": "5.4",
+ "title": "Detection and Recovery",
+ "id": "os-detection-and-recovery",
+ "prereq": [
+  "os-the-bankers-algorithm-worked",
+  "os-the-resource-allocation-graph"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch8",
+  "cs-os-hlw3e-ch1-5-6"
+ ],
+ "concepts": [
+  "the wait-for ring: the 3-cycle with hungry P4 outside it",
+  "the detection matrix walk: Work and Finish, scan, add, repeat",
+  "the twin shapes: the detection walk is the safety walk wearing current requests",
+  "the two states: healthy to Work (4,4,3), stuck at (1,0,0) with four deadlocked",
+  "the recovery census: abort all, abort one at a time, preempt a victim",
+  "the victim rules: select by cost, roll back, guard the victim against starvation"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>para>para>terms>heading>para>para>example>figure>para>list>callout>heading>para>para>table>para>para>heading>para>para>table>para>algorithm>figure>terms>para>example>table>figure>para>callout>heading>para>example>table>para>callout>para>para>formula>callout>para>heading>para>para>para>figure>table>para>example>para>callout>para>para>example>figure>para>para>para>terms>quiz>exercises",
+ "blockCounts": {
+  "para": 31,
+  "terms": 3,
+  "heading": 5,
+  "example": 5,
+  "figure": 5,
+  "list": 1,
+  "callout": 5,
+  "table": 5,
+  "algorithm": 1,
+  "formula": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "ea9e216f38fe41a6",
+  "94a0b9c11606288b",
+  "312f78495c72b21d",
+  "d44fb96516662a2d",
+  "26391772bf3f3a53"
+ ],
+ "quizKeys": [
+  3,
+  2,
+  4,
+  1,
+  0
+ ],
+ "exerciseAnswers": [
+  "totals (4,4,3), all allocated; Available (0,0,0) \u2014 the pool starts empty, so a zero request must open every walk.",
+  "deadlocked {P1, P2, P3}; P4 waits for nobody \u2014 merely hungry, never convicted.",
+  "admissions P0, P2, P3, P4, P1; Work (0,0,0) \u2192 (1,0,0) \u2192 (3,0,1) \u2192 (4,1,1) \u2192 (4,2,2) \u2192 (4,4,3); every Finish true \u2014 no deadlock.",
+  "P0 finishes; {P1, P2, P3, P4} are deadlocked \u2014 P1 and P3 refused by C, P2 by B and C, P4 by B.",
+  "eager: exact, m\u00d7n\u00b2 paid on every wait \u00b7 timer: cheap, but the damage window grows the victim list \u00b7 utilization: symptom-led \u2014 the walk still decides.",
+  "aborting P0 leaves {P1, P2, P3, P4} frozen; aborting P1 thaws every survivor to Work (4,4,3) \u2014 choose victims from the convicted set, never the healthy.",
+  "yes \u2014 one preempted C breaks the freeze: the walk finishes everyone at (4,4,3), including the rolled-back P2; one A would not \u2014 it frees no one refused on B or C."
+ ],
+ "termNames": [
+  "detection",
+  "recovery",
+  "snapshot",
+  "deadlocked set",
+  "trigger",
+  "detection walk",
+  "Finish flag",
+  "Work vector",
+  "stall",
+  "damage window",
+  "victim",
+  "termination",
+  "preemption",
+  "rollback",
+  "checkpoint",
+  "total restart",
+  "selection cost",
+  "starvation guard"
+ ],
+ "tableShapes": [
+  [
+   4,
+   2
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   5,
+   5
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   2,
+   7
+  ]
+ ],
+ "words": 10067
+}

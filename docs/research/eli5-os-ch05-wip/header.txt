@@ -1,0 +1,86 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Operating Systems - chapter 5 "Deadlocks"
+ * (whole-chapter 5-of-5: CS RUN 37, 2026-12-09 — opened at lesson 1 and
+ * closed in one run by the swarm: fifteen part files; the pins engine
+ * ALL GREEN 31/31 before any prose — OUR OWN Banker ledger (A9/B4/C7,
+ * available (4,1,2), the P3-only safety walk P3-P0-P1-P2-P4 with the
+ * work vector (4,1,2) growing to (9,4,7), the unsafe witness P0
+ * requests (2,1,1) leaving zero B and zero safe sequences) and OUR OWN
+ * detection states (the healthy walk to Work (4,4,3) against the stuck
+ * walk at (1,0,0) with {P1,P2,P3,P4} deadlocked) replace the book's
+ * tables throughout). The pins: the system model with the
+ * resource-operation census, the deadlock witness walked, the four
+ * conditions derived with their counterfactual escapes, the starvation
+ * distinction, the pthread lock-ordering echo, the RAG grammar with the
+ * two cycle verdicts (single-instance: cycle <=> deadlock;
+ * multiple-instance: necessary but not sufficient), the wait-for
+ * projection, the depth-first cycle walk, the methods census with the
+ * ostrich honesty, the prevention arcs priced, the safe/unsafe state
+ * space, the three-check resource-request protocol, the detection
+ * matrix walk, the recovery census with the victim/rollback/starvation
+ * rules, and the cost ladder).
+ *
+ * PROVENANCE: ground = cs-os-osc10e-ch8 (Silberschatz OSC 10e ch.8,
+ * the banked extract osc-ch8-ref.txt — pp.416-454: the system model,
+ * the four conditions, the RAG, the methods census, prevention,
+ * avoidance with the Banker's algorithm, detection, recovery) and
+ * cs-os-hlw3e-ch1-5-6 (the banked How Linux Works extracts — the
+ * userspace view of resource waits). STUDY-NEVER-REPRODUCE absolute:
+ * every roster, ledger, walk, figure, quiz item and exercise below is
+ * OUR OWN, engine-pinned in scripts/pins_os5.py and closed per-lesson
+ * by the Z census (verify-cs-os-ch05.ts).
+ */
+// ==================== seat 51 — part-os51-a.ts ====================
+
+// Figure 1 — THE WITNESS PANEL (pins-os5.txt §A: the deadlock witness, OUR OWN:
+// P1 holds R1 and waits for R2; P2 holds R2 and waits for R1 — both block forever).
+function os51WitnessRingSvg(): string {
+  const font = `font-family="ui-sans-serif, system-ui, sans-serif"`
+  const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"`
+  const head = (x: number, y: number, ux: number, uy: number, color: string): string => {
+    const L = 9
+    const W = 4.5
+    const bx = x - ux * L
+    const by = y - uy * L
+    const px = -uy
+    const py = ux
+    return `<polygon points="${x},${y} ${(bx + px * W).toFixed(1)},${(by + py * W).toFixed(1)} ${(bx - px * W).toFixed(1)},${(by - py * W).toFixed(1)}" fill="${color}"/>`
+  }
+  return `<svg viewBox="0 0 640 428" role="img" aria-label="The deadlock witness: process P1 holds resource R1 and waits for R2; process P2 holds R2 and waits for R1; the requested edges cross and close a ring — both wait forever." ${font}>
+<text x="320" y="24" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the witness — two processes, two dedicated resources</text>
+<circle cx="180" cy="110" r="46" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="180" y="115" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="700">P1</text>
+<circle cx="460" cy="110" r="46" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="460" y="115" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="700">P2</text>
+<rect x="132" y="280" width="96" height="56" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="180" y="304" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="700">R1</text>
+<circle cx="180" cy="318" r="4" fill="#2563eb"/>
+<rect x="412" y="280" width="96" height="56" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="460" y="304" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="700">R2</text>
+<circle cx="460" cy="318" r="4" fill="#2563eb"/>
+<line x1="180" y1="278" x2="180" y2="164" stroke="#059669" stroke-width="2"/>
+${head(180, 160, 0, -1, '#059669')}
+<line x1="460" y1="278" x2="460" y2="164" stroke="#059669" stroke-width="2"/>
+${head(460, 160, 0, -1, '#059669')}
+<line x1="216" y1="139" x2="403" y2="293" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6,4"/>
+${head(411, 299, 0.773, 0.633, '#7c3aed')}
+<line x1="424" y1="139" x2="237" y2="293" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6,4"/>
+${head(229, 299, -0.773, 0.633, '#7c3aed')}
+<text x="320" y="196" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="700" ${halo}>the waits cross —</text>
+<text x="320" y="216" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="700" ${halo}>the ring closes</text>
+<text x="18" y="194" fill="#1e293b" font-size="12">P1 holds R1,</text>
+<text x="18" y="212" fill="#1e293b" font-size="12">waits for R2</text>
+<text x="622" y="194" text-anchor="end" fill="#1e293b" font-size="12">P2 holds R2,</text>
+<text x="622" y="212" text-anchor="end" fill="#1e293b" font-size="12">waits for R1</text>
+<text x="320" y="380" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="700">both wait forever — the set {P1, P2} is deadlocked</text>
+<line x1="20" y1="402" x2="42" y2="402" stroke="#059669" stroke-width="2"/>
+${head(47, 402, 1, 0, '#059669')}
+<text x="52" y="406" fill="#1e293b" font-size="12">granted — the holder keeps it</text>
+<line x1="260" y1="402" x2="282" y2="402" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6,4"/>
+${head(287, 402, 1, 0, '#7c3aed')}
+<text x="294" y="406" fill="#1e293b" font-size="12">requested — the waiter blocks</text>
+</svg>`
+}
+
