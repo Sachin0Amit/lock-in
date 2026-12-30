@@ -1,0 +1,441 @@
+{
+ "chapter": {
+  "number": 8,
+  "slug": "the-linux-practice-pole",
+  "title": "The Linux Practice Pole",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_8.1": {
+  "number": "8.1",
+  "title": "The Hierarchy and the Shell Lever",
+  "id": "os-hierarchy-and-shell-lever",
+  "prereq": [
+   "os-unit-7-completion-review",
+   "os-a-linux-boots-the-live-tour"
+  ],
+  "sources": [
+   "cs-os-hlw3e-ch2-3-8",
+   "cs-os-hlw3e-ch1-5-6"
+  ],
+  "concepts": [
+   "the single tree: one root, mount grafts, the drive-letter contrast",
+   "the path resolution walk: /var/log/syslog read root down",
+   "the FHS census: bin, etc, home, var, usr, tmp, proc, dev",
+   "the PATH walk: the first match wins, the shadow attack",
+   "the permissions trio: r4 w2 x1, the 755/644/700 arithmetic",
+   "the shell lever: read, expand, resolve, fork, exec, wait"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>para>callout>heading>para>callout>para>para>algorithm>para>para>terms>heading>para>figure>table>example>para>callout>heading>para>para>algorithm>figure>example>para>callout>para>heading>para>para>figure>example>para>callout>para>para>callout>heading>para>para>equation>figure>example>formula>para>para>para>callout>callout>terms>heading>para>callout>para>algorithm>figure>para>para>para>para>para>callout>para>list>callout>para>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 7,
+   "para": 33,
+   "callout": 11,
+   "algorithm": 3,
+   "terms": 3,
+   "figure": 5,
+   "table": 1,
+   "example": 4,
+   "equation": 1,
+   "formula": 1,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "65304dd110b44195",
+   "32ca5c556b49d3a1",
+   "9f4c5f4ef565cc94",
+   "fba3ea635564d5a1",
+   "8ed3be60f02bdee1"
+  ],
+  "quizKeys": [
+   2,
+   0,
+   1,
+   4,
+   3
+  ],
+  "exerciseAnswers": [
+   "/var/log/syslog = the root \u2192 var \u2192 log \u2192 syslog: the variable-data directory, its logging lane, the file \u2014 one hop per name, from the root down.",
+   "/bin binaries \u00b7 /etc configuration \u00b7 /home users \u00b7 /var variable data \u00b7 /usr bulk \u00b7 /tmp scratch \u00b7 /proc live kernel view \u00b7 /dev devices \u2014 the log at /var/log, the user under /home, the process under /proc.",
+   "755 = rwxr-xr-x; 644 = rw-r--r--; 700 = rwx------ \u2014 and on a 644 file the owner reads and writes while group and other read only.",
+   "ls \u2192 /usr/bin, ifconfig \u2192 /usr/sbin, useradd \u2192 /usr/sbin; the planted fake in /usr/local/bin runs because it is the first match \u2014 it shadows the real /usr/bin/ls.",
+   "read the line; expand *.txt to the matching filenames; resolve ls at /usr/bin (first match); fork the child; exec /usr/bin/ls in the child with the expanded words; wait for the exit status \u2014 then the prompt returns.",
+   "cd must run in the shell itself because a forked child could never change the parent shell\u2019s working directory; from /home/ash/bin, cd .. walks /home/ash \u2192 /home \u2192 /, and the fourth stays at / \u2014 the root is its own parent."
+  ],
+  "termNames": [
+   "root directory",
+   "path",
+   "absolute path",
+   "relative path",
+   "mount point",
+   "current working directory",
+   "mode",
+   "permission bit",
+   "the three classes",
+   "shell",
+   "REPL",
+   "glob",
+   "environment variable",
+   "built-in",
+   "pipeline"
+  ],
+  "tableShapes": [
+   [
+    3,
+    8
+   ]
+  ]
+ },
+ "lesson_8.2": {
+  "number": "8.2",
+  "title": "Devices as Files",
+  "id": "os-devices-as-files",
+  "prereq": [
+   "os-hierarchy-and-shell-lever",
+   "os-the-manager-layer-and-its-illusions"
+  ],
+  "sources": [
+   "cs-os-hlw3e-ch2-3-8",
+   "cs-os-hlw3e-ch1-5-6"
+  ],
+  "concepts": [
+   "the device-file census: reads and writes routed to drivers",
+   "block devices against character devices",
+   "the major-minor census: major 8 the sd family, the minor the instance",
+   "the dd honesty: the byte mover that never asks",
+   "mount and fstab: the graft and the ledger",
+   "udev: the dynamic /dev built from hotplug events"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>para>figure>para>callout>heading>para>para>table>para>para>para>figure>para>example>terms>para>heading>para>figure>para>para>para>table>para>list>heading>para>para>para>callout>para>heading>para>para>para>para>callout>para>example>heading>para>para>para>algorithm>para>para>example>para>terms>heading>para>para>callout>para>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 7,
+   "para": 35,
+   "figure": 3,
+   "callout": 4,
+   "table": 2,
+   "example": 3,
+   "terms": 2,
+   "list": 1,
+   "algorithm": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "5c66628b4c4a2334",
+   "3914abaae007d8b8",
+   "310154ae63eeb23e"
+  ],
+  "quizKeys": [
+   3,
+   0,
+   4,
+   2,
+   1
+  ],
+  "exerciseAnswers": [
+   "A character device (the leading c), permission 666, major 1 with minor 3 \u2014 the null sink: writes succeed and the bytes are discarded.",
+   "/dev/sda is a block device (fixed chunks, random access, buffered); /dev/tty and /dev/zero are character devices (streams: the controlling terminal; the endless zeros).",
+   "The kernel dispatches on major 8 to the sd driver; the driver sorts on minor \u2014 sda1 is minor 1, sda2 is minor 2; the partitions differ in minor only, because the major names the driver and the minor names the instance.",
+   "4,096 bytes (4 \u00d7 1,024); count= is the brake on an endless stream; aimed at a disk node, the same command is the destructive joke \u2014 never on a real disk.",
+   "Fields: device, mount point, type, options, then the two maintenance numbers; boot grafts sdb1\u2019s filesystem at /backup; umount /backup flushes the buffers, then detaches \u2014 and only then may the disk leave.",
+   "The static pile could not scale, and kernel-side management was dangerous \u2014 but pure user-space management could not boot. So devtmpfs makes the nodes kernel-side and udevd finishes them user-side; /dev ends up a live view built from hotplug events."
+  ],
+  "termNames": [
+   "device file (device node)",
+   "device driver",
+   "block device",
+   "character device",
+   "/dev/null",
+   "kind letter",
+   "hotplug",
+   "uevent",
+   "devtmpfs",
+   "udev (udevd)",
+   "/dev/disk/by-id"
+  ],
+  "tableShapes": [
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    8
+   ]
+  ]
+ },
+ "lesson_8.3": {
+  "number": "8.3",
+  "title": "Signals and the Local IPC Census",
+  "id": "os-signals-local-ipc-census",
+  "prereq": [
+   "os-devices-as-files",
+   "os-thread-libraries-ipc"
+  ],
+  "sources": [
+   "cs-os-hlw3e-ch2-3-8",
+   "cs-os-hlw3e-ch1-5-6"
+  ],
+  "concepts": [
+   "the signal census: 2 SIGINT, 9 SIGKILL, 15 SIGTERM, 18 SIGCONT, 19 SIGSTOP",
+   "the disposition census: default, catch, block, ignore \u2014 the two exceptions",
+   "the kill walk: the polite 15 against the uncatchable 9",
+   "the local IPC census: pipe, FIFO, unix domain socket",
+   "the pipeline trace: 4,096 bytes, 1 pipe write, 7 matches",
+   "the exit honesty: the pipeline status is the LAST command exit"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>para>para>para>para>callout>heading>para>para>figure>para>para>para>para>para>para>example>table>terms>callout>para>heading>para>list>para>para>para>table>para>para>heading>para>para>para>para>example>callout>para>heading>para>para>figure>para>para>para>para>para>table>para>terms>heading>para>algorithm>para>para>example>para>para>list>callout>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 39,
+   "callout": 4,
+   "figure": 2,
+   "example": 3,
+   "table": 3,
+   "terms": 2,
+   "list": 2,
+   "algorithm": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "15b3d588af02e7cf",
+   "49ef44de9ca443fa"
+  ],
+  "quizKeys": [
+   1,
+   0,
+   2,
+   4,
+   3
+  ],
+  "exerciseAnswers": [
+   "2 the interrupt \u00b7 15 the polite ask \u00b7 9 the last word \u00b7 SIGTSTP the catchable stop \u00b7 18 the resume.",
+   "Block on the empty read \u00b7 block on the full write \u00b7 one comfortable single write for 4,096 bytes.",
+   "Cleanup on 4321 \u00b7 default terminate on 1329 \u00b7 removed outright on the -9.",
+   "No shared ancestor \u2192 the FIFO, met by path \u00b7 both ways \u2192 the unix domain socket.",
+   "Status 0 \u2014 the last command\u2019s; the large file rides the blocking instead of skipping it.",
+   "(a) 9 and 19 \u00b7 (b) the last word and the handcuffs \u00b7 (c) 18 resumes; Ctrl-Z sent the catchable SIGTSTP."
+  ],
+  "termNames": [
+   "signal",
+   "foreground process",
+   "catchable",
+   "uncatchable",
+   "signal handler",
+   "pipe",
+   "FIFO",
+   "unix domain socket",
+   "capacity of a pipe",
+   "blocking read, blocking write"
+  ],
+  "tableShapes": [
+   [
+    4,
+    6
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    3
+   ]
+  ]
+ },
+ "lesson_8.4": {
+  "number": "8.4",
+  "title": "The Windows Pole: Registry, NTFS, Terminal Services",
+  "id": "os-windows-pole",
+  "prereq": [
+   "os-durability-journaling-recovery",
+   "os-unit-7-completion-review"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch21",
+   "cs-os-hlw3e-ch1-5-6"
+  ],
+  "concepts": [
+   "the design census: HAL, kernel, executive, subsystems \u2014 the hybrid honesty",
+   "the registry: five HKEY roots, keys and values, against /etc scattered text",
+   "NTFS: the MFT, the small-file win, the journaling bridge to ch.7",
+   "terminal services: sessions, fast user switching, the remote-desktop line",
+   "the two-pole ledger: file-tree-text-pipes against object-registry-graph"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>para>callout>heading>para>list>para>para>para>figure>para>callout>terms>example>heading>para>para>para>table>para>figure>para>callout>example>callout>terms>heading>para>para>para>figure>para>para>table>para>algorithm>callout>callout>terms>heading>para>para>para>para>callout>terms>heading>para>figure>para>example>callout>para>figure>para>list>callout>para>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 30,
+   "callout": 9,
+   "list": 2,
+   "figure": 5,
+   "terms": 4,
+   "example": 3,
+   "table": 2,
+   "algorithm": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "93c8d78d5352bab9",
+   "7b3543cbb145d8c0",
+   "2ecc9fd715e2760e",
+   "f17ebe4ca71ab18e",
+   "41af34d2f4e4e619"
+  ],
+  "quizKeys": [
+   4,
+   1,
+   2,
+   0,
+   3
+  ],
+  "exerciseAnswers": [
+   "HAL, kernel, executive, environment subsystems \u2014 with the hybrid composition: microkernel-inspired layering, monolithic delivery.",
+   "HKEY_LOCAL_MACHINE: machine-wide; HKEY_CURRENT_USER: the logged-on user\u2019s preferences; HKEY_CLASSES_ROOT: file associations; HKEY_USERS: the loaded profiles; HKEY_CURRENT_CONFIG: the current hardware profile \u2014 against /etc text files and home-directory dotfiles.",
+   "(a) the 610 bytes reside in the record \u2014 a resident data attribute; (b) the record holds pointers to nonresident extents; outgrowing one record means a base file record plus overflow records.",
+   "Uncommitted: undone, as if it never began; committed: redone; the metadata ends consistent, with the log bounded by the checkpoint; user data was never the promise.",
+   "Naming: the single tree against the object namespace; configuration: /etc text against the registry; user seat: terminal and pipe against session and kernel GUI; composition: monolith against hybrid \u2014 each row priced both ways.",
+   "Three user sessions \u2014 A alive but detached, B attached to the console, C carried by RDP \u2014 plus session 0 for the system; only B holds the console.",
+   "Shared clauses: the write-ahead record, the commit marker, the checkpoint bound, and the redo-then-undo replay; shared honesty: metadata consistent, user data not guaranteed."
+  ],
+  "termNames": [
+   "HAL (hardware abstraction layer)",
+   "kernel (the Windows layer)",
+   "executive",
+   "environment subsystem",
+   "hybrid (the Windows composition)",
+   "registry",
+   "hive",
+   "key (registry)",
+   "value (registry)",
+   "master file table (MFT)",
+   "resident attribute",
+   "log file",
+   "change journal",
+   "session",
+   "fast user switching",
+   "Remote Desktop Protocol (RDP)",
+   "terminal server"
+  ],
+  "tableShapes": [
+   [
+    2,
+    5
+   ],
+   [
+    2,
+    9
+   ]
+  ]
+ },
+ "lesson_8.R": {
+  "number": "8.R",
+  "title": "Unit 8 Completion Review",
+  "id": "os-unit-8-completion-review",
+  "prereq": [
+   "os-hierarchy-and-shell-lever",
+   "os-devices-as-files",
+   "os-signals-local-ipc-census",
+   "os-windows-pole"
+  ],
+  "sources": [
+   "cs-os-hlw3e-ch2-3-8",
+   "cs-os-osc10e-ch21"
+  ],
+  "concepts": [
+   "the unit census: four seats, four engine-verified flagships",
+   "the concept map: the boot tour to the shell to the tree to the devices to the signals to the pipeline to the Windows pole",
+   "the three bloodlines: everything-is-a-file, resolution, discipline",
+   "the honest trades recap: tree against letters, text against registry, catchable against uncatchable",
+   "the self-test ladder with worked answers",
+   "the drill week and the doorstep to protection and security"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>para>list>table>para>formula>callout>terms>heading>para>figure>para>para>para>heading>para>para>para>para>figure>example>callout>heading>para>para>para>para>algorithm>para>table>callout>para>heading>para>list>para>example>table>callout>heading>para>para>table>para>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 24,
+   "list": 2,
+   "table": 4,
+   "formula": 1,
+   "callout": 5,
+   "terms": 1,
+   "figure": 2,
+   "example": 2,
+   "algorithm": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "c35b80a2b43f391f",
+   "42bd107c115f044c"
+  ],
+  "quizKeys": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "exerciseAnswers": [
+   "The eight one-liners as pinned; /var/log/syslog = the root, then var, then var\u2019s log child, then the syslog file; the dot-dot walk lands /home/ash \u2192 /home \u2192 /, and a further .. stays at /.",
+   "sda \u2014 block, pair 8, 0 (the sd driver, the whole first disk); tty \u2014 character, the terminal stream; null \u2014 character, pair 1, 3, the sink that discards every byte; udev turned /dev from a static pile into a live, dynamically built view.",
+   "2 SIGINT the catchable Ctrl-C interrupt; 9 SIGKILL the uncatchable kill; 15 SIGTERM the polite default of kill(1); 18/19 SIGCONT/SIGSTOP the resume/stop pair; Ctrl-Z sends the catchable SIGTSTP cousin. Dispositions: default (terminate, core dump, stop, continue, ignore), catch, block, ignore \u2014 excepted only by 9 and 19.",
+   "The layers as listed, with the five executive managers; the five HKEY roots; the MFT \u2014 one row per file, small files held directly; the ledger \u2014 files, tree, text, pipes against objects, registry, graphical subsystem, API surface.",
+   "ls resolves at /usr/bin; ifconfig and useradd at /usr/sbin. With the fake ls planted in /usr/local/bin the fake runs \u2014 it sits earlier in the ordered list; typing /usr/bin/ls skips the walk and runs the real one.",
+   "755 = rwxr-xr-x; 644 = rw-r--r--; 700 = rwx------; rw-r----- = 640; the private directory wears 700 \u2014 nobody else even enters.",
+   "The sd family owns major 8; sda/sda1/sda2 = 8, 0 / 8, 1 / 8, 2, the partitions differing in minor alone; the graft is recorded in /etc/fstab with its options, visible live in /proc/mounts; names are seat numbers \u2014 a removed disk renumbers the rest \u2014 so the UUID, not the seat, is the stable identity.",
+   "The shell creates the pipe first, forks both children, wires cat\u2019s stdout to the write end and grep\u2019s stdin to the read end; 4,096 bytes cross in 1 write (about one-sixteenth of the ~64-KB capacity); grep prints 7 and exits 0; the shell reports the LAST command\u2019s status \u2014 0.",
+   "kill -15 4321: no handler \u2192 the default terminates it; handler \u2192 the cleanup-and-exit pattern runs. kill -9 4321: the kernel removes 4321, nothing consulted. Polite first because the handler is the cleanup chance; 19 stops a job cold and 18 thaws it, with Ctrl-Z sending the catchable SIGTSTP cousin.",
+   "Windows: one typed value under a registry key, one API; Unix: a line in a text file under /etc, edited with any editor, diffable and copyable. On a Unix fleet the /etc answer deploys \u2014 with the registry\u2019s bill named: uniformity bought at the price of one binary, centralised store.",
+   "Both disks and the stick live inside the one tree \u2014 device files under /dev, filesystems grafted at mount points recorded in /etc/fstab; settings are text under /etc; hardware is /dev with /proc beside it. The defense: the graft composes \u2014 every tool reaches every volume by walking, which no per-volume root can promise.",
+   "Three rungs \u2014 recall, combine, synthesize \u2014 with one question per seat on each of the first two rungs and the ports on the third; the bar: L1 verbatim, every L2 cold with every number, one L3 defended aloud; a failure names the seat to restudy.",
+   "A week in which keepers are re-derived on days 1, 2, 4 and 6 \u2014 the census, the device ledger, the dispositions, the trace and the ledger \u2014 while days 3 and 5 drill the exact numbers and the root names once each; day 7 re-runs the full ladder cold under the same bar."
+  ],
+  "termNames": [
+   "single tree",
+   "PATH",
+   "mode (the permission arithmetic)",
+   "device file",
+   "major and minor numbers",
+   "disposition",
+   "pipeline",
+   "registry",
+   "Master File Table",
+   "two-pole ledger"
+  ],
+  "tableShapes": [
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    2,
+    9
+   ],
+   [
+    3,
+    7
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "8.1": 10048,
+  "8.2": 8989,
+  "8.3": 8475,
+  "8.4": 9895,
+  "8.R": 11842
+ }
+}

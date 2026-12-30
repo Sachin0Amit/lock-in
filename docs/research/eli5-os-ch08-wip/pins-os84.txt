@@ -1,0 +1,89 @@
+lesson_8.4
+{
+ "number": "8.4",
+ "title": "The Windows Pole: Registry, NTFS, Terminal Services",
+ "id": "os-windows-pole",
+ "prereq": [
+  "os-durability-journaling-recovery",
+  "os-unit-7-completion-review"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch21",
+  "cs-os-hlw3e-ch1-5-6"
+ ],
+ "concepts": [
+  "the design census: HAL, kernel, executive, subsystems \u2014 the hybrid honesty",
+  "the registry: five HKEY roots, keys and values, against /etc scattered text",
+  "NTFS: the MFT, the small-file win, the journaling bridge to ch.7",
+  "terminal services: sessions, fast user switching, the remote-desktop line",
+  "the two-pole ledger: file-tree-text-pipes against object-registry-graph"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>para>callout>heading>para>list>para>para>para>figure>para>callout>terms>example>heading>para>para>para>table>para>figure>para>callout>example>callout>terms>heading>para>para>para>figure>para>para>table>para>algorithm>callout>callout>terms>heading>para>para>para>para>callout>terms>heading>para>figure>para>example>callout>para>figure>para>list>callout>para>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 30,
+  "callout": 9,
+  "list": 2,
+  "figure": 5,
+  "terms": 4,
+  "example": 3,
+  "table": 2,
+  "algorithm": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "93c8d78d5352bab9",
+  "7b3543cbb145d8c0",
+  "2ecc9fd715e2760e",
+  "f17ebe4ca71ab18e",
+  "41af34d2f4e4e619"
+ ],
+ "quizKeys": [
+  4,
+  1,
+  2,
+  0,
+  3
+ ],
+ "exerciseAnswers": [
+  "HAL, kernel, executive, environment subsystems \u2014 with the hybrid composition: microkernel-inspired layering, monolithic delivery.",
+  "HKEY_LOCAL_MACHINE: machine-wide; HKEY_CURRENT_USER: the logged-on user\u2019s preferences; HKEY_CLASSES_ROOT: file associations; HKEY_USERS: the loaded profiles; HKEY_CURRENT_CONFIG: the current hardware profile \u2014 against /etc text files and home-directory dotfiles.",
+  "(a) the 610 bytes reside in the record \u2014 a resident data attribute; (b) the record holds pointers to nonresident extents; outgrowing one record means a base file record plus overflow records.",
+  "Uncommitted: undone, as if it never began; committed: redone; the metadata ends consistent, with the log bounded by the checkpoint; user data was never the promise.",
+  "Naming: the single tree against the object namespace; configuration: /etc text against the registry; user seat: terminal and pipe against session and kernel GUI; composition: monolith against hybrid \u2014 each row priced both ways.",
+  "Three user sessions \u2014 A alive but detached, B attached to the console, C carried by RDP \u2014 plus session 0 for the system; only B holds the console.",
+  "Shared clauses: the write-ahead record, the commit marker, the checkpoint bound, and the redo-then-undo replay; shared honesty: metadata consistent, user data not guaranteed."
+ ],
+ "termNames": [
+  "HAL (hardware abstraction layer)",
+  "kernel (the Windows layer)",
+  "executive",
+  "environment subsystem",
+  "hybrid (the Windows composition)",
+  "registry",
+  "hive",
+  "key (registry)",
+  "value (registry)",
+  "master file table (MFT)",
+  "resident attribute",
+  "log file",
+  "change journal",
+  "session",
+  "fast user switching",
+  "Remote Desktop Protocol (RDP)",
+  "terminal server"
+ ],
+ "tableShapes": [
+  [
+   2,
+   5
+  ],
+  [
+   2,
+   9
+  ]
+ ],
+ "words": 9895
+}

@@ -1,0 +1,97 @@
+lesson_8.R
+{
+ "number": "8.R",
+ "title": "Unit 8 Completion Review",
+ "id": "os-unit-8-completion-review",
+ "prereq": [
+  "os-hierarchy-and-shell-lever",
+  "os-devices-as-files",
+  "os-signals-local-ipc-census",
+  "os-windows-pole"
+ ],
+ "sources": [
+  "cs-os-hlw3e-ch2-3-8",
+  "cs-os-osc10e-ch21"
+ ],
+ "concepts": [
+  "the unit census: four seats, four engine-verified flagships",
+  "the concept map: the boot tour to the shell to the tree to the devices to the signals to the pipeline to the Windows pole",
+  "the three bloodlines: everything-is-a-file, resolution, discipline",
+  "the honest trades recap: tree against letters, text against registry, catchable against uncatchable",
+  "the self-test ladder with worked answers",
+  "the drill week and the doorstep to protection and security"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>para>list>table>para>formula>callout>terms>heading>para>figure>para>para>para>heading>para>para>para>para>figure>example>callout>heading>para>para>para>para>algorithm>para>table>callout>para>heading>para>list>para>example>table>callout>heading>para>para>table>para>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 24,
+  "list": 2,
+  "table": 4,
+  "formula": 1,
+  "callout": 5,
+  "terms": 1,
+  "figure": 2,
+  "example": 2,
+  "algorithm": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "c35b80a2b43f391f",
+  "42bd107c115f044c"
+ ],
+ "quizKeys": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "exerciseAnswers": [
+  "The eight one-liners as pinned; /var/log/syslog = the root, then var, then var\u2019s log child, then the syslog file; the dot-dot walk lands /home/ash \u2192 /home \u2192 /, and a further .. stays at /.",
+  "sda \u2014 block, pair 8, 0 (the sd driver, the whole first disk); tty \u2014 character, the terminal stream; null \u2014 character, pair 1, 3, the sink that discards every byte; udev turned /dev from a static pile into a live, dynamically built view.",
+  "2 SIGINT the catchable Ctrl-C interrupt; 9 SIGKILL the uncatchable kill; 15 SIGTERM the polite default of kill(1); 18/19 SIGCONT/SIGSTOP the resume/stop pair; Ctrl-Z sends the catchable SIGTSTP cousin. Dispositions: default (terminate, core dump, stop, continue, ignore), catch, block, ignore \u2014 excepted only by 9 and 19.",
+  "The layers as listed, with the five executive managers; the five HKEY roots; the MFT \u2014 one row per file, small files held directly; the ledger \u2014 files, tree, text, pipes against objects, registry, graphical subsystem, API surface.",
+  "ls resolves at /usr/bin; ifconfig and useradd at /usr/sbin. With the fake ls planted in /usr/local/bin the fake runs \u2014 it sits earlier in the ordered list; typing /usr/bin/ls skips the walk and runs the real one.",
+  "755 = rwxr-xr-x; 644 = rw-r--r--; 700 = rwx------; rw-r----- = 640; the private directory wears 700 \u2014 nobody else even enters.",
+  "The sd family owns major 8; sda/sda1/sda2 = 8, 0 / 8, 1 / 8, 2, the partitions differing in minor alone; the graft is recorded in /etc/fstab with its options, visible live in /proc/mounts; names are seat numbers \u2014 a removed disk renumbers the rest \u2014 so the UUID, not the seat, is the stable identity.",
+  "The shell creates the pipe first, forks both children, wires cat\u2019s stdout to the write end and grep\u2019s stdin to the read end; 4,096 bytes cross in 1 write (about one-sixteenth of the ~64-KB capacity); grep prints 7 and exits 0; the shell reports the LAST command\u2019s status \u2014 0.",
+  "kill -15 4321: no handler \u2192 the default terminates it; handler \u2192 the cleanup-and-exit pattern runs. kill -9 4321: the kernel removes 4321, nothing consulted. Polite first because the handler is the cleanup chance; 19 stops a job cold and 18 thaws it, with Ctrl-Z sending the catchable SIGTSTP cousin.",
+  "Windows: one typed value under a registry key, one API; Unix: a line in a text file under /etc, edited with any editor, diffable and copyable. On a Unix fleet the /etc answer deploys \u2014 with the registry\u2019s bill named: uniformity bought at the price of one binary, centralised store.",
+  "Both disks and the stick live inside the one tree \u2014 device files under /dev, filesystems grafted at mount points recorded in /etc/fstab; settings are text under /etc; hardware is /dev with /proc beside it. The defense: the graft composes \u2014 every tool reaches every volume by walking, which no per-volume root can promise.",
+  "Three rungs \u2014 recall, combine, synthesize \u2014 with one question per seat on each of the first two rungs and the ports on the third; the bar: L1 verbatim, every L2 cold with every number, one L3 defended aloud; a failure names the seat to restudy.",
+  "A week in which keepers are re-derived on days 1, 2, 4 and 6 \u2014 the census, the device ledger, the dispositions, the trace and the ledger \u2014 while days 3 and 5 drill the exact numbers and the root names once each; day 7 re-runs the full ladder cold under the same bar."
+ ],
+ "termNames": [
+  "single tree",
+  "PATH",
+  "mode (the permission arithmetic)",
+  "device file",
+  "major and minor numbers",
+  "disposition",
+  "pipeline",
+  "registry",
+  "Master File Table",
+  "two-pole ledger"
+ ],
+ "tableShapes": [
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   2,
+   9
+  ],
+  [
+   3,
+   7
+  ]
+ ],
+ "words": 11842
+}

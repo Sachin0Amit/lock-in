@@ -1,0 +1,17 @@
+
+export const chapter8: Chapter = {
+  number: 8,
+  slug: 'the-linux-practice-pole',
+  title: 'The Linux Practice Pole',
+  summary:
+    'The practice pole, told small: one tree from / down (the single-root law, mount as hanging a smaller tree on a branch, PATH as the rule for finding doors), devices as files (a door with a worker behind it \u2014 block and character, major and minor, dd, mount, fstab, udev), signals and the local IPC census (the doorbell, the mail slot, the named mailbox, the toy telephone \u2014 kill, pipes, FIFOs, unix domain sockets), and the Windows pole across the room (the Registry as one big binder, NTFS and its journal, Terminal Services as the video-call room).',
+  status: 'complete',
+  lessons: [
+    lesson81,
+  lesson82,
+  lesson83,
+  lesson84,
+  lesson8R,
+  ],
+  plannedLessons: [],
+}

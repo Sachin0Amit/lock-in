@@ -1,0 +1,81 @@
+lesson_8.2
+{
+ "number": "8.2",
+ "title": "Devices as Files",
+ "id": "os-devices-as-files",
+ "prereq": [
+  "os-hierarchy-and-shell-lever",
+  "os-the-manager-layer-and-its-illusions"
+ ],
+ "sources": [
+  "cs-os-hlw3e-ch2-3-8",
+  "cs-os-hlw3e-ch1-5-6"
+ ],
+ "concepts": [
+  "the device-file census: reads and writes routed to drivers",
+  "block devices against character devices",
+  "the major-minor census: major 8 the sd family, the minor the instance",
+  "the dd honesty: the byte mover that never asks",
+  "mount and fstab: the graft and the ledger",
+  "udev: the dynamic /dev built from hotplug events"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>para>figure>para>callout>heading>para>para>table>para>para>para>figure>para>example>terms>para>heading>para>figure>para>para>para>table>para>list>heading>para>para>para>callout>para>heading>para>para>para>para>callout>para>example>heading>para>para>para>algorithm>para>para>example>para>terms>heading>para>para>callout>para>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 7,
+  "para": 35,
+  "figure": 3,
+  "callout": 4,
+  "table": 2,
+  "example": 3,
+  "terms": 2,
+  "list": 1,
+  "algorithm": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "5c66628b4c4a2334",
+  "3914abaae007d8b8",
+  "310154ae63eeb23e"
+ ],
+ "quizKeys": [
+  3,
+  0,
+  4,
+  2,
+  1
+ ],
+ "exerciseAnswers": [
+  "A character device (the leading c), permission 666, major 1 with minor 3 \u2014 the null sink: writes succeed and the bytes are discarded.",
+  "/dev/sda is a block device (fixed chunks, random access, buffered); /dev/tty and /dev/zero are character devices (streams: the controlling terminal; the endless zeros).",
+  "The kernel dispatches on major 8 to the sd driver; the driver sorts on minor \u2014 sda1 is minor 1, sda2 is minor 2; the partitions differ in minor only, because the major names the driver and the minor names the instance.",
+  "4,096 bytes (4 \u00d7 1,024); count= is the brake on an endless stream; aimed at a disk node, the same command is the destructive joke \u2014 never on a real disk.",
+  "Fields: device, mount point, type, options, then the two maintenance numbers; boot grafts sdb1\u2019s filesystem at /backup; umount /backup flushes the buffers, then detaches \u2014 and only then may the disk leave.",
+  "The static pile could not scale, and kernel-side management was dangerous \u2014 but pure user-space management could not boot. So devtmpfs makes the nodes kernel-side and udevd finishes them user-side; /dev ends up a live view built from hotplug events."
+ ],
+ "termNames": [
+  "device file (device node)",
+  "device driver",
+  "block device",
+  "character device",
+  "/dev/null",
+  "kind letter",
+  "hotplug",
+  "uevent",
+  "devtmpfs",
+  "udev (udevd)",
+  "/dev/disk/by-id"
+ ],
+ "tableShapes": [
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   8
+  ]
+ ],
+ "words": 8989
+}

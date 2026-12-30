@@ -1,0 +1,83 @@
+lesson_8.3
+{
+ "number": "8.3",
+ "title": "Signals and the Local IPC Census",
+ "id": "os-signals-local-ipc-census",
+ "prereq": [
+  "os-devices-as-files",
+  "os-thread-libraries-ipc"
+ ],
+ "sources": [
+  "cs-os-hlw3e-ch2-3-8",
+  "cs-os-hlw3e-ch1-5-6"
+ ],
+ "concepts": [
+  "the signal census: 2 SIGINT, 9 SIGKILL, 15 SIGTERM, 18 SIGCONT, 19 SIGSTOP",
+  "the disposition census: default, catch, block, ignore \u2014 the two exceptions",
+  "the kill walk: the polite 15 against the uncatchable 9",
+  "the local IPC census: pipe, FIFO, unix domain socket",
+  "the pipeline trace: 4,096 bytes, 1 pipe write, 7 matches",
+  "the exit honesty: the pipeline status is the LAST command exit"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>para>para>para>para>callout>heading>para>para>figure>para>para>para>para>para>para>example>table>terms>callout>para>heading>para>list>para>para>para>table>para>para>heading>para>para>para>para>example>callout>para>heading>para>para>figure>para>para>para>para>para>table>para>terms>heading>para>algorithm>para>para>example>para>para>list>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 39,
+  "callout": 4,
+  "figure": 2,
+  "example": 3,
+  "table": 3,
+  "terms": 2,
+  "list": 2,
+  "algorithm": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "15b3d588af02e7cf",
+  "49ef44de9ca443fa"
+ ],
+ "quizKeys": [
+  1,
+  0,
+  2,
+  4,
+  3
+ ],
+ "exerciseAnswers": [
+  "2 the interrupt \u00b7 15 the polite ask \u00b7 9 the last word \u00b7 SIGTSTP the catchable stop \u00b7 18 the resume.",
+  "Block on the empty read \u00b7 block on the full write \u00b7 one comfortable single write for 4,096 bytes.",
+  "Cleanup on 4321 \u00b7 default terminate on 1329 \u00b7 removed outright on the -9.",
+  "No shared ancestor \u2192 the FIFO, met by path \u00b7 both ways \u2192 the unix domain socket.",
+  "Status 0 \u2014 the last command\u2019s; the large file rides the blocking instead of skipping it.",
+  "(a) 9 and 19 \u00b7 (b) the last word and the handcuffs \u00b7 (c) 18 resumes; Ctrl-Z sent the catchable SIGTSTP."
+ ],
+ "termNames": [
+  "signal",
+  "foreground process",
+  "catchable",
+  "uncatchable",
+  "signal handler",
+  "pipe",
+  "FIFO",
+  "unix domain socket",
+  "capacity of a pipe",
+  "blocking read, blocking write"
+ ],
+ "tableShapes": [
+  [
+   4,
+   6
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   4,
+   3
+  ]
+ ],
+ "words": 8475
+}

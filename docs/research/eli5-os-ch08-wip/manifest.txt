@@ -1,0 +1,5 @@
+part-eli5-os81.ts 81 lesson81 blocks 147-988, lesson 4360-4374 88
+part-eli5-os82.ts 82 lesson82 blocks 989-1727, lesson 4375-4389 76
+part-eli5-os83.ts 83 lesson83 blocks 1728-2624, lesson 4390-4404 88
+part-eli5-os84.ts 84 lesson84 blocks 2625-3622, lesson 4405-4419 98
+part-eli5-os8R.ts 8R lesson8R blocks 3623-4359, lesson 4420-4433 90

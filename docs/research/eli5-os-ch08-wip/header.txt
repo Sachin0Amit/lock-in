@@ -1,0 +1,146 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Operating Systems - chapter 8 "The Linux Practice Pole"
+ * (whole-chapter 5-of-5: CS RUN 40, 2026-12-09 — opened at lesson 1 and
+ * closed in one run by the swarm: fifteen part files (a recycle wiped
+ * the first wave-1 delivery — the three seats relaunched clean); the
+ * pins engine ALL GREEN 23/33 before any prose — OUR OWN FHS census,
+ * the PATH resolution walk (ls to /usr/bin, ifconfig to /usr/sbin),
+ * the chmod arithmetic (755/644/700), the signal census (2 SIGINT /
+ * 9 SIGKILL / 15 SIGTERM / 18 SIGCONT / 19 SIGSTOP), the local IPC
+ * census (pipe, FIFO, unix domain socket), the pipeline trace
+ * (4,096 bytes, 1 pipe write, 7 matches, the LAST command's exit),
+ * the device census (block vs character, major 8 the sd family), and
+ * the two-pole ledger (the registry's five HKEY roots against /etc's
+ * single tree).
+ *
+ PROVENANCE: ground = cs-os-hlw3e-ch2-3-8 (Brian Ward, How Linux Works
+ * 3e ch.2 hierarchy + ch.3 devices + ch.8 processes, banked extracts)
+ * + cs-os-osc10e-ch21 (the Windows 10 pole, banked) + cs-os-hlw3e-
+ * ch1-5-6 (the boot-tour extracts).
+ * STUDY-NEVER-REPRODUCE absolute: every page table, reference string,
+ * trace, figure, quiz item and exercise below is OUR OWN,
+ * engine-pinned in scripts/pins_os8.py and closed per-lesson by the Z
+ * census (verify-cs-os-ch08.ts).
+ */
+// ==================== seat 81 — part-os81-a.ts ====================
+
+// ==================== seat 8.1, part a — The Hierarchy and the Shell Lever ====================
+// Figure builders: THE SINGLE TREE (the FHS census) + THE PATH WALK (first match wins) — both used in this part.
+
+function os81SingleTreeSvg(): string {
+  const F = 'font-family="ui-sans-serif, system-ui, sans-serif"'
+  const halo = 'stroke="#ffffff" stroke-width="3" paint-order="stroke"'
+  const dirs: [string, string, string][] = [
+    ['/bin', 'the binaries — the ready-to-run programs', 'the basic commands, in binary form'],
+    ['/etc', 'the configuration — the system’s setup files', 'text files — one service, one file'],
+    ['/home', 'the users — the personal directories', 'one subtree per regular user — /home/ash'],
+    ['/var', 'the variable data — what programs record', 'system logging, caches — /var/log'],
+    ['/usr', 'the bulk — most of the user-space system', 'a large second hierarchy — /usr/bin, /usr/sbin'],
+    ['/tmp', 'the scratch — small, temporary files', 'world-writable, often wiped at boot'],
+    ['/proc', 'the live kernel view — system statistics', 'processes and kernel parameters as files'],
+    ['/dev', 'the devices — the device files', 'looks like a file, reaches a driver — 8.2'],
+  ]
+  const leftCol = dirs
+    .slice(0, 4)
+    .map(([name, line, note], i) => {
+      const y = 136 + i * 74
+      return `<line x1="30" y1="${y + 33}" x2="52" y2="${y + 33}" stroke="#d97706" stroke-width="1.4"/>
+  <rect x="52" y="${y}" width="316" height="66" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="66" y="${y + 20}" font-size="12" font-weight="700" fill="#1e293b" ${halo} ${F}>${name}</text>
+  <text x="66" y="${y + 38}" font-size="10.5" fill="#334155" ${halo} ${F}>${line}</text>
+  <text x="66" y="${y + 54}" font-size="10" fill="#64748b" ${F}>${note}</text>`
+    })
+    .join('\n  ')
+  const rightCol = dirs
+    .slice(4)
+    .map(([name, line, note], i) => {
+      const y = 136 + i * 74
+      return `<line x1="730" y1="${y + 33}" x2="708" y2="${y + 33}" stroke="#d97706" stroke-width="1.4"/>
+  <rect x="392" y="${y}" width="316" height="66" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="406" y="${y + 20}" font-size="12" font-weight="700" fill="#1e293b" ${halo} ${F}>${name}</text>
+  <text x="406" y="${y + 38}" font-size="10.5" fill="#334155" ${halo} ${F}>${line}</text>
+  <text x="406" y="${y + 54}" font-size="10" fill="#64748b" ${F}>${note}</text>`
+    })
+    .join('\n  ')
+  return `<svg viewBox="0 0 760 584" role="img" aria-label="The single tree: the root directory / at the top, with the eight FHS directories as two columns of branches — /bin the binaries, /etc the configuration, /home the users, /var the variable data, /usr the bulk, /tmp the scratch, /proc the live kernel view, /dev the devices. Two lower bands: mount grafts a filesystem into the tree at a mount point, never a new drive letter — the 8.4 contrast; and path resolution from the root down — /var/log/syslog equals the root, then var, then its log child, then the syslog file." xmlns="http://www.w3.org/2000/svg">
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE SINGLE TREE — ONE ROOT, THE FHS CENSUS</text>
+
+  <rect x="310" y="42" width="140" height="34" rx="8" fill="#2563eb"/>
+  <text x="380" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff" ${F}>/ — the root</text>
+  <line x1="380" y1="76" x2="380" y2="102" stroke="#2563eb" stroke-width="1.6"/>
+  <line x1="30" y1="102" x2="730" y2="102" stroke="#2563eb" stroke-width="1.6"/>
+  <line x1="30" y1="102" x2="30" y2="391" stroke="#d97706" stroke-width="1.4"/>
+  <line x1="730" y1="102" x2="730" y2="391" stroke="#d97706" stroke-width="1.4"/>
+
+  ${leftCol}
+  ${rightCol}
+
+  <rect x="24" y="444" width="712" height="58" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="380" y="466" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed" ${halo} ${F}>MOUNT GRAFTS A FILESYSTEM INTO THE TREE — at a mount point, as a subtree</text>
+  <text x="380" y="486" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>a new disk never appears as a new drive letter — one namespace for everything (the 8.4 contrast)</text>
+
+  <rect x="24" y="514" width="712" height="58" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  <text x="380" y="536" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" ${halo} ${F}>PATH RESOLUTION — /var/log/syslog = / → var → log → syslog</text>
+  <text x="380" y="556" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>resolved from the root down, one hop per name: the root, its var child, the log child, the syslog file</text>
+</svg>`
+}
+
+function os81PathWalkSvg(): string {
+  const F = 'font-family="ui-sans-serif, system-ui, sans-serif"'
+  const halo = 'stroke="#ffffff" stroke-width="3" paint-order="stroke"'
+  const dirNames = ['/usr/local/sbin', '/usr/local/bin', '/usr/sbin', '/usr/bin', '/sbin', '/bin']
+  const dirBoxes = dirNames
+    .map((name, i) => {
+      const x = 126 + i * 104
+      return `<rect x="${x}" y="100" width="98" height="52" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="${x + 49}" y="119" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d97706" ${F}>${i + 1}</text>
+  <text x="${x + 49}" y="141" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b" ${halo} ${F}>${name}</text>`
+    })
+    .join('\n  ')
+  const walkCells = (y: number, marks: string[]) =>
+    marks
+      .map((m, i) => {
+        const x = 126 + i * 104
+        const hit = m.startsWith('*')
+        const label = hit ? m.slice(1) : m
+        if (hit) {
+          return `<rect x="${x}" y="${y}" width="98" height="46" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="${x + 49}" y="${y + 20}" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed" ${F}>${label}</text>
+  <text x="${x + 49}" y="${y + 37}" text-anchor="middle" font-size="10" font-weight="700" fill="#7c3aed" ${F}>FIRST MATCH</text>`
+        }
+        const later = m === 'not reached'
+        return `<rect x="${x}" y="${y}" width="98" height="46" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.1"${later ? ' stroke-dasharray="4 3"' : ''}/>
+  <text x="${x + 49}" y="${y + 28}" text-anchor="middle" font-size="10" fill="${later ? '#334155' : '#64748b'}" ${F}>${label}</text>`
+      })
+      .join('\n  ')
+  return `<svg viewBox="0 0 760 430" role="img" aria-label="The PATH walk: the ordered list PATH equals /usr/local/sbin, /usr/local/bin, /usr/sbin, /usr/bin, /sbin, /bin, drawn as six numbered directories searched left to right. Below, two resolution traces: ls misses in the first three directories and is found at /usr/bin — the first match; ifconfig is found one lane earlier at /usr/sbin; the later directories are never reached. A red band names the shadow attack: a fake ls planted in /usr/local/bin, searched second, runs instead of the real /usr/bin/ls — the first match wins. A teal band explains the local lanes: /usr/local holds the administrator’s own software, searched before the system’s." xmlns="http://www.w3.org/2000/svg">
+  <text x="380" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE PATH WALK — THE ORDERED LIST, FIRST MATCH WINS</text>
+
+  <rect x="36" y="36" width="688" height="44" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="380" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b" ${halo} ${F}>PATH = /usr/local/sbin : /usr/local/bin : /usr/sbin : /usr/bin : /sbin : /bin</text>
+  <text x="380" y="70" text-anchor="middle" font-size="10" fill="#64748b" ${F}>the ordered list — searched left to right, colon by colon</text>
+
+  ${dirBoxes}
+
+  <rect x="26" y="168" width="92" height="46" rx="8" fill="#2563eb"/>
+  <text x="72" y="189" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff" ${F}>ls</text>
+  <text x="72" y="205" text-anchor="middle" font-size="9.5" fill="#ffffff" ${F}>the walk</text>
+  ${walkCells(168, ['no ls', 'no ls', 'no ls', '*ls', 'not reached', 'not reached'])}
+
+  <rect x="26" y="226" width="92" height="46" rx="8" fill="#2563eb"/>
+  <text x="72" y="247" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" ${F}>ifconfig</text>
+  <text x="72" y="263" text-anchor="middle" font-size="9.5" fill="#ffffff" ${F}>the walk</text>
+  ${walkCells(226, ['no ifconfig', 'no ifconfig', '*ifconfig', 'not reached', 'not reached', 'not reached'])}
+
+  <rect x="36" y="290" width="688" height="64" rx="10" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="380" y="312" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626" ${halo} ${F}>THE SHADOW ATTACK — a fake ls planted in /usr/local/bin (searched second) runs INSTEAD of /usr/bin/ls</text>
+  <text x="380" y="334" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>the first match wins — order is the security; useradd, like ifconfig, resolves at /usr/sbin, the admin lane</text>
+
+  <rect x="36" y="366" width="688" height="48" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  <text x="380" y="386" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" ${F}>WHY THE LOCAL LANES COME FIRST</text>
+  <text x="380" y="402" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>/usr/local is where the administrator’s own software goes — searched before the system’s /usr/bin</text>
+</svg>`
+}
+

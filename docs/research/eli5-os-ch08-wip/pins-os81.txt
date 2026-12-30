@@ -1,0 +1,85 @@
+lesson_8.1
+{
+ "number": "8.1",
+ "title": "The Hierarchy and the Shell Lever",
+ "id": "os-hierarchy-and-shell-lever",
+ "prereq": [
+  "os-unit-7-completion-review",
+  "os-a-linux-boots-the-live-tour"
+ ],
+ "sources": [
+  "cs-os-hlw3e-ch2-3-8",
+  "cs-os-hlw3e-ch1-5-6"
+ ],
+ "concepts": [
+  "the single tree: one root, mount grafts, the drive-letter contrast",
+  "the path resolution walk: /var/log/syslog read root down",
+  "the FHS census: bin, etc, home, var, usr, tmp, proc, dev",
+  "the PATH walk: the first match wins, the shadow attack",
+  "the permissions trio: r4 w2 x1, the 755/644/700 arithmetic",
+  "the shell lever: read, expand, resolve, fork, exec, wait"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>para>callout>heading>para>callout>para>para>algorithm>para>para>terms>heading>para>figure>table>example>para>callout>heading>para>para>algorithm>figure>example>para>callout>para>heading>para>para>figure>example>para>callout>para>para>callout>heading>para>para>equation>figure>example>formula>para>para>para>callout>callout>terms>heading>para>callout>para>algorithm>figure>para>para>para>para>para>callout>para>list>callout>para>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 7,
+  "para": 33,
+  "callout": 11,
+  "algorithm": 3,
+  "terms": 3,
+  "figure": 5,
+  "table": 1,
+  "example": 4,
+  "equation": 1,
+  "formula": 1,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "65304dd110b44195",
+  "32ca5c556b49d3a1",
+  "9f4c5f4ef565cc94",
+  "fba3ea635564d5a1",
+  "8ed3be60f02bdee1"
+ ],
+ "quizKeys": [
+  2,
+  0,
+  1,
+  4,
+  3
+ ],
+ "exerciseAnswers": [
+  "/var/log/syslog = the root \u2192 var \u2192 log \u2192 syslog: the variable-data directory, its logging lane, the file \u2014 one hop per name, from the root down.",
+  "/bin binaries \u00b7 /etc configuration \u00b7 /home users \u00b7 /var variable data \u00b7 /usr bulk \u00b7 /tmp scratch \u00b7 /proc live kernel view \u00b7 /dev devices \u2014 the log at /var/log, the user under /home, the process under /proc.",
+  "755 = rwxr-xr-x; 644 = rw-r--r--; 700 = rwx------ \u2014 and on a 644 file the owner reads and writes while group and other read only.",
+  "ls \u2192 /usr/bin, ifconfig \u2192 /usr/sbin, useradd \u2192 /usr/sbin; the planted fake in /usr/local/bin runs because it is the first match \u2014 it shadows the real /usr/bin/ls.",
+  "read the line; expand *.txt to the matching filenames; resolve ls at /usr/bin (first match); fork the child; exec /usr/bin/ls in the child with the expanded words; wait for the exit status \u2014 then the prompt returns.",
+  "cd must run in the shell itself because a forked child could never change the parent shell\u2019s working directory; from /home/ash/bin, cd .. walks /home/ash \u2192 /home \u2192 /, and the fourth stays at / \u2014 the root is its own parent."
+ ],
+ "termNames": [
+  "root directory",
+  "path",
+  "absolute path",
+  "relative path",
+  "mount point",
+  "current working directory",
+  "mode",
+  "permission bit",
+  "the three classes",
+  "shell",
+  "REPL",
+  "glob",
+  "environment variable",
+  "built-in",
+  "pipeline"
+ ],
+ "tableShapes": [
+  [
+   3,
+   8
+  ]
+ ],
+ "words": 10048
+}
