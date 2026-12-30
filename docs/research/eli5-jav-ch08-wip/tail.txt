@@ -6,7 +6,7 @@ export const chapter8: Chapter = {
   number: 8,
   slug: 'the-effective-craft',
   title: 'The Effective Craft',
-  summary: 'The professional idioms: the creation census (the five static-factory wins, the telescoping problem priced, the builder walk with the named call sites, the utility and DI verdicts, the Integer cache), the immutability playbook (the recipe promoted from the concurrency chapter into the creation craft, the exposure bug with the defensive-copy fix, the equals/hashCode craft deepened, the with-pattern), and the pitfalls census with the ecosystem tour (the six traps and their fixes, Maven and Gradle, the JUnit test discipline, the coverage honesty).',
+  summary: 'How do the pros build their objects? This chapter met the professional idioms. First the creation census — the five static-factory wins, the telescoping problem priced, the builder walk with the named call sites, the utility and DI verdicts, and the Integer cache. Then the immutability playbook — the recipe promoted from the concurrency chapter into the creation craft, the exposure bug with the defensive-copy fix, the equals/hashCode craft deepened, and the with-pattern. Last, the pitfalls census with the ecosystem tour — the six traps and their fixes, Maven and Gradle, the JUnit test discipline, and the coverage honesty. Birth, seals, and the toolbox around them.',
   status: 'complete',
   lessons: [
   lesson81,

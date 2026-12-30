@@ -6,46 +6,46 @@ export const blocks81a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The gap between a student’s Java and a professional’s is rarely syntax. Both write the same keywords, call the same libraries, compile with the same compiler; the difference is that the professional makes better choices at the few doors where a choice, once made, is read at every call site forever. Object creation is the first of those doors. Chapter 3 opened it honestly with the constructor census; this chapter — the craft chapter — walks the whole creation corridor, and lesson 8.1 owns the idioms a professional reaches for when a plain constructor stops being the right answer. Lesson 8.2 then takes the object the builder hands over and guards its state with the immutability playbook; lesson 8.3 prices the professional pitfalls; the unit review recites the whole chapter as one craft census.',
+    text: 'Here is a puzzle. A student’s Java and a professional’s Java use the same keywords. They call the same libraries. They compile with the same compiler. So where is the gap? The gap is rarely **syntax** — the grammar of the language. The gap is the choices. A professional chooses better at the few doors where a choice, once made, is read at every call site forever. Object creation is the first of those doors. Chapter 3 opened it honestly with the constructor census. This chapter — the craft chapter — walks the whole creation corridor. Lesson 8.1 owns the **idioms** — the habits the professionals share — for the moment when a plain constructor stops being the right answer. Lesson 8.2 then takes the object the builder hands over. It guards that object’s state with the immutability playbook. Lesson 8.3 prices the professional pitfalls. The unit review recites the whole chapter as one craft census.',
   },
   {
     kind: 'para',
-    text: 'Start the census the way the club starts a season: by counting. Every object the Sahyadri Trek Club will ever hold — the five members, the three trails, the itineraries — came into being through a door somebody chose. The plain constructor of lesson 3.1 is one door. The static factory is a second, and it carries five wins the constructor cannot offer. The builder is a third, built for the moment a parameter list grows past reading. And the census has negative doors too — the private constructor that refuses instantiation outright, and the dependency that is passed in rather than reached for. Because Java is garbage collected, the census also has a far end: references that outlive their work, and the honest way to close a resource when the last user walks away.',
+    text: 'Start the census the way the club starts a season: by counting. Every object the Sahyadri Trek Club will ever hold came into being through a door somebody chose. The five members — objects. The three trails — objects. The itineraries — objects too. Each one was born through a door. The plain **constructor** of lesson 3.1 — the birth method that sets a new object’s first facts — is one door. The **static factory** — a named class method that hands you an object instead of you typing new — is a second door. It carries five wins the constructor cannot offer. The **builder** — a helper object that collects the facts one at a time and then makes the real thing — is a third door. It is built for the moment a parameter list grows past reading. And the census has negative doors too. One is the private constructor that refuses instantiation outright — no objects may be born there. Another is the dependency that is passed in rather than reached for. And because Java is **garbage collected** — a quiet cleaner picks up objects nobody uses anymore — the census also has a far end. References can outlive their work. And there is an honest way to close a resource when the last user walks away.',
   },
   {
     kind: 'terms',
     items: [
       {
         term: 'Static factory method',
-        def: 'A public static method that returns an instance of its class — Trail.of("Kalsubai", 1646) is the club’s example, first met in lesson 3.1 and priced in full here. It is not the Factory Method pattern of the design-pattern books: no subclassing, no parallel hierarchy — just a named, static door to an object.',
+        def: 'A public static method that returns an instance of its class. Trail.of("Kalsubai", 1646) is the club’s example — first met in lesson 3.1, priced in full here. In plain words: a named class method that hands you a ready object. And it is not the Factory Method pattern of the design-pattern books. No subclassing. No parallel hierarchy. Just a named, static door to an object.',
       },
       {
         term: 'Conventional factory names',
-        def: 'from · of · valueOf · getInstance — the names the platform itself uses and the names readers expect. A factory hiding behind an invented private name is a door nobody finds; the conventions keep every door visible.',
+        def: 'from · of · valueOf · getInstance — the names the platform itself uses, and the names readers expect. A factory hiding behind an invented private name is a door nobody finds. The conventions keep every door visible. Use the names people already know.',
       },
       {
         term: 'Telescoping constructor pattern',
-        def: 'The ladder of constructors that grows one optional parameter at a time — the club’s Trip went 2 → 4 → 6 — each rung delegating to the next, until the call site is a row of unnamed positions the reader must count.',
+        def: 'The ladder of constructors that grows one optional parameter at a time — the club’s Trip went 2 → 4 → 6. Each rung delegates to the next, until the call site is a row of unnamed positions the reader must count. Counting positions is exactly how the silent swap sneaks in.',
       },
       {
         term: 'Builder pattern',
-        def: 'A staging object that takes the required facts at its own door, names every optional parameter at its call site — .seats(12) says which number is the seats — and hands back one immutable object through a single build() door.',
+        def: 'A staging object that takes the required facts at its own door. It names every optional parameter at its call site — .seats(12) says which number is the seats. And it hands back one immutable object through a single build() door. Nothing real exists until build() says so.',
       },
       {
         term: 'Instance control',
-        def: 'The class’s power to decide which instances exist: cache one, share it, guarantee a singleton. A constructor cannot promise it; a factory can.',
+        def: 'The class’s power to decide which instances exist: cache one, share it, guarantee a singleton. A constructor cannot promise that. A factory can.',
       },
       {
         term: 'Dependency injection',
-        def: 'Passing an underlying resource IN through a constructor parameter — the roster tool handed the ledger — instead of the class reaching out and building its own.',
+        def: 'Passing an underlying resource IN through a constructor parameter — the roster tool handed the ledger — instead of the class reaching out and building its own. The tool owns its work; somebody else owns the ledger.',
       },
       {
         term: 'Obsolete reference',
-        def: 'A reference the program will never dereference again, still naming an object the collector cannot see is garbage. The pop-from-the-stack idiom nulls it at the moment it dies.',
+        def: 'A reference the program will never read again, still naming an object — so the collector cannot see that the object is garbage. The pop-from-the-stack idiom nulls it, wiping the cell at the moment it dies.',
       },
       {
         term: 'The Integer cache',
-        def: 'Integer.valueOf keeps one box for each value from −128 to 127. Two boxed 100s compare true with == because they are the same box; two boxed 200s compare false because each is fresh.',
+        def: 'Integer.valueOf keeps one box for each value from −128 to 127. Two boxed 100s compare true with == because they are the same box. Two boxed 200s compare false because each is fresh. Same numbers, different luck — that is the trap.',
       },
     ],
   },
@@ -53,7 +53,7 @@ export const blocks81a: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'Creation is a design decision, not a formality',
-    text: 'Every door in this census is visible to the compiler, and that is the whole point. A positional constructor tells the compiler only the TYPES of the arguments; a named factory, and a named builder parameter, tell the reader — and the reviewer, and the examiner — what each value MEANS. Lesson 7.1’s silent-wrong-number lesson was that the most dangerous bug is the one that raises no exception; the creation idioms are the structural cure for the same disease at the moment of birth. Choose the door that makes the wrong call hard to write.',
+    text: 'Every door in this census is visible to the compiler — and that is the whole point. A positional constructor tells the compiler only the TYPES of the arguments. A named factory, and a named builder parameter, tell the reader what each value MEANS. The reviewer sees it too. So does the examiner. Lesson 7.1’s silent-wrong-number lesson was this: the most dangerous bug is the one that raises no exception. The creation idioms are the structural cure for that same disease, given at the moment of birth. So choose the door that makes the wrong call hard to write. That one sentence is the whole chapter.',
   },
   {
     kind: 'heading',
@@ -61,7 +61,7 @@ export const blocks81a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Lesson 3.1 took the club’s Member class through its constructor census: three doors — the full six-fact form, the three-fact newcomer form, the blank census form — all named Member, all invoked with new. The constructor is honest machinery, and nothing in this lesson retires it. But a constructor carries two structural limits that no good naming can repair: its name is always the class name, so every door of the census reads identically at the call site; and every call must allocate a fresh object, because the constructor’s whole contract is new. A static factory method is the second door a class can offer — a public static method that returns an instance. The club has been quietly using one since chapter 3, in Trail.of("Kalsubai", 1646), and it is time to price what that of is buying.',
+    text: 'Lesson 3.1 took the club’s Member class through its constructor census. Three doors: the full six-fact form, the three-fact newcomer form, the blank census form. All named Member. All invoked with new. The constructor is honest machinery, and nothing in this lesson retires it. But a constructor carries two structural limits. No good naming can repair either one. First, its name is always the class name — so every door of the census reads identically at the call site. Second, every call must allocate a fresh object, because the constructor’s whole contract is new. A static factory method is the second door a class can offer — a public static method that returns an instance. The club has been quietly using one since chapter 3, in Trail.of("Kalsubai", 1646). It is time to price what that of is buying.',
   },
   {
     kind: 'algorithm',
@@ -94,16 +94,16 @@ export const blocks81a: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'The creation doors. One class Trail offers the constructor door and the static-factory door side by side: the constructor is safe but silent — its name is fixed to the class name, every call must allocate, the return type is exactly Trail — while the factory carries the five wins (a name, no new-object obligation, any return type, instance control, the provider door) and produces the very same Trail objects.',
+    caption: 'The creation doors. One class, Trail, offers two doors side by side: the constructor door and the static-factory door. The constructor is safe but silent — its name is fixed to the class name, every call must allocate, the return type is exactly Trail. The factory carries the five wins (a name, no new-object obligation, any return type, instance control, the provider door) — and it produces the very same Trail objects.',
     svg: jav81DoorsSvg(),
   },
   {
     kind: 'para',
-    text: 'Price the wins one at a time, against the constructor door. The first is a NAME. A constructor’s name is the class name — every door of the 3.1 census read new Member(...) — so the call site cannot say which door it took or what the creation means. A factory has a whole dictionary: of names an aggregation, from a conversion, valueOf the verbose alternative, getInstance the instance a parameter set describes. Trail.of("Kalsubai", 1646) tells the reader that the two facts aggregate into the trail. The second win is the no-new-object obligation. A constructor must allocate; a factory may hand back something it already had. The platform’s Boolean.valueOf(true) never creates — it returns one of the two constants on every call — which is caching made law, and which quietly opens the door to the fourth win before we reach it.',
+    text: 'Price the wins one at a time, against the constructor door. The first win is a NAME. A constructor’s name is the class name. Every door of the 3.1 census read new Member(...). So the call site cannot say which door it took, or what the creation means. A factory has a whole dictionary. of names an aggregation. from names a conversion. valueOf is the verbose alternative. getInstance hands over the instance a parameter set describes. Trail.of("Kalsubai", 1646) tells the reader that the two facts aggregate into the trail. The second win is the no-new-object obligation. A constructor must allocate. A factory may hand back something it already had. The platform’s Boolean.valueOf(true) never creates — it returns one of the two constants on every call. That is caching made law. And it quietly opens the door to the fourth win before we reach it.',
   },
   {
     kind: 'para',
-    text: 'The third win is any return TYPE. A constructor must return exactly its own class; a factory may declare an interface and keep the implementing class private — the caller gets the behaviour without the implementation, and the library may swap implementations without telling anyone. The fourth is instance CONTROL: because the factory decides what to return, it can guarantee that one instance, or a dozen, or none exist — the singleton is the case the examinations love, and a factory-backed singleton can even change its mind later without breaking its callers. The fifth is the provider door: the factory may return a class that did not exist — that had not been written — when the factory itself was written, provided implementers register themselves at start-up; whole frameworks stand on that one freedom, and the database-connectivity world is the classic. Five wins, priced; the constructor keeps one honest virtue, and it matters — it is the door every reader knows how to look for.',
+    text: 'The third win is any return TYPE. A constructor must return exactly its own class. A factory may declare an interface and keep the implementing class private. The caller gets the behaviour without the implementation. And the library may swap implementations without telling anyone. The fourth win is instance CONTROL. Because the factory decides what to return, it can guarantee that one instance, or a dozen, or none exist. The singleton is the case the examinations love. And a factory-backed singleton can even change its mind later without breaking its callers. The fifth win is the provider door. The factory may return a class that did not exist — that had not even been written — when the factory itself was written. Provided implementers register themselves at start-up. Whole frameworks stand on that one freedom. The database-connectivity world is the classic. Five wins, priced. The constructor keeps one honest virtue, and it matters: it is the door every reader knows how to look for.',
   },
   {
     kind: 'table',
@@ -121,11 +121,11 @@ export const blocks81a: Block[] = [
     kind: 'callout',
     tone: 'historical',
     title: 'The platform’s own factories',
-    text: 'None of this is club invention. Integer.valueOf and Boolean.valueOf are the platform’s caching factories; BigInteger.valueOf converts a long into a big number; EnumSet.of aggregates enum constants into a set whose implementing class the caller never learns; List.of and Map.of build the immutable collections. The professional reads these names as promises — of aggregates, from converts, valueOf boxes, getInstance hands over the described instance — and writes the same promises into the club’s classes. A strangely named factory is a door hidden behind the bookcase; the conventional names are how the club keeps every door findable.',
+    text: 'None of this is club invention. The platform itself works this way. Integer.valueOf and Boolean.valueOf are the platform’s caching factories. BigInteger.valueOf converts a long into a big number. EnumSet.of aggregates enum constants into a set whose implementing class the caller never learns. List.of and Map.of build the immutable collections. The professional reads these names as promises: of aggregates, from converts, valueOf boxes, getInstance hands over the described instance. Then the professional writes the same promises into the club’s classes. A strangely named factory is a door hidden behind the bookcase. The conventional names are how the club keeps every door findable.',
   },
   {
     kind: 'para',
-    text: 'Take the census to the trails, where chapter 3 first cashed it. The club’s three-trail roster — Kalsubai at 1,646 metres, Harishchandragad at 1,422, Rajgad at 1,318 — builds through the factory door in three named calls, and the altitude census rides unchanged: 1,646 + 1,422 + 1,318 = 4,386 metres, the same pin lesson 3.1 totalled through constructors. The factory changed the READING of the roster, not its arithmetic — the objects come out identical, the call sites come out honest. That is the pattern of every win in this chapter: the doors never change what the program computes; they change what the program can be caught not saying.',
+    text: 'Take the census to the trails, where chapter 3 first cashed it. The club’s three-trail roster — Kalsubai at 1,646 metres, Harishchandragad at 1,422, Rajgad at 1,318 — builds through the factory door in three named calls. And the altitude census rides unchanged: 1,646 + 1,422 + 1,318 = 4,386 metres. The same pin lesson 3.1 totalled through constructors. The factory changed the READING of the roster, not its arithmetic. The objects come out identical. The call sites come out honest. That is the pattern of every win in this chapter. The doors never change what the program computes. They change what the program can be caught not saying.',
   },
   {
     kind: 'equation',
@@ -136,23 +136,23 @@ export const blocks81a: Block[] = [
     kind: 'example',
     title: 'Illustration 1. Price the constructor against the factory for three club creations',
     steps: [
-      'Take the first creation, the trail roster. Through the constructor door the entry reads new Trail("Kalsubai", 1646) — legal, safe, and anonymous; through the factory door it reads Trail.of("Kalsubai", 1646), and the word of says the two facts aggregate into one trail. The roster’s three entries — Kalsubai 1,646, Harishchandragad 1,422, Rajgad 1,318 — now read as three sentences instead of three counted positions.',
-      'So, price the first win: the name. A constructor can only ever be called Trail; the factory carries a verb, and the verb survives into every maintenance review. When the club adds a fourth trail next season, the new line reads like its sisters — through the constructor door it reads like every other Trail call the club ever wrote, whatever it meant.',
-      'Now, the second creation, the roster’s guide-paid flag. new Boolean(true) must mint a fresh object on every call; Boolean.valueOf(true) hands back the same constant, call after call, season after season. The no-new-object obligation is the second win, and the flag never costs an allocation again.',
-      'Check the third creation, the club’s one rate card. A RateCard.getInstance() factory can guarantee that the whole club shares one object — instance control, the fourth win — where a public constructor lets any caller mint a second card and the club’s fees quietly fork.',
-      'Hence three creations, three wins priced at real call sites — a name, no new-object obligation, instance control — and the two structural wins (any return type, the provider door) waiting in the type of the result. The constructor door would have built all three objects correctly; the factory door builds them readably.',
+      'Take the first creation, the trail roster. Through the constructor door the entry reads new Trail("Kalsubai", 1646) — legal, safe, and anonymous. Through the factory door it reads Trail.of("Kalsubai", 1646), and the word of says the two facts aggregate into one trail. The roster’s three entries — Kalsubai 1,646, Harishchandragad 1,422, Rajgad 1,318 — now read as three sentences instead of three counted positions.',
+      'So, price the first win: the name. A constructor can only ever be called Trail. The factory carries a verb, and the verb survives into every maintenance review. When the club adds a fourth trail next season, the new line reads like its sisters. Through the constructor door it reads like every other Trail call the club ever wrote — whatever it meant.',
+      'Now, the second creation, the roster’s guide-paid flag. new Boolean(true) must mint a fresh object on every call. Boolean.valueOf(true) hands back the same constant, call after call, season after season. The no-new-object obligation is the second win. The flag never costs an allocation again.',
+      'Check the third creation, the club’s one rate card. A RateCard.getInstance() factory can guarantee that the whole club shares one object — instance control, the fourth win. A public constructor would let any caller mint a second card, and the club’s fees would quietly fork.',
+      'Hence three creations, three wins priced at real call sites — a name, no new-object obligation, instance control. The two structural wins (any return type, the provider door) wait in the type of the result. The constructor door would have built all three objects correctly. The factory door builds them readably. Correct and readable — that is the prize.',
     ],
     answer: 'The factory door wins on reading, not arithmetic: the roster’s 4,386 metres, the flag’s zero allocations, the rate card’s one shared object — three creations, the same objects, better doors.',
   },
   {
     kind: 'para',
-    text: 'The honest census prices the losses too. A class that offers only factory doors — no public or protected constructor — cannot be subclassed, because a subclass constructor has no door to call through; that is sometimes a cost, and sometimes exactly the point, since composition and immutability (lesson 8.2’s whole business) both prefer a sealed class. The second loss is findability: constructors have their own section in the documentation, while a factory is just a method among methods, invisible to a reader who was never told its name. The conventions are the cure — from, of, valueOf, getInstance are the names a scanning reader recognises — but the deeper limit is structural, and it is the next section’s whole subject: factories, like constructors, take positional parameter lists, and a parameter list that grows stops being readable no matter which door it enters.',
+    text: 'The honest census prices the losses too. Loss one: a class that offers only factory doors — no public or protected constructor — cannot be subclassed. A subclass constructor has no door to call through. That is sometimes a cost. And sometimes it is exactly the point, since composition and immutability (lesson 8.2’s whole business) both prefer a sealed class. Loss two is findability. Constructors have their own section in the documentation. A factory is just a method among methods, invisible to a reader who was never told its name. The conventions are the cure — from, of, valueOf, getInstance are the names a scanning reader recognises. But the deeper limit is structural, and it is the next section’s whole subject. Factories, like constructors, take positional parameter lists. And a parameter list that grows stops being readable, no matter which door it enters.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The door that hides',
-    text: 'A factory named makeTrail or buildOne is a public method that behaves like a door and is documented like a method — the reader scanning for "how do I create one of these" walks straight past it. The professional’s rule: when the door is a factory, use the conventional name and say so in the class’s first line of documentation. The club’s Trail opens with the sentence "create trails through Trail.of" — six words that make the hidden door visible. And when the parameters grow past a handful, no name saves the positional list: that is the telescoping problem, and it is priced next.',
+    text: 'A factory named makeTrail or buildOne is a public method that behaves like a door and is documented like a method. The reader scanning for "how do I create one of these" walks straight past it. The professional’s rule: when the door is a factory, use the conventional name — and say so in the class’s first line of documentation. The club’s Trail opens with the sentence "create trails through Trail.of". Six words that make the hidden door visible. And when the parameters grow past a handful, no name saves the positional list. That is the telescoping problem, and it is priced next.',
   },
 ]
 
@@ -223,11 +223,11 @@ export const blocks81b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The club’s Trip class was born small, the way classes are. In the founding season it needed two facts — which trail, how many seats — and a two-parameter constructor was exactly the right door: every call read honestly, because two positions are two positions and nobody miscounts two. Trip("Kalsubai", 12) is ambiguous to no one. Then the club grew, and the class grew with it. Fees arrived, so the trail fee became a parameter; guides were booked by name, so the guide became a parameter; the guide’s own rate and the meeting-point transport followed later. Nobody made a bad decision at any single step — every addition was honest — and the class arrived at the 2026 season with a constructor ladder nobody could read.',
+    text: 'The club’s Trip class was born small, the way classes are. In the founding season it needed two facts. Which trail? How many seats? A two-parameter constructor was exactly the right door. Every call read honestly, because two positions are two positions, and nobody miscounts two. Trip("Kalsubai", 12) is ambiguous to no one. Then the club grew, and the class grew with it. Fees arrived, so the trail fee became a parameter. Guides were booked by name, so the guide became a parameter. The guide’s own rate and the meeting-point transport followed later. Nobody made a bad decision at any single step. Every addition was honest. And still the class arrived at the 2026 season with a constructor ladder nobody could read.',
   },
   {
     kind: 'para',
-    text: 'The ladder has a name, and the name is a warning: the telescoping constructor pattern. Each rung adds one more optional parameter and delegates upward — the 2-arg door inserts a default and calls the 4-arg, the 4-arg inserts its own defaults and calls the 6-arg — until one constructor, at the top, assigns every field. The mechanism works. It compiles, it runs, and the defaults live in exactly one place per rung — precisely the chaining discipline lesson 3.1 taught. What breaks is not the class but the call site, and the call site is where programs are read, reviewed and audited.',
+    text: 'The ladder has a name, and the name is a warning: the **telescoping constructor pattern**. Each rung adds one more optional parameter and delegates upward. The 2-arg door inserts a default and calls the 4-arg. The 4-arg inserts its own defaults and calls the 6-arg. At the top, one constructor assigns every field. The mechanism works. It compiles. It runs. The defaults live in exactly one place per rung — precisely the chaining discipline lesson 3.1 taught. What breaks is not the class. What breaks is the call site. And the call site is where programs are read, reviewed and audited.',
   },
   {
     kind: 'algorithm',
@@ -250,17 +250,17 @@ export const blocks81b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Now stand at the call site. The committee books the December Kalsubai walk — the trail fee 500 a seat, 12 seats, the guide Asha — and the program writes the 4-argument call Trip("Kalsubai", 500, 12, "Asha"). Thirty-three characters; two of them ints; none of them names. The compiler reads it perfectly: a String, an int, an int, a String — the types line up, the call compiles, the object is born. The reader gets nothing. Which number is the fee and which the seats? The source cannot say; the documentation must; and the maintenance programmer at two in the morning will not. This is the ambiguity the compiler cannot catch, because the compiler checks types, not meanings — and both orders of the two ints are perfectly typed.',
+    text: 'Now stand at the call site. The committee books the December Kalsubai walk — the trail fee 500 a seat, 12 seats, the guide Asha. The program writes the 4-argument call Trip("Kalsubai", 500, 12, "Asha"). Thirty-three characters. Two of them ints. None of them names. The compiler reads it perfectly: a String, an int, an int, a String. The types line up. The call compiles. The object is born. And the reader gets nothing. Which number is the fee? Which is the seats? The source cannot say. The documentation must. And the maintenance programmer at two in the morning will not. This is the ambiguity the compiler cannot catch, because the compiler checks types, not meanings — and both orders of the two ints are perfectly typed.',
   },
   {
     kind: 'para',
-    text: 'Price the failure mode, because it is worse than unreadable — it is silent. The swapped call Trip("Kalsubai", 12, 500, "Asha") compiles just as cleanly: a String, an int, an int, a String. It books a 12-rupee fee and 500 seats. The manifest is absurd — five hundred trekkers on one Kalsubai dawn — but the money looks right, because multiplication commutes: 12 × 500 = 6,000 = 500 × 12. The itinerary total is 6,000 + 2,400 = 8,400 either way, so even the club’s honest ledger check cannot flag the swap. That is lesson 7.1’s silent wrong number, echoed at the construction door: the program is wrong, the arithmetic agrees with itself, and nothing anywhere raises an exception.',
+    text: 'Price the failure mode, because it is worse than unreadable — it is silent. The swapped call Trip("Kalsubai", 12, 500, "Asha") compiles just as cleanly: a String, an int, an int, a String. But it books a 12-rupee fee and 500 seats. The manifest is absurd — five hundred trekkers on one Kalsubai dawn. Yet the money looks right, because multiplication commutes: 12 × 500 = 6,000 = 500 × 12. The itinerary total is 6,000 + 2,400 = 8,400 either way. So even the club’s honest ledger check cannot flag the swap. That is lesson 7.1’s silent wrong number, echoed at the construction door. The program is wrong. The arithmetic agrees with itself. And nothing anywhere raises an exception.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'A wrong number, not an error — the 7.1 echo',
-    text: 'Chapter 7’s first lesson priced the arithmetic door’s cruellest property: the wrong number that computes. The telescoping constructor plants the same property at the moment of birth. Swap two same-typed parameters and every tool the platform offers — the compiler, the tests, the totals — stays green, because the types check and the arithmetic commutes. The defence is not vigilance, because vigilance is what failed. The defence is structural: make the wrong call hard to write. First, though, the census owes the classic escape an honest reading, because the obvious fix is a trap of its own.',
+    text: 'Chapter 7’s first lesson priced the arithmetic door’s cruellest property: the wrong number that computes. The telescoping constructor plants the same property at the moment of birth. Swap two same-typed parameters. Every tool the platform offers — the compiler, the tests, the totals — stays green. Why? The types check, and the arithmetic commutes. The defence is not vigilance, because vigilance is what failed. The defence is structural: make the wrong call hard to write. First, though, the census owes the classic escape an honest reading — because the obvious fix is a trap of its own.',
   },
   {
     kind: 'figure',
@@ -269,7 +269,7 @@ export const blocks81b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The obvious escape is to stop putting facts in the parameter list: build the object empty, then set each fact by name. That is the JavaBeans pattern — a no-arg constructor plus a setter per field — and it solves exactly what telescoping could not: the call site becomes setSeats(12) followed by setGuide("Asha"), and every number is named. But the purchase is a trade, and the trade is a bad one. Construction is now spread across many calls, so a half-built Trip is representable — a trail with no seat count, an itinerary with a guide but no fee — and the class can no longer check its invariants once, at the door. Worse, the setters make the class mutable by construction, and lesson 7.3’s whole verdict — the one lesson 8.2 turns into a playbook — is that state which can change after birth must be guarded forever. Telescoping had safety and no names; JavaBeans has names and no safety.',
+    text: 'The obvious escape is to stop putting facts in the parameter list. Build the object empty. Then set each fact by name. That is the **JavaBeans pattern** — a no-arg constructor plus a setter per field. And it solves exactly what telescoping could not. The call site becomes setSeats(12) followed by setGuide("Asha"). Every number is named. But the purchase is a trade, and the trade is a bad one. Construction is now spread across many calls, so a half-built Trip is representable — a trail with no seat count, an itinerary with a guide but no fee. And the class can no longer check its invariants once, at the door. Worse: the setters make the class mutable by construction. Lesson 7.3’s whole verdict — the one lesson 8.2 turns into a playbook — is that state which can change after birth must be guarded forever. Telescoping had safety and no names. JavaBeans has names and no safety. We want both — and both are coming.',
   },
   {
     kind: 'table',
@@ -285,7 +285,7 @@ export const blocks81b: Block[] = [
     kind: 'callout',
     tone: 'exam',
     title: 'OCA/OCP: recognising the ladder',
-    text: 'The examinations ask this as recognition: a class showing constructors of two, four, then six parameters, each delegating to the next — name the pattern (the telescoping constructor), name its danger (positional ambiguity between same-typed parameters), name the recommended cure (a builder, once the parameter count reaches a handful — four or so — especially with optional or identically typed parameters). The swapped-arguments trap is the pinned exam shape: two int parameters, either order legal, the program misbehaving at run time with no exception raised. Learn the table above and the question answers itself.',
+    text: 'The examinations ask this as recognition. A class shows constructors of two, four, then six parameters, each delegating to the next. Name the pattern (the telescoping constructor). Name its danger (positional ambiguity between same-typed parameters). Name the recommended cure (a builder, once the parameter count reaches a handful — four or so — especially with optional or identically typed parameters). The swapped-arguments trap is the pinned exam shape: two int parameters, either order legal, the program misbehaving at run time with no exception raised. Learn the table above and the question answers itself.',
   },
   {
     kind: 'heading',
@@ -293,7 +293,7 @@ export const blocks81b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The third alternative keeps what each door bought and drops what each cost. A builder is a staging object: the client first creates it, handing it the required facts at its own door; then names every optional parameter at its call site; then calls build() and receives the finished object. The naming comes from the JavaBeans world — each parameter gets its own method. The safety comes from the telescoping world — nothing real exists until build(), so no half-built Trip is ever representable. And the finished object can be immutable, because it is born once, complete, with every field final — the 7.3 recipe arriving as a consequence of the idiom rather than a discipline remembered separately. The club’s itinerary class is the pinned walk.',
+    text: 'The third alternative keeps what each door bought and drops what each cost. A builder is a staging object. Watch the walk. First the client creates it, handing it the required facts at its own door. Then it names every optional parameter at its call site. Then it calls build() and receives the finished object. The naming comes from the JavaBeans world — each parameter gets its own method. The safety comes from the telescoping world — nothing real exists until build(), so no half-built Trip is ever representable. And the finished object can be immutable, because it is born once, complete, with every field final. The 7.3 recipe arrives as a consequence of the idiom, not as a discipline remembered separately. The club’s itinerary class is the pinned walk.',
   },
   {
     kind: 'algorithm',
@@ -344,7 +344,7 @@ export const blocks81b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The walk earns its name as a reading exercise. The required fact — the trail — stands at the builder’s own door, where it cannot be forgotten: a builder cannot exist without it. Every optional fact arrives named: .seats(12) cannot be misread as a fee, and .guide("Asha") cannot be misread as a trekker list. The build() call is the single moment of birth, and after it the object is immutable — every field final, no setters anywhere, exactly the 7.3 recipe arriving for free. Compare the walk with the 33-character positional call: the same facts, the same object, and the difference between a program that must be deciphered and a program that reads.',
+    text: 'The walk earns its name as a reading exercise. The required fact — the trail — stands at the builder’s own door, where it cannot be forgotten. A builder cannot exist without it. Every optional fact arrives named: .seats(12) cannot be misread as a fee, and .guide("Asha") cannot be misread as a trekker list. The build() call is the single moment of birth. After it the object is immutable — every field final, no setters anywhere, exactly the 7.3 recipe arriving for free. Now compare the walk with the 33-character positional call. Same facts. Same object. But one program must be deciphered, and the other simply reads.',
   },
   {
     kind: 'example',
@@ -376,17 +376,17 @@ export const blocks81b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The immutability is not decoration; it is the reason the builder exists. An object born complete with final fields has one state forever, can be shared freely, needs no defensive copying on read, and cannot be corrupted by a caller’s careless setter — the full benefits census is lesson 8.2’s opening business, where this same itinerary meets the exposure bug and the with-pattern: a 14-seat variant is not a mutated December walk but a fresh itinerary, 500 × 14 + 2,400 = 9,400 rupees, the old object untouched. And the builder composes with everything this lesson prices: the club could hand the builder a ledger through its own constructor parameter — the dependency-injection verdict below — and the finished itinerary will sit safely in a List of TripItinerary that no list can change.',
+    text: 'The immutability is not decoration. It is the reason the builder exists. An object born complete with final fields has one state forever. It can be shared freely. It needs no defensive copying on read. And it cannot be corrupted by a caller’s careless setter. The full benefits census is lesson 8.2’s opening business. There this same itinerary meets the exposure bug and the with-pattern. A 14-seat variant is not a mutated December walk but a fresh itinerary — 500 × 14 + 2,400 = 9,400 rupees — with the old object untouched. And the builder composes with everything this lesson prices. The club could hand the builder a ledger through its own constructor parameter — the dependency-injection verdict below. And the finished itinerary will sit safely in a List of TripItinerary that no list can change.',
   },
   {
     kind: 'para',
-    text: 'The census closes the pattern with its honest costs. A builder is verbose — a whole staging class for what telescoping did in three overloaded rungs — and it allocates one extra object per construction, the builder itself, before the real one exists. The professional’s rule of thumb comes from the same ground the pattern does: the builder earns its keep when the parameter count reaches a handful — around four, especially when parameters are optional or identically typed — or when the class is on a trajectory that ends there. Starting with a builder early is cheaper than migrating to one late: the obsolete telescoping rungs, left behind after a migration, stick out exactly like the defaults they once inserted.',
+    text: 'The census closes the pattern with its honest costs. A builder is verbose — a whole staging class for what telescoping did in three overloaded rungs. And it allocates one extra object per construction, the builder itself, before the real one exists. The professional’s rule of thumb comes from the same ground the pattern does. The builder earns its keep when the parameter count reaches a handful — around four, especially when parameters are optional or identically typed. Or when the class is on a trajectory that ends there. Starting with a builder early is cheaper than migrating to one late. The obsolete telescoping rungs, left behind after a migration, stick out exactly like the defaults they once inserted.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'Invalid states unrepresentable',
-    text: 'The phrase is the builder’s one-line philosophy. A half-built itinerary cannot exist, because the half-built thing is a Builder — a staging object with no totals, no ledger and no meaning yet — and the finished TripItinerary cannot be half-built, because build() is its only door and every field is final behind it. Checks belong where the facts arrive: each builder method may refuse its own bad value, and build() may refuse combinations that are individually legal but jointly absurd. The class does not document "do not build this"; the class makes this unbuildable. That is the difference between a convention and a door.',
+    text: 'The phrase is the builder’s one-line philosophy. A half-built itinerary cannot exist, because the half-built thing is a Builder — a staging object with no totals, no ledger and no meaning yet — and the finished TripItinerary cannot be half-built, because build() is its only door and every field is final behind it. In five-year-old words: while the walk is still going, the thing in your hands is only the packing tray, not the tiffin. The tiffin appears once, at build() — full, closed, final. You can never meet a half-filled tiffin, because there is no such thing. Checks belong where the facts arrive: each builder method may refuse its own bad value, and build() may refuse combinations that are individually legal but jointly absurd. The class does not document "do not build this". The class makes this unbuildable. That is the difference between a convention and a door.',
   },
 ]
 
@@ -566,7 +566,7 @@ function jav81QueueLeakSvg(): string {
 export const blocks81c: Block[] = [
   {
     kind: 'para',
-    text: 'The walk deserves one long look as a picture before the census moves to its verdicts. The chain below is the December itinerary end to end: the required fact at the staging door, two named call sites, the one birth, and the ledger strip the club actually bills — 500 × 12 = 6,000 for the trail, 2,400 for the guide, 8,400 the honest total. Every box in the chain is a method call the reader can quote; no box requires counting.',
+    text: 'The walk deserves one long look as a picture, before the census moves to its verdicts. The chain below is the December itinerary end to end. The required fact at the staging door. Two named call sites. The one birth. And the ledger strip the club actually bills — 500 × 12 = 6,000 for the trail, 2,400 for the guide, 8,400 the honest total. Every box in the chain is a method call the reader can quote. No box requires counting.',
   },
   {
     kind: 'figure',
@@ -579,11 +579,11 @@ export const blocks81c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The creation census closes with a handful of verdicts — short, structural rulings a professional issues without pausing, because each was priced long ago on somebody else’s bugs. Five follow, and then the pinned trap. Each verdict names the wrong door, names the right one, and moves on: the utility class, the injected dependency, the unnecessary object, the obsolete reference, the finalizer — and the Integer cache, which is not a verdict at all but a fact of the platform that every examination rides.',
+    text: 'The creation census closes with a handful of verdicts. A verdict is a short, structural ruling a professional issues without pausing, because each was priced long ago on somebody else’s bugs. Five follow, and then the pinned trap. Each verdict names the wrong door, names the right one, and moves on. The lineup: the utility class, the injected dependency, the unnecessary object, the obsolete reference, the finalizer. And then the Integer cache — not a verdict at all, but a fact of the platform that every examination rides.',
   },
   {
     kind: 'para',
-    text: 'The first verdict: a class that is only static methods gets a private constructor. The club’s RosterMath is the case — totalFees and totalKm are pure roster arithmetic, holding no state, needing no object, and an instance of RosterMath would name nothing. The danger is that Java hands every class with no explicit constructor a free public no-arg one, so new RosterMath() compiles and produces a nonsense object. Documentation cannot refuse a constructor, and abstract cannot either — an abstract class invites subclassing, and a subclass instantiates happily. The refusal has to be structural: a private constructor at the top of the class, throwing if it is ever called.',
+    text: 'The first verdict: a class that is only static methods gets a private constructor. The club’s RosterMath is the case. totalFees and totalKm are pure roster arithmetic. They hold no state. They need no object. An instance of RosterMath would name nothing. The danger: Java hands every class with no explicit constructor a free public no-arg one. So new RosterMath() compiles and produces a nonsense object. Documentation cannot refuse a constructor. And abstract cannot either — an abstract class invites subclassing, and a subclass instantiates happily. The refusal has to be structural: a private constructor at the top of the class, throwing if it is ever called. The door itself says no.',
   },
   {
     kind: 'algorithm',
@@ -601,7 +601,7 @@ export const blocks81c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The second verdict: when a class depends on an underlying resource, the resource comes IN through the constructor — the class never reaches out and builds its own. The club’s roster tool is the case. A TripLedgerTool that totals itineraries against the club’s ledger could weld its ledger in place as a field initialiser — new Ledger() inside the class — and the weld looks convenient until the first test: the test wants a small fake ledger, but the tool already chose, at write time, the one ledger it will ever see. The static-utility version of the weld (one hardwired static ledger) and the singleton version (one INSTANCE handed to everyone) fail identically — both answer the question "which ledger?" with "the one I decided on". The verdict: pass it in.',
+    text: 'The second verdict: when a class depends on an underlying resource, the resource comes IN through the constructor. The class never reaches out and builds its own. The club’s roster tool is the case. A TripLedgerTool that totals itineraries against the club’s ledger could weld its ledger in place as a field initialiser — new Ledger() inside the class. The weld looks convenient until the first test. The test wants a small fake ledger. But the tool already chose, at write time, the one ledger it will ever see. The static-utility version of the weld (one hardwired static ledger) and the singleton version (one INSTANCE handed to everyone) fail identically. Both answer the question "which ledger?" with "the one I decided on". The verdict: pass it in.',
   },
   {
     kind: 'algorithm',
@@ -623,11 +623,11 @@ export const blocks81c: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'The weld and the door',
-    text: 'Say it as a picture: the hardwired tool has a ledger welded inside it, and every question about "which ledger?" must be answered by editing the class; the injected tool has a door, and the answer is whoever walks in. Dependency injection is the pattern’s formal name, and the name is bigger than the idea — the idea is one constructor parameter. The frameworks that manage thousands of such doors at scale are chapter 9’s doorstep; the idiom itself stays this small, and it is the reason a professional’s test suites run without touching a real file.',
+    text: 'Say it as a picture: the hardwired tool has a ledger welded inside it, and every question about "which ledger?" must be answered by editing the class. The injected tool has a door, and the answer is whoever walks in. Dependency injection is the pattern’s formal name, and the name is bigger than the idea — the idea is one constructor parameter. In five-year-old words: the hardwired tool is a toy with the battery glued shut inside. The injected tool is a toy with a battery door. When the batteries die, you do not remake the whole toy. You open the little door and put new ones in. A test can hand in a toy battery too. The frameworks that manage thousands of such doors at scale are chapter 9’s doorstep. The idiom itself stays this small — and it is the reason a professional’s test suites run without touching a real file.',
   },
   {
     kind: 'para',
-    text: 'The third verdict is a census of waste: objects created that the program never needed. Honesty first: object creation in Java is cheap, and the modern collector makes small-object churn nearly free — the verdict is not "avoid objects". But a loop multiplies anything, and three shapes of multiplication recur. The first is the duplicated literal: new String("Kalsubai") mints a fresh copy of a string that already exists, because the literal itself is the shared object. The second is the rebuild-per-call: a value computed once — the club’s rate card, or the regular expression the ground book compiles into a matcher — gets rebuilt on every call when a single static final field would hold it forever. The third is the autoboxing tax, and it deserves the algorithm.',
+    text: 'The third verdict is a census of waste: objects created that the program never needed. Honesty first. Object creation in Java is cheap, and the modern collector makes small-object churn nearly free. The verdict is not "avoid objects". But a loop multiplies anything. And three shapes of that multiplication recur. The first is the duplicated literal: new String("Kalsubai") mints a fresh copy of a string that already exists, because the literal itself is the shared object. The second is the rebuild-per-call. A value computed once — the club’s rate card, or the regular expression the ground book compiles into a matcher — gets rebuilt on every call. A single static final field would hold it forever. The third is the **autoboxing tax** — the quiet cost of wrapping a primitive in a box object — and it deserves the algorithm.',
   },
   {
     kind: 'algorithm',
@@ -645,11 +645,11 @@ export const blocks81c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The census names a fourth shape and hands its full pricing to lesson 8.3: string concatenation inside a loop, where each + copies the whole growing buffer into another fresh object — quadratic work, with the StringBuilder as the linear answer. And the verdict needs its counterweight read aloud, because the point is never "avoid creating objects". Objects are cheap; clarity is dear; and a defensive copy — lesson 8.2’s fix for the exposure bug — is the cheapest object the club will ever make. The asymmetry is the real teaching: creating an unnecessary object costs style and a little speed, while reusing an object that should have been copied costs correctness. When the two verdicts collide, correctness wins.',
+    text: 'The census names a fourth shape and hands its full pricing to lesson 8.3: string concatenation inside a loop. Each + copies the whole growing buffer into another fresh object — quadratic work, with the StringBuilder as the linear answer. And the verdict needs its counterweight read aloud, because the point is never "avoid creating objects". Objects are cheap. Clarity is dear. And a defensive copy — lesson 8.2’s fix for the exposure bug — is the cheapest object the club will ever make. The asymmetry is the real teaching. Creating an unnecessary object costs style and a little speed. Reusing an object that should have been copied costs correctness. When the two verdicts collide, correctness wins. Every time.',
   },
   {
     kind: 'para',
-    text: 'The fourth verdict: a reference kept past its use is a memory leak the collector cannot see. The club’s TripQueue is the case — trips queue for the season’s vans inside an array, and the queue pops by decrementing its size. The popped trip’s name, though, is still sitting in its cell: the array still references it, the collector treats every cell as equally live, and the program will never read that cell again. The reference is obsolete — and an obsolete reference retains not just its own object but every object that object names. A queue that grows through a busy season and drains by December keeps every trip it ever held alive by accident.',
+    text: 'The fourth verdict: a reference kept past its use is a memory leak the collector cannot see. The club’s TripQueue is the case. Trips queue for the season’s vans inside an array, and the queue pops by decrementing its size. But the popped trip’s name is still sitting in its cell. The array still references it. The collector treats every cell as equally live. And the program will never read that cell again. That is an **obsolete reference** — a name nobody will ever use again. And an obsolete reference retains not just its own object but every object that object names. A queue that grows through a busy season and drains by December keeps every trip it ever held alive by accident.',
   },
   {
     kind: 'algorithm',
@@ -668,17 +668,17 @@ export const blocks81c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The fifth verdict is the platform’s own lesson, learned the hard way: finalizers and cleaners — the "code that runs when I die" machinery — are dangerous and slow, and they were never the resource door. The catalogue of failure is long. There is no guarantee they run promptly, and none that they run at all before the program exits; an uncaught exception inside one vanishes without a trace, possibly leaving other objects corrupted; every object that carries one pays a severe performance penalty — the ground book’s own measurement prices the finalizer route at roughly fifty times the cost of the honest door; and there is a security hole, the finalizer attack, in which a malformed subclass runs its finalizer on an object whose constructor threw, resurrecting a half-built thing that should never have existed. The answer was already standing in lesson 5.2: try-with-resources. The class implements AutoCloseable, the caller closes it at the door, and the resource never waits on the collector’s mood.',
+    text: 'The fifth verdict is the platform’s own lesson, learned the hard way. **Finalizers and cleaners** — the "code that runs when I die" machinery — are dangerous and slow. They were never the resource door. The catalogue of failure is long. There is no guarantee they run promptly, and none that they run at all before the program exits. An uncaught exception inside one vanishes without a trace, possibly leaving other objects corrupted. Every object that carries one pays a severe performance penalty. The ground book’s own measurement prices the finalizer route at roughly fifty times the cost of the honest door. And there is a security hole, the finalizer attack. A malformed subclass runs its finalizer on an object whose constructor threw, resurrecting a half-built thing that should never have existed. The answer was already standing in lesson 5.2: try-with-resources. The class implements AutoCloseable, the caller closes it at the door, and the resource never waits on the collector’s mood.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The cleaner verdict — 5.2 was always the answer',
-    text: 'The rule the examinations quote: never depend on a finalizer or cleaner for anything time-critical or state-changing — closing a file, releasing a lock, updating a ledger. The try-with-resources door from lesson 5.2 does deterministically what the finalizer promises speculatively: the resource closes at the end of the block, exception or no exception. If a safety net is genuinely wanted behind a close() that a caller might forget, the ground book prices even that honestly — the net costs performance and buys a chance, not a guarantee. The club’s rule is the short one: the door, not the net.',
+    text: 'The rule the examinations quote: never depend on a finalizer or cleaner for anything time-critical or state-changing — closing a file, releasing a lock, updating a ledger. The try-with-resources door from lesson 5.2 does deterministically what the finalizer only promises speculatively. The resource closes at the end of the block, exception or no exception. If a safety net is genuinely wanted behind a close() that a caller might forget, the ground book prices even that honestly. The net costs performance and buys a chance, not a guarantee. The club’s rule is the short one. The door, not the net.',
   },
   {
     kind: 'para',
-    text: 'And so to the pinned trap — not a verdict but a fact of the platform, standing in examinations since boxed types existed. Integer.valueOf, which the compiler quietly writes for every Integer a = 100 assignment, keeps a cache: one box per value, from −128 to 127. Inside the range, two boxes are one object; outside it, every boxing mints a fresh one. The comparison operator == compares references, not values — and the cache makes its behaviour depend on the VALUE. A program that compares boxed 100s with == works; the same program comparing boxed 200s quietly does not.',
+    text: 'And so to the pinned trap. It is not a verdict but a fact of the platform, standing in examinations since boxed types existed. Integer.valueOf — which the compiler quietly writes for every Integer a = 100 assignment — keeps a cache: one box per value, from −128 to 127. Inside the range, two boxes are one object. Outside it, every boxing mints a fresh one. And the comparison operator == compares references, not values — so the cache makes its behaviour depend on the VALUE. A program that compares boxed 100s with == works. The same program comparing boxed 200s quietly does not.',
   },
   {
     kind: 'algorithm',
@@ -709,17 +709,17 @@ export const blocks81c: Block[] = [
     kind: 'callout',
     tone: 'exam',
     title: 'The standing trap — and the honest rule',
-    text: 'The OCA/OCP shape: predict the output of == and equals on two boxed values. The honest rule is one line — == for primitives, equals for boxes — and the boundary is where the examination lives: 127 == 127 is true (the cache’s last shelf, 127 inside) and 128 == 128 is false (the first value outside). The trap’s cruelty is that the buggy code works in testing, where the small numbers live, and fails in production, where the big ones do. Any question mixing ==, boxes and a value near the boundary is this pin in costume.',
+    text: 'The OCA/OCP shape: predict the output of == and equals on two boxed values. The honest rule is one line — == for primitives, equals for boxes. And the boundary is where the examination lives. 127 == 127 is true (the cache’s last shelf, 127 inside). 128 == 128 is false (the first value outside). The trap’s cruelty: the buggy code works in testing, where the small numbers live, and fails in production, where the big ones do. Any question mixing ==, boxes and a value near the boundary is this pin in costume.',
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The OCA lens on the whole lesson',
-    text: 'Three recognitions carry this lesson’s exam weight. The telescoping recognition: a ladder of delegating constructors, the danger of same-typed adjacent parameters, the swapped call that compiles cleanly. The builder choice: given a many-parameter construction with optional or identically typed parameters, the answer is the builder — named call sites, immutable result, invalid states unrepresentable. And the Integer-cache trap: the == on boxes, the −128 to 127 range, the equals rule. All three appear as standing multiple-choice material, and none requires a line of memorised syntax — only the verdicts, which is why they are verdicts.',
+    text: 'Three recognitions carry this lesson’s exam weight. The telescoping recognition: a ladder of delegating constructors, the danger of same-typed adjacent parameters, the swapped call that compiles cleanly. The builder choice: given a many-parameter construction with optional or identically typed parameters, the answer is the builder — named call sites, immutable result, invalid states unrepresentable. And the Integer-cache trap: the == on boxes, the −128 to 127 range, the equals rule. All three appear as standing multiple-choice material. And none requires a line of memorised syntax — only the verdicts, which is why they are verdicts.',
   },
   {
     kind: 'para',
-    text: 'The corridor continues. The object the builder handed over — trail Kalsubai, seats 12, guide Asha, total 8,400 — is immutable by construction, but immutability is a whole playbook rather than a single final: lesson 8.2 takes this very itinerary through the exposure bug (a mutable list of three trails leaking through a getter, a caller’s fourth trail silently corrupting the census), the defensive-copy fix at both doors, the equals and hashCode craft lesson 3.2 proved, and the with-pattern — the 14-seat December variant at 500 × 14 + 2,400 = 9,400, a fresh itinerary with the old one untouched. Lesson 3.3’s records will close that playbook in a single line. Lesson 8.3 then prices the professional pitfalls — the null return against the Optional door, the boxed comparison met again, the quadratic concatenation, the float exactness, the hidden varargs array — and the unit review recites the chapter as one craft census.',
+    text: 'The corridor continues. The object the builder handed over — trail Kalsubai, seats 12, guide Asha, total 8,400 — is immutable by construction. But immutability is a whole playbook, not a single final. Lesson 8.2 takes this very itinerary through the exposure bug. A mutable list of three trails leaks through a getter, and a caller’s fourth trail silently corrupts the census. It walks the defensive-copy fix at both doors. It revisits the equals and hashCode craft lesson 3.2 proved. And it meets the with-pattern — the 14-seat December variant at 500 × 14 + 2,400 = 9,400, a fresh itinerary with the old one untouched. Lesson 3.3’s records will close that playbook in a single line. Lesson 8.3 then prices the professional pitfalls — the null return against the Optional door, the boxed comparison met again, the quadratic concatenation, the float exactness, the hidden varargs array. And the unit review recites the chapter as one craft census.',
   },
   {
     kind: 'quiz',
@@ -735,7 +735,7 @@ export const blocks81c: Block[] = [
           'The provider door — the returned object’s class need not exist when the factory is written',
         ],
         answer: 1,
-        explain: 'Line 1 is backwards, and that is the trap: the second win is the opposite — a static factory carries no new-object obligation at all. It may return a cached instance (Boolean.valueOf hands back the same constant on every call), and that freedom is what makes instance control possible, which is line 3’s win. Line 0 is the first win (a name), line 2 is the third (any return type), line 4 is the fifth (the provider door). Every other line is a real win; only line 1 states a constructor’s limitation as if it were the factory’s privilege.',
+        explain: 'Line 1 is backwards, and that is the trap. The second win is the opposite: a static factory carries no new-object obligation at all. It may return a cached instance (Boolean.valueOf hands back the same constant on every call). That freedom is what makes instance control possible, which is line 3’s win. Line 0 is the first win (a name). Line 2 is the third (any return type). Line 4 is the fifth (the provider door). Every other line is a real win. Only line 1 states a constructor’s limitation as if it were the factory’s privilege.',
       },
       {
         q: 'The club’s Trip class has grown to the 4-parameter constructor Trip(String trail, int fee, int seats, String guide). The call Trip("Kalsubai", 500, 12, "Asha") compiles. What is the standing danger the compiler cannot catch?',
@@ -747,7 +747,7 @@ export const blocks81c: Block[] = [
           'The two int values may be swapped — a 12-rupee fee and 500 seats reads legal everywhere',
         ],
         answer: 4,
-        explain: 'Both numbers are int, so either order satisfies the type check — the compiler checks types, not meanings — and the swapped call, Trip("Kalsubai", 12, 500, "Asha"), compiles just as cleanly. The horror is quiet: a 12-rupee fee and 500 seats, and because 12 × 500 = 6,000 = 500 × 12, even the itinerary total looks honest — a wrong number, not an error, the 7.1 lesson echoed at the construction door. Option 0 is backwards (the call compiles); option 1 names an exception that never arrives; option 2 invents a silent null that nothing produces; option 3 is the float-exactness trap of lesson 8.3, irrelevant to int rupees.',
+        explain: 'Both numbers are int, so either order satisfies the type check — the compiler checks types, not meanings. The swapped call, Trip("Kalsubai", 12, 500, "Asha"), compiles just as cleanly. The horror is quiet: a 12-rupee fee and 500 seats. And because 12 × 500 = 6,000 = 500 × 12, even the itinerary total looks honest. A wrong number, not an error — the 7.1 lesson echoed at the construction door. Option 0 is backwards (the call compiles). Option 1 names an exception that never arrives. Option 2 invents a silent null that nothing produces. Option 3 is the float-exactness trap of lesson 8.3, irrelevant to int rupees.',
       },
       {
         q: 'Which construction of the Kalsubai itinerary — 12 seats, the guide Asha — reads honestly at a glance AND leaves the object immutable once built?',
@@ -759,7 +759,7 @@ export const blocks81c: Block[] = [
           'Trail.of("Kalsubai", 1646) — the factory door from lesson 3.1',
         ],
         answer: 2,
-        explain: 'Option 2 is the builder walk: the required fact at the Builder’s door, every optional parameter named at its call site, and build() returning an object whose fields are final — the invalid states unrepresentable. Option 0 is the telescoping call the whole section priced: positional, ambiguous, the two ints swappable. Option 1 is the JavaBeans escape — named, yes, but the object is mutable and a half-built itinerary is representable mid-construction. Option 3 is a constructor in disguise: positional again, with a longer name. Option 4 builds a Trail, not an itinerary — the right door for the roster, the wrong one for the trip.',
+        explain: 'Option 2 is the builder walk. The required fact stands at the Builder’s door. Every optional parameter is named at its call site. And build() returns an object whose fields are final — the invalid states unrepresentable. Option 0 is the telescoping call the whole section priced: positional, ambiguous, the two ints swappable. Option 1 is the JavaBeans escape — named, yes, but the object is mutable, and a half-built itinerary is representable mid-construction. Option 3 is a constructor in disguise: positional again, with a longer name. Option 4 builds a Trail, not an itinerary — the right door for the roster, the wrong one for the trip.',
       },
       {
         q: 'Integer a = 100; Integer b = 100; Integer c = 200; Integer d = 200; — what do (a == b) and (c == d) print?',
@@ -771,7 +771,7 @@ export const blocks81c: Block[] = [
           'it cannot be predicted — the heap decides at run time',
         ],
         answer: 2,
-        explain: 'Integer.valueOf keeps one cached box for every value from −128 to 127, so the two 100s are the SAME box and == compares that one reference to itself — true. Both 200s sit outside the cache, so each assignment mints a fresh box, and == compares two different references — false. Option 0 forgets that == on boxes compares references, never contents; option 1 overcorrects (inside the cache the references coincide); option 3 inverts the cache’s range; option 4 invents unpredictability — the −128 to 127 range is specified behaviour, which is exactly why the examination loves it. The honest doors: == for primitives, equals for boxes.',
+        explain: 'Integer.valueOf keeps one cached box for every value from −128 to 127. So the two 100s are the SAME box, and == compares that one reference to itself — true. Both 200s sit outside the cache, so each assignment mints a fresh box, and == compares two different references — false. Option 0 forgets that == on boxes compares references, never contents. Option 1 overcorrects (inside the cache the references coincide). Option 3 inverts the cache’s range. Option 4 invents unpredictability — the −128 to 127 range is specified behaviour, which is exactly why the examination loves it. The honest doors: == for primitives, equals for boxes.',
       },
       {
         q: 'RosterMath is the club’s class of static methods — totalFees() and totalKm(). What does the professional’s version of RosterMath declare, and why?',
@@ -783,7 +783,7 @@ export const blocks81c: Block[] = [
           'A static INSTANCE field handing out the one shared RosterMath object',
         ],
         answer: 0,
-        explain: 'A class of only static methods wants ZERO instances, and the private constructor delivers exactly that — the refusal is structural, at the door, not a plea in the documentation. Option 1 fails twice over: an abstract class can be subclassed and the subclass instantiated, and the abstract keyword misleads readers into thinking the class was designed for inheritance. Option 2 hands out nonsense instances — there is nothing in a RosterMath object to own. Option 3 is the cleaner verdict’s warning: finalizers are dangerous and slow, and no resource is even open here to close. Option 4 is the singleton — the answer for classes wanting exactly ONE instance, not zero; the static methods need no instance at all.',
+        explain: 'A class of only static methods wants ZERO instances. The private constructor delivers exactly that — the refusal is structural, at the door, not a plea in the documentation. Option 1 fails twice over: an abstract class can be subclassed, the subclass instantiated, and the abstract keyword misleads readers into thinking the class was designed for inheritance. Option 2 hands out nonsense instances — there is nothing in a RosterMath object to own. Option 3 is the cleaner verdict’s warning: finalizers are dangerous and slow, and no resource is even open here to close. Option 4 is the singleton — the answer for classes wanting exactly ONE instance, not zero. The static methods need no instance at all.',
       },
     ],
   },
