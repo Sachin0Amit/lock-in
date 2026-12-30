@@ -1,0 +1,98 @@
+lesson_3.R
+{
+ "number": "3.R",
+ "title": "Unit 3 Completion Review",
+ "id": "os-unit-3-completion-review",
+ "prereq": [
+  "os-the-criteria-defined-honestly",
+  "os-algorithm-census-gantt",
+  "os-multilevel-feedback-linux"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch5",
+  "cs-os-cfs-census"
+ ],
+ "concepts": [
+  "the unit census: three seats, three engine-verified flagships",
+  "the concept map: the ready queue to the criteria panel to the priced algorithms to the two roads",
+  "the three bloodlines: measurement, fairness, preemption",
+  "the honest trades recap: simplicity, optimality, responsiveness, tunability, exactness",
+  "the self-test ladder with the new D-E-F workload priced twice",
+  "the spaced-repetition week plan",
+  "the doorstep: ch.4 meets the race problem"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>table>callout>callout>para>para>para>para>para>table>para>para>para>callout>para>figure>heading>para>list>figure>para>terms>para>heading>para>para>equation>para>algorithm>para>example>figure>para>para>callout>para>callout>para>example>heading>para>para>derivation>callout>para>para>para>formula>para>heading>para>para>callout>para>list>para>table>para>para>table>para>para>para>heading>para>para>figure>para>callout>heading>para>para>callout>para>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 7,
+  "para": 43,
+  "table": 4,
+  "callout": 10,
+  "figure": 4,
+  "list": 2,
+  "terms": 1,
+  "equation": 1,
+  "algorithm": 1,
+  "example": 2,
+  "derivation": 1,
+  "formula": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "af2f7804e9a1aeab",
+  "e463a4d0311cf554",
+  "1ae88fdcb4439830",
+  "6a767d6b60793738"
+ ],
+ "quizKeys": [
+  0,
+  4,
+  1,
+  3,
+  2
+ ],
+ "exerciseAnswers": [
+  "Maximize utilization and throughput; minimize turnaround, waiting and response; interactive systems buy low variance in response over a lower average.",
+  "The scheduler owns only the waiting; since turnaround = executing + I/O + waiting, every turnaround improvement is a waiting improvement wearing the burst.",
+  "Exponential \u2014 short bursts dominate; I/O-bound means many very short bursts, CPU-bound a few long ones; the quantum should outstretch 80 percent of bursts.",
+  "Blocks and exits always; interrupt-to-ready and completion-to-ready only under preemption; the dispatcher hands over the CPU, and its latency is the tax.",
+  "A, B, C: waits 0, 20, 24, average $44/3 \\approx 14.67$ ms; B, C, A: waits 0, 4, 10, average $14/3 \\approx 4.67$ ms \u2014 the convoy effect, a factor of three from order alone.",
+  "Completions B = 9, C = 20, A = 30; waits A = 10, B = 5, C = 14, average $29/3 \\approx 9.67$ ms; turnarounds 30, 9, 20, average $59/3 \\approx 19.67$ ms.",
+  "Non-preemptive: B waits 17 ms, average 8.5; SRTF: B waits 0, A waits 4, average 2 ms \u2014 the preemption cut is 8.5 to 2 ms.",
+  "Waits 0, 8, 13, average 7 ms; starvation cured by aging: +1 point per 10 ms waited, so 30 ms of waiting buys 3 points.",
+  "1277 against 1024 \u2014 roughly 55.5 percent to the less-nice task, 44.5 to the step-nicer one; nice \u221220 is highest, +19 lowest.",
+  "Starvation; feedback cures it by parameterized aging (promotion and demotion), CFS by accounting (vruntime, red-black tree, leftmost) \u2014 both end at no starvation, responsiveness, honest throughput.",
+  "A multilevel feedback ladder: small-quantum RR foreground, patient background, aging promotion, time-sliced between queues \u2014 defended on response, turnaround, waiting, utilization, throughput, and starves no one.",
+  "RR: response, starves no one, switches on the clock; CFS: fairness by accounting, starves no one by construction, switches when the leftmost changes."
+ ],
+ "termNames": [
+  "dispatcher",
+  "dispatch latency",
+  "convoy effect",
+  "quantum",
+  "aging",
+  "vruntime",
+  "min_vruntime",
+  "nice value"
+ ],
+ "tableShapes": [
+  [
+   3,
+   5
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   5,
+   4
+  ]
+ ],
+ "words": 12354
+}

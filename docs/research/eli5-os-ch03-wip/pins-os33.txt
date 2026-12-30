@@ -1,0 +1,86 @@
+lesson_3.3
+{
+ "number": "3.3",
+ "title": "Multilevel Feedback and the Linux Reality",
+ "id": "os-multilevel-feedback-linux",
+ "prereq": [
+  "os-algorithm-census-gantt",
+  "os-the-criteria-defined-honestly",
+  "os-threads-sharing"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch5",
+  "cs-os-cfs-census"
+ ],
+ "concepts": [
+  "the multilevel queue census: partitioned queues and the among-queues question",
+  "the feedback flagship: promotion of the starved, demotion of the long",
+  "the honest verdict: approximating SJF without clairvoyance",
+  "the CFS idea: the ideal multi-tasking CPU and vruntime",
+  "the red-black tree and the leftmost pick",
+  "the nice census: weights 1024, the 1.25x steps, the 55.5/44.5 race",
+  "the policy census: SCHED_OTHER, FIFO, RR, BATCH, IDLE"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>para>callout>heading>para>callout>para>table>para>callout>para>para>terms>heading>para>para>figure>example>algorithm>para>para>callout>heading>para>para>para>para>callout>heading>callout>para>para>formula>para>para>figure>example>para>heading>para>para>derivation>para>example>para>table>para>terms>heading>para>table>para>callout>para>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 7,
+  "para": 29,
+  "callout": 8,
+  "table": 3,
+  "terms": 2,
+  "figure": 2,
+  "example": 3,
+  "algorithm": 1,
+  "formula": 1,
+  "derivation": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "f2bbf34a23931eb8",
+  "f5544cd55aea59ff"
+ ],
+ "quizKeys": [
+  1,
+  3,
+  2,
+  0,
+  4
+ ],
+ "exerciseAnswers": [
+  "Fixed priority starves the background under any non-empty foreground; time slicing with an 80/20 reservation guarantees the background its slice.",
+  "Q0 serves 0 to 5, Q1 serves 5 to 15, Q2 serves 15 to 20; A finishes at t = 20 ms.",
+  "S reaches Q1 at 30 ms and Q0 at 60 ms; with a 10 ms age, at 10 ms and 20 ms \u2014 the starvation bound is linear in the age parameter.",
+  "T2 runs first; it needs 14 ms of accounted time to draw level; they then alternate in slices and climb together; at weight 1277 the shares settle at \u2248 55.5 / 44.5 in T2\u2019s favor.",
+  "The split is \u2248 55.5 / 44.5; in a 10 ms window, \u2248 5.55 ms and \u2248 4.45 ms; no monopoly because weight only slows the vruntime clock \u2014 it never preempts.",
+  "Ladder: SJF-shaped response, starvation bounded only by the 60 ms aging parameter, five tuning decisions. CFS: burst-blind exact fairness, structural no-starvation, one untouched knob. Sign off on the ladder only if the workload is truly bimodal and latency-critical; otherwise CFS."
+ ],
+ "termNames": [
+  "multilevel queue",
+  "scheduling among the queues",
+  "time slicing (between queues)",
+  "fixed absolute priority (among queues)",
+  "vruntime",
+  "red-black tree",
+  "min_vruntime",
+  "nice value",
+  "weight",
+  "SCHED_FIFO / SCHED_RR"
+ ],
+ "tableShapes": [
+  [
+   4,
+   2
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   3,
+   7
+  ]
+ ],
+ "words": 8622
+}

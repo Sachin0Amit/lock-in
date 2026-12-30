@@ -1,0 +1,16 @@
+
+export const chapter3: Chapter = {
+  number: 3,
+  slug: 'cpu-scheduling',
+  title: 'CPU Scheduling',
+  summary:
+    'The queue discipline, in little words: scheduling criteria (turnaround, waiting, response — defined honestly: who waits, how long, how soon a turn starts), the algorithm census (FCFS, SJF, priority, round-robin with their Gantt-trace arithmetic — one swing, a line of children, and a sand timer), the preemptive question (may the teacher take the swing back mid-ride?), multilevel queues and feedback (short lines that learn), and the real-time echo with Linux’s actual scheduler named.',
+  status: 'complete',
+  lessons: [
+    lesson31,
+  lesson32,
+  lesson33,
+  lesson3R,
+  ],
+  plannedLessons: [],
+}

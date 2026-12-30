@@ -1,0 +1,134 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Operating Systems - chapter 3 "CPU Scheduling"
+ * (whole-chapter 4-of-4: CS RUN 35, 2026-12-08 — opened at lesson 1 and
+ * closed in one run by the swarm: twelve part files; the pins engine
+ * re-run ALL GREEN after the swarm caught the RR flagship's circular-
+ * walk arithmetic — the corrected census: FCFS 14.67 / SJF 4.67 /
+ * RR-5 9.67 ms average wait on our own A-B-C workload). The pins:
+ * the five-criteria census with the optimization directions and the
+ * variance honesty, the CPU-I/O burst cycle, the preempt census, the
+ * dispatcher census, the Gantt flagships (FCFS 44/3 with the convoy
+ * witness 14/3; SJF optimality; the SRTF preemption witness 8.5 -> 2 ms;
+ * the priority trio with the aging rule +1 per 10 ms; RR-5 29/3 with
+ * the quantum trade and the 80-percent rule), the multilevel queue and
+ * feedback census, and the CFS census (2.6.23 / October 2007 / Ingo
+ * Molnár; EEVDF from 6.6; vruntime, the red-black tree, the leftmost
+ * pick, O(log n), min_vruntime; the nice census -20..+19, weight 1024,
+ * ~1.25x per step, the 55.5/44.5 race; the policy census).
+ *
+ * PROVENANCE: ground = cs-os-osc10e-ch5 (Silberschatz OSC 10e ch.5,
+ * the banked extract osc-ch5-ref.txt — the criteria, the algorithm
+ * census, the multilevel arcs; OUR OWN workloads replace the book's
+ * P-number examples throughout) and cs-os-cfs-census (the kernel.org
+ * CFS design document + Wikipedia's CFS article + Ubuntu's policy
+ * table; logged in SOURCE_LOG.md). STUDY-NEVER-REPRODUCE absolute:
+ * every roster, figure, quiz item and exercise below is OUR OWN,
+ * engine-pinned in scripts/pins_os3.py and closed per-lesson by the Z
+ * census (verify-cs-os-ch03.ts).
+ */
+// ==================== seat 31 — part-os31-a.ts ====================
+
+function os31BurstCycleSvg(): string {
+  const barY = 78
+  const barH = 34
+  const segs: Array<[number, number, string]> = [
+    [58, 140, 'cpu'],
+    [140, 218, 'io'],
+    [218, 296, 'cpu'],
+    [296, 382, 'io'],
+    [382, 460, 'cpu'],
+  ]
+  const bars = segs
+    .map(([x0, x1, k]) => {
+      const cpu = k === 'cpu'
+      const c = cpu ? '#2563eb' : '#7c3aed'
+      const dash = cpu ? '' : ' stroke-dasharray="5 3"'
+      return `<rect x="${x0}" y="${barY}" width="${x1 - x0}" height="${barH}" rx="3" fill="${c}" fill-opacity="${cpu ? 0.16 : 0.12}" stroke="${c}" stroke-width="1.5"${dash}/>`
+    })
+    .join('')
+  const histHeights = [98, 62, 40, 26, 16, 10]
+  const histBars = histHeights
+    .map(
+      (h, i) =>
+        `<rect x="${592 + i * 26}" y="${214 - h}" width="20" height="${h}" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.2"/>`
+    )
+    .join('')
+  return `<svg viewBox="0 0 780 264" role="img" aria-label="The CPU-I/O burst cycle: a process timeline alternating CPU bursts and I/O waits, ending in an exit request, with an inset histogram showing that CPU-burst durations follow an exponential curve in which short bursts dominate." font-family="ui-sans-serif, system-ui, sans-serif">
+  <defs>
+    <marker id="bc-arwA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/></marker>
+    <marker id="bc-arwG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker>
+  </defs>
+  <text x="390" y="24" text-anchor="middle" font-size="13" fill="#1e293b">one process, from arrival to exit — the burst cycle</text>
+  ${bars}
+  <circle cx="58" cy="95" r="4" fill="#d97706"/>
+  <text x="99" y="70" text-anchor="middle" font-size="12" fill="#1e293b">CPU burst</text>
+  <text x="179" y="70" text-anchor="middle" font-size="12" fill="#7c3aed">I/O burst</text>
+  <path d="M 218 58 L 218 52 L 382 52 L 382 58" fill="none" stroke="#d97706" stroke-width="1.5"/>
+  <text x="300" y="46" text-anchor="middle" font-size="12" fill="#059669">the cycle repeats</text>
+  <text x="421" y="70" text-anchor="middle" font-size="12" fill="#1e293b">final CPU burst</text>
+  <line x1="466" y1="95" x2="512" y2="95" stroke="#d97706" stroke-width="1.8" marker-end="url(#bc-arwA)"/>
+  <text x="497" y="118" text-anchor="middle" font-size="12" fill="#d97706">exit request</text>
+  <text x="99" y="128" text-anchor="middle" font-size="12" fill="#334155">on the core</text>
+  <text x="179" y="128" text-anchor="middle" font-size="12" fill="#059669">device wait</text>
+  <line x1="50" y1="150" x2="528" y2="150" stroke="#d97706" stroke-width="1.5" marker-end="url(#bc-arwA)"/>
+  <text x="540" y="154" font-size="12" fill="#64748b">time</text>
+  <text x="58" y="172" text-anchor="middle" font-size="12" fill="#d97706">arrival</text>
+  <text x="60" y="196" font-size="12.5" fill="#1e293b">execution is a CYCLE: CPU burst → I/O burst → CPU burst → …</text>
+  <text x="60" y="218" font-size="12.5" fill="#334155">the final CPU burst ends in a request to terminate</text>
+  <text x="60" y="240" font-size="12.5" fill="#059669">I/O-bound: many very short bursts · CPU-bound: a few long ones</text>
+  <rect x="556" y="40" width="210" height="216" rx="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="661" y="62" text-anchor="middle" font-size="12.5" fill="#1e293b">CPU-burst durations</text>
+  <line x1="582" y1="140" x2="744" y2="140" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.6"/>
+  <line x1="582" y1="172" x2="744" y2="172" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.6"/>
+  ${histBars}
+  <line x1="582" y1="214" x2="744" y2="214" stroke="#2563eb" stroke-width="1.5" marker-end="url(#bc-arwG)"/>
+  <line x1="582" y1="214" x2="582" y2="96" stroke="#2563eb" stroke-width="1.5" marker-end="url(#bc-arwG)"/>
+  <path d="M 592 112 C 612 116, 622 142, 646 166 C 664 184, 700 200, 738 207" fill="none" stroke="#7c3aed" stroke-width="2"/>
+  <text x="572" y="155" transform="rotate(-90 572 155)" text-anchor="middle" font-size="12" fill="#059669">frequency</text>
+  <text x="663" y="232" text-anchor="middle" font-size="12" fill="#059669">burst duration</text>
+  <text x="661" y="249" text-anchor="middle" font-size="12" fill="#7c3aed">short bursts dominate</text>
+</svg>`
+}
+
+function os31CriteriaPanelSvg(): string {
+  const cards = [
+    { x: 16, name: 'CPU utilization', sub1: 'keep the core busy', sub2: '40-90 percent real', max: true },
+    { x: 172, name: 'throughput', sub1: 'processes completed', sub2: 'per time unit', max: true },
+    { x: 328, name: 'turnaround time', sub1: 'submit → complete', sub2: 'wait + execute + I/O', max: false },
+    { x: 484, name: 'waiting time', sub1: 'ready-queue periods', sub2: 'the only movable part', max: false },
+    { x: 640, name: 'response time', sub1: 'to the FIRST response', sub2: 'start, not the finish', max: false },
+  ]
+  const body = cards
+    .map((c) => {
+      const cx = c.x + 72
+      const ticks = [180, 135, 90, 45, 0]
+        .map((a) => {
+          const r = (a * Math.PI) / 180
+          return `<line x1="${(cx + 44 * Math.cos(r)).toFixed(1)}" y1="${(150 - 44 * Math.sin(r)).toFixed(1)}" x2="${(cx + 38 * Math.cos(r)).toFixed(1)}" y2="${(150 - 38 * Math.sin(r)).toFixed(1)}" stroke="#d97706" stroke-width="1.2"/>`
+        })
+        .join('')
+      const tipX = (cx + (c.max ? 32.8 : -32.8)).toFixed(1)
+      return `<rect x="${c.x}" y="44" width="144" height="190" rx="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="${cx}" y="68" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">${c.name}</text>
+  <path d="M ${cx - 44} 150 A 44 44 0 0 1 ${cx + 44} 150" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <line x1="${cx - 44}" y1="150" x2="${cx + 44}" y2="150" stroke="#2563eb" stroke-width="1" stroke-opacity="0.5"/>
+  ${ticks}
+  <line x1="${cx}" y1="150" x2="${tipX}" y2="127" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="${cx}" cy="150" r="3.5" fill="#7c3aed"/>
+  <text x="${cx}" y="172" text-anchor="middle" font-size="12" fill="#334155">${c.sub1}</text>
+  <text x="${cx}" y="188" text-anchor="middle" font-size="12" fill="#334155">${c.sub2}</text>
+  <rect x="${c.x + 14}" y="198" width="116" height="26" rx="13" fill="#e2e8f0" stroke="${c.max ? '#7c3aed' : '#334155'}" stroke-width="1.5"/>
+  <text x="${cx}" y="215" text-anchor="middle" font-size="12" font-weight="bold" fill="${c.max ? '#7c3aed' : '#334155'}">${c.max ? '▲ maximize' : '▼ minimize'}</text>`
+    })
+    .join('')
+  return `<svg viewBox="0 0 800 316" role="img" aria-label="The criteria panel: five gauge cards for CPU utilization, throughput, turnaround time, waiting time and response time, each with its honest sub-definition and its optimization direction, plus a footnote band carrying the variance honesty for interactive systems." font-family="ui-sans-serif, system-ui, sans-serif">
+  <text x="400" y="26" text-anchor="middle" font-size="13" fill="#1e293b">the panel of judges — five criteria, two directions</text>
+  ${body}
+  <rect x="16" y="252" width="768" height="56" rx="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="400" y="274" text-anchor="middle" font-size="12.5" fill="#1e293b">The variance honesty: for interactive systems, a low <tspan fill="#dc2626">VARIANCE</tspan> in response time</text>
+  <text x="400" y="294" text-anchor="middle" font-size="12.5" fill="#1e293b">beats a lower average — predictable beats occasionally-fast.</text>
+</svg>`
+}
+

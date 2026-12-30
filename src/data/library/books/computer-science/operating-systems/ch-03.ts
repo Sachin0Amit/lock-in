@@ -135,39 +135,39 @@ function os31CriteriaPanelSvg(): string {
 export const blocks31a: Block[] = [
   {
     kind: 'para',
-    text: "Chapter 2 ended with a crowd and a door. The crowd was the ready queue — process control blocks parked in memory, each one a whole process folded up and waiting: its memory map, its register image, its open files, its hopes. The door was the ready→running edge in the process state diagram, the one crossing that turns a parked process into the process. This chapter owns that door. On a single CPU core, only one process can run at a time; every other runnable process must wait until the core is free and can be rescheduled. So the operating system, acting as manager of the most contested resource in the machine, has to keep answering the manager's hardest question: who runs next?",
+    text: "Chapter 2 ended with a crowd and a door. Picture a playground with one swing. Only one child can swing at a time. Everyone else stands in line, and each child holds a little card about themselves. The line is the **ready queue** — the line of processes waiting for their turn. Each card is a **process control block**: a whole process folded up and waiting, with its memory map, its register image, its open files, its hopes. The door is the ready→running edge in the process state diagram — the one crossing that turns a parked process into the process. This chapter owns that door. On a single CPU core, only one process can run at a time. Every other runnable process must wait until the core is free and can be rescheduled. So the **operating system**, manager of the most contested resource in the machine, must keep answering the manager's hardest question: who runs next?",
   },
   {
     kind: 'para',
-    text: "The question is not optional, and it is not philosophical; it is economic. The objective of multiprogramming is to have some process running at all times, to maximize CPU utilization. Left alone, a process executes until it must wait — typically for the completion of some I/O request — and in a simple computer system the CPU then just sits idle. All that waiting time is wasted; no useful work gets done. Multiprogramming turns the waste into work: several processes are kept in memory at one time, and whenever one process has to wait, the operating system takes the CPU away from that process and gives the CPU to another. The pattern continues for the life of the system — every time one process has to wait, another can take over use of the core. On a multicore system, the same idea of keeping the CPU busy is extended to all the processing cores on the machine.",
+    text: "Why does this question matter so much? Wasted time — and wasted time is money. The objective of **multiprogramming** is to have some process running at all times, to maximize **CPU utilization** — the fraction of time the CPU spends busy. A process executes until it must wait — typically for the completion of some I/O request — and in a simple computer system the CPU then just sits idle. All that waiting time is wasted; no useful work gets done. Multiprogramming turns the waste into work. Several processes are kept in memory at one time. Whenever one process has to wait, the operating system takes the CPU away from that process and gives the CPU to another. The pattern continues for the life of the system: every time one process has to wait, another can take over use of the core. On a multicore system, the same idea of keeping the CPU busy is extended to all the processing cores on the machine.",
   },
   {
     kind: 'para',
-    text: "It would be lovely if 'who runs next?' were one question. It is not. Ask it for throughput — completed work per second — and one answer comes back. Ask it for the interactive user tapping a key and waiting for the screen to answer, and a different answer comes back. Ask it for the overnight batch job that simply wants to finish, and a third comes back. The criteria by which we judge a scheduling decision pull in different directions, and until those criteria are named — honestly, with their costs attached — no algorithm can be chosen, defended, or even meaningfully compared. This lesson does the naming. Lessons 3.2 and 3.3 will do the pricing.",
+    text: "It would be lovely if 'who runs next?' were one question. It is not. Ask it for throughput — completed work per second — and one answer comes back. Ask it for the interactive user tapping a key and waiting for the screen to answer, and a different answer comes back. Ask it for the overnight batch job that simply wants to finish, and a third comes back. The criteria — the rules we judge by — pull in different directions. Until those criteria are named, honestly and with their costs attached, no algorithm can be chosen, defended, or even meaningfully compared. This lesson does the naming. Lessons 3.2 and 3.3 will do the pricing.",
   },
   {
     kind: 'para',
-    text: "One terminology honesty before we go further. On modern operating systems it is kernel-level threads — not processes — that are in fact being scheduled by the operating system; the terms process scheduling and thread scheduling are nevertheless used interchangeably, and we follow the convention of saying process when discussing the general ideas. Likewise, a process executes on a core of the CPU, and when we say a process is chosen to run on the CPU, we mean on one of its cores. The worked material of this chapter assumes a single processing core — the cleanest laboratory in which the criteria can be watched without multiprocessor noise.",
+    text: "One terminology honesty before we go further. On modern operating systems it is kernel-level **threads** — not processes — that are in fact being scheduled by the operating system. A thread is a small worker living inside a process. The terms process scheduling and thread scheduling are nevertheless used interchangeably, and we follow the convention of saying process when discussing the general ideas. Likewise, a process executes on a core of the CPU; when we say a process is chosen to run on the CPU, we mean on one of its cores. The worked material of this chapter assumes a single processing core. That is the cleanest laboratory in which the criteria can be watched, without multiprocessor noise.",
   },
   {
     kind: 'para',
-    text: "First, though, look at what is actually being scheduled. A process does not 'run' in one solid block from arrival to exit. Process execution consists of a cycle of CPU execution and I/O wait: it begins with a CPU burst, which is followed by an I/O burst, then another CPU burst, then another I/O burst, and so on — until, eventually, the final CPU burst ends with a system request to terminate execution. The figure below draws the cycle for one process, and it insets the honest census of burst lengths: a histogram whose shape will quietly organize everything this chapter does.",
+    text: "First, though, look at what is actually being scheduled. A process does not 'run' in one solid block from arrival to exit. Picture a child's playground day: swing a while, stop for a drink, swing again, stop again, over and over. Process execution consists of a cycle of CPU execution and I/O wait. It begins with a **CPU burst** — a stretch of running on the CPU. That is followed by an **I/O burst** — a stretch of waiting for input or output to finish. Then another CPU burst, then another I/O burst, and so on — until, eventually, the final CPU burst ends with a system request to terminate execution. The figure below draws the cycle for one process. It also insets the honest census of burst lengths: a histogram whose shape will quietly organize everything this chapter does.",
   },
   {
     kind: 'figure',
     caption:
-      "The CPU-I/O burst cycle. One process alternates CPU bursts (solid green) with I/O bursts (dashed orange), beginning and ending with CPU work; the inset histogram gives the measured census of CPU-burst durations — an exponential-looking curve in which short bursts dominate and long ones are rare.",
+      "The CPU-I/O burst cycle. One process alternates CPU bursts (solid green) with I/O bursts (dashed orange), beginning and ending with CPU work. The inset histogram gives the measured census of CPU-burst durations — an exponential-looking curve in which short bursts dominate and long ones are rare.",
     svg: os31BurstCycleSvg(),
   },
   {
     kind: 'para',
-    text: "Read the figure horizontally and you see a life: arrive, compute, wait on a device, compute again, leave. Read it statistically — the inset — and you see the population: bursts are not alike, and short ones overwhelmingly outnumber long ones. The next sections name the judges first (the criteria, and the direction each pushes), and only then return to read that histogram honestly, because the scheduler's whole strategy hangs on its shape.",
+    text: "Read the figure horizontally and you see a life: arrive, compute, wait on a device, compute again, leave. Read it statistically — the inset — and you see the population. Bursts are not alike, and short ones overwhelmingly outnumber long ones: most turns are quick, and a few kids hog the swing for ages. The next sections name the judges first — the criteria, and the direction each pushes — and only then return to read that histogram honestly. The scheduler's whole strategy hangs on its shape.",
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'Why this chapter sits at the center of the course',
-    text: "Almost every computer resource is scheduled before use: memory is handed out in pages, disks are served from queues, networks share their wires by protocol. The CPU is simply the most contested of these resources, and its scheduling sits at the center of operating-system design — every other subsystem's performance is filtered through whoever was holding the core when it mattered.",
+    text: "Almost every computer resource is scheduled before use: memory is handed out in pages, disks are served from queues, networks share their wires by protocol. The CPU is simply the most contested of these resources. So its scheduling sits at the center of operating-system design. Every other subsystem's performance is filtered through whoever was holding the core when it mattered.",
   },
   {
     kind: 'terms',
@@ -178,65 +178,65 @@ export const blocks31a: Block[] = [
       },
       {
         term: 'CPU burst',
-        def: "An interval during which a process executes instructions on the CPU before it must stop and wait.",
+        def: "An interval during which a process executes instructions on the CPU before it must stop and wait — one stretch of swinging.",
       },
       {
         term: 'I/O burst',
-        def: "An interval during which a process waits for the completion of an I/O operation — off the core, in the waiting state.",
+        def: "An interval during which a process waits for the completion of an I/O operation — off the core, in the waiting state. The drink break.",
       },
       {
         term: 'ready queue',
-        def: "The line of runnable processes (their PCBs) waiting for the CPU. It is not necessarily first-in, first-out: it may be implemented as a FIFO queue, a priority queue, a tree, or simply an unordered linked list.",
+        def: "The line of runnable processes — their PCBs — waiting for the CPU. It is not necessarily first-in, first-out: it may be implemented as a FIFO queue, a priority queue, a tree, or simply an unordered linked list.",
       },
       {
         term: 'PCB',
-        def: "Process control block — the kernel's record of a process (state, registers, memory map), and the actual thing that gets lined up in the ready queue.",
+        def: "Process control block — the kernel's record of a process: its state, its registers, its memory map. The PCB is the actual thing that gets lined up in the ready queue — the card in the line.",
       },
     ],
   },
   {
     kind: 'heading',
-    text: 'The Five Criteria, Defined Honestly',
+    text: 'The Five Judges, Named Honestly',
   },
   {
     kind: 'para',
-    text: "Suppose you must choose between two scheduling algorithms. On what grounds? Different CPU-scheduling algorithms have different properties, and the choice of a particular algorithm may favor one class of processes over another — the batch farm and the interactive desktop are not judged by the same yardstick. Worse, the yardstick itself is contested: many criteria have been suggested for comparing scheduling algorithms, and which characteristics are used for the comparison can make a substantial difference in which algorithm is judged best. So the criteria come first, and each is defined here honestly — with the direction it pushes and the cost it quietly hides.",
+    text: "Suppose you must choose between two scheduling algorithms. How do you choose? Try a little game. Two shops sell cookies, and you may keep only one scorecard. Which scorecard you pick changes which shop wins. Scheduling is the same. Different CPU-scheduling algorithms have different properties, and the choice of a particular algorithm may favor one class of processes over another — the batch farm and the interactive desktop are not judged by the same yardstick. Worse, the yardstick itself is contested. Many criteria have been suggested for comparing scheduling algorithms, and which characteristics are used for the comparison can make a substantial difference in which algorithm is judged best. So the criteria come first. Each is named here honestly — with the direction it pushes and the cost it quietly hides.",
   },
   {
     kind: 'para',
-    text: "CPU utilization. We want to keep the CPU as busy as possible. Conceptually, utilization can range from 0 to 100 percent; in a real system, it should range from about 40 percent — a lightly loaded system — to about 90 percent, a heavily loaded one. Utilization is the number multiprogramming exists to raise: an idle core is pure waste, and the whole apparatus of ready queues, schedulers and dispatchers is a machine for converting one process's waits into another process's work. The standard window on utilization is the top command on Linux, macOS, and UNIX systems, which reports the fraction of each core's time spent doing useful work.",
+    text: "**CPU utilization.** Judge one: we want to keep the CPU as busy as possible. Think of the swing: a busy swing does its job; an empty swing is waste. Conceptually, utilization can range from 0 to 100 percent. In a real system, it should range from about 40 percent — a lightly loaded system — to about 90 percent, a heavily loaded one. Utilization is the number multiprogramming exists to raise. An idle core is pure waste. The whole apparatus of ready queues, schedulers and dispatchers is a machine for converting one process's waits into another process's work. How do you peek at it? The standard window on utilization is the top command on Linux, macOS, and UNIX systems, which reports the fraction of each core's time spent doing useful work.",
   },
   {
     kind: 'para',
-    text: "Throughput. If the CPU is busy executing processes, then work is being done — but how much? One measure of work is the number of processes that are completed per time unit, called throughput. On a system of long processes, that rate may be one process over several seconds; on a system of short transactions, it may be tens of processes per second. Notice the honesty hiding in that pair: throughput says nothing about how fair or how responsive those completions were. A scheduler can often buy throughput by favoring long CPU-bound runs — fewer switches, less overhead — which is exactly the wrong move for an interactive system.",
+    text: "**Throughput.** Judge two: if the CPU is busy executing processes, then work is being done — but how much? Count the finished cookies. One measure of work is the number of processes that are completed per time unit, called **throughput**. On a system of long processes, that rate may be one process over several seconds. On a system of short transactions, it may be tens of processes per second. Now notice the honesty hiding in that pair. Throughput says nothing about how fair or how responsive those completions were. A scheduler can often buy throughput by favoring long CPU-bound runs — fewer switches, less overhead. That is exactly the wrong move for an interactive system.",
   },
   {
     kind: 'para',
-    text: "Turnaround time. From the point of view of a particular process, the important criterion is how long it takes to execute that process. The interval from the time of submission of a process to the time of completion is the turnaround time — and it decomposes exactly: turnaround is the sum of the periods spent waiting in the ready queue, executing on the CPU, and doing I/O. Hold that decomposition; it is the lever of the whole chapter, and Illustration 1 below works it number by number.",
+    text: "**Turnaround time.** Judge three: from the point of view of a particular process, the important criterion is how long it takes to execute that process. Ask a child: how long from joining the line to all done? The interval from the time of submission of a process to the time of completion is the **turnaround time** — and it decomposes exactly. Turnaround is the sum of the periods spent waiting in the ready queue, executing on the CPU, and doing I/O. Hold that decomposition. It is the lever of the whole chapter, and Illustration 1 below works it number by number.",
   },
   {
     kind: 'formula',
     name: 'Turnaround identity',
     latex: 'T_{\\text{turnaround}} = T_{\\text{waiting}} + T_{\\text{executing}} + T_{\\text{I/O}}',
-    note: "Submission to completion, decomposed: waiting in the ready queue, executing on the CPU, and doing I/O — and only the first term answers to the scheduler.",
+    note: "From submission to completion, in three pieces: waiting in the ready queue, executing on the CPU, and doing I/O — and only the first piece answers to the scheduler.",
   },
   {
     kind: 'para',
-    text: "Waiting time. Here is the honest center of the census. The CPU-scheduling algorithm does not affect the amount of time a process spends executing, nor the time it spends doing I/O; it affects only the amount of time that a process spends waiting in the ready queue. Waiting time is the sum of those ready-queue periods. Whatever else an algorithm promises, this is the only dial it actually turns — which is why, when lesson 3.2 prices the algorithms on our own workloads, the measure of comparison will be the average waiting time.",
+    text: "**Waiting time.** Judge four — and here is the honest center of the census. The CPU-scheduling algorithm does not affect the amount of time a process spends executing. It does not affect the time it spends doing I/O either. It affects only the amount of time that a process spends waiting in the ready queue. Waiting time is the sum of those ready-queue periods. It is like a teacher who can only choose who goes next, and how long each child waits in line. Whatever else an algorithm promises, this is the only dial it actually turns. That is why, when lesson 3.2 prices the algorithms on our own workloads, the measure of comparison will be the average waiting time.",
   },
   {
     kind: 'para',
-    text: "Response time. In an interactive system, turnaround is not even the right dream. Often a process can produce some output fairly early and can continue computing new results while previous results are being shown to the user. So we measure the time from the submission of a request until the first response is produced. That measure — response time — is the time it takes to start responding, not the time it takes to output the response. The distinction is the classic exam trap, and it deserves its underline: first response, not last.",
+    text: "**Response time.** Judge five: in an interactive system, turnaround is not even the right dream. Why? You tap a key and want to see something start happening — not the whole job finished. Often a process can produce some output fairly early and can continue computing new results while previous results are being shown to the user. So we measure the time from the submission of a request until the first response is produced. That measure — **response time** — is the time it takes to start responding, not the time it takes to output the response. The distinction is the classic exam trap, and it deserves its underline: first response, not last.",
   },
   {
     kind: 'equation',
     latex: 'T_{\\text{response}} = t_{\\text{first response}} - t_{\\text{submission}}',
-    note: "The clock stops at the FIRST response — the time to start responding, not the time it takes to output the response.",
+    note: "The clock stops at the FIRST response — when responding starts, not when the whole output is done.",
   },
   {
     kind: 'figure',
     caption:
-      "The criteria panel: five judges, two directions. CPU utilization and throughput are gauges pushed up (orange chips); turnaround, waiting and response are pushed down (teal chips). The footnote band carries the variance honesty — for interactive systems, low variance in response time beats a lower average.",
+      "The criteria panel: five judges, two directions. CPU utilization and throughput are gauges pushed up (orange chips); turnaround, waiting and response are pushed down (teal chips). The footnote band carries the variance honesty — for interactive systems, low variance in response time beats a lower average: a steady answer beats a sometimes-faster one.",
     svg: os31CriteriaPanelSvg(),
   },
   {
@@ -278,28 +278,28 @@ export const blocks31a: Block[] = [
   },
   {
     kind: 'example',
-    title: 'Illustration 1. A turnaround decomposed into its parts',
+    title: 'Illustration 1. One turnaround, taken apart into its pieces',
     steps: [
-      "Take a process submitted at $t = 0$ that waits $3$ ms in the ready queue, runs $4$ ms, waits $5$ ms on a device, waits $7$ ms in the ready queue again, then runs a final $6$ ms and exits.",
-      "So, its executing time is $4 + 6 = 10$ ms of CPU work — untouchable by any scheduling policy.",
-      "Now, its I/O time is $5$ ms of device wait — equally untouchable; the algorithm cannot make a disk spin faster.",
-      "Check the waiting: $3 + 7 = 10$ ms, all of it in the ready queue — the only part of the life that any scheduling algorithm can move.",
-      "Hence the turnaround is $10 + 10 + 5 = 25$ ms, of which $15$ ms (executing plus I/O) is the algorithm-proof floor: a perfect scheduler could squeeze the waiting to zero and still need $15$ ms.",
+      "Take a process submitted at $t = 0$. It waits $3$ ms in the ready queue, runs $4$ ms, waits $5$ ms on a device, waits $7$ ms in the ready queue again, then runs a final $6$ ms and exits.",
+      "So, its executing time is $4 + 6 = 10$ ms of CPU work — no scheduling policy can touch it.",
+      "Now, its I/O time is $5$ ms of device wait — just as untouchable. The algorithm cannot make a disk spin faster.",
+      "Check the waiting: $3 + 7 = 10$ ms, all of it in the ready queue — the only part of this life that any scheduling algorithm can move.",
+      "Hence the turnaround is $10 + 10 + 5 = 25$ ms. Of that, $15$ ms (executing plus I/O) is the algorithm-proof floor: even a perfect scheduler could squeeze the waiting to zero and still need $15$ ms.",
     ],
     answer:
-      "Turnaround $= 10 + 10 + 5 = 25$ ms — waiting $10$, executing $10$, I/O $5$; the floor no scheduler can beat is $15$ ms, and the other $10$ ms is negotiable.",
+      "Turnaround $= 10 + 10 + 5 = 25$ ms — waiting $10$, executing $10$, I/O $5$. The floor no scheduler can beat is $15$ ms; the other $10$ ms is negotiable.",
   },
   {
     kind: 'para',
-    text: "Five judges, then — and notice how readily they quarrel. Raising utilization by batching long CPU-bound bursts is poison for response time; minimizing response time with aggressive switching spends the core's cycles on switch overhead and dents throughput. The panel is real, and every algorithm in lesson 3.2 will be priced against all five gauges at once, not against one.",
+    text: "Five judges, then — and notice how readily they quarrel. Try to raise utilization by batching long CPU-bound bursts, and response time gets poisoned. Try to minimize response time with lots of switching, and the core's cycles are spent on switch overhead — throughput gets dented. The panel is real. Every algorithm in lesson 3.2 will be priced against all five gauges at once, not against one.",
   },
   {
     kind: 'heading',
-    text: 'Which Direction Do We Push?',
+    text: 'Which Way Do We Push Each Judge?',
   },
   {
     kind: 'para',
-    text: "Having named the judges, we can state the direction plainly. It is desirable to maximize CPU utilization and throughput, and to minimize turnaround time, waiting time, and response time. In most cases, we optimize the average measure — but the honesty is that 'average' is a choice, not a law. Under some circumstances, we prefer to optimize the minimum or maximum value rather than the average: to guarantee that all users get good service, for example, we may want to minimize the maximum response time — to make the system's worst moment tolerable rather than its average moment pleasant.",
+    text: "The judges are named, so the directions can be said plainly. It is desirable to maximize CPU utilization and throughput, and to minimize turnaround time, waiting time, and response time. Two go up; three go down. In most cases, we optimize the average measure. But here is the honesty: 'average' is a choice, not a law. Under some circumstances, we prefer to optimize the minimum or maximum value rather than the average. To guarantee that all users get good service, for example, we may want to minimize the maximum response time — to make the system's worst moment tolerable, not just its average moment pleasant.",
   },
   {
     kind: 'list',
@@ -314,28 +314,28 @@ export const blocks31a: Block[] = [
   },
   {
     kind: 'para',
-    text: "And one more honesty, the deepest in the census. Investigators have suggested that for interactive systems — a PC desktop or laptop — it is more important to minimize the variance in response time than to minimize the average response time. A system with reasonable and predictable response time may be considered more desirable than a system that is faster on the average but is highly variable. Predictable beats occasionally-fast: the user's brain builds a model of a machine that answers in about the same time every time, and a machine that is usually instant but sometimes silent feels broken. The chapter's honest admission is that little work has been done on CPU-scheduling algorithms that minimize variance — it is a live gap in the field, and the feedback designs of lesson 3.3 will brush against it without curing it.",
+    text: "And one more honesty — the deepest one in the census. Investigators have suggested that for interactive systems — a PC desktop or laptop — it is more important to minimize the variance in response time than to minimize the average response time. In playground words: a swing that comes free in about the same time every time beats one that is often quick but sometimes makes you wait forever. A system with reasonable and predictable response time may be considered more desirable than a system that is faster on the average but is highly variable. Predictable beats occasionally-fast. Your brain builds a model of a machine that answers in about the same time every time. And a machine that is usually instant but sometimes silent feels broken. One honest admission: little work has been done on CPU-scheduling algorithms that minimize variance. It is a live gap in the field. The feedback designs of lesson 3.3 will brush against it without curing it.",
   },
   {
     kind: 'derivation',
     title: 'Two systems, one average',
     statement:
-      "Two candidate systems are each measured over three requests. System A delivers response times of 10, 10 and 10 ms; system B delivers 6, 10 and 14 ms. Show that the averages agree, the tempers do not — and say which one an interactive user prefers.",
+      "Two candidate systems are each measured over three requests. System A delivers response times of 10, 10 and 10 ms; system B delivers 6, 10 and 14 ms. Show that the averages agree and the tempers do not — then say which one an interactive user prefers.",
     steps: [
       {
         label: 'Average',
         formula: '\\bar{T}_A = \\bar{T}_B = 10\\ \\text{ms}',
-        explanation: 'Both means come to ten milliseconds — by the average alone, the two systems are indistinguishable.',
+        explanation: 'Both means come to ten milliseconds. By the average alone, you cannot tell the two systems apart.',
       },
       {
         label: 'Spread',
         formula: '(10-6)^{2} + 0^{2} + (14-10)^{2} = 16 + 0 + 16 = 32',
-        explanation: 'System B deviates from its own average by four milliseconds at each end; the squares keep opposite signs from cancelling.',
+        explanation: 'System B misses its own average by four milliseconds at each end. Squaring the misses keeps the plus and the minus from cancelling.',
       },
       {
         label: 'Variance',
         formula: '\\frac{32}{3} \\approx 10.67',
-        explanation: 'Divided over the three samples, system B carries a variance of about ten and two-thirds squared milliseconds, against system A’s zero.',
+        explanation: 'Shared over the three samples, system B carries a variance of about ten and two-thirds squared milliseconds. System A carries zero.',
       },
       {
         label: 'Verdict',
@@ -344,21 +344,21 @@ export const blocks31a: Block[] = [
       },
     ],
     result:
-      "The averages tie at $10$ ms and the variances do not — $0$ for A against $\\frac{32}{3} \\approx 10.67$ for B — so the interactive user prefers A: predictable beats occasionally-fast.",
+      "The averages tie at $10$ ms and the variances do not — $0$ for A against $\\frac{32}{3} \\approx 10.67$ for B — so the interactive user prefers A. Predictable beats occasionally-fast.",
   },
   {
     kind: 'para',
-    text: "One more law falls out of the census, and it governs everything that follows. Because the algorithm moves only waiting time, the whole coming census of algorithms — first-come-first-served, shortest-job-first, round-robin, priority — is really a census of ways to move waiting around. And because we need a single number to compare them by, we will follow the book's own honest simplification: an accurate illustration of scheduling should involve many processes, each a sequence of several hundred CPU bursts and I/O bursts; for simplicity, the worked examples of lesson 3.2 consider only one CPU burst per process, measured in milliseconds, and the measure of comparison is the average waiting time. When you meet a Gantt chart in the next lesson, you are watching that simplification work — a whole life compressed to one burst so the arithmetic fits on a page.",
+    text: "One more law falls out of the census, and it governs everything that follows. Because the algorithm moves only waiting time, the whole coming census of algorithms — first-come-first-served, shortest-job-first, round-robin, priority — is really a census of ways to move waiting around. And we need one single number to compare them by. So we follow the book's own honest simplification. An accurate illustration of scheduling should involve many processes, each a sequence of several hundred CPU bursts and I/O bursts. For simplicity, the worked examples of lesson 3.2 consider only one CPU burst per process, measured in milliseconds, and the measure of comparison is the average waiting time. When you meet a Gantt chart in the next lesson, you are watching that simplification work. A whole life is squeezed down to one burst, so the arithmetic fits on a page.",
   },
   {
     kind: 'callout',
     tone: 'definition',
     title: "The scheduler's lever",
-    text: "A CPU-scheduling algorithm cannot change the time a process spends executing or doing I/O. It moves only the ready-queue waiting time. Every promise any scheduling algorithm has ever made is, strictly, a promise about waiting.",
+    text: "A CPU-scheduling algorithm cannot change the time a process spends executing or doing I/O. It moves only the ready-queue waiting time. Every promise any scheduling algorithm has ever made is, strictly, a promise about waiting. In five-year-old words: the teacher cannot make the swing game longer, and she cannot shorten the drink break. All she can choose is who stands in line, and for how long.",
   },
   {
     kind: 'para',
-    text: "So the panel is seated: five criteria, two directions, one variance footnote, one lever. What remains before any algorithm can be judged is the raw material — what the workload actually looks like between arrival and exit — and that is the burst cycle's census, which we take up next.",
+    text: "So the panel is seated: five criteria, two directions, one variance footnote, one lever. What is still missing before any algorithm can be judged? The raw material — what the workload actually looks like between arrival and exit. That is the burst cycle's census, and we take it up next.",
   },
 ]
 
@@ -454,40 +454,40 @@ function os31PreemptCensusSvg(): string {
 export const blocks31b: Block[] = [
   {
     kind: 'heading',
-    text: 'The Shape of the Workload — The CPU-I/O Burst Cycle',
+    text: 'The Shape of the Work — the CPU-I/O Burst Cycle',
   },
   {
     kind: 'para',
-    text: "Return to the timeline figure from the opening, now with the judges seated. Process execution is a cycle of CPU execution and I/O wait: it begins with a CPU burst, is followed by an I/O burst, then another CPU burst, then another I/O burst, and so on — until the final CPU burst ends with the request to terminate. Nothing new so far; that was the opening picture. What the opening picture only teased is how those bursts are distributed — and the distribution, it turns out, is the single most useful empirical fact in the chapter.",
+    text: "Go back to the timeline figure from the opening, now that the judges are seated. Process execution is a cycle of CPU execution and I/O wait. It begins with a CPU burst, is followed by an I/O burst, then another CPU burst, then another I/O burst, and so on — until the final CPU burst ends with the request to terminate. Nothing new so far. But the opening picture only teased a question: how are those bursts handed out? The distribution, it turns out, is the single most useful empirical fact in the chapter.",
   },
   {
     kind: 'para',
-    text: "The durations of CPU bursts have been measured extensively. They vary greatly, from process to process and from computer to computer, but they tend to follow a frequency curve like the inset in the opening figure — a curve generally characterized as exponential or hyperexponential, with a large number of short CPU bursts and a small number of long ones. That shape is not an aesthetic observation; it is the empirical license for the entire strategy of favoring short work. If bursts were spread evenly across their range, or if long bursts dominated, the short-process-first reasoning that powers half the algorithms in this chapter would buy almost nothing.",
+    text: "The durations of CPU bursts have been measured extensively. They vary greatly, from process to process and from computer to computer. But they tend to follow a frequency curve like the inset in the opening figure — a curve generally characterized as exponential or hyperexponential, with a large number of short CPU bursts and a small number of long ones. That shape is not just a pretty picture. It is the empirical license for the entire strategy of favoring short work. If bursts were spread evenly across their range, or if long bursts dominated, the short-process-first reasoning that powers half the algorithms in this chapter would buy almost nothing.",
   },
   {
     kind: 'para',
-    text: "The census has two recurring characters. An I/O-bound program typically has many short CPU bursts — it touches the core lightly and often, in the gaps between device waits. A CPU-bound program might have a few long CPU bursts — it takes the core and holds it. This distribution can be important when implementing a CPU-scheduling algorithm: a policy tuned for a world of short bursts (the interactive desktop) must coexist, on the same kernel, with a policy sensible for long ones (the batch farm), and the scheduler serves both populations at once whether it likes it or not.",
+    text: "The census has two recurring characters. An **I/O-bound** program typically has many short CPU bursts — it touches the core lightly and often, in the gaps between device waits. It is the child who hops off every few seconds for a drink. A **CPU-bound** program might have a few long CPU bursts — it takes the core and holds it. It is the child who climbs on and will not come down until the game is done. This distribution can be important when implementing a CPU-scheduling algorithm. A policy tuned for a world of short bursts — the interactive desktop — must coexist, on the same kernel, with a policy sensible for long ones — the batch farm. The scheduler serves both populations at once, whether it likes it or not.",
   },
   {
     kind: 'para',
-    text: "Why does 'short bursts dominate' translate into strategy? Overlap economics. Every time a process finishes a CPU burst and leaves for a device, the core is free for someone else while the device grinds away on the first process's behalf. The more often short bursts finish and hand the core over, the more often devices and CPU are busy simultaneously — and utilization climbs on both sides of the machine. A scheduler that favors short bursts is therefore betting on the common case the histogram guarantees, and the bet pays in throughput, in utilization, and (because short interactive work stops queueing behind long work) in response time too.",
+    text: "Why does 'short bursts dominate' translate into strategy? Because of overlap. Watch two children: one swings, one drinks at the fountain — when the swinger hops off, someone else can swing while the first drinks. Every time a process finishes a CPU burst and leaves for a device, the core is free for someone else while the device grinds away on the first process's behalf. The more often short bursts finish and hand the core over, the more often devices and CPU are busy simultaneously. Utilization climbs on both sides of the machine. So a scheduler that favors short bursts is betting on the common case the histogram guarantees. The bet pays in throughput, in utilization, and — because short interactive work stops queueing behind long work — in response time too.",
   },
   {
     kind: 'example',
-    title: 'Illustration 2. The burst histogram, read honestly',
+    title: 'Illustration 2. Reading the burst histogram honestly',
     steps: [
-      "Take the histogram's two facts as given: burst durations have been measured extensively, and the frequency curve is exponential-shaped — a large number of short CPU bursts, a small number of long ones.",
-      "So, when the scheduler picks which burst to favor, the odds are on short: in a population dominated by short bursts, a policy that finishes short work first is a policy that touches the common case, not the rare one.",
-      "Now, the payoff: finishing short bursts early sends processes to their device waits sooner, so more devices overlap with the core, more processes complete per unit of wall-clock time, and utilization rises on both sides.",
-      "Check the danger: a policy that always favors short bursts can starve the rare long burst — the CPU-bound job needing seconds of core time may wait indefinitely while short arrivals keep cutting in line.",
-      "Hence the chapter's standing tension: favor short bursts for overlap and response, without starving the long ones — a tension lesson 3.2's round-robin will price, and lesson 3.3's multilevel feedback queues will engineer around.",
+      "Take the histogram's two facts as given. Burst durations have been measured extensively. The frequency curve is exponential-shaped — a large number of short CPU bursts, a small number of long ones.",
+      "So, when the scheduler picks which burst to favor, the odds are on short. In a population dominated by short bursts, finishing short work first serves the common case, not the rare one.",
+      "Now, the payoff: finishing short bursts early sends processes to their device waits sooner. More devices overlap with the core. More processes complete per unit of wall-clock time. Utilization rises on both sides.",
+      "Check the danger: a policy that always favors short bursts can starve the rare long burst. The CPU-bound job needing seconds of core time may wait indefinitely while short arrivals keep cutting in line.",
+      "Hence the chapter's standing tension: favor short bursts for overlap and response, without starving the long ones. Lesson 3.2's round-robin will price that tension, and lesson 3.3's multilevel feedback queues will engineer around it.",
     ],
     answer:
-      "The histogram licenses favoring short bursts — the common case — while warning that the license starves the long ones unless the design intervenes.",
+      "The histogram licenses favoring short bursts — the common case. It also warns: that license starves the long ones unless the design steps in.",
   },
   {
     kind: 'para',
-    text: "Now zoom out from one burst to one life. Take the whole timeline of a single process and classify every period it spends: amber for waiting in the ready queue, green for executing on the CPU, teal for doing I/O. The classified strip is the process's ledger, and the ledger's total is exactly the turnaround time of the criteria census — the identity, drawn. The figure below is the ledger of Illustration 1's very process: two amber waiting periods of 3 and 7 ms, two green executing periods of 4 and 6 ms, and one teal I/O period of 5 ms — a 25 ms life of which only the amber is negotiable.",
+    text: "Now zoom out from one burst to one whole life. Take the whole timeline of a single process and classify every period it spends: amber for waiting in the ready queue, green for executing on the CPU, teal for doing I/O. The classified strip is the process's ledger — its little accounting book. And the ledger's total is exactly the turnaround time of the criteria census: the identity, drawn. The figure below is the ledger of Illustration 1's very process. Two amber waiting periods of 3 and 7 ms. Two green executing periods of 4 and 6 ms. One teal I/O period of 5 ms. A 25 ms life — and only the amber is negotiable.",
   },
   {
     kind: 'figure',
@@ -499,19 +499,19 @@ export const blocks31b: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'Favor short — feed long',
-    text: "Every early-finishing short burst is another chance for a waiting process to take the core while some device grinds away on someone else's behalf; that is how a bias toward short bursts buys device overlap. The cost of the bias is the long bursts left standing in line — which is why favor-short-feed-long becomes the design mantra of the multilevel feedback queues in lesson 3.3.",
+    text: "Every early-finishing short burst is one more chance for a waiting process to take the core while some device grinds away on someone else's behalf. That is how a bias toward short bursts buys device overlap. The cost of the bias? The long bursts left standing in line. So feed the long ones too. That is why favor-short-feed-long becomes the design mantra of the multilevel feedback queues in lesson 3.3.",
   },
   {
     kind: 'para',
-    text: "This histogram is also why lesson 3.2's census has the shape it has. Shortest-job-first is the histogram's favorite son — provably optimal for average waiting time, and just as provably dependent on burst lengths the future does not hand out. Round-robin's quantum is a bet on where the bulk of the curve lies: too small and the switches eat the work, too large and the system forgets it was interactive. Priority scheduling imports the histogram's logic by hand, and the multilevel feedback queues of lesson 3.3 turn it into machinery. When you meet each algorithm, ask which fact of this figure it is exploiting.",
+    text: "This histogram is also why lesson 3.2's census has the shape it has. Shortest-job-first is the histogram's favorite son — provably optimal for average waiting time, and just as provably dependent on burst lengths the future does not hand out. Round-robin's quantum is a bet on where the bulk of the curve lies. Too small a quantum, and the switches eat the work. Too large, and the system forgets it was interactive. Priority scheduling imports the histogram's logic by hand, and the multilevel feedback queues of lesson 3.3 turn it into machinery. When you meet each algorithm, ask one question: which fact of this figure is it exploiting?",
   },
   {
     kind: 'heading',
-    text: 'When May the Scheduler Act? — The Preempt Census',
+    text: 'When Is the Scheduler Allowed to Act? — the Preempt Census',
   },
   {
     kind: 'para',
-    text: "The criteria say what to want; nothing yet says when the scheduler is even allowed to act. The answer comes straight off the process state diagram of chapter 2 — every circumstance in which the CPU can change hands is an edge of that diagram, and the ready→running edge we have been calling the dispatch is the crossing this chapter disciplines. CPU-scheduling decisions may take place under four circumstances, and the census is worth memorizing verbatim:",
+    text: "The criteria say what to want. Nothing yet says when the scheduler is even allowed to act. The answer comes straight off the process state diagram of chapter 2. Every circumstance in which the CPU can change hands is an edge of that diagram. And the ready→running edge we have been calling the dispatch is the crossing this chapter disciplines. CPU-scheduling decisions may take place under four circumstances, and the census is worth memorizing verbatim:",
   },
   {
     kind: 'list',
@@ -525,11 +525,11 @@ export const blocks31b: Block[] = [
   },
   {
     kind: 'para',
-    text: "Now the fork in the census. For circumstances 1 and 4 there is no choice in terms of scheduling: the CPU is being released outright — by a block or by an exit — so a new process (if one exists in the ready queue) must be selected, and the only question is which. For circumstances 2 and 3, there is a choice: the scheduler may let the current process keep running, or it may switch to another. That difference — forced selection versus genuine option — is the whole of the preempt distinction.",
+    text: "Now comes the fork in the census. For circumstances 1 and 4 there is no choice in terms of scheduling. The CPU is being released outright — by a block or by an exit. So a new process, if one exists in the ready queue, must be selected; the only question is which. For circumstances 2 and 3, there is a choice. The scheduler may let the current process keep running, or it may switch to another. That difference — forced selection versus genuine option — is the whole of the preempt distinction. On the swing: a child who walks away forces a new pick; a child who stays leaves the teacher a choice.",
   },
   {
     kind: 'para',
-    text: "When scheduling takes place only under circumstances 1 and 4, the scheme is nonpreemptive — the book also says cooperative. Once the CPU has been allocated to a process, the process keeps the CPU until it releases it, either by terminating or by switching to the waiting state; every burst runs to its end. Otherwise the scheme is preemptive: the scheduler may also act on 2 and 3, yanking the core away from a running process at an interrupt, or reassessing the queue the moment a waiter becomes ready. The industry's verdict on which to ship is close to total: virtually all modern operating systems — Windows, macOS, Linux, and UNIX — use preemptive scheduling algorithms.",
+    text: "When scheduling takes place only under circumstances 1 and 4, the scheme is **nonpreemptive** — the book also says **cooperative**. Once the CPU has been allocated to a process, the process keeps the CPU until it releases it, either by terminating or by switching to the waiting state. Every burst runs to its end. Nobody tugs the child off the swing; the child hops off when ready. Otherwise the scheme is **preemptive**: the scheduler may also act on 2 and 3. It may yank the core away from a running process at an interrupt, or reassess the queue the moment a waiter becomes ready. The teacher may ring the bell mid-turn. The industry's verdict on which to ship is close to total: virtually all modern operating systems — Windows, macOS, Linux, and UNIX — use preemptive scheduling algorithms.",
   },
   {
     kind: 'table',
@@ -565,32 +565,32 @@ export const blocks31b: Block[] = [
   {
     kind: 'figure',
     caption:
-      "The preempt census on the state model of 2.1: the dispatch edge (ready → running) and the four circumstances in which the CPU can change hands. Circumstances 1 (running → waiting) and 4 (exit) force a decision; circumstances 2 (interrupt) and 3 (I/O completion) offer a genuine choice — acted on only by a preemptive scheduler.",
+      "The preempt census on the state model of 2.1: the dispatch edge (ready → running) and the four circumstances in which the CPU can change hands. Circumstances 1 (running → waiting) and 4 (exit) force a decision; circumstances 2 (interrupt) and 3 (I/O completion) offer a genuine choice — and only a preemptive scheduler acts on it.",
     svg: os31PreemptCensusSvg(),
   },
   {
     kind: 'para',
-    text: "The heartbeat of a preemptive system is the timer interrupt. Hardware ticks at a fixed rhythm; each tick raises an interrupt; the interrupt moves the running process from running back to ready — circumstance 2 — and hands the scheduler a decision point it did nothing to request. Without the timer, preemption would have to wait for the process itself to block or exit, which is precisely the cooperative world. With it, the kernel owns the tempo: no process can hold the core longer than one tick past its slice without the operating system getting a vote.",
+    text: "The heartbeat of a preemptive system is the **timer interrupt**. Think of a school bell that rings every few minutes. Hardware ticks at a fixed rhythm. Each tick raises an interrupt. The interrupt moves the running process from running back to ready — circumstance 2 — and hands the scheduler a decision point it did nothing to request. Without the timer, preemption would have to wait for the process itself to block or exit. That is precisely the cooperative world. With it, the kernel owns the tempo: no process can hold the core longer than one tick past its slice without the operating system getting a vote.",
   },
   {
     kind: 'para',
-    text: "Preemption is not free, and the census is honest about the price list. The gain is responsiveness: a long CPU-bound burst cannot hold the core hostage while interactive processes pile up behind it. The costs are two. First, overhead: every involuntary switch pays the dispatcher's bill — context switch, mode switch, jump — before a single useful instruction of the next process runs, and the section below names that bill precisely. Second, and more dangerous: shared data. Consider two processes that share data. While one process is updating the data, it is preempted so that the second process can run; the second process then tries to read the data, which are in an inconsistent state. That is a race condition — and it is chapter 4's problem, synchronization, named here and not solved here.",
+    text: "Preemption is not free, and the census is honest about the price list. The gain is responsiveness: a long CPU-bound burst cannot hold the core hostage while interactive processes pile up behind it. The costs are two. First, overhead. Every involuntary switch pays the dispatcher's bill — context switch, mode switch, jump — before a single useful instruction of the next process runs. The section below names that bill precisely. Second, and more dangerous: shared data. Consider two processes that share data. While one process is updating the data, it is preempted so that the second process can run. The second process then tries to read the data, which are in an inconsistent state — half old, half new. That is a **race condition** — and it is chapter 4's problem, synchronization, named here and not solved here.",
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The price of the yank',
-    text: "A process is halfway through updating a shared structure when the timer interrupt fires. The scheduler yanks the core away and hands it to a second process, which reads the half-updated structure and acts on nonsense. Nothing the second process did was wrong; the preemption was. Chapter 4 exists to make such moments impossible — this chapter only names them.",
+    text: "A process is halfway through updating a shared structure when the timer interrupt fires. The scheduler yanks the core away and hands it to a second process. The second process reads the half-updated structure and acts on nonsense. Nothing the second process did was wrong. The preemption was the mistake. Chapter 4 exists to make such moments impossible — this chapter only names them.",
   },
   {
     kind: 'para',
-    text: "Preemption reaches even into the kernel's own kitchen. During the processing of a system call, the kernel may be busy with an activity on behalf of a process — changing important kernel data, I/O queues for instance. What happens if the process is preempted in the middle of those changes, and the kernel or a device driver then needs to read or modify the same structure? Chaos ensues. Hence two kernel designs. A nonpreemptive kernel will not context-switch while kernel structures are mid-change: it waits for a system call to complete or for a process to block, which keeps the kernel simple — but it is a poor execution model for real-time computing, where tasks must complete within a given time frame. A preemptive kernel may switch anywhere, and therefore requires mechanisms such as mutex locks to guard shared kernel data — chapter 4's tools, again. Most modern operating systems are now fully preemptive when running in kernel mode; and because interrupts can occur at any time and cannot always be ignored — input would be lost, output overwritten — the few sections of code that must not be interrupted disable interrupts at entry and re-enable them at exit. Such sections are short and rare.",
+    text: "Preemption reaches even into the kernel's own kitchen. During the processing of a system call, the kernel may be busy with an activity on behalf of a process — changing important kernel data, I/O queues for instance. What happens if the process is preempted in the middle of those changes, and the kernel or a device driver then needs to read or modify the same structure? Chaos ensues. Hence two kernel designs. A **nonpreemptive kernel** will not context-switch while kernel structures are mid-change. It waits for a system call to complete or for a process to block. That keeps the kernel simple — but it is a poor execution model for real-time computing, where tasks must complete within a given time frame. A **preemptive kernel** may switch anywhere, and therefore requires mechanisms such as **mutex locks** to guard shared kernel data — chapter 4's tools, again. Most modern operating systems are now fully preemptive when running in kernel mode. And because interrupts can occur at any time and cannot always be ignored — input would be lost, output overwritten — the few sections of code that must not be interrupted disable interrupts at entry and re-enable them at exit. Such sections are short and rare.",
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'Repeat marks — the preempt census',
-    text: "On the GATE CSE (S8) and UGC NET (U5) exam lines, the census of four circumstances is a repeat mark. The classic framing: under which circumstances is there a choice? Answer: circumstances 2 and 3 — and only a preemptive policy exploits that choice. An option claiming a nonpreemptive scheduler reacts to a timer interrupt is bait.",
+    text: "On the GATE CSE (S8) and UGC NET (U5) exam lines, the census of four circumstances is a repeat mark. The classic framing: under which circumstances is there a choice? The answer: circumstances 2 and 3 — and only a preemptive policy exploits that choice. Watch the bait: an option claiming a nonpreemptive scheduler reacts to a timer interrupt.",
   },
   {
     kind: 'terms',
@@ -601,7 +601,7 @@ export const blocks31b: Block[] = [
       },
       {
         term: 'nonpreemptive (cooperative) scheduling',
-        def: "Scheduling only when a process releases the CPU by blocking or terminating; once allocated, a process keeps the CPU until it gives it up, and every burst runs to its end.",
+        def: "Scheduling only when a process releases the CPU by blocking or terminating. Once allocated, a process keeps the CPU until it gives it up, and every burst runs to its end.",
       },
       {
         term: 'timer interrupt',
@@ -609,13 +609,13 @@ export const blocks31b: Block[] = [
       },
       {
         term: 'race condition',
-        def: "Concurrent access to shared data whose outcome depends on timing — the cost of preempting a process mid-update; owned by chapter 4, named here.",
+        def: "Concurrent access to shared data whose outcome depends on timing — the price of preempting a process mid-update. Chapter 4 owns the cure; this lesson only names it.",
       },
     ],
   },
   {
     kind: 'para',
-    text: "So the scheduler's freedom now has a census of its own: two moments that always force a decision, two more that only a preemptive policy exploits, and a price list attached to every exploitation. What remains is the character who actually carries the core across the dispatch edge — the dispatcher — and the latency it charges for the service.",
+    text: "So the scheduler's freedom now has a census of its own: two moments that always force a decision, two more that only a preemptive policy exploits, and a price list attached to every exploitation. One character remains. Who actually carries the core across the dispatch edge? The dispatcher — and it charges a latency for the service.",
   },
 ]
 
@@ -655,15 +655,15 @@ function os31DispatcherWalkSvg(): string {
 export const blocks31c: Block[] = [
   {
     kind: 'heading',
-    text: 'The Dispatcher — Giving the Core to the Chosen',
+    text: 'The Dispatcher — Handing Over the Core',
   },
   {
     kind: 'para',
-    text: "Through all of this, a quiet division of labor has been hiding in the grammar. The scheduler decides; someone else delivers. The dispatcher is the module that gives control of the CPU to the process chosen by the CPU scheduler. If the scheduler is the manager squinting at the ready queue, the dispatcher is the courier who walks the core across the loading dock and physically hands it over — and the courier's trip, unlike the manager's decision, is not free.",
+    text: "Through all of this, a quiet division of labor has been hiding in the words. The scheduler decides. Someone else delivers. The **dispatcher** is the module that gives control of the CPU to the process chosen by the CPU scheduler. If the scheduler is the teacher squinting at the line, the dispatcher is the helper who walks the child to the swing. And the helper's trip, unlike the teacher's decision, is not free.",
   },
   {
     kind: 'para',
-    text: "The courier's job description has exactly three duties, and you have met every one of them earlier in this book. Read them slowly, because the next paragraph prices them:",
+    text: "The helper's job list has exactly three duties, and you have met every one of them earlier in this book. Read them slowly — the next paragraph prices them:",
   },
   {
     kind: 'list',
@@ -676,7 +676,7 @@ export const blocks31c: Block[] = [
   },
   {
     kind: 'para',
-    text: "The dispatcher should be as fast as possible, because it is invoked during every context switch — no exceptions, no batching. The time it takes for the dispatcher to stop one process and start another running is the dispatch latency, and the figure below draws its anatomy: P0 is executing; it is stopped, its state saved into PCB0; and while the switch machinery grinds, no useful user instruction executes. Then P1's state is restored from PCB1, the mode is switched, the jump is made — and P1 runs. The amber band in the middle is pure overhead, paid on every handover the policy demands. A preemptive policy pays it more often; that is the overhead half of preemption's bill from the census above.",
+    text: "The dispatcher should be as fast as possible, because it is invoked during every context switch — no exceptions, no batching. The time it takes for the dispatcher to stop one process and start another running is the **dispatch latency**, and the figure below draws its anatomy. P0 is executing. It is stopped, and its state is saved into PCB0. While the switch machinery grinds, no useful user instruction executes. Then P1's state is restored from PCB1, the mode is switched, the jump is made — and P1 runs. The amber band in the middle is pure overhead, paid on every handover the policy demands. A preemptive policy pays it more often. That is the overhead half of preemption's bill from the census above.",
   },
   {
     kind: 'figure',
@@ -698,11 +698,11 @@ export const blocks31c: Block[] = [
   },
   {
     kind: 'para',
-    text: "How often does this walk happen? Often enough that the operating system ships instruments for it. On Linux, the system-wide number of context switches can be read with the vmstat command, sampled over one-second intervals; the kernel also exposes per-process counts through the /proc file system, in each process's status entry. The distinction those counters draw is the preempt census again, wearing different clothes: a voluntary context switch occurs when a process has given up control of the CPU because it requires a resource that is currently unavailable — blocking for I/O, circumstance 1; a nonvoluntary context switch occurs when the CPU has been taken away from a process — its time slice has expired, or a higher-priority process has arrived, circumstance 2. On a healthy interactive machine both kinds flow constantly; on a struggling one, a climbing nonvoluntary count is the pulse of a scheduler yanking the core around.",
+    text: "How often does this walk happen? Often enough that the operating system ships instruments for counting it. On Linux, the system-wide number of context switches can be read with the vmstat command, sampled over one-second intervals. The kernel also exposes per-process counts through the /proc file system, in each process's status entry. And the distinction those counters draw is the preempt census again, wearing different clothes. A **voluntary context switch** occurs when a process has given up control of the CPU because it requires a resource that is currently unavailable — blocking for I/O, circumstance 1. A **nonvoluntary context switch** occurs when the CPU has been taken away from a process — its time slice has expired, or a higher-priority process has arrived, circumstance 2. On a healthy interactive machine both kinds flow constantly. On a struggling one, a climbing nonvoluntary count is the pulse of a scheduler yanking the core around.",
   },
   {
     kind: 'para',
-    text: "Two honest closes on the courier. First, dispatch latency is a tax with no product: no user instruction runs during it, so the dispatcher is engineered lean, and the quantum trade you will meet in lesson 3.2 — slice too small and the switch overhead dominates the work, slice too large and the system forgets it was interactive — is really a bet about this latency's size. Second, everything in this lesson is kernel territory, but the same five criteria govern every user-level scheduling decision too: thread-pool sizing, task ordering, fairness in a server. The Java-side craft of that concurrency belongs to Java Programming; we name the boundary and let that course build on this one.",
+    text: "Two honest closes on the courier. First, dispatch latency is a tax with no product: no user instruction runs during it. So the dispatcher is engineered lean, and the quantum trade you will meet in lesson 3.2 — slice too small and the switch overhead dominates the work, slice too large and the system forgets it was interactive — is really a bet about this latency's size. Second, everything in this lesson is kernel territory, but the same five criteria govern every user-level scheduling decision too: thread-pool sizing, task ordering, fairness in a server. The Java-side craft of that concurrency belongs to Java Programming. We name the boundary and let that course build on this one.",
   },
   {
     kind: 'terms',
@@ -731,11 +731,11 @@ export const blocks31c: Block[] = [
   },
   {
     kind: 'para',
-    text: "Stand back and the lesson's shape is a courtroom. The five criteria are a panel of judges, not a single referee: CPU utilization and throughput are pushed up; turnaround, waiting and response are pushed down; and the judges disagree with one another more often than they agree. An algorithm that wins on average waiting time can lose on response variance; a policy that maximizes utilization by batching long CPU-bound work can quietly wreck the interactive user's afternoon. There is no algorithm that wins every gauge at once — which is the honest reason the next lesson is a census of algorithms rather than a coronation of one.",
+    text: "Stand back and the lesson's shape is a courtroom. The five criteria are a panel of judges, not a single referee. CPU utilization and throughput are pushed up. Turnaround, waiting and response are pushed down. And the judges disagree with one another more often than they agree. An algorithm that wins on average waiting time can lose on response variance. A policy that maximizes utilization by batching long CPU-bound work can quietly wreck the interactive user's afternoon. No algorithm wins every gauge at once. That is the honest reason the next lesson is a census of algorithms rather than a coronation of one.",
   },
   {
     kind: 'para',
-    text: "Take stock of what is now owned, precisely. The five criteria with their honest definitions and directions, from utilization's 40-to-90 percent real band to response time's first-response subtlety. The variance honesty: predictable beats occasionally-fast, and algorithms that minimize variance are barely researched. The lever honesty: only ready-queue waiting moves, so every scheduling promise is a promise about waiting. The workload's shape: an exponential-looking burst histogram dominated by short bursts — many and tiny for I/O-bound programs, few and long for CPU-bound ones. The preempt census: circumstances 1 and 4 always force a decision, 2 and 3 only offer one, and a preemptive policy exploits the offer at the price of switch overhead and shared-data races. And the dispatcher, whose save-restore-mode-jump walk charges dispatch latency on every handover.",
+    text: "Take stock of what is now owned, precisely. The five criteria with their honest definitions and directions, from utilization's 40-to-90 percent real band to response time's first-response subtlety. The variance honesty: predictable beats occasionally-fast, and algorithms that minimize variance are barely researched. The lever honesty: only ready-queue waiting moves, so every scheduling promise is a promise about waiting. The workload's shape: an exponential-looking burst histogram dominated by short bursts — many and tiny for I/O-bound programs, few and long for CPU-bound ones. The preempt census: circumstances 1 and 4 always force a decision; 2 and 3 only offer one; a preemptive policy exploits the offer at the price of switch overhead and shared-data races. And the dispatcher, whose save-restore-mode-jump walk charges dispatch latency on every handover.",
   },
   {
     kind: 'para',
@@ -745,7 +745,7 @@ export const blocks31c: Block[] = [
     kind: 'callout',
     tone: 'exam',
     title: 'Where this seat serves the exam lines',
-    text: "The GATE CSE (S8) and UGC NET (U5) lines are live for this chapter, and from this lesson the repeat marks are the criteria definitions — especially response time's first-response subtlety and waiting time's ready-queue-only honesty — and the preempt census. Lesson 3.2's Gantt arithmetic and the quantum trade are the next lesson's repeat marks.",
+    text: "The GATE CSE (S8) and UGC NET (U5) lines are live for this chapter. From this lesson, the repeat marks are the criteria definitions — especially response time's first-response subtlety and waiting time's ready-queue-only honesty — and the preempt census. Lesson 3.2's Gantt arithmetic and the quantum trade are the next lesson's repeat marks.",
   },
   {
     kind: 'quiz',
@@ -762,7 +762,7 @@ export const blocks31c: Block[] = [
         ],
         answer: 1,
         explain:
-          "Waiting time is the sum of the ready-queue periods — and because a scheduling algorithm affects neither the time a process spends executing nor the time it spends doing I/O, waiting is the only dial it turns. Option 0 defines turnaround time. Option 2 defines response time. Option 3 names exactly the algorithm-proof part of turnaround (executing plus I/O) — the part no scheduler can move. Option 4 defines throughput. One more trap worth flagging: device waits belong to the I/O term, not to waiting time — waiting time counts the ready queue only.",
+          "Waiting time is the sum of the ready-queue periods. A scheduling algorithm cannot change the time a process spends executing, nor the time it spends doing I/O — so waiting is the only dial it turns. Option 0 defines turnaround time. Option 2 defines response time. Option 3 names exactly the algorithm-proof part of turnaround (executing plus I/O) — the part no scheduler can move. Option 4 defines throughput. One more trap worth flagging: device waits belong to the I/O term, not to waiting time. Waiting time counts the ready queue only.",
       },
       {
         q: 'Response time, defined honestly, is —',
@@ -775,7 +775,7 @@ export const blocks31c: Block[] = [
         ],
         answer: 4,
         explain:
-          "Response time is measured to the FIRST response: a process can often produce some output fairly early and keep computing while earlier results are displayed, so the honest clock stops when responding starts. Option 0 is turnaround time, the whole-life measure. Option 1 is only the I/O component of turnaround. Option 2 is the classic trap — response time is the time it takes to start responding, not the time it takes to output the response. Option 3 is throughput, a system-wide rate rather than a per-request latency.",
+          "Response time is measured to the FIRST response. A process can often produce some output fairly early and keep computing while the earlier results are displayed, so the honest clock stops when responding starts. Option 0 is turnaround time — the whole-life measure. Option 1 is only the I/O component of turnaround. Option 2 is the classic trap: response time is the time it takes to start responding, not the time it takes to output the response. Option 3 is throughput — a system-wide rate, not a per-request latency.",
       },
       {
         q: 'Conceptually, CPU utilization ranges from 0 to 100 percent. What is the banked honest range in a real system?',
@@ -788,7 +788,7 @@ export const blocks31c: Block[] = [
         ],
         answer: 3,
         explain:
-          "The measured honesty is a band of about 40 to 90 percent: a lightly loaded real system drifts down toward the 40 percent floor, a heavily loaded one approaches 90 percent, and the last sliver goes to unavoidable waits and switch overhead. The 0-to-100 percent range is the conceptual envelope, not the observed band. Options 0, 1 and 2 invent bands the census does not contain, and option 4 is fantasy — no real system sustains 100 percent, because processes must sometimes wait for I/O no matter how clever the policy is.",
+          "The measured honesty is a band of about 40 to 90 percent. A lightly loaded real system drifts down toward the 40 percent floor. A heavily loaded one approaches 90 percent. The last sliver goes to unavoidable waits and switch overhead. The 0-to-100 percent range is the conceptual envelope, not the observed band. Options 0, 1 and 2 invent bands the census does not contain. Option 4 is fantasy — no real system sustains 100 percent, because processes must sometimes wait for I/O no matter how clever the policy is.",
       },
       {
         q: 'Under which pair of circumstances does the scheduler genuinely have a CHOICE — so that it acts only if the policy is preemptive?',
@@ -801,7 +801,7 @@ export const blocks31c: Block[] = [
         ],
         answer: 0,
         explain:
-          "Circumstances 2 and 3 — running to ready by an interrupt, and waiting to ready by an I/O completion — leave the current process perfectly runnable, so the scheduler may either keep it or switch; that choice is exercised only by a preemptive policy. Option 1 names circumstances 1 and 4, in which the CPU is being released outright and a selection is FORCED — even a nonpreemptive scheduler must pick there. Option 2 is one forced case alone. Options 3 and 4 invent freedoms the census does not grant: a nonempty ready queue is not a scheduling opportunity, and instruction boundaries are not decision points — only the four state-switch circumstances are.",
+          "Circumstances 2 and 3 — running to ready by an interrupt, and waiting to ready by an I/O completion — leave the current process perfectly runnable. The scheduler may either keep it or switch. That choice is exercised only by a preemptive policy. Option 1 names circumstances 1 and 4, in which the CPU is being released outright and a selection is FORCED — even a nonpreemptive scheduler must pick there. Option 2 is one forced case alone. Options 3 and 4 invent freedoms the census does not grant. A nonempty ready queue is not a scheduling opportunity. Instruction boundaries are not decision points — only the four state-switch circumstances are.",
       },
       {
         q: 'What is the dispatcher, honestly?',
@@ -814,7 +814,7 @@ export const blocks31c: Block[] = [
         ],
         answer: 2,
         explain:
-          "The dispatcher is the courier, not the chooser: it switches context from one process to another, switches the CPU to user mode, and jumps to the proper location in the user program — and the time this whole walk takes is the dispatch latency. Option 0 describes the CPU scheduler, the decision-maker the dispatcher serves. Option 1 confuses the courier with the queue it reads from — and the ready queue need not even be a queue, since it may be a priority queue or a tree. Options 3 and 4 are real kernel actors, but neither of them hands the core to the chosen process.",
+          "The dispatcher is the courier, not the chooser. It switches context from one process to another, switches the CPU to user mode, and jumps to the proper location in the user program — and the time this whole walk takes is the dispatch latency. Option 0 describes the CPU scheduler, the decision-maker the dispatcher serves. Option 1 confuses the courier with the queue it reads from — and the ready queue need not even be a queue, since it may be a priority queue or a tree. Options 3 and 4 are real kernel actors, but neither of them hands the core to the chosen process.",
       },
     ],
   },
@@ -828,11 +828,11 @@ export const blocks31c: Block[] = [
           {
             q: 'State the five criteria of the CPU-scheduling census, each with its honest definition and its optimization direction. Which two are pushed up, and which three are pushed down?',
             solution: [
-              "Take the census in order. CPU utilization: keep the CPU as busy as possible — conceptually 0 to 100 percent, in a real system about 40 to 90 percent; push it UP.",
-              "So, throughput: the number of processes completed per time unit — one process over several seconds for long processes, tens per second for short transactions; push it UP.",
-              "Now, turnaround time: the interval from submission of a process to its completion, the sum of the waiting, executing and I/O periods; push it DOWN.",
-              "Check waiting time: the sum of the periods spent in the ready queue — the only component the algorithm moves; push it DOWN.",
-              "Hence response time: the time from the submission of a request until the first response is produced — the time to start responding, not to output it; push it DOWN.",
+              "Take the census in order. CPU utilization: keep the CPU as busy as possible — conceptually 0 to 100 percent, in a real system about 40 to 90 percent. Push it UP.",
+              "So, throughput: the number of processes completed per time unit — one process over several seconds for long processes, tens per second for short transactions. Push it UP.",
+              "Now, turnaround time: the interval from submission of a process to its completion, the sum of the waiting, executing and I/O periods. Push it DOWN.",
+              "Check waiting time: the sum of the periods spent in the ready queue — the only component the algorithm moves. Push it DOWN.",
+              "Hence response time: the time from the submission of a request until the first response is produced — the time to start responding, not to output it. Push it DOWN.",
             ],
             answer: 'Up: utilization and throughput. Down: turnaround, waiting, response.',
           },
@@ -840,9 +840,9 @@ export const blocks31c: Block[] = [
             q: 'The preempt census lists four circumstances in which a scheduling decision may take place. Classify each: does it force a decision, or merely offer a choice? On which class does a nonpreemptive policy act?',
             solution: [
               "Take the four in census order: 1 — a process switches from running to waiting (an I/O request, or a wait() for a child's termination); 2 — running to ready (an interrupt, most often the timer); 3 — waiting to ready (an I/O completion); 4 — the process terminates.",
-              "So, circumstances 1 and 4 release the CPU outright: if the ready queue is nonempty, a new process must be selected — the decision is forced, and every policy acts on it.",
-              "Now, circumstances 2 and 3 leave the current process runnable: the scheduler may keep it or switch — a genuine choice, not an obligation.",
-              "Check the fork: a nonpreemptive (cooperative) policy schedules only under 1 and 4, running each burst to its end; a preemptive policy also exploits 2 and 3.",
+              "So, circumstances 1 and 4 release the CPU outright. If the ready queue is nonempty, a new process must be selected — the decision is forced, and every policy acts on it.",
+              "Now, circumstances 2 and 3 leave the current process runnable. The scheduler may keep it or switch — a genuine choice, not an obligation.",
+              "Check the fork: a nonpreemptive (cooperative) policy schedules only under 1 and 4, running each burst to its end. A preemptive policy also exploits 2 and 3.",
               "Hence the industry's verdict: virtually all modern operating systems — Windows, macOS, Linux, UNIX — are preemptive.",
             ],
             answer: 'Forced: 1 and 4. Choice: 2 and 3. Nonpreemptive policies act only on the forced pair.',
@@ -866,11 +866,11 @@ export const blocks31c: Block[] = [
           {
             q: "Order the dispatcher's three duties, state what dispatch latency measures, and explain why 1.2's mode-transition cost is part of the bill.",
             solution: [
-              "Take the walk in order. The scheduler has already chosen; the dispatcher first switches context — saving the running process's state into its PCB and restoring the chosen process's state from its PCB.",
+              "Take the walk in order. The scheduler has already chosen. The dispatcher first switches context — saving the running process's state into its PCB and restoring the chosen process's state from its PCB.",
               "So, second, it switches the CPU to user mode — the supervisor-to-user transition whose mechanics and price chapter 1.2 tallied.",
               "Now, third, it jumps to the proper location in the user program — resuming at the saved spot rather than restarting from the beginning.",
               "Check the definition: dispatch latency is the time it takes for the dispatcher to stop one process and start another running — the whole walk, during which no user instruction executes.",
-              "Hence the mode transition is unavoidable bill, not garnish: the kernel cannot hand the core to user code without leaving kernel mode, so 1.2's transition cost is paid on every single dispatch.",
+              "Hence the mode transition is unavoidable bill, not garnish. The kernel cannot hand the core to user code without leaving kernel mode. So 1.2's transition cost is paid on every single dispatch.",
             ],
             answer:
               'Duties: context switch, switch to user mode, jump to the saved location. Dispatch latency = the time to stop one process and start another; the mode switch is inside that window on every dispatch.',
@@ -887,9 +887,9 @@ export const blocks31c: Block[] = [
             solution: [
               "Take the definition: utilization is the fraction of time the core spends doing useful work — here $6$ seconds of useful work in a $10$-second window.",
               "So, the utilization is $6/10 = 60$ percent.",
-              "Now, locate it: the banked band for a real system runs from about 40 percent (lightly loaded) to about 90 percent (heavily loaded), so 60 percent sits inside the band — lightly-to-moderately loaded territory.",
+              "Now, locate it: the banked band for a real system runs from about 40 percent (lightly loaded) to about 90 percent (heavily loaded). So 60 percent sits inside the band — lightly-to-moderately loaded territory.",
               "Check the instrument: the standard window on utilization is the top command on Linux, macOS, and UNIX systems.",
-              "Hence the reading: this core is neither starving nor saturated — though utilization alone says nothing about whether the interactive users were happy, which is exactly the panel's point.",
+              "Hence the reading: this core is neither starving nor saturated. Just remember — utilization alone says nothing about whether the interactive users were happy, which is exactly the panel's point.",
             ],
             answer: '60 percent; inside the 40-to-90 percent real band; the top command.',
           },
@@ -904,7 +904,7 @@ export const blocks31c: Block[] = [
               "Take the averages first: $\\bar{T}_A = (10 + 10 + 10)/3 = 10$ ms and $\\bar{T}_B = (3 + 10 + 17)/3 = 10$ ms — indistinguishable by the mean.",
               "So, examine the spread: B deviates by $-7$, $0$ and $+7$ ms from its own average, while A never deviates at all.",
               "Now, the variance of B: $((-7)^{2} + 0^{2} + 7^{2})/3 = (49 + 0 + 49)/3 = 98/3$, about $32.67$ squared milliseconds — against A's $0$.",
-              "Check the census: for interactive systems, it is more important to minimize the variance in response time than the average — a system with reasonable and predictable response time is more desirable than one that is faster on the average but highly variable.",
+              "Check the census: for interactive systems, it is more important to minimize the variance in response time than the average. A system with reasonable and predictable response time is more desirable than one that is faster on the average but highly variable.",
               "Hence the verdict: users prefer A — predictable beats occasionally-fast, even at identical averages.",
             ],
             answer: 'System A: same 10 ms average, but variance 0 against B\u2019s $98/3 \\approx 32.67$.',
@@ -912,10 +912,10 @@ export const blocks31c: Block[] = [
           {
             q: 'A colleague proposes a fully nonpreemptive kernel for a real-time controller. Using the preempt census, the kernel-design honesty and the dispatcher\u2019s walk, argue precisely why the proposal is poor for real-time computing — and name the cost the preemptive alternative must pay.',
             solution: [
-              "Take the census: in a nonpreemptive kernel, scheduling happens only when a process switches from running to waiting or terminates — the kernel waits for a system call to complete or for a process to block before any context switch.",
-              "So, a real-time task that becomes ready (circumstance 3, an I/O completion) cannot preempt whatever is running: it must wait for the current process to release the core voluntarily.",
-              "Now, the real-time failure: real-time tasks must complete within a given time frame, and a policy that runs every burst to its end offers no bound on that wait — the worst case is the longest system call in the system.",
-              "Check the design honesty: the preemptive kernel is the alternative — it may switch at an interrupt (circumstance 2), so the ready task is dispatched within a bounded delay — but it must guard shared kernel data with mechanisms such as mutex locks, because preempting mid-update leaves structures inconsistent (chapter 4's races).",
+              "Take the census: in a nonpreemptive kernel, scheduling happens only when a process switches from running to waiting or terminates. The kernel waits for a system call to complete or for a process to block before any context switch.",
+              "So, a real-time task that becomes ready (circumstance 3, an I/O completion) cannot preempt whatever is running. It must wait for the current process to release the core voluntarily.",
+              "Now, the real-time failure: real-time tasks must complete within a given time frame. A policy that runs every burst to its end offers no bound on that wait — the worst case is the longest system call in the system.",
+              "Check the design honesty: the preemptive kernel is the alternative — it may switch at an interrupt (circumstance 2), so the ready task is dispatched within a bounded delay. But it must guard shared kernel data with mechanisms such as mutex locks, because preempting mid-update leaves structures inconsistent (chapter 4's races).",
               "Hence the trade: the preemptive kernel buys bounded responsiveness at the price of synchronization machinery and more frequent dispatch latency — the save-restore-mode-jump walk of the figure, paid on every yank.",
             ],
             answer:
@@ -1081,29 +1081,29 @@ function os32ConvoyPanelSvg(): string {
 export const blocks32a: Block[] = [
   {
     kind: 'heading',
-    text: 'One Workload, Every Algorithm: The Method of This Seat',
+    text: 'One Workload, Every Algorithm: The Plan of This Seat',
   },
   {
     kind: 'para',
-    text: 'Chapter 2 drew the process state diagram and, in passing, named the ready queue and the scheduler pair. This chapter owns them. The diagram\u2019s ready → running edge — the one we now call dispatch — is exactly the edge this lesson disciplines, and the queue in front of that edge is where every algorithm in this census does its work. Seat 3.1 built the judge\u2019s panel: CPU utilization and throughput to maximize; turnaround, waiting and response time to minimize; and the quiet honesty that a scheduler moves only the ready-queue waiting time — never the execution, never the I/O. With the panel seated, the contestants can enter: first-come, first-served; shortest job first; priority scheduling; round robin.',
+    text: 'Picture one swing and a line of kids. Someone must choose who swings next. A computer plays this game all day long — with programs instead of kids. Chapter 2 drew the process state diagram and, in passing, named the **ready queue** — the waiting line — and the scheduler pair. This chapter owns them. The diagram\u2019s ready → running edge — the one we now call **dispatch** — is exactly the edge this lesson disciplines. The queue in front of that edge is where every algorithm in this census does its work. Seat 3.1 built the judge\u2019s panel: CPU utilization and throughput to maximize; turnaround, waiting and response time to minimize. And one quiet honesty: a scheduler moves only the ready-queue waiting time — never the execution, never the I/O. With the panel seated, the contestants can enter: first-come, first-served; shortest job first; priority scheduling; round robin. Can you guess which rule will treat the short jobs best?',
   },
   {
     kind: 'para',
-    text: 'The method of this seat is deliberately narrow, and the narrowness is the whole point. We take ONE workload of our own construction — three processes, one CPU burst each, every number pinned to the millisecond — and we price that single workload on every algorithm in the census. No algorithm gets to bring its favorite roster. A vendor\u2019s demo workload is chosen to flatter the vendor\u2019s discipline; a census needs a neutral stage. The Gantt chart — a bar chart of the schedule, one bar per running interval — is our shared instrument: every algorithm\u2019s answer to the same question is drawn in the same ink, on the same axis, with the same arithmetic applied to the result.',
+    text: 'The method of this seat is deliberately narrow, and the narrowness is the whole point. We take ONE workload of our own construction — three processes, one CPU burst each, every number pinned to the millisecond. Then we price that single workload on every algorithm in the census. No algorithm gets to bring its favorite roster. A vendor\u2019s demo workload is chosen to flatter the vendor\u2019s discipline. A census needs a neutral stage. Our shared instrument is the Gantt chart — a bar chart of the schedule, one bar per running interval. Think of a chart that shows exactly who held the swing, and for how long. Every algorithm\u2019s answer to the same question is drawn in the same ink, on the same axis, with the same arithmetic applied to the result.',
   },
   {
     kind: 'para',
-    text: 'What we will find, and refuse to hide, is that there is no winner. One discipline posts the best average waiting time but requires information nobody has; another answers every job almost instantly but stretches the long job\u2019s finish; a third is beautifully simple and quietly terrible to short jobs. The close of the lesson assembles a census table — one workload, three honest prices — and hands the verdict to the panel of 3.1. Along the way we walk each schedule bar by bar, because on the GATE CSE S8 and UGC NET U5 exam lines the walk itself is the question: a roster is given, and the candidate must produce the chart, the waits, and the averages in minutes.',
+    text: 'What will we find? No winner — and we refuse to hide that. One discipline posts the best average waiting time, but it requires information nobody has. Another answers every job almost instantly, but stretches the long job\u2019s finish. A third is beautifully simple, and quietly terrible to short jobs. The close of the lesson assembles a census table — one workload, three honest prices — and hands the verdict to the panel of 3.1. Along the way we walk each schedule bar by bar, like reading a story one picture at a time. Why walk so slowly? Because on the GATE CSE S8 and UGC NET U5 exam lines the walk itself is the question: a roster is given, and the candidate must produce the chart, the waits, and the averages in minutes.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The method: price, don\u2019t admire',
-    text: 'One workload — A = 20 ms, B = 4 ms, C = 6 ms, all arriving at 0 in the order A, B, C — runs under every algorithm in this lesson, and the ledger of waits, turnarounds and response times is the price list. When you meet a scheduling claim, ask which workload, which criterion and which quantum; a number without all three is marketing, not engineering.',
+    text: 'One workload — A = 20 ms, B = 4 ms, C = 6 ms, all arriving at 0 in the order A, B, C — runs under every algorithm in this lesson. The ledger of waits, turnarounds and response times is the price list. When you meet a scheduling claim, ask three things: which workload, which criterion, which quantum? A number without all three is marketing, not engineering. In five-year-old words: one toy, one line of kids, one price list — and a price only counts if you say which toy, which score and which timer made it.',
   },
   {
     kind: 'para',
-    text: 'Here is the flagship workload, the only roster this lesson needs. Process A carries a 20 ms CPU burst — the shape of a batch job or a CPU-bound stretch, the few-long-bursts end of 3.1\u2019s exponential burst census. Processes B and C carry 4 ms and 6 ms — interactive-sized bursts, the many-short-bursts end of the same histogram. All three arrive at time 0, in the order A, B, C, and each has a single CPU burst with no I/O inside our window, which keeps every claim checkable by hand. One CPU, one core, one instant: the classical single-core stage on which this whole algorithm family performs.',
+    text: 'Here is the flagship workload, the only roster this lesson needs. Process A carries a 20 ms CPU burst — the shape of a batch job or a CPU-bound stretch, the few-long-bursts end of 3.1\u2019s exponential burst census. Processes B and C carry 4 ms and 6 ms — interactive-sized bursts, the many-short-bursts end of the same histogram. All three arrive at time 0, in the order A, B, C. Each has a single CPU burst, with no I/O inside our window. That keeps every claim checkable by hand — you could do the sums on your fingers. One CPU, one core, one instant at a time: the classical single-core stage on which this whole algorithm family performs.',
   },
   {
     kind: 'table',
@@ -1117,64 +1117,64 @@ export const blocks32a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The instrument is the Gantt chart: a horizontal bar per running segment, laid on a shared time axis, with the start and finish of every interval marked. It looks like a piano roll for the CPU, and it is the most examined artifact of this chapter, because every ledger quantity can be read straight off it. Waiting time is the sum of a process\u2019s gaps in the ready queue — the stretches when it is runnable but not running. Turnaround time is submission to completion; with one burst and no I/O in our window, that is exactly waiting plus burst. Response time is arrival to the FIRST slice — the beginning of service, not the end. Three quantities, three identities, three self-checks; use them on every walk you ever take.',
+    text: 'The instrument is the **Gantt chart**: a horizontal bar per running segment, laid on a shared time axis, with the start and finish of every interval marked. It looks like a piano roll for the CPU — which note played, and when. It is the most examined artifact of this chapter, because every ledger quantity can be read straight off it. Three quantities matter. **Waiting time** is the sum of a process\u2019s gaps in the ready queue — the stretches when it is runnable but not running: the minutes spent standing in line. **Turnaround time** is submission to completion. With one burst and no I/O in our window, that is exactly waiting plus burst. **Response time** is arrival to the FIRST slice — the beginning of service, not the end. Three quantities, three identities, three self-checks. Use them on every walk you ever take.',
   },
   {
     kind: 'list',
     items: [
-      '**Waiting time** — the ready-queue gaps: the only quantity the scheduler can move (the lever honesty of 3.1).',
+      '**Waiting time** — the ready-queue gaps, the minutes spent standing in line: the only quantity the scheduler can move (the lever honesty of 3.1).',
       '**Turnaround time** — completion − arrival: waiting + burst, plus the I/O periods when the window has them.',
-      '**Response time** — arrival to the first slice: how soon the system first answers, not how soon it finishes.',
+      '**Response time** — arrival to the first slice: how soon the system first answers you, not how soon it finishes.',
     ],
   },
   {
     kind: 'equation',
     latex: 'T_i = W_i + B_i',
-    note: 'Turnaround = waiting + burst in our single-burst window; add the I/O periods when the window contains them.',
+    note: 'Turnaround = waiting + burst in our single-burst window; when the window contains I/O periods, add those too.',
   },
   {
     kind: 'formula',
     name: 'The waiting ledger',
     latex: 'W_i = C_i - a_i - B_i',
-    note: 'Completion $C_i$, arrival $a_i$, burst $B_i$: for a single-burst window, waiting = turnaround − burst — the identity every walk must satisfy before you trust it.',
+    note: 'Completion $C_i$, arrival $a_i$, burst $B_i$: in a single-burst window, waiting = turnaround − burst. Every walk must satisfy this identity before you trust it.',
   },
   {
     kind: 'formula',
     name: 'The average price',
     latex: '\\bar{W} = \\frac{1}{n} \\sum_i W_i',
-    note: 'The census reports averages; give the exact fraction first — $44/3$, $14/3$, $29/3$ — and the decimal after, because exam options are usually built from the fraction.',
+    note: 'The census reports averages. Give the exact fraction first — $44/3$, $14/3$, $29/3$ — and the decimal after, because exam options are usually built from the fraction.',
   },
   {
     kind: 'para',
-    text: 'Before a single algorithm runs, fix the two invariants that make the census fair. First, every discipline will execute exactly the same 30 ms of work — utilization and throughput are untouched by the choice of algorithm; only the ORDER of the bars changes. Second, every process\u2019s burst is a fixed quantity: whichever way the scheduler slices A\u2019s 20 ms, the bars for A must sum back to 20. The figure below is the whole lesson in one picture — the same roster walked by FCFS, by SJF, and by round robin with a 5 ms quantum — with each process\u2019s waiting strips shaded beneath the bars. We have not earned those bars yet; the next sections mint them one by one.',
+    text: 'Before a single algorithm runs, fix the two invariants that make the census fair. First, every discipline will execute exactly the same 30 ms of work. Utilization and throughput are untouched by the choice of algorithm. Only the ORDER of the bars changes. Second, every process\u2019s burst is a fixed quantity — like one cookie that must not grow or shrink. Whichever way the scheduler slices A\u2019s 20 ms, the bars for A must sum back to 20. The figure below is the whole lesson in one picture: the same roster walked by FCFS, by SJF, and by round robin with a 5 ms quantum, with each process\u2019s waiting strips shaded beneath the bars. We have not earned those bars yet. The next sections mint them one by one.',
   },
   {
     kind: 'figure',
     caption:
-      'The Gantt ladder: the flagship workload (A = 20 ms, B = 4 ms, C = 6 ms, all arriving at 0) walked by FCFS, by SJF, and by round robin with a 5 ms quantum. Beneath each walk, shaded strips mark each process\u2019s waiting time — the only quantity the scheduler moves — and the average wait prints under each panel: 44/3 ≈ 14.67 ms, 14/3 ≈ 4.67 ms, 29/3 ≈ 9.67 ms.',
+      'The Gantt ladder: the flagship workload (A = 20 ms, B = 4 ms, C = 6 ms, all arriving at 0) walked by FCFS, by SJF, and by round robin with a 5 ms quantum. Shaded strips beneath each walk mark each process\u2019s waiting time — the only quantity the scheduler moves. The average wait prints under each panel: 44/3 ≈ 14.67 ms, 14/3 ≈ 4.67 ms, 29/3 ≈ 9.67 ms. Same jobs — three different prices.',
     svg: os32GanttLadderSvg(),
   },
   {
     kind: 'para',
-    text: 'Read the ladder bottom line first. The same 30 ms of work, the same three jobs — and three different average waits. FCFS leaves an average of $44/3 \\approx 14.67$ ms of ready-queue time per job; SJF cuts it to $14/3 \\approx 4.67$ ms; round robin lands between at $29/3 \\approx 9.67$ ms, having bought something the wait column cannot show — a first slice for every job inside the first round. Nothing about the hardware changed between the three rows. Order alone moved the average wait by a factor of more than three: the scheduler\u2019s whole leverage, compressed into one picture.',
+    text: 'Read the ladder bottom line first. The same 30 ms of work. The same three jobs. Three different average waits. FCFS leaves an average of $44/3 \\approx 14.67$ ms of ready-queue time per job. SJF cuts it to $14/3 \\approx 4.67$ ms. Round robin lands between at $29/3 \\approx 9.67$ ms — having bought something the wait column cannot show: a first slice for every job inside the first round. Nothing about the hardware changed between the three rows. So what moved? Only the order. Order alone moved the average wait by a factor of more than three. That is the scheduler\u2019s whole leverage, compressed into one picture.',
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The register: walk, waits, averages',
-    text: 'On the GATE CSE S8 and UGC NET U5 lines, this seat\u2019s material is the numerical register: given a roster, draw the Gantt chart, read each wait, divide by n. The two self-check identities — a process\u2019s bars sum to its burst, and wait + burst = turnaround — catch nearly every arithmetic slip under exam pressure. Exact fraction first ($44/3$), decimal after (14.67 ms): the options are usually built from the fraction.',
+    text: 'On the GATE CSE S8 and UGC NET U5 lines, this seat\u2019s material is the numerical register: given a roster, draw the Gantt chart, read each wait, divide by n. Two self-check identities catch nearly every arithmetic slip under exam pressure: a process\u2019s bars must sum to its burst, and wait + burst = turnaround. Exact fraction first ($44/3$), decimal after (14.67 ms) — the options are usually built from the fraction.',
   },
   {
     kind: 'heading',
-    text: 'First-Come, First-Served: Simplicity with a Convoy Problem',
+    text: 'First-Come, First-Served: Simple, with a Convoy Problem',
   },
   {
     kind: 'para',
-    text: 'First-come, first-served is the queue itself promoted to scheduling policy: the process that requests the CPU first is allocated the CPU first. The ready queue is a plain FIFO — a PCB links onto the tail at arrival, the head runs when the CPU frees — and the code is as simple to write as it is to audit. FCFS is non-preemptive by construction: once the CPU is allocated, the process keeps it until it releases the CPU, either by terminating or by blocking on I/O — precisely the two no-choice decision points of 3.1\u2019s preempt census. No timer, no mid-burst interrupts, no priorities. On a single core running one long batch stream, that is perfectly defensible.',
+    text: 'First-come, first-served is the queue itself, promoted to scheduling policy. The process that requests the CPU first is allocated the CPU first. Like a line of kids at a water tap: whoever got there first drinks first. The ready queue is a plain FIFO — a PCB links onto the tail at arrival, and the head runs when the CPU frees. The code is as simple to write as it is to audit. FCFS is non-preemptive by construction: once the CPU is allocated, the process keeps it until it releases the CPU, either by terminating or by blocking on I/O. Those are precisely the two no-choice decision points of 3.1\u2019s preempt census. No timer, no mid-burst interrupts, no priorities. On a single core running one long batch stream, that is perfectly defensible.',
   },
   {
     kind: 'para',
-    text: 'The mechanics deserve a paragraph of respect, because their cheapness is the algorithm\u2019s real selling point. Enqueue is a pointer store at the tail; dequeue is a pointer read at the head — constant time, no search, no tree, no timer hardware. The ready queue of chapter 2, holding PCB records and implemented as the plain FIFO the classical treatment describes, IS the entire data-structure story of FCFS. When 3.3\u2019s feedback queues arrive with their parameter grids, remember what this simplicity bought: a scheduler you can audit in one sitting.',
+    text: 'The mechanics deserve a paragraph of respect, because their cheapness is the algorithm\u2019s real selling point. Enqueue is a pointer store at the tail. Dequeue is a pointer read at the head. Constant time — no search, no tree, no timer hardware. The ready queue of chapter 2, holding PCB records and implemented as the plain FIFO the classical treatment describes, IS the entire data-structure story of FCFS. There is nothing more to buy. When 3.3\u2019s feedback queues arrive with their parameter grids, remember what this simplicity bought: a scheduler you can audit in one sitting.',
   },
   {
     kind: 'algorithm',
@@ -1202,12 +1202,12 @@ export const blocks32a: Block[] = [
   },
   {
     kind: 'example',
-    title: 'Illustration 1. The FCFS Gantt walked bar by bar',
+    title: 'Illustration 1. The FCFS Gantt chart, walked bar by bar',
     steps: [
       'Take the ready queue in arrival order: A (20 ms), then B (4 ms), then C (6 ms); the clock starts at 0.',
-      'So A dispatches at 0 and, non-preemptively, owns the CPU until 20: the first bar is A 0-20.',
-      'Now B dispatches at 20 and finishes at 24: B waits 20 ms against a 4 ms burst; the bar is B 20-24.',
-      'Then C dispatches at 24 and finishes at 30: C waits 24 ms against a 6 ms burst; the bar is C 24-30.',
+      'So A dispatches at 0 and, non-preemptively, owns the CPU until 20 — nobody may stop it: the first bar is A 0-20.',
+      'Now B dispatches at 20 and finishes at 24. B waited 20 ms for a 4 ms burst — five times its own size; the bar is B 20-24.',
+      'Then C dispatches at 24 and finishes at 30. C waited 24 ms for a 6 ms burst — four times its own size; the bar is C 24-30.',
       'Check the identities: the bars 20 + 4 + 6 sum to 30 ms of work, and each wait plus its burst equals its turnaround — 20, 24, 30.',
       'Hence the averages: waiting $(0 + 20 + 24)/3 = 44/3 \\approx 14.67$ ms, turnaround $(20 + 24 + 30)/3 = 74/3 \\approx 24.67$ ms.',
     ],
@@ -1216,58 +1216,58 @@ export const blocks32a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Sit with the numbers a moment, because the wound is self-inflicted. B is a 4 ms job that waits 20 ms — five times its own length. C waits 24 ms for a 6 ms burst. And the average wait of $44/3 \\approx 14.67$ ms is not a property of the jobs at all; it is a property of their ORDER. The proof costs nothing: run the very same three jobs in the order B, C, A and recount.',
+    text: 'Sit with the numbers a moment, because the wound is self-inflicted. B is a 4 ms job that waits 20 ms — five times its own length. C waits 24 ms for a 6 ms burst. And the average wait of $44/3 \\approx 14.67$ ms is not a property of the jobs at all. It is a property of their ORDER. The proof costs nothing: run the very same three jobs in the order B, C, A, and count again.',
   },
   {
     kind: 'figure',
     caption:
-      'The convoy witness: the same workload in arrival order A, B, C (average wait 44/3 ≈ 14.67 ms) against the reordered B, C, A (average wait 14/3 ≈ 4.67 ms). One reorder, no faster hardware — the average wait falls by a factor of 22/7 ≈ 3.1, and the average turnaround falls from 74/3 ≈ 24.67 ms to 44/3 ≈ 14.67 ms.',
+      'The convoy witness: the same workload in arrival order A, B, C (average wait 44/3 ≈ 14.67 ms) against the reordered B, C, A (average wait 14/3 ≈ 4.67 ms). One reorder, no faster hardware — the average wait falls by a factor of 22/7 ≈ 3.1, and the average turnaround falls from 74/3 ≈ 24.67 ms to 44/3 ≈ 14.67 ms. Same kids, same swing — only the line changed.',
     svg: os32ConvoyPanelSvg(),
   },
   {
     kind: 'para',
-    text: 'The reordered walk runs B 0-4, C 4-10, A 10-30. The waits become 0, 4 and 10 — average $14/3 \\approx 4.67$ ms, a cut by a factor of $22/7 \\approx 3.1$ — and the average turnaround falls from $74/3 \\approx 24.67$ ms to $44/3 \\approx 14.67$ ms. Notice the pleasing crossing: the reordered average turnaround equals the original average wait, the same fraction doing two different jobs. Nothing about the processes changed — not the bursts, not the arrivals, not the machine — only the queue order. When order alone can triple an average, you are looking at a scheduling effect, not a hardware one.',
+    text: 'The reordered walk runs B 0-4, C 4-10, A 10-30. The waits become 0, 4 and 10 — average $14/3 \\approx 4.67$ ms, a cut by a factor of $22/7 \\approx 3.1$. And the average turnaround falls from $74/3 \\approx 24.67$ ms to $44/3 \\approx 14.67$ ms. Notice the pleasing crossing: the reordered average turnaround equals the original average wait — the same fraction doing two different jobs. Nothing about the processes changed — not the bursts, not the arrivals, not the machine. Only the queue order. When order alone can triple an average, you are looking at a scheduling effect, not a hardware one.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The convoy effect',
-    text: 'All the short processes wait for the one big process to get off the CPU. In a dynamic system — one CPU-bound process and many I/O-bound processes — the convoy also starves the devices: while the shorts queue up, the I/O units sit idle; when the big job finally blocks, the shorts dash through and then the CPU sits idle. Both utilizations sag together. The banked name for it is the convoy effect, and FCFS wears it by design.',
+    text: 'All the short processes wait for the one big process to get off the CPU. In a dynamic system — one CPU-bound process and many I/O-bound processes — the convoy also starves the devices. While the shorts queue up, the I/O units sit idle. When the big job finally blocks, the shorts dash through, and then the CPU sits idle. Both utilizations sag together. The banked name for it is the convoy effect, and FCFS wears it by design. In five-year-old words: one big kid hogs the swing all afternoon; the little kids stand in line; the sandbox sits empty; and when the big kid finally leaves, the little kids zip on and off so fast the swing sits empty too.',
   },
   {
     kind: 'para',
-    text: 'There is a second cost, aimed at interactive users. FCFS is non-preemptive, so a process must get a share of the CPU at regular intervals for the system to feel alive — and a 20 ms monster parked in front of the keystroke handler is a 20 ms frozen screen, an eternity at typing speed. The classical verdict follows: FCFS is particularly troublesome for interactive systems. Its one structural mercy is economy: FCFS pays the dispatch latency — the mode-switch toll of chapter 1\u2019s kernel/user transitions, collected by the dispatcher at every hand-off — as rarely as any discipline can, because it almost never hands off mid-stream.',
+    text: 'There is a second cost, aimed at interactive users. FCFS is non-preemptive, so a process must get a share of the CPU at regular intervals for the system to feel alive. Park a 20 ms monster in front of the keystroke handler, and you get a 20 ms frozen screen — an eternity at typing speed. The classical verdict follows: FCFS is particularly troublesome for interactive systems. Its one structural mercy is economy. FCFS pays the dispatch latency — the mode-switch toll of chapter 1\u2019s kernel/user transitions, collected by the dispatcher at every hand-off — as rarely as any discipline can, because it almost never hands off mid-stream. Fewer hand-offs, fewer tolls.',
   },
   {
     kind: 'terms',
     items: [
       {
         term: 'Gantt chart',
-        def: 'A bar chart of one schedule: one bar per running interval, laid on a shared time axis with start and finish times marked — the shared instrument of this lesson; every algorithm in the census is drawn with the same ink.',
+        def: 'A bar chart of one schedule: one bar per running interval, laid on a shared time axis with start and finish times marked. It is the shared instrument of this lesson — every algorithm in the census is drawn with the same ink.',
       },
       {
         term: 'waiting time',
-        def: 'The sum of the periods a process spends in the ready queue — the only part of a process\u2019s life the scheduler can move. Read it off the Gantt chart as the gaps between a process\u2019s bars.',
+        def: 'The sum of the periods a process spends in the ready queue — the only part of a process\u2019s life the scheduler can move. Read it off the Gantt chart as the gaps between a process\u2019s bars: the minutes spent standing in line.',
       },
       {
         term: 'turnaround time',
-        def: 'Submission to completion: waiting plus executing plus I/O time. In our single-burst window it is exactly waiting + burst.',
+        def: 'From submission to completion: waiting plus executing plus I/O time. In our single-burst window it is exactly waiting + burst.',
       },
       {
         term: 'response time',
-        def: 'Arrival to the FIRST response — the first slice, not the last. Interactive systems prize a low variance here above a lower average (3.1\u2019s banked honesty).',
+        def: 'Arrival to the FIRST response — the first slice, not the last. Interactive systems prize low variance here above a lower average (3.1\u2019s banked honesty).',
       },
       {
         term: 'FCFS — first-come, first-served',
-        def: 'The FIFO queue as policy: the head of the ready queue runs; non-preemptive by construction. Simple, convoy-prone, troublesome for interactive systems.',
+        def: 'The FIFO queue as policy: the head of the ready queue runs, and nobody may interrupt it. Simple, convoy-prone, troublesome for interactive systems.',
       },
       {
         term: 'convoy effect',
-        def: 'All the short processes wait for the one big process to get off the CPU; reordering the same jobs can cut the average wait several-fold — our witness: from 14.67 ms to 4.67 ms.',
+        def: 'All the short processes wait for the one big process to get off the CPU. Reordering the same jobs can cut the average wait several-fold — our witness: from 14.67 ms to 4.67 ms.',
       },
       {
         term: 'SJF — shortest job first',
-        def: 'The CPU goes to the smallest next CPU burst, ties FCFS. Provably optimal for average waiting time when all arrive together — at the price of needing burst lengths the future does not hand out.',
+        def: 'The CPU goes to the smallest next CPU burst; ties break FCFS. Provably optimal for average waiting time when all arrive together — at the price of needing burst lengths the future does not hand out.',
       },
       {
         term: 'SRTF — shortest remaining time first',
@@ -1281,7 +1281,7 @@ export const blocks32a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The wound of the last section points at its own cure: the short jobs should go first. Shortest-job-first scheduling says exactly that — when the CPU is available, it is assigned to the process with the smallest next CPU burst, with FCFS breaking ties. The honest full name would be shortest-next-CPU-burst, because it is the next burst that matters, not the job\u2019s total; the field says SJF anyway, and so will we. On the flagship the order is B (4 ms), C (6 ms), A (20 ms) — which is precisely the reordered walk we just ran as the convoy witness. SJF inherits that ledger: waits 0, 4, 10, average $14/3 \\approx 4.67$ ms; turnarounds 4, 10, 30, average $44/3 \\approx 14.67$ ms.',
+    text: 'The wound of the last section points at its own cure: the short jobs should go first. **Shortest-job-first** scheduling says exactly that. When the CPU is available, it is assigned to the process with the smallest next CPU burst, with FCFS breaking ties. The honest full name would be shortest-next-CPU-burst, because it is the next burst that matters, not the job\u2019s total. The field says SJF anyway — and so will we. On the flagship the order is B (4 ms), C (6 ms), A (20 ms). That is precisely the reordered walk we just ran as the convoy witness! SJF inherits that ledger: waits 0, 4, 10, average $14/3 \\approx 4.67$ ms; turnarounds 4, 10, 30, average $44/3 \\approx 14.67$ ms.',
   },
   {
     kind: 'derivation',
@@ -1293,19 +1293,19 @@ export const blocks32a: Block[] = [
         label: 'Find an inversion',
         formula: 'B_L > B_S',
         explanation:
-          'In any order that is not shortest-first, some longer job L runs somewhere ahead of some shorter job S — an inverted pair.',
+          'In any order that is not shortest-first, some longer job L runs somewhere ahead of some shorter job S. That upside-down pair is an inversion.',
       },
       {
         label: 'Price the pair as it stands',
         formula: 'W_pair = B_L',
         explanation:
-          'S waits for all of L\u2019s burst while L waits for nothing: the pair\u2019s combined waiting time is the long burst.',
+          'S waits for all of L\u2019s burst, while L waits for nothing. The pair\u2019s combined waiting time is the long burst.',
       },
       {
         label: 'Price it swapped',
         formula: "W_pair' = B_S",
         explanation:
-          'Put S first: now L waits for all of S\u2019s burst instead — the pair\u2019s waiting time collapses to the short burst.',
+          'Put S first. Now L waits for all of S\u2019s burst instead — the pair\u2019s waiting time collapses to the short burst.',
       },
       {
         label: 'The swap\u2019s value',
@@ -1317,7 +1317,7 @@ export const blocks32a: Block[] = [
         label: 'Book it on the flagship',
         formula: '20 - 4 = 16',
         explanation:
-          'A (20 ms) ahead of B (4 ms) costs the pair 20 ms of wait; reordered, A waits 4 ms — the swap refunds 16 ms, exactly A\u2019s burst minus B\u2019s.',
+          'A (20 ms) ahead of B (4 ms) costs the pair 20 ms of wait. Reordered, A waits 4 ms. The swap refunds 16 ms — exactly A\u2019s burst minus B\u2019s.',
       },
       {
         label: 'Repeat to exhaustion',
@@ -1331,11 +1331,11 @@ export const blocks32a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Now the bill. SJF needs every job\u2019s next burst length at scheduling time, and the future does not hand out its itineraries. The classic escape is prediction: guess the next burst from the previous ones, an exponential average that weights recent history more heavily than old history — the guess chases the job\u2019s habits instead of consulting an oracle. But prediction is statistics: good on average over a long stream, never a guarantee on the next burst. SJF is therefore a regime with two entries — the clairvoyant ideal that provably minimizes average wait, and the practical approximation that predicts and hopes. The census table at the close prices the ideal; real systems ship the approximation.',
+    text: 'Now the bill. SJF needs every job\u2019s next burst length at scheduling time — and the future does not hand out its itineraries. The classic escape is prediction: guess the next burst from the previous ones. An exponential average does the guessing, weighting recent history more heavily than old history, so the guess chases the job\u2019s habits instead of consulting an oracle. But prediction is statistics: good on average over a long stream, never a guarantee on the next burst. SJF is therefore a regime with two doors. One door is the clairvoyant ideal, which provably minimizes average wait. The other is the practical approximation, which predicts and hopes. The census table at the close prices the ideal; real systems ship the approximation.',
   },
   {
     kind: 'para',
-    text: 'There is a second axis besides the pick rule: what to do when a newcomer arrives mid-burst. Non-preemptive SJF lets the running process finish — a new process is chosen only at the no-choice decision points. Preemptive SJF — shortest-remaining-time-first, SRTF — compares the newcomer\u2019s full burst against the runner\u2019s REMAINING time and switches the moment the newcomer wins. Our own preemption witness prices the difference exactly.',
+    text: 'There is a second axis besides the pick rule: what to do when a newcomer arrives mid-burst. Non-preemptive SJF lets the running process finish. A new process is chosen only at the no-choice decision points. Preemptive SJF — **shortest-remaining-time-first**, SRTF — is bolder. It compares the newcomer\u2019s full burst against the runner\u2019s REMAINING time, and switches the moment the newcomer wins. Our own preemption witness prices the difference exactly.',
   },
   {
     kind: 'example',
@@ -1353,7 +1353,7 @@ export const blocks32a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Price both sides of the switch. B — the interactive-sized job — is served the instant it appears, which is the whole point of preemption in an interactive system. A pays: its completion slides from 20 to 24, and its life is now two fragments of a formerly whole burst. Preemption is a tool with a running cost, not a free lunch — and it casts a shadow forward: snatching the CPU away mid-burst is exactly what makes shared data dangerous, because two processes interleaving reads and writes can see each other\u2019s half-finished work. That danger is race conditions, and it is why synchronization (chapter 4) and deadlocks (chapter 5) follow this chapter so closely; the Java-side craft of taming it — locks, synchronized blocks, executors — belongs to the Java Programming line of this shelf, by name and not by repetition here.',
+    text: 'Price both sides of the switch. B — the interactive-sized job — is served the instant it appears. That is the whole point of preemption in an interactive system. A pays: its completion slides from 20 to 24, and its life is now two fragments of a formerly whole burst. Preemption is a tool with a running cost, not a free lunch. And it casts a shadow forward. Snatching the CPU away mid-burst is exactly what makes shared data dangerous, because two processes interleaving reads and writes can see each other\u2019s half-finished work. That danger is **race conditions**, and it is why synchronization (chapter 4) and deadlocks (chapter 5) follow this chapter so closely. The Java-side craft of taming it — locks, synchronized blocks, executors — belongs to the Java Programming line of this shelf, by name and not by repetition here.',
   },
 ]
 
@@ -1497,15 +1497,15 @@ export const blocks32b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'SJF has been hiding a generalization. Call the inverse of the next burst a priority — small burst, high priority — and SJF becomes a special case of priority scheduling: associate a number with each process, and the CPU goes to the highest; ties break FCFS. The general form lets the number mean anything. Some priorities are internal, computed from measurable quantities — memory needs, burst ratios, time limits; others are external, imported from outside the operating system: importance, funding level, department, politics. And mind the convention trap: some systems print high priority as a small number, others as a large one, and the two kinds of manual must never be mixed. Our aging rule needs a direction, so we fix one loudly: in this lesson priorities are POINTS, and more points runs first.',
+    text: 'SJF has been hiding a bigger idea. Call the inverse of the next burst a **priority** — small burst, high priority — and SJF becomes a special case of priority scheduling. The rule: associate a number with each process, and the CPU goes to the highest; ties break FCFS. The general form lets the number mean anything. Some priorities are internal, computed from measurable quantities — memory needs, burst ratios, time limits. Others are external, imported from outside the operating system: importance, funding level, department, politics. And mind the convention trap: some systems print high priority as a small number, others as a large one. The two kinds of manual must never be mixed. Our aging rule needs a direction, so we fix one loudly: in this lesson priorities are POINTS, and more points runs first.',
   },
   {
     kind: 'para',
-    text: 'The priority flagship is a fresh trio, because importance is a different key than length. P1 is high priority with an 8 ms burst, P2 is mid with 5 ms, P3 is low with 9 ms; all three arrive at 0. Priority order runs P1 0-8, P2 8-13, P3 13-22. The ledger: waits 0, 8, 13 — average 7 ms; turnarounds 8, 13, 22 — average $43/3 \\approx 14.33$ ms. Notice what the key did and did not do. Had the trio been scheduled by length, the SJF order would be P2 (5 ms), P1 (8 ms), P3 (9 ms) with waits 0, 5, 13 — average 6 ms. Honoring importance over length cost exactly 1 ms of average wait on this roster. Sometimes importance is worth 1 ms; the scheduler\u2019s job is to make that a decision rather than an accident.',
+    text: 'The priority flagship is a fresh trio, because importance is a different key than length. P1 is high priority with an 8 ms burst. P2 is mid, with 5 ms. P3 is low, with 9 ms. All three arrive at 0. Priority order runs P1 0-8, P2 8-13, P3 13-22. The ledger: waits 0, 8, 13 — average 7 ms; turnarounds 8, 13, 22 — average $43/3 \\approx 14.33$ ms. Notice what the key did, and what it did not do. Had the trio been scheduled by length, the SJF order would be P2 (5 ms), P1 (8 ms), P3 (9 ms) with waits 0, 5, 13 — average 6 ms. Honoring importance over length cost exactly 1 ms of average wait on this roster. Sometimes importance is worth 1 ms. The scheduler\u2019s job is to make that a decision rather than an accident.',
   },
   {
     kind: 'para',
-    text: 'Priority scheduling inherits the preemption axis too. A preemptive priority scheduler compares every arrival\u2019s priority with the runner\u2019s and displaces on sight; a non-preemptive one parks the newcomer at the HEAD of the ready queue and waits for the current burst to end. Run the trio\u2019s case to feel the difference: suppose P2 is mid-burst when a fresh high-priority job arrives — the preemptive scheduler hands the CPU over at once, while the non-preemptive one makes the newcomer wait out P2\u2019s remainder (though still ahead of P3). You have already met the archetype: the SRTF switch of Illustration 2 is a priority decision in disguise — at t = 3, B\u2019s remaining time outranked A\u2019s, and the CPU changed hands mid-burst. The figure below redraws that witness as the general shape of every preemption: an arrival line, a comparison, a switch, and two ledgers.',
+    text: 'Priority scheduling inherits the preemption axis too. A preemptive priority scheduler compares every arrival\u2019s priority with the runner\u2019s and displaces on sight. A non-preemptive one parks the newcomer at the HEAD of the ready queue and waits for the current burst to end. Run the trio\u2019s case to feel the difference: suppose P2 is mid-burst when a fresh high-priority job arrives. The preemptive scheduler hands the CPU over at once. The non-preemptive one makes the newcomer wait out P2\u2019s remainder — though still ahead of P3. You have already met the archetype. The SRTF switch of Illustration 2 is a priority decision in disguise: at t = 3, B\u2019s remaining time outranked A\u2019s, and the CPU changed hands mid-burst. The figure below redraws that witness as the general shape of every preemption: an arrival line, a comparison, a switch, and two ledgers.',
   },
   {
     kind: 'figure',
@@ -1515,23 +1515,23 @@ export const blocks32b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Now the honesty the numbers so far have dodged. A priority scheduler asks, at every decision, only who is MOST important — never who has been waiting longest. So a low-priority process can be left waiting forever: as long as somebody outranks it at every decision instant, it never runs. The banked name is indefinite blocking, and the plainer word is starvation. It is not slowness; it is forever. A steady stream of higher-priority arrivals is all it takes, and real systems have steady streams.',
+    text: 'Now the honesty the numbers so far have dodged. At every decision, a priority scheduler asks only who is MOST important — never who has been waiting longest. So a low-priority process can be left waiting forever. As long as somebody outranks it at every decision instant, it never runs. The banked name is **indefinite blocking**. The plainer word is **starvation**. It is not slowness. It is forever. A steady stream of higher-priority arrivals is all it takes — and real systems have steady streams.',
   },
   {
     kind: 'callout',
     tone: 'historical',
     title: 'Six years in the ready queue',
-    text: 'The field\u2019s favorite starvation story is a rumor, and it is always told as a rumor: when the IBM 7094 at MIT was shut down in 1973, the story goes, the operators found a low-priority process that had been submitted in 1967 and had never yet run. Six years runnable, never chosen. Whether or not the log line ever existed, the rumor survives because every systems person has met the mechanism it describes.',
+    text: 'The field\u2019s favorite starvation story is a rumor, and it is always told as a rumor. When the IBM 7094 at MIT was shut down in 1973, the story goes, the operators found a low-priority process that had been submitted in 1967 and had never yet run. Six years runnable, never chosen. Did the log line ever exist? Nobody can say. Either way, the rumor survives because every systems person has met the mechanism it describes.',
   },
   {
     kind: 'para',
-    text: 'The classic cure is aging: gradually raise the effective priority of processes that wait, so that importance loses, slowly and by rule, to patience. Our rule adds one priority point per 10 ms of waiting. The climb is linear, and the linearity is the entire argument — the stream\u2019s class sits still while the waiter\u2019s points only rise, so the crossing is a matter of arithmetic, not luck. Under aging, starvation has a deadline.',
+    text: 'The classic cure is **aging**: gradually raise the effective priority of processes that wait, so that importance loses, slowly and by rule, to patience. Our rule adds one priority point per 10 ms of waiting. The climb is linear, and the linearity is the entire argument. The stream\u2019s class sits still. The waiter\u2019s points only rise. So the crossing is a matter of arithmetic, not luck. Under aging, starvation has a deadline.',
   },
   {
     kind: 'callout',
     tone: 'definition',
     title: 'Aging',
-    text: 'Gradually increasing the effective priority of processes that wait in the system for a long time — the classical cure for indefinite blocking. Our pinned rule: one priority point per 10 ms waited; the longer a process waits, the higher its effective priority climbs, until the stream can no longer outrank it.',
+    text: 'Gradually increasing the effective priority of processes that wait in the system for a long time — the classical cure for indefinite blocking. Our pinned rule: one priority point per 10 ms waited; the longer a process waits, the higher its effective priority climbs, until the stream can no longer outrank it. In five-year-old words: every 10 minutes you wait in line, you earn one star — and one day your stars beat the big kids, and it is finally your turn.',
   },
   {
     kind: 'example',
@@ -1573,14 +1573,14 @@ export const blocks32b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Two design notes before moving on. First, aging is a policy PARAMETER, not a law of nature: the climb rate — ours, one point per 10 ms — trades how quickly the system forgives a low class against how strictly it honors importance; 3.3\u2019s multilevel feedback queues make the same trade with queue hops instead of points. Second, aging composes with any pick rule: it is not a fourth algorithm but a patch bolted onto priority scheduling\u2019s starvation bug — which is why the census table at the close lists it as a cure, not a competitor.',
+    text: 'Two design notes before moving on. First, aging is a policy PARAMETER, not a law of nature. The climb rate — ours is one point per 10 ms — trades how quickly the system forgives a low class against how strictly it honors importance. 3.3\u2019s multilevel feedback queues make the same trade with queue hops instead of points. Second, aging composes with any pick rule. It is not a fourth algorithm. It is a patch bolted onto priority scheduling\u2019s starvation bug — which is why the census table at the close lists it as a cure, not a competitor.',
   },
   {
     kind: 'terms',
     items: [
       {
         term: 'priority scheduling',
-        def: 'The CPU goes to the highest-priority process, ties FCFS; SJF is the special case where priority is the inverse of the next burst. Priorities may be internal (measured) or external (importance, funding, politics).',
+        def: 'The CPU goes to the highest-priority process; ties break FCFS. SJF is the special case where priority is the inverse of the next burst. Priorities may be internal (measured) or external (importance, funding, politics).',
       },
       {
         term: 'indefinite blocking — starvation',
@@ -1588,7 +1588,7 @@ export const blocks32b: Block[] = [
       },
       {
         term: 'aging',
-        def: 'The classic cure: gradually raising the effective priority of processes that wait — ours adds one priority point per 10 ms of waiting, so starvation has a deadline.',
+        def: 'The classic cure: gradually raising the effective priority of processes that wait. Ours adds one priority point per 10 ms of waiting — so starvation has a deadline.',
       },
     ],
   },
@@ -1598,7 +1598,7 @@ export const blocks32b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Round robin is FCFS with a clock and a conscience. A small unit of time — the time quantum, or time slice, q — is defined; the ready queue becomes a circular queue; and the scheduler grants the head process up to q ms. One of two things happens: the burst is shorter than q, and the process releases the CPU voluntarily when it finishes; or the timer fires at q, the process is preempted, and it rejoins the tail while the next head runs. New arrivals join the tail as well. The design target is time sharing: nobody monopolizes, everybody rotates. If n processes are runnable, each gets $1/n$ of the CPU in chunks of at most q, and no process waits longer than $(n-1) \\times q$ for its next slice.',
+    text: 'Round robin is FCFS with a clock and a conscience. First pick a small unit of time — the **time quantum**, or time slice, q. Picture a little sand timer that always runs out at the same moment. The ready queue becomes a circular queue, like kids sitting in a circle. The scheduler grants the head process up to q ms. Then one of two things happens. The burst is shorter than q: the process releases the CPU voluntarily when it finishes. Or the timer fires at q: the process is preempted, it rejoins the tail, and the next head runs. New arrivals join the tail as well. The design target is **time sharing**: nobody monopolizes, everybody rotates. If n processes are runnable, each gets $1/n$ of the CPU in chunks of at most q, and no process waits longer than $(n-1) \\times q$ for its next slice.',
   },
   {
     kind: 'algorithm',
@@ -1628,29 +1628,29 @@ export const blocks32b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Walk the flagship with q = 5 ms. A runs 0-5 and is preempted with 15 ms left, rejoining the queue behind B and C. B runs 5-9 — its 4 ms burst fits inside the quantum, so it finishes and never returns. C runs 9-14, preempted with 1 ms left. A runs 14-19, preempted with 10 ms left. C returns for its last millisecond, 19-20, and finishes. Then A is alone: 20-25, 25-30, done. Seven bars where FCFS needed three, and a completely different story in the ledger.',
+    text: 'Walk the flagship with q = 5 ms. A runs 0-5 and is preempted with 15 ms left, rejoining the queue behind B and C. B runs 5-9 — its 4 ms burst fits inside the quantum, so it finishes and never returns. C runs 9-14, preempted with 1 ms left. A runs 14-19, preempted with 10 ms left. C comes back for its last millisecond, 19-20, and finishes. Then A is alone: 20-25, 25-30, done. Seven bars, where FCFS needed three. And a completely different story in the ledger.',
   },
   {
     kind: 'para',
-    text: 'The completions: B at 9, C at 20, A at 30. The waits: A sits out 5-14 and 19-20 for 10 ms; B waits 0-5 for 5 ms; C waits 0-9 and 14-19 for 14 ms — average $(10 + 5 + 14)/3 = 29/3 \\approx 9.67$ ms. The turnarounds: 30, 9, 20 — average $59/3 \\approx 19.67$ ms. Check both identities before trusting any of it: A\u2019s slices 5 + 5 + 5 + 5 sum to its 20 ms burst, C\u2019s 5 + 1 to its 6, B\u2019s 4 stands alone; and each wait plus burst reproduces its turnaround — 10 + 20 = 30, 5 + 4 = 9, 14 + 6 = 20. The response column is where round robin earns its keep: first slices at 0, 5 and 9 ms, every job answered inside one round. FCFS made B wait 20 ms and C wait 24 ms just to be first scheduled; the rotation bound $(n-1)q = 10$ ms is honored with room to spare, and it tightens to 5 ms once B finishes and only two competitors remain.',
+    text: 'The completions: B at 9, C at 20, A at 30. The waits: A sits out 5-14 and 19-20 for 10 ms; B waits 0-5 for 5 ms; C waits 0-9 and 14-19 for 14 ms — average $(10 + 5 + 14)/3 = 29/3 \\approx 9.67$ ms. The turnarounds: 30, 9, 20 — average $59/3 \\approx 19.67$ ms. Check both identities before trusting any of it. A\u2019s slices 5 + 5 + 5 + 5 sum to its 20 ms burst; C\u2019s 5 + 1 to its 6; B\u2019s 4 stands alone. And each wait plus burst reproduces its turnaround: 10 + 20 = 30, 5 + 4 = 9, 14 + 6 = 20. The response column is where round robin earns its keep: first slices at 0, 5 and 9 ms — every job answered inside one round. FCFS made B wait 20 ms and C wait 24 ms just to be first scheduled. The rotation bound $(n-1)q = 10$ ms is honored with room to spare, and it tightens to 5 ms once B finishes and only two competitors remain.',
   },
   {
     kind: 'formula',
     name: 'The rotation bound',
     latex: "\\text{gap between slices} \\le (n-1) \\times q",
-    note: 'With n = 3 runnable processes and q = 5 ms: at most 10 ms between a process\u2019s slices; the bound tightens as the queue drains.',
+    note: 'With n = 3 runnable processes and q = 5 ms: at most 10 ms between a process\u2019s slices. The bound tightens as the queue drains.',
   },
   {
     kind: 'para',
-    text: 'Say plainly what round robin did to each job. B and C — the short, interactive-shaped jobs — finish EARLIER than under FCFS: B at 9 against 24, C at 20 against 30. A — the long job — finishes LATER: 30 against 20. The average wait lands between FCFS\u2019s 14.67 ms and SJF\u2019s 4.67 ms, and the response column collapses. That is the pinned verdict on this algorithm: round robin shortens the response to every task but stretches the long one\u2019s completion. An interactive user feels the first half of that sentence; a batch user feels the second. Neither is wrong — they are the same coin, spent by different people.',
+    text: 'Say plainly what round robin did to each job. B and C — the short, interactive-shaped jobs — finish EARLIER than under FCFS: B at 9 against 24, C at 20 against 30. A — the long job — finishes LATER: 30 against 20. The average wait lands between FCFS\u2019s 14.67 ms and SJF\u2019s 4.67 ms, and the response column collapses. That is the pinned verdict on this algorithm: round robin shortens the response to every task but stretches the long one\u2019s completion. An interactive user feels the first half of that sentence. A batch user feels the second. Neither is wrong — they are the same coin, spent by different people.',
   },
   {
     kind: 'para',
-    text: 'Round robin is also the discipline that pays the dispatcher most often: every forced rotation is a context switch — the mode-transition toll of chapter 1\u2019s kernel/user crossings, collected by the dispatcher — and this walk hands the CPU over six times where FCFS handed it over twice. That expense is not a detail; it is one horn of the trade that decides the quantum.',
+    text: 'Round robin is also the discipline that pays the dispatcher most often. Every forced rotation is a **context switch** — the mode-transition toll of chapter 1\u2019s kernel/user crossings, collected by the dispatcher. This walk hands the CPU over six times, where FCFS handed it over twice. That expense is not a detail. It is one horn of the trade that decides the quantum.',
   },
   {
     kind: 'para',
-    text: 'Everything above depends on the dial. Make q very large and round robin degenerates into FCFS: on our flagship, any q of 20 ms or more never fires the timer mid-burst, and the walk is literally A 0-20, B 20-24, C 24-30 — FCFS in a costume, convoy and all. Make q very small and the overhead swamp takes over: the CPU saws every job into slivers and pays a switch between each pair of slivers, until the walk is mostly switching with brief bursts of work in between. The banked rule of thumb for the dial: 80 percent of CPU bursts should be shorter than the quantum. Test it on our toy census of {4, 6, 20} ms with q = 5: only B\u2019s 4 ms fits inside a slice — one burst in three, 33 percent, nowhere near 80. The failure is the census\u2019s, not the rule\u2019s: three jobs are a teaching toy, while the rule is stated for real burst histograms — the exponential census of 3.1, where short bursts dominate and a well-placed q lets most bursts finish inside a single slice with no forced switch at all.',
+    text: 'Everything above depends on the dial. Make q very large, and round robin degenerates into FCFS. On our flagship, any q of 20 ms or more never fires the timer mid-burst, and the walk is literally A 0-20, B 20-24, C 24-30 — FCFS in a costume, convoy and all. Make q very small, and the overhead swamp takes over. The CPU saws every job into slivers and pays a switch between each pair of slivers, until the walk is mostly switching with brief bursts of work in between. The banked rule of thumb for the dial: 80 percent of CPU bursts should be shorter than the quantum. Test it on our toy census of {4, 6, 20} ms with q = 5. Only B\u2019s 4 ms fits inside a slice — one burst in three, 33 percent, nowhere near 80. Is the rule broken? No — the failure is the census\u2019s, not the rule\u2019s. Three jobs are a teaching toy, while the rule is stated for real burst histograms — the exponential census of 3.1, where short bursts dominate and a well-placed q lets most bursts finish inside a single slice with no forced switch at all.',
   },
   {
     kind: 'callout',
@@ -1663,7 +1663,7 @@ export const blocks32b: Block[] = [
     items: [
       {
         term: 'time quantum — time slice',
-        def: 'The slice of CPU time, q, that a round-robin scheduler grants at once; the timer interrupts at q if the burst runs longer, and the preempted process rejoins the tail.',
+        def: 'The slice of CPU time, q, that a round-robin scheduler grants at once. If the burst runs longer, the timer interrupts at q, and the preempted process rejoins the tail.',
       },
       {
         term: 'round robin',
@@ -1764,7 +1764,7 @@ export const blocks32c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Fold the three walks side by side. The workload never changed — 30 ms of work, three processes, one core — so the rows differ only in discipline and dial. FCFS, the arrival-order FIFO: average wait $44/3 \\approx 14.67$ ms, average turnaround $74/3 \\approx 24.67$ ms, first responses at 0, 20 and 24 ms. SJF, the shortest-burst order: average wait $14/3 \\approx 4.67$ ms — optimal, as the exchange argument proved — average turnaround $44/3 \\approx 14.67$ ms, first responses 10, 0 and 4 ms for A, B and C. Round robin at q = 5 ms: average wait $29/3 \\approx 9.67$ ms, average turnaround $59/3 \\approx 19.67$ ms, first responses 0, 5 and 9 ms. One workload, three honest prices — and the utilization and throughput columns, which no row can move, are identical everywhere: the scheduler\u2019s whole game is the wait, the turnaround and the response.',
+    text: 'Fold the three walks side by side. The workload never changed — 30 ms of work, three processes, one core — so the rows differ only in discipline and dial. FCFS, the arrival-order FIFO: average wait $44/3 \\approx 14.67$ ms, average turnaround $74/3 \\approx 24.67$ ms, first responses at 0, 20 and 24 ms. SJF, the shortest-burst order: average wait $14/3 \\approx 4.67$ ms — optimal, just as the exchange argument proved — average turnaround $44/3 \\approx 14.67$ ms, first responses 10, 0 and 4 ms for A, B and C. Round robin at q = 5 ms: average wait $29/3 \\approx 9.67$ ms, average turnaround $59/3 \\approx 19.67$ ms, first responses 0, 5 and 9 ms. One workload, three honest prices. And the utilization and throughput columns, which no row can move, are identical everywhere. The scheduler\u2019s whole game is the wait, the turnaround and the response.',
   },
   {
     kind: 'table',
@@ -1803,25 +1803,25 @@ export const blocks32c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'No row wins. SJF takes the waiting column by a factor of three over FCFS — but only by consulting burst lengths no real system owns; its practical form is a prediction, good on average, silent on guarantees. Round robin takes the response column — every job first scheduled inside 10 ms — but pays for it with the long job\u2019s completion (30 ms against 20) and six dispatch hand-offs against FCFS\u2019s two. FCFS takes the simplicity column and the switch-economy column, and in exchange ships the convoy: a 4 ms job waiting 20 ms is a bargain only if you never have to type at the machine. The panel of 3.1 was built for exactly this moment: which criterion matters is a question about the SYSTEM — interactive or batch, user-facing or throughput-facing — and the census is how the question gets asked with numbers instead of adjectives.',
+    text: 'No row wins. SJF takes the waiting column by a factor of three over FCFS — but only by consulting burst lengths no real system owns. Its practical form is a prediction: good on average, silent on guarantees. Round robin takes the response column — every job first scheduled inside 10 ms — but pays for it with the long job\u2019s completion (30 ms against 20) and six dispatch hand-offs against FCFS\u2019s two. FCFS takes the simplicity column and the switch-economy column. In exchange it ships the convoy: a 4 ms job waiting 20 ms is a bargain only if you never have to type at the machine. The panel of 3.1 was built for exactly this moment. Which criterion matters is a question about the SYSTEM — interactive or batch, user-facing or throughput-facing. The census is how the question gets asked with numbers instead of adjectives.',
   },
   {
     kind: 'para',
-    text: 'A subtler reading hides in the response column, and 3.1 banked it for us: interactive systems prefer low VARIANCE in response time over a lower average. Round robin\u2019s cadence is regular — first slices at 0, 5, 9, spread over 9 ms — while FCFS\u2019s responses run from 0 to 24 ms. The occasionally-fast-but-unpredictable system loses to the reliably-prompt one at the keyboard: a user who knows the machine will answer within one round types happily through the day, and the census\u2019s third column is where that promise is priced.',
+    text: 'A subtler reading hides in the response column, and 3.1 banked it for us: interactive systems prefer low VARIANCE in response time over a lower average. Round robin\u2019s cadence is regular — first slices at 0, 5, 9, spread over 9 ms. FCFS\u2019s responses run from 0 to 24 ms. Which would you rather type on: the occasionally-fast-but-unpredictable system, or the reliably-prompt one? A user who knows the machine will answer within one round types happily through the day. The census\u2019s third column is where that promise is priced.',
   },
   {
     kind: 'para',
-    text: 'Two honesty notes complete the table. First, the RR row carries a dial: it is one point on a quantum curve — q of 20 ms or more collapses this row into the FCFS row on this roster, and a tiny q collapses it into the switch storm; a census entry without the quantum setting is a price without a currency. Second, the priority trio kept its own ledger because its key is different: P1, P2, P3 with bursts 8, 5, 9 run in importance order with waits 0, 8, 13 (average 7 ms) — a roster where honoring importance cost 1 ms of average wait against the length order, and where the starvation bug needed the aging patch. Priority is not a fourth price of the same workload; it is a different question, priced on its own roster.',
+    text: 'Two honesty notes complete the table. First, the RR row carries a dial: it is one point on a quantum curve. A q of 20 ms or more collapses this row into the FCFS row on this roster; a tiny q collapses it into the switch storm. A census entry without its quantum setting is a price without a currency. Second, the priority trio kept its own ledger, because its key is different. P1, P2, P3 with bursts 8, 5, 9 run in importance order with waits 0, 8, 13 (average 7 ms) — a roster where honoring importance cost 1 ms of average wait against the length order, and where the starvation bug needed the aging patch. Priority is not a fourth price of the same workload. It is a different question, priced on its own roster.',
   },
   {
     kind: 'para',
-    text: 'Real schedulers refuse to choose just one row — they mix them, and that mixing is the next seat\u2019s subject. Multilevel queues partition the ready queue and give each partition its own algorithm; multilevel feedback queues let processes move between partitions — promoted for waiting, demoted for running — until the design space is a grid of parameters; and Linux\u2019s Completely Fair Scheduler walked a different road entirely, fairness by runtime accounting instead of feedback by aging. That is 3.3\u2019s territory. One thread follows this lesson wherever preemption goes: a mid-burst switch is exactly what makes shared state dangerous, so chapter 4\u2019s synchronization and chapter 5\u2019s deadlocks are this chapter\u2019s shadow — and the Java Programming seat on this shelf owns the builder\u2019s side of that craft. For the exam register, close as we opened: the Gantt arithmetic IS the register — a roster, a walk, the waits, the averages, the fractions before the decimals.',
+    text: 'Real schedulers refuse to choose just one row — they mix them, and that mixing is the next seat\u2019s subject. Multilevel queues partition the ready queue and give each partition its own algorithm. Multilevel feedback queues let processes move between partitions — promoted for waiting, demoted for running — until the design space is a grid of parameters. And Linux\u2019s Completely Fair Scheduler walked a different road entirely: fairness by runtime accounting instead of feedback by aging. That is 3.3\u2019s territory. One thread follows this lesson wherever preemption goes: a mid-burst switch is exactly what makes shared state dangerous. So chapter 4\u2019s synchronization and chapter 5\u2019s deadlocks are this chapter\u2019s shadow — and the Java Programming seat on this shelf owns the builder\u2019s side of that craft. For the exam register, close as we opened: the Gantt arithmetic IS the register — a roster, a walk, the waits, the averages, the fractions before the decimals.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'One workload, three honest prices',
-    text: 'The census method is the chapter\u2019s epistemology in miniature. Never ask which scheduling algorithm is best; ask best for WHICH criterion, on WHICH workload, at WHICH dial setting — and demand the Gantt walk that produced every number. An unsourced average is a rumor with a decimal point.',
+    text: 'The census method is the chapter\u2019s epistemology in miniature. Never ask which scheduling algorithm is best. Ask best for WHICH criterion, on WHICH workload, at WHICH dial setting — and demand the Gantt walk that produced every number. An unsourced average is a rumor with a decimal point. In five-year-old words: never just say \u201cthe red team is fastest\u201d — say which race, which track, and show the picture of who ran when.',
   },
   {
     kind: 'quiz',
@@ -1838,7 +1838,7 @@ export const blocks32c: Block[] = [
         ],
         answer: 0,
         explain:
-          'FCFS serves the arrival order A, B, C, so the bars are A 0-20, B 20-24, C 24-30 and the waits are 0, 20, 24 — average $44/3 \\approx 14.67$ ms. The $74/3 \\approx 24.67$ ms figure is the same walk\u2019s average TURNAROUND, the classic ledger mix-up; $14/3 \\approx 4.67$ ms is the reordered B, C, A walk — the convoy cut; $29/3 \\approx 9.67$ ms is round robin with q = 5 on this same roster; and 7 ms is the priority trio P1, P2, P3 — a different roster with a different key.',
+          'FCFS serves the arrival order A, B, C, so the bars are A 0-20, B 20-24, C 24-30 and the waits are 0, 20, 24 — average $44/3 \\approx 14.67$ ms. The $74/3 \\approx 24.67$ ms figure is the same walk\u2019s average TURNAROUND — the classic ledger mix-up. The $14/3 \\approx 4.67$ ms is the reordered B, C, A walk — the convoy cut. The $29/3 \\approx 9.67$ ms is round robin with q = 5 on this same roster. And 7 ms is the priority trio P1, P2, P3 — a different roster with a different key.',
       },
       {
         q: 'Reordering the same workload B, C, A cuts the FCFS average wait from $44/3 \\approx 14.67$ ms to $14/3 \\approx 4.67$ ms. What is the deepest cause of the convoy effect under FCFS?',
@@ -1851,7 +1851,7 @@ export const blocks32c: Block[] = [
         ],
         answer: 1,
         explain:
-          'The convoy is a non-preemption effect: once FCFS allocates the CPU, the process keeps it until it terminates or blocks, so the 20 ms job parks itself in front of everyone. A priority queue is a different algorithm\u2019s data structure — FCFS is a plain FIFO; dispatcher latency is paid at every hand-off but does not create the pile-up; FCFS assigns no priorities at all; and there is no timer in FCFS, because clock preemption belongs to round robin.',
+          'The convoy is a non-preemption effect: once FCFS allocates the CPU, the process keeps it until it terminates or blocks, so the 20 ms job parks itself in front of everyone. A priority queue is a different algorithm\u2019s data structure — FCFS is a plain FIFO. Dispatcher latency is paid at every hand-off, but it does not create the pile-up. FCFS assigns no priorities at all. And there is no timer in FCFS, because clock preemption belongs to round robin.',
       },
       {
         q: 'A (20 ms) arrives at 0 and is running when B (4 ms) arrives at t = 3. Under SRTF, what happens at t = 3?',
@@ -1864,7 +1864,7 @@ export const blocks32c: Block[] = [
         ],
         answer: 4,
         explain:
-          'SRTF is preemptive SJF: every arrival is a decision point, and the least remaining time wins. At t = 3, A has 20 − 3 = 17 ms left and B needs 4 ms; since 4 < 17, B preempts and runs 3-7 while A resumes 7-24. \u201cNever interrupted\u201d describes non-preemptive SJF, under which B would wait 17 ms; \u201cthe quantum\u201d belongs to round robin, which SRTF does not have; equal halves are RR\u2019s rotation, not SRTF\u2019s rule; and arrival alone grants nothing — the remaining-time comparison does the granting.',
+          'SRTF is preemptive SJF: every arrival is a decision point, and the least remaining time wins. At t = 3, A has 20 − 3 = 17 ms left and B needs 4 ms; since 4 < 17, B preempts and runs 3-7 while A resumes 7-24. \u201cNever interrupted\u201d describes non-preemptive SJF, under which B would wait 17 ms. \u201cThe quantum\u201d belongs to round robin, which SRTF does not have. Equal halves are RR\u2019s rotation, not SRTF\u2019s rule. And arrival alone grants nothing — the remaining-time comparison does the granting.',
       },
       {
         q: 'Under our aging rule (+1 priority point per 10 ms waited), what eventually happens to a low-priority process facing an endless high-priority stream?',
@@ -1877,7 +1877,7 @@ export const blocks32c: Block[] = [
         ],
         answer: 2,
         explain:
-          'Aging raises the effective priority of a process as it waits — ours adds one point per 10 ms. The stream\u2019s class holds still while the waiter\u2019s points only climb, so the crossing is arithmetic: in our worked instance, 5 points at 50 ms of waiting beat the stream\u2019s 4. Bursts are never shortened — the burst is the job\u2019s own work; queue-hopping is the multilevel-feedback flavor of the same cure, which is 3.3\u2019s subject; no dispatcher rule overrides the points; and burst prediction is SJF\u2019s clairvoyance problem, unrelated to waiting.',
+          'Aging raises the effective priority of a process as it waits — ours adds one point per 10 ms. The stream\u2019s class holds still while the waiter\u2019s points only climb, so the crossing is arithmetic: in our worked instance, 5 points at 50 ms of waiting beat the stream\u2019s 4. Bursts are never shortened — the burst is the job\u2019s own work. Queue-hopping is the multilevel-feedback flavor of the same cure, which is 3.3\u2019s subject. No dispatcher rule overrides the points. And burst prediction is SJF\u2019s clairvoyance problem, unrelated to waiting.',
       },
       {
         q: 'What does the quantum rule of thumb actually say?',
@@ -1890,7 +1890,7 @@ export const blocks32c: Block[] = [
         ],
         answer: 3,
         explain:
-          'The rule sets the quantum against the burst census: 80 percent of CPU bursts should be shorter than q, so that most bursts finish inside one slice and the timer rarely fires mid-burst. The other four readings are inventions — the rule says nothing about the fraction of a quantum spent executing, about the longest burst, about switch time as a percentage of CPU time, or about the I/O-bound fraction of the workload.',
+          'The rule sets the quantum against the burst census: 80 percent of CPU bursts should be shorter than q, so that most bursts finish inside one slice and the timer rarely fires mid-burst. The other four readings are inventions. The rule says nothing about the fraction of a quantum spent executing, about the longest burst, about switch time as a percentage of CPU time, or about the I/O-bound fraction of the workload.',
       },
     ],
   },
@@ -2096,43 +2096,43 @@ function os33CfsTreeSvg(): string {
 export const blocks33a: Block[] = [
   {
     kind: 'heading',
-    text: 'From One Workload to a Partitioned Ready Queue',
+    text: 'From One Workload to Many Ready Queues',
   },
   {
     kind: 'para',
-    text: 'Section 3.2 closed with a census rather than a champion. On the one laboratory workload we have carried since the start of the chapter — jobs A, B, and C with CPU bursts of 20, 4, and 6 ms, all arriving together at $t = 0$ — the three algorithms printed three honest prices. FCFS averaged a wait of $44/3 \\approx 14.67$ ms and wore the convoy effect openly. SJF averaged $14/3 \\approx 4.67$ ms, provably optimal among non-preemptive orderings of that arrival set, and just as provably clairvoyant: it needed the burst lengths in advance, and the future does not hand them out. RR with a 5 ms quantum averaged $23/3 \\approx 7.67$ ms, answered every job within one round, and stretched the long job across the whole timeline. One workload, three prices, no winner — because a census run on a single, fully-arrived workload can only ever price a laboratory.',
+    text: 'Section 3.2 closed with a census rather than a champion. Picture one small shop counter with one patient clerk. The clerk had one make-believe workload all chapter long: jobs A, B, and C with CPU bursts of 20, 4, and 6 ms, all arriving together at $t = 0$. On that one laboratory workload, the three algorithms printed three honest prices. FCFS averaged a wait of $44/3 \\approx 14.67$ ms, and it wore the convoy effect openly — the short jobs stuck waiting behind a long one. SJF averaged $14/3 \\approx 4.67$ ms. That is provably optimal among the non-preemptive orderings of that arrival set. It is just as provably clairvoyant: SJF needed the burst lengths in advance, and the future does not hand them out. RR with a 5 ms quantum averaged $23/3 \\approx 7.67$ ms. It answered every job within one round, like giving each child one short turn on the swing. And it stretched the long job across the whole timeline. One workload, three prices, no winner — because a census run on a single, fully-arrived workload can only ever price a laboratory.',
   },
   {
     kind: 'para',
-    text: 'A production machine is not a laboratory. Recall the burst census from 3.1: a process does not run to completion in one sitting but cycles between CPU bursts and I/O bursts, and the histogram of burst lengths is exponential — very short bursts dominate, long ones are rare. The I/O-bound program shows many very short bursts; the CPU-bound program shows a few long ones. Now put an editor session, a browser, a nightly compile, and a backup job on one machine: the first two live in the short-burst population and judge the system by response time — the delay from a request to the *first* response, not the last — while the last two live in the long-burst population and judge it by throughput. The ready queue holds both populations at once, and every dispatch across it is the ready → running edge of the state diagram we met in chapter 2, paid for with the dispatch latency that 1.2’s mode transitions made concrete.',
+    text: 'A production machine is not a laboratory. It is a busy playground at recess. Recall the burst census from 3.1: a process does not run to completion in one sitting. It cycles between CPU bursts and I/O bursts, and the histogram of burst lengths is exponential — very short bursts dominate, and long ones are rare, like a game where most turns are quick and a few last all afternoon. The I/O-bound program shows many very short bursts; the CPU-bound program shows a few long ones. Now put an editor session, a browser, a nightly compile, and a backup job on one machine. The first two live in the short-burst population. They judge the system by response time — the delay from a request to the *first* response, not the last. The last two live in the long-burst population and judge it by throughput. The ready queue holds both populations at once. Every dispatch across it is the ready → running edge of the state diagram we met in chapter 2, paid for with the dispatch latency that 1.2’s mode transitions made concrete.',
   },
   {
     kind: 'para',
-    text: 'No single algorithm from 3.2 serves both masters, and it is worth saying exactly why. FCFS convicts every short job that queues behind a long one — that is the convoy effect, priced at a tripling of the average wait when our workload arrived in the wrong order. SJF would fix precisely that, but it must know the burst lengths in advance. RR answers everyone quickly but charges the long jobs a stretched completion. Priority scheduling favors the interactive population by construction — and starves the low-priority background unless aging (in our 3.2 rule, one priority point per 10 ms of waiting) pries the door open. Two industrial answers close this chapter, and they are the two this lesson owns: the **classic answer**, which keeps the queues but lets jobs move between them — multilevel feedback; and **Linux’s answer**, which throws the priority ladder away and rebuilds fairness on accounting — the Completely Fair Scheduler. Both are replies to the same five-criteria panel of 3.1, and the close of this lesson will score them against it.',
+    text: 'No single algorithm from 3.2 serves both masters, and it is worth saying exactly why. FCFS convicts every short job that queues behind a long one — that is the convoy effect, priced at a tripling of the average wait when our workload arrived in the wrong order. SJF would fix precisely that, but it must know the burst lengths in advance. RR answers everyone quickly but charges the long jobs a stretched completion. Priority scheduling favors the interactive population by construction — and starves the low-priority background unless aging pries the door open. In our 3.2 rule, aging means one priority point per 10 ms of waiting. Two industrial answers close this chapter, and they are the two this lesson owns. The **classic answer** keeps the queues but lets jobs move between them — multilevel feedback. And **Linux’s answer** throws the priority ladder away and rebuilds fairness on accounting — the Completely Fair Scheduler. Both are replies to the same five-criteria panel of 3.1, and the close of this lesson will score them against it.',
   },
   {
     kind: 'callout',
     tone: 'insight',
-    title: 'One workload was the laboratory; the mixed workload is the world',
-    text: 'Every algorithm of 3.2 was priced on one small, fully-arrived workload. Real schedulers face mixed workloads — interactive and batch, short-burst and long-burst — on one machine, at the same time, in one ready queue. The two designs that close this chapter are both attempts to serve that mixed world honestly: one by learning each job’s character as it runs, the other by refusing to characterize jobs at all and simply dividing the CPU by weight.',
+    title: 'One workload was the practice game; the mixed workload is the real game',
+    text: 'Every algorithm of 3.2 was priced on one small, fully-arrived workload — a practice game with three players. Real schedulers face mixed workloads — interactive and batch, short-burst and long-burst — on one machine, at the same time, in one ready queue. That is the real game, with everyone on the field at once. The two designs that close this chapter are both attempts to serve that mixed world honestly: one by learning each job’s character as it runs, the other by refusing to characterize jobs at all and simply dividing the CPU by weight.',
   },
   {
     kind: 'heading',
-    text: 'The Multilevel Queue: a Census of Separate Queues',
+    text: 'The Multilevel Queue: Many Queues, Side by Side',
   },
   {
     kind: 'para',
-    text: 'Start from a practical itch inside priority scheduling itself. If every process sits in one ready list, the scheduler must scan that list for the highest-priority process at every decision — an $O(n)$ search whose cost grows with the population. The natural repair is to partition the ready queue: give each priority class its own queue, so *find the highest priority* collapses into *look at the head of the top non-empty queue*. But partitioning answers a deeper need as well. Interactive and batch jobs have different response-time requirements — the census of 3.1 was blunt about that — so why march both populations through one algorithm? Let the ready queue split by class, each class running the algorithm that fits it, and the **multilevel queue** is born.',
+    text: 'Start from a practical itch inside priority scheduling itself. If every process sits in one ready list, the scheduler must scan that whole list at every decision to find the highest-priority process. That is an $O(n)$ search, and its cost grows with the population — like hunting for the tallest child by measuring every child in the schoolyard. The natural repair is to sort the children into labeled boxes first: partition the ready queue, and give each priority class its own queue. Then *find the highest priority* collapses into *look at the head of the top non-empty queue* — one glance instead of a long hunt. But partitioning answers a deeper need as well. Interactive and batch jobs have different response-time requirements — the census of 3.1 was blunt about that. So why march both populations through one algorithm? Let the ready queue split by class, each class running the algorithm that fits it, and the **multilevel queue** is born.',
   },
   {
     kind: 'callout',
     tone: 'definition',
     title: 'Multilevel queue',
-    text: 'A multilevel queue scheduler partitions the ready queue into separate queues — classically a foreground (interactive) queue and a background (batch) queue — and gives each queue its own scheduling algorithm: RR in the foreground, FCFS in the background. Scheduling then happens at two levels at once: the algorithm *within* each queue, and an explicit rule for scheduling *among* the queues.',
+    text: 'A multilevel queue scheduler partitions the ready queue into separate queues — classically a foreground (interactive) queue and a background (batch) queue — and gives each queue its own scheduling algorithm: RR in the foreground, FCFS in the background. Scheduling then happens at two levels at once: the algorithm *within* each queue, and an explicit rule for scheduling *among* the queues. In five-year-old words: split one long line of waiting children into two shorter lines — a quick-turns line and a long-projects line — give each line its own way of taking turns, and keep one rule for which line the teacher calls next.',
   },
   {
     kind: 'para',
-    text: 'The foreground queue holds the interactive population — editors, terminals, browsers — whose bursts are short and whose users feel every delay. RR serves it well: a small quantum keeps the first response to any one job inside a single round of the queue, which is exactly what an interactive user perceives as snappiness. The background queue holds batch work — compiles, renders, backups — that rarely blocks for a human and is better served by FCFS: no quantum timers, no preemption bookkeeping, just take the head and run it. The design may also grant the foreground externally defined priority: whatever the internal algorithms decide, the foreground class outranks the background class. And nothing binds the design to two queues — a system can carve real-time, system, interactive, and batch classes, each a rung on the same ladder, each drained only when every higher rung is empty.',
+    text: 'The foreground queue holds the interactive population — editors, terminals, browsers. Their bursts are short, and their users feel every delay. RR serves it well: a small quantum keeps the first response to any one job inside a single round of the queue. That is exactly what an interactive user perceives as snappiness. The background queue holds batch work — compiles, renders, backups — that rarely blocks for a human, and FCFS serves it better: no quantum timers, no preemption bookkeeping, just take the head and run it, like serving the longest-waiting pot on the stove first. The design may also grant the foreground externally defined priority: whatever the internal algorithms decide, the foreground class outranks the background class. And nothing binds the design to two queues — a system can carve real-time, system, interactive, and batch classes. Each is a rung on the same ladder, and each is drained only when every higher rung is empty.',
   },
   {
     kind: 'table',
@@ -2145,29 +2145,29 @@ export const blocks33a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Partitioning creates one queue per class, but the machine still has exactly one CPU — so a new question appears, and it is the question this section actually owns: **scheduling among the queues**. The first classic answer is *fixed absolute priority*: a higher queue always preempts a lower one. Under that rule the background dispatches only when the foreground queue is empty; the moment an interactive job arrives while a batch job is running, the batch job loses the CPU. Fixed priority is simple to reason about and gives the interactive population everything it wants — and it re-creates 3.2’s starvation honesty with perfect fidelity: a foreground stream that never empties starves the background absolutely, not by misconfiguration but by the rule itself.',
+    text: 'Partitioning creates one queue per class, but the machine still has exactly one CPU — so a new question appears, and it is the question this section actually owns: **scheduling among the queues**. Two lines both want the single swing. Who goes first? The first classic answer is *fixed absolute priority*: a higher queue always preempts a lower one. Under that rule the background dispatches only when the foreground queue is empty. The moment an interactive job arrives while a batch job is running, the batch job loses the CPU. Fixed priority is simple to reason about, and it gives the interactive population everything it wants. And it re-creates 3.2’s starvation honesty with perfect fidelity: a foreground stream that never empties starves the background absolutely — not by misconfiguration, but by the rule itself.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The starvation risk of fixed absolute priority',
-    text: 'With absolute priority among the queues, a lower queue runs only when every higher queue is empty. An unbroken stream of interactive arrivals — exactly the population the burst census says dominates — can keep the foreground non-empty indefinitely. The background starves. The classic repairs are the second among-queues rule, time slicing, and the aging machinery of the feedback design in the next section.',
+    text: 'With absolute priority among the queues, a lower queue runs only when every higher queue is empty. An unbroken stream of interactive arrivals — exactly the population the burst census says dominates — can keep the foreground non-empty indefinitely. It is like a gate that opens only when the big kids stop coming: if they never stop, the small kids never get through. The background starves. The classic repairs are the second among-queues rule, time slicing, and the aging machinery of the feedback design in the next section.',
   },
   {
     kind: 'para',
-    text: 'The second classic answer is **time slicing among the queues**. Each queue receives a fixed portion of the CPU’s time and schedules its own processes inside that portion: the classic division gives the foreground 80 percent of the CPU for RR among its processes and the background the remaining 20 percent for FCFS among its own. The number is a reservation, not a suggestion — the background’s 20 percent is guaranteed no matter how busy the foreground becomes, so the starvation sentence of fixed priority is commuted. Notice the echo from 3.2: the quantum rule of thumb asked that 80 percent of CPU bursts be shorter than the quantum. Two different 80s, one discipline — capacity must be reserved deliberately, or the urgent population will eat all of it.',
+    text: 'The second classic answer is **time slicing among the queues**. Think of one cake cut into two fixed pieces before the party starts. Each queue receives a fixed portion of the CPU’s time and schedules its own processes inside that portion: the classic division gives the foreground 80 percent of the CPU for RR among its processes, and the background the remaining 20 percent for FCFS among its own. The number is a reservation, not a suggestion. The background’s 20 percent is guaranteed no matter how busy the foreground becomes, so the starvation sentence of fixed priority is commuted. Notice the echo from 3.2: the quantum rule of thumb asked that 80 percent of CPU bursts be shorter than the quantum. Two different 80s, one discipline — capacity must be reserved deliberately, or the urgent population will eat all of it.',
   },
   {
     kind: 'para',
-    text: 'The multilevel queue census closes with its own honesty. Assignment is permanent: a process enters one queue and stays there for its entire runtime, because the classes are defined by what a process *is* — foreground or background by nature — not by how it behaves. Permanence buys low scheduling overhead: no migration machinery, no reclassification to maintain, one queue head to consult. It also buys inflexibility: a background job that turns interactive waits in the batch line anyway, and a foreground job that turns compute-heavy keeps its privileged seat for its whole life. The queue a process deserves may change as it runs; the queue it occupies cannot. That inflexibility is precisely the crack the next design widens into a feature.',
+    text: 'The multilevel queue census closes with its own honesty. Assignment is permanent: a process enters one queue and stays there for its entire runtime, because the classes are defined by what a process *is* — foreground or background by nature — not by how it behaves. It is like a classroom seat picked on day one and kept all year, no matter how the child changes. Permanence buys low scheduling overhead: no migration machinery, no reclassification to maintain, one queue head to consult. It also buys inflexibility: a background job that turns interactive waits in the batch line anyway, and a foreground job that turns compute-heavy keeps its privileged seat for its whole life. The queue a process deserves may change as it runs; the queue it occupies cannot. That inflexibility is precisely the crack the next design widens into a feature.',
   },
   {
     kind: 'terms',
     items: [
-      { term: 'multilevel queue', def: 'The ready queue partitioned into separate queues — classically foreground (interactive) and background (batch) — each running its own scheduling algorithm, RR over FCFS in the classic pairing.' },
-      { term: 'scheduling among the queues', def: 'The second-level rule that decides which queue’s choice gets the CPU when several queues are non-empty: fixed absolute priority, or time slicing between the queues.' },
-      { term: 'time slicing (between queues)', def: 'Reserving a fixed portion of CPU time for each queue — classically 80 percent foreground, 20 percent background — so that no class can starve another.' },
-      { term: 'fixed absolute priority (among queues)', def: 'The higher queue always preempts the lower; simple and responsive for the top class, a starvation sentence for the bottom class under a busy top.' },
+      { term: 'multilevel queue', def: 'The ready queue sorted into separate queues — classically foreground (interactive) and background (batch) — each running its own scheduling algorithm: RR over FCFS in the classic pairing.' },
+      { term: 'scheduling among the queues', def: 'The second-level rule that decides which queue’s choice gets the CPU when several queues are non-empty: fixed absolute priority, or time slicing between the queues — one referee above the lines.' },
+      { term: 'time slicing (between queues)', def: 'Reserving a fixed slice of CPU time for each queue — classically 80 percent foreground, 20 percent background — so that no class can starve another.' },
+      { term: 'fixed absolute priority (among queues)', def: 'The higher queue always preempts the lower: simple and responsive for the top class, a starvation sentence for the bottom class under a busy top.' },
     ],
   },
   {
@@ -2176,31 +2176,31 @@ export const blocks33a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The **multilevel feedback queue** keeps the ladder and abolishes the permanence: processes move between queues. The design idea is to stop asking processes what they are and start watching what they do — to separate them by the characteristics of their CPU bursts, observed on the job. Two motions do the separating, and they are the two motions this whole section orbits. A process that waits too long in a low queue is **promoted** — moved up a rung; this aging bounds starvation from below. And a process that uses too much CPU — that surrenders the CPU only when the quantum pries it loose — is **demoted** — moved down a rung; this leaves the high queues to the I/O-bound and interactive population, whose bursts are short by the census’s own histogram.',
+    text: 'The **multilevel feedback queue** keeps the ladder and abolishes the permanence: processes move between queues. It is like a teacher who stops asking which group a child belongs to and simply watches how the child plays, moving the child to fit. The design idea is to separate processes by the characteristics of their CPU bursts, observed on the job. Two motions do the separating, and they are the two motions this whole section orbits. A process that waits too long in a low queue is **promoted** — moved up a rung; this aging bounds starvation from below. And a process that uses too much CPU — that surrenders the CPU only when the quantum pries it loose — is **demoted** — moved down a rung; this leaves the high queues to the I/O-bound and interactive population, whose bursts are short by the census’s own histogram.',
   },
   {
     kind: 'para',
-    text: 'Concretely, we adopt the classic three-queue shape and price it with our own numbers — the same numbers 3.2 made familiar. Queue 0 runs RR with a 5 ms quantum: the quantum of our RR flagship, small enough to answer quickly. Queue 1 runs RR with a 10 ms quantum — twice the probe, one more chance to finish. Queue 2 runs FCFS and drains only when queues 0 and 1 are both empty. Every new job enters at queue 0, optimistic and unclassified. A job that exhausts a quantum with work remaining demotes one rung, to the tail of the next queue down. A job that waits in a low queue ages upward on our rule: 30 ms of waiting buys one rung — three ticks of 3.2’s one-point-per-10-ms aging rule. And here is the honesty the census demands: that age is a parameter we chose, not a law of nature. A smaller age rescues starved jobs sooner, at the price of more promotion traffic; a larger age does the reverse. The design space — queue count, per-queue algorithms, quanta, promotion age, entry queue — is the real subject, and we return to it below.',
+    text: 'Concretely, we adopt the classic three-queue shape and price it with our own numbers — the same numbers 3.2 made familiar. Queue 0 runs RR with a 5 ms quantum: the quantum of our RR flagship, small enough to answer quickly. Queue 1 runs RR with a 10 ms quantum — twice the probe, one more chance to finish. Queue 2 runs FCFS and drains only when queues 0 and 1 are both empty. Every new job enters at queue 0, optimistic and unclassified — the way a new child starts in the first game until we see how they play. A job that exhausts a quantum with work remaining demotes one rung, to the tail of the next queue down. A job that waits in a low queue ages upward on our rule: 30 ms of waiting buys one rung — three ticks of 3.2’s one-point-per-10-ms aging rule. And here is the honesty the census demands: that age is a parameter we chose, not a law of nature. A smaller age rescues starved jobs sooner, at the price of more promotion traffic; a larger age does the reverse. The design space — queue count, per-queue algorithms, quanta, promotion age, entry queue — is the real subject, and we return to it below.',
   },
   {
     kind: 'figure',
-    caption: 'The feedback ladder of this lesson. Q0 runs RR with a 5 ms quantum, Q1 RR with a 10 ms quantum, Q2 FCFS. The long job L — a 20 ms burst — sinks down the right-hand channel as it exhausts quantum after quantum; the starved interactive job S — a 4 ms burst — ages up the left-hand channel, one rung per 30 ms of waiting. New jobs enter Q0, and the highest non-empty queue dispatches to the CPU.',
+    caption: 'The feedback ladder of this lesson — a slide with two paths. Q0 runs RR with a 5 ms quantum, Q1 RR with a 10 ms quantum, Q2 FCFS. The long job L — a 20 ms burst — sinks down the right-hand channel as it exhausts quantum after quantum. The starved interactive job S — a 4 ms burst — ages up the left-hand channel, one rung per 30 ms of waiting. New jobs enter Q0, and the highest non-empty queue dispatches to the CPU.',
     svg: os33FeedbackLadderSvg(),
   },
   {
     kind: 'example',
     title: 'Illustration 1. One job down the ladder, one job up.',
     steps: [
-      'Take job A — the 20 ms CPU-bound burst of our running workload — entering an otherwise empty Q0 at $t = 0$.',
-      'So, Q0’s RR serves it from 0 to 5; the quantum expires with 15 ms of burst remaining, and A demotes to the tail of Q1.',
-      'Now, with Q0 empty, Q1 serves A from 5 to 15; the 10 ms quantum expires with 5 ms remaining, and A demotes again, into Q2.',
-      'Check: both upper queues are empty, so Q2’s FCFS finally runs A from 15 to 20 — done at $t = 20$, having touched every rung of the ladder.',
-      'Hence the scheduler never asked A how long it would run: it watched A burn two quanta and read the behavior as a long burst — SJF’s information, collected by observation instead of clairvoyance.',
-      'Take the other motion: job S — an interactive 4 ms burst — sits in Q2, sunk there by an unusually heavy earlier stretch, while an unbroken stream of short arrivals keeps Q0 busy.',
-      'So, S waits; at 30 ms of waiting, the aging rule fires and S is promoted to Q1 — which still cannot dispatch, because Q0 never empties.',
-      'Now, at 60 ms of total waiting — 30 ms more — the rule fires again, and S reaches Q0, where the RR round hands it the CPU within one round and its 4 ms burst is gone.',
-      'Check: with our age parameter, no job waits below the top rung longer than 60 ms — two rungs at 30 ms each — before it begins climbing.',
-      'Hence aging converts unbounded starvation into a bounded, tunable delay: the ladder’s answer to the starvation warning earlier in this lesson.',
+      'Take job A — the 20 ms CPU-bound burst of our running workload. It enters an otherwise empty Q0 at $t = 0$.',
+      'So, Q0’s RR serves it from 0 to 5. The quantum expires with 15 ms of burst remaining, and A demotes to the tail of Q1.',
+      'Now, with Q0 empty, Q1 serves A from 5 to 15. The 10 ms quantum expires with 5 ms remaining, and A demotes again, into Q2.',
+      'Check: both upper queues are empty, so Q2’s FCFS finally runs A from 15 to 20 — done at $t = 20$, after touching every rung of the ladder.',
+      'Hence the scheduler never asked A how long it would run. It watched A burn two quanta and read the behavior as a long burst — SJF’s information, collected by watching instead of clairvoyance.',
+      'Take the other motion: job S — an interactive 4 ms burst — sits in Q2, sunk there by an unusually heavy earlier stretch. An unbroken stream of short arrivals keeps Q0 busy.',
+      'So, S waits. At 30 ms of waiting, the aging rule fires and S is promoted to Q1 — which still cannot dispatch, because Q0 never empties.',
+      'Now, at 60 ms of total waiting — 30 ms more — the rule fires again, and S reaches Q0. There the RR round hands it the CPU within one round, and its 4 ms burst is gone.',
+      'Check: with our age parameter, no job waits below the top rung longer than 60 ms — two rungs at 30 ms each — before it begins to climb.',
+      'Hence aging converts unbounded starvation into a bounded, tunable delay — the ladder’s answer to the starvation warning earlier in this lesson.',
     ],
   },
   {
@@ -2220,17 +2220,17 @@ export const blocks33a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Watch what the ladder just did, because it is the deepest idea in classical scheduling. Job A never announced *20 ms*; the scheduler inferred *long* from two expired quanta. Job S never announced *interactive*; the scheduler inferred *short* from its tiny bursts and rescued it when the stream buried it. Short jobs finish inside the first quantum or two, high on the ladder where they landed; long jobs sink to the FCFS floor and run on whatever cycles the upper queues leave behind. That is SJF’s shape — waiting time concentrated on the long jobs, where it hurts least — achieved without a single guess about the future. The first quantum is the question; the demotion is the answer.',
+    text: 'Watch what the ladder just did, because it is the deepest idea in classical scheduling. Job A never announced *20 ms*. The scheduler inferred *long* from two expired quanta. Job S never announced *interactive*. The scheduler inferred *short* from its tiny bursts, and rescued it when the stream buried it. Short jobs finish inside the first quantum or two, high on the ladder where they landed. Long jobs sink to the FCFS floor and run on whatever cycles the upper queues leave behind. That is SJF’s shape — waiting time concentrated on the long jobs, where it hurts least — achieved without a single guess about the future. The first quantum is the question. The demotion is the answer.',
   },
   {
     kind: 'para',
-    text: 'But the flagship has a census of its own to answer, and the census is the point the classic literature itself insists on: a multilevel feedback queue scheduler is *defined* by its parameters — the number of queues, the scheduling algorithm inside each, the method that decides when to upgrade a process, the method that decides when to demote it, and the method that decides which queue a new arrival enters. That is five design decisions before the machine schedules its first burst, and every one of them is a tuning knob. The same generality that lets the design match almost any workload lets it mis-match every workload: it is the most general CPU scheduler in the classical catalogue, and the hardest to configure honestly, because nothing inside the design tells you the right settings — only the workload does, and the workload changes. The next section prices that fragility; the section after it walks the road Linux took instead.',
+    text: 'But the flagship has a census of its own to answer, and the census is the point the classic literature itself insists on: a multilevel feedback queue scheduler is *defined* by its parameters. The number of queues. The scheduling algorithm inside each. The method that decides when to upgrade a process. The method that decides when to demote it. The method that decides which queue a new arrival enters. That is five design decisions before the machine schedules its first burst, and every one of them is a tuning knob. The same generality that lets the design match almost any workload lets it mis-match every workload. It is the most general CPU scheduler in the classical catalogue, and the hardest to configure honestly — because nothing inside the design tells you the right settings. Only the workload does, and the workload changes. The next section prices that fragility. The section after it walks the road Linux took instead.',
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The GATE / UGC NET lens',
-    text: 'For the GATE CSE S8 and UGC NET U5 lines, the multilevel queue structure is a repeat mark. Expect the foreground-RR over background-FCFS pairing, and the two among-queues rules: fixed absolute priority — with its starvation — and time slicing — with its guaranteed portions, classically 80 percent foreground to 20 percent background. A favorite conceptual asks which queue a new process enters in a feedback design: the top one, always, before any behavior is known.',
+    text: 'For the GATE CSE S8 and UGC NET U5 lines, the multilevel queue structure is a repeat mark. Expect the foreground-RR over background-FCFS pairing, and the two among-queues rules: fixed absolute priority — with its starvation — and time slicing — with its guaranteed portions, classically 80 percent foreground to 20 percent background. A favorite conceptual asks which queue a new process enters in a feedback design. The answer: the top one, always, before any behavior is known.',
   },
 ]
 
@@ -2304,25 +2304,25 @@ export const blocks33b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'First, the credit side of the ledger. Multilevel feedback approximates SJF without clairvoyance — and the approximation is structural, not lucky. A short burst finishes inside its first quantum or its second, before any demotion can carry it out of the high queues; a long burst cannot hide, because every expired quantum is a signed confession. The scheduler pays for exactly one quantum of ignorance per job — the probe — and after that it knows the job as well as SJF has known it from the start. On the shape of our running workload, that is the difference between paying SJF’s optimal $14/3 \\approx 4.67$ ms average wait and paying FCFS’s convoy-taxed $44/3 \\approx 14.67$ ms: the ladder walks from the second number toward the first, one observation at a time.',
+    text: 'First, the credit side of the ledger. Multilevel feedback approximates SJF without clairvoyance — and the approximation is structural, not lucky. A short burst finishes inside its first quantum or its second, before any demotion can carry it out of the high queues. A long burst cannot hide, because every expired quantum is a signed confession. The scheduler pays for exactly one quantum of ignorance per job — the probe — and after that it knows the job as well as SJF has known it from the start. It is like asking one small question to learn a friend’s whole game. On the shape of our running workload, that is the difference between paying SJF’s optimal $14/3 \\approx 4.67$ ms average wait and paying FCFS’s convoy-taxed $44/3 \\approx 14.67$ ms. The ladder walks from the second number toward the first, one observation at a time.',
   },
   {
     kind: 'para',
-    text: 'Now the debit side: the parameters. Five decisions define the design — queue count, per-queue algorithms, promotion rule, demotion rule, entry queue — and each is a knob that can be set wrong. A quantum too small drowns the machine in switch overhead, exactly as 3.2’s quantum trade warned; a quantum too large degrades RR into FCFS rung by rung. A promotion age too small promotes the very hogs that demotion just identified, and the ladder churns as jobs ride up and down; an age too large starves the jobs aging was invented to save. Nothing inside the design tells you the right settings. The workload does — and the workload changes with the hour, the user, and the season.',
+    text: 'Now the debit side: the parameters. Five decisions define the design — queue count, per-queue algorithms, promotion rule, demotion rule, entry queue — and each is a knob that can be set wrong. A quantum too small drowns the machine in switch overhead, exactly as 3.2’s quantum trade warned. A quantum too large degrades RR into FCFS rung by rung. A promotion age too small promotes the very hogs that demotion just identified, and the ladder churns as jobs ride up and down. An age too large starves the jobs aging was invented to save. Nothing inside the design tells you the right settings. The workload does — and the workload changes with the hour, the user, and the season.',
   },
   {
     kind: 'para',
-    text: 'Worse, the rule is blind to intent, and anything blind can be gamed. Demotion fires when a quantum expires; so a process that yields the CPU just before expiry — that pauses itself, or ducks into a brief wait, and returns — never reads as long, however much CPU it consumes across a whole afternoon. Nothing in the two motions looks at *why* the quantum expired, only that it did or did not. A determined CPU hog can wear interactive clothes indefinitely, and the ladder will keep seating it in the front row. These are not flaws of any particular implementation; they are the design’s own honest texture, and they are a large part of why the industry eventually forked.',
+    text: 'Worse, the rule is blind to intent, and anything blind can be gamed. Demotion fires when a quantum expires. So a process that yields the CPU just before expiry — that pauses itself, or ducks into a brief wait, and returns — never reads as long, however much CPU it consumes across a whole afternoon. It is like a child who puts one toy down just before the timer rings, then picks it straight back up, and so never looks greedy. Nothing in the two motions looks at *why* the quantum expired — only that it did or did not. A determined CPU hog can wear interactive clothes indefinitely, and the ladder will keep seating it in the front row. These are not flaws of any particular implementation. They are the design’s own honest texture, and they are a large part of why the industry eventually forked.',
   },
   {
     kind: 'para',
-    text: 'The fork. One road stays classical: keep the ladder, tune the parameters per machine, accept the fragility — and many general-purpose systems kept some feedback shape, because mixed workloads really do reward burst-based classification. The other road rebuilds the scheduler on a different foundation entirely: stop classifying jobs at all, and instead account the CPU so exactly that fairness needs no classification. That is the road Linux took in 2007, and it is the road the rest of this lesson walks.',
+    text: 'The fork. One road stays classical: keep the ladder, tune the parameters per machine, accept the fragility. Many general-purpose systems kept some feedback shape, because mixed workloads really do reward burst-based classification. The other road rebuilds the scheduler on a different foundation entirely: stop classifying jobs at all, and instead account the CPU so exactly that fairness needs no classification. Think of sharing one swing by counting seconds perfectly, instead of judging who deserves it. That is the road Linux took in 2007, and it is the road the rest of this lesson walks.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'Feedback is SJF learned by observation',
-    text: 'SJF needs the burst length; the feedback ladder buys it at the cost of one probe quantum per job. The first quantum is the question, the demotion is the answer, and the aging rule is the mercy. What the design cannot buy is freedom from tuning: observation classifies, but only parameters decide how fast — and how forgivingly.',
+    text: 'SJF needs the burst length; the feedback ladder buys it at the cost of one probe quantum per job. The first quantum is the question, the demotion is the answer, and the aging rule is the mercy. What the design cannot buy is freedom from tuning: watching classifies the jobs, but only the chosen parameters decide how fast — and how forgivingly.',
   },
   {
     kind: 'heading',
@@ -2332,15 +2332,15 @@ export const blocks33b: Block[] = [
     kind: 'callout',
     tone: 'historical',
     title: 'A dated landmark',
-    text: 'The Completely Fair Scheduler — CFS — was merged into the Linux kernel at version 2.6.23 in October 2007, the work of Ingo Molnár. It served as the kernel’s fair-class scheduler across many releases and was itself replaced by EEVDF, which became the fair scheduler from kernel 6.6. We price CFS here because it is the design the census documents in full — and because its central idea, accounting runtime so exactly that fairness needs no classification, is the idea this section owns.',
+    text: 'The Completely Fair Scheduler — CFS — was merged into the Linux kernel at version 2.6.23 in October 2007, the work of Ingo Molnár. It served as the kernel’s fair-class scheduler across many releases, and it was itself replaced by EEVDF, which became the fair scheduler from kernel 6.6. We price CFS here because it is the design the census documents in full. And its central idea — accounting runtime so exactly that fairness needs no classification — is the idea this section owns.',
   },
   {
     kind: 'para',
-    text: 'CFS begins with a thought experiment it takes completely seriously: the **ideal multi-tasking CPU**. Imagine hardware that could run every runnable task simultaneously, each at an equal fraction of full speed — with $n$ tasks runnable, each runs at $1/n$ speed, all at once. On such a machine there would be nothing to schedule: no queue, no priority, no lottery, no starvation. Every task would make progress in every instant, and the CPU would be divided into perfectly equal shares by physics itself. With the six-task illustration ahead of us, that is six tasks each running at $1/6$ speed. No real core can do this — a core runs one task at a time at full speed — so CFS asks the operational question this whole design turns on: what bookkeeping, performed on real hardware, reproduces the ideal’s equal shares?',
+    text: 'CFS begins with a thought experiment it takes completely seriously: the **ideal multi-tasking CPU**. Imagine a magic swing-set that could hold every child at once, each swinging a little slower, but all swinging together. Imagine hardware that could run every runnable task simultaneously, each at an equal fraction of full speed — with $n$ tasks runnable, each runs at $1/n$ speed, all at once. On such a machine there would be nothing to schedule: no queue, no priority, no lottery, no starvation. Every task would make progress in every instant, and the CPU would be divided into perfectly equal shares by physics itself. With the six-task illustration ahead of us, that is six tasks each running at $1/6$ speed. No real core can do this — a core runs one task at a time at full speed. So CFS asks the operational question this whole design turns on: what bookkeeping, performed on real hardware, reproduces the ideal’s equal shares?',
   },
   {
     kind: 'para',
-    text: 'The answer is a per-task number called the **virtual runtime**, or **vruntime**: each task’s actual runtime, normalized by its weight. The normalization is the whole trick. In CFS’s weight table — priced in the next section — the default nice-0 task carries weight 1024, and the accounting rule divides the nice-0 weight by the task’s own weight. A default task therefore accrues vruntime one-for-one with the time it runs. A heavier, higher-priority task accrues vruntime more *slowly*: a task of weight 1277 accrues at $1024/1277 \\approx 0.80$ of the wall rate, so the same millisecond of running costs it less bookkeeping. A lighter task accrues faster. vruntime is thus a common currency into which every task’s running is converted, at an exchange rate set by how important the task is.',
+    text: 'The answer is a per-task number called the **virtual runtime**, or **vruntime**: each task’s actual runtime, normalized by its weight. The normalization is the whole trick. Think of a little watch that can tick faster or slower depending on who wears it. In CFS’s weight table — priced in the next section — the default nice-0 task carries weight 1024, and the accounting rule divides the nice-0 weight by the task’s own weight. A default task therefore accrues vruntime one-for-one with the time it runs. A heavier, higher-priority task accrues vruntime more *slowly*: a task of weight 1277 accrues at $1024/1277 \\approx 0.80$ of the wall rate, so the same millisecond of running costs it less bookkeeping. A lighter task accrues faster. vruntime is thus a common currency into which every task’s running is converted, at an exchange rate set by how important the task is.',
   },
   {
     kind: 'formula',
@@ -2350,15 +2350,15 @@ export const blocks33b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The runnable tasks live in a **red-black tree** — a self-balancing binary search tree — ordered by vruntime: a time-ordered index of exactly who has run least. The scheduling rule is almost embarrassingly small: the **leftmost node — the task with the smallest vruntime — runs next**. When a task’s turn ends, its vruntime has grown, so it reinserts somewhere to the right; when a task awakens, it enters near the floor. Insertions and deletions cost $O(\\log n)$ — the same practical itch that pushed section 2’s single priority list toward per-priority queues, answered here by a balanced tree rather than a ladder of queues. And beneath the tree runs a second, subtler number: **min_vruntime**, a monotonic value that tracks the system’s progress — it advances as the tree’s left edge advances, and it never retreats.',
+    text: 'The runnable tasks live in a **red-black tree** — a self-balancing binary search tree — ordered by vruntime. Picture a row of picture cards sorted by who has played least: the card at the very left end is the child who has had the fewest turns. The tree is a time-ordered index of exactly who has run least. The scheduling rule is almost embarrassingly small: the **leftmost node — the task with the smallest vruntime — runs next**. When a task’s turn ends, its vruntime has grown, so it reinserts somewhere to the right. When a task awakens, it enters near the floor. Insertions and deletions cost $O(\\log n)$ — the same practical itch that pushed section 2’s single priority list toward per-priority queues, answered here by a balanced tree rather than a ladder of queues. And beneath the tree runs a second, subtler number: **min_vruntime**, a monotonic value that tracks the system’s progress. It advances as the tree’s left edge advances, and it never retreats.',
   },
   {
     kind: 'para',
-    text: 'The figure freezes one instant of that tree with our own six runnable tasks, carrying vruntimes 4, 6, 10, 15, 20, and 30 in the same millisecond units this chapter has used throughout. Find the leftmost node and you have found the schedule: the task at vruntime 4 runs next, because it has run least. The red and black node colors are not decoration — they are the tree’s own balancing discipline, which is what keeps the worst-case insert and delete at $O(\\log n)$ — and the monotone floor beneath the tree marks how far the system’s attention has already traveled.',
+    text: 'The figure freezes one instant of that tree with our own six runnable tasks, carrying vruntimes 4, 6, 10, 15, 20, and 30 in the same millisecond units this chapter has used throughout. Find the leftmost node and you have found the schedule: the task at vruntime 4 runs next, because it has run least. The red and black node colors are not decoration. They are the tree’s own balancing discipline, which is what keeps the worst-case insert and delete at $O(\\log n)$. And the monotone floor beneath the tree marks how far the system’s attention has already traveled.',
   },
   {
     kind: 'figure',
-    caption: 'The CFS pick, frozen at one instant. Six runnable tasks sit in the red-black tree keyed by vruntime — 4, 6, 10, 15, 20, 30 in our millisecond units. The leftmost node, vruntime 4, is ringed as the pick: smallest vruntime runs next. The black and red node colors carry the tree’s balancing discipline — insertions and deletions rebalance in $O(\\log n)$. Beneath, the min_vruntime axis: a monotone floor that tracks the system’s progress and never retreats.',
+    caption: 'The CFS pick, frozen at one instant. Six runnable tasks sit in the red-black tree keyed by vruntime — 4, 6, 10, 15, 20, 30 in our millisecond units. The leftmost node, vruntime 4, is ringed as the pick: smallest vruntime runs next. The black and red node colors carry the tree’s balancing discipline — insertions and deletions rebalance in $O(\\log n)$. Beneath is the min_vruntime axis: a monotone floor that tracks the system’s progress and never retreats.',
     svg: os33CfsTreeSvg(),
   },
   {
@@ -2369,12 +2369,12 @@ export const blocks33b: Block[] = [
       'So, the task at vruntime 4 gets the CPU. Suppose it runs for 20 ms at nice 0, weight 1024: its vruntime accrues one-for-one, from 4 to 24 — a long turn, chosen for exposition; real turns shrink as the runnable set grows.',
       'Now, on reinsertion the tree reads 6, 10, 15, 20, 24, 30 — and the new leftmost is the task at 6, which runs next.',
       'Check: the ideal-CPU picture with six runnable tasks would give each $1/6$ of the CPU; the leftmost rule, turned round after round, hands out exactly those shares — the rotation is the ideal, simulated.',
-      'Hence the scheduler never ranks tasks by importance and never guesses their bursts; it just keeps running whoever has run least — fairness as bookkeeping.',
+      'Hence the scheduler never ranks tasks by importance and never guesses their bursts. It just keeps running whoever has run least — fairness as bookkeeping.',
     ],
   },
   {
     kind: 'para',
-    text: 'Notice what this accounting cannot do: it cannot forget anyone. A waiting task’s vruntime is frozen while its rivals’ advance, so the waiter sinks steadily leftward until it *is* the leftmost — and the leftmost runs. Starvation, which the classic road must repel with an aging parameter, is structurally impossible here: the pick rule itself is the rescue. The price of that guarantee is exactness rather than clairvoyance — CFS does not approximate SJF; it ignores burst lengths entirely. A 20 ms hog and a 4 ms editor at equal weights receive equal shares, and responsiveness comes from the rotation’s bounded round, not from classification. Hold that trade in mind for the close.',
+    text: 'Notice what this accounting cannot do: it cannot forget anyone. A waiting task’s vruntime is frozen while its rivals’ advance. So the waiter sinks steadily leftward until it *is* the leftmost — and the leftmost runs. Starvation, which the classic road must repel with an aging parameter, is structurally impossible here: the pick rule itself is the rescue. The price of that guarantee is exactness rather than clairvoyance. CFS does not approximate SJF; it ignores burst lengths entirely. A 20 ms hog and a 4 ms editor at equal weights receive equal shares. Responsiveness comes from the rotation’s bounded round, not from classification. Hold that trade in mind for the close.',
   },
   {
     kind: 'heading',
@@ -2382,41 +2382,41 @@ export const blocks33b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Where do the weights come from? From the Unix knob every user has met: **nice values**, running from −20 — the highest priority — to +19 — the lowest — with 0 the default. The name is a courtesy idiom: a nicer task volunteers CPU to others, a less nice one presses its advantage. Negative niceness is therefore incivility in the scheduling sense — a task at nice −1 outranks a task at nice 0. The dial is user-settable politeness; the kernel translates each step of it into a weight, and the weight — never the nice number itself — is what the accounting reads.',
+    text: 'Where do the weights come from? From the Unix knob every user has met: **nice values**, running from −20 — the highest priority — to +19 — the lowest — with 0 the default. The name is a courtesy idiom: a nicer task volunteers CPU to others, and a less nice one presses its advantage. Negative niceness is therefore incivility in the scheduling sense — a task at nice −1 outranks a task at nice 0. It is like letting a friend step ahead of you on purpose: not very “nice,” but it works. The dial is user-settable politeness. The kernel translates each step of it into a weight, and the weight — never the nice number itself — is what the accounting reads.',
   },
   {
     kind: 'para',
-    text: 'The translation is the census’s arithmetic. The weight table gives nice 0 the weight **1024**, and each step of nice multiplies the weight by roughly **1.25** — every click is a 25 percent raise or cut. One step nicer than the default therefore carries weight **1277** — the table’s own value, against the extrapolated $1024 \\times 1.25 = 1280$: the factor is an approximation, the table is what the kernel actually uses. The default task and the one-step-nicer task are the pair we now price.',
+    text: 'The translation is the census’s arithmetic. The weight table gives nice 0 the weight **1024**, and each step of nice multiplies the weight by roughly **1.25** — every click is a 25 percent raise or cut, like one extra cookie in each batch. One step nicer than the default therefore carries weight **1277** — the table’s own value, against the extrapolated $1024 \\times 1.25 = 1280$: the factor is an approximation, and the table is what the kernel actually uses. The default task and the one-step-nicer task are the pair we now price.',
   },
   {
     kind: 'derivation',
     title: 'Pricing one step of nice',
     statement: 'Two always-runnable tasks compete: one at nice −1 (weight 1277) and one at nice 0 (weight 1024). What fraction of the CPU does each receive, in the long run?',
     steps: [
-      { label: 'Weights', formula: '1277 and 1024', explanation: 'The nicer task carries weight 1277 — one step of roughly ×1.25 above the default 1024.' },
-      { label: 'Share of the nicer task', formula: '1277 / (1277 + 1024)', explanation: 'Each task’s share is its weight over the total weight — proportional shares, not priority ranks.' },
+      { label: 'Weights', formula: '1277 and 1024', explanation: 'The nicer task carries weight 1277 — one step of roughly ×1.25 above the default 1024. Weights, not ranks, do the talking here.' },
+      { label: 'Share of the nicer task', formula: '1277 / (1277 + 1024)', explanation: 'Each task’s share is its weight over the total weight — like splitting cookies in proportion to how big each friend’s contribution is, not by rank.' },
       { label: 'Total weight', formula: '1277 + 1024 = 2301', explanation: 'The pair’s combined weight is 2301 — the denominator of every share in the race.' },
-      { label: 'The split', formula: '1277 / 2301 ≈ 0.555', explanation: 'The nicer task holds roughly 55.5 percent of the CPU; the default task holds $1024/2301 \\approx 0.445$, about 44.5 percent.' },
+      { label: 'The split', formula: '1277 / 2301 ≈ 0.555', explanation: 'The nicer task holds roughly 55.5 percent of the CPU; the default task holds $1024/2301 \\approx 0.445$, about 44.5 percent — the two shares fill the whole CPU.' },
     ],
     result: 'One step of nice buys ≈ 55.5 percent of a two-task race, leaving ≈ 44.5 percent for the default task — an 11-point swing from a single click of the dial.',
   },
   {
     kind: 'para',
-    text: 'Be precise about the mechanism, because it is the second road’s signature: the weight never promotes or preempts anything. It bends the clock. The heavier task’s vruntime accrues at $1024/1277 \\approx 0.80$ of the wall rate, so in the tree it drifts left relative to its rival, is picked more often, and accumulates more real CPU — but the lighter task’s vruntime keeps advancing too, and every advance returns it to the left edge in its turn. The shares settle, exactly and permanently, at the weights’ ratio: 55.5 to 44.5 in the one-step race. Priority in the classic sense — the right to preempt — never enters the design at all. There is only arithmetic.',
+    text: 'Be precise about the mechanism, because it is the second road’s signature: the weight never promotes or preempts anything. It bends the clock. The heavier task’s vruntime accrues at $1024/1277 \\approx 0.80$ of the wall rate. So in the tree it drifts left relative to its rival, is picked more often, and accumulates more real CPU. But the lighter task’s vruntime keeps advancing too, and every advance returns it to the left edge in its turn. The shares settle, exactly and permanently, at the weights’ ratio: 55.5 to 44.5 in the one-step race. Priority in the classic sense — the right to preempt — never enters the design at all. There is only arithmetic.',
   },
   {
     kind: 'example',
     title: 'Illustration 3. The nice race priced in one window.',
     steps: [
       'Take the two-task race of the derivation: T_hi at nice −1 with weight 1277, against T_0 at nice 0 with weight 1024, both always runnable.',
-      'So, price a 10 ms window: T_hi takes $10 \\times 0.555 \\approx 5.55$ ms of it and T_0 takes $10 \\times 0.445 \\approx 4.45$ ms.',
+      'So, price a 10 ms window: T_hi takes $10 \\times 0.555 \\approx 5.55$ ms of it, and T_0 takes $10 \\times 0.445 \\approx 4.45$ ms.',
       'Check: $5.55 + 4.45 = 10$ — the window closes exactly, and nothing is lost to the bookkeeping.',
       'Hence one click of nice is a proportional dial, not a switch: no threshold, no preemption cliff — an 11-point swing of CPU share per step, in both directions.',
     ],
   },
   {
     kind: 'para',
-    text: 'The weights price the fair class — but Linux’s **policy census** stacks more than one class, and the stack is the multilevel census of this lesson’s opening, reborn. The default policy is **SCHED_OTHER**, alias **SCHED_NORMAL**: the CFS class itself, every ordinary task in the vruntime tree. **SCHED_BATCH** marks throughput-oriented background work — batch jobs that want CPU, not responsiveness. **SCHED_IDLE** sits at the extreme floor: tasks that should run only when nothing else wants the CPU at all. Above the fair class stands the real-time pair. **SCHED_FIFO** gives a real-time task a static priority in the 1-to-99 band and runs it first-come: a FIFO task keeps the CPU until it yields, blocks, or is preempted by a higher real-time priority — no timeslice whatsoever. **SCHED_RR** is round-robin among same-priority real-time tasks: the classic RR of 3.2, alive and well inside the real-time band. And the band sits above the fair class in exactly the fixed-priority style the multilevel queue census priced — with the same starvation caution that census taught.',
+    text: 'The weights price the fair class — but Linux’s **policy census** stacks more than one class, and the stack is the multilevel census of this lesson’s opening, reborn. The default policy is **SCHED_OTHER**, alias **SCHED_NORMAL**: the CFS class itself, every ordinary task in the vruntime tree. **SCHED_BATCH** marks throughput-oriented background work — batch jobs that want CPU, not responsiveness. **SCHED_IDLE** sits at the extreme floor: tasks that should run only when nothing else wants the CPU at all — the last kid picked, who only plays when nobody else wants the field. Above the fair class stands the real-time pair. **SCHED_FIFO** gives a real-time task a static priority in the 1-to-99 band and runs it first-come: a FIFO task keeps the CPU until it yields, blocks, or is preempted by a higher real-time priority — no timeslice whatsoever. **SCHED_RR** is round-robin among same-priority real-time tasks: the classic RR of 3.2, alive and well inside the real-time band. And the band sits above the fair class in exactly the fixed-priority style the multilevel queue census priced — with the same starvation caution that census taught.',
   },
   {
     kind: 'table',
@@ -2432,15 +2432,15 @@ export const blocks33b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Stand back and the shape is familiar: a ladder of classes — real-time on top, the fair class beneath it, the idle floor below that — arbitrated among by fixed absolute priority, exactly as the multilevel queue census described. What changed is the inside of the biggest rung: the fair class does not run a queue at all, but a tree keyed by accounted time. The classic road and the Linux road, it turns out, are not rivals at every level of the design — Linux kept the classic answer for the *classes* question and replaced only the answer to the *fairness* question. That layered honesty is worth remembering when the close sets the two roads side by side.',
+    text: 'Stand back and the shape is familiar: a ladder of classes — real-time on top, the fair class beneath it, the idle floor below that — arbitrated among by fixed absolute priority, exactly as the multilevel queue census described. What changed is the inside of the biggest rung. The fair class does not run a queue at all, but a tree keyed by accounted time. The classic road and the Linux road, it turns out, are not rivals at every level of the design. Linux kept the classic answer for the *classes* question and replaced only the answer to the *fairness* question. That layered honesty is worth remembering when the close sets the two roads side by side.',
   },
   {
     kind: 'terms',
     items: [
-      { term: 'vruntime', def: 'The virtual runtime: a task’s actual runtime normalized by its weight — the common currency in which CFS compares who has run least.' },
+      { term: 'vruntime', def: 'The virtual runtime: a task’s actual runtime normalized by its weight — a common currency, and the one in which CFS compares who has run least.' },
       { term: 'red-black tree', def: 'A self-balancing binary search tree; CFS keeps the runnable tasks in one ordered by vruntime, so the leftmost node is always the least-served task.' },
       { term: 'min_vruntime', def: 'A monotonic value tracking the system’s progress; it advances with the tree’s left edge and never retreats.' },
-      { term: 'nice value', def: 'The Unix politeness dial: −20 (highest priority) to +19 (lowest), default 0; each step scales the task’s weight by roughly 1.25.' },
+      { term: 'nice value', def: 'The Unix politeness dial: −20 (highest priority) to +19 (lowest), with 0 the default; each step scales the task’s weight by roughly 1.25.' },
       { term: 'weight', def: 'The kernel’s numeric importance of a task — 1024 at nice 0; CPU shares are proportional to it.' },
       { term: 'SCHED_FIFO / SCHED_RR', def: 'The real-time pair: FIFO runs first-come within static priorities 1-99 with no timeslice; RR round-robins among same-priority real-time tasks.' },
     ],
@@ -2494,7 +2494,7 @@ export const blocks33c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Set the two roads side by side and the chapter’s question — which scheduler should a mixed-workload machine run? — receives its full answer. The **classic road** is feedback by aging: observe bursts, demote the long, promote the starved, and accept that every behavior is one parameter setting away, for better and for worse. The **Linux road** is fairness by accounting: convert everyone’s running into vruntime, keep the runnable set in a red-black tree keyed by it, and always run the least-served task — exact proportional shares by construction, with the weights carrying all the tuning there is. Neither road is a special case of the other; they disagree about what the scheduler is *for* — classifying behavior, or refusing to classify at all.',
+    text: 'Set the two roads side by side and the chapter’s question — which scheduler should a mixed-workload machine run? — receives its full answer. The **classic road** is feedback by aging: observe bursts, demote the long, promote the starved, and accept that every behavior is one parameter setting away, for better and for worse. The **Linux road** is fairness by accounting: convert everyone’s running into vruntime, keep the runnable set in a red-black tree keyed by it, and always run the least-served task — exact proportional shares by construction, with the weights carrying all the tuning there is. Neither road is a special case of the other. They disagree about what the scheduler is *for* — classifying behavior, or refusing to classify at all.',
   },
   {
     kind: 'table',
@@ -2512,17 +2512,17 @@ export const blocks33c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Score both against 3.1’s panel and neither sweeps it. **Utilization and throughput**: both keep the CPU busy whenever work waits — the ladder drains its highest non-empty queue, CFS its leftmost node; neither idles on principle. **Turnaround**: the ladder chases SJF’s optimum, concentrating waiting time on the long jobs where it hurts least; CFS is deliberately blind to burst length, so a long job’s turnaround carries no SJF-shaped discount. **Waiting**: the same split — the ladder rewards the short, CFS the under-served, whatever their length. **Response**: the ladder keeps interactive jobs high, where their first turn comes inside one round of Q0; CFS bounds every task’s next turn by one rotation of the runnable set. And **variance** — the criterion 3.1’s census flagged as what interactive users actually feel — both roads buy low variance, the ladder by classification, CFS by rotation. The panel scores them even, with different strengths; the choice between them is a choice about which failure you fear more, mis-tuned parameters or burst-blind fairness.',
+    text: 'Score both against 3.1’s panel and neither sweeps it. **Utilization and throughput**: both keep the CPU busy whenever work waits — the ladder drains its highest non-empty queue, CFS its leftmost node; neither idles on principle. **Turnaround**: the ladder chases SJF’s optimum, concentrating waiting time on the long jobs where it hurts least. CFS is deliberately blind to burst length, so a long job’s turnaround carries no SJF-shaped discount. **Waiting**: the same split — the ladder rewards the short, CFS the under-served, whatever their length. **Response**: the ladder keeps interactive jobs high, where their first turn comes inside one round of Q0. CFS bounds every task’s next turn by one rotation of the runnable set. And **variance** — the criterion 3.1’s census flagged as what interactive users actually feel — both roads buy low variance: the ladder by classification, CFS by rotation. The panel scores them even, with different strengths. The choice between them is a choice about which failure you fear more: mis-tuned parameters, or burst-blind fairness.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'Both roads answer the same panel',
-    text: 'The classic road forgives its ignorance of the future by learning each job’s character as it runs. The Linux road refuses to need foresight — or even hindsight: it guarantees proportional shares by construction and lets the weights say how the shares divide. No starvation, interactive responsiveness, honest throughput — the three promises 3.2’s single-queue algorithms could only make one at a time.',
+    text: 'The classic road forgives its ignorance of the future by learning each job’s character while it runs. The Linux road refuses to need foresight — or even hindsight: it guarantees proportional shares by construction, and the weights alone say how the shares divide. No starvation, interactive responsiveness, honest throughput — the three promises 3.2’s single-queue algorithms could only make one at a time.',
   },
   {
     kind: 'para',
-    text: 'This closes the chapter’s own arc. Section 3.1 fixed the judging panel — the five criteria, and the lever honesty that the scheduler moves only ready-queue waiting time, never execution or I/O. Section 3.2 priced the single-queue algorithms on one workload and found each honest and each partial. This section gave the two industrial answers to the mixed workload — the classic ladder and Linux’s accounting, with Linux keeping a classic ladder *between* its classes even as it replaced the ladder *inside* its fair class. And the machinery this chapter bought does not stay politely inside scheduling: the preemption that makes RR, feedback, and CFS responsive is exactly what makes chapter 4’s races possible — a task preempted mid-update leaves shared data half-written, and synchronization is the discipline that repairs it. Chapter 5’s deadlocks wait just beyond. The Java-side craft of taming threads in code belongs to Java Programming, which picks up the programming end of this story.',
+    text: 'This closes the chapter’s own arc. Section 3.1 fixed the judging panel — the five criteria, and the lever honesty that the scheduler moves only ready-queue waiting time, never execution or I/O. Section 3.2 priced the single-queue algorithms on one workload and found each honest and each partial. This section gave the two industrial answers to the mixed workload — the classic ladder and Linux’s accounting, with Linux keeping a classic ladder *between* its classes even as it replaced the ladder *inside* its fair class. And the machinery this chapter bought does not stay politely inside scheduling. The preemption that makes RR, feedback, and CFS responsive is exactly what makes chapter 4’s races possible: a task preempted mid-update leaves shared data half-written, and synchronization is the discipline that repairs it. Chapter 5’s deadlocks wait just beyond. The Java-side craft of taming threads in code belongs to Java Programming, which picks up the programming end of this story.',
   },
   {
     kind: 'callout',
@@ -2869,27 +2869,27 @@ function os3RTradesLedgerSvg(): string {
 
 export const blocks3Ra: Block[] = [
   { kind: "heading", text: "The Unit Census — Three Seats, Three Flagships" },
-  { kind: "para", text: "A review is not a replay. This unit walked you through three lessons — the criteria panel of 3.1, the algorithm census of 3.2, the two roads of 3.3 — and each lesson ended with numbers the engine had verified before you ever saw them: one workload priced three ways, one preemption cut in half by a single rule, one race between nice neighbours split to a tenth of a percent. This closing lesson re-asks the unit's questions in a different order, re-prices its argument on a fresh workload, and re-connects every edge the unit quietly crossed. Chapter 2 named the ready queue and the scheduler pair in one passing breath; this chapter owned them — and the review's first job is to make that ownership permanent." },
-  { kind: "para", text: "Start where the unit started, with the judges. Seat 3.1 built a panel of five criteria, and every algorithm that followed was priced against that panel — no algorithm wins on all five, which is why the criteria are a panel and not a podium. The table below restates the census in one place: read the middle column as the question each judge asks, and the right column as the direction the honest answer must move." },
+  { kind: "para", text: "A review is not a replay. This unit was three lessons, and you have walked all three — the criteria panel of 3.1, the algorithm census of 3.2, the two roads of 3.3. Each lesson ended with numbers the engine had verified before you ever saw them: one workload priced three ways, one preemption cut in half by a single rule, one race between nice neighbours split to a tenth of a percent. Can you feel the shape of that? You were handed facts already checked. This closing lesson re-asks the unit's questions in a different order. It re-prices its argument on a fresh workload. And it re-connects every edge the unit quietly crossed. Chapter 2 named the ready queue and the scheduler pair in one passing breath. This chapter owned them. The review's first job is to make that ownership permanent." },
+  { kind: "para", text: "Start where the unit started, with the judges. Picture five teachers watching one race. Each teacher looks for a different thing. Seat 3.1 built exactly that: a panel of five criteria. Every algorithm that followed was priced against that panel. No algorithm wins on all five — which is why the criteria are a panel and not a podium. The table below restates the census in one place. Read the middle column as the question each judge asks. Read the right column as the direction the honest answer must move." },
   {
     kind: "table",
-    caption: "The criteria census of 3.1: five judges — two maximands, three minimands.",
+    caption: "The criteria census of 3.1: five judges — two to push up, three to push down.",
     head: ["Criterion", "The question it asks", "Direction"],
     rows: [
-      ["CPU utilization", "What fraction of the time is the CPU actually busy — 40 percent on a lightly loaded system, 90 percent on a heavily loaded one?", "Maximize"],
+      ["CPU utilization", "What fraction of the time is the CPU truly busy? About 40 percent on a lightly loaded system, 90 percent on a heavily loaded one.", "Maximize"],
       ["Throughput", "How many processes complete per unit of time?", "Maximize"],
-      ["Turnaround time", "How long from submission to completion — the sum of the waiting, executing, and I/O periods?", "Minimize"],
-      ["Waiting time", "How long does the process sit in the ready queue, across all its pieces?", "Minimize"],
-      ["Response time", "How long from submitting a request until the FIRST response — not the last?", "Minimize"],
+      ["Turnaround time", "How long from hand-in to completion? The waiting, executing, and I/O periods, added up.", "Minimize"],
+      ["Waiting time", "How long does the process stand in the ready queue, counting every piece of the wait?", "Minimize"],
+      ["Response time", "How long from asking a request until the FIRST answer comes back — not the last?", "Minimize"],
     ],
   },
-  { kind: "callout", tone: "insight", title: "The lever honesty", text: "The CPU-scheduling algorithm does not affect the time a process spends executing or doing I/O. It moves exactly one thing: the ready-queue waiting time. Turnaround improves only insofar as waiting improves, because the executing and I/O periods belong to the program and its devices, not to the queue. When a claim promises a scheduler that makes jobs run faster, ask which of the five judges is actually being moved — the honest answer is always the same one." },
-  { kind: "callout", tone: "exam", title: "The variance honesty — a repeat mark", text: "Interactive systems prefer low VARIANCE in response time over a lower average: a user feels the outlier, never the millisecond shaved off some mean. The GATE CSE S8 and UGC NET U5 papers ask the criteria definitions straight — utilization's 40-to-90 percent band, response's first-not-last span — and both love the trap of quoting a turnaround where a wait was asked. The quiz at this lesson's end rehearses exactly that trap, baited with the unit's own true numbers." },
-  { kind: "para", text: "Beneath the panel sits the fact that makes scheduling a problem at all. Process execution is a cycle of CPU bursts and I/O bursts, one after another, until the process exits — and the histogram of CPU burst lengths is exponential: short bursts dominate, long ones are rare. That single shape splits the world into the two profiles every real workload mixes: the I/O-bound program, with many very short CPU bursts, and the CPU-bound program, with a few long ones. Every quantum decision in 3.2 lived inside this histogram. The rule of thumb — 80 percent of CPU bursts should be shorter than the quantum — is a statement about where the exponential's mass sits, and the quantum trade's two failure modes are the histogram's two tails: a quantum grown so large that round robin decays into FCFS, or one so small that the switch overhead dominates the very work being switched." },
-  { kind: "para", text: "Two definitions from 3.1 carry the whole preemption story, and the review needs them standing up. A scheduling decision may occur at four kinds of moments: when a process switches from running to waiting — it requests I/O or a wait — and when a process exits, both of which are always available; and, only if the scheduler is PREEMPTIVE, when a running process is interrupted into the ready state, and when a waiting process is made ready by a completion. A non-preemptive scheduler therefore runs a burst to its end and decides only at the always-on moments. The entity that executes any decision is the dispatcher — the module that gives control of the CPU to the process the scheduler chose — and its work is threefold: the switch, the mode switch, and the jump to the user program. The time that work takes is dispatch latency, and it is the unit's constant tax: every switch an algorithm buys, the dispatcher is paid." },
-  { kind: "para", text: "Seat 3.2 opened with a workload built for this chapter and priced it honestly, three times over. Three processes — A needing 20 ms, B needing 4 ms, C needing 6 ms — are all available at time 0 in the order A, B, C. First come, first served runs A from 0 to 20, B from 20 to 24, C from 24 to 30: the waits are 0, 20, and 24 ms, for an average of $44/3 \\approx 14.67$ ms, and the turnarounds are 20, 24, and 30 ms, for an average of $74/3 \\approx 24.67$ ms. Nothing about the mechanism was clever — and that is the point: FCFS is the policy with nothing to configure, nothing to estimate, nothing to tune, and its price list is short for exactly that reason." },
-  { kind: "para", text: "Then the unit turned the same three jobs around and the disease appeared. Reordered B, C, A, the very same bursts price at waits of 0, 4, and 10 ms — an average of $14/3 \\approx 4.67$ ms, exactly one third of the first order's bill — and the average turnaround falls from $74/3 \\approx 24.67$ to $44/3 \\approx 14.67$ ms. That is the convoy effect: all the short processes wait for the one big process to get off the CPU. Shortest job first, told the burst lengths, walks B 0-4, C 4-10, A 10-30 and posts the same $14/3 \\approx 4.67$ ms average wait — provably the best any order can do when everything arrives together, and impossible to run honestly, because the future does not hand out its burst lengths." },
-  { kind: "para", text: "Round robin with a 5 ms quantum bought the third price. The long burst is sliced, every task reaches the CPU early, and the waits come to 10, 5, and 14 ms — an average of $29/3 \\approx 9.67$ ms — with turnarounds of 30, 9, and 20 ms, an average of $59/3 \\approx 19.67$ ms. The purchase is responsiveness: no task waits behind a stranger's whole burst, and the response to every task shortens. The bill is paid in switches — every slice boundary is a dispatch, and every dispatch pays dispatch latency — and in the long job's patience, whose completion is stretched toward the end of the strip. The census table compresses the whole argument into three rows." },
+  { kind: "callout", tone: "insight", title: "The lever honesty", text: "The formal sentence: the CPU-scheduling algorithm does not affect the time a process spends executing or doing I/O. It moves exactly one thing: the ready-queue waiting time. Turnaround improves only insofar as waiting improves, because the executing and I/O periods belong to the program and its devices, not to the queue. In five-year-old words: think of a birthday cake already baked. The scheduler cannot bake it faster. It only decides how long your slice waits in the queue before its turn at the table. Waiting is the one thing it owns. So when a claim promises a scheduler that makes jobs run faster, ask which of the five judges is actually being moved — the honest answer is always the same one." },
+  { kind: "callout", tone: "exam", title: "The variance honesty — a repeat mark", text: "Interactive systems prefer low VARIANCE in response time over a lower average: a user feels the outlier, never the millisecond shaved off some mean. In five-year-old words: would you rather wait exactly five minutes for your snack every single time, or sometimes two minutes and sometimes twenty? The same average can hide wild surprises. Predictable beats flashy. The GATE CSE S8 and UGC NET U5 papers ask the criteria definitions straight — utilization's 40-to-90 percent band, response's first-not-last span — and both love the trap of quoting a turnaround where a wait was asked. The quiz at this lesson's end rehearses exactly that trap, baited with the unit's own true numbers." },
+  { kind: "para", text: "Beneath the panel sits the fact that makes scheduling a problem at all. Process execution is a cycle of CPU bursts and I/O bursts, one after another, until the process exits. A burst is a run of work between two rests. The histogram of CPU burst lengths is exponential: short bursts dominate, and long ones are rare. That single shape splits the world into the two profiles every real workload mixes. The I/O-bound program has many very short CPU bursts. The CPU-bound program has a few long ones. Every quantum decision in 3.2 lived inside this histogram. The rule of thumb — 80 percent of CPU bursts should be shorter than the quantum — is a statement about where the exponential's mass sits. And the quantum trade's two failure modes are the histogram's two tails. A quantum can grow so large that round robin decays into FCFS. Or shrink so small that the switch overhead dominates the very work being switched." },
+  { kind: "para", text: "Two definitions from 3.1 carry the whole preemption story, and the review needs them standing up. A scheduling decision may occur at four kinds of moments. Two are always available: when a process switches from running to waiting — it requests I/O or a wait — and when a process exits. Two more exist only if the scheduler is PREEMPTIVE: when a running process is interrupted into the ready state, and when a waiting process is made ready by a completion. A non-preemptive scheduler therefore runs a burst to its end and decides only at the always-on moments. The entity that executes any decision is the dispatcher — the module that gives control of the CPU to the process the scheduler chose. Its work is threefold: the switch, the mode switch, and the jump to the user program. The time that work takes is dispatch latency, and it is the unit's constant tax. Every switch an algorithm buys, the dispatcher is paid. Picture a relay race: the dispatcher is the hand that passes the baton, and the handover itself takes time." },
+  { kind: "para", text: "Seat 3.2 opened with a workload built for this chapter and priced it honestly, three times over. Three processes — A needing 20 ms, B needing 4 ms, C needing 6 ms — are all available at time 0 in the order A, B, C. First come, first served runs A from 0 to 20, B from 20 to 24, C from 24 to 30. The waits are 0, 20, and 24 ms, for an average of $44/3 \\approx 14.67$ ms. The turnarounds are 20, 24, and 30 ms, for an average of $74/3 \\approx 24.67$ ms. Nothing about the mechanism was clever — and that is the point. FCFS is the policy with nothing to configure, nothing to estimate, nothing to tune. Its price list is short for exactly that reason. It is the queue at the water tap: first in line drinks first." },
+  { kind: "para", text: "Then the unit turned the same three jobs around, and the disease appeared. Reordered B, C, A, the very same bursts price at waits of 0, 4, and 10 ms — an average of $14/3 \\approx 4.67$ ms, exactly one third of the first order's bill. The average turnaround falls from $74/3 \\approx 24.67$ to $44/3 \\approx 14.67$ ms. That is the convoy effect: all the short processes wait for the one big process to get off the CPU. Picture one big truck parked at the front of a narrow lane. Every bicycle behind it waits for the truck to move. Shortest job first, told the burst lengths, walks B 0-4, C 4-10, A 10-30 and posts the same $14/3 \\approx 4.67$ ms average wait — provably the best any order can do when everything arrives together. But it is impossible to run honestly, because the future does not hand out its burst lengths." },
+  { kind: "para", text: "Round robin with a 5 ms quantum bought the third price. The long burst is sliced. Every task reaches the CPU early. The waits come to 10, 5, and 14 ms — an average of $29/3 \\approx 9.67$ ms — with turnarounds of 30, 9, and 20 ms, an average of $59/3 \\approx 19.67$ ms. The purchase is responsiveness: no task waits behind a stranger's whole burst, and the response to every task shortens. The bill is paid in switches — every slice boundary is a dispatch, and every dispatch pays dispatch latency. The long job pays too, in patience: its completion is stretched toward the end of the strip. The census table compresses the whole argument into three rows." },
   {
     kind: "table",
     caption: "The algorithm census: one workload, three honest prices.",
@@ -2900,41 +2900,41 @@ export const blocks3Ra: Block[] = [
       ["RR-5", "$29/3 \\approx 9.67$ ms", "$59/3 \\approx 19.67$ ms", "responsive to every task — but the switch overhead and the stretched long job are the price"],
     ],
   },
-  { kind: "para", text: "The preemption witness priced the cost of NOT switching. A (20 ms) arrives at 0 and starts; B (4 ms) arrives at t = 3. Non-preemptive SJF finishes A first, and B waits 17 ms — the pair averages 8.5 ms of waiting. SRTF — preemptive SJF — compares what is LEFT rather than what was asked: at t = 3, A has 17 ms remaining and B has 4, so the switch fires at once, B runs 3-7, A resumes 7-24, and the waits become 4 ms and 0. One decision cuts the average from 8.5 ms to 2 ms, which is the whole argument for the interrupt switch compressed into a single line." },
-  { kind: "para", text: "Priority brought the unit's first disease-and-cure pair. Three jobs — P1, high priority, needing 8 ms; P2, mid, needing 5 ms; P3, low, needing 9 ms — run in priority order and wait 0, 8, and 13 ms, an average of 7 ms. The disease: an endless stream of high-priority arrivals starves P3 indefinitely — plain priority scheduling has no floor. The cure: aging, the rule that raises the effective priority of a job as it waits. The unit's rule adds one priority point per 10 ms waited, so the cure is a small honest table — 10 ms of waiting buys +1, 20 ms buys +2, 30 ms buys +3 — until the queue must let the patient in. Seat 3.3 will generalize this from a fixed rule into a design space." },
-  { kind: "para", text: "Seat 3.3 asked the census question: why should the ready queue be ONE queue? The multilevel answer partitions it — a foreground queue for interactive work, a background queue for batch — each partition with its own algorithm, plus a rule for scheduling among the partitions: fixed absolute priority, which starves the bottom, or time slicing between the queues, which does not. The multilevel FEEDBACK flagship adds motion to the partitioning: a process that waits too long in a low queue is PROMOTED, and a process that yields the CPU is DEMOTED. The queue count, the per-queue algorithms, and the promotion and demotion ages are all parameters — aging parameterized rather than fixed, which is the design's power and, as this lesson's fourth section will price, its fragility. And Linux walked a different road entirely: fairness by accounting — vruntime, the red-black tree, the leftmost pick — instead of fairness by feedback." },
-  { kind: "callout", tone: "historical", title: "CFS — the design and the dates", text: "The Completely Fair Scheduler, merged in Linux 2.6.23 (October 2007, Ingo Molnár), models an ideal multi-tasking CPU that would run every runnable task in parallel at a speed of one over the number of runnable tasks; real hardware cannot, so CFS accounts instead. Virtual runtime — vruntime — tracks actual runtime normalized by weight; the runnable tasks live in a time-ordered red-black tree; the LEFTMOST node, the smallest vruntime, runs next; insert and delete are O(log n); and min_vruntime advances monotonically as the system's progress marker. From kernel 6.6 the seat belongs to EEVDF. Nice values run −20 (highest priority) to +19 (lowest), default 0; the weight table gives nice 0 the weight 1024, and each step multiplies the weight by roughly 1.25 — so a two-task race one nice step apart splits the CPU roughly 55.5 percent to 44.5 percent, from 1277 against 1024." },
-  { kind: "para", text: "Laid side by side, the three seats make one shape: a panel of judges, a census of prices, and two roads built for the case no single price covers. Every road on the census is a standing trade — something bought, something billed — and this review will walk the five trades twice: once here, compressed into a figure, and once in the fourth section, in prose, with the unit's own numbers as the receipts. The ledger below is the whole unit on one panel." },
+  { kind: "para", text: "The preemption witness priced the cost of NOT switching. A (20 ms) arrives at 0 and starts. B (4 ms) arrives at t = 3. Non-preemptive SJF finishes A first, and B waits 17 ms — the pair averages 8.5 ms of waiting. SRTF — preemptive SJF — compares what is LEFT rather than what was asked. At t = 3, A has 17 ms remaining and B has 4. So the switch fires at once: B runs 3-7, A resumes 7-24, and the waits become 4 ms and 0. One decision cuts the average from 8.5 ms to 2 ms. That is the whole argument for the interrupt switch, compressed into a single line." },
+  { kind: "para", text: "Priority brought the unit's first disease-and-cure pair. Three jobs — P1, high priority, needing 8 ms; P2, mid, needing 5 ms; P3, low, needing 9 ms — run in priority order and wait 0, 8, and 13 ms, an average of 7 ms. The disease: an endless stream of high-priority arrivals starves P3 indefinitely. Plain priority scheduling has no floor. The cure: aging, the rule that raises the effective priority of a job as it waits. The unit's rule adds one priority point per 10 ms waited. So the cure is a small honest table — 10 ms of waiting buys +1, 20 ms buys +2, 30 ms buys +3 — until the queue must let the patient in. Seat 3.3 will generalize this from a fixed rule into a design space." },
+  { kind: "para", text: "Seat 3.3 asked the census question: why should the ready queue be ONE queue? The multilevel answer partitions it. A foreground queue serves the interactive work. A background queue serves the batch. Each partition keeps its own algorithm, plus a rule for scheduling among the partitions: fixed absolute priority, which starves the bottom, or time slicing between the queues, which does not. The multilevel FEEDBACK flagship adds motion to the partitioning. A process that waits too long in a low queue is PROMOTED. A process that yields the CPU is DEMOTED. The queue count, the per-queue algorithms, and the promotion and demotion ages are all parameters — aging parameterized rather than fixed. That is the design's power and, as this lesson's fourth section will price, its fragility. And Linux walked a different road entirely: fairness by accounting — vruntime, the red-black tree, the leftmost pick — instead of fairness by feedback." },
+  { kind: "callout", tone: "historical", title: "CFS — the design and the dates", text: "The Completely Fair Scheduler, merged in Linux 2.6.23 (October 2007, Ingo Molnár), models an ideal multi-tasking CPU that would run every runnable task in parallel at a speed of one over the number of runnable tasks. Real hardware cannot do that, so CFS accounts instead. Virtual runtime — vruntime — tracks actual runtime normalized by weight. The runnable tasks live in a time-ordered red-black tree. The LEFTMOST node, the smallest vruntime, runs next. Insert and delete are O(log n). And min_vruntime advances monotonically as the system's progress marker. From kernel 6.6 the seat belongs to EEVDF. Nice values run −20 (highest priority) to +19 (lowest), default 0. The weight table gives nice 0 the weight 1024, and each step multiplies the weight by roughly 1.25. So a two-task race one nice step apart splits the CPU roughly 55.5 percent to 44.5 percent, from 1277 against 1024." },
+  { kind: "para", text: "Laid side by side, the three seats make one shape: a panel of judges, a census of prices, and two roads built for the case no single price covers. Every road on the census is a standing trade — something bought, something billed. This review will walk the five trades twice. Once here, compressed into a figure. Then again in the fourth section, in prose, with the unit's own numbers as the receipts. The ledger below is the whole unit on one panel." },
   { kind: "figure", caption: "The trades ledger: what each of the five roads buys (left column, green) and what it bills (right column, red) — FCFS's simplicity against its convoy, SJF's optimality against its clairvoyance, RR's responsiveness against its switches and stretches, the feedback ladder's tunability against its fragility, CFS's exactness against its accounting cost.", svg: os3RTradesLedgerSvg() },
   { kind: "heading", text: "The Concept Map — One Honest Edge Chain" },
-  { kind: "para", text: "The unit's second reading is a chain. Chapter 2's state diagram drew a ready queue and a running box and joined them with an edge; 2.1 named that edge — ready to running — and moved on. This chapter WAS that edge, disciplined: the dispatch, the act of moving a chosen process from ready to running, is what every algorithm in the unit exists to steer, and the criteria panel is the scoreboard for how well each one steers. The map below draws the unit as islands and bridges; walk it left to right, and note that every arrow's label names the cargo its bridge carries." },
+  { kind: "para", text: "The unit's second reading is a chain. Chapter 2's state diagram drew a ready queue and a running box and joined them with an edge. Chapter 2.1 named that edge — ready to running — and moved on. This chapter WAS that edge, disciplined. The dispatch, the act of moving a chosen process from ready to running, is what every algorithm in the unit exists to steer. And the criteria panel is the scoreboard for how well each one steers. The map below draws the unit as islands and bridges. Walk it left to right. Notice that every arrow's label names the cargo its bridge carries." },
   {
     kind: "list",
     marker: "decimal",
     items: [
-      "Chapter 2's ready queue → the criteria panel. The bridge carries the dispatch edge: the state diagram's ready-to-running transition is the act this chapter disciplines, and chapter 1's mode transitions are the machinery that pays its latency — every dispatch is a switch, a mode switch, and a jump.",
-      "The criteria panel → the algorithm census. The bridge carries pricing: every algorithm posts a standing price against the five judges — FCFS at $44/3 \\approx 14.67$, SJF at $14/3 \\approx 4.67$, RR-5 at $29/3 \\approx 9.67$ ms of average wait on the same workload — and the panel, not any single judge, decides which price is worth paying.",
-      "The priced census → the mixed-workload problem. The bridge carries the failure: one queue holding editors and compilers at once defeats every single price — the short bursts beg for one policy, the long bursts for another, and the average of the two pleas pleases no judge.",
-      "The mixed-workload problem → the two roads. The bridge carries the cure's fork: the multilevel feedback ladder answers with motion and aging; Linux answers with accounting — vruntime and the leftmost pick. Both roads promise the same three goods: no starvation, interactive responsiveness, honest throughput.",
-      "The two roads → chapter 4's doorstep. The bridge carries the bought preemption: a CPU that can be taken back mid-burst is a CPU on which two processes interleave — and interleaving on one shared buffer is the race problem, waiting at chapter 4's door for its guard.",
+      "Chapter 2's ready queue → the criteria panel. The bridge carries the dispatch edge. The state diagram's ready-to-running transition is the act this chapter disciplines. Chapter 1's mode transitions are the machinery that pays its latency — every dispatch is a switch, a mode switch, and a jump.",
+      "The criteria panel → the algorithm census. The bridge carries pricing. Every algorithm posts a standing price against the five judges — FCFS at $44/3 \\approx 14.67$, SJF at $14/3 \\approx 4.67$, RR-5 at $29/3 \\approx 9.67$ ms of average wait on the same workload. The panel, not any single judge, decides which price is worth paying.",
+      "The priced census → the mixed-workload problem. The bridge carries the failure. One queue holding editors and compilers at once defeats every single price. The short bursts beg for one policy. The long bursts beg for another. And the average of the two pleas pleases no judge.",
+      "The mixed-workload problem → the two roads. The bridge carries the cure's fork. The multilevel feedback ladder answers with motion and aging. Linux answers with accounting — vruntime and the leftmost pick. Both roads promise the same three goods: no starvation, interactive responsiveness, honest throughput.",
+      "The two roads → chapter 4's doorstep. The bridge carries the bought preemption. A CPU that can be taken back mid-burst is a CPU on which two processes interleave. And interleaving on one shared buffer is the race problem, waiting at chapter 4's door for its guard.",
     ],
   },
   { kind: "figure", caption: "The unit map: chapter 2's ready queue (the dispatch edge) feeds seat 3.1's criteria panel; the panel prices seat 3.2's census; the mixed-workload problem drives seat 3.3's two roads; the preemption they purchase opens chapter 4's race problem. Amber labels name each bridge's cargo, and the teal annotation under chapter 2's node marks where the dispatch latency is paid.", svg: os3RUnitMapSvg() },
-  { kind: "para", text: "Two of the map's bridges leave the chapter, and both deserve a slow walk. The first is the mode-transition bridge: dispatch latency is paid in the mode transitions of chapter 1's world — the dispatcher performs the switch, drops into the right mode, and jumps — so every quantum an algorithm shrinks multiplies the number of times that bill arrives; the quantum trade is, at bottom, a decision about how often to pay it. The second is the doorstep bridge: the SRTF witness cut a pair's average wait from 8.5 to 2 ms by taking the CPU back mid-burst — and the moment taking the CPU back is allowed is the moment two processes can interleave on shared state. The shared buffer of section 2.4, met and left unguarded, gets its guard in chapter 4; the guards themselves then create the deadlock that chapter 5 will have to break." },
+  { kind: "para", text: "Two of the map's bridges leave the chapter, and both deserve a slow walk. The first is the mode-transition bridge. Dispatch latency is paid in the mode transitions of chapter 1's world — the dispatcher performs the switch, drops into the right mode, and jumps. So every quantum an algorithm shrinks multiplies the number of times that bill arrives. The quantum trade is, at bottom, a decision about how often to pay it. The second is the doorstep bridge. The SRTF witness cut a pair's average wait from 8.5 to 2 ms by taking the CPU back mid-burst. And the moment taking the CPU back is allowed is the moment two processes can interleave on shared state. The shared buffer of section 2.4, met and left unguarded, gets its guard in chapter 4. The guards themselves then create the deadlock that chapter 5 will have to break." },
   {
     kind: "terms",
     items: [
-      { term: "dispatcher", def: "the module that gives control of the CPU to the process chosen by the scheduler; its work is the switch, the mode switch, and the jump to the user program, and its cost is dispatch latency." },
-      { term: "dispatch latency", def: "the time the dispatcher takes to hand the CPU over — paid in the mode transitions chapter 1 built, and billed again at every slice boundary a preemptive policy creates." },
-      { term: "convoy effect", def: "all the short processes wait for the one big process to get off the CPU — FCFS's signature disease. On the unit's workload the reorder alone cut the average wait from $44/3 \\approx 14.67$ ms to one third of that." },
-      { term: "quantum", def: "the fixed slice round robin grants before the CPU moves to the queue's tail. Small buys response and pays switches; large decays into FCFS; the rule of thumb keeps 80 percent of CPU bursts shorter than the quantum." },
-      { term: "aging", def: "the starvation cure in the priority and feedback worlds: raise the effective priority of waiting jobs — the unit's rule adds one point per 10 ms waited — until the queue lets the patient in. In the feedback ladder the ages are parameters, not laws." },
-      { term: "vruntime", def: "virtual runtime: a task's actual runtime normalized by its weight. The runnable tasks live in a time-ordered red-black tree, and the leftmost node — the smallest vruntime — runs next." },
+      { term: "dispatcher", def: "the module that gives control of the CPU to the process chosen by the scheduler. Its work is the switch, the mode switch, and the jump to the user program. Its cost is dispatch latency — the handover itself takes time." },
+      { term: "dispatch latency", def: "the time the dispatcher takes to hand the CPU over. It is paid in the mode transitions chapter 1 built, and billed again at every slice boundary a preemptive policy creates." },
+      { term: "convoy effect", def: "all the short processes wait for the one big process to get off the CPU — FCFS's signature disease, like bicycles stuck behind one truck in a narrow lane. On the unit's workload the reorder alone cut the average wait from $44/3 \\approx 14.67$ ms to one third of that." },
+      { term: "quantum", def: "the fixed slice round robin grants before the CPU moves to the queue's tail. Small buys response and pays switches. Large decays into FCFS. The rule of thumb keeps 80 percent of CPU bursts shorter than the quantum." },
+      { term: "aging", def: "the starvation cure in the priority and feedback worlds: raise the effective priority of waiting jobs — the unit's rule adds one point per 10 ms waited — until the queue lets the patient in. Waiting longer earns a bigger turn. In the feedback ladder the ages are parameters, not laws." },
+      { term: "vruntime", def: "virtual runtime: a task's actual runtime normalized by its weight — the score that says who has been waited on least. The runnable tasks live in a time-ordered red-black tree, and the leftmost node — the smallest vruntime — runs next." },
       { term: "min_vruntime", def: "a monotonic value tracking the system's progress through virtual time — the fairness clock against which CFS keeps its order honest." },
       { term: "nice value", def: "the Linux priority knob: −20 (highest) to +19 (lowest), default 0. The weight table gives nice 0 the weight 1024, and each step multiplies the weight by roughly 1.25 — the unit's two-task race splits the CPU roughly 55.5 percent to 44.5 percent." },
     ],
   },
-  { kind: "para", text: "The map and the ledger are the unit's two posters: one says what connects to what, the other says what costs what. The next section folds the same content along a third line — the one that runs through all three seats at once — and after that the lesson turns the unit over to you: a self-test ladder, a spaced drill, and the doorstep to chapter 4." },
+  { kind: "para", text: "The map and the ledger are the unit's two posters. One says what connects to what. The other says what costs what. The next section folds the same content along a third line — the one that runs through all three seats at once. After that, the lesson turns the unit over to you: a self-test ladder, a spaced drill, and the doorstep to chapter 4." },
 ]
 
 // ==================== seat 3R — part-os3R-b.ts ====================
@@ -2987,10 +2987,10 @@ function os3RSelfTestGanttSvg(): string {
 
 export const blocks3Rb: Block[] = [
   { kind: "heading", text: "The Three Bloodlines" },
-  { kind: "para", text: "A census lists; a review must structure. Sort everything this unit shipped by the question it answers, and three bloodlines emerge — three lines that run through all three seats at once, so that every algorithm is a standing answer to all three questions together. Name the lines and the unit stops being a pile of facts and becomes one machine. The measurement line asks what we count, and in whose favour. The fairness line asks whom a policy might starve, and what cures the starvation. The preemption line asks when the CPU may be taken back, and what the taking costs. This section walks each line, prices a fresh workload as the measurement line's drill, and then sends one whole system through all three lines at once." },
-  { kind: "para", text: "The measurement line is the criteria panel armed with arithmetic. Utilization and throughput are the machine owner's gauges; turnaround, waiting, and response are the users' clocks. The unit's method never changed from first walk to last: lay the Gantt strip out, read each process's waiting gaps off the strip, sum, divide. The census's three prices came from that walk, and the self-test at this lesson's end will demand it twice more on a workload you have not yet priced — once under first come, first served, and once under a round robin with a 4 ms quantum. The walk, not any particular answer, is the transferable skill, which is why the review now writes the engine down once, formally, before using it." },
-  { kind: "equation", latex: "T_{\\text{turnaround}} = T_{\\text{executing}} + T_{\\text{I/O}} + T_{\\text{waiting}}", note: "The measurement line's one identity. The first two terms belong to the program and its devices — the lever honesty says the scheduler moves only the third — which is why the census quotes waiting times and predicts turnarounds from them: a policy improves a turnaround exactly as far as it improves the waiting inside it." },
-  { kind: "para", text: "Here is the engine, in the unit's own shape. It is worth reading the two real decisions inside it: the queue discipline — arrivals join the tail, and a preempted job re-queues behind them — and the slice rule — a job never runs past its own last millisecond. Everything else is bookkeeping that the strip then makes visible." },
+  { kind: "para", text: "A census lists; a review must structure. Sort everything this unit shipped by the question it answers, and three bloodlines emerge — three lines that run through all three seats at once. Every algorithm is a standing answer to all three questions together. Name the lines and the unit stops being a pile of facts and becomes one machine. The measurement line asks what we count, and in whose favour. The fairness line asks whom a policy might starve, and what cures the starvation. The preemption line asks when the CPU may be taken back, and what the taking costs. This section walks each line, prices a fresh workload as the measurement line's drill, and then sends one whole system through all three lines at once." },
+  { kind: "para", text: "The measurement line is the criteria panel armed with arithmetic. Utilization and throughput are the machine owner's gauges. Turnaround, waiting, and response are the users' clocks. The unit's method never changed from first walk to last: lay the Gantt strip out, read each process's waiting gaps off the strip, sum, divide. The census's three prices came from that walk. And the self-test at this lesson's end will demand it twice more on a workload you have not yet priced — once under first come, first served, and once under a round robin with a 4 ms quantum. The walk, not any particular answer, is the transferable skill. That is why the review now writes the engine down once, formally, before using it." },
+  { kind: "equation", latex: "T_{\\text{turnaround}} = T_{\\text{executing}} + T_{\\text{I/O}} + T_{\\text{waiting}}", note: "The measurement line's one identity. The first two terms belong to the program and its devices — the lever honesty says the scheduler moves only the third. So the census quotes waiting times and predicts turnarounds from them: a policy improves a turnaround exactly as far as it improves the waiting inside it." },
+  { kind: "para", text: "Here is the engine, in the unit's own shape. It is worth reading the two real decisions inside it. The queue discipline: arrivals join the tail, and a preempted job re-queues behind them. The slice rule: a job never runs past its own last millisecond. Everything else is bookkeeping that the strip then makes visible." },
   {
     kind: "algorithm",
     title: "The round-robin Gantt walk — the engine behind every price",
@@ -3006,28 +3006,28 @@ export const blocks3Rb: Block[] = [
       { code: "    else:  enqueue(ready, job)", note: "the preempted job goes to the TAIL — that rule is the whole of round robin" },
       { code: "waiting(job) ← the sum of the gaps between its slices", note: "the only term the scheduler owns" },
     ],
-    note: "Walk it with quantum 4 on D 12, E 2, F 6 and both strips in the figure below fall out; the same engine priced every round-robin answer this unit shipped in lesson 3.2.",
+    note: "Walk it with quantum 4 on D 12, E 2, F 6, and both strips in the figure below fall out. The same engine priced every round-robin answer this unit shipped in lesson 3.2.",
   },
-  { kind: "para", text: "Now the fresh workload. The self-test's second rung will price it under exam pressure at this lesson's end; we price it here slowly, with every gap shown, so that the self-test is a recall rather than a rescue. D needs 12 ms, E needs 2 ms, F needs 6 ms; all three are available at time 0, and the service order is D, E, F — the flagship's shape again, one long job standing in front of two short ones, wearing new numbers." },
+  { kind: "para", text: "Now the fresh workload. The self-test's second rung will price it under exam pressure at this lesson's end. We price it here slowly, with every gap shown, so that the self-test is a recall rather than a rescue. D needs 12 ms, E needs 2 ms, F needs 6 ms; all three are available at time 0, and the service order is D, E, F. The flagship's shape again — one long job standing in front of two short ones, wearing new numbers." },
   {
     kind: "example",
     title: "Illustration 1. Price the self-test's new workload on two roads",
     steps: [
-      "Take the workload: D = 12 ms, E = 2 ms, F = 6 ms, all available at time 0 in the order D, E, F — the convoy shape with fresh numbers.",
+      "Take the workload: D = 12 ms, E = 2 ms, F = 6 ms, all available at time 0 in the order D, E, F — the convoy shape with fresh numbers: one tall glass ahead of two small ones at the water tap.",
       "So, walk FCFS straight down the arrival order: D runs 0-12, E runs 12-14, F runs 14-20. The waits are 0, 12, and 14 ms — a total of 26, an average of $26/3 \\approx 8.67$ ms — and the turnarounds are 12, 14, and 20 ms, an average of $46/3 \\approx 15.33$ ms.",
       "Now, walk RR-4 with the queue D, E, F: D takes its 4 ms quantum from 0 to 4 with 8 ms left; E, next in line, needs only 2 ms and finishes at 6; F runs 6-10 with 2 ms left; D returns 10-14 with 4 ms left; F finishes 14-16; D closes 16-20.",
       "Check the RR-4 waits off the strip: D waits 4-10 and 14-16, which is $6 + 2 = 8$ ms; E waits 0-4, which is 4 ms; F waits 0-6 and 10-14, which is $6 + 4 = 10$ ms — a total of 22, an average of $22/3 \\approx 7.33$ ms.",
       "Hence the turnarounds under RR-4: 20, 6, and 16 ms, an average of $42/3 = 14$ ms — and E's first response arrives at 4 ms instead of FCFS's 12.",
     ],
-    answer: "FCFS prices the workload at $26/3 \\approx 8.67$ ms of average wait; RR-4 at $22/3 \\approx 7.33$ ms. The short jobs stop queueing behind D's whole 12 ms — E answers at 4 instead of 12 — and the bill lands on D, whose completion stretches from 12 to 20 ms. The makespan never moves: twenty milliseconds of work is twenty milliseconds of work.",
+    answer: "FCFS prices the workload at $26/3 \\approx 8.67$ ms of average wait; RR-4 at $22/3 \\approx 7.33$ ms. The short jobs stop queueing behind D's whole 12 ms — E answers at 4 instead of 12 — and the bill lands on D, whose completion stretches from 12 to 20 ms. The makespan never moves: twenty milliseconds of work is twenty milliseconds of work. That is a redistribution, not a discount.",
   },
   { kind: "figure", caption: "The self-test's workload priced twice, stacked: FCFS above (D 0-12, E 12-14, F 14-20 — waits 0, 12, 14 ms) and RR-4 below (D 0-4, E 4-6, F 6-10, D 10-14, F 14-16, D 16-20 — waits 8, 4, 10 ms). The same twenty milliseconds of work, shared two very different ways.", svg: os3RSelfTestGanttSvg() },
-  { kind: "para", text: "Read the pair as the unit's whole argument in one picture. The makespan never moves — twenty milliseconds of work is twenty milliseconds of work under any policy — but the distribution of the waiting moves a great deal: E completes at 6 instead of 14, F at 16 instead of 20, and D, the long job, is stretched from 12 to 20. Round robin did not make the work cheaper; it re-issued the waiting from the short jobs to the long one, and the average wait fell from $26/3 \\approx 8.67$ to $22/3 \\approx 7.33$ ms along the way. That redistribution is the fairness question wearing the measurement line's clothes, and it is why the census refuses to crown a champion: the five judges disagree, and the disagreement is the subject." },
-  { kind: "para", text: "The fairness line runs from the convoy to the red-black tree. Its first station is the convoy effect — short processes held hostage by one big process, a disease of ORDER, since reordering the same jobs cut the bill to one third with no mechanism changed. Its second station is starvation — a low-priority process held hostage indefinitely by a stream of higher arrivals, a disease of PRIORITY. And the unit shipped two cures, one per road. Aging cures starvation inside the priority and feedback worlds by raising the effective priority of the patient — one point per 10 ms waited under the unit's rule — until the queue must let it in. Linux's accounting cures it without any rule about waiting at all: if every task's vruntime is tracked and the leftmost node of the tree runs next, then the task the CPU has neglected carries the smallest vruntime, and the tree hands it the CPU — fairness by arithmetic instead of fairness by rule." },
-  { kind: "callout", tone: "warn", title: "Starvation is a liveness failure, not a slowdown", text: "The panel's five judges all measure HOW MUCH or HOW SOON — not one of them can see a process that never runs at all. Utilization can sit near 90 percent, throughput can be excellent, and the average wait can look respectable while one low-priority job waits forever, because an average cannot feel an infinite term it never gets to measure. That is why the fairness line is a separate bloodline: it guards a property — everyone eventually runs — that no judge on the panel prices. Both roads of 3.3 exist because of this line." },
-  { kind: "para", text: "The preemption line decides when the CPU may be taken back, and it has three altitudes. Its floor is non-preemption: decisions only when a process blocks or exits, a burst runs to its end — the world in which B waits 17 ms behind A's 20 because nothing may interrupt, and the world FCFS and plain SJF live in. Its middle altitude is the interrupt switch: the preemptive scheduler's right to move a running process to ready the moment something shorter remains — the SRTF cut from 8.5 to 2 ms of average wait was exactly this right, exercised once — and the waiting-to-ready completion switch belongs to the same altitude. Its ceiling is the quantum: preemption by clock, on a schedule, purchasable at the price of switch overhead — every slice boundary is a dispatch, and every dispatch pays chapter 1's mode-transition machinery as dispatch latency. The line casts a shadow forward, too: a CPU that can be taken back mid-burst is a CPU on which two processes interleave, which is why chapter 4's races are this unit's direct descendant." },
-  { kind: "callout", tone: "definition", title: "A scheduling policy, defined three ways", text: "Every policy in this unit is a standing answer to three questions at once. What do we measure — which judges do we optimize, and which do we quietly sacrifice? Whom might we starve — and what mechanism makes starvation impossible? When may we switch — at blocks and exits only, or on interrupts and clocks too? FCFS answers: simple, starves no one by priority, switches only at blocks. SJF: optimal on the wait, starves no one, still switches only at blocks. RR: responsive, starves no one, switches on the clock. The ladder: tunable, starves no one by aging, switches on clocks and interrupts. CFS: exact by accounting, starves no one by arithmetic, switches whenever the tree's leftmost changes." },
-  { kind: "para", text: "The three lines are not three topics; they are three questions asked of one machine, and the payoff of naming them is that the questions start answering each other. Illustration 2 walks a familiar system through all three." },
+  { kind: "para", text: "Read the pair as the unit's whole argument in one picture. The makespan never moves — twenty milliseconds of work is twenty milliseconds of work under any policy. But the distribution of the waiting moves a great deal. E completes at 6 instead of 14. F completes at 16 instead of 20. And D, the long job, is stretched from 12 to 20. Round robin did not make the work cheaper. It re-issued the waiting from the short jobs to the long one, and the average wait fell from $26/3 \\approx 8.67$ to $22/3 \\approx 7.33$ ms along the way. That redistribution is the fairness question wearing the measurement line's clothes. And it is why the census refuses to crown a champion: the five judges disagree, and the disagreement is the subject." },
+  { kind: "para", text: "The fairness line runs from the convoy to the red-black tree. Its first station is the convoy effect — short processes held hostage by one big process. It is a disease of ORDER: reordering the same jobs cut the bill to one third with no mechanism changed. Its second station is starvation — a low-priority process held hostage indefinitely by a stream of higher arrivals. It is a disease of PRIORITY. And the unit shipped two cures, one per road. Aging cures starvation inside the priority and feedback worlds. It raises the effective priority of the patient — one point per 10 ms waited under the unit's rule — until the queue must let it in. Linux's accounting cures it without any rule about waiting at all. If every task's vruntime is tracked and the leftmost node of the tree runs next, then the task the CPU has neglected carries the smallest vruntime, and the tree hands it the CPU. Fairness by arithmetic instead of fairness by rule." },
+  { kind: "callout", tone: "warn", title: "Starvation is a liveness failure, not a slowdown", text: "The panel's five judges all measure HOW MUCH or HOW SOON. Not one of them can see a process that never runs at all. Utilization can sit near 90 percent, throughput can be excellent, and the average wait can look respectable while one low-priority job waits forever. An average cannot feel an infinite term it never gets to measure. That is why the fairness line is a separate bloodline: it guards a property — everyone eventually runs — that no judge on the panel prices. In five-year-old words: four friends take turns on the swing, and the playground looks busy and fair from far away. Walk up close. Someone is still standing at the fence, and nobody's turn ever comes. Both roads of 3.3 exist because of this line." },
+  { kind: "para", text: "The preemption line decides when the CPU may be taken back, and it has three altitudes. Its floor is non-preemption: decisions only when a process blocks or exits, a burst runs to its end. That is the world in which B waits 17 ms behind A's 20 because nothing may interrupt — the world FCFS and plain SJF live in. Its middle altitude is the interrupt switch: the preemptive scheduler's right to move a running process to ready the moment something shorter remains. The SRTF cut from 8.5 to 2 ms of average wait was exactly this right, exercised once. The waiting-to-ready completion switch belongs to the same altitude. Its ceiling is the quantum: preemption by clock, on a schedule, purchasable at the price of switch overhead. Every slice boundary is a dispatch, and every dispatch pays chapter 1's mode-transition machinery as dispatch latency. The line casts a shadow forward, too. A CPU that can be taken back mid-burst is a CPU on which two processes interleave. That is why chapter 4's races are this unit's direct descendant." },
+  { kind: "callout", tone: "definition", title: "A scheduling policy, defined three ways", text: "Every policy in this unit is a standing answer to three questions at once. What do we measure — which judges do we optimize, and which do we quietly sacrifice? Whom might we starve — and what mechanism makes starvation impossible? When may we switch — at blocks and exits only, or on interrupts and clocks too? FCFS answers: simple, starves no one by priority, switches only at blocks. SJF: optimal on the wait, starves no one, still switches only at blocks. RR: responsive, starves no one, switches on the clock. The ladder: tunable, starves no one by aging, switches on clocks and interrupts. CFS: exact by accounting, starves no one by arithmetic, switches whenever the tree's leftmost changes. In five-year-old words: before you pick a turn-taking rule for the slide, ask three things. What are we counting? Who could be stuck waiting forever? And can a turn be handed over early? A good rule answers all three out loud." },
+  { kind: "para", text: "The three lines are not three topics. They are three questions asked of one machine. And the payoff of naming them is that the questions start answering each other. Illustration 2 walks a familiar system through all three." },
   {
     kind: "example",
     title: "Illustration 2. Walk one system through the three bloodlines",
@@ -3041,26 +3041,26 @@ export const blocks3Rb: Block[] = [
     answer: "The three bloodlines cross-examine any proposal: measure it (which judges?), starve it (whom could it strand?), switch it (what may it interrupt?). The departmental server fails the cross-examination under any single-policy answer and passes under a feedback design — which is the unit's argument for seat 3.3, in miniature.",
   },
   { kind: "heading", text: "The Honest Trades, Repriced" },
-  { kind: "para", text: "Section 1 drew the trades ledger as a figure; this section walks it in prose, because a trade you can re-derive is a trade you can defend in an exam answer. Five roads, five purchases, five bills — and every receipt is a number the unit has already priced, which is the quiet luxury of a review: the receipts are all in hand." },
-  { kind: "para", text: "FCFS buys simplicity and bills the convoy. The receipt: the same three jobs, reordered, cut the average wait from $44/3 \\approx 14.67$ ms to $14/3 \\approx 4.67$ ms — a factor of three, from order alone, with no mechanism changed. That receipt cuts both ways: it measures the size of FCFS's disease, and it proves the disease is luck rather than law. SJF buys optimality — provably the least average wait when all processes arrive together — and bills clairvoyance: the burst lengths the future does not hand out. Because optimality is the unit's one theorem, it is worth owning outright, proof and all; the derivation below is four steps, with the census's own two prices as its check." },
+  { kind: "para", text: "Section 1 drew the trades ledger as a figure; this section walks it in prose. Why? Because a trade you can re-derive is a trade you can defend in an exam answer. Five roads, five purchases, five bills. And every receipt is a number the unit has already priced. That is the quiet luxury of a review: the receipts are all in hand." },
+  { kind: "para", text: "FCFS buys simplicity and bills the convoy. The receipt: the same three jobs, reordered, cut the average wait from $44/3 \\approx 14.67$ ms to $14/3 \\approx 4.67$ ms — a factor of three, from order alone, with no mechanism changed. That receipt cuts both ways. It measures the size of FCFS's disease. And it proves the disease is luck rather than law. SJF buys optimality — provably the least average wait when all processes arrive together — and bills clairvoyance: the burst lengths the future does not hand out. Because optimality is the unit's one theorem, it is worth owning outright, proof and all. The derivation below is four steps, with the census's own two prices as its check." },
   {
     kind: "derivation",
     title: "The exchange argument — why shortest first is optimal",
     statement: "Fix any set of processes that all arrive together, with burst lengths $b_1, b_2, \\ldots, b_n$. Among all n! service orders, shortest-job-first minimizes the total — and therefore the average — waiting time.",
     steps: [
-      { label: "Count each burst's followers", formula: "W = \\sum_{j=1}^{n} b_j \\cdot (n - j)", explanation: "Run the n processes in some order, with $b_j$ the burst at position j. Every later process waits through that whole burst, so position j's burst is waited through by exactly $n - j$ processes: the total waiting time W is each burst weighted by its follower count." },
-      { label: "Find an inversion", formula: "\\Delta W = (c - b) < 0", explanation: "Suppose a longer burst $b$ sits immediately before a shorter one $c$ — an inversion. Swap only these two: the swap's effect on W is $(c - b)$, strictly negative, because the shorter burst takes the position with the larger follower count and the longer burst takes the one with the smaller." },
-      { label: "Bubble to the sorted order", explanation: "Any order that is not shortest-first contains at least one inversion; each swap strictly decreases W; and a strictly decreasing walk over finitely many orders cannot cycle, so the bubbling must terminate at the order with no inversions left — shortest first." },
-      { label: "Check against the census", explanation: "Order A, B, C on the flagship: $W = 20 \\cdot 2 + 4 \\cdot 1 + 6 \\cdot 0 = 44$, an average of $44/3 \\approx 14.67$ ms. Order B, C, A: $W = 4 \\cdot 2 + 6 \\cdot 1 + 20 \\cdot 0 = 14$, an average of $14/3 \\approx 4.67$ ms — exactly the census's FCFS and SJF prices, produced by the same formula." },
+      { label: "Count each burst's followers", formula: "W = \\sum_{j=1}^{n} b_j \\cdot (n - j)", explanation: "Run the n processes in some order, with $b_j$ the burst at position j. Every later process waits through that whole burst. So position j's burst is waited through by exactly $n - j$ processes. The total waiting time W is each burst weighted by its follower count." },
+      { label: "Find an inversion", formula: "\\Delta W = (c - b) < 0", explanation: "Suppose a longer burst $b$ sits immediately before a shorter one $c$ — an inversion. Swap only these two. The swap's effect on W is $(c - b)$, strictly negative. Why? The shorter burst takes the position with the larger follower count, and the longer burst takes the one with the smaller." },
+      { label: "Bubble to the sorted order", explanation: "Any order that is not shortest-first contains at least one inversion. Each swap strictly decreases W. And a strictly decreasing walk over finitely many orders cannot cycle. So the bubbling must terminate at the order with no inversions left — shortest first." },
+      { label: "Check against the census", explanation: "Order A, B, C on the flagship: $W = 20 \\cdot 2 + 4 \\cdot 1 + 6 \\cdot 0 = 44$, an average of $44/3 \\approx 14.67$ ms. Order B, C, A: $W = 4 \\cdot 2 + 6 \\cdot 1 + 20 \\cdot 0 = 14$, an average of $14/3 \\approx 4.67$ ms. Exactly the census's FCFS and SJF prices, produced by the same formula." },
     ],
     result: "Shortest-first is the minimum of $W$, so SJF is provably optimal for average waiting time whenever all processes arrive together — the optimality the census priced at $14/3 \\approx 4.67$ ms, and the one the ledger bills to clairvoyance.",
   },
-  { kind: "callout", tone: "theorem", title: "SJF's optimality, and its honest caveat", text: "When all processes arrive together, shortest-job-first minimizes the average waiting time — the exchange argument is the entire proof. The caveat is equally honest: the rule needs every burst length in advance, and no real system has them. Estimators can approximate the lengths from the past, and SRTF — the preemptive reading — patches the rule mid-flight, as the 8.5-to-2 ms cut witnessed. But the optimality itself is bought with information this world does not sell, which is why the ledger names the cost clairvoyance." },
-  { kind: "para", text: "Round robin buys responsiveness and bills two things. The first bill is overhead: every slice boundary is a dispatch, every dispatch pays dispatch latency, and a quantum set too small makes that overhead dominate — the quantum trade's small end, with the 80 percent rule as its honest guardrail. The second bill is the stretch: the long job's completion is pushed back so the short jobs can surface. On the flagship, RR-5's average turnaround of $59/3 \\approx 19.67$ ms beats FCFS's $74/3 \\approx 24.67$ ms because the convoy had made FCFS's bill monstrous; on the D-E-F workload the average turnaround barely moves — $46/3 \\approx 15.33$ down to $42/3 = 14$ ms — while D alone is stretched from 12 to 20 ms. Responsiveness is a redistribution, not a discount, and the ledger says so twice." },
-  { kind: "para", text: "The multilevel feedback ladder buys tunability and bills fragility. Everything about it is a parameter — the queue count, each queue's algorithm, the promotion ages, the demotion rule — and the unit's aging rule of one point per 10 ms is one point in that space, not a law of nature. Tunable means powerful: the departmental server of Illustration 2 can be fitted exactly — foreground quantum small, background queue patient, promotion age set to the batch's tolerance. Tunable also means fragile: set the promotion age too high and the batch starves anyway; set the demotion rule too eager and the interactive queue fills with hogs; and every dial is one more thing an operator can mis-set in the middle of the night. The ladder is a machine with dials, and dials are its gift and its liability in the same breath." },
-  { kind: "para", text: "CFS buys exactness and bills accounting. Fairness stops being a matter of tuned ages and becomes arithmetic: track each task's vruntime — actual runtime normalized by weight — keep the runnable set in a red-black tree, and run the leftmost node, always. Starvation becomes impossible by construction, because the neglected task's vruntime falls behind until the task IS the leftmost; priority becomes a weight, and the nice race's split — 55.5 to 44.5 percent, from 1277 against 1024 — is not a dial anyone turned but a division anyone can re-derive. The bill: every tick must be normalized and logged, every enqueue and dequeue walks the tree at O(log n), and the whole apparatus leans on min_vruntime advancing monotonically. Exactness is purchased with bookkeeping. Linux judged the purchase worth it from 2.6.23's October 2007 until EEVDF took the seat in kernel 6.6 — a long run — and the census's verdict stands behind both roads: no starvation, interactive responsiveness, honest throughput, with the choice between them a bill rather than a belief." },
+  { kind: "callout", tone: "theorem", title: "SJF's optimality, and its honest caveat", text: "When all processes arrive together, shortest-job-first minimizes the average waiting time — the exchange argument is the entire proof. In five-year-old words: it is like promising to always let the smallest child go first, but only if someone whispers each child's height to you before the line forms. Nobody can whisper the future. The caveat is equally honest: the rule needs every burst length in advance, and no real system has them. Estimators can approximate the lengths from the past. And SRTF — the preemptive reading — patches the rule mid-flight, as the 8.5-to-2 ms cut witnessed. But the optimality itself is bought with information this world does not sell. That is why the ledger names the cost clairvoyance." },
+  { kind: "para", text: "Round robin buys responsiveness and bills two things. The first bill is overhead. Every slice boundary is a dispatch, every dispatch pays dispatch latency, and a quantum set too small makes that overhead dominate — the quantum trade's small end, with the 80 percent rule as its honest guardrail. The second bill is the stretch: the long job's completion is pushed back so the short jobs can surface. On the flagship, RR-5's average turnaround of $59/3 \\approx 19.67$ ms beats FCFS's $74/3 \\approx 24.67$ ms, because the convoy had made FCFS's bill monstrous. On the D-E-F workload the average turnaround barely moves — $46/3 \\approx 15.33$ down to $42/3 = 14$ ms — while D alone is stretched from 12 to 20 ms. Responsiveness is a redistribution, not a discount, and the ledger says so twice." },
+  { kind: "para", text: "The multilevel feedback ladder buys tunability and bills fragility. Everything about it is a parameter — the queue count, each queue's algorithm, the promotion ages, the demotion rule. The unit's aging rule of one point per 10 ms is one point in that space, not a law of nature. Tunable means powerful. The departmental server of Illustration 2 can be fitted exactly: foreground quantum small, background queue patient, promotion age set to the batch's tolerance. Tunable also means fragile. Set the promotion age too high and the batch starves anyway. Set the demotion rule too eager and the interactive queue fills with hogs. And every dial is one more thing an operator can mis-set in the middle of the night. The ladder is a machine with dials, and dials are its gift and its liability in the same breath." },
+  { kind: "para", text: "CFS buys exactness and bills accounting. Fairness stops being a matter of tuned ages and becomes arithmetic. Track each task's vruntime — actual runtime normalized by weight. Keep the runnable set in a red-black tree. Run the leftmost node, always. Starvation becomes impossible by construction, because the neglected task's vruntime falls behind until the task IS the leftmost. Priority becomes a weight, and the nice race's split — 55.5 to 44.5 percent, from 1277 against 1024 — is not a dial anyone turned but a division anyone can re-derive. The bill: every tick must be normalized and logged, every enqueue and dequeue walks the tree at O(log n), and the whole apparatus leans on min_vruntime advancing monotonically. Exactness is purchased with bookkeeping. Linux judged the purchase worth it from 2.6.23's October 2007 until EEVDF took the seat in kernel 6.6 — a long run. And the census's verdict stands behind both roads: no starvation, interactive responsiveness, honest throughput, with the choice between them a bill rather than a belief." },
   { kind: "formula", name: "The two-task nice race", latex: "\\frac{1277}{1277 + 1024} \\approx 0.555", note: "The CPU share held by the nice-0 task when its competitor sits one step nicer: weight 1024 against 1277, each nice step multiplying the weight by roughly 1.25 — roughly a 55.5-to-44.5 percent split, re-derivable by anyone holding the two weights." },
-  { kind: "para", text: "Five trades, one pattern: every road buys something the panel measures and bills something else the panel also measures. That is the deepest sentence in the unit — there is no free lunch precisely because the judges disagree — and it is why the rest of this lesson is a ladder of self-tests rather than a verdict: the verdict was always going to depend on the system, and the system, on the exam and in the machine room, is handed to you cold." },
+  { kind: "para", text: "Five trades, one pattern: every road buys something the panel measures and bills something else the panel also measures. That is the deepest sentence in the unit. There is no free lunch precisely because the judges disagree. And it is why the rest of this lesson is a ladder of self-tests rather than a verdict. The verdict was always going to depend on the system. And the system, on the exam and in the machine room, is handed to you cold." },
 ]
 
 // ==================== seat 3R — part-os3R-c.ts ====================
@@ -3105,10 +3105,10 @@ function os3RWeekPlanSvg(): string {
 
 export const blocks3Rc: Block[] = [
   { kind: "heading", text: "The Self-Test Ladder — Ten Rungs, Three Altitudes" },
-  { kind: "para", text: "A review that only re-reads is a review that lies. The page feels familiar, the familiarity feels like knowledge, and the exam room pays only for retrieval — which is why this closing third is built as a ladder: ten rungs on three altitudes, every rung demanding more of the unit than the one below it. The first altitude is recall, L1: the census raw, exactly as seat 3.1 banked it — the five judges, their directions, the honesties that travel with them. The second is combine, L2: one workload priced on two algorithms, the engine run cold on numbers you watched worked slowly in the middle third and must now produce under pressure. The third is synthesize, L3: a system described in words, an algorithm chosen, a defense mounted on the criteria panel. The ladder's shape is deliberate — the register sets all three altitudes, and so does the machine room." },
-  { kind: "para", text: "The rules of engagement are strict, and they are the point. Take the ladder on paper, cold, before reading one word of the answers. Write every answer down — a number held in the head and a number produced on paper are different possessions, and the register wants the second kind. Grade yourself after, not during; and when you grade, apply the rule below without mercy. A self-test graded gently is a mirror fogged on purpose." },
-  { kind: "callout", tone: "exam", title: "The honest grading rule", text: "One point per rung, ten on the table, half credit forbidden. Nine or ten: the unit is yours — bank it and walk to the register. Seven or eight: two rungs are loose, and every miss names its medicine — a fumbled criterion sends you to lesson 3.1, a mispriced strip to 3.2, a defense that would not survive 3.3's two roads to 3.3. Six or below is not a verdict; it is the ladder doing its diagnostic work — re-run the seat the misses point to, then take the ladder again tomorrow, cold. And the honesty itself is part of the drill: an answer you looked at before writing scores zero, because the invigilator will not let you look either." },
-  { kind: "para", text: "Here is the ladder. Each rung is marked with its altitude; the answers follow, worked the way the register demands — strip first, gaps read off the strip, then the sums." },
+  { kind: "para", text: "A review that only re-reads is a review that lies. The page feels familiar. The familiarity feels like knowledge. And the exam room pays only for retrieval. That is why this closing third is built as a ladder: ten rungs on three altitudes, every rung demanding more of the unit than the one below it. The first altitude is recall, L1: the census raw, exactly as seat 3.1 banked it — the five judges, their directions, the honesties that travel with them. The second is combine, L2: one workload priced on two algorithms, the engine run cold on numbers you watched worked slowly in the middle third and must now produce under pressure. The third is synthesize, L3: a system described in words, an algorithm chosen, a defense mounted on the criteria panel. The ladder's shape is deliberate — the register sets all three altitudes, and so does the machine room." },
+  { kind: "para", text: "The rules of engagement are strict, and they are the point. Take the ladder on paper, cold, before reading one word of the answers. Write every answer down. A number held in the head and a number produced on paper are different possessions, and the register wants the second kind. Grade yourself after, not during. And when you grade, apply the rule below without mercy. A self-test graded gently is a mirror fogged on purpose." },
+  { kind: "callout", tone: "exam", title: "The honest grading rule", text: "One point per rung, ten on the table, half credit forbidden. Nine or ten: the unit is yours — bank it and walk to the register. Seven or eight: two rungs are loose, and every miss names its medicine. A fumbled criterion sends you to lesson 3.1. A mispriced strip sends you to 3.2. A defense that would not survive 3.3's two roads sends you to 3.3. Six or below is not a verdict; it is the ladder doing its diagnostic work. Re-run the seat the misses point to, then take the ladder again tomorrow, cold. And the honesty itself is part of the drill: an answer you looked at before writing scores zero, because the invigilator will not let you look either." },
+  { kind: "para", text: "Here is the ladder. Each rung is marked with its altitude. The answers follow, worked the way the register demands — strip first, gaps read off the strip, then the sums." },
   {
     kind: "list",
     marker: "decimal",
@@ -3125,7 +3125,7 @@ export const blocks3Rc: Block[] = [
       "L3 — Seat 3.3 shipped two roads for one disease. Name the disease, each road's cure, and the fraction Linux's road computes when two tasks race one nice step apart.",
     ],
   },
-  { kind: "para", text: "The first altitude, answered. The five judges are CPU utilization and throughput — maximize both; they are the machine owner's gauges — and turnaround time, waiting time and response time — minimize all three; they are the users' clocks. Utilization runs 0 to 100 percent, with a real system showing about 40 when lightly loaded and near 90 when heavily loaded; throughput counts processes completed per time unit. Turnaround is submission to completion; waiting counts only the ready-queue periods; response runs from submission of a request to the FIRST answer, not the last. The lever honesty: a turnaround is executing plus I/O plus waiting, and the algorithm owns exactly the waiting — the one period it can move. The variance honesty: an interactive system prefers a low variance in response time to a lower average, because the human at the keyboard is waiting for predictability. And the preempt census: every scheduler decides at a block (running to waiting) and at an exit; only a preemptive one also decides at an interrupt (running back to ready) and at an I/O completion (waiting back to ready). The panel below banks rung 1 for good." },
+  { kind: "para", text: "The first altitude, answered. The five judges are CPU utilization and throughput — maximize both; they are the machine owner's gauges — and turnaround time, waiting time and response time — minimize all three; they are the users' clocks. Utilization runs 0 to 100 percent, with a real system showing about 40 when lightly loaded and near 90 when heavily loaded. Throughput counts processes completed per time unit. Turnaround is submission to completion. Waiting counts only the ready-queue periods. And response runs from submission of a request to the FIRST answer, not the last. The lever honesty: a turnaround is executing plus I/O plus waiting, and the algorithm owns exactly the waiting — the one period it can move. The variance honesty: an interactive system prefers a low variance in response time to a lower average, because the human at the keyboard is waiting for predictability. And the preempt census: every scheduler decides at a block (running to waiting) and at an exit. Only a preemptive one also decides at an interrupt (running back to ready) and at an I/O completion (waiting back to ready). The panel below banks rung 1 for good." },
   {
     kind: "table",
     caption: "Rung 1 banked — the five judges, what each measures, and the direction the census points it.",
@@ -3138,8 +3138,8 @@ export const blocks3Rc: Block[] = [
       ["Response time", "submission of a request until the FIRST response, not the last", "minimize"],
     ],
   },
-  { kind: "para", text: "Rung 5, first come, first served. The arrival order is the service order: D runs 0-12, E runs 12-14, F runs 14-20. D waits 0; E waits out all of D's 12 ms; F waits out D and E for 14 ms — an average of $26/3 \\approx 8.67$ ms, with turnarounds of 12, 14 and 20 ms, an average of $46/3 \\approx 15.33$ ms. The convoy shape is the flagship's shape with fresh numbers: one long job in front, two short ones hostage behind it." },
-  { kind: "para", text: "Rung 6, the round robin with the 4 ms quantum — walk the engine exactly. The queue opens D, E, F. D takes 0-4 with 8 ms left; E, next in line, needs only 2 and finishes at 6; F takes 6-10 with 2 left; D returns 10-14 with 4 left; F finishes 14-16; D closes 16-20. Now read the waits off the gaps: D waits 4-10 and 14-16, so 8 ms; E waits 0-4, so 4 ms; F waits 0-6 and 10-14, so 10 ms — an average of $22/3 \\approx 7.33$ ms, with turnarounds of 20, 6 and 16 ms, an average of $42/3 = 14$ ms. E's first response improves from 12 ms to 4 ms; D is stretched from a 12 ms completion to 20; and the makespan never moves, because twenty milliseconds of work is twenty milliseconds of work under any policy. The middle third worked this same walk slowly, with a stacked figure to check against; the drill is to produce it cold." },
+  { kind: "para", text: "Rung 5, first come, first served. The arrival order is the service order: D runs 0-12, E runs 12-14, F runs 14-20. D waits 0. E waits out all of D's 12 ms. F waits out D and E for 14 ms. That is an average of $26/3 \\approx 8.67$ ms, with turnarounds of 12, 14 and 20 ms, an average of $46/3 \\approx 15.33$ ms. The convoy shape is the flagship's shape with fresh numbers: one long job in front, two short ones hostage behind it." },
+  { kind: "para", text: "Rung 6, the round robin with the 4 ms quantum — walk the engine exactly. The queue opens D, E, F. D takes 0-4 with 8 ms left. E, next in line, needs only 2 and finishes at 6. F takes 6-10 with 2 left. D returns 10-14 with 4 left. F finishes 14-16. D closes 16-20. Now read the waits off the gaps. D waits 4-10 and 14-16, so 8 ms. E waits 0-4, so 4 ms. F waits 0-6 and 10-14, so 10 ms — an average of $22/3 \\approx 7.33$ ms, with turnarounds of 20, 6 and 16 ms, an average of $42/3 = 14$ ms. E's first response improves from 12 ms to 4 ms. D is stretched from a 12 ms completion to 20. And the makespan never moves, because twenty milliseconds of work is twenty milliseconds of work under any policy. The middle third worked this same walk slowly, with a stacked figure to check against. The drill is to produce it cold." },
   {
     kind: "table",
     caption: "Rungs 5 and 6 — one workload, two roads, every number read off the strips.",
@@ -3151,21 +3151,21 @@ export const blocks3Rc: Block[] = [
       ["RR-4 turnaround (ms)", "20", "6", "16", "$42/3 = 14$"],
     ],
   },
-  { kind: "para", text: "Rung 7, the flagship's three prices on A 20, B 4, C 6, all arriving at 0 in the order A, B, C. FCFS pays $44/3 \\approx 14.67$ ms of average wait — simplicity bought, the convoy billed, the short jobs queueing behind the long one to the tune of waits 0, 20 and 24. SJF pays $14/3 \\approx 4.67$ ms — provably optimal by the exchange argument, and billed to clairvoyance, because the rule needs every burst length in advance and the future does not hand them out. RR with a 5 ms quantum pays $29/3 \\approx 9.67$ ms — every job answered inside one round, billed twice: each slice boundary is a dispatch, and the long job's completion stretches to 30 ms. One workload, three honest prices — and no champion, which is rung 9's entire point." },
-  { kind: "para", text: "Rung 8, the synthesis defense. The telemetry server lives or dies on response time — a reading acknowledged late is a reading lost — and by the variance honesty the sensors need their answers predictably, not merely on average. The compression job lives on turnaround: it must finish before morning, and its bursts are long, so every quantum boundary it suffers is switch overhead with nothing to show for it. No single policy serves both — FCFS convicts the server of the convoy (the flagship's 14.67 versus 4.67, with names attached); plain SJF needs bursts the sensors do not advertise in advance; a bare round robin with a small quantum taxes the batch with slices it never needed. The honest answer is seat 3.3's: a multilevel feedback design — a small-quantum round-robin foreground for the sensors, a patient background queue for the compression job, demotion for whatever burns full quanta, promotion by the aging cure (+1 priority point per 10 ms waited) so no burst of arrivals can strand the batch, and time slicing between the queues rather than fixed absolute priority, because fixed absolute priority is starvation licensed. Defended on the panel: response — a sensor is answered inside one small round; turnaround — the batch owns the machine whenever the foreground idles; waiting — the batch's longer waits are the price, knowingly paid at night; utilization and throughput — the CPU never idles while work waits. And on the preemption line: the foreground needs the interrupt switch; the background tolerates a large quantum. That is a defense that survives cross-examination." },
-  { kind: "para", text: "Rungs 9 and 10 close the ladder. The census refuses to crown a champion because the judges disagree, and every road's receipt shows it: FCFS buys simplicity and bills the convoy; SJF buys optimality and bills clairvoyance; RR buys responsiveness and bills overhead plus the stretched long job; the feedback ladder buys tunability and bills fragility — every dial is one more thing the night shift can mis-set; CFS buys exactness and bills accounting, every tick normalized and logged, every enqueue and dequeue a walk of the tree at O(log n). And seat 3.3's two roads both answer one disease — starvation, the liveness failure no average can see. The classic road cures it with parameterized aging, promotion and demotion tuned to the workload; Linux's road cures it with arithmetic — vruntime normalized by weight, the runnable set held in a red-black tree, the leftmost node running next, so the task the CPU neglects falls leftward until it IS the leftmost. The fraction rung 10 asks for: one nice step apart, the weights race 1277 against 1024, and the split is $1277/(1277+1024) \\approx 0.555$ — roughly 55.5 to 44.5 percent, a division anyone holding the two weights can re-derive. If you produced all ten of these cold, the register is yours to sit." },
+  { kind: "para", text: "Rung 7, the flagship's three prices on A 20, B 4, C 6, all arriving at 0 in the order A, B, C. FCFS pays $44/3 \\approx 14.67$ ms of average wait — simplicity bought, the convoy billed, the short jobs queueing behind the long one to the tune of waits 0, 20 and 24. SJF pays $14/3 \\approx 4.67$ ms — provably optimal by the exchange argument, and billed to clairvoyance, because the rule needs every burst length in advance and the future does not hand them out. RR with a 5 ms quantum pays $29/3 \\approx 9.67$ ms — every job answered inside one round, billed twice. Each slice boundary is a dispatch. And the long job's completion stretches to 30 ms. One workload, three honest prices — and no champion. That is rung 9's entire point." },
+  { kind: "para", text: "Rung 8, the synthesis defense. The telemetry server lives or dies on response time — a reading acknowledged late is a reading lost. And by the variance honesty the sensors need their answers predictably, not merely on average. The compression job lives on turnaround: it must finish before morning, and its bursts are long, so every quantum boundary it suffers is switch overhead with nothing to show for it. No single policy serves both. FCFS convicts the server of the convoy — the flagship's 14.67 versus 4.67, with names attached. Plain SJF needs bursts the sensors do not advertise in advance. And a bare round robin with a small quantum taxes the batch with slices it never needed. The honest answer is seat 3.3's: a multilevel feedback design. A small-quantum round-robin foreground for the sensors. A patient background queue for the compression job. Demotion for whatever burns full quanta. Promotion by the aging cure (+1 priority point per 10 ms waited), so no burst of arrivals can strand the batch. And time slicing between the queues rather than fixed absolute priority, because fixed absolute priority is starvation licensed. Defended on the panel: response — a sensor is answered inside one small round. Turnaround — the batch owns the machine whenever the foreground idles. Waiting — the batch's longer waits are the price, knowingly paid at night. Utilization and throughput — the CPU never idles while work waits. And on the preemption line: the foreground needs the interrupt switch; the background tolerates a large quantum. That is a defense that survives cross-examination." },
+  { kind: "para", text: "Rungs 9 and 10 close the ladder. The census refuses to crown a champion because the judges disagree, and every road's receipt shows it. FCFS buys simplicity and bills the convoy. SJF buys optimality and bills clairvoyance. RR buys responsiveness and bills overhead plus the stretched long job. The feedback ladder buys tunability and bills fragility — every dial is one more thing the night shift can mis-set. CFS buys exactness and bills accounting — every tick normalized and logged, every enqueue and dequeue a walk of the tree at O(log n). And seat 3.3's two roads both answer one disease — starvation, the liveness failure no average can see. The classic road cures it with parameterized aging, promotion and demotion tuned to the workload. Linux's road cures it with arithmetic: vruntime normalized by weight, the runnable set held in a red-black tree, the leftmost node running next, so the task the CPU neglects falls leftward until it IS the leftmost. The fraction rung 10 asks for: one nice step apart, the weights race 1277 against 1024, and the split is $1277/(1277+1024) \\approx 0.555$ — roughly 55.5 to 44.5 percent, a division anyone holding the two weights can re-derive. If you produced all ten of these cold, the register is yours to sit." },
   { kind: "heading", text: "The Week Ahead — A Spaced-Repetition Schedule" },
   { kind: "para", text: "Not everything this unit shipped deserves the same grade of memory, and the review's last practical gift is the sorting. The keepers are skills. The Gantt arithmetic — lay the strip, read the gaps, sum, divide. The aging cure — starvation answered by raising the patient, one priority point per 10 ms of waiting. The leftmost pick — the neglected task's vruntime falls behind until the tree hands it the CPU. Skills are re-derivable, so they are kept by re-derivation: cold walks on paper, fresh numbers each time. The forgettables are lookups. The CFS release numbers — merged in Linux 2.6.23, in October 2007, Ingo Molnár's work, replaced by EEVDF from kernel 6.6. The weight table's anchors — nice 0 carries the weight 1024, each nice step multiplies by roughly 1.25, so one step apart races 1277 against 1024. Lookups are binary — you either produce them or you do not — so they are kept by flashcard, with the why printed on the back." },
-  { kind: "para", text: "The split is honest about consequences, too. A forgotten release number costs one blank; a forgotten walk costs every scheduling numerical set after it — the walks are the engine and the dates are the paint. Memory's own curve agrees: arbitrary pairs, a version and a month, fall out first, and procedures last. So the week is shaped around the difference. The keepers are drilled by fresh work at widening gaps — the self-test's D-E-F workload exists precisely because its 12, 2 and 6 are fresh numbers; re-running the flagship's 20, 4 and 6 would be recognition wearing retrieval's clothes. The forgettables are flashed on their own days, and every card's back carries its why: 2.6.23 stays pinned because it is the moment fairness by accounting took Linux's scheduling seat, and the weight 1024 stays because it is the denominator of the 55.5-to-44.5 race." },
+  { kind: "para", text: "The split is honest about consequences, too. A forgotten release number costs one blank. A forgotten walk costs every scheduling numerical set after it. The walks are the engine and the dates are the paint. Memory's own curve agrees: arbitrary pairs, a version and a month, fall out first, and procedures last. So the week is shaped around the difference. The keepers are drilled by fresh work at widening gaps. The self-test's D-E-F workload exists precisely because its 12, 2 and 6 are fresh numbers; re-running the flagship's 20, 4 and 6 would be recognition wearing retrieval's clothes. The forgettables are flashed on their own days, and every card's back carries its why. 2.6.23 stays pinned because it is the moment fairness by accounting took Linux's scheduling seat. And the weight 1024 stays because it is the denominator of the 55.5-to-44.5 race." },
   { kind: "figure", caption: "The one-week drill calendar. Five keeper days — the flagship's three prices, the self-test workload on both roads, the SRTF cut with the aging cure, the leftmost pick, and the full timed ladder — demand cold re-derivation; two forgettable days flash the CFS release numbers and the weight-table anchors, each card carrying its why.", svg: os3RWeekPlanSvg() },
-  { kind: "para", text: "Run the week as the calendar lays it out. Days 1 to 3 are working days: paper, a cold clock, the numbers produced before they are checked — a strip written from memory and a strip written after peeking are different strips, and only the first one grows. Days 4 and 5 are flashcard days, and the discipline is the why on the back, never the bare fact. Day 6 re-takes this lesson's quiz, closed book, and any item missed joins Day 7's list. Day 7 is the register rehearsal: the full ten-rung ladder, cold, in one sitting, timed the way the exam times it. A rung missed on Day 7 sends you back to its seat, not forward to chapter 4 — the door does not open on a loose rung." },
-  { kind: "callout", tone: "insight", title: "Keepers by re-derivation, forgettables by flashcard", text: "The schedule's one law, and the mistake it forbids. Re-reading a skill leaves you unable to produce it under pressure — so the keepers are rebuilt, never reviewed. Cramming a fact parks it for tonight only — so the forgettables are retrieved at widening gaps until the curve keeps them. If the week can hold just one drill, drill the walk: the Gantt arithmetic re-derives half the unit on its own — the criteria's directions, the convoy's size, the quantum's price — while the dates ride along in a shirt pocket." },
+  { kind: "para", text: "Run the week as the calendar lays it out. Days 1 to 3 are working days: paper, a cold clock, the numbers produced before they are checked. A strip written from memory and a strip written after peeking are different strips, and only the first one grows. Days 4 and 5 are flashcard days, and the discipline is the why on the back, never the bare fact. Day 6 re-takes this lesson's quiz, closed book, and any item missed joins Day 7's list. Day 7 is the register rehearsal: the full ten-rung ladder, cold, in one sitting, timed the way the exam times it. A rung missed on Day 7 sends you back to its seat, not forward to chapter 4. The door does not open on a loose rung." },
+  { kind: "callout", tone: "insight", title: "Keepers by re-derivation, forgettables by flashcard", text: "The schedule's one law, and the mistake it forbids. Re-reading a skill leaves you unable to produce it under pressure — so the keepers are rebuilt, never reviewed. Cramming a fact parks it for tonight only — so the forgettables are retrieved at widening gaps until the curve keeps them. In five-year-old words: you do not learn to hop by watching someone hop. You hop. If the week can hold just one drill, drill the walk: the Gantt arithmetic re-derives half the unit on its own — the criteria's directions, the convoy's size, the quantum's price — while the dates ride along in a shirt pocket." },
   { kind: "heading", text: "The Doorstep — Chapter 4 Takes the Baton" },
-  { kind: "para", text: "Stand on the doorstep and look back at what the unit bought. The non-preemptive floor — a burst runs to its end — was lifted three separate times: by the interrupt switch, when SRTF's single exercised right cut the average wait from 8.5 to 2 ms; by the clock, whose quantum takes the CPU back on a schedule, responsiveness purchased at dispatch overhead; and by the ladders and trees of seat 3.3, where a promotion or a leftmost change is a taking-back mid-burst. What all three share is a CPU that can be taken back — and a CPU that can be taken back is a CPU on which two processes interleave. That is the doorstep's exact shape: chapter 4 walks onto this floor and immediately meets the race problem." },
-  { kind: "para", text: "The race is easy to stage. Two processes share one buffer — the shared buffer of section 2.4, running unguarded since chapter 2 introduced it. Each increments the same counter: the first process reads the counter into a register, and in the gap between that read and the store-back, the scheduler — this unit's own machinery — hands the CPU to the second process, which reads the same stale value, adds one, and stores. The first process resumes and stores its own add over the top: one increment gone, silently, and nothing crashed. Multiply the shape across a production queue and the losses stop being silent. The shared buffer of 2.4, guarded at last — that guard is synchronization, and it is the whole of the next unit." },
-  { kind: "callout", tone: "exam", title: "This unit's register", text: "The GATE CSE S8 and UGC NET U5 lines are live for this book, and scheduling numericals are this unit's register. The repeat marks are the Gantt arithmetic — a workload handed over, a strip walked, waits read off the gaps, averages summed and divided — plus the criteria definitions and the quantum trade, with the 80-percent rule standing at your side. When the paper hands you three bursts and asks for an average, it is asking for the engine, and the engine is a keeper — which is why the week above drills it five separate times. The theory blanks will quote the census; the viva may ask which road Linux walked and why, and the answer — 2.6.23, October 2007, EEVDF from kernel 6.6 — fits on one flashcard because it is one." },
+  { kind: "para", text: "Stand on the doorstep and look back at what the unit bought. The non-preemptive floor — a burst runs to its end — was lifted three separate times. By the interrupt switch, when SRTF's single exercised right cut the average wait from 8.5 to 2 ms. By the clock, whose quantum takes the CPU back on a schedule, responsiveness purchased at dispatch overhead. And by the ladders and trees of seat 3.3, where a promotion or a leftmost change is a taking-back mid-burst. What all three share is a CPU that can be taken back. And a CPU that can be taken back is a CPU on which two processes interleave. That is the doorstep's exact shape: chapter 4 walks onto this floor and immediately meets the race problem." },
+  { kind: "para", text: "The race is easy to stage. Two processes share one buffer — the shared buffer of section 2.4, running unguarded since chapter 2 introduced it. Each increments the same counter. The first process reads the counter into a register. In the gap between that read and the store-back, the scheduler — this unit's own machinery — hands the CPU to the second process. The second process reads the same stale value, adds one, and stores. The first process resumes and stores its own add over the top: one increment gone, silently, and nothing crashed. Multiply the shape across a production queue and the losses stop being silent. The shared buffer of 2.4, guarded at last — that guard is synchronization, and it is the whole of the next unit." },
+  { kind: "callout", tone: "exam", title: "This unit's register", text: "The GATE CSE S8 and UGC NET U5 lines are live for this book, and scheduling numericals are this unit's register. The repeat marks are the Gantt arithmetic — a workload handed over, a strip walked, waits read off the gaps, averages summed and divided. Plus the criteria definitions and the quantum trade, with the 80-percent rule standing at your side. When the paper hands you three bursts and asks for an average, it is asking for the engine. And the engine is a keeper — which is why the week above drills it five separate times. The theory blanks will quote the census. The viva may ask which road Linux walked and why. And the answer — 2.6.23, October 2007, EEVDF from kernel 6.6 — fits on one flashcard because it is one." },
   { kind: "para", text: "The unit closes where it opened, at the panel. Five judges, and the honesty that they disagree. Five roads priced on one flagship — 14.67, 4.67, 9.67 ms of average wait — and two modern roads that refuse the prioritized starvation underneath all of them. Three bloodlines running through everything: what we measure, whom we might starve, when we may switch. And one ledger with five entries, no champion in any of them, because the champion depends on the system, and the system arrives cold. The sentence to carry across the doorstep: the scheduler owns exactly one term — the ready queue's waiting — and every policy in this unit is a standing decision about who pays that term, and who is never made to pay it forever. Chapter 4 guards what this unit's preemption first put at risk. The baton passes warm." },
-  { kind: "callout", tone: "insight", title: "The unit in one sentence", text: "Scheduling is the discipline of spending the only time you own — the waiting — on the judges you serve, while refusing to let anyone wait forever. Everything else in unit 3, the strips, the ladders, the trees, the weights, is that sentence wearing arithmetic." },
+  { kind: "callout", tone: "insight", title: "The unit in one sentence", text: "Scheduling is the discipline of spending the only time you own — the waiting — on the judges you serve, while refusing to let anyone wait forever. In five-year-old words: the waiting line is the one thing you get to rearrange. Rearrange it kindly, and nobody waits forever. Everything else in unit 3, the strips, the ladders, the trees, the weights, is that sentence wearing arithmetic." },
   {
     kind: "quiz",
     title: "Check yourself",
@@ -3180,7 +3180,7 @@ export const blocks3Rc: Block[] = [
           "All of it equally — utilization, throughput and the three clocks move together",
         ],
         answer: 0,
-        explain: "The turnaround identity splits a process's time into executing, I/O and waiting periods, and the lever honesty names the algorithm's territory: it does not affect the time spent executing or doing I/O — it moves ONLY the ready-queue waiting time. 'Runs the instructions faster' hands the scheduler the hardware's job — no policy executes an instruction sooner; 'orders the devices' queues' hands it the device drivers' job; 'decides when work is admitted' is admission control, a different question; and 'all of it equally' is the honest-sounding lie — the panel's other judges move only insofar as the waiting inside them moves, which is exactly why the census prices algorithms in average wait.",
+        explain: "The turnaround identity splits a process's time into executing, I/O and waiting periods, and the lever honesty names the algorithm's territory: it does not affect the time spent executing or doing I/O — it moves ONLY the ready-queue waiting time. 'Runs the instructions faster' hands the scheduler the hardware's job — no policy executes an instruction sooner. 'Orders the devices' queues' hands it the device drivers' job. 'Decides when work is admitted' is admission control, a different question. And 'all of it equally' is the honest-sounding lie: the panel's other judges move only insofar as the waiting inside them moves, which is exactly why the census prices algorithms in average wait.",
       },
       {
         q: "The self-test workload: D needs 12 ms, E needs 2 ms, F needs 6 ms, all available at time 0 in the order D, E, F. Under FCFS, what is the average waiting time?",
@@ -3192,7 +3192,7 @@ export const blocks3Rc: Block[] = [
           "$26/3 \\approx 8.67$ ms",
         ],
         answer: 4,
-        explain: "FCFS serves the arrival order: D runs 0-12, E runs 12-14, F runs 14-20, so the waits are 0, 12 and 14 ms — a total of 26, an average of $26/3 \\approx 8.67$ ms. The distractors are this workload's OTHER numbers wearing the wrong label: $42/3 = 14$ ms is the RR-4 average turnaround (20, 6, 16); $46/3 \\approx 15.33$ ms is FCFS's own average turnaround (12, 14, 20); $22/3 \\approx 7.33$ ms is the RR-4 average wait (8, 4, 10); and $20/3 \\approx 6.67$ ms is the mirage of a miscounted round-robin walk — F waits 0-6 and 10-14, which is 10 ms, not 8 — and the wrong road anyway, since the rung asks for FCFS.",
+        explain: "FCFS serves the arrival order: D runs 0-12, E runs 12-14, F runs 14-20, so the waits are 0, 12 and 14 ms — a total of 26, an average of $26/3 \\approx 8.67$ ms. The distractors are this workload's OTHER numbers wearing the wrong label. $42/3 = 14$ ms is the RR-4 average turnaround (20, 6, 16). $46/3 \\approx 15.33$ ms is FCFS's own average turnaround (12, 14, 20). $22/3 \\approx 7.33$ ms is the RR-4 average wait (8, 4, 10). And $20/3 \\approx 6.67$ ms is the mirage of a miscounted round-robin walk — F waits 0-6 and 10-14, which is 10 ms, not 8 — and the wrong road anyway, since the rung asks for FCFS.",
       },
       {
         q: "On the chapter flagship — A needs 20 ms, B needs 4 ms, C needs 6 ms, all arriving at 0 in the order A, B, C — round robin runs with a 5 ms quantum. In what order do the three processes COMPLETE?",
@@ -3394,7 +3394,7 @@ export const lesson31: Lesson = {
   number: '3.1',
   title: 'The Criteria, Defined Honestly',
   concepts: ['the five criteria: utilization, throughput, turnaround, waiting, response', 'the optimization directions: maximize two, minimize three', 'the variance honesty: predictable beats occasionally-fast for interactive systems', 'the CPU-I/O burst cycle: short bursts dominate the histogram', 'the preempt census: when the scheduler may act', 'the dispatcher and its latency', 'the scheduler’s lever: only the ready-queue waiting time moves'],
-  objectives: ['define each criterion honestly with its exact window', 'state the optimization direction of each', 'decompose a turnaround into its parts', 'read the burst histogram and say what it implies for scheduling', 'classify each scheduling moment as forced or by choice', 'price the dispatcher on the mode-switch work'],
+  objectives: ['define each criterion honestly with its exact window', 'say which way each one is pushed — up or down', 'take a turnaround apart into its pieces', 'read the burst histogram and say what it means for scheduling', 'sort each scheduling moment into forced or by choice', 'price the dispatcher on its mode-switch work'],
   prerequisites: ['os-the-process-concept', 'os-system-calls-kernel-versus-user', 'os-unit-2-completion-review'],
   sources: ['cs-os-osc10e-ch5', 'cs-os-hlw3e-ch1-5-6'],
   blocks: [...blocks31a, ...blocks31b, ...blocks31c],
@@ -3409,7 +3409,7 @@ export const lesson32: Lesson = {
   number: '3.2',
   title: 'The Algorithm Census with Gantt Arithmetic',
   concepts: ['the flagship workload: A 20, B 4, C 6 ms, priced on every algorithm', 'FCFS 44/3 with the convoy witness 14/3', 'SJF optimality and its clairvoyance caveat', 'the SRTF remaining-time rule and the preemption witness', 'the priority trio with starvation and the aging cure', 'RR-5 29/3 with the quantum trade and the 80-percent rule', 'the census table: one workload, three honest prices'],
-  objectives: ['draw a Gantt chart for any of the census algorithms', 'compute waits, turnarounds and averages from the walk', 'show the convoy effect with one reordering', 'decide when SRTF switches and when it does not', 'apply the aging rule to a starving priority', 'choose a quantum against the trade honestly'],
+  objectives: ['draw a Gantt chart — the who-ran-when picture — for any algorithm in the census', 'compute waits, turnarounds and averages from the walk', 'show the convoy effect with one clever reordering', 'decide when SRTF switches and when it does not', 'apply the aging rule to a starving priority', 'choose a quantum against the trade honestly'],
   prerequisites: ['os-the-criteria-defined-honestly', 'os-the-process-concept', 'os-the-manager-layer-and-its-illusions'],
   sources: ['cs-os-osc10e-ch5', 'cs-os-hlw3e-ch1-5-6'],
   blocks: [...blocks32a, ...blocks32b, ...blocks32c],
@@ -3424,7 +3424,7 @@ export const lesson33: Lesson = {
   number: '3.3',
   title: 'Multilevel Feedback and the Linux Reality',
   concepts: ['the multilevel queue census: partitioned queues and the among-queues question', 'the feedback flagship: promotion of the starved, demotion of the long', 'the honest verdict: approximating SJF without clairvoyance', 'the CFS idea: the ideal multi-tasking CPU and vruntime', 'the red-black tree and the leftmost pick', 'the nice census: weights 1024, the 1.25x steps, the 55.5/44.5 race', 'the policy census: SCHED_OTHER, FIFO, RR, BATCH, IDLE'],
-  objectives: ['partition a ready queue and name each queue’s algorithm', 'walk a job down the feedback ladder and a starved job up it', 'explain vruntime as normalized runtime', 'read the CFS tree and name the pick', 'price the nice race between two tasks', 'name the policies and their classes'],
+  objectives: ['split a ready queue into queues and name each queue’s algorithm', 'walk a job down the feedback ladder and walk a starved job back up it', 'explain vruntime as runtime normalized by weight', 'read the CFS tree and point at the leftmost pick', 'price the nice race between two tasks', 'name the scheduling policies and the classes they live in'],
   prerequisites: ['os-algorithm-census-gantt', 'os-the-criteria-defined-honestly', 'os-threads-sharing'],
   sources: ['cs-os-osc10e-ch5', 'cs-os-cfs-census'],
   blocks: [...blocks33a, ...blocks33b, ...blocks33c],
@@ -3450,7 +3450,7 @@ export const chapter3: Chapter = {
   slug: 'cpu-scheduling',
   title: 'CPU Scheduling',
   summary:
-    'The queue discipline: scheduling criteria (turnaround, waiting, response — defined honestly), the algorithm census (FCFS, SJF, priority, round-robin with their Gantt-trace arithmetic), the preemptive question, multilevel queues and feedback, and the real-time echo with Linux’s actual scheduler named.',
+    'The queue discipline, in little words: scheduling criteria (turnaround, waiting, response — defined honestly: who waits, how long, how soon a turn starts), the algorithm census (FCFS, SJF, priority, round-robin with their Gantt-trace arithmetic — one swing, a line of children, and a sand timer), the preemptive question (may the teacher take the swing back mid-ride?), multilevel queues and feedback (short lines that learn), and the real-time echo with Linux’s actual scheduler named.',
   status: 'complete',
   lessons: [
     lesson31,

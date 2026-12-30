@@ -1,0 +1,91 @@
+lesson_3.1
+{
+ "number": "3.1",
+ "title": "The Criteria, Defined Honestly",
+ "id": "os-the-criteria-defined-honestly",
+ "prereq": [
+  "os-the-process-concept",
+  "os-system-calls-kernel-versus-user",
+  "os-unit-2-completion-review"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch5",
+  "cs-os-hlw3e-ch1-5-6"
+ ],
+ "concepts": [
+  "the five criteria: utilization, throughput, turnaround, waiting, response",
+  "the optimization directions: maximize two, minimize three",
+  "the variance honesty: predictable beats occasionally-fast for interactive systems",
+  "the CPU-I/O burst cycle: short bursts dominate the histogram",
+  "the preempt census: when the scheduler may act",
+  "the dispatcher and its latency",
+  "the scheduler\u2019s lever: only the ready-queue waiting time moves"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>para>para>para>figure>para>callout>terms>heading>para>para>para>para>formula>para>para>equation>figure>table>example>para>heading>para>list>para>derivation>para>callout>para>heading>para>para>para>para>example>para>figure>callout>para>heading>para>list>para>para>table>figure>para>para>callout>para>callout>terms>para>heading>para>para>list>para>figure>algorithm>para>para>terms>heading>para>para>para>callout>quiz>exercises",
+ "blockCounts": {
+  "para": 38,
+  "figure": 5,
+  "callout": 6,
+  "terms": 3,
+  "heading": 6,
+  "formula": 1,
+  "equation": 1,
+  "table": 2,
+  "example": 2,
+  "list": 3,
+  "derivation": 1,
+  "algorithm": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "22b3404bf1d00a0b",
+  "bd1e9b63daaca69d",
+  "3beb3e2b23d6d7cf",
+  "f0608fd94854d81b",
+  "1de6d2641eadeeac"
+ ],
+ "quizKeys": [
+  1,
+  4,
+  3,
+  0,
+  2
+ ],
+ "exerciseAnswers": [
+  "Up: utilization and throughput. Down: turnaround, waiting, response.",
+  "Forced: 1 and 4. Choice: 2 and 3. Nonpreemptive policies act only on the forced pair.",
+  "Waiting 14 ms, executing 6 ms, I/O 4 ms; turnaround 24 ms; the algorithm-proof floor is 10 ms.",
+  "Duties: context switch, switch to user mode, jump to the saved location. Dispatch latency = the time to stop one process and start another; the mode switch is inside that window on every dispatch.",
+  "60 percent; inside the 40-to-90 percent real band; the top command.",
+  "System A: same 10 ms average, but variance 0 against B\u2019s $98/3 \\approx 32.67$.",
+  "A nonpreemptive kernel offers no response bound (it waits for voluntary release); a preemptive kernel buys the bound with mutex-protected kernel data and more frequent dispatch latency."
+ ],
+ "termNames": [
+  "CPU scheduling",
+  "CPU burst",
+  "I/O burst",
+  "ready queue",
+  "PCB",
+  "preemptive scheduling",
+  "nonpreemptive (cooperative) scheduling",
+  "timer interrupt",
+  "race condition",
+  "dispatcher",
+  "dispatch latency",
+  "voluntary context switch",
+  "nonvoluntary context switch"
+ ],
+ "tableShapes": [
+  [
+   4,
+   5
+  ],
+  [
+   4,
+   4
+  ]
+ ],
+ "words": 8348
+}

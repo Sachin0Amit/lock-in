@@ -1,0 +1,89 @@
+lesson_3.2
+{
+ "number": "3.2",
+ "title": "The Algorithm Census with Gantt Arithmetic",
+ "id": "os-algorithm-census-gantt",
+ "prereq": [
+  "os-the-criteria-defined-honestly",
+  "os-the-process-concept",
+  "os-the-manager-layer-and-its-illusions"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch5",
+  "cs-os-hlw3e-ch1-5-6"
+ ],
+ "concepts": [
+  "the flagship workload: A 20, B 4, C 6 ms, priced on every algorithm",
+  "FCFS 44/3 with the convoy witness 14/3",
+  "SJF optimality and its clairvoyance caveat",
+  "the SRTF remaining-time rule and the preemption witness",
+  "the priority trio with starvation and the aging cure",
+  "RR-5 29/3 with the quantum trade and the 80-percent rule",
+  "the census table: one workload, three honest prices"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>para>callout>para>table>para>list>equation>formula>formula>para>figure>para>callout>heading>para>para>algorithm>example>para>figure>para>callout>para>terms>heading>para>derivation>para>para>example>para>heading>para>para>para>figure>para>callout>para>callout>example>figure>algorithm>para>terms>heading>para>algorithm>para>para>formula>para>para>para>callout>terms>heading>para>table>para>para>para>para>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 33,
+  "callout": 7,
+  "table": 2,
+  "list": 1,
+  "equation": 1,
+  "formula": 3,
+  "figure": 4,
+  "algorithm": 3,
+  "example": 3,
+  "terms": 3,
+  "derivation": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "1e9e6b7b772484ea",
+  "bc5d88f3b1d7930c",
+  "41d0e637b2face96",
+  "37f9c6237b084a25"
+ ],
+ "quizKeys": [
+  0,
+  1,
+  4,
+  2,
+  3
+ ],
+ "exerciseAnswers": [
+  "Average wait 14/3 \u2248 4.67 ms \u00b7 average turnaround 44/3 \u2248 14.67 ms.",
+  "The swap costs the pair 16 ms (20 \u2212 4); shortest-first is optimal at 14/3 \u2248 4.67 ms.",
+  "Non-preemptive: B waits 17 ms, average wait 8.5 ms \u00b7 SRTF: B preempts at t = 3, A waits 4 ms, B waits 0, average wait 2 ms.",
+  "Seven bars; completions B 9, C 20, A 30; average wait 29/3 \u2248 9.67 ms; average turnaround 59/3 \u2248 19.67 ms; responses 0, 5, 9 ms.",
+  "FCFS: average wait 29/3 \u2248 9.67 ms, responses 0, 12, 17 ms \u00b7 RR-4: average wait 37/3 \u2248 12.33 ms, responses 0, 4, 8 ms, X stretched to 24 ms.",
+  "q = 60 collapses to the FCFS walk; q = 2 drowns in fifteen timer-driven slices; q = 5 is the honest middle (responses 0, 5, 9 ms)."
+ ],
+ "termNames": [
+  "Gantt chart",
+  "waiting time",
+  "turnaround time",
+  "response time",
+  "FCFS \u2014 first-come, first-served",
+  "convoy effect",
+  "SJF \u2014 shortest job first",
+  "SRTF \u2014 shortest remaining time first",
+  "priority scheduling",
+  "indefinite blocking \u2014 starvation",
+  "aging",
+  "time quantum \u2014 time slice",
+  "round robin"
+ ],
+ "tableShapes": [
+  [
+   4,
+   3
+  ],
+  [
+   5,
+   3
+  ]
+ ],
+ "words": 8759
+}
