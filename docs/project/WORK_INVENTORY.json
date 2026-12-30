@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-30 05:34:33 (Asia/Kolkata)",
+  "generated": "2026-12-30 07:12:11 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -44535,7 +44535,7 @@
             "number": 3,
             "slug": "objects-and-classes",
             "title": "Objects and Classes",
-            "summary": "The objects chapter: the roster becomes classes — the constructor census (three constructors with this(...) chaining, the initialization ladder, the static counter, static factories named from Effective Java, encapsulation, the null reference), equals and hashCode proved inseparable on the HashSet census (the five equals laws, the hashCode law, the one-entry/two-entry proof, the contains() lie), and records as the honest data carrier with the package census (the six generated artifacts, the compact constructor, the four access levels, the JAR and javadoc walks).",
+            "summary": "The objects chapter turns the club roster into classes. You meet the constructor census: three constructors, this(...) chaining, the initialization ladder, the static counter, the static factories named from Effective Java, encapsulation, and the null reference. Then equals and hashCode prove inseparable on the HashSet census: the five equals laws, the hashCode law, the one-entry/two-entry proof, and the contains() lie. Records close it as the honest data carrier, with the package census: the six generated artifacts, the compact constructor, the four access levels, and the JAR and javadoc walks.",
             "status": "complete",
             "lessonsWritten": 4,
             "plannedLessons": [],
@@ -44547,8 +44547,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9598,
-                "readMins": 48,
+                "words": 10516,
+                "readMins": 53,
                 "concepts": [
                   "the roster becomes a type: class Member with 6 fields (name, age, city, tier, fee, km) — 5 roster objects from one blueprint; a Member variable holds a reference to a heap object (the ch.2 two-worlds echo)",
                   "the THREE-constructor census: the full 6-arg, the 3-arg convenience (fee 0, km 0 honest defaults), the no-arg — this(...) chaining keeps ONE initialization path; the compiler’s free no-arg vanishes the moment you declare any constructor",
@@ -44558,11 +44558,11 @@
                   "the fee census 10,400 held through the object world (the ch.2 pin riding the constructors)"
                 ],
                 "objectives": [
-                  "declare the Member class and construct the roster through all three doors, predicting every field",
-                  "trace the initialization ladder on one construction and say what runs once versus every time",
-                  "price the static factory against the constructor for Trail.of",
-                  "explain why the fee field must be private and what the accessor door refuses",
-                  "predict the output of a construction that includes static and instance initializers"
+                  "declare the Member class and build the roster through all three doors, predicting every field before the program runs",
+                  "trace the initialization ladder on one construction, saying what runs once and what runs every time",
+                  "price the static factory against the constructor for Trail.of, win by win",
+                  "explain why the fee field must be private, and what the accessor door lets through and refuses",
+                  "predict, line by line, the output of a construction that includes static and instance initializers"
                 ],
                 "prerequisites": [],
                 "sources": [
@@ -44604,8 +44604,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8833,
-                "readMins": 44,
+                "words": 9320,
+                "readMins": 47,
                 "concepts": [
                   "the meeting: t1 = new Trail(\"Kalsubai\", 1646, 500) and t2 = new Trail(\"Kalsubai\", 1646, 500) — identical content, two objects; t1 == t2 is false (references compared); Object’s default equals IS identity",
                   "the equals contract: 5 laws — reflexive, symmetric, transitive, consistent, x.equals(null) false — each priced on a Trail walk (the symmetry break shown honestly)",
@@ -44615,11 +44615,11 @@
                   "the record verdict: records get equals/hashCode generated free and correct — the whole bug class cannot happen on a record"
                 ],
                 "objectives": [
-                  "predict == versus equals on two content-identical Trails",
-                  "recite the 5 equals laws and the hashCode law and say which collection each unlocks",
+                  "predict == versus equals on two Trails that carry identical content",
+                  "recite the 5 equals laws and the hashCode law, and say which collections they unlock",
                   "walk the HashSet census both ways and count the entries",
-                  "break each equals law on a Trail and name what downstream behavior breaks",
-                  "say why a mutable key strands in a set and what the record fixes"
+                  "break each equals law on a Trail and name what breaks downstream",
+                  "say why a mutable key strands in a set, and what the record fixes"
                 ],
                 "prerequisites": [
                   "jav-constructor-census"
@@ -44665,8 +44665,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9396,
-                "readMins": 47,
+                "words": 9690,
+                "readMins": 48,
                 "concepts": [
                   "the honest data carrier: record Trail(String name, int altitude, int fee) {} — one line writes fields, accessors, equals, hashCode, toString, deconstruction",
                   "the record census: SIX generated artifacts — the constructor, the component-style accessors (name(), altitude(), fee() — NOT getters), equals, hashCode, toString \"Trail[name=Kalsubai, altitude=1646, fee=500]\"; the 3.2 verdict cashed: the bug class is dead on a record",
@@ -44676,11 +44676,11 @@
                   "the 8-object closing census: 5 Member objects + 3 Trail records walking the chapter"
                 ],
                 "objectives": [
-                  "expand the record one-liner into its six artifacts and name each",
-                  "write a compact constructor that refuses a negative altitude",
+                  "expand the record one-liner into its six artifacts and name each one",
+                  "write a compact constructor gate that refuses a negative altitude",
                   "read the import census and predict the ambiguity error",
-                  "walk the JAR packaging and the classpath launch of the roster",
-                  "choose between a class and a record for a given data carrier and say why"
+                  "walk the JAR packaging and the classpath launch of the roster estate",
+                  "choose between a class and a record for a given data carrier, and say why"
                 ],
                 "prerequisites": [
                   "jav-constructor-census",
@@ -44726,8 +44726,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9839,
-                "readMins": 49,
+                "words": 10318,
+                "readMins": 52,
                 "concepts": [
                   "the unit census: constructors (the 3-door census, the ladder, the counter 5, static factories), equality (the 5 laws + the hashCode law, the HashSet proof 1-with/2-without), records and packages (6 artifacts, the compact constructor, the 4 access levels, the JAR/javadoc walks, the 8-object census)",
                   "every number recited from the pins: 6 fields; 3 constructors; the counter 5; the fee census 10,400; the proof (1 entry with, 2 without); the 6 record artifacts; the 4 access levels; the 8 objects",
@@ -44737,11 +44737,11 @@
                   "the doorstep: chapter 4 Inheritance, Interfaces, Generics — the constructor chain through super, abstract classes vs interfaces, default methods, and generics’ type-erasure honesty"
                 ],
                 "objectives": [
-                  "recite the unit census seat by seat with every pinned number",
-                  "walk the concept map and name each edge’s law",
-                  "solve the three exam question shapes cold (predict, find-the-bug, contract trivia)",
-                  "state the inseparability verdict and its HashSet proof",
-                  "say what chapter 4 adds to the ladder and the roster"
+                  "you can recite the unit census seat by seat, with every pinned number in place",
+                  "you can walk the concept map and name the law on each edge",
+                  "you can solve the three exam question shapes cold (predict, find-the-bug, contract trivia)",
+                  "you can state the inseparability verdict and its HashSet proof",
+                  "you can say what chapter 4 adds to the ladder and the roster"
                 ],
                 "prerequisites": [
                   "jav-constructor-census",
@@ -44781,13 +44781,13 @@
                 "termsDefined": 11
               }
             ],
-            "words": 37666
+            "words": 39844
           },
           {
             "number": 4,
             "slug": "inheritance-interfaces-generics",
             "title": "Inheritance, Interfaces, Generics",
-            "summary": "The type machinery: the roster grows its first subtype with the constructor chain traced through super (the parent rungs first, the Guide discount 1,920 on both guides, the dispatch verdict on the actual object, the abstract Trip with DayTrip 6,000 and Expedition 7,000), the contracts census (interfaces with implicit public abstract methods and public static final fields, default methods and the diamond resolved, the functional census, the sealed permits gate), and generics with the type-erasure honesty — the compiler checks what the JVM forgets, the raw-type warning, the PECS wildcards, the generic method and the heap pollution priced honestly.",
+            "summary": "The type machinery chapter grows the club its first subtype. The constructor chain traces super first: the parent rungs, the Guide discount 1,920 on both guides, the dispatch verdict on the actual object, and the abstract Trip with DayTrip 6,000 and Expedition 7,000. Then the contracts census: interfaces with implicit public abstract methods and public static final fields, default methods and the diamond resolved, the functional census, and the sealed permits gate. Generics close it with the type-erasure honesty: the compiler checks what the JVM forgets, the raw-type warning, the PECS wildcards, the generic method, and the heap pollution priced honestly.",
             "status": "complete",
             "lessonsWritten": 4,
             "plannedLessons": [],
@@ -44799,8 +44799,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 11142,
-                "readMins": 56,
+                "words": 11455,
+                "readMins": 57,
                 "concepts": [
                   "the roster grows its first subtype: class Guide extends Member — the two tier-G members Asha and Esha become Guide objects (2 of 5); one bloodline, fields and methods inherited, the private fields inherited but not directly reachable (the ch.1 single-inheritance bet cashed)",
                   "THE CHAIN TRACED: new Guide(\"Asha\", 34, \"Pune\", 2400, 412) → super(\"Asha\", 34, \"Pune\", ’G’, 2400, 412) FIRST — the ch.3 ladder gains its parent rungs, the parent fields set before the child body adds leadCount 3; the compiler’s free super() call when you write none",
@@ -44809,10 +44809,10 @@
                   "the craft close: instanceof and the checked downcast (the ClassCastException refusal priced); Guide.equals calls super.equals FIRST then adds the Guide fields; the protected level’s reason (the ch.3 four-level census cashed); the final class named"
                 ],
                 "objectives": [
-                  "trace the Guide construction rung by rung through super and predict every field",
-                  "price the 20-percent discount on both guides and say which annualFee() runs through a Member variable",
-                  "distinguish overriding from overloading on a signature walk and use @Override to catch the typo",
-                  "read the abstract Trip shape and compute DayTrip and Expedition costs cold",
+                  "walk the Guide construction rung by rung through super and predict every field of the newborn object",
+                  "compute the 20-percent discount on both guides and say which annualFee() runs through a Member variable",
+                  "tell overriding from overloading on a signature walk and use @Override to catch the typo",
+                  "read the abstract Trip shape and compute the DayTrip and Expedition costs cold",
                   "gate a downcast with instanceof and extend equals the honest way (super first)"
                 ],
                 "prerequisites": [],
@@ -44857,8 +44857,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8602,
-                "readMins": 43,
+                "words": 9013,
+                "readMins": 45,
                 "concepts": [
                   "the club’s contracts: Permitted (boolean canLead()) and Refundable (the refund policy); the implements walk — class Guide extends Member implements Permitted, ONE bloodline, MANY contracts (the ch.1 diamond bet cashed in code)",
                   "the interface shape: methods implicitly public abstract; fields implicitly public static final (MAX_SEATS = 24 in the contract); the abstract-class-vs-interface census (state + one bloodline vs no state + many contracts + defaults since Java 8)",
@@ -44867,10 +44867,10 @@
                   "the functional + sealed census: exactly ONE abstract method (Runnable, Comparator, the club’s Permitted; @FunctionalInterface verifies); sealed interface Permitted permits Guide, Trekker (Java 17 — the subtypes enumerated, the surprise subclass refused at compile time); the roster implements census (Guide: 2 contracts; the ordinary Trekker: Refundable only)"
                 ],
                 "objectives": [
-                  "read the implements walk and say what extends gives that implements cannot",
-                  "walk the default refundPercent on both windows (days 8 and days 3) and predict the refund",
-                  "resolve a default-method diamond two ways (the class picks; InterfaceName.super delegates)",
-                  "run the functional-interface census on four candidates and justify each verdict",
+                  "read the implements walk and say what one extends buys that implements cannot",
+                  "walk the default refundPercent on both windows — days 8 and days 3 — and predict the refund",
+                  "resolve a default-method diamond two ways: the class picks, or InterfaceName.super delegates",
+                  "run the functional-interface census on four candidates and justify every verdict",
                   "read the sealed permits gate and predict which subclass attempts compile"
                 ],
                 "prerequisites": [
@@ -44914,8 +44914,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10223,
-                "readMins": 51,
+                "words": 10485,
+                "readMins": 52,
                 "concepts": [
                   "the club wants a shelf of trails: an ArrayList of Trail holding 3 trails, an ArrayList of Member holding 5 — the pre-generics world (a shelf of Object, every read a cast, the runtime ClassCastException) priced honestly",
                   "the parameterized world: the compiler knows the difference — adding a Member to the List of Trail is a compile error naming the type at the line; the reads need no cast (Trail t = trails.get(0))",
@@ -44924,11 +44924,11 @@
                   "the honesty close: the heap pollution (a lying cast on a raw list surfaces LATER at an unrelated read); erasure keeps the FIRST bound; the bridge method named; ch.6’s collections receive this ground"
                 ],
                 "objectives": [
-                  "price the pre-generics shelf against the parameterized shelf with a program each",
-                  "state the erasure verdict and explain the two-sided honesty (compiler checks, JVM forgets)",
-                  "predict which adds compile and which warn on the raw type",
-                  "route DayTrip and Expedition lists through one wildcard method using PECS",
-                  "trace a heap-pollution crime to its far-from-the-cast surfacing"
+                  "price the pre-generics shelf against the parameterized shelf, with a program for each",
+                  "state the erasure verdict, and explain the two-sided honesty — the compiler checks, the JVM forgets",
+                  "predict which adds compile and which ones only warn, on the raw type",
+                  "route DayTrip and Expedition lists through one wildcard method, using PECS",
+                  "trace a heap-pollution crime to where it surfaces, far from the cast"
                 ],
                 "prerequisites": [
                   "jav-constructor-chain-traced",
@@ -44975,8 +44975,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 11789,
-                "readMins": 59,
+                "words": 12237,
+                "readMins": 61,
                 "concepts": [
                   "the unit census: the chain (super first, the Guide discount 1,920 both — sum 3,840; the dispatch verdict; the abstract Trip census DayTrip 6,000 / Expedition 7,000 — 13,000), the contracts (2 interfaces, refundPercent(8) = 100 and (3) = 50, the diamond of defaults must be overridden, the functional census, sealed permits, MAX_SEATS 24), the type parameters (the compiler checks + the JVM forgets, the raw-type warning, the PECS census, the generic method, the heap pollution)",
                   "the concept map walked edge by edge: class → extends (one bloodline, the parent rungs) → overriding (same signature) → dispatch (the actual object decides) → the abstract shape → the interfaces (many contracts, defaults) → the diamond resolved → the sealed gate → the type parameters (the compiler’s checks) → the erasure (the JVM’s forgetting)",
@@ -44985,11 +44985,11 @@
                   "the doorstep: ch.5 Exceptions, IO and Annotations — the checked/unchecked debate priced both ways, try-with-resources, the modern IO census, the annotation wiring layer"
                 ],
                 "objectives": [
-                  "recite the unit census seat by seat with every pinned number (3,840; 6,000; 7,000; 13,000; 100/50; 24)",
-                  "walk the concept map and name each edge’s law",
-                  "solve the three exam question shapes cold (predict, find-the-bug, recognition)",
-                  "state the erasure verdict and its two-sided honesty in one breath",
-                  "say what chapter 5 adds to the platform (the robustness machinery)"
+                  "recite the unit census seat by seat, calling every pinned number by name (3,840; 6,000; 7,000; 13,000; 100/50; 24)",
+                  "walk the concept map and say each edge’s law in your own words",
+                  "solve the three exam question shapes cold, with no notes (predict, find-the-bug, recognition)",
+                  "state the erasure verdict in one breath, both sides of its honesty included",
+                  "say what chapter 5 adds to the platform (the robustness machinery — failure, files and wiring)"
                 ],
                 "prerequisites": [
                   "jav-constructor-chain-traced",
@@ -45032,7 +45032,7 @@
                 "termsDefined": 17
               }
             ],
-            "words": 41756
+            "words": 43190
           },
           {
             "number": 5,
@@ -225087,6 +225087,210 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "bd5be62682037141104502c0b1fb9ce9481cdfea",
+      "short": "bd5be626",
+      "date": "2026-12-30 00:05",
+      "message": "exam-gap RUN 60 bank-first: hindi ch.6 'The Reading and Writing' OPENED — the ground banked whole + seat A staged complete; seats B/C/D deferred to RUN 61 — pin_check_hindi6.py 54/54 ALL GREEN pre-prose (the four keys [4,4,1,0,2]/[0,4,0,3,2]/[2,4,2,4,1]/[1,2,3,3,0] pairwise distinct, disjoint from the 21 banked hin keys AND free vs the LIVE census 1,190 lessons / 838 distinct keys, dumped 2026-12-30; the 4-rung drill ladder; the Premchand census 1880/1936 + Godaan 1936 + 5 real tales with the canonical witnesses; the 6 headline moves + 3 composed counted pairs 13->7/14->7/13->7; the personal 6-part + official 8-part letter frames; the nibandh 60/180/60 fifths; the 5 story beats; the 5 precis disciplines + the VERBATIM 120->40 worked pair byte-locked; the dictionary 5 fields + CSTT 1961/OLA 1963; the wpm 120/160 + the 4-band rubric + the 3-reading protocol; the prereq chain 5.4->6.1->6.2->6.3->6.4); SEAT A staged WHOLE first-try (part-hin601 + v-hin601, ENGINE 95/95, 7,300 counted words, 3,839 Devanagari codepoints, born ELI5, static SVG audit 0/10) — wave 1 + the STAGE-EARLY relaunch wave died empty three-for-three (the degraded-gateway law, EIGHTH cycle) and the retry-once law stopped the ladder honestly; book.ts UNTOUCHED (ch.6 planned, NO lesson in flight); research duty add-only: cbse-boards row + the OFFICIAL CBSE Hindi Course A 002 2025-26 PDF (the 14/16/30/20 khanda census, the ~100-word informal letter, the ~250-word apathit gadyansh), upsc-cse row + the Paper A compulsory-language census (300 marks qualifying, comprehension/precis/usage/essay/translation); SOURCE_LOG key hin-ch06-ground; PROGRESS +examGapRun60 (both twins); pointer -> RUN 61 (ch.6 continues: seats B/C/D on the banked specs, then assemble + verify-hindi-ch06 + the full gate battery per the RUN 59 method); WORK_INVENTORY regenerated; no token in any file",
+      "filesChanged": 15,
+      "insertions": 1182,
+      "deletions": 4041,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 3,
+          "del": 605
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 44,
+          "del": 3428
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 48,
+          "del": 1
+        },
+        {
+          "path": "docs/research/hindi-ch06-wip/part-hin601.ts",
+          "add": 563,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch06-wip/pin_check_hindi6.py",
+          "add": 230,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch06-wip/v-hin601.ts",
+          "add": 228,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "43eb517bff794d1bc7dd1231d544060a9e2e6b21",
+      "short": "43eb517b",
+      "date": "2026-12-30 00:05",
+      "message": "exam-gap RUN 60 push record — attempt 1 synced bfcc5fbc..bd5be626, anonymous ls-remote == HEAD verified; the bank-first close honest (seat A banked whole, seats B/C/D deferred per the retry-once law); no token",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "0dd005dd4b0ebdac1f9ca91f31fac1814aec6fee",
+      "short": "0dd005dd",
+      "date": "2026-12-30 00:45",
+      "message": "eli5 retrofit lane: RUN 10 ch.3 'Objects and Classes' CLOSED COMPLETE 4/4 — jav31/jav32/jav33/jav3R ALL agents first-try 4-for-4 (+918/+487/+294/+479); the stitched seat checkers ALL CHECKS PASS x4 serial; chapter census ZERO DRIFT +2,178 words (10516/9320/9690/10318, every lesson grew); scoped tsc 0 (tsconfig.jav-ch03.json) + eslint 0; lib:pack (1,190 written / 9,117,451 words on the merged tree) + lib:check PASS; the ch.3 battery 4/4 (quiz 5/5 on the seated keys [3,0,4,2,3]/[0,4,3,1,0]/[4,1,0,2,4]/[2,0,1,4,1] x4, overflowX 0 at 1280+390, console 0, ELI5 markers present x4 — 3.1/3.R first pass, 3.2/3.3 ridden down on focused 2200-heap retries after 4GB boot walls, scripts/e2e-eli5-jav-focused.sh born); VLM 3.1 + 3.2 light+dark PASS (the re-voiced word counts live on the packed pages); the Cengage anchor law ridden: the 'In five-year-old words:' gloss lines added to the three definition callouts the seats missed (the battery's eli5-markers gate caught them); the chapter summary re-voiced; STEP-0 stale-sandbox recovery + a mid-fire sandbox recycle both ridden lossless (bank-tar, hard-sync, restore); the pointer's java entry reconciled to done [1,2,3]; pushed at the chapter checkpoint per amendment 20; no token",
+      "filesChanged": 9,
+      "insertions": 1105,
+      "deletions": 1029,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ELI5_RETROFIT_POINTER.json",
+          "add": 17,
+          "del": 13
+        },
+        {
+          "path": "docs/research/eli5-jav-ch03-wip/part-eli5-jav31.ts",
+          "add": 128,
+          "del": 128
+        },
+        {
+          "path": "docs/research/eli5-jav-ch03-wip/part-eli5-jav32.ts",
+          "add": 99,
+          "del": 99
+        },
+        {
+          "path": "docs/research/eli5-jav-ch03-wip/part-eli5-jav33.ts",
+          "add": 96,
+          "del": 96
+        },
+        {
+          "path": "docs/research/eli5-jav-ch03-wip/part-eli5-jav3R.ts",
+          "add": 184,
+          "del": 184
+        },
+        {
+          "path": "docs/research/eli5-jav-ch03-wip/tail.txt",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/e2e-eli5-jav-focused.sh",
+          "add": 71,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/ch-03.ts",
+          "add": 508,
+          "del": 508
+        }
+      ]
+    },
+    {
+      "sha": "44cd9b2dd086b3dcc17a5b4166b543f28507d392",
+      "short": "44cd9b2d",
+      "date": "2026-12-30 01:40",
+      "message": "eli5 retrofit lane: RUN 10 ch.4 'Inheritance, Interfaces, Generics' CLOSED COMPLETE 4/4 — jav41/jav42/jav43 agents first-try (+313/+411/+262) and jav4R landed on the THIRD launch after two empty gateway deaths (the degraded-gateway ladder: relaunch, relaunch, then the solo third attempt — +448); the stitched seat checkers ALL CHECKS PASS x4 serial; chapter census ZERO DRIFT +1,434 words (11455/9013/10485/12237, every lesson grew); scoped tsc 0 (tsconfig.jav-ch04.json) + eslint 0; lib:pack v2 9,118,885 words (+1,434 exact) + lib:check PASS; the ch.4 battery 4/4 via scripts/e2e-eli5-jav-focused.sh at the 2200-heap window (quiz 5/5 on the seated keys [1,0,3,4,4]/[3,4,2,1,2]/[1,3,4,0,1]/[0,2,4,1,4] x4, overflowX 0 at 1280+390, console 0, ELI5 markers 8/14/8/12 — one 404 caught honestly: 4.3's slug is jav-generics-type-erasure, re-run green); VLM 4.1 light+dark PASS; the Cengage anchor law honored in-wave (8/14/8/12 'In five-year-old words:' anchors); the chapter summary re-voiced; pushed at the chapter checkpoint per amendment 20; no token",
+      "filesChanged": 6,
+      "insertions": 1096,
+      "deletions": 1096,
+      "files": [
+        {
+          "path": "docs/research/eli5-jav-ch04-wip/part-eli5-jav41.ts",
+          "add": 141,
+          "del": 141
+        },
+        {
+          "path": "docs/research/eli5-jav-ch04-wip/part-eli5-jav42.ts",
+          "add": 125,
+          "del": 125
+        },
+        {
+          "path": "docs/research/eli5-jav-ch04-wip/part-eli5-jav43.ts",
+          "add": 109,
+          "del": 109
+        },
+        {
+          "path": "docs/research/eli5-jav-ch04-wip/part-eli5-jav4R.ts",
+          "add": 172,
+          "del": 172
+        },
+        {
+          "path": "docs/research/eli5-jav-ch04-wip/tail.txt",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/ch-04.ts",
+          "add": 548,
+          "del": 548
+        }
+      ]
     }
   ],
   "totals": {
@@ -225096,7 +225300,7 @@
     "chaptersWritten": 267,
     "chaptersInProgress": 0,
     "lessonsWritten": 1190,
-    "wordsAuthored": 9115273,
+    "wordsAuthored": 9118885,
     "termsDefined": 10551,
     "quizItems": 5950,
     "exerciseQuestions": 13824,
