@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-30 08:56:51 (Asia/Kolkata)",
+  "generated": "2026-12-30 09:00:13 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -45038,7 +45038,7 @@
             "number": 5,
             "slug": "exceptions-and-io",
             "title": "Exceptions, IO and Annotations",
-            "summary": "The robustness machinery: the exception hierarchy with the checked/unchecked divide priced on the club's own RefundDeniedException and RatingBugException (the catch-or-declare rule, the refund walk 500/250/refused, the multi-catch, the chaining, the EJ verdicts with the five standard doors), try-with-resources and the IO census (the roster file, the byte/character doors, the old way's three failures, the reverse close order, the suppressed exception, the Files/Path modern short doors), and the annotation wiring layer (the standing census cashed, the @interface declaration, the reflection read, the retention ladder, the naming-pattern lie priced).",
+            "summary": "What happens when a trip goes wrong? This chapter met the club's robustness machinery. First the exception hierarchy — checked versus unchecked — priced on the club's own RefundDeniedException and RatingBugException: the catch-or-declare rule, the refund walk 500/250/refused, the multi-catch, the chaining, and the EJ verdicts with their five standard doors. Then try-with-resources cleaned up the IO census — the roster file, the byte and character doors, the old way's three failures, the reverse close order, the suppressed exception, and the modern Files/Path short doors. Last came the annotation wiring layer — the standing census cashed, the @interface declaration, the reflection read, the retention ladder, and the naming-pattern lie priced. When a program breaks, these are the tools that keep it honest.",
             "status": "complete",
             "lessonsWritten": 4,
             "plannedLessons": [],
@@ -45050,8 +45050,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10511,
-                "readMins": 53,
+                "words": 10882,
+                "readMins": 54,
                 "concepts": [
                   "the van leaves at dawn: a member cancels the day of departure — the return-code world priced honestly (return -1? a null? the ambiguity when -1 is a legal fee) → Java’s alternative exit path: the method throws; the mission: transfer control from where the error occurred to a handler that can deal with it",
                   "THE HIERARCHY: Throwable → Error + Exception; Exception → RuntimeException + the checked rest; Error = the runtime’s internal failures; RuntimeException = YOUR fault (bad cast, out-of-bounds, null dereference); the checked rest = a bad thing happened to an otherwise good program; the JLS verdict: Error + RuntimeException unchecked, everything else checked",
@@ -45061,7 +45061,7 @@
                 ],
                 "objectives": [
                   "price the return-code world against the throw on the dawn cancellation",
-                  "read the hierarchy and place any exception on its branch (Error, RuntimeException, checked)",
+                  "read the family tree and place any exception on its branch (Error, RuntimeException, checked)",
                   "walk the refund ladder on all three windows and say which throws",
                   "predict the compile verdict on five unhandled calls (the catch-or-declare gate)",
                   "choose the honest door for a given mistake from the five standard exceptions"
@@ -45108,8 +45108,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9189,
-                "readMins": 46,
+                "words": 9560,
+                "readMins": 48,
                 "concepts": [
                   "the roster graduates to a file: roster.txt carries 5 lines, one per member; the read-back census: the fee sum 10,400, the honest mean 2,080; the IO door census: the BYTE doors (InputStream / OutputStream — raw 8-bit, binary) versus the CHARACTER doors (Reader / Writer — text, the charset applied)",
                   "THE CHECKED IO VERDICT: IOException is checked — every file door declares it; FileNotFoundException its subclass (the missing roster.txt caught by its own arm first); the ch.2 Scanner cashed: new Scanner(Path.of(\"roster.txt\")) walking hasNextLine / nextLine / nextInt",
@@ -45118,7 +45118,7 @@
                   "THE MODERN SHORT DOORS: Path.of the modern name (the File class the legacy door); Files.readString returns the WHOLE file as one String; Files.writeString writes it back; Files.lines streams it lazily (the ch.6 streams doorstep); Files.exists; the printf census cashed from ch.2"
                 ],
                 "objectives": [
-                  "read the roster file back and verify the fee census 10,400 / 2,080",
+                  "read the roster file back and check it against the fee census 10,400 / 2,080",
                   "choose the byte or the character door for a given file and justify it",
                   "price the old try/finally way’s three failures on the roster read",
                   "walk a two-resource close order and name the suppressed exception",
@@ -45169,8 +45169,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9439,
-                "readMins": 47,
+                "words": 9838,
+                "readMins": 49,
                 "concepts": [
                   "the roster tool’s old answer was a naming convention: any method spelled lead-something means lead-capable — THE NAMING-PATTERN LIE: the old roster carried 3 methods spelled lead-something (leadKalsubai, leadRajgad, leadCleanup) but only 2 meant it; a misspelled convention fails SILENTLY",
                   "THE STANDING CENSUS CASHED: @Override (the typo-catcher), @FunctionalInterface (the one-abstract-method verifier), @SuppressWarnings (the raw-type silencer), @Deprecated (the sunset marker — the compiler warns at every use) — four standing annotations, each doing work the naming convention cannot",
@@ -45230,8 +45230,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 11002,
-                "readMins": 55,
+                "words": 11396,
+                "readMins": 57,
                 "concepts": [
                   "the unit census: the failure doors (the hierarchy, the checked RefundDeniedException / unchecked RatingBugException, the refund walk 500 / 250 / refused, the multi-catch, the EJ verdicts 69/70/72/75/77), the resource discipline (the roster file 5 lines, the fee sum 10,400 / mean 2,080, the door census, the reverse close order, the suppressed exception, the Files short doors), the wiring layer (the 4 standing annotations, @interface LedCapable maxSeats 24, the reflection read, the retention census, the naming-pattern lie)",
                   "the concept map walked edge by edge: the trip goes wrong → the throw → the hierarchy → the checked verdict → the unchecked verdict → the handler → the resource → the automatic close → the suppressed rider → the metadata → the wiring; the map redrawn as a table: seat | the law it taught | the pinned witness",
@@ -45240,8 +45240,8 @@
                   "the doorstep: ch.6 The Collections and Streams — the List/Set/Map census with cost tables (Data Structures cross-referenced), iterators and the fail-fast discipline, streams as declarative pipelines (Files.lines already streaming), Optional named honestly"
                 ],
                 "objectives": [
-                  "recite the unit census seat by seat with every pinned number (500 / 250 / refused; 21 / 4.2; 10,400 / 2,080; 24)",
-                  "walk the concept map and name each edge’s law",
+                  "recite the unit census seat by seat, with every pinned number ready (500 / 250 / refused; 21 / 4.2; 10,400 / 2,080; 24)",
+                  "walk the concept map and name the law on each edge",
                   "solve the three exam question shapes cold (predict-the-compile, find-the-bug, recognition)",
                   "walk a two-resource close order and name the suppressed rider",
                   "say what chapter 6 adds to the platform (the collections spine)"
@@ -45285,13 +45285,13 @@
                 "termsDefined": 7
               }
             ],
-            "words": 40141
+            "words": 41676
           },
           {
             "number": 6,
             "slug": "the-collections-and-streams",
             "title": "The Collections and Streams",
-            "summary": "The library spine: the collections census with costs (the two-family split, the List/Set/Map censuses with their orders, the sorted trail walk, the O-table, the fail-fast trap, the equals/hashCode contract cashed), the streams as declarative pipelines (the lazy census, the roster priced with its terminals and groupings, the collectors, the EJ judgement), and the Optional honesty (the three factories, the findFirst walks, the consumption census, the anti-pattern census).",
+            "summary": "Where does the club keep all its lists? This chapter met Java's library spine. First the collections census with costs: the two-family split, the List/Set/Map censuses with their orders, the sorted trail walk, the O-table, the fail-fast trap, and the equals/hashCode contract cashed. Then the streams as declarative pipelines — the lazy census, the roster priced with its terminals and groupings, the collectors, and the EJ judgement. Last came the Optional honesty: the three factories, the findFirst walks, the consumption census, and the anti-pattern census. The right shelf, the right walk, the right box — chosen on purpose.",
             "status": "complete",
             "lessonsWritten": 4,
             "plannedLessons": [],
@@ -45303,8 +45303,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 11392,
-                "readMins": 57,
+                "words": 11706,
+                "readMins": 59,
                 "concepts": [
                   "the roster outgrows the array: the library’s answer to which container for which job; the TWO-FAMILY SPLIT — the Collection family (List / Set / Queue) and the separate Map family (a Map is NOT a Collection; its keys arrive only through views)",
                   "the List census: ArrayList (O(1) indexed get, O(n) middle insert, the grown-at-the-end array) versus LinkedList (O(1) at the ends, O(n) indexed access); the insertion order law (Asha, Bala, Chetan, Divya, Esha survives every ArrayList walk); the autoboxing warning (a List of Integer, never a List of int — the 4.3 two-worlds echo)",
@@ -45313,7 +45313,7 @@
                   "the discipline close: the O-TABLE census (ArrayList get O(1) / middle-insert O(n); LinkedList ends O(1) / get O(n); HashSet contains O(1); TreeSet/TreeMap O(log n)); THE FAIL-FAST TRAP — a for-each remove throws ConcurrentModificationException, the Iterator’s own remove() the legal door; Iterable + for-each (the ch.2 loop was the iterator in disguise); the legacy doors (Vector, Stack, Hashtable — kept, never chosen new)"
                 ],
                 "objectives": [
-                  "place each club job on the right family (which Collection, when a Map)",
+                  "place each club job on the right family (which Collection, and when a Map)",
                   "price ArrayList against LinkedList for a given access pattern",
                   "recite the three sets’ orders and the three maps’ orders",
                   "walk the sorted trail census cold (firstKey, lastKey, the 4,386-meter total)",
@@ -45360,8 +45360,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9474,
-                "readMins": 47,
+                "words": 9770,
+                "readMins": 49,
                 "concepts": [
                   "the external loop priced: the for-each census of ch.2 was US walking the container; the stream hands the walk to the library; THE PIPELINE CENSUS: source → intermediate operations (filter, map, sorted — LAZY) → terminal operation (collect, forEach, count — the switch that runs everything)",
                   "THE LAZINESS VERDICT: intermediates do NOTHING until the terminal runs — the pipeline is a recipe, not a computation; the recipe priced on the roster",
@@ -45370,11 +45370,11 @@
                   "the craft close: the lambda cash from 4.2 (a one-abstract-method test per element); the sorted-versus-order verdict (sorted() pays O(n log n) once; a TreeSet pays O(log n) on every insert); parallelStream named with the item 48 caution; the EJ verdicts — item 45 use streams judiciously, item 46 prefer side-effect-free functions"
                 ],
                 "objectives": [
-                  "read a pipeline into its census (source, intermediates, terminal) and say when it runs",
-                  "predict the terminal outputs of the roster’s pipelines cold (2, 4,800, 5, 10,400, 2,080)",
-                  "build the grouping census by city and read back its buckets",
-                  "price laziness honestly: what a filter without a terminal does (nothing)",
-                  "choose loop or stream for a given walk and justify it with items 45/46"
+                  "read a pipeline into its three stations (source, intermediates, terminal) and say when the walk runs",
+                  "predict the roster’s pipeline answers cold (2, 4,800, 5, 10,400, 2,080)",
+                  "build the grouping census by city and read its buckets back",
+                  "price laziness honestly: a filter with no terminal does nothing",
+                  "choose loop or stream for a given walk and justify the choice with items 45 and 46"
                 ],
                 "prerequisites": [
                   "jav-collections-census-costs"
@@ -45419,8 +45419,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9651,
-                "readMins": 48,
+                "words": 10016,
+                "readMins": 50,
                 "concepts": [
                   "the null problem priced: the old find-returns force every caller to remember the check; the forgotten check is the 3.3 NPE; the search that returns null is a contract the type system cannot see",
                   "THE OPTIONAL VERDICT: a container that either holds a value or is empty — the type system carries the absence so the caller CANNOT forget; THE THREE FACTORIES: Optional.of (never null — the NPE at the factory door), Optional.ofNullable (the honest one), Optional.empty (the explicit absence)",
@@ -45429,10 +45429,10 @@
                   "the honesty close: the anti-pattern census — never .get() without the check, never a field, never a parameter; the EJ item 55 verdict: return optionals judiciously — never for fields, never for parameters, never as map keys; the primitives honesty: OptionalInt / OptionalDouble / OptionalLong (an Optional of Integer is a box)"
                 ],
                 "objectives": [
-                  "price the null-return world against the Optional box",
-                  "choose the right factory for a given value and predict the refusal",
-                  "route three searches through findFirst and predict the box each returns",
-                  "distinguish orElse from orElseGet and price both on the tier-Z walk",
+                  "price the old null-return world honestly against the Optional box",
+                  "choose the right factory for a given value, and predict the refusal",
+                  "send three searches through findFirst and predict the box each returns",
+                  "tell orElse from orElseGet, and price both on the tier-Z walk",
                   "recite the anti-pattern census and the EJ 55 verdict"
                 ],
                 "prerequisites": [
@@ -45477,8 +45477,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9387,
-                "readMins": 47,
+                "words": 9652,
+                "readMins": 48,
                 "concepts": [
                   "the unit census: the collections spine (the two-family split, the censuses with their orders, the sorted walk Rajgad 1,318 → Harishchandragad 1,422 → Kalsubai 1,646 with the 4,386-meter census, the O-table, the fail-fast trap), the pipelines (the lazy census, the guides 2 of 5 / 4,800, the terminals 5 / 10,400 / 2,080, the grouping Pune 2 / Delhi 2 / Nashik 1, the ratings 21 / 4.2), the honesty box (the three factories, the findFirst walks Asha / Divya / Chetan, the anti-pattern census, EJ 55)",
                   "the concept map walked edge by edge: the container → the order → the cost → the contract (the 3.2 cash) → the walk (Iterable) → the recipe (the stream) → the laziness → the collector → the absence (the Optional box) → the honesty; the map redrawn as a table: seat | the law it taught | the pinned witness",
@@ -45487,10 +45487,10 @@
                   "the doorstep: ch.7 Concurrency: the JVM Craft — atomicity and visibility priced on a broken counter, the memory model’s happens-before, immutability and safe publication, the executors, the concurrent collections (this chapter’s census made thread-safe)"
                 ],
                 "objectives": [
-                  "recite the unit census seat by seat with every pinned number (4,386; 4,800; 10,400; 2,080; 21 / 4.2)",
-                  "walk the concept map and name each edge’s law",
+                  "recite the unit census seat by seat, with every pinned number ready (4,386; 4,800; 10,400; 2,080; 21 / 4.2)",
+                  "walk the concept map and name the law on each of its ten edges",
                   "solve the three exam question shapes cold (recognition, predict-the-output, find-the-bug)",
-                  "state the laziness verdict and its recipe-not-meal honesty",
+                  "state the laziness verdict — the recipe is not the meal — and prove it on the roster",
                   "say what chapter 7 adds to the census (the thread-safe collections)"
                 ],
                 "prerequisites": [
@@ -45532,7 +45532,7 @@
                 "termsDefined": 12
               }
             ],
-            "words": 39904
+            "words": 41144
           },
           {
             "number": 7,
@@ -114423,14 +114423,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 746,
-      "totalLines": 933460,
+      "srcFilesTracked": 747,
+      "totalLines": 935326,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 888565,
+        "src/data/library (content model + books)": 890431,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -225938,6 +225938,179 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "d0b6034cb386bdf51fc0242972ec75580190f8db",
+      "short": "d0b6034c",
+      "date": "2026-12-30 02:58",
+      "message": "eli5 retrofit lane: RUN 11 ch.5 'Exceptions, IO and Annotations' CLOSED COMPLETE 4/4 — jav51/jav52/jav53/jav5R agents first-try (+371/+371/+399/+394, +1,535 words, every lesson grew: 10882/9560/9838/11396); the stitched seat checkers ALL CHECKS PASS x4 serial; chapter census ZERO DRIFT (pins/keys/answers/SVG hashes held); scoped tsc 0 (tsconfig.jav-ch05.json) + eslint 0; lib:pack v2 9,120,420 words (+1,535 exact) + lib:check PASS; the ch.5 battery 8/8 via scripts/e2e-eli5-jav-focused.sh at the 2200-heap window (quiz 5/5 on the seated keys [3,2,0,4,1]/[4,3,0,1,2]/[4,3,2,0,1]/[3,4,2,1,0], overflowX 0 at 1280+390, console 0, ELI5 markers 2/20/14/6); VLM 5.1 light+dark PASS; the chapter summary re-voiced in-wave (the tail keeps every pinned token); pushed at the chapter checkpoint per amendment 20; no token",
+      "filesChanged": 6,
+      "insertions": 818,
+      "deletions": 818,
+      "files": [
+        {
+          "path": "docs/research/eli5-jav-ch05-wip/part-eli5-jav51.ts",
+          "add": 101,
+          "del": 101
+        },
+        {
+          "path": "docs/research/eli5-jav-ch05-wip/part-eli5-jav52.ts",
+          "add": 64,
+          "del": 64
+        },
+        {
+          "path": "docs/research/eli5-jav-ch05-wip/part-eli5-jav53.ts",
+          "add": 108,
+          "del": 108
+        },
+        {
+          "path": "docs/research/eli5-jav-ch05-wip/part-eli5-jav5R.ts",
+          "add": 135,
+          "del": 135
+        },
+        {
+          "path": "docs/research/eli5-jav-ch05-wip/tail.txt",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/ch-05.ts",
+          "add": 409,
+          "del": 409
+        }
+      ]
+    },
+    {
+      "sha": "964544fa9e3255c268d5a7cc89732acd0c544908",
+      "short": "964544fa",
+      "date": "2026-12-30 03:26",
+      "message": "eli5 retrofit lane: RUN 11 ch.6 'The Collections and Streams' CLOSED COMPLETE 4/4 — jav61/jav62/jav63/jav6R agents first-try (+314/+296/+365/+265, +1,240 words, every lesson grew: 11706/9770/10016/9652); the stitched seat checkers ALL CHECKS PASS x4 serial; chapter census ZERO DRIFT; scoped tsc 0 (tsconfig.jav-ch06.json) + eslint 0; lib:pack v3 9,121,660 words (+1,240 exact) + lib:check PASS; one transient build OOM retried clean (exit 0); the ch.6 battery 8/8 via scripts/e2e-eli5-jav-focused.sh at the 2200-heap window (quiz 5/5 on the seated keys [0,3,1,1,4]/[2,1,4,0,0]/[4,0,3,2,2]/[3,4,0,1,2], overflowX 0 at 1280+390, console 0, ELI5 markers 2/2/4/6); VLM 6.1 light+dark PASS; the chapter summary re-voiced in-wave; pushed at the chapter checkpoint per amendment 20; no token",
+      "filesChanged": 6,
+      "insertions": 1044,
+      "deletions": 1044,
+      "files": [
+        {
+          "path": "docs/research/eli5-jav-ch06-wip/part-eli5-jav61.ts",
+          "add": 77,
+          "del": 77
+        },
+        {
+          "path": "docs/research/eli5-jav-ch06-wip/part-eli5-jav62.ts",
+          "add": 119,
+          "del": 119
+        },
+        {
+          "path": "docs/research/eli5-jav-ch06-wip/part-eli5-jav63.ts",
+          "add": 132,
+          "del": 132
+        },
+        {
+          "path": "docs/research/eli5-jav-ch06-wip/part-eli5-jav6R.ts",
+          "add": 193,
+          "del": 193
+        },
+        {
+          "path": "docs/research/eli5-jav-ch06-wip/tail.txt",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/ch-06.ts",
+          "add": 522,
+          "del": 522
+        }
+      ]
+    },
+    {
+      "sha": "e40b668e72f516e51864af35518ec103e7012133",
+      "short": "e40b668e",
+      "date": "2026-12-30 03:27",
+      "message": "eng lane RUN 54 run-end — machine-design ch.1 'The Design Discipline' CLOSED COMPLETE 3 of 3 AND THE BOOK OPENED (chs 2-9 planned): md101 + md102 swarm-staged whole FIRST-TRY (the lane's first swarm seats since the degraded-gateway cycle began) and md103 orchestrator direct-write after its seat died empty; all three BORN ELI5 (7,346 / 7,395 / 6,387 counted words, keys [4,4,3,2,0] / [4,3,1,4,0] / [1,3,2,4,2] free vs the LIVE census 1,190/838, pairwise 3/5/3); the pin engine 87/87 pre-prose (5 hand-constant slips caught: 15.635280 / 2.094395 / 11.055813 / 22.111626 / 18.499913); assemble_md1.py + book.ts swap (planned ch.1 object replaced, STATUS -> IN PROGRESS); verify-md-ch01.ts 54/54 (two honest mid-gate fixes: the 'R10 step' staircase-probe reword, the F6 tuple type); scoped tsc 0 (tsconfig.md-ch01.json; bun install re-run after the node_modules wipe); eslint 0; lib:pack 1,193 (+3 EXACT, pack v171) + lib:check PASS (one SIGKILL'd pack ridden — kill-fleet-first order restored); BUILD 0; e2e-md1.sh 3/3 LESSON OK x3 modes (quiz 5/5 on the seated keys, overflow 0 at 1280+390, console 0, caret 0, raw-$ 0, KaTeX 0); the amendment-16 SVG audit 0 issues across 25 SVGs after three at-source cycles (21 + 25 + 2 flags ridden down in the parts); VLM dark sample CLEAN; reference-scan-first: 5 SOURCE_LOG keys (Shigley LoC ECIP REAL BOOK, Khurmi 12-consideration REAL BOOK register, ASME B1.1/B18/B30, Kirsch 1898 + Peterson, FoS band); bank-first b2ad8f17 pushed pre-prose; ledgers: PROGRESS +engRun54 (both copies), WORKLOG + SOURCE_LOG + DETAILED_LOG (root + twins), WORK_INVENTORY regenerated; the pointer -> RUN 55 (md ch.2 'Static Loading and the Failure Theories' WHOLE); no token",
+      "filesChanged": 16,
+      "insertions": 6516,
+      "deletions": 2125,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 1049,
+          "del": 1037
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 1051,
+          "del": 1039
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 677,
+          "del": 30
+        },
+        {
+          "path": "docs/research/md-ch01-wip/part-md101.ts",
+          "add": 634,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch01-wip/part-md102.ts",
+          "add": 546,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch01-wip/part-md103.ts",
+          "add": 614,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/machine-design/book.ts",
+          "add": 6,
+          "del": 15
+        },
+        {
+          "path": "src/data/library/books/engineering/machine-design/ch-01.ts",
+          "add": 1865,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.md-ch01.json",
+          "add": 10,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -225947,7 +226120,7 @@
     "chaptersWritten": 268,
     "chaptersInProgress": 0,
     "lessonsWritten": 1193,
-    "wordsAuthored": 9140015,
+    "wordsAuthored": 9142790,
     "termsDefined": 10577,
     "quizItems": 5965,
     "exerciseQuestions": 13869,
