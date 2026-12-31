@@ -1,0 +1,18 @@
+// ---------------------------------------------------------------------------
+// Chapter 10 export
+// ---------------------------------------------------------------------------
+
+export const chapter10: Chapter = {
+  number: 10,
+  slug: 'the-synthesis-and-the-doorstep',
+  title: 'The Synthesis and the Doorstep',
+  summary: 'The whole book on one page, told small: the manager is a maker of illusions \u2014 the exclusive machine, endless memory, durable named files \u2014 kept alive over honest hardware. The craft census walks the whole toolkit one last time (processes, scheduling, locks, deadlock, memory, files, the practice pole, protection and virtual machines \u2014 each with its home-first picture: one swing, sand timers, one kitchen, the castle of round walls, the babysitter for computers), and the doorsteps name where the subject walks next \u2014 distributed systems and cloud computing \u2014 many machines pretending, once more, to be one.',
+  status: 'complete',
+  lessons: [
+  lesson101,
+  lesson102,
+  lesson103,
+  lesson10R
+  ],
+  plannedLessons: [],
+}

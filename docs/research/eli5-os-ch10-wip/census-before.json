@@ -1,0 +1,372 @@
+{
+ "chapter": {
+  "number": 10,
+  "slug": "the-synthesis-and-the-doorstep",
+  "title": "The Synthesis and the Doorstep",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_10.1": {
+  "number": "10.1",
+  "title": "The Manager on One Page",
+  "id": "os-manager-on-one-page",
+  "prereq": [
+   "os-unit-9-completion-review",
+   "os-a-linux-boots-the-live-tour"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch20",
+   "cs-os-osc10e-ch16-18"
+  ],
+  "concepts": [
+   "the one-page ladder: ten chapters, each with its flagship mechanism",
+   "the arc census: boot to synthesis, ten stations",
+   "the Linux case study: 1991, the 80386, the LKM discipline",
+   "the echoes: task_struct, the scheduler, the ext journal, the protection masks",
+   "the synthesis honesty: the book\u2019s machinery IS the living system\u2019s"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>callout>heading>para>para>figure>para>para>table>example>callout>terms>heading>para>para>para>figure>para>para>example>callout>para>heading>para>para>callout>para>list>callout>para>algorithm>para>para>equation>figure>table>para>para>callout>terms>heading>para>para>callout>para>heading>para>para>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 27,
+   "callout": 8,
+   "figure": 3,
+   "table": 2,
+   "example": 2,
+   "terms": 2,
+   "list": 1,
+   "algorithm": 1,
+   "equation": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "91dfe99358d5345e",
+   "f83c0904c380f697",
+   "30c9c7220948eb77"
+  ],
+  "quizKeys": [
+   0,
+   1,
+   4,
+   3,
+   2
+  ],
+  "exerciseAnswers": [
+   "ten rungs \u2014 ch.1 boot (the mode bit and the trap census) through ch.10 synthesis (the synthesis itself); the order is the pinned arc.",
+   "boot ch.1 \u00b7 process ch.2 \u00b7 schedule ch.3 \u00b7 synchronize ch.4 \u00b7 deadlock ch.5 \u00b7 memory ch.6 \u00b7 file ch.7 \u00b7 practice ch.8 \u00b7 guard ch.9 \u00b7 synthesis ch.10.",
+   "1991, Linus Torvalds, the 80386 \u2014 the first true 32-bit Intel processor \u2014 and a first release with NO networking that ran only on 80386-compatible machines.",
+   "reserve kernel memory, resolve every unresolved reference against the exported symbol table or reject, copy in, then register via the startup routine and reserve hardware resources \u2014 all in kernel mode.",
+   "kernel mode/user mode \u00b7 task_struct \u00b7 CFS \u00b7 the ext-family journal \u00b7 the protection mask with UID and GID \u00b7 kernel virtualization support.",
+   "boot the trap census \u00b7 process fork/exec and the PCB \u00b7 schedule the trace segment \u00b7 synchronize the mutex \u00b7 deadlock the ordering that keeps the four conditions open \u00b7 memory the page walk \u00b7 file the inode and journal \u00b7 practice the tree and the permission bits \u00b7 guard the matrix row \u00b7 synthesis the closed arc.",
+   "literal: task_struct, kernel/user mode, CFS, the ext journal, the protection mask, virtualization support; renamed with the invariant intact: Peterson \u2192 spinlocks and semaphores; Banker \u2192 the analysis engine of 10.2 \u2014 the book built the living machinery under teaching names."
+  ],
+  "termNames": [
+   "synthesis",
+   "flagship mechanism",
+   "the one-page ladder",
+   "the arc",
+   "echo",
+   "case study",
+   "monolithic kernel",
+   "loadable kernel module",
+   "exported symbol",
+   "task_struct",
+   "CFS",
+   "virtual file system",
+   "protection mask"
+  ],
+  "tableShapes": [
+   [
+    4,
+    10
+   ],
+   [
+    3,
+    10
+   ]
+  ]
+ },
+ "lesson_10.2": {
+  "number": "10.2",
+  "title": "The Craft Census",
+  "id": "os-craft-census",
+  "prereq": [
+   "os-manager-on-one-page",
+   "os-algorithm-census-gantt"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch5-6",
+   "cs-os-osc10e-ch16-18"
+  ],
+  "concepts": [
+   "the four GATE numerical types: Gantt traces, banker\u2019s tables, fault arithmetic, fork counts",
+   "the Gantt cousin: W/X/Y/Z at 13.5 vs 9.5 average wait",
+   "the Banker cousin: the P2 -> P3 -> P1 safe walk and the stuck state",
+   "the EAT cousin: 140 ns at the 80-percent hit",
+   "the fork cousin: 4 forks, 16 processes, 15 children"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>callout>para>terms>heading>para>para>para>para>figure>table>formula>example>callout>para>callout>para>heading>para>para>para>derivation>table>para>figure>algorithm>example>para>para>callout>para>terms>callout>para>heading>para>para>equation>formula>para>para>para>example>terms>para>heading>para>table>para>list>para>callout>para>callout>heading>para>para>callout>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 30,
+   "callout": 8,
+   "terms": 3,
+   "figure": 2,
+   "table": 3,
+   "formula": 2,
+   "example": 3,
+   "derivation": 1,
+   "algorithm": 1,
+   "equation": 1,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "9277e2167939662a",
+   "9680b73a8586a799"
+  ],
+  "quizKeys": [
+   0,
+   3,
+   2,
+   1,
+   4
+  ],
+  "exerciseAnswers": [
+   "FCFS \u2014 waits [0, 10, 14, 30], turnarounds [10, 14, 30, 38], averages 13.5 / 23 \u00b7 SJF \u2014 waits [0, 4, 12, 22], turnarounds [4, 12, 22, 38], averages 9.5 / 19 \u00b7 SJF saves 16 wait-seconds, the gap 4.0",
+   "$2^{4} = 16$ processes \u2014 15 children + the 1 original",
+   "Need P1 (7,4) \u00b7 P2 (1,2) \u00b7 P3 (1,1) \u2014 the safe sequence P2 \u2192 P3 \u2192 P1, Work ending (8,7) = (3,3) + (5,4) \u2014 SAFE",
+   "no process\u2019s Need fits (0,1) \u2014 P1 (7,4), P2 (1,2) and P3 (1,1) all fail on R1 \u2014 UNSAFE: the stuck state, no first candidate",
+   "EAT = 0.8 \u00d7 120 + 0.2 \u00d7 220 = 96 + 44 = 140 ns \u2014 40 ns above the raw 100-ns access",
+   "Gantt 9.5 vs 13.5 (gap 4.0, saving 16 wait-seconds) \u00b7 Banker P2 \u2192 P3 \u2192 P1 \u2192 (8,7) SAFE \u00b7 EAT 140 ns \u00b7 fork 16 processes, 15 children"
+  ],
+  "termNames": [
+   "craft census",
+   "repriced cold",
+   "cousin",
+   "Gantt trace",
+   "waiting time",
+   "turnaround time",
+   "burst time",
+   "Banker\u2019s algorithm",
+   "safe state",
+   "safety sequence",
+   "unsafe state",
+   "Need",
+   "effective access time (EAT)",
+   "TLB hit ratio",
+   "fork count"
+  ],
+  "tableShapes": [
+   [
+    6,
+    5
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    3,
+    4
+   ]
+  ]
+ },
+ "lesson_10.3": {
+  "number": "10.3",
+  "title": "The Doorsteps: Distributed and Cloud",
+  "id": "os-doorsteps-distributed-cloud",
+  "prereq": [
+   "os-craft-census",
+   "os-virtual-machines-manager-managed"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch19",
+   "cs-os-osc10e-ch20"
+  ],
+  "concepts": [
+   "the definition census: loosely coupled nodes, local against remote",
+   "the advantages census: resource sharing, computation speedup, reliability",
+   "the transport census: UDP against TCP; the migration trio",
+   "the five design issues: failure detection, reconfiguration, recovery, transparency, scalability",
+   "the five-nines ladder: 3.65 days to 5.256 minutes, the 1,000x span",
+   "the doorsteps: Distributed Systems networks the managers, Cloud Computing rents them"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>callout>para>terms>para>figure>para>heading>para>para>para>callout>para>callout>example>table>para>heading>para>para>para>callout>table>para>para>para>para>table>terms>callout>para>heading>para>para>para>callout>para>figure>para>para>para>example>para>terms>callout>heading>para>para>algorithm>para>callout>para>para>para>terms>para>callout>heading>para>derivation>figure>para>formula>table>callout>para>para>callout>para>para>para>para>callout>callout>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 41,
+   "callout": 13,
+   "terms": 5,
+   "figure": 3,
+   "example": 2,
+   "table": 4,
+   "algorithm": 1,
+   "derivation": 1,
+   "formula": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "6bdce7ad84db0d5a",
+   "29c76bdfc4b00e08",
+   "f6f5ff4855b8b18e"
+  ],
+  "quizKeys": [
+   0,
+   4,
+   1,
+   2,
+   3
+  ],
+  "exerciseAnswers": [
+   "loosely coupled nodes on a communication network \u00b7 the rest REMOTE, its own LOCAL \u00b7 client-server, peer-to-peer, hybrid",
+   "525.6 minutes = 8.76 hours a year; each added nine divides the downtime by ten",
+   "the clock-tick feed rides UDP; the file rides TCP \u2014 reliability is a purchase, not a default",
+   "computation migration \u2014 three requests out, three small results back, by the transfer-time rule",
+   "detect (heartbeat, THAT not WHICH) \u2192 reconfigure (broadcast, stop using, elect \u2014 beware two coordinators) \u2192 recover (announce, catch up, rejoin), with transparency and scalability standing over the whole walk",
+   "5,256 min \u00b7 525.6 min \u00b7 52.56 min \u00b7 5.256 min \u2014 a 1,000\u00d7 span; the promise prices reliability, bought with redundancy in hardware and data",
+   "Distributed Systems networks the managers \u00b7 Cloud Computing rents them at scale \u00b7 IaaS/PaaS/SaaS belongs to the Cloud Computing book (declared, not duplicated) \u00b7 the case studies continue on the Drive"
+  ],
+  "termNames": [
+   "distributed system",
+   "node",
+   "LOCAL",
+   "REMOTE",
+   "client-server",
+   "peer-to-peer",
+   "hybrid",
+   "LAN",
+   "WAN",
+   "naming and name resolution",
+   "UDP",
+   "TCP",
+   "port number",
+   "network operating system",
+   "distributed operating system",
+   "data migration",
+   "computation migration",
+   "process migration",
+   "the transfer-time rule",
+   "failure detection",
+   "reconfiguration",
+   "recovery from failure",
+   "transparency",
+   "scalability",
+   "distributed file system (DFS)",
+   "Distributed Systems (the doorstep)",
+   "Cloud Computing (the doorstep)",
+   "the IaaS/PaaS/SaaS ladder",
+   "availability (the nines)",
+   "five nines"
+  ],
+  "tableShapes": [
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    5,
+    4
+   ]
+  ]
+ },
+ "lesson_10.R": {
+  "number": "10.R",
+  "title": "Unit 10 and Book Completion Review",
+  "id": "os-unit-10-book-completion-review",
+  "prereq": [
+   "os-manager-on-one-page",
+   "os-craft-census",
+   "os-doorsteps-distributed-cloud"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch19",
+   "cs-os-osc10e-ch20"
+  ],
+  "concepts": [
+   "the unit census: three seats, three engines",
+   "the book-completion census: 10 of 10 chapters, 47 lessons",
+   "the concept map: the whole arc from trap census to doorstep",
+   "the bloodlines recalled: convenience vs efficiency, mechanism vs policy, the illusionist",
+   "the self-test ladder across all three seats",
+   "the shelf doorstep: Distributed Systems and Cloud Computing next"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "para>para>para>callout>heading>para>table>para>example>figure>para>heading>para>para>para>figure>example>para>para>para>para>heading>para>para>para>figure>callout>terms>heading>para>para>para>formula>formula>para>heading>para>list>figure>para>heading>para>para>para>para>callout>quiz>exercises",
+  "blockCounts": {
+   "para": 26,
+   "callout": 3,
+   "heading": 6,
+   "table": 1,
+   "example": 2,
+   "figure": 4,
+   "terms": 1,
+   "formula": 2,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "df3e57635171fc18",
+   "2a42bf465e0b539c",
+   "4090102a5cc858c1",
+   "e422f5ad089b612f"
+  ],
+  "quizKeys": [
+   2,
+   1,
+   0,
+   3,
+   4
+  ],
+  "exerciseAnswers": [
+   "One request, ten stations: the trap (ch.1) admits it, fork/exec/wait (ch.2) embodies it, the Gantt trace (ch.3) schedules it, semaphores or monitors (ch.4) fence its sharing, the four conditions and the Banker walk (ch.5) keep it unstuck, the page walk and the TLB (ch.6) give it memory, the inode ladder and the journal (ch.7) persist it, the single tree and the permissions (ch.8) ground it in practice, the access matrix and the hypervisor ladder (ch.9) guard it \u2014 and ch.10 draws the whole as one page.",
+   "10 of 10 chapters, 47 lessons \u2014 5 + 5 + 4 + 5 + 5 + 5 + 5 + 5 + 4 + 4 = 47; the four-seat chapters are ch.3, ch.9 and ch.10; and the review seat counts because it is a taught lesson in its own right, not a colophon.",
+   "Loosely coupled nodes on a communication network, each seeing the rest as remote and its own as local; client-server, peer-to-peer, hybrid; resource sharing, computation speedup (with load balancing), reliability (with redundancy in hardware and data) \u2014 and the nines ladder prices the reliability advantage.",
+   "1991, Linus Torvalds, a small self-contained kernel for the 80386 \u2014 the first true 32-bit Intel processor; the first release had no networking and ran only on 80386-compatible Intel processors; the echoes: task_struct/PCB, CFS/scheduling, ext-family journaling/ch.7, LKM/ch.1.",
+   "FCFS M, N, O, P: waits 0, 6, 18, 21 \u2014 average 11.25; turnarounds 6, 18, 21, 30 \u2014 average 18.75. SJF O, M, P, N: waits 0, 3, 9, 18 \u2014 average 7.5; turnarounds 3, 9, 18, 30 \u2014 average 15. SJF saves 15 wait-seconds; the average-wait gap is 3.75; both turnaround averages equal their wait average plus the 7.5 mean burst.",
+   "Need: Q1 (2,2), Q2 (3,2), Q3 (3,2); the system total is (7,6); the walk Q1 \u2192 Q2 \u2192 Q3 takes Available (3,2) \u2192 (4,4) \u2192 (6,5) \u2192 (7,6), equalling the total \u2014 SAFE; with Available (1,1) no first candidate exists \u2014 the stuck state.",
+   "Hit path 15 + 90 = 105 ns; miss path 15 + 2 \u00d7 90 = 195 ns; EAT = 0.9 \u00d7 105 + 0.1 \u00d7 195 = 94.5 + 19.5 = 114 ns \u2014 against the pinned 140 ns, the faster TLB, faster memory and higher hit rate buy 26 ns, with the hit rate the biggest lever.",
+   "99.95% of a 525,600-minute year leaves 525,600 \u00d7 0.0005 = 262.8 minutes = 4.38 hours down \u2014 exactly half the three-nines figure, slotted between 8.76 hours and 52.56 minutes on the pinned ladder, whose 1,000\u00d7 span from two nines to five is unchanged.",
+   "Five forks \u2192 $2^{5} = 32$ processes \u2014 31 children plus the 1 original, the 31 children matching the 1 + 2 + 4 + 8 + 16 = 31 fork() calls executed; the pinned four-fork cousin gives $2^{4} = 16$ (15 children), and two calls would give 4.",
+   "(a) data migration, whole-file; (b) data migration, partial on demand \u2014 the demand-paging cousin; (c) computation migration by RPC; (d) process migration for load balancing; (e) process migration, explicit \u2014 the tell: what crosses the wire, bytes, a call or a process.",
+   "Distributed Systems networks the managers; Cloud Computing rents them at scale, the IaaS/PaaS/SaaS theory belonging to the Cloud Computing book (declared, not duplicated); ch.9\u2019s virtual machines are handed over at the door and the case studies continue on the Drive; the manager\u2019s arc ends where the network\u2019s begins."
+  ],
+  "termNames": [
+   "the one-page ladder",
+   "the craft census",
+   "the migration trio",
+   "the five design issues",
+   "the five-nines ladder",
+   "mechanism versus policy",
+   "the book-completion census",
+   "spaced repetition"
+  ],
+  "tableShapes": [
+   [
+    5,
+    11
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "10.1": 10352,
+  "10.2": 8554,
+  "10.3": 12191,
+  "10.R": 10501
+ }
+}

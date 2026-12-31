@@ -2823,3 +2823,4 @@ docs/research/tm-ch05-wip/*.expanded.json
 !/scripts/verify-pol-ch07.ts
 !/scripts/e2e-pol7.sh
 !/scripts/e2e-pol7-lesson.page.js
+!/docs/research/eli5-os-ch10-wip/

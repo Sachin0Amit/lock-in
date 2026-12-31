@@ -1,0 +1,110 @@
+lesson_10.3
+{
+ "number": "10.3",
+ "title": "The Doorsteps: Distributed and Cloud",
+ "id": "os-doorsteps-distributed-cloud",
+ "prereq": [
+  "os-craft-census",
+  "os-virtual-machines-manager-managed"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch19",
+  "cs-os-osc10e-ch20"
+ ],
+ "concepts": [
+  "the definition census: loosely coupled nodes, local against remote",
+  "the advantages census: resource sharing, computation speedup, reliability",
+  "the transport census: UDP against TCP; the migration trio",
+  "the five design issues: failure detection, reconfiguration, recovery, transparency, scalability",
+  "the five-nines ladder: 3.65 days to 5.256 minutes, the 1,000x span",
+  "the doorsteps: Distributed Systems networks the managers, Cloud Computing rents them"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>callout>para>terms>para>figure>para>heading>para>para>para>callout>para>callout>example>table>para>heading>para>para>para>callout>table>para>para>para>para>table>terms>callout>para>heading>para>para>para>callout>para>figure>para>para>para>example>para>terms>callout>heading>para>para>algorithm>para>callout>para>para>para>terms>para>callout>heading>para>derivation>figure>para>formula>table>callout>para>para>callout>para>para>para>para>callout>callout>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 41,
+  "callout": 13,
+  "terms": 5,
+  "figure": 3,
+  "example": 2,
+  "table": 4,
+  "algorithm": 1,
+  "derivation": 1,
+  "formula": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "6bdce7ad84db0d5a",
+  "29c76bdfc4b00e08",
+  "f6f5ff4855b8b18e"
+ ],
+ "quizKeys": [
+  0,
+  4,
+  1,
+  2,
+  3
+ ],
+ "exerciseAnswers": [
+  "loosely coupled nodes on a communication network \u00b7 the rest REMOTE, its own LOCAL \u00b7 client-server, peer-to-peer, hybrid",
+  "525.6 minutes = 8.76 hours a year; each added nine divides the downtime by ten",
+  "the clock-tick feed rides UDP; the file rides TCP \u2014 reliability is a purchase, not a default",
+  "computation migration \u2014 three requests out, three small results back, by the transfer-time rule",
+  "detect (heartbeat, THAT not WHICH) \u2192 reconfigure (broadcast, stop using, elect \u2014 beware two coordinators) \u2192 recover (announce, catch up, rejoin), with transparency and scalability standing over the whole walk",
+  "5,256 min \u00b7 525.6 min \u00b7 52.56 min \u00b7 5.256 min \u2014 a 1,000\u00d7 span; the promise prices reliability, bought with redundancy in hardware and data",
+  "Distributed Systems networks the managers \u00b7 Cloud Computing rents them at scale \u00b7 IaaS/PaaS/SaaS belongs to the Cloud Computing book (declared, not duplicated) \u00b7 the case studies continue on the Drive"
+ ],
+ "termNames": [
+  "distributed system",
+  "node",
+  "LOCAL",
+  "REMOTE",
+  "client-server",
+  "peer-to-peer",
+  "hybrid",
+  "LAN",
+  "WAN",
+  "naming and name resolution",
+  "UDP",
+  "TCP",
+  "port number",
+  "network operating system",
+  "distributed operating system",
+  "data migration",
+  "computation migration",
+  "process migration",
+  "the transfer-time rule",
+  "failure detection",
+  "reconfiguration",
+  "recovery from failure",
+  "transparency",
+  "scalability",
+  "distributed file system (DFS)",
+  "Distributed Systems (the doorstep)",
+  "Cloud Computing (the doorstep)",
+  "the IaaS/PaaS/SaaS ladder",
+  "availability (the nines)",
+  "five nines"
+ ],
+ "tableShapes": [
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   5,
+   4
+  ]
+ ],
+ "words": 12191
+}

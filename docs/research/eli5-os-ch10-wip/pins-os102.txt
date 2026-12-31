@@ -1,0 +1,90 @@
+lesson_10.2
+{
+ "number": "10.2",
+ "title": "The Craft Census",
+ "id": "os-craft-census",
+ "prereq": [
+  "os-manager-on-one-page",
+  "os-algorithm-census-gantt"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch5-6",
+  "cs-os-osc10e-ch16-18"
+ ],
+ "concepts": [
+  "the four GATE numerical types: Gantt traces, banker\u2019s tables, fault arithmetic, fork counts",
+  "the Gantt cousin: W/X/Y/Z at 13.5 vs 9.5 average wait",
+  "the Banker cousin: the P2 -> P3 -> P1 safe walk and the stuck state",
+  "the EAT cousin: 140 ns at the 80-percent hit",
+  "the fork cousin: 4 forks, 16 processes, 15 children"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>callout>para>terms>heading>para>para>para>para>figure>table>formula>example>callout>para>callout>para>heading>para>para>para>derivation>table>para>figure>algorithm>example>para>para>callout>para>terms>callout>para>heading>para>para>equation>formula>para>para>para>example>terms>para>heading>para>table>para>list>para>callout>para>callout>heading>para>para>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 30,
+  "callout": 8,
+  "terms": 3,
+  "figure": 2,
+  "table": 3,
+  "formula": 2,
+  "example": 3,
+  "derivation": 1,
+  "algorithm": 1,
+  "equation": 1,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "9277e2167939662a",
+  "9680b73a8586a799"
+ ],
+ "quizKeys": [
+  0,
+  3,
+  2,
+  1,
+  4
+ ],
+ "exerciseAnswers": [
+  "FCFS \u2014 waits [0, 10, 14, 30], turnarounds [10, 14, 30, 38], averages 13.5 / 23 \u00b7 SJF \u2014 waits [0, 4, 12, 22], turnarounds [4, 12, 22, 38], averages 9.5 / 19 \u00b7 SJF saves 16 wait-seconds, the gap 4.0",
+  "$2^{4} = 16$ processes \u2014 15 children + the 1 original",
+  "Need P1 (7,4) \u00b7 P2 (1,2) \u00b7 P3 (1,1) \u2014 the safe sequence P2 \u2192 P3 \u2192 P1, Work ending (8,7) = (3,3) + (5,4) \u2014 SAFE",
+  "no process\u2019s Need fits (0,1) \u2014 P1 (7,4), P2 (1,2) and P3 (1,1) all fail on R1 \u2014 UNSAFE: the stuck state, no first candidate",
+  "EAT = 0.8 \u00d7 120 + 0.2 \u00d7 220 = 96 + 44 = 140 ns \u2014 40 ns above the raw 100-ns access",
+  "Gantt 9.5 vs 13.5 (gap 4.0, saving 16 wait-seconds) \u00b7 Banker P2 \u2192 P3 \u2192 P1 \u2192 (8,7) SAFE \u00b7 EAT 140 ns \u00b7 fork 16 processes, 15 children"
+ ],
+ "termNames": [
+  "craft census",
+  "repriced cold",
+  "cousin",
+  "Gantt trace",
+  "waiting time",
+  "turnaround time",
+  "burst time",
+  "Banker\u2019s algorithm",
+  "safe state",
+  "safety sequence",
+  "unsafe state",
+  "Need",
+  "effective access time (EAT)",
+  "TLB hit ratio",
+  "fork count"
+ ],
+ "tableShapes": [
+  [
+   6,
+   5
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   3,
+   4
+  ]
+ ],
+ "words": 8554
+}

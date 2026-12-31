@@ -1,0 +1,84 @@
+lesson_10.1
+{
+ "number": "10.1",
+ "title": "The Manager on One Page",
+ "id": "os-manager-on-one-page",
+ "prereq": [
+  "os-unit-9-completion-review",
+  "os-a-linux-boots-the-live-tour"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch20",
+  "cs-os-osc10e-ch16-18"
+ ],
+ "concepts": [
+  "the one-page ladder: ten chapters, each with its flagship mechanism",
+  "the arc census: boot to synthesis, ten stations",
+  "the Linux case study: 1991, the 80386, the LKM discipline",
+  "the echoes: task_struct, the scheduler, the ext journal, the protection masks",
+  "the synthesis honesty: the book\u2019s machinery IS the living system\u2019s"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>callout>heading>para>para>figure>para>para>table>example>callout>terms>heading>para>para>para>figure>para>para>example>callout>para>heading>para>para>callout>para>list>callout>para>algorithm>para>para>equation>figure>table>para>para>callout>terms>heading>para>para>callout>para>heading>para>para>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 27,
+  "callout": 8,
+  "figure": 3,
+  "table": 2,
+  "example": 2,
+  "terms": 2,
+  "list": 1,
+  "algorithm": 1,
+  "equation": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "91dfe99358d5345e",
+  "f83c0904c380f697",
+  "30c9c7220948eb77"
+ ],
+ "quizKeys": [
+  0,
+  1,
+  4,
+  3,
+  2
+ ],
+ "exerciseAnswers": [
+  "ten rungs \u2014 ch.1 boot (the mode bit and the trap census) through ch.10 synthesis (the synthesis itself); the order is the pinned arc.",
+  "boot ch.1 \u00b7 process ch.2 \u00b7 schedule ch.3 \u00b7 synchronize ch.4 \u00b7 deadlock ch.5 \u00b7 memory ch.6 \u00b7 file ch.7 \u00b7 practice ch.8 \u00b7 guard ch.9 \u00b7 synthesis ch.10.",
+  "1991, Linus Torvalds, the 80386 \u2014 the first true 32-bit Intel processor \u2014 and a first release with NO networking that ran only on 80386-compatible machines.",
+  "reserve kernel memory, resolve every unresolved reference against the exported symbol table or reject, copy in, then register via the startup routine and reserve hardware resources \u2014 all in kernel mode.",
+  "kernel mode/user mode \u00b7 task_struct \u00b7 CFS \u00b7 the ext-family journal \u00b7 the protection mask with UID and GID \u00b7 kernel virtualization support.",
+  "boot the trap census \u00b7 process fork/exec and the PCB \u00b7 schedule the trace segment \u00b7 synchronize the mutex \u00b7 deadlock the ordering that keeps the four conditions open \u00b7 memory the page walk \u00b7 file the inode and journal \u00b7 practice the tree and the permission bits \u00b7 guard the matrix row \u00b7 synthesis the closed arc.",
+  "literal: task_struct, kernel/user mode, CFS, the ext journal, the protection mask, virtualization support; renamed with the invariant intact: Peterson \u2192 spinlocks and semaphores; Banker \u2192 the analysis engine of 10.2 \u2014 the book built the living machinery under teaching names."
+ ],
+ "termNames": [
+  "synthesis",
+  "flagship mechanism",
+  "the one-page ladder",
+  "the arc",
+  "echo",
+  "case study",
+  "monolithic kernel",
+  "loadable kernel module",
+  "exported symbol",
+  "task_struct",
+  "CFS",
+  "virtual file system",
+  "protection mask"
+ ],
+ "tableShapes": [
+  [
+   4,
+   10
+  ],
+  [
+   3,
+   10
+  ]
+ ],
+ "words": 10352
+}
