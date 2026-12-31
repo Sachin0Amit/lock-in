@@ -6588,5 +6588,16 @@
   "research": "upsc-cse + ugc-net upgraded add-only from OFFICIAL sources: the CEC and Other ECs Act 2023 (sansad.in bill text + indiacode + the PRS brief: PM + LoP + a Cabinet Minister, the Cabinet Secretary's search committee of five, 6-or-65 no re-appointment, Cabinet-Secretary pay, CEC removal SC-judge-like), the 16th Finance Commission (fincomindia.nic.in Vol 1 + PRS: Panagariya, 41% for 2026-31, set up 31 December 2023, tabled 1 February 2026), and the ECI's 2022 presidential result sheet (hindi.eci.gov.in: 4,803 = 771 + 4,032; Murmu 676,803; Sinha 380,177; total 1,056,980; margin 296,626). SOURCE_LOG source:pol-ch7-ground banked. 69 exams / 57 researched.",
   "collision": "STATE-time checks both NEGATIVE: HSS_AUTHORING_POINTER.json holds world-history (its lastCompleted wh ch.8, its nextAction HSS RUN 14 riders all world-history) — not political-science; FIGURES_LANE_POINTER.json holds elementary-algebra (mathematics) — no pol lesson in flight.",
   "ledgers": "WORKLOG + DETAILED_LOG + SOURCE_LOG + EXAM_REGISTRY + EXAM_GAP_POINTER -> RUN 63 (slot 7 engineering — thermodynamics' next chapter WHOLE, the ENG collision check at STATE time) both twins; WORK_INVENTORY regenerated; the new instruments whitelisted in .gitignore. No token in any file."
+ },
+ "eli5Run12": {
+  "run": "eli5Run12",
+  "date": "2026-12-31",
+  "lane": "ELI5 RETROFIT CAMPAIGN (RUN_PROTOCOL v9.10 amendments 17-20 — ONE WHOLE BOOK PER FIRE, PUSH AT EVERY GATED CHAPTER)",
+  "chapter": "RUN 12 = operating-systems FINISHED WHOLE (the campaign's FOURTH whole-book fire): ch.1 CLOSED COMPLETE 5/5 (+1,444; os11 orchestrator direct-write), ch.2 CLOSED COMPLETE 5/5 (+1,438; os22 relaunch-3), ch.3 CLOSED COMPLETE 4/4 (+1,545; os33 relaunch-3), ch.4 CLOSED COMPLETE 5/5 (+1,766; os41 relaunch-3), ch.5 CLOSED COMPLETE 5/5 (+1,497), ch.6 CLOSED COMPLETE 5/5 (+1,791; os6R finished across a server-shutdown kill + finish pass), ch.7 CLOSED COMPLETE 5/5 (+1,799; os72 relaunch-3), ch.8 CLOSED COMPLETE 5/5 (+2,087; the PATH-token mobile-overflow catch fixed at source), ch.9 CLOSED COMPLETE 4/4 (+1,753; pins rebanked after a recycle), ch.10 CLOSED COMPLETE 4/4 (+1,143; rebased over exam-gap RUN 62) — the book close: description re-voiced, pack 9,226,291 words, routes smoke fresh-content.",
+  "wordsAdded": 16963,
+  "seatTally": "47/47 seats (38 first-try agent reports + 9 orchestrator assist/finish passes behind empty gateway deaths and one server-shutdown kill)",
+  "gates": "census ZERO DRIFT x10, serial seat checkers ALL PASS x47, scoped tsc 0 x10, eslint 0 x10, pack exact + lib:check PASS x10 + the close, build 0, batteries 10/10 x6 + 8/8 x4 with boot-fail retries, VLM light+dark x10 spot-checks, chapter summaries re-voiced x10",
+  "pushes": "ea2404a0, 90f2382f, 018984eb, fdf4e9a0, 39ff2b54, b2dd6f3b, 2a786f8f, c878559f, 18ffd7a6, 064421ae + the run-end close (ls-remote verified each)",
+  "pointer": "operating-systems done 10/10 -> next: digital-logic-design (the authoring HOLD checked at STATE time)"
  }
 }

@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-31 06:46:17 (Asia/Kolkata)",
+  "generated": "2026-12-31 06:57:41 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -37776,7 +37776,7 @@
         "subtitle": "The manager layer — processes, memory, files and the machine’s illusions",
         "discipline": "computer-science",
         "level": "First OS course → the systems-programmer doorstep",
-        "description": "The CS shelf’s manager-theory home on three poles (Silberschatz theory, How Linux Works practice, TLPI systems programming). What an OS is and its trust boundary; processes and threads with fork/exec; CPU scheduling with Gantt arithmetic and multilevel feedback; synchronization — races computed, semaphores traced, monitors and the classic problems solved; deadlocks with the Banker’s algorithm worked; memory from contiguous allocation through paging to virtual memory and the replacement census with thrashing; file systems and I/O with the inode and write paths; the Linux practice pole — hierarchy, devices, signals and IPC; protection, security and virtual machines; and the synthesis map. Cross-references Computer Organization and Architecture (the machine beneath) and Java Programming’s concurrency craft; hands off to Distributed Systems and Cloud Computing.",
+        "description": "The CS shelf’s manager-theory home on three poles (Silberschatz theory, How Linux Works practice, TLPI systems programming) — told now in little words. The manager is a maker of illusions: it sells every program the exclusive machine, endless memory and durable named files, and keeps each promise alive over honest, shared hardware. Meet the manager layer and its guarded door (system calls); processes and threads with fork/exec (one call, two returns); CPU scheduling with Gantt arithmetic (one swing, a line of children, a sand timer); synchronization — races computed on a real counter, semaphores and locks traced, monitors and the classic problems solved honestly; deadlocks — four conditions, the resource-allocation graph’s ring test, the Banker’s algorithm worked like a careful bank; memory from contiguous shoe boxes through paging’s translation walk to virtual memory, the replacement census and thrashing; file systems and I/O with the inode’s card and the durability ledger’s promise note; the Linux practice pole — one tree from the root down, devices as files, signals as doorbells, pipes and sockets; protection, security and virtual machines — the castle of round walls, the chess-clock trojan, the babysitter for whole computers; and the synthesis map that walks one command through every station. Cross-references Computer Organization and Architecture (the machine beneath) and Java Programming’s concurrency craft; hands off to Distributed Systems and Cloud Computing — the next doorsteps.",
         "status": "complete",
         "chaptersPlanned": 10,
         "chaptersWritten": 10,
@@ -40347,7 +40347,7 @@
             "number": 9,
             "slug": "protection-security-and-vms",
             "title": "Protection, Security and Virtual Machines",
-            "summary": "The manager as guard: protection domains and access matrices (the ACL/capability two readings, the copy-and-switch portals, the policy families), the security mechanism census (the five violations, the smash geometry and the canary, the salt arithmetic, the PAM craft — the Cybersecurity cross-reference declared), and virtual machines as the manager managed (the hypervisor type ladder, the overcommit ledger, the container fence — the modern deployment echo handed to Cloud Computing).",
+            "summary": "The manager as guard, told small: the guard and the fence are different jobs. Protection domains and the access matrix (who may touch what — the castle of round walls, domains as rooms, rights as keys; the ACL/capability two readings, the copy-and-switch portals, the policy families), the security mechanism census (attacks named and defenses priced — the five violations, the chess-clock trojan, the key under the mat, the smash geometry and the canary, the salt arithmetic, one-time passwords, the PAM craft — the Cybersecurity cross-reference declared), and virtual machines as the manager managed (a babysitter for whole computers: the hypervisor type ladder, trap-and-emulate, the overcommit ledger, the container fence — the modern deployment echo handed to Cloud Computing).",
             "status": "complete",
             "lessonsWritten": 4,
             "plannedLessons": [],
@@ -40359,8 +40359,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10534,
-                "readMins": 53,
+                "words": 10893,
+                "readMins": 54,
                 "concepts": [
                   "protection vs security: the internal law against the external war",
                   "mechanism vs policy: the split that makes both thinkable",
@@ -40374,7 +40374,7 @@
                 ],
                 "objectives": [
                   "state the protection-vs-security split and the least-privilege principle",
-                  "recite the ring census and price the gate crossings",
+                  "say the ring census from memory and price the gate crossings",
                   "read an access matrix by row and by column",
                   "derive the ACL and capability lists from one matrix",
                   "walk the copy and switch operations under their portal rules",
@@ -40427,8 +40427,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 12019,
-                "readMins": 60,
+                "words": 12281,
+                "readMins": 61,
                 "concepts": [
                   "the five violations: confidentiality, integrity, availability, theft of service, denial of service",
                   "the program-threat census: trojan, trap door, login spoofer, overflow, virus, worm",
@@ -40493,8 +40493,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 12298,
-                "readMins": 61,
+                "words": 13121,
+                "readMins": 66,
                 "concepts": [
                   "the definition: one machine as many, the identical interface, Popek and Goldberg (1974)",
                   "the history: CP/67, the collapse, the 1998 return",
@@ -40561,8 +40561,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 12264,
-                "readMins": 61,
+                "words": 12573,
+                "readMins": 63,
                 "concepts": [
                   "the unit census: three seats, three engine-verified flagships",
                   "the concept map: the ring ladder to the domain to the matrix to the two readings to the portals",
@@ -40618,13 +40618,13 @@
                 "termsDefined": 11
               }
             ],
-            "words": 47115
+            "words": 48868
           },
           {
             "number": 10,
             "slug": "the-synthesis-and-the-doorstep",
             "title": "The Synthesis and the Doorstep",
-            "summary": "The book on one page: the ten-chapter ladder walked from boot to guard with every flagship mechanism beside its station (the Linux case study mapping the whole arc onto the living system), the craft census — the four GATE numerical types repriced on fresh cousin numbers, and the doorsteps: Distributed Systems networks the managers, Cloud Computing rents them at scale.",
+            "summary": "The whole book on one page, told small: the manager is a maker of illusions — the exclusive machine, endless memory, durable named files — kept alive over honest hardware. The craft census walks the whole toolkit one last time (processes, scheduling, locks, deadlock, memory, files, the practice pole, protection and virtual machines — each with its home-first picture: one swing, sand timers, one kitchen, the castle of round walls, the babysitter for computers), and the doorsteps name where the subject walks next — distributed systems and cloud computing — many machines pretending, once more, to be one.",
             "status": "complete",
             "lessonsWritten": 4,
             "plannedLessons": [],
@@ -40636,8 +40636,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10352,
-                "readMins": 52,
+                "words": 10635,
+                "readMins": 53,
                 "concepts": [
                   "the one-page ladder: ten chapters, each with its flagship mechanism",
                   "the arc census: boot to synthesis, ten stations",
@@ -40697,8 +40697,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8554,
-                "readMins": 43,
+                "words": 8819,
+                "readMins": 44,
                 "concepts": [
                   "the four GATE numerical types: Gantt traces, banker’s tables, fault arithmetic, fork counts",
                   "the Gantt cousin: W/X/Y/Z at 13.5 vs 9.5 average wait",
@@ -40707,11 +40707,11 @@
                   "the fork cousin: 4 forks, 16 processes, 15 children"
                 ],
                 "objectives": [
-                  "price the four craft types cold",
-                  "walk a fresh Gantt pair both ways",
-                  "walk a fresh Banker safety walk to its total",
-                  "compute an EAT from its parts",
-                  "count a process tree from its forks"
+                  "price the four craft types cold, book closed",
+                  "walk a fresh Gantt pair both ways and average it",
+                  "walk a fresh Banker safety walk to its system total",
+                  "compute an EAT from its two paths and weights",
+                  "count a process tree from its forks, children and all"
                 ],
                 "prerequisites": [
                   "os-manager-on-one-page",
@@ -40759,8 +40759,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 12191,
-                "readMins": 61,
+                "words": 12509,
+                "readMins": 63,
                 "concepts": [
                   "the definition census: loosely coupled nodes, local against remote",
                   "the advantages census: resource sharing, computation speedup, reliability",
@@ -40822,8 +40822,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10501,
-                "readMins": 53,
+                "words": 10778,
+                "readMins": 54,
                 "concepts": [
                   "the unit census: three seats, three engines",
                   "the book-completion census: 10 of 10 chapters, 47 lessons",
@@ -40833,7 +40833,7 @@
                   "the shelf doorstep: Distributed Systems and Cloud Computing next"
                 ],
                 "objectives": [
-                  "recite the unit and book censuses",
+                  "say the unit census and the book census from memory",
                   "walk the whole-book concept map edge by edge",
                   "price the craft cousins cold",
                   "recall the three bloodlines",
@@ -40876,7 +40876,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 41598
+            "words": 42741
           }
         ]
       },
@@ -115346,14 +115346,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 751,
-      "totalLines": 941621,
+      "srcFilesTracked": 753,
+      "totalLines": 944309,
       "byArea": {
-        "src/app (routes, pages)": 3527,
+        "src/app (routes, pages)": 3755,
         "other": 16705,
-        "src/components/library (reader platform)": 9069,
-        "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 895992,
+        "src/components/library (reader platform)": 9198,
+        "src/components/ui (shadcn primitives)": 5483,
+        "src/data/library (content model + books)": 898285,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -115383,11 +115383,11 @@
           "lines": 475
         },
         {
-          "file": "graph-it.tsx",
-          "lines": 391
+          "file": "home-view.tsx",
+          "lines": 411
         },
         {
-          "file": "home-view.tsx",
+          "file": "graph-it.tsx",
           "lines": 391
         },
         {
@@ -115403,6 +115403,10 @@
           "lines": 301
         },
         {
+          "file": "glass.tsx",
+          "lines": 292
+        },
+        {
           "file": "highlight-store.ts",
           "lines": 259
         },
@@ -115413,10 +115417,6 @@
         {
           "file": "sticky-store.ts",
           "lines": 215
-        },
-        {
-          "file": "glass.tsx",
-          "lines": 183
         },
         {
           "file": "glossary-view.tsx",
@@ -228721,6 +228721,501 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "18ffd7a69c35a2089ddca1d6a65c0c6ebf054444",
+      "short": "18ffd7a6",
+      "date": "2026-12-31 00:48",
+      "message": "eli5 retrofit lane: RUN 12 operating-systems ch.9 'Protection, Security and Virtual Machines' closed COMPLETE 4 of 4 — the wave 3-for-4 first-try (os91/os93/os9R green; os92 relaunch-2); +1,753 words, census ZERO DRIFT, every lesson grew (359/262/823/309); survived TWO box recycles mid-chapter: the second recycle ate the banked pins (census-before.json + pins) — REBANKED lossless from origin/main's pre-retrofit ch-09.ts (floors byte-matched: 10534/12019/12298/12264), the voiced parts survived untouched; gates: scoped tsc 0, eslint 0, pack 9,225,148 words, lib:check PASS, build 0, battery 8/8 (2 boot-fail retries green; eli5-markers 4-24); the chapter summary re-voiced (one-line tail format law)",
+      "filesChanged": 18,
+      "insertions": 5540,
+      "deletions": 308,
+      "files": [
+        {
+          "path": "docs/research/eli5-os-ch09-wip/SPEC-CORE.md",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch09-wip/census-before.json",
+          "add": 410,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch09-wip/header.txt",
+          "add": 158,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch09-wip/manifest.txt",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch09-wip/part-eli5-os91.ts",
+          "add": 970,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch09-wip/part-eli5-os92.ts",
+          "add": 997,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch09-wip/part-eli5-os93.ts",
+          "add": 1106,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch09-wip/part-eli5-os9R.ts",
+          "add": 934,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch09-wip/pins-os91.txt",
+          "add": 101,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch09-wip/pins-os92.txt",
+          "add": 115,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch09-wip/pins-os93.txt",
+          "add": 93,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch09-wip/pins-os9R.txt",
+          "add": 94,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch09-wip/spec-seat-os91.md",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch09-wip/spec-seat-os92.md",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch09-wip/spec-seat-os93.md",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch09-wip/spec-seat-os9R.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch09-wip/tail.txt",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/ch-09.ts",
+          "add": 308,
+          "del": 308
+        }
+      ]
+    },
+    {
+      "sha": "ee79ec68d5079cb24a2ae9a8c36ba534168763b0",
+      "short": "ee79ec68",
+      "date": "2026-12-31 09:08",
+      "message": "liquid glass v2 — the owner's iPhone reference matched: near-colorless glass that borrows its colour from behind (blur+saturate, dark adds a contrast() pass that brightens dark regions and tames bright ones like a real pill over a gold tile), glass-thickness gradient, distinct saturated aurora fields on a dark showcase stage (now the default theme), tinted glass book tiles with 2rem serif titles led by vivid icon circles, the floating iOS dock (Search/Continue/Revision/Focus/Theme, tinted by whatever scrolls beneath, hidden on reader routes), glass-pill hero CTAs, lifted-glass active nav; dock mount-gated (hydration clean); VLM-verified dark+light across home/reader/book/revision; build green",
+      "filesChanged": 10,
+      "insertions": 541,
+      "deletions": 120,
+      "files": [
+        {
+          "path": "README.md",
+          "add": 23,
+          "del": 5
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "src/app/globals.css",
+          "add": 312,
+          "del": 86
+        },
+        {
+          "path": "src/app/layout.tsx",
+          "add": 4,
+          "del": 2
+        },
+        {
+          "path": "src/components/library/book-view.tsx",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/components/library/glass.tsx",
+          "add": 110,
+          "del": 1
+        },
+        {
+          "path": "src/components/library/home-view.tsx",
+          "add": 41,
+          "del": 21
+        },
+        {
+          "path": "src/components/library/site-chrome.tsx",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/components/ui/button.tsx",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "src/components/ui/icon-circle.tsx",
+          "add": 35,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "df6dea9001e359c5a90675d0e0eda6bdf562f1e0",
+      "short": "df6dea90",
+      "date": "2026-12-31 01:16",
+      "message": "exam-gap RUN 62: political-science ch.7 'The Indian State at Work' CLOSED COMPLETE 5 of 5 — the ALL-SUBJECTS rotation slot 6 humanities (32,013 words: 7.1 'The State and Its Theories' 7,782 words engine 134/134 seat A staged whole by the swarm's only surviving launch; 7.2 'The Federal Structure and Its Challenges' 6,035 words 78/78, 7.3 'The Union Executive and the Parliament' 6,076 words 93/93, 7.4 'The Judiciary and Judicial Review' 6,052 words 77/77, 7.5 'The Bodies' Census and the RPA' 6,068 words 87/87 — seats B-E ORCHESTRATOR-DIRECT-WRITTEN per the empty-death ladder after TWO full swarm waves returned empty with nothing staged, the run-56..61 shape; born ELI5 throughout; pin_check_pol7 196/196 pre-prose; keys free vs the live census, 29 whole-book distinct; the 2022 ECI tally 4,803 = 771 + 4,032, Murmu 676,803 over quota 528,491, margin 296,626 derived in-lesson; the CEC Act 2023 committee verbatim; the 16th FC 41% for 2026-31) — assemble_pol7.py -> ch-07.ts 323,250 bytes + book.ts swapped (STATUS -> RUN 62, 8-10 planned); verify-pol-ch07.ts 134/134 ALL GREEN (engines re-run + shipped==parts x5 + the Z census; the Z16a lowercase-haystack bug caught at source); scoped tsc 0 touched (the DerivationStep result->formula migration ridden at assembly; sibling debt untouched); pack v2 1,208 written (+5 EXACTLY) + lib:check PASS; coverage 874/874; toc 4023/4023; the exit-137 build wall ridden twice (node direct, 3600 heap); routes 200 x5 PROD standalone; SVG audit 26/0 after one at-source fix (7.2's tier ladder re-seated); e2e-pol7 195 PASS / 15 FAIL — the 15 ALL the harness's Sol-pill capture artifact (settled DOM 18, interactively confirmed) with the quiz-score text absent site-wide in this sandbox (reproduced on the PRE-EXISTING ch.6 lesson; RECORDED DEBT per the honest-deferral law) and the pinned-key click integrity 15/15; RESEARCH DUTY add-only OFFICIAL: upsc-cse (CEC Act 2023 sansad/indiacode/PRS + the 16th FC fincomindia Vol-1/PRS + the ECI 2022 result sheet hindi.eci.gov.in) + ugc-net (PS units re-priced vs the WRITTEN ch.7); SOURCE_LOG source:pol-ch7-ground; ledgers both twins; pointer -> RUN 63 slot 7 engineering (thermodynamics' next chapter WHOLE, the ENG collision check at STATE time); WORK_INVENTORY regenerated; new instruments whitelisted. No token in any file.",
+      "filesChanged": 37,
+      "insertions": 7871,
+      "deletions": 92,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 10,
+          "del": 11
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 9,
+          "del": 4
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 14,
+          "del": 11
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 517,
+          "del": 37
+        },
+        {
+          "path": "docs/research/pol-ch07-wip/COMMON_CONTRACT.md",
+          "add": 140,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch07-wip/MASTER_PLAN.md",
+          "add": 59,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch07-wip/part-pol701.ts",
+          "add": 552,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch07-wip/part-pol702.ts",
+          "add": 461,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch07-wip/part-pol703.ts",
+          "add": 427,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch07-wip/part-pol704.ts",
+          "add": 385,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch07-wip/part-pol705.ts",
+          "add": 413,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch07-wip/pin_check_pol7.py",
+          "add": 365,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch07-wip/spec-pol701.md",
+          "add": 98,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch07-wip/spec-pol702.md",
+          "add": 113,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch07-wip/spec-pol703.md",
+          "add": 122,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch07-wip/spec-pol704.md",
+          "add": 112,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch07-wip/spec-pol705.md",
+          "add": 132,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch07-wip/v-pol701.ts",
+          "add": 298,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch07-wip/v-pol702.ts",
+          "add": 145,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch07-wip/v-pol703.ts",
+          "add": 150,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch07-wip/v-pol704.ts",
+          "add": 134,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch07-wip/v-pol705.ts",
+          "add": 144,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_pol7.py",
+          "add": 213,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pol7-lesson.page.js",
+          "add": 37,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pol7.sh",
+          "add": 90,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-pol-ch07.ts",
+          "add": 322,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/humanities/political-science/book.ts",
+          "add": 8,
+          "del": 27
+        },
+        {
+          "path": "src/data/library/books/humanities/political-science/ch-07.ts",
+          "add": 2292,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.pol-ch07.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "99d5ede312753b2d5292802216ef278c12c6c2d8",
+      "short": "99d5ede3",
+      "date": "2026-12-31 01:18",
+      "message": "exam-gap RUN 62 push record: attempt 1 blocked by the mid-fire liquid-glass v2 (ee79ec68) + eli5 os-ch.9 landings; the FIRST-SHIPPED-STANDS rebase rode clean with no ledger conflicts; the merged-line re-gate green (verify-pol-ch07 134/134, scoped tsc 0 touched, pack 1,208 + lib:check PASS, coverage 874/874, toc 4023/4023, routes 200 x5); attempt 2 synced ee79ec68..df6dea90 HEAD -> main, anonymous ls-remote verified. No token in any file.",
+      "filesChanged": 4,
+      "insertions": 21,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 13,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "064421ae67b326eb898838c2ea630aa9e5ac1b05",
+      "short": "064421ae",
+      "date": "2026-12-31 01:21",
+      "message": "eli5 retrofit lane: RUN 12 operating-systems ch.10 'The Synthesis and the Doorstep' closed COMPLETE 4 of 4 — the wave 3-for-4 first-try (os102/os103/os10R green; os101 relaunch-2); +1,143 words, census ZERO DRIFT, every lesson grew (283/265/318/277); gates: scoped tsc 0, eslint 0, pack 9,226,291 words, lib:check PASS, build 0, battery 8/8 first-try (eli5-markers 2-6); the chapter summary re-voiced — the book's LAST chapter is gated; the book close rides next",
+      "filesChanged": 19,
+      "insertions": 4992,
+      "deletions": 289,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch10-wip/SPEC-CORE.md",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch10-wip/census-before.json",
+          "add": 372,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch10-wip/header.txt",
+          "add": 152,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch10-wip/manifest.txt",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch10-wip/part-eli5-os101.ts",
+          "add": 721,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch10-wip/part-eli5-os102.ts",
+          "add": 885,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch10-wip/part-eli5-os103.ts",
+          "add": 1084,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch10-wip/part-eli5-os10R.ts",
+          "add": 881,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch10-wip/pins-os101.txt",
+          "add": 84,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch10-wip/pins-os102.txt",
+          "add": 90,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch10-wip/pins-os103.txt",
+          "add": 110,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch10-wip/pins-os10R.txt",
+          "add": 81,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch10-wip/spec-seat-os101.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch10-wip/spec-seat-os102.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch10-wip/spec-seat-os103.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch10-wip/spec-seat-os10R.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-os-ch10-wip/tail.txt",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/ch-10.ts",
+          "add": 289,
+          "del": 289
+        }
+      ]
     }
   ],
   "totals": {
@@ -228730,7 +229225,7 @@
     "chaptersWritten": 272,
     "chaptersInProgress": 0,
     "lessonsWritten": 1208,
-    "wordsAuthored": 9255408,
+    "wordsAuthored": 9258304,
     "termsDefined": 10669,
     "quizItems": 6040,
     "exerciseQuestions": 14094,
