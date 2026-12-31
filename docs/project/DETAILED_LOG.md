@@ -93,3 +93,5 @@ STEP-0: sandbox recycled mid-wave since the 13:35 fire; local behind origin/main
 - Gates: verify-pol-ch07 134/134; scoped tsc 0 touched; eslint scoped clean; pack v2 1,208 (+5) + check PASS; coverage 874/874; toc 4023/4023; build (node, 3600 heap) landed; routes 200 x5; SVG audit 26/0 after one at-source fix; e2e-pol7 195/15 (all 15 = the sol-pill capture artifact; the quiz-score text absent site-wide — reproduced on ch.6's own lesson; RECORDED DEBT; key-click integrity 15/15).
 - Research: upsc-cse (CEC Act 2023 + 16th FC + the ECI 2022 result sheet) + ugc-net (PS units re-priced) — add-only, OFFICIAL sources; SOURCE_LOG source:pol-ch7-ground.
 - Pointer -> RUN 63 slot 7 engineering (thermodynamics' next chapter WHOLE; ENG collision check at STATE time). No token in any file.
+
+## 2026-12-31 — EXAM-GAP RUN 62 PUSH RECORD — attempt 1 blocked by the mid-fire liquid-glass v2 + eli5 os-ch.9 landings; the FIRST-SHIPPED-STANDS rebase rode clean (no ledger conflicts), the merged-line re-gate green (134/134, pack +1,208, coverage 874/874, toc 4023/4023, routes 200 x5); attempt 2 synced ee79ec68..df6dea90, ls-remote verified == HEAD. No token in any file.
