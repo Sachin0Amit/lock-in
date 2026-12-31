@@ -83,7 +83,7 @@ export const lessonFphys8C: Lesson = {
       l8c(70, 300, 260, 300, f8C.ink, 2),
       l8c(260, 300, 260, 110, f8C.ink, 2),
       l8c(72, 190, 258, 190, f8C.teal, 1.5),
-      t8c(165, 210, 'pure solvent (water)', 11.5, f8C.tealInk),
+      t8c(118, 210, 'pure solvent', 11.5, f8C.tealInk),
       b8c(195, 84, 10, 118, f8C.panel2, f8C.panel2, 0),
       l8c(193, 76, 193, 205, f8C.ink, 1.8),
       l8c(207, 76, 207, 205, f8C.ink, 1.8),

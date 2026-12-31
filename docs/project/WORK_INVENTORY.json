@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-31 14:28:26 (Asia/Kolkata)",
+  "generated": "2027-01-01 02:34:14 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -28946,7 +28946,7 @@
             "number": 1,
             "slug": "binary-systems",
             "title": "Binary Systems",
-            "summary": "The digital idea: why two levels price better than ten. Binary numbers and base conversions (the honest craft, cross-referenced to Arithmetic and Number Systems), octal and hexadecimal as compression of binary, complements and signed representation with fixed-point pricing, floating-point representation (the fraction and the exponent - the IEEE 754 guard bits cross-referenced to Computer Organization and Architecture's arithmetic chapter), error detection and correction (parity, Hamming distance, the (7,4) syndrome, sphere-packing - COA grows it onto memory), binary codes (BCD and its +6 correction, excess-3, Gray, ASCII and UTF-8) and storage registers, closing at the analog/digital boundary where the electronics floor meets Computer Organization's datapath.",
+            "summary": "Why does every computer speak in two levels instead of ten? Because two levels give each decision the widest moat against noise, and that certainty is the cheapest thing to build. This chapter walks the whole ladder: binary numbers and base conversions (the honest craft, cross-referenced to Arithmetic and Number Systems), octal and hexadecimal as binary wearing short sleeves, complements and signed representation with fixed-point pricing, floating-point representation (the fraction and the exponent - the IEEE 754 guard bits cross-referenced to Computer Organization and Architecture’s arithmetic chapter), error detection and correction (parity, Hamming distance, the (7,4) syndrome, sphere-packing - COA grows it onto memory), binary codes (BCD and its +6 correction, excess-3, Gray, ASCII and UTF-8) and storage registers - closing at the analog/digital boundary where the electronics floor meets Computer Organization’s datapath.",
             "status": "complete",
             "lessonsWritten": 8,
             "plannedLessons": [],
@@ -28958,7 +28958,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7229,
+                "words": 7264,
                 "readMins": 36,
                 "concepts": [
                   "two-level signals",
@@ -29010,8 +29010,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7025,
-                "readMins": 35,
+                "words": 7342,
+                "readMins": 37,
                 "concepts": [
                   "positional notation",
                   "the division ladder",
@@ -29069,8 +29069,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7309,
-                "readMins": 37,
+                "words": 7769,
+                "readMins": 39,
                 "concepts": [
                   "r's and (r-1)'s complements",
                   "two's-complement subtraction",
@@ -29128,8 +29128,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7400,
-                "readMins": 37,
+                "words": 7621,
+                "readMins": 38,
                 "concepts": [
                   "IEEE 754 fields",
                   "bias 127/1023",
@@ -29186,8 +29186,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7213,
-                "readMins": 36,
+                "words": 7577,
+                "readMins": 38,
                 "concepts": [
                   "parity even and odd",
                   "XOR as the parity computer",
@@ -29248,8 +29248,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7305,
-                "readMins": 37,
+                "words": 7659,
+                "readMins": 38,
                 "concepts": [
                   "weighted vs non-weighted codes",
                   "BCD 8421",
@@ -29262,10 +29262,10 @@
                   "register transfer"
                 ],
                 "objectives": [
-                  "encode and decode BCD, excess-3 and Gray by hand",
-                  "apply the BCD +6 correction law",
-                  "pack characters into a 32-bit register",
-                  "explain what a register transfer copies"
+                  "encode and decode BCD, excess-3 and Gray codes by hand",
+                  "apply the BCD +6 correction law to a broken digit sum",
+                  "pack characters into a 32-bit register, byte by byte",
+                  "explain what a register transfer copies — and what it leaves alone"
                 ],
                 "prerequisites": [
                   "dld-number-base-conversions",
@@ -29311,8 +29311,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7144,
-                "readMins": 36,
+                "words": 7397,
+                "readMins": 37,
                 "concepts": [
                   "transistors as switches",
                   "logic families TTL and CMOS",
@@ -29325,10 +29325,10 @@
                   "the analog shadow"
                 ],
                 "objectives": [
-                  "read a logic-family datasheet and compute noise margins",
-                  "reproduce the six canonical truth tables",
+                  "read a logic-family datasheet and compute its noise margins",
+                  "reproduce the six truth tables from memory",
                   "price a gate-chain delay and a counter wrap",
-                  "compare TTL and CMOS on fan-out and power"
+                  "compare TTL and CMOS on fan-out and static power"
                 ],
                 "prerequisites": [
                   "dld-why-two-levels",
@@ -29377,8 +29377,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7628,
-                "readMins": 38,
+                "words": 7865,
+                "readMins": 39,
                 "concepts": [
                   "the unit arc",
                   "cross-seat connections",
@@ -29431,7 +29431,7 @@
                 "termsDefined": 0
               }
             ],
-            "words": 58253
+            "words": 60494
           },
           {
             "number": 2,
@@ -115604,14 +115604,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 753,
-      "totalLines": 944485,
+      "srcFilesTracked": 754,
+      "totalLines": 946742,
       "byArea": {
         "src/app (routes, pages)": 3735,
         "other": 16747,
         "src/components/library (reader platform)": 9402,
         "src/components/ui (shadcn primitives)": 5444,
-        "src/data/library (content model + books)": 898274,
+        "src/data/library (content model + books)": 900531,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -115855,374 +115855,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -230662,6 +230300,377 @@
           "del": 2
         }
       ]
+    },
+    {
+      "sha": "fb648ad285039fdac6d087ab7d43c07bf6d92662",
+      "short": "fb648ad2",
+      "date": "2026-12-31 08:59",
+      "message": "ENG RUN 58 close: machine-design ch.4 'Joints: Bolted, Riveted and Welded' CLOSED COMPLETE 4 of 4 — the RUN 57 staged deferral mechanically repaired and shipped. THE REPAIR (scripts/repair_md4_parts.py, all context-anchored + asserted, parse-gated on fresh /tmp paths per the read-flip law): (a) the 15 solution-figure fields the RUN 57 splice had eaten from figures: [{caption, svg: mdXX()}] down to bare 'figures: dXX()]' restored to the type-correct SolutionFigure[] object form with honest captions written from the intact figure-function bodies (the bun-cache forensic proved the pre-splice original rode a string-array form that would have failed the tsc gate — the object form is the correct close); (b) the misplaced L4 set-closers in md402/403/404 deleted (each sat after the second question and orphaned the third outside the set, leaving the exercises object unclosed and the quiz misparsing) — the census 3/3/3/3/2/1 restored; (c) 77 double-escaped unicode sequences in md402 collapsed. ASSEMBLED: assemble_md4.py — ch-04.ts 262,452 bytes; book.ts seats chapter1..chapter4 (the planned ch.4 object replaced, STATUS at the RUN 57 authoring credit). GATES ALL GREEN: verify-md-ch04.ts 70/70 ALL GREEN (run twice — pin subprocess 81/81, quiz keys EXACT vs the seated contracts [0,3,3,2,1]/[4,1,4,2,3]/[1,0,3,0,2]/[4,2,1,0,1], words 6755/6393/6361/6350 counted over the 6000 floor, figure floors 6+2/6+4/6+4/6+5, witness numbers M17-M20, born-ELI5 marker, the Cengage staircase, prereq chain, assembly integration); scoped tsc 0 (tsconfig.md-ch04.json created, the md-ch03 pattern); scoped eslint 0; kill-fleet -> lib:pack v78 1,212 written lessons (+4 EXACT over 1,208) + lib:check PASS (the first pack SIGKILLs diagnosed: the e2e's next-server held 1.77 GB — killed, pack clean); BUILD 0 under the 2560 cap (one exit-137 ridden by the kill-fleet retry); e2e-md4.sh (written this run, the e2e-md3 pattern over 4 seats) 4/4 LESSON OK x desktop/mobile/dark (quiz 5/5 on the seated keys, katex 0, console 0, overflow 0, caret 0, raw-$ 0); the amendment-16 audit 20 flags -> 0 after ONE at-source cycle (scripts/fix_md4_audit.py, 21 asserted edits: 9 plate resizes, MF1's P re-seat, MF3's step labels re-pushed after the census polylines per the halo law, MF6's pill re-seat, NF3's detail re-seat, OF3's footers below the plate, OF5's walk labels off the column rect, PF3's zoom circle 130->122 + tau' below the resultant arrowhead + note box re-seat, PF6's dot label re-seat); VLM sample CLEAN light+dark. Ledgers both twins (WORKLOG/DETAILED_LOG/PROGRESS +engRun58/SOURCE_LOG +eng-md-ch4-repair-run58) + WORK_INVENTORY regenerated + the pointer -> RUN 59 (md ch.5 'Shafts, Keys and Couplings' WHOLE, 3 planned lessons). New instruments whitelisted in .gitignore and committed with -f. No token in any file.",
+      "filesChanged": 21,
+      "insertions": 4457,
+      "deletions": 166,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 1498,
+          "del": 52
+        },
+        {
+          "path": "docs/research/md-ch04-wip/part-md401.ts",
+          "add": 11,
+          "del": 9
+        },
+        {
+          "path": "docs/research/md-ch04-wip/part-md402.ts",
+          "add": 58,
+          "del": 59
+        },
+        {
+          "path": "docs/research/md-ch04-wip/part-md403.ts",
+          "add": 9,
+          "del": 10
+        },
+        {
+          "path": "docs/research/md-ch04-wip/part-md404.ts",
+          "add": 10,
+          "del": 11
+        },
+        {
+          "path": "scripts/e2e-md4.sh",
+          "add": 127,
+          "del": 0
+        },
+        {
+          "path": "scripts/fix_md4_audit.py",
+          "add": 155,
+          "del": 0
+        },
+        {
+          "path": "scripts/repair_md4_parts.py",
+          "add": 145,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/machine-design/book.ts",
+          "add": 9,
+          "del": 20
+        },
+        {
+          "path": "src/data/library/books/engineering/machine-design/ch-04.ts",
+          "add": 2270,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.md-ch04.json",
+          "add": 13,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "9a63e889345f9b6ed76f4166a8f8340b474610ae",
+      "short": "9a63e889",
+      "date": "2026-12-31 08:59",
+      "message": "ENG RUN 58 push record: first-try sync a8a3714f..fb648ad2, ls-remote verified refs/heads/main == fb648ad285039fdac6d087ab7d43c07bf6d92662 == local HEAD; tree clean; md ch.4 CLOSED COMPLETE 4 of 4 shipped (the RUN 57 staged deferral repaired mechanically: 15 figures fields -> the type-correct object form, 3 orphaned set-closers restored to the census, 77 double-escapes collapsed; gates ALL GREEN — verify 70/70 twice, tsc 0, eslint 0, pack v78 1,212 +4, BUILD 0, e2e-md4 4/4 x3 modes, amendment-16 audit 20 -> 0 at source, VLM light+dark clean), chs 1-3 COMPLETE untouched, the pointer at RUN 59 (md ch.5 'Shafts, Keys and Couplings' WHOLE). No token in any file.",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "acaa886dbe5205f8a99dbe573e640ae4104b3f40",
+      "short": "acaa886d",
+      "date": "2026-12-31 13:48",
+      "message": "eli5 retrofit lane: RUN 13 digital-logic-design ch.1 'Binary Systems' closed COMPLETE 8 of 8 — the wave 6-for-8 first-try green (dld12/13 b/c finishers + dld15/16/17/1R); dld11 + dld14 b/c orchestrator direct-written after three empty gateway deaths each; the DLD splitter rewritten for the letter-grouped layout (per-lesson non-contiguous segments, gaps forward-assigned, structural TDZ check — all 10 chapters re-split, census ZERO-DRIFT proven per chapter); +2,170 words, every lesson grew (35/317/460/221/364/354/253/237), chapter summary re-voiced, gloss anchor fixed at source (1R's two callouts); gates: scoped tsc 0, eslint 0, pack + lib:check PASS, battery 16/16 across three runs (2 boot-OOM cold-start races retried green), mobile 390 overflow 0 on all 8; the chapter is gated",
+      "filesChanged": 29,
+      "insertions": 10148,
+      "deletions": 3643,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch01-wip/SPEC-CORE.md",
+          "add": 152,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch01-wip/census-before.json",
+          "add": 670,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch01-wip/header.txt",
+          "add": 75,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch01-wip/manifest.txt",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch01-wip/part-eli5-dld11.ts",
+          "add": 537,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch01-wip/part-eli5-dld12.ts",
+          "add": 607,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch01-wip/part-eli5-dld13.ts",
+          "add": 467,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch01-wip/part-eli5-dld14.ts",
+          "add": 565,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch01-wip/part-eli5-dld15.ts",
+          "add": 635,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch01-wip/part-eli5-dld16.ts",
+          "add": 432,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch01-wip/part-eli5-dld17.ts",
+          "add": 705,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch01-wip/part-eli5-dld1R.ts",
+          "add": 370,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch01-wip/pins-dld11.txt",
+          "add": 75,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch01-wip/pins-dld12.txt",
+          "add": 78,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch01-wip/pins-dld13.txt",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch01-wip/pins-dld14.txt",
+          "add": 70,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch01-wip/pins-dld15.txt",
+          "add": 84,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch01-wip/pins-dld16.txt",
+          "add": 95,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch01-wip/pins-dld17.txt",
+          "add": 89,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch01-wip/pins-dld1R.txt",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch01-wip/tail.txt",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "scripts/bank_dld_grounds.py",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-eli5-dld-dev.sh",
+          "add": 113,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-eli5-dld-perlesson.sh",
+          "add": 98,
+          "del": 0
+        },
+        {
+          "path": "scripts/eli5_dld.py",
+          "add": 170,
+          "del": 0
+        },
+        {
+          "path": "scripts/eli5_dld_check_seat.py",
+          "add": 115,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_dld_seat_specs.py",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-01.ts",
+          "add": 3629,
+          "del": 3643
+        }
+      ]
+    },
+    {
+      "sha": "d9d2c723002c6a3ee652b361f73016a635e65682",
+      "short": "d9d2c723",
+      "date": "2026-12-31 13:49",
+      "message": "eli5 retrofit lane: RUN 13 fire-1 run-end — DLD ch.1 shipped (acaa886d), ledgers appended both copies, pointer -> ch.2-10 DEBT-FIRST (the next fire finishes the book); the DLD unit-walk splitter + twins + gitignore exceptions carried",
+      "filesChanged": 5,
+      "insertions": 32,
+      "deletions": 6,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ELI5_RETROFIT_POINTER.json",
+          "add": 10,
+          "del": 6
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 10,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "5c94edf1945c288e836e3b779ef52b579b832a75",
+      "short": "5c94edf1",
+      "date": "2026-12-31 15:08",
+      "message": "lane governance: both :35 lane cron payloads re-carried to protocol v9.10 (owner chat instruction 'update both the corn job according to new rules') — physics job 557872 -> 593296, chemistry 557871 -> 593297, same names + schedules; amendments 15 (superscript notation), 16 (numbering visibility), 17+18 (born-ELI5) embedded, the TEN-lane sibling schedule, the STEP-0 FIRST-SHIPPED-STANDS reconciliation + 0b, verify-first/spec/gates, the degraded-gateway orchestrator-direct-write fallback; step-0 pull 826 commits forward first (4ad99f0a -> d9d2c723); cadence, figure law, PAT discipline, run-end push unchanged; ledgers appended both twins + the protocol snapshot records the re-carry. No token in any file.",
+      "filesChanged": 3,
+      "insertions": 11,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/RUN_PROTOCOL.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 7,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "e4d355e01a7a5d66dade17cf8bfd7e3ba8102426",
+      "short": "e4d355e0",
+      "date": "2026-12-31 15:08",
+      "message": "lane governance push record: the v9.10 payload re-carry synced first-try d9d2c723..5c94edf1, ls-remote verified; ledgers appended (no token in any file)",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -230671,7 +230680,7 @@
     "chaptersWritten": 273,
     "chaptersInProgress": 0,
     "lessonsWritten": 1212,
-    "wordsAuthored": 9284163,
+    "wordsAuthored": 9286404,
     "termsDefined": 10703,
     "quizItems": 6060,
     "exerciseQuestions": 14154,

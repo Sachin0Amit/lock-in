@@ -2845,3 +2845,5 @@ docs/research/tm-ch05-wip/*.expanded.json
 !/scripts/gen_dld_seat_specs.py
 !/scripts/e2e-eli5-dld-perlesson.sh
 !/scripts/e2e-eli5-dld-dev.sh
+# chemistry lane instruments (RUN 26)
+tsconfig.fphys-ch09.json
