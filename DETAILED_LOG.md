@@ -97,3 +97,10 @@ STEP-0: sandbox recycled mid-wave since the 13:35 fire; local behind origin/main
 - Pointer -> RUN 63 slot 7 engineering (thermodynamics' next chapter WHOLE; ENG collision check at STATE time). No token in any file.
 
 ## 2026-12-31 — EXAM-GAP RUN 62 PUSH RECORD — attempt 1 blocked by the mid-fire liquid-glass v2 + eli5 os-ch.9 landings; the FIRST-SHIPPED-STANDS rebase rode clean (no ledger conflicts), the merged-line re-gate green (134/134, pack +1,208, coverage 874/874, toc 4023/4023, routes 200 x5); attempt 2 synced ee79ec68..df6dea90, ls-remote verified == HEAD. No token in any file.
+
+## 2026-12-31 — ENG RUN 57 — machine-design ch.4 STAGED DEFERRAL (job 551676, trace cron-agent-loop-202612311005)
+- STEP 0: anonymous fetch + ff-only 803-commit forward (b0f490d6 -> eca497f5); tree clean.
+- Ground: SOURCE_LOG 5 keys; MASTER_PLAN + specs md401-404; pin_check_md4.py 81/81 pre-prose; probe_md4_keys.py seated 4 keys vs census 1,208/856; bank commit ff044edb pushed pre-prose (eca497f5..ff044edb).
+- Swarm: wave 1 (4 seats, haiku) died empty 4/4 — the degraded-gateway law, eleventh cycle; orchestrator direct-wrote all four on the banked specs; word counts 6,671/6,157/6,090/6,036 (countLessonWords); figures 6-7 body + 2 solution per seat; born-ELI5 voice throughout; quiz blocks rebuilt onto the seated keys after an option-order pass.
+- Deferral: the seating helper's splice bug ate characters in the exercise regions of the four parts (eaten 'md' prefixes, missing '[md' openers in figures fields); the repair raced a sandbox storage incoherence (per-process snapshot flips); bun parse stayed red in 3 seats inside the cap; verifier reached 70 checks with the 7 content fails (pin S-state, one figure floor, three census) — all fixable, none provably cleared in time.
+- Terminal state: book.ts reverted to planned ch.4 (chs 1-3 complete untouched), ch-04.ts draft deleted, parts + instruments committed in the wip, ledgers both twins appended, PROGRESS +engRun57 both twins, pointer -> RUN 58 (mechanical repair -> assemble -> full gate chain -> close whole). No token in any file.

@@ -6599,5 +6599,48 @@
   "gates": "census ZERO DRIFT x10, serial seat checkers ALL PASS x47, scoped tsc 0 x10, eslint 0 x10, pack exact + lib:check PASS x10 + the close, build 0, batteries 10/10 x6 + 8/8 x4 with boot-fail retries, VLM light+dark x10 spot-checks, chapter summaries re-voiced x10",
   "pushes": "ea2404a0, 90f2382f, 018984eb, fdf4e9a0, 39ff2b54, b2dd6f3b, 2a786f8f, c878559f, 18ffd7a6, 064421ae + the run-end close (ls-remote verified each)",
   "pointer": "operating-systems done 10/10 -> next: digital-logic-design (the authoring HOLD checked at STATE time)"
+ },
+ "engRun57": {
+  "date": "2026-12-31",
+  "fire": "07:35 IST (trace cron-agent-loop-202612311005)",
+  "chapter": "machine-design ch.4 'Joints: Bolted, Riveted and Welded'",
+  "state": "STAGED DEFERRAL — ground banked+pushed (ff044edb), pin engine 81/81, keys seated, 4 seats direct-written (6671/6157/6090/6036 counted words), quiz keys seated EXACT; the chapter stays OPEN: the orchestrator’s quiz-seating splice bug ate chars in the parts’ exercise regions and the repair raced a sandbox storage incoherence; book.ts reverted to planned, ch-04.ts draft removed, parts+instruments banked; next fire repairs mechanically and closes whole",
+  "keys": {
+   "md401": [
+    0,
+    3,
+    3,
+    2,
+    1
+   ],
+   "md402": [
+    4,
+    1,
+    4,
+    2,
+    3
+   ],
+   "md403": [
+    1,
+    0,
+    3,
+    0,
+    2
+   ],
+   "md404": [
+    4,
+    2,
+    1,
+    0,
+    1
+   ]
+  },
+  "sources": [
+   "eng-md-ch4-shigley-ch89",
+   "eng-md-ch4-khurmi-rivets",
+   "eng-md-ch4-boltjoint-web",
+   "eng-md-ch4-weld-web",
+   "gate-2026-me-syllabus"
+  ]
  }
 }

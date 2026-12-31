@@ -235,13 +235,22 @@ chk_true("disjoint from the carried md seated keys", all(k not in carried for k 
 
 print("== S: the chapter shape ==")
 book = open(os.path.join(ROOT, "src/data/library/books/engineering/machine-design/book.ts"), encoding="utf-8").read()
-chk_true("planned ch.4 anchor present", "slug: 'joints-bolted-riveted-welded'," in book)
-chk_true("ch.4 title seated", "title: 'Joints: Bolted, Riveted and Welded'," in book)
 planned = ["The Bolt as a Preloaded Spring", "Riveted Joints and Their Efficiency",
            "Fillet and Butt Welds Priced", "Eccentric Loads on Weld Groups"]
-chk_true("4 plannedLessons named in order", all(pl in book for pl in planned))
+closed = "import { chapter4 } from './ch-04'" in book and "  chapter4," in book
+if closed:
+    chk_true("closed state: chapter4 imported and seated in order", True)
+    chk_true("closed state: the four seat ids shipped", all(i in open(os.path.join(ROOT, "src/data/library/books/engineering/machine-design/ch-04.ts"), encoding="utf-8").read() for i in ["md-bolt-preloaded-spring", "md-riveted-joints-efficiency", "md-fillet-butt-welds", "md-eccentric-weld-groups"]))
+    chk_true("closed state: STATUS seated", "closed ENG RUN 57" in book)
+else:
+    chk_true("planned ch.4 anchor present", "slug: 'joints-bolted-riveted-welded'," in book)
+    chk_true("ch.4 title seated", "title: 'Joints: Bolted, Riveted and Welded'," in book)
+    chk_true("4 plannedLessons named in order", all(pl in book for pl in planned))
 chk_true("chs 1-3 complete lines seated", "closed ENG RUN 56" in book)
-chk_true("ch-04.ts not yet written", not os.path.exists(os.path.join(ROOT, "src/data/library/books/engineering/machine-design/ch-04.ts")))
+chk_true("ch-04.ts state honest (absent pre-prose OR seated closed post-assembly)",
+         (not os.path.exists(os.path.join(ROOT, "src/data/library/books/engineering/machine-design/ch-04.ts")))
+         or (os.path.getsize(os.path.join(ROOT, "src/data/library/books/engineering/machine-design/ch-04.ts")) > 100000
+             and "chapter4" in open(os.path.join(ROOT, "src/data/library/books/engineering/machine-design/book.ts"), encoding="utf-8").read()))
 wip = os.path.join(ROOT, "docs/research/md-ch04-wip")
 chk_true("wip dir carries census + keys", os.path.exists(os.path.join(wip, "quiz_census.json")) and os.path.exists(os.path.join(wip, "seated_keys.json")))
 
