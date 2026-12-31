@@ -1,4 +1,11 @@
 {
+  "svgUpgrade1": {
+    "run": "svgUpgrade1",
+    "date": "2027-01-01",
+    "job": "593369",
+    "lane": "svg-upgrade",
+    "chapter": "foundation-mathematics ch-01 - 16/16 SVG figures audited (DOM 0) + premium-upgraded + VLM PASS light+dark; pushed"
+  },
  "engRun36": {
   "run": "engRun36",
   "date": "2026-12-23",

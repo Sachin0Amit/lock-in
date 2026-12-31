@@ -1,0 +1,622 @@
+{
+  "lane": "svg-upgrade",
+  "job": "LockIn SVG premium-upgrade job (3x daily :50 IST; no quality ceiling; max model)",
+  "jobId": 593369,
+  "model": "glm-5.4-max (STRONGEST tier on every fan-out and vision check)",
+  "law": "docs/project/FIGURE_VERIFICATION_PROTOCOL.md sections 2/3/4/7/12 + section 13",
+  "created": "2027-01-01",
+  "scope": "improve every existing inline SVG of the already-authored books - DOM 0 issues, strict VLM PASS light+dark, premium bar - one book at a time, chapter by chapter, push after each chapter; NO quality/perfection ceiling (zero defects is the FLOOR)",
+  "order": [
+    {
+      "book": "foundation-mathematics",
+      "var": "foundationMathematics",
+      "dir": "mathematics/foundation-mathematics",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11"
+      ],
+      "lessons": 48,
+      "figures": 103
+    },
+    {
+      "book": "arithmetic-and-number-systems",
+      "var": "arithmeticNumberSystems",
+      "dir": null,
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10"
+      ],
+      "lessons": 36,
+      "figures": 47
+    },
+    {
+      "book": "elementary-algebra",
+      "var": "elementaryAlgebra",
+      "dir": "mathematics/elementary-algebra",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12"
+      ],
+      "lessons": 42,
+      "figures": 87
+    },
+    {
+      "book": "advanced-algebra",
+      "var": "advancedAlgebra",
+      "dir": "mathematics/advanced-algebra",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10"
+      ],
+      "lessons": 57,
+      "figures": 176
+    },
+    {
+      "book": "geometry",
+      "var": "geometry",
+      "dir": "mathematics/geometry",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12"
+      ],
+      "lessons": 51,
+      "figures": 365
+    },
+    {
+      "book": "coordinate-geometry",
+      "var": "coordinateGeometry",
+      "dir": "mathematics/coordinate-geometry",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05"
+      ],
+      "lessons": 22,
+      "figures": 157
+    },
+    {
+      "book": "discrete-mathematics",
+      "var": "discreteMathematics",
+      "dir": "mathematics/discrete-mathematics",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10"
+      ],
+      "lessons": 37,
+      "figures": 305
+    },
+    {
+      "book": "statistics",
+      "var": "statistics",
+      "dir": "mathematics/statistics",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06"
+      ],
+      "lessons": 22,
+      "figures": 94
+    },
+    {
+      "book": "computer-fundamentals",
+      "var": "computerFundamentals",
+      "dir": "computer-science/computer-fundamentals",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08"
+      ],
+      "lessons": 30,
+      "figures": 142
+    },
+    {
+      "book": "digital-logic-design",
+      "var": "digitalLogicDesign",
+      "dir": "computer-science/digital-logic-design",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10"
+      ],
+      "lessons": 43,
+      "figures": 181
+    },
+    {
+      "book": "data-structures",
+      "var": "dataStructures",
+      "dir": "computer-science/data-structures",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09"
+      ],
+      "lessons": 31,
+      "figures": 84
+    },
+    {
+      "book": "algorithms",
+      "var": "algorithms",
+      "dir": "computer-science/algorithms",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08"
+      ],
+      "lessons": 33,
+      "figures": 154
+    },
+    {
+      "book": "operating-systems",
+      "var": "operatingSystems",
+      "dir": "computer-science/operating-systems",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10"
+      ],
+      "lessons": 37,
+      "figures": 152
+    },
+    {
+      "book": "database-management-systems",
+      "var": "databaseManagementSystems",
+      "dir": "computer-science/database-management-systems",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06"
+      ],
+      "lessons": 27,
+      "figures": 104
+    },
+    {
+      "book": "java-programming",
+      "var": "javaProgramming",
+      "dir": "computer-science/java-programming",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09"
+      ],
+      "lessons": 29,
+      "figures": 105
+    },
+    {
+      "book": "engineering-mechanics",
+      "var": "engineeringMechanics",
+      "dir": "engineering/engineering-mechanics",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10"
+      ],
+      "lessons": 29,
+      "figures": 160
+    },
+    {
+      "book": "strength-of-materials",
+      "var": "strengthOfMaterials",
+      "dir": "engineering/strength-of-materials",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09"
+      ],
+      "lessons": 33,
+      "figures": 199
+    },
+    {
+      "book": "theory-of-machines",
+      "var": "theoryOfMachines",
+      "dir": "engineering/theory-of-machines",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10"
+      ],
+      "lessons": 32,
+      "figures": 193
+    },
+    {
+      "book": "machine-design",
+      "var": "machineDesign",
+      "dir": "engineering/machine-design",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "lessons": 13,
+      "figures": 79
+    },
+    {
+      "book": "thermodynamics",
+      "var": "thermodynamics",
+      "dir": "engineering/thermodynamics",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06"
+      ],
+      "lessons": 19,
+      "figures": 86
+    },
+    {
+      "book": "world-history",
+      "var": "worldHistory",
+      "dir": "humanities/world-history",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08"
+      ],
+      "lessons": 29,
+      "figures": 141
+    },
+    {
+      "book": "political-science",
+      "var": "politicalScience",
+      "dir": "humanities/political-science",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07"
+      ],
+      "lessons": 29,
+      "figures": 131
+    },
+    {
+      "book": "english",
+      "var": "english",
+      "dir": "languages/english",
+      "chapters": [
+        "01",
+        "02",
+        "03"
+      ],
+      "lessons": 12,
+      "figures": 48
+    },
+    {
+      "book": "hindi",
+      "var": "hindi",
+      "dir": "languages/hindi",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06"
+      ],
+      "lessons": 25,
+      "figures": 112
+    },
+    {
+      "book": "foundation-physics",
+      "var": "foundationPhysics",
+      "dir": "physics/foundation-physics",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10"
+      ],
+      "lessons": 57,
+      "figures": 138
+    },
+    {
+      "book": "mechanics",
+      "var": "mechanics",
+      "dir": "physics/mechanics",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05"
+      ],
+      "lessons": 29,
+      "figures": 115
+    },
+    {
+      "book": "modern-physics",
+      "var": "modernPhysics",
+      "dir": "physics/modern-physics",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "lessons": 18,
+      "figures": 75
+    },
+    {
+      "book": "foundation-economics",
+      "var": "foundationEconomics",
+      "dir": "economics-commerce/foundation-economics",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10"
+      ],
+      "lessons": 51,
+      "figures": 113
+    },
+    {
+      "book": "microeconomics",
+      "var": "microeconomics",
+      "dir": "economics-commerce/microeconomics",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11"
+      ],
+      "lessons": 54,
+      "figures": 114
+    },
+    {
+      "book": "macroeconomics",
+      "var": "macroeconomics",
+      "dir": "economics-commerce/macroeconomics",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05"
+      ],
+      "lessons": 22,
+      "figures": 97
+    },
+    {
+      "book": "foundation-chemistry",
+      "var": "foundationChemistry",
+      "dir": "chemistry/foundation-chemistry",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05"
+      ],
+      "lessons": 25,
+      "figures": 94
+    },
+    {
+      "book": "physical-chemistry",
+      "var": "physicalChemistry",
+      "dir": "chemistry/physical-chemistry",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08"
+      ],
+      "lessons": 47,
+      "figures": 189
+    },
+    {
+      "book": "quantum-chemistry",
+      "var": "quantumChemistry",
+      "dir": "chemistry/quantum-chemistry",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "lessons": 21,
+      "figures": 86
+    },
+    {
+      "book": "cell-biology",
+      "var": "cellBiology",
+      "dir": "biology/cell-biology",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05"
+      ],
+      "lessons": 21,
+      "figures": 86
+    },
+    {
+      "book": "anatomy",
+      "var": "anatomy",
+      "dir": "medical-sciences/anatomy",
+      "chapters": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07"
+      ],
+      "lessons": 29,
+      "figures": 127
+    }
+  ],
+  "current": {
+    "book": "foundation-mathematics",
+    "chapter": "02",
+    "file": "ch-02.ts",
+    "lessonCursor": null,
+    "status": "pending"
+  },
+  "history": [
+    {
+      "run": 1,
+      "date": "2027-01-01",
+      "fire": "00:50 IST (trace b3f4f40a-cron-agent-loop-202701010320)",
+      "book": "foundation-mathematics",
+      "chapter": "01",
+      "figuresAudited": 16,
+      "figuresFixed": 16,
+      "figuresUpgraded": 16,
+      "failOpen": 0,
+      "verdict": "ALL PASS - DOM 0 x16, VLM PASS light+dark x16, premium house palette, captions/aria truthful",
+      "commit": "PENDING",
+      "push": "PENDING"
+    }
+  ]
+}

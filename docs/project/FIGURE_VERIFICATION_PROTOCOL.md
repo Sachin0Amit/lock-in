@@ -389,3 +389,25 @@ self-halo labels elsewhere in the library (static census 2026-12-05
 post-retrofit: 45 `.white` + 4 `.paper` helper call sites + 3 inline
 literal pairs, across 7 books) are closed per-lesson by the detector
 gate as each lane reaches them.
+
+## 13. The svg-upgrade lane — the premium-upgrade job (owner directive 2026-12-31)
+
+A dedicated cron job (job 593369, "LockIn SVG premium-upgrade job", 3x daily at
+:50 IST — the no-collision minute) owns the PREMIUM UPGRADE of every existing
+inline SVG of the already-authored books. It walks `SVG_UPGRADE_POINTER.json`
+order (all authored books, registry order, one book at a time, chapter by
+chapter) and per fire closes ONE WHOLE CHAPTER: census → DOM gate (0 issues,
+§2 flags) → vision (light+dark crops, strongest model) → premium upgrade at
+source (§2.7 palette, 8-unit grid, 1.5/2.25 strokes, §12 numbering law) →
+fix ladder until PASS → the full gate chain → ledgers → commit (`svg
+upgrade:` prefix, explicit paths) → PUSH after EVERY chapter (one-time PAT
+URL, RUN_PROTOCOL step 7 rules) → pointer advance. Raster/AI images stay out
+of scope (§11 figures lane). It never touches the authoring-lane pointers or
+their in-flight files, never authors lessons, never adds figures. State:
+`SVG_UPGRADE_POINTER.json` + `SVG_UPGRADE_LOG.md` (per-figure lines + a
+chapter-close block); the pointer supersedes the payload on what is next.
+NO QUALITY CEILING (owner, same directive): zero defects (DOM 0, strict VLM
+PASS light+dark, premium bar, truthful geometry) is the FLOOR, never the
+finish line — iterate audit → fix → re-audit without counting rounds while
+budget remains; anything still improvable at budget end is deferred polish
+for the next fire and is never claimed done.
