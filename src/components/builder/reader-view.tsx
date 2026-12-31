@@ -366,10 +366,11 @@ export function ReaderView() {
         {current ? `Topic ${current.item.lessonNumber} ${current.item.lessonTitle}` : 'Loading'}
       </div>
 
-      <div className="mx-auto grid w-full max-w-page grid-cols-1 gap-0 lg:grid-cols-[300px_minmax(0,1fr)]">
+      {/* Desktop sidebar */}
+      <div className="mx-auto grid w-full max-w-page grid-cols-1 gap-6 px-3 sm:px-5 lg:grid-cols-[300px_minmax(0,1fr)]">
         {/* desktop sidebar */}
         {tocOpen && (
-          <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] border-r lg:block">
+          <aside className="glass-card sticky top-20 hidden h-[calc(100vh-6rem)] overflow-hidden rounded-[26px] lg:block">
             {tocPanel}
           </aside>
         )}
@@ -377,22 +378,22 @@ export function ReaderView() {
         {/* main column */}
         <div className="min-w-0">
           {/* toolbar */}
-          <div className="sticky top-14 z-30 border-b bg-background/90 backdrop-blur-md">
-            <div className="mx-auto flex h-12 w-full max-w-reading items-center gap-1.5 px-4 sm:px-6">
-              <Button variant="ghost" size="icon" className="hidden lg:inline-flex" onClick={() => setTocOpen((o) => !o)} aria-label={tocOpen ? 'Hide contents' : 'Show contents'}>
+          <div className="sticky top-16 z-30 pb-3">
+            <div className="glass-bar mx-auto flex h-12 w-full max-w-reading items-center gap-1.5 rounded-full px-3 sm:px-4">
+              <Button variant="ghost" size="icon" className="hidden rounded-full lg:inline-flex" onClick={() => setTocOpen((o) => !o)} aria-label={tocOpen ? 'Hide contents' : 'Show contents'}>
                 {tocOpen ? <PanelLeftClose className="h-4 w-4" aria-hidden /> : <PanelLeftOpen className="h-4 w-4" aria-hidden />}
               </Button>
-              <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setMobileTocOpen(true)} aria-label="Open contents">
+              <Button variant="ghost" size="icon" className="rounded-full lg:hidden" onClick={() => setMobileTocOpen(true)} aria-label="Open contents">
                 <ListTree className="h-4 w-4" aria-hidden />
               </Button>
-              <p className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
+              <p className="min-w-0 flex-1 truncate text-xs font-medium text-muted-foreground">
                 {current ? `${current.chapterIndex + 1}. ${current.chapterTitle}` : book.title}
               </p>
-              <Button variant="ghost" size="icon" onClick={() => setSearchOpen(true)} aria-label="Search within this book">
+              <Button variant="ghost" size="icon" className="rounded-full" onClick={() => setSearchOpen(true)} aria-label="Search within this book">
                 <Search className="h-4 w-4" aria-hidden />
               </Button>
               <div className="relative">
-                <Button variant="ghost" size="icon" onClick={() => setNotesOpen(true)} aria-label="Notes">
+                <Button variant="ghost" size="icon" className="rounded-full" onClick={() => setNotesOpen(true)} aria-label="Notes">
                   <NotebookPen className="h-4 w-4" aria-hidden />
                 </Button>
                 {currentNotes.length > 0 && (
@@ -401,26 +402,26 @@ export function ReaderView() {
                   </span>
                 )}
               </div>
-              <Button variant="ghost" size="icon" onClick={() => void toggleBookmark()} aria-label={bookmarks.has(currentId ?? '') ? 'Remove bookmark' : 'Bookmark this topic'}>
+              <Button variant="ghost" size="icon" className="rounded-full" onClick={() => void toggleBookmark()} aria-label={bookmarks.has(currentId ?? '') ? 'Remove bookmark' : 'Bookmark this topic'}>
                 {bookmarks.has(currentId ?? '') ? (
                   <BookmarkCheck className="h-4 w-4 text-primary" aria-hidden />
                 ) : (
                   <Bookmark className="h-4 w-4" aria-hidden />
                 )}
               </Button>
-              <div className="ml-1 flex items-center gap-0.5 rounded-md border p-0.5">
-                <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => stepFont(-1)} aria-label="Smaller text">
+              <div className="glass-well ml-1 flex items-center gap-0.5 rounded-full p-0.5">
+                <Button variant="ghost" size="icon" className="h-7 w-7 rounded-full" onClick={() => stepFont(-1)} aria-label="Smaller text">
                   <Minus className="h-3 w-3" />
                 </Button>
                 <span className="w-9 text-center text-[11px] tabular-nums text-muted-foreground">{Math.round(fontScale * 100)}%</span>
-                <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => stepFont(1)} aria-label="Larger text">
+                <Button variant="ghost" size="icon" className="h-7 w-7 rounded-full" onClick={() => stepFont(1)} aria-label="Larger text">
                   <Plus className="h-3 w-3" />
                 </Button>
               </div>
             </div>
           </div>
 
-          <article className="mx-auto w-full max-w-reading px-4 pt-6 sm:px-6">
+          <article className="reading-sheet mx-auto w-full max-w-reading">
             {/* breadcrumb */}
             <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
               <Link href="/my-books" className="hover:text-foreground hover:underline">My Custom Books</Link>

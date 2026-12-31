@@ -34,7 +34,7 @@ export function ProgressZone({ readiness, attempts }: Props) {
     <div className="space-y-8">
       <section
         aria-label="Library readiness"
-        className="flex flex-wrap items-center gap-6 rounded-xl border bg-card p-5 shadow-sm sm:p-6"
+        className="glass-card relative flex flex-wrap items-center gap-6 overflow-hidden rounded-[22px] border-0 p-5 sm:p-6"
       >
         {readiness ? (
           <>
@@ -81,7 +81,7 @@ export function ProgressZone({ readiness, attempts }: Props) {
       <section aria-label="Book readiness">
         <h2 className="mb-3 font-reading text-lg font-bold">Your books</h2>
         {readiness && readiness.books.length > 0 ? (
-          <div className="overflow-hidden rounded-xl border">
+          <div className="glass-card relative overflow-hidden rounded-[22px] border-0 divide-y divide-border/60">
             {readiness.books.map((b) => (
               <BookRow key={b.bookId} b={b} />
             ))}
@@ -105,11 +105,11 @@ export function ProgressZone({ readiness, attempts }: Props) {
             No practice yet — finished papers and drills appear here with honest scores.
           </p>
         ) : (
-          <div className="overflow-hidden rounded-xl border">
+          <div className="glass-card relative overflow-hidden rounded-[22px] border-0 divide-y divide-border/60">
             {attempts.map((a) => (
               <div
                 key={a.id}
-                className="flex flex-wrap items-center gap-3 border-b bg-muted/20 px-4 py-2.5 text-sm last:border-b-0"
+                className="flex flex-wrap items-center gap-3 px-4 py-3 text-sm transition-colors hover:bg-accent/35"
               >
                 <Badge variant="outline" className="shrink-0 font-normal">
                   {a.kind === 'exam' ? 'Paper' : 'Drill'}
@@ -134,8 +134,8 @@ export function ProgressZone({ readiness, attempts }: Props) {
 function BookRow({ b }: { b: BookReadiness }) {
   const [open, setOpen] = useState(false)
   return (
-    <div className="border-b bg-card last:border-b-0">
-      <div className="flex flex-wrap items-center gap-4 px-4 py-3">
+    <div>
+      <div className="flex flex-wrap items-center gap-4 px-4 py-3.5 transition-colors hover:bg-accent/25">
         <ReadinessDial value={b.readiness} size={56} />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -178,7 +178,7 @@ function BookRow({ b }: { b: BookReadiness }) {
                 {c.chapterNumber}
               </span>
               <span className="min-w-0 flex-1 truncate">{c.chapterTitle}</span>
-              <div className="h-1.5 w-20 shrink-0 overflow-hidden rounded-full bg-muted">
+              <div className="glass-well h-2 w-20 shrink-0 overflow-hidden rounded-full">
                 <div
                   className="h-full rounded-full"
                   style={{

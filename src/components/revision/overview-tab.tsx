@@ -52,14 +52,14 @@ function StatTile({
 }) {
   const toneCls =
     tone === 'rose'
-      ? 'border-rose-500/40 bg-rose-500/[0.07]'
+      ? 'border-rose-500/40 bg-rose-500/[0.08] backdrop-blur-md'
       : tone === 'amber'
-        ? 'border-amber-500/40 bg-amber-500/[0.07]'
+        ? 'border-amber-500/40 bg-amber-500/[0.08] backdrop-blur-md'
         : tone === 'emerald'
-          ? 'border-emerald-500/40 bg-emerald-500/[0.07]'
-          : 'border-border bg-card/60'
+          ? 'border-emerald-500/40 bg-emerald-500/[0.08] backdrop-blur-md'
+          : 'glass-card border-0'
   return (
-    <div className={`rounded-xl border p-4 ${toneCls}`}>
+    <div className={`relative overflow-hidden rounded-[20px] border p-4 ${toneCls}`}>
       <div className="flex items-center gap-2 text-muted-foreground">
         <Icon className="h-4 w-4" aria-hidden />
         <span className="text-xs font-medium">{label}</span>

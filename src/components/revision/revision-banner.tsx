@@ -26,14 +26,14 @@ export function RevisionBanner() {
   return (
     <section
       aria-label="Revision reminders"
-      className="relative overflow-hidden rounded-xl border border-rose-500/30 bg-rose-500/[0.06] p-5 dark:bg-rose-500/[0.08]"
+      className="glass-card relative mt-6 overflow-hidden rounded-[26px] border-rose-500/25 bg-[linear-gradient(125deg,oklch(1_0_0/0.62),oklch(0.95_0.032_12/0.52))] p-5 dark:bg-[linear-gradient(125deg,oklch(0.22_0.025_256/0.65),oklch(0.24_0.055_14/0.42))]"
     >
-      <BrainCircuit
-        className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 text-rose-500/15"
+      <div
         aria-hidden
+        className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-[radial-gradient(circle,oklch(0.65_0.2_15/0.24)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,oklch(0.62_0.2_15/0.28)_0%,transparent_70%)]"
       />
-      <div className="flex flex-wrap items-center gap-4">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-300">
+      <div className="relative flex flex-wrap items-center gap-4">
+        <span className="glass-subtle flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-rose-500/25 bg-rose-500/14 text-rose-600 shadow-[inset_0_1px_0_oklch(1_0_0/0.65),0_6px_16px_-6px_oklch(0.6_0.2_15/0.35)] dark:text-rose-300">
           <BrainCircuit className="h-5 w-5" aria-hidden />
         </span>
         <div className="min-w-0 flex-1">

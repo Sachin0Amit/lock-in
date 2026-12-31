@@ -56,7 +56,10 @@ function isNavItemActive(href: string, pathname: string): boolean {
 function PrimaryNav() {
   const pathname = usePathname()
   return (
-    <nav aria-label="Primary" className="hidden shrink-0 items-center gap-0.5 md:flex">
+    <nav
+      aria-label="Primary"
+      className="glass-bar site-header-bar hidden shrink-0 items-center gap-0.5 rounded-full p-1 md:flex"
+    >
       {NAV_ITEMS.map((item) => {
         const active = isNavItemActive(item.href, pathname)
         const Icon = item.icon
@@ -68,11 +71,13 @@ function PrimaryNav() {
                 aria-label={item.label}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors hover:bg-accent/60 hover:text-foreground',
-                  active ? 'bg-accent text-foreground' : 'text-muted-foreground',
+                  'flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-medium transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] active:scale-[0.95]',
+                  active
+                    ? 'glass-thumb text-foreground'
+                    : 'text-foreground/75 hover:bg-black/[0.04] hover:text-foreground dark:text-foreground/80 dark:hover:bg-white/[0.09]',
                 )}
               >
-                <Icon className="h-4 w-4 shrink-0" aria-hidden />
+                <Icon className={cn('h-4 w-4 shrink-0', active && 'text-primary')} aria-hidden />
                 <span className="hidden lg:inline">{item.short}</span>
               </Link>
             </TooltipTrigger>
@@ -88,8 +93,9 @@ function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme()
   return (
     <Button
-      variant="ghost"
+      variant="outline"
       size="icon"
+      className="glass-interactive lg-orb-lens rounded-full"
       aria-label="Toggle dark mode"
       onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
     >
@@ -173,47 +179,51 @@ export function SiteHeader() {
   }, [load])
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex h-14 w-full max-w-page items-center gap-3 px-4 sm:px-6">
-        <Link href={paths.home()} className="flex shrink-0 items-center gap-2.5" aria-label="LockIn Library home">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-sm">
-            <Library className="h-4 w-4" aria-hidden />
-          </span>
-          <span className="hidden font-reading text-lg font-bold tracking-tight lg:block">
-            LockIn <span className="font-normal text-muted-foreground">Library</span>
-          </span>
-        </Link>
+    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-3.5">
+      <div className="mx-auto flex w-full max-w-page items-center justify-between gap-2 sm:gap-3">
+        <div className="flex items-center gap-2">
+          <Link
+            href={paths.home()}
+            className="glass-pill site-header-bar glass-interactive flex h-11 shrink-0 items-center gap-2.5 p-1.5 transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-[1.015] active:scale-[0.96] lg:pl-1.5 lg:pr-3.5"
+            aria-label="LockIn Library home"
+          >
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[oklch(0.65_0.19_242)] via-[oklch(0.56_0.22_256)] to-[oklch(0.47_0.21_268)] text-white shadow-[inset_0_1px_0_0_oklch(1_0_0/0.6),0_6px_14px_-4px_oklch(0.54_0.22_256/0.55)]">
+              <Library className="h-4 w-4" aria-hidden />
+            </span>
+            <span className="hidden font-reading text-base font-bold tracking-tight lg:block">
+              LockIn <span className="font-normal text-muted-foreground">Library</span>
+            </span>
+          </Link>
 
-        {/* Primary navigation — Library · Book Builder · My Books · Revision Hub (symbols) */}
-        <PrimaryNav />
-
-        {/* Mobile navigation */}
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open navigation menu">
-              <Menu className="h-5 w-5" aria-hidden />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="start" className="w-56 md:hidden">
-            {NAV_ITEMS.map((item) => (
-              <DropdownMenuItem key={item.href} asChild>
-                <Link href={item.href} className="cursor-pointer">
-                  <item.icon className="h-4 w-4" aria-hidden /> {item.label}
-                </Link>
-              </DropdownMenuItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
-
-        <div className="mx-auto flex max-w-md flex-1 justify-end sm:justify-center">
-          <CommandPalette />
+          {/* Mobile navigation pill */}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="icon" className="lg-orb-lens h-11 w-11 rounded-full md:hidden" aria-label="Open navigation menu">
+                <Menu className="h-5 w-5" aria-hidden />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="w-60 md:hidden">
+              {NAV_ITEMS.map((item) => (
+                <DropdownMenuItem key={item.href} asChild>
+                  <Link href={item.href} className="cursor-pointer">
+                    <item.icon className="h-4 w-4" aria-hidden /> {item.label}
+                  </Link>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1">
+        <PrimaryNav />
+
+        <div className="flex shrink-0 items-center gap-1.5">
+          <div className="sm:w-44">
+            <CommandPalette />
+          </div>
           <RevisionDueChip />
           {completedCount > 0 && (
             <span
-              className="mr-1 hidden items-center gap-1.5 rounded-full border bg-card px-2.5 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300 sm:inline-flex"
+              className="glass-pill hidden items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300 sm:inline-flex"
               title={`${completedCount} lessons completed`}
             >
               <BookOpenCheck className="h-3.5 w-3.5" aria-hidden />
@@ -230,67 +240,74 @@ export function SiteHeader() {
 }
 
 export function SiteFooter({ firstBookId = 'foundation-mathematics' }: { firstBookId?: string }) {
+  const pathname = usePathname()
+  const dockHidden =
+    pathname === '/' ||
+    pathname.includes('/lesson/') ||
+    pathname.includes('/revise') ||
+    pathname.startsWith('/reader/')
+
   return (
-    <footer className="mt-auto border-t bg-muted/30">
-      <div className="mx-auto grid w-full max-w-page grid-cols-1 gap-6 px-4 py-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:px-6">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-sm">
-              <Library className="h-3.5 w-3.5" aria-hidden />
-            </span>
-            <span className="font-reading text-base font-bold tracking-tight">
-              LockIn <span className="font-normal text-muted-foreground">Library</span>
-            </span>
+    <footer className={cn('mt-auto px-3 pt-12 sm:px-5', dockHidden ? 'pb-10 sm:pb-12' : 'pb-24 sm:pb-24')}>
+      <div className="glass-card mx-auto w-full max-w-page rounded-[28px] px-5 py-7 sm:px-8">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-[minmax(0,1fr)_auto]">
+          <div>
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[oklch(0.65_0.19_242)] via-[oklch(0.56_0.22_256)] to-[oklch(0.47_0.21_268)] text-white shadow-[inset_0_1px_0_0_oklch(1_0_0/0.55),0_4px_12px_-4px_oklch(0.54_0.22_256/0.5)]">
+                <Library className="h-3.5 w-3.5" aria-hidden />
+              </span>
+              <span className="font-reading text-base font-bold tracking-tight">
+                LockIn <span className="font-normal text-muted-foreground">Library</span>
+              </span>
+            </div>
+            <p className="mt-3 max-w-md text-xs leading-5 text-muted-foreground">
+              A growing digital library of complete textbooks — from absolute zero to
+              research level — written to teach understanding, not memorisation.
+            </p>
           </div>
-          <p className="mt-3 max-w-md text-xs leading-5 text-foreground/70">
-            A growing digital library of complete textbooks — from absolute zero to
-            research level — written to teach understanding, not memorisation.
-          </p>
+          <nav
+            aria-label="Footer"
+            className="grid grid-cols-2 gap-x-8 gap-y-2 text-xs text-muted-foreground"
+          >
+            <Link href={paths.home()} className="font-medium hover:text-foreground hover:underline">
+              Academic Library
+            </Link>
+            <Link href="/builder" className="font-medium hover:text-foreground hover:underline">
+              Custom Book Builder
+            </Link>
+            <Link href="/my-books" className="font-medium hover:text-foreground hover:underline">
+              My Custom Books
+            </Link>
+            <Link href="/revision" className="font-medium hover:text-foreground hover:underline">
+              Revision Hub
+            </Link>
+            <Link href="/practice" className="font-medium hover:text-foreground hover:underline">
+              Practice
+            </Link>
+            <Link href="/focus" className="font-medium hover:text-foreground hover:underline">
+              Focus — to-do & pomodoro
+            </Link>
+            <Link
+              href={paths.glossary(firstBookId)}
+              className="font-medium hover:text-foreground hover:underline"
+            >
+              Glossary &amp; formulas
+            </Link>
+            <a
+              href="https://github.com/Sachin0Amit/lock-in"
+              className="font-medium hover:text-foreground hover:underline"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub — Sachin0Amit/lock-in
+            </a>
+          </nav>
         </div>
-        <nav
-          aria-label="Footer"
-          className="flex flex-col gap-2 text-xs text-muted-foreground sm:items-end"
-        >
-          <Link href={paths.home()} className="font-medium hover:text-foreground hover:underline">
-            Academic Library
-          </Link>
-          <Link href="/builder" className="font-medium hover:text-foreground hover:underline">
-            Custom Book Builder
-          </Link>
-          <Link href="/my-books" className="font-medium hover:text-foreground hover:underline">
-            My Custom Books
-          </Link>
-          <Link href="/revision" className="font-medium hover:text-foreground hover:underline">
-            Revision Hub
-          </Link>
-          <Link href="/practice" className="font-medium hover:text-foreground hover:underline">
-            Practice
-          </Link>
-          <Link href="/focus" className="font-medium hover:text-foreground hover:underline">
-            Focus — to-do & pomodoro
-          </Link>
-          <Link
-            href={paths.glossary(firstBookId)}
-            className="font-medium hover:text-foreground hover:underline"
-          >
-            Glossary &amp; formulas
-          </Link>
-          <a
-            href="https://github.com/Sachin0Amit/lock-in"
-            className="font-medium hover:text-foreground hover:underline"
-            target="_blank"
-            rel="noreferrer"
-          >
-            GitHub — Sachin0Amit/lock-in
-          </a>
-        </nav>
-      </div>
-      <div className="border-t">
-        <div className="mx-auto flex w-full max-w-page flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs text-foreground/70 sm:px-6">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-foreground/10 pt-4 text-xs text-muted-foreground">
           <p>Books are TypeScript data · progress saved on this device.</p>
-          <p className="hidden sm:block">
-            Press <kbd className="rounded border bg-card px-1.5 py-0.5 font-sans font-semibold">Ctrl</kbd>{' '}
-            <kbd className="rounded border bg-card px-1.5 py-0.5 font-sans font-semibold">K</kbd> to
+          <p className="hidden sm:flex sm:items-center sm:gap-1">
+            Press <kbd className="glass-well rounded-md px-1.5 py-0.5 font-sans font-semibold text-foreground">Ctrl</kbd>{' '}
+            <kbd className="glass-well rounded-md px-1.5 py-0.5 font-sans font-semibold text-foreground">K</kbd> to
             search the library
           </p>
         </div>

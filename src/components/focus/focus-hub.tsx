@@ -119,22 +119,32 @@ export function FocusHub() {
 
   return (
     <div className="mx-auto w-full max-w-page px-4 pb-16 pt-8 sm:px-6">
-      <header className="mb-6">
-        <nav aria-label="Breadcrumb" className="mb-3 flex items-center gap-1.5 text-sm text-muted-foreground">
-          <Link href="/" className="hover:text-foreground hover:underline">Library</Link>
-          <span aria-hidden>/</span>
-          <span className="text-foreground/80">Focus</span>
-        </nav>
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-sm">
-            <Timer className="h-5 w-5" aria-hidden />
-          </span>
-          <div>
-            <h1 className="font-reading text-2xl font-bold tracking-tight sm:text-3xl">Focus Hub</h1>
-            <p className="text-sm text-muted-foreground">
-              Your study to-do × the pomodoro engine — every session logged honestly against
-              its task, every number earned.
-            </p>
+      <header className="glass-card relative mb-6 overflow-hidden rounded-[28px] p-5 sm:p-6">
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[radial-gradient(circle,oklch(0.65_0.19_244/0.26)_0%,transparent_68%)] dark:bg-[radial-gradient(circle,oklch(0.58_0.2_248/0.3)_0%,transparent_68%)]"
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -bottom-20 left-8 h-56 w-56 rounded-full bg-[radial-gradient(circle,oklch(0.76_0.12_208/0.18)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,oklch(0.52_0.14_212/0.2)_0%,transparent_70%)]"
+        />
+        <div className="relative">
+          <nav aria-label="Breadcrumb" className="glass-pill mb-3 inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium text-muted-foreground">
+            <Link href="/" className="hover:text-foreground">Library</Link>
+            <span aria-hidden>/</span>
+            <span className="text-foreground/85">Focus</span>
+          </nav>
+          <div className="flex flex-wrap items-center gap-3.5">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[oklch(0.65_0.19_242)] via-[oklch(0.56_0.22_256)] to-[oklch(0.47_0.21_268)] text-white shadow-[inset_0_1px_0_0_oklch(1_0_0/0.55),0_8px_18px_-6px_oklch(0.54_0.22_256/0.5)]">
+              <Timer className="h-5 w-5" aria-hidden />
+            </span>
+            <div>
+              <h1 className="font-reading text-2xl font-bold tracking-tight sm:text-3xl">Focus Hub</h1>
+              <p className="text-sm text-muted-foreground">
+                Your study to-do × the pomodoro engine — every session logged honestly against
+                its task, every number earned.
+              </p>
+            </div>
           </div>
         </div>
       </header>
@@ -169,7 +179,7 @@ export function FocusHub() {
 
           {/* the daily goal — the honest minutes-of-focus meter (0 = hidden) */}
           {settings.dailyGoalMin > 0 && stats && (
-            <section aria-label="Daily goal" className="rounded-xl border bg-card p-4">
+            <section aria-label="Daily goal" className="glass-card relative overflow-hidden rounded-[20px] border-0 p-4">
               <div className="mb-2 flex items-center justify-between gap-2">
                 <p className="flex items-center gap-1.5 text-sm font-semibold">
                   <Crosshair className="h-4 w-4 text-primary" aria-hidden /> Today&apos;s goal

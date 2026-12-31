@@ -40,7 +40,7 @@ export function DifficultyChip({
   const meta = BAND_META[band]
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-1.5 rounded-md border border-border bg-card px-2 py-0.5 text-[11px] font-medium ${meta.text}`}
+      className={`glass-subtle inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--lg-border-edge)] px-2.5 py-0.5 text-[11px] font-medium ${meta.text}`}
       title={
         attempts && attempts > 0
           ? `Calibrated from ${attempts} pooled attempt${attempts === 1 ? '' : 's'} (correct-rate, smoothed toward the level prior)`
@@ -79,17 +79,17 @@ export function ReadinessDial({
   const v = Math.max(0, Math.min(100, Math.round(value)))
   return (
     <div
-      className="relative shrink-0 rounded-full"
+      className="relative shrink-0 rounded-full shadow-[var(--lg-shadow-sm)]"
       style={{
         width: size,
         height: size,
-        background: `conic-gradient(${RING_COLOR(v)} ${v * 3.6}deg, hsl(var(--muted)) 0deg)`,
+        background: `conic-gradient(${RING_COLOR(v)} ${v * 3.6}deg, var(--lg-well-bg) 0deg)`,
       }}
       role="img"
       aria-label={`${label ?? 'Readiness'} ${v} of 100`}
     >
       <div
-        className="absolute inset-[10%] flex flex-col items-center justify-center rounded-full bg-background"
+        className="glass-thumb absolute inset-[10%] flex flex-col items-center justify-center rounded-full"
         style={{ fontSize: size >= 80 ? '1.25rem' : '1rem' }}
       >
         <span className="font-reading font-bold tabular-nums">{v}</span>
@@ -112,8 +112,8 @@ export function MetricBar({ label, value }: { label: string; value: number }) {
         <span>{label}</span>
         <span className="tabular-nums">{v}%</span>
       </div>
-      <div className="h-1.5 overflow-hidden rounded-full bg-muted">
-        <div className="h-full rounded-full" style={{ width: `${v}%`, background: RING_COLOR(v) }} />
+      <div className="glass-well h-2 overflow-hidden rounded-full">
+        <div className="h-full rounded-full transition-[width] duration-300" style={{ width: `${v}%`, background: RING_COLOR(v) }} />
       </div>
     </div>
   )
@@ -176,22 +176,22 @@ export function OptionGrid({
       {options.map((opt, oi) => {
         const isAnswer = oi === answerIndex
         const isChosen = chosen === oi
-        let cls = 'border-border bg-card hover:border-primary/50 hover:bg-accent/60 text-foreground'
+        let cls = 'glass-subtle border-[var(--lg-border-edge)] hover:border-primary/45 text-foreground'
         if (reveal && isAnswer)
           cls =
-            'border-emerald-500/70 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200'
+            'border-emerald-500/70 bg-emerald-50/90 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 backdrop-blur-md'
         else if (reveal && isChosen)
           cls =
-            'border-rose-500/70 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200'
-        else if (reveal) cls = 'border-border bg-card opacity-60'
-        else if (isChosen) cls = 'border-primary bg-primary/10 text-foreground'
+            'border-rose-500/70 bg-rose-50/90 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200 backdrop-blur-md'
+        else if (reveal) cls = 'border-border/60 bg-card/55 opacity-60'
+        else if (isChosen) cls = 'border-primary/70 bg-primary/12 text-foreground shadow-[0_0_0_3px_color-mix(in_oklab,var(--primary)_16%,transparent)] backdrop-blur-md'
         return (
           <button
             key={oi}
             type="button"
             disabled={disabled}
             onClick={() => onChoose?.(oi)}
-            className={`flex min-h-11 items-center gap-2.5 rounded-md border px-3.5 py-2 text-left text-sm transition-colors disabled:cursor-default ${cls}`}
+            className={`flex min-h-11 items-center gap-2.5 rounded-xl border px-3.5 py-2 text-left text-sm transition-[border-color,background-color,box-shadow,transform] active:scale-[0.99] disabled:cursor-default ${cls}`}
           >
             <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[11px] font-semibold">
               {reveal && isAnswer ? <Check className="h-3 w-3" /> : String.fromCharCode(65 + oi)}

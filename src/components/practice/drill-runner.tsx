@@ -91,7 +91,7 @@ export function DrillRunner({ paper, meta, onClose, onFinished }: Props) {
     return (
       <div className="mx-auto max-w-3xl">
         <div className="mb-6 flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent text-primary-foreground">
+          <span className="btn-liquid-primary relative flex h-10 w-10 items-center justify-center rounded-2xl shadow-xs">
             <PartyPopper className="h-5 w-5" aria-hidden />
           </span>
           <div>
@@ -124,9 +124,9 @@ export function DrillRunner({ paper, meta, onClose, onFinished }: Props) {
         {result.breakdown.length > 0 && (
           <section className="mb-6">
             <h3 className="mb-2 font-reading text-base font-bold">Chapters touched</h3>
-            <div className="overflow-hidden rounded-xl border">
+            <div className="glass-card relative overflow-hidden rounded-[20px] border-0 divide-y divide-border/60">
               {result.breakdown.map((b) => (
-                <div key={b.chapterKey} className="flex flex-wrap items-center gap-3 border-b bg-muted/20 px-4 py-2 text-sm last:border-b-0">
+                <div key={b.chapterKey} className="flex flex-wrap items-center gap-3 px-4 py-2.5 text-sm">
                   <span className="min-w-0 flex-1 truncate">
                     <span className="font-medium">
                       {b.bookTitle} — ch. {b.chapterNumber}

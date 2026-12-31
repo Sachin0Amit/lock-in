@@ -75,7 +75,7 @@ function BookRow({ b }: { b: OverviewResponse['bookBreakdown'][number] }) {
   const chPct = b.chaptersTotal ? Math.round((b.chaptersStudied / b.chaptersTotal) * 100) : 0
   const studied = b.chaptersStudied + b.lessonsStudied > 0
   return (
-    <div className="flex flex-wrap items-center gap-x-5 gap-y-3 rounded-xl border bg-card/60 p-4">
+    <div className="glass-card relative flex flex-wrap items-center gap-x-5 gap-y-3 overflow-hidden rounded-[20px] border-0 p-4">
       <span
         className="h-10 w-10 shrink-0 rounded-lg shadow-sm"
         style={{ background: `linear-gradient(150deg, ${b.accent[0]}, ${b.accent[1]})` }}

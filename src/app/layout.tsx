@@ -1,9 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { SiteFooter, SiteHeader } from "@/components/library/site-chrome";
+import { LiquidGlassRuntime } from "@/components/library/liquid-glass";
+import { LiquidDock } from "@/components/library/liquid-dock";
 import { TimerRuntime } from "@/components/focus/timer-runtime";
 import { FloatingPomodoro } from "@/components/focus/floating-pomodoro";
 import { getFirstBookId } from "@/lib/library-db";
@@ -17,6 +19,14 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#d9e9f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#070b14" },
+  ],
+  colorScheme: "light dark",
+};
 
 export const metadata: Metadata = {
   title: {
@@ -53,11 +63,13 @@ export default async function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <LiquidGlassRuntime />
           <div className="flex min-h-screen flex-col">
             <SiteHeader />
             <main className="flex-1">{children}</main>
             <SiteFooter firstBookId={firstBookId} />
           </div>
+          <LiquidDock />
           {/* the pomodoro runtime (the bell rings on every page) before the
            * floating icon that reads it — one runtime, one view, one bus */}
           <TimerRuntime />

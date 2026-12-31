@@ -37,14 +37,20 @@ export const DISCIPLINE_ICONS: Record<string, LucideIcon> = {
 }
 
 export const STATUS_BADGE: Record<string, { label: string; className: string }> = {
-  planned: { label: 'Planned', className: 'border-stone-400/50 text-stone-600 dark:text-stone-300' },
+  planned: {
+    label: 'Planned',
+    className:
+      'border-black/10 bg-white/55 text-stone-700 shadow-[inset_0_1px_0_oklch(1_0_0/0.8)] backdrop-blur-md dark:border-white/15 dark:bg-white/8 dark:text-stone-300 dark:shadow-[inset_0_1px_0_oklch(1_0_0/0.16)]',
+  },
   'in-progress': {
     label: 'In progress',
-    className: 'border-amber-500/60 bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300',
+    className:
+      'border-amber-500/45 bg-amber-500/14 text-amber-900 shadow-[inset_0_1px_0_oklch(1_0_0/0.6)] backdrop-blur-md dark:border-amber-400/40 dark:bg-amber-500/18 dark:text-amber-200 dark:shadow-[inset_0_1px_0_oklch(1_0_0/0.18)]',
   },
   complete: {
     label: 'Complete',
-    className: 'border-emerald-500/60 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300',
+    className:
+      'border-emerald-500/45 bg-emerald-500/14 text-emerald-900 shadow-[inset_0_1px_0_oklch(1_0_0/0.6)] backdrop-blur-md dark:border-emerald-400/40 dark:bg-emerald-500/18 dark:text-emerald-200 dark:shadow-[inset_0_1px_0_oklch(1_0_0/0.18)]',
   },
 }
 

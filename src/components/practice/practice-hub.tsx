@@ -117,24 +117,34 @@ export function PracticeHub() {
 
   return (
     <div className="mx-auto w-full max-w-page px-4 pb-16 pt-8 sm:px-6">
-      <header className="mb-6">
-        <nav aria-label="Breadcrumb" className="mb-3 flex items-center gap-1.5 text-sm text-muted-foreground">
-          <Link href="/" className="hover:text-foreground hover:underline">
-            Library
-          </Link>
-          <span aria-hidden>/</span>
-          <span className="text-foreground/80">Practice</span>
-        </nav>
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-sm">
-            <Target className="h-5 w-5" aria-hidden />
-          </span>
-          <div>
-            <h1 className="font-reading text-2xl font-bold tracking-tight sm:text-3xl">Practice</h1>
-            <p className="text-sm text-muted-foreground">
-              One deck to build any practice — drills, timed papers, exam compositions — plus your
-              Mistake Bank and honest readiness, all from the library&apos;s own questions.
-            </p>
+      <header className="glass-card relative mb-6 overflow-hidden rounded-[28px] p-5 sm:p-6">
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[radial-gradient(circle,oklch(0.64_0.2_278/0.26)_0%,transparent_68%)] dark:bg-[radial-gradient(circle,oklch(0.56_0.22_278/0.3)_0%,transparent_68%)]"
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -bottom-20 left-8 h-56 w-56 rounded-full bg-[radial-gradient(circle,oklch(0.65_0.18_252/0.18)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,oklch(0.52_0.16_252/0.2)_0%,transparent_70%)]"
+        />
+        <div className="relative">
+          <nav aria-label="Breadcrumb" className="glass-pill mb-3 inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium text-muted-foreground">
+            <Link href="/" className="hover:text-foreground">
+              Library
+            </Link>
+            <span aria-hidden>/</span>
+            <span className="text-foreground/85">Practice</span>
+          </nav>
+          <div className="flex flex-wrap items-center gap-3.5">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[oklch(0.66_0.18_278)] via-[oklch(0.56_0.22_266)] to-[oklch(0.47_0.21_258)] text-white shadow-[inset_0_1px_0_0_oklch(1_0_0/0.55),0_8px_18px_-6px_oklch(0.54_0.22_268/0.52)]">
+              <Target className="h-5 w-5" aria-hidden />
+            </span>
+            <div>
+              <h1 className="font-reading text-2xl font-bold tracking-tight sm:text-3xl">Practice</h1>
+              <p className="text-sm text-muted-foreground">
+                One deck to build any practice — drills, timed papers, exam compositions — plus your
+                Mistake Bank and honest readiness, all from the library&apos;s own questions.
+              </p>
+            </div>
           </div>
         </div>
       </header>
@@ -144,7 +154,7 @@ export function PracticeHub() {
       {sitting && (
         <section
           aria-label="Paper in progress"
-          className="mb-6 flex flex-wrap items-center gap-3 rounded-xl border border-primary/30 bg-primary/[0.05] px-5 py-4"
+          className="glass-card mb-6 flex flex-wrap items-center gap-3 rounded-[24px] border-primary/30 bg-primary/[0.05] px-5 py-4"
         >
           <Layers className="h-5 w-5 shrink-0 text-primary" aria-hidden />
           <div className="min-w-0 flex-1">

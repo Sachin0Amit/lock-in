@@ -21,6 +21,7 @@ import {
   BrainCircuit,
   Library,
   Moon,
+  Search,
   Shuffle,
   Sun,
 } from 'lucide-react'
@@ -118,18 +119,19 @@ export function CommandPalette() {
 
   return (
     <>
-      {/* Touch / click entry point */}
+      {/* Touch / click entry point — iOS 26 clear lens pill (orb on mobile) */}
       <button
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Open search (Ctrl K)"
-        className="inline-flex h-9 items-center gap-2 rounded-md border bg-card px-3 text-sm text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground"
+        className="glass-pill glass-interactive inline-flex h-11 w-11 items-center justify-center gap-2 text-sm text-muted-foreground transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:text-foreground active:scale-[0.97] sm:h-10 sm:w-full sm:justify-between sm:px-3"
       >
-        <span className="flex gap-0.5 text-[11px] leading-none">
-          <kbd className="rounded border bg-muted px-1.5 py-0.5 font-sans font-semibold">Ctrl</kbd>
-          <kbd className="rounded border bg-muted px-1.5 py-0.5 font-sans font-semibold">K</kbd>
+        <Search className="h-4 w-4 shrink-0 sm:hidden" aria-hidden />
+        <span className="hidden truncate sm:inline">Search</span>
+        <span className="hidden gap-1 text-[10px] leading-none sm:flex">
+          <kbd className="glass-thumb rounded-md px-1.5 py-1 font-sans font-semibold text-foreground/85">Ctrl</kbd>
+          <kbd className="glass-thumb rounded-md px-1.5 py-1 font-sans font-semibold text-foreground/85">K</kbd>
         </span>
-        <span className="hidden sm:inline">Search</span>
       </button>
 
       <Dialog open={open} onOpenChange={(o) => (o ? setOpen(true) : close())}>

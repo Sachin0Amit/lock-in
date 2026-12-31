@@ -146,11 +146,11 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
     <div className="relative w-full pb-16 pt-6">
       <ReadingProgress />
       <div className="mx-auto grid w-full max-w-page grid-cols-1 gap-10 px-4 sm:px-6 xl:grid-cols-[minmax(0,1fr)_230px]">
-        <article className="mx-auto w-full max-w-reading">
+        <article className="reading-sheet mx-auto w-full max-w-reading">
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
-            className="mb-5 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground"
+            className="glass-pill mb-6 inline-flex max-w-full flex-wrap items-center gap-1.5 px-3 py-1 text-xs font-medium text-muted-foreground"
           >
             <Link href={paths.home()} className="hover:text-foreground hover:underline">
               Library
@@ -283,7 +283,7 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
 
           {/* Sources */}
           {lesson.sources && lesson.sources.length > 0 && (
-            <aside className="mt-10 rounded-lg border border-dashed px-5 py-4">
+            <aside className="glass-subtle mt-10 rounded-2xl border-dashed px-5 py-4">
               <p className="mb-2 flex items-center gap-1.5 text-sm font-semibold">
                 <ExternalLink className="h-4 w-4 text-primary" aria-hidden /> Sources consulted for
                 this lesson
@@ -338,11 +338,11 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
                 </TooltipTrigger>
                 <TooltipContent>Saved on this device · shortcut: B</TooltipContent>
               </Tooltip>
-              <div className="ml-auto flex items-center gap-1 rounded-md border p-0.5">
+              <div className="glass-well ml-auto flex items-center gap-0.5 rounded-full p-0.5">
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="h-8 w-8"
+                  className="h-8 w-8 rounded-full"
                   onClick={() => stepFont(-1)}
                   aria-label="Smaller text"
                 >
@@ -354,7 +354,7 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="h-8 w-8"
+                  className="h-8 w-8 rounded-full"
                   onClick={() => stepFont(1)}
                   aria-label="Larger text"
                 >
@@ -365,7 +365,7 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
 
             {/* revision schedule line — the ledger's promise for this lesson */}
             {ledgerEntry && (
-              <p className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-lg border border-primary/25 bg-primary/[0.06] px-4 py-2.5 text-xs text-muted-foreground">
+              <p className="glass-subtle flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-2xl border-primary/25 bg-primary/[0.06] px-4 py-2.5 text-xs text-muted-foreground">
                 <RotateCcw className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden />
                 <span>
                   Revision pass <span className="font-semibold text-foreground/80">{ledgerEntry.passes}</span> ·
@@ -386,7 +386,7 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
                       if (r?.ok && r.entry) setLedgerEntry(r.entry)
                     })
                   }}
-                  className="ml-auto shrink-0 rounded-md border bg-background px-2.5 py-1 text-[11px] font-semibold text-foreground/80 transition-colors hover:border-primary/50 hover:text-foreground"
+                  className="glass-control ml-auto shrink-0 rounded-full px-3 py-1 text-[11px] font-semibold text-foreground/85"
                 >
                   Log revision now
                 </button>
@@ -395,25 +395,25 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
 
             <p className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
               <span className="inline-flex items-center gap-1.5">
-                <kbd className="rounded border bg-muted px-1.5 py-0.5 font-sans font-semibold">←</kbd>
-                <kbd className="rounded border bg-muted px-1.5 py-0.5 font-sans font-semibold">→</kbd>
+                <kbd className="glass-well rounded-md px-1.5 py-0.5 font-sans font-semibold">←</kbd>
+                <kbd className="glass-well rounded-md px-1.5 py-0.5 font-sans font-semibold">→</kbd>
                 previous / next lesson
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <kbd className="rounded border bg-muted px-1.5 py-0.5 font-sans font-semibold">B</kbd>
+                <kbd className="glass-well rounded-md px-1.5 py-0.5 font-sans font-semibold">B</kbd>
                 bookmark
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <kbd className="rounded border bg-muted px-1.5 py-0.5 font-sans font-semibold">C</kbd>
+                <kbd className="glass-well rounded-md px-1.5 py-0.5 font-sans font-semibold">C</kbd>
                 complete
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <kbd className="rounded border bg-muted px-1.5 py-0.5 font-sans font-semibold">Ctrl</kbd>
+                <kbd className="glass-well rounded-md px-1.5 py-0.5 font-sans font-semibold">Ctrl</kbd>
                 + drag — box highlighter
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <kbd className="rounded border bg-muted px-1.5 py-0.5 font-sans font-semibold">Ctrl</kbd>
-                + <kbd className="rounded border bg-muted px-1.5 py-0.5 font-sans font-semibold">S</kbd>
+                <kbd className="glass-well rounded-md px-1.5 py-0.5 font-sans font-semibold">Ctrl</kbd>
+                + <kbd className="glass-well rounded-md px-1.5 py-0.5 font-sans font-semibold">S</kbd>
                 sticky note at the pointer
               </span>
             </p>
@@ -422,7 +422,7 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
               {prev ? (
                 <Link
                   href={paths.lesson(prev.bookId, prev.lessonId)}
-                  className="group flex items-center gap-3 rounded-lg border p-4 text-left transition-colors hover:border-primary/50 hover:bg-accent/50"
+                  className="glass-card glass-lift group flex items-center gap-3 rounded-2xl p-4 text-left"
                 >
                   <ArrowLeft className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden />
                   <span>
@@ -438,7 +438,7 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
               {next ? (
                 <Link
                   href={paths.lesson(next.bookId, next.lessonId)}
-                  className="group flex items-center justify-end gap-3 rounded-lg border p-4 text-right transition-colors hover:border-primary/50 hover:bg-accent/50"
+                  className="glass-card glass-lift group flex items-center justify-end gap-3 rounded-2xl p-4 text-right"
                 >
                   <span>
                     <span className="block text-xs uppercase tracking-wide text-muted-foreground">Next</span>
@@ -451,7 +451,7 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
               ) : (
                 <Link
                   href={paths.book(book.id)}
-                  className="group flex items-center justify-end gap-3 rounded-lg border border-dashed p-4 text-right transition-colors hover:border-primary/50 hover:bg-accent/50"
+                  className="glass-card glass-lift group flex items-center justify-end gap-3 rounded-2xl border-dashed p-4 text-right"
                 >
                   <span>
                     <span className="block text-xs uppercase tracking-wide text-muted-foreground">End of written lessons</span>

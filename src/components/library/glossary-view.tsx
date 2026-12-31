@@ -65,7 +65,7 @@ export function GlossaryView({ book }: { book: Book }) {
               <a
                 key={l}
                 href={`#letter-${l}`}
-                className="flex h-7 w-7 items-center justify-center rounded-md border text-xs font-semibold text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
+                className="glass-control relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-xl text-xs font-semibold text-muted-foreground hover:text-primary"
               >
                 {l}
               </a>
@@ -77,7 +77,7 @@ export function GlossaryView({ book }: { book: Book }) {
             {letters.map((l) => (
               <section key={l} id={`letter-${l}`} className="scroll-mt-24">
                 <h2 className="mb-3 font-reading text-xl font-bold text-primary/80">{l}</h2>
-                <dl className="overflow-hidden rounded-xl border">
+                <dl className="glass-card relative overflow-hidden rounded-[22px] border-0">
                   {(groups.get(l) ?? []).map((e, i) => (
                     <div
                       key={`${e.lessonId}-${e.term}`}
@@ -124,9 +124,9 @@ export function GlossaryView({ book }: { book: Book }) {
             {formulas.map((f) => (
               <div
                 key={`${f.lessonId}-${f.name}`}
-                className="overflow-hidden rounded-xl border border-emerald-400/50 dark:border-emerald-700/50"
+                className="glass-card relative overflow-hidden rounded-[20px] border-0"
               >
-                <div className="flex items-center justify-between gap-2 border-b border-emerald-400/40 bg-emerald-50/70 px-4 py-2 dark:border-emerald-700/40 dark:bg-emerald-950/30">
+                <div className="flex items-center justify-between gap-2 border-b border-emerald-400/35 bg-emerald-500/12 px-4 py-2.5 dark:border-emerald-500/30 dark:bg-emerald-500/15">
                   <span className="text-sm font-semibold text-emerald-900 dark:text-emerald-200">
                     {f.name}
                   </span>
@@ -137,11 +137,11 @@ export function GlossaryView({ book }: { book: Book }) {
                     lesson {f.lessonNumber}
                   </Link>
                 </div>
-                <div className="bg-card px-4 py-1">
+                <div className="bg-[var(--paper-solid)] px-4 py-1">
                   <Math tex={f.latex} display />
                 </div>
                 {f.note && (
-                  <p className="border-t border-emerald-400/40 px-4 py-2.5 text-sm leading-6 text-muted-foreground dark:border-emerald-700/40">
+                  <p className="border-t border-border/60 px-4 py-2.5 text-sm leading-6 text-muted-foreground">
                     <RichText text={f.note} />
                   </p>
                 )}

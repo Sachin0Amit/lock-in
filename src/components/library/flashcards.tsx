@@ -191,7 +191,7 @@ function Deck({
                 transition={{ duration: 0.45, ease: [0.4, 0, 0.2, 1] }}
               >
                 {/* Front — the term */}
-                <div className="flashcard-face flashcard-front">
+                <div className="flashcard-face flashcard-front glass-card rounded-[28px]">
                   <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     Term · lesson {card.lessonNumber}
                   </p>
@@ -201,7 +201,7 @@ function Deck({
                   <p className="mt-4 text-xs text-muted-foreground">click or press Space to flip</p>
                 </div>
                 {/* Back — the definition */}
-                <div className="flashcard-face flashcard-back">
+                <div className="flashcard-face flashcard-back glass-card rounded-[28px]">
                   <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     Definition
                   </p>
@@ -286,7 +286,7 @@ export function FlashcardsView({ book }: { book: Book }) {
     <div className="mx-auto w-full max-w-3xl px-4 pb-16 pt-8 sm:px-6">
       <Link
         href={paths.book(book.id)}
-        className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+        className="glass-pill glass-interactive inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden /> {book.title}
       </Link>

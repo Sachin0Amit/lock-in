@@ -17,7 +17,7 @@ export function ReadingProgress() {
     <motion.div
       aria-hidden
       style={{ scaleX }}
-      className="fixed left-0 right-0 top-14 z-40 h-0.5 origin-left bg-[var(--book-green)]"
+      className="fixed left-0 right-0 top-0 z-50 h-[3px] origin-left bg-gradient-to-r from-[oklch(0.56_0.22_256)] via-[oklch(0.66_0.16_205)] to-[var(--book-green)] shadow-[0_0_12px_oklch(0.58_0.2_242/0.55)]"
     />
   )
 }

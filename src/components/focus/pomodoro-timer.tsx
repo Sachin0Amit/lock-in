@@ -194,7 +194,7 @@ export function PomodoroTimer({ tasks }: { tasks: TaskView[] }) {
         </div>
 
         {/* what is being focused */}
-        <div className="mt-4 rounded-lg border bg-muted/30 px-3 py-2.5">
+        <div className="glass-well mt-4 rounded-2xl px-3.5 py-2.5">
           {activeTask ? (
             <div className="min-w-0">
               <p className="truncate text-sm font-medium">Focusing: {activeTask.title}</p>

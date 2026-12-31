@@ -108,7 +108,7 @@ export function BookCover({ book, large = false }: { book: CoverBook; large?: bo
   if (art) {
     return (
       <div
-        className={`relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-card shadow-md ${
+        className={`relative aspect-[3/4] w-full overflow-hidden rounded-[10px] bg-card shadow-[0_2px_6px_oklch(0_0_0/0.14),0_12px_26px_-8px_oklch(0_0_0/0.28)] ring-1 ring-black/10 transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-0.5 dark:ring-white/15 dark:shadow-[0_4px_10px_oklch(0_0_0/0.5),0_16px_32px_-10px_oklch(0_0_0/0.75)] ${
           large ? '' : 'max-w-[220px]'
         }`}
         aria-hidden
@@ -122,9 +122,12 @@ export function BookCover({ book, large = false }: { book: CoverBook; large?: bo
         />
         {/* legibility scrim — deeper at the base where the type sits */}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/15" />
+        {/* physical hardcover binding: left spine crease + right page sheen */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-black/32 via-white/14 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-white/35" />
         {/* thin accent frame ties the art to the book's own palette */}
         <div
-          className="pointer-events-none absolute inset-0 rounded-lg"
+          className="pointer-events-none absolute inset-0 rounded-[10px]"
           style={{ boxShadow: `inset 0 0 0 1px ${book.accent[0]}55, inset 0 -3px 0 ${book.accent[0]}` }}
         />
         <div
@@ -282,7 +285,7 @@ export function BookView({ book, stats: statsProp }: Props) {
       {/* Breadcrumb */}
       <nav
         aria-label="Breadcrumb"
-        className="mb-6 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground"
+        className="glass-pill mb-6 inline-flex flex-wrap items-center gap-1.5 px-3.5 py-1 text-xs font-medium text-muted-foreground"
       >
         <Link href={paths.home()} className="hover:text-foreground hover:underline">
           Library
@@ -381,8 +384,8 @@ export function BookView({ book, stats: statsProp }: Props) {
             const plannedCount = ch.plannedLessons?.length ?? 0
             const chDone = chLessons.filter((l) => completedMap[l.lesson.id]).length
             return (
-              <div key={ch.number} className="overflow-hidden rounded-xl border" id={`ch-${ch.number}`}>
-                <div className="flex flex-wrap items-start gap-4 border-b bg-muted/30 px-5 py-4">
+              <div key={ch.number} className="glass-card overflow-hidden rounded-[24px]" id={`ch-${ch.number}`}>
+                <div className="flex flex-wrap items-start gap-4 border-b border-border/50 bg-foreground/[0.02] px-5 py-4">
                   <span className="font-reading text-2xl font-bold text-primary/80 tabular-nums">
                     {String(ch.number).padStart(2, '0')}
                   </span>
@@ -447,7 +450,7 @@ export function BookView({ book, stats: statsProp }: Props) {
                           </span>
                           {best && (
                             <span
-                              className="hidden shrink-0 items-center gap-1 rounded-full border bg-background px-2 py-0.5 text-[11px] font-medium text-muted-foreground tabular-nums sm:inline-flex"
+                              className="glass-pill hidden shrink-0 items-center gap-1 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground tabular-nums sm:inline-flex"
                               title={`Best quiz score: ${best.best}/${best.total}`}
                             >
                               <Award className="h-3 w-3 text-amber-600 dark:text-amber-400" aria-hidden />
@@ -455,7 +458,7 @@ export function BookView({ book, stats: statsProp }: Props) {
                             </span>
                           )}
                           {isNext && (
-                            <span className="hidden shrink-0 items-center gap-1 rounded-full border border-primary/40 bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary sm:inline-flex">
+                            <span className="glass-pill hidden shrink-0 items-center gap-1 border-primary/40 bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold text-primary sm:inline-flex">
                               <Sparkles className="h-3 w-3" aria-hidden />
                               Next up
                             </span>

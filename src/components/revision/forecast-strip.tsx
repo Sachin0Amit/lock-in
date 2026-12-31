@@ -37,7 +37,7 @@ export function ForecastStrip({ entries, activity, dueNow, onQuickSession }: Pro
   return (
     <section
       aria-label="Memory forecast"
-      className="rounded-xl border bg-card/60 p-4 sm:p-5"
+      className="glass-card relative overflow-hidden rounded-[22px] border-0 p-4 sm:p-5"
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h3 className="font-reading text-lg font-bold">The next 7 days</h3>
@@ -63,7 +63,7 @@ export function ForecastStrip({ entries, activity, dueNow, onQuickSession }: Pro
                 {d.dueCount + d.riskCount > 0 ? d.dueCount + d.riskCount : '·'}
               </span>
               <div
-                className="flex h-16 w-full max-w-14 flex-col justify-end gap-[3px] overflow-hidden rounded-md bg-muted p-0.5"
+                className="glass-well flex h-16 w-full max-w-14 flex-col justify-end gap-[3px] overflow-hidden rounded-lg p-0.5"
                 title={`${d.weekday}: ${d.dueCount} due · ${d.riskCount} at risk`}
               >
                 {d.riskCount > 0 && (

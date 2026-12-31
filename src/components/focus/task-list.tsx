@@ -214,8 +214,8 @@ function TaskRow({
 
   return (
     <li className={cn(
-      'rounded-xl border bg-card px-3 py-3 transition-colors',
-      active ? 'border-primary/50 ring-1 ring-primary/30' : 'hover:border-border/80',
+      'glass-card relative overflow-hidden rounded-[20px] border-0 px-3.5 py-3 transition-shadow',
+      active ? 'ring-2 ring-primary/40 shadow-[var(--lg-highlight),var(--lg-shadow)]' : 'hover:shadow-[var(--lg-highlight),var(--lg-shadow)]',
     )}>
       <div className="flex items-start gap-3">
         <button

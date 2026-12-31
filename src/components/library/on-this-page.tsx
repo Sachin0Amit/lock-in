@@ -31,11 +31,11 @@ export function OnThisPage({ headings }: { headings: { text: string; id: string 
   if (headings.length < 2) return null
 
   return (
-    <nav aria-label="On this page" className="sticky top-24 hidden max-h-[70vh] xl:block">
-      <p className="mb-3 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+    <nav aria-label="On this page" className="glass-card sticky top-24 hidden max-h-[70vh] overflow-y-auto rounded-[24px] p-4 xl:block">
+      <p className="mb-3 flex items-center gap-1.5 px-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
         <ListTree className="h-3.5 w-3.5" aria-hidden /> On this page
       </p>
-      <ul className="space-y-0.5 border-l">
+      <ul className="space-y-0.5">
         {headings.map((h) => (
           <li key={h.id}>
             <a
@@ -45,10 +45,10 @@ export function OnThisPage({ headings }: { headings: { text: string; id: string 
                 document.getElementById(h.id)?.scrollIntoView({ behavior: 'smooth' })
                 setActive(h.id)
               }}
-              className={`-ml-px block border-l-2 py-1.5 pl-3.5 text-sm leading-snug transition-colors ${
+              className={`block rounded-xl px-3 py-1.5 text-sm leading-snug transition-all ${
                 active === h.id
-                  ? 'border-primary font-medium text-foreground'
-                  : 'border-transparent text-muted-foreground hover:text-foreground'
+                  ? 'glass-thumb font-semibold text-foreground'
+                  : 'text-muted-foreground hover:bg-black/[0.04] hover:text-foreground dark:hover:bg-white/[0.08]'
               }`}
             >
               {h.text}

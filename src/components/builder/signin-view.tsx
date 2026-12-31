@@ -50,7 +50,7 @@ export function SigninView() {
   return (
     <div className="mx-auto flex w-full max-w-md flex-col justify-center px-4 py-16 sm:px-6">
       <div className="mb-8 text-center">
-        <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-sm">
+        <span className="btn-liquid-primary relative mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl shadow-sm">
           <BookMarked className="h-6 w-6" aria-hidden />
         </span>
         <h1 className="font-reading text-3xl font-bold tracking-tight">

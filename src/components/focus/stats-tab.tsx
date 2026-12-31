@@ -24,7 +24,7 @@ function Tile({
   sub?: string
 }) {
   return (
-    <Card className="bg-card/60">
+    <Card>
       <CardContent className="pt-5">
         <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
           {icon} {label}
@@ -89,7 +89,7 @@ export function StatsTab({ stats, tasks }: { stats: FocusStats; tasks: TaskView[
                 <div key={d.date} className="flex min-w-0 flex-1 flex-col items-center gap-1" title={`${d.date}: ${d.focusMins} min · ${d.pomos} pomodoro${d.pomos === 1 ? '' : 's'}`}>
                   <span className="text-[10px] tabular-nums text-muted-foreground">{d.focusMins > 0 ? d.focusMins : ''}</span>
                   <div
-                    className={`w-full rounded-t-md ${isToday ? 'bg-primary' : d.focusMins > 0 ? 'bg-primary/45' : 'bg-muted'}`}
+                    className={`w-full rounded-t-lg transition-all ${isToday ? 'bg-primary shadow-[0_0_12px_color-mix(in_oklab,var(--primary)_40%,transparent)]' : d.focusMins > 0 ? 'bg-primary/50' : 'bg-[var(--lg-well-bg)]'}`}
                     style={{ height: `${h}%` }}
                     aria-hidden
                   />

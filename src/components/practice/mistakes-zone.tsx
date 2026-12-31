@@ -147,9 +147,9 @@ export function MistakesZone() {
             Upcoming{' '}
             <span className="text-sm font-normal text-muted-foreground">({upcoming.length})</span>
           </h2>
-          <div className="overflow-hidden rounded-xl border">
+          <div className="glass-card relative overflow-hidden rounded-[22px] border-0 divide-y divide-border/60">
             {upcoming.map((m) => (
-              <div key={m.id} className="flex flex-wrap items-center gap-3 border-b bg-muted/20 px-4 py-2.5 text-sm last:border-b-0">
+              <div key={m.id} className="flex flex-wrap items-center gap-3 px-4 py-3 text-sm">
                 <Badge variant="outline" className="shrink-0 font-normal">
                   {m.source === 'quiz' ? 'Quiz' : 'Exercise'}
                 </Badge>
@@ -178,9 +178,9 @@ export function MistakesZone() {
               Retired ({stats.resolved})
             </CollapsibleTrigger>
             <CollapsibleContent className="mt-3">
-              <div className="overflow-hidden rounded-xl border">
+              <div className="glass-card relative overflow-hidden rounded-[22px] border-0 divide-y divide-border/60">
                 {resolved.map((m) => (
-                  <div key={m.id} className="flex flex-wrap items-center gap-3 border-b bg-muted/20 px-4 py-2.5 text-sm opacity-70 last:border-b-0">
+                  <div key={m.id} className="flex flex-wrap items-center gap-3 px-4 py-3 text-sm opacity-75">
                     <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden />
                     <span className="min-w-0 flex-1 truncate text-muted-foreground">{stripMath(m.prompt)}</span>
                     <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
@@ -211,12 +211,12 @@ function StatTile({
 }) {
   const cls =
     tone === 'rose'
-      ? 'border-rose-500/40 bg-rose-500/[0.06]'
+      ? 'border-rose-500/40 bg-rose-500/[0.08] backdrop-blur-md'
       : tone === 'emerald'
-        ? 'border-emerald-500/40 bg-emerald-500/[0.06]'
-        : 'bg-card'
+        ? 'border-emerald-500/40 bg-emerald-500/[0.08] backdrop-blur-md'
+        : 'glass-card border-0'
   return (
-    <div className={`rounded-xl border p-4 ${cls}`}>
+    <div className={`relative overflow-hidden rounded-[20px] border p-4 ${cls}`}>
       <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
         {icon} {label}
       </p>
@@ -235,7 +235,7 @@ function MistakeCard({
   onRate: (m: MistakeView, quality: number) => void
 }) {
   return (
-    <div className="rounded-xl border bg-card p-5 shadow-sm">
+    <div className="glass-card relative overflow-hidden rounded-[22px] border-0 p-5">
       <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
         <Badge variant="outline" className="font-normal">
           {m.source === 'quiz' ? 'Quiz' : 'Exercise'}

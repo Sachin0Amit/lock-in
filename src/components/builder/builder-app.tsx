@@ -456,12 +456,12 @@ export function BuilderApp() {
             <li key={s.key} className="flex items-center gap-2">
               {i > 0 && <ChevronRight className="h-4 w-4 text-muted-foreground" aria-hidden />}
               <span
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 ${
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 backdrop-blur-md transition-colors ${
                   state === 'current'
-                    ? 'border-primary/60 bg-primary/10 font-semibold text-foreground'
+                    ? 'glass-thumb border-primary/50 font-semibold text-foreground'
                     : state === 'done'
-                      ? 'border-emerald-500/40 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300'
-                      : 'border-border text-muted-foreground'
+                      ? 'border-emerald-500/40 bg-emerald-50/90 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300'
+                      : 'border-[var(--lg-border-edge)] bg-[var(--lg-subtle-bg)] text-muted-foreground'
                 }`}
               >
                 {state === 'done' ? <Check className="h-3.5 w-3.5" aria-hidden /> : <span className="tabular-nums">{i + 1}</span>}

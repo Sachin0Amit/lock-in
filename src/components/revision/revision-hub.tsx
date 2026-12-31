@@ -101,25 +101,35 @@ export function RevisionHub() {
 
   return (
     <div className="mx-auto w-full max-w-page px-4 pb-16 pt-8 sm:px-6">
-      <header className="mb-6">
-        <nav aria-label="Breadcrumb" className="mb-3 flex items-center gap-1.5 text-sm text-muted-foreground">
-          <Link href="/" className="hover:text-foreground hover:underline">
-            Library
-          </Link>
-          <span aria-hidden>/</span>
-          <span className="text-foreground/80">Revision Hub</span>
-        </nav>
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-sm">
-            <BrainCircuit className="h-5 w-5" aria-hidden />
-          </span>
-          <div>
-            <h1 className="font-reading text-2xl font-bold tracking-tight sm:text-3xl">
-              Revision Hub
-            </h1>
-            <p className="text-sm text-muted-foreground">
-              Spaced repetition, knowledge graph and honest analytics — from your own study ledger.
-            </p>
+      <header className="glass-card relative mb-6 overflow-hidden rounded-[28px] p-5 sm:p-6">
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[radial-gradient(circle,oklch(0.68_0.15_172/0.28)_0%,transparent_68%)] dark:bg-[radial-gradient(circle,oklch(0.58_0.16_168/0.28)_0%,transparent_68%)]"
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -bottom-20 left-8 h-56 w-56 rounded-full bg-[radial-gradient(circle,oklch(0.72_0.12_208/0.18)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,oklch(0.52_0.14_206/0.2)_0%,transparent_70%)]"
+        />
+        <div className="relative">
+          <nav aria-label="Breadcrumb" className="glass-pill mb-3 inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium text-muted-foreground">
+            <Link href="/" className="hover:text-foreground">
+              Library
+            </Link>
+            <span aria-hidden>/</span>
+            <span className="text-foreground/85">Revision Hub</span>
+          </nav>
+          <div className="flex flex-wrap items-center gap-3.5">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[oklch(0.66_0.15_176)] via-[oklch(0.55_0.155_164)] to-[oklch(0.46_0.14_156)] text-white shadow-[inset_0_1px_0_0_oklch(1_0_0/0.55),0_8px_18px_-6px_oklch(0.5_0.15_164/0.5)]">
+              <BrainCircuit className="h-5 w-5" aria-hidden />
+            </span>
+            <div>
+              <h1 className="font-reading text-2xl font-bold tracking-tight sm:text-3xl">
+                Revision Hub
+              </h1>
+              <p className="text-sm text-muted-foreground">
+                Spaced repetition, knowledge graph and honest analytics — from your own study ledger.
+              </p>
+            </div>
           </div>
         </div>
       </header>

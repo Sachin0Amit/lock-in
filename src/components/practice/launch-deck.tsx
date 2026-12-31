@@ -352,9 +352,9 @@ export function LaunchDeck({ readiness, deepBook, onExamLaunch, onDrillLaunch }:
         : 'Start paper'
 
   return (
-    <section aria-label="Build your practice" className="rounded-xl border bg-card p-5 shadow-sm sm:p-6">
+    <section aria-label="Build your practice" className="glass-card relative overflow-hidden rounded-[26px] border-0 p-5 sm:p-6">
       <div className="mb-5 flex items-center gap-2">
-        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
+        <span className="btn-liquid-primary relative flex h-9 w-9 items-center justify-center rounded-xl shadow-xs">
           <SlidersHorizontal className="h-5 w-5" aria-hidden />
         </span>
         <div>
@@ -418,7 +418,7 @@ export function LaunchDeck({ readiness, deepBook, onExamLaunch, onDrillLaunch }:
               id="deck-book"
               value={bookId}
               onChange={(e) => setBookId(e.target.value)}
-              className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="glass-field h-10 w-full rounded-xl px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
             >
               {books.map((b) => (
                 <option key={b.bookId} value={b.bookId}>
@@ -433,7 +433,7 @@ export function LaunchDeck({ readiness, deepBook, onExamLaunch, onDrillLaunch }:
         {scope === 'exam' && (
           <div className="mt-4 grid gap-5 lg:grid-cols-[300px_1fr]">
             {/* the exam census — searchable, grouped by family */}
-            <section aria-label="Examination" className="min-w-0 rounded-xl border bg-muted/20 p-3">
+            <section aria-label="Examination" className="glass-subtle min-w-0 rounded-2xl border border-[var(--lg-border-edge)] p-3">
               <div className="relative mb-2">
                 <Search
                   className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"

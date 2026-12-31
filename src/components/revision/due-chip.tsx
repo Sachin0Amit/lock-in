@@ -27,7 +27,7 @@ export function RevisionDueChip() {
   return (
     <Link
       href="/revision"
-      className="mr-1 hidden items-center gap-1.5 rounded-full border border-rose-500/40 bg-rose-500/10 px-2.5 py-1 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-500/20 dark:text-rose-300 sm:inline-flex"
+      className="glass-pill glass-interactive mr-1 hidden items-center gap-1.5 border-rose-500/35 bg-rose-500/10 px-2.5 py-1 text-xs font-semibold text-rose-700 dark:text-rose-300 sm:inline-flex"
       title={`${due} chapter${due === 1 ? '' : 's'} due for revision — open the Revision Hub`}
     >
       <BrainCircuit className="h-3.5 w-3.5" aria-hidden />

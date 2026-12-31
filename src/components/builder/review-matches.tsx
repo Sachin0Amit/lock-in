@@ -35,7 +35,7 @@ export function ReviewMatches({ result, onSwap, onAddPrerequisite, addedRecordId
           { label: 'partial', value: result.coverage.partial, tone: 'text-amber-700 dark:text-amber-300' },
           { label: 'not available', value: result.coverage.notAvailable, tone: 'text-rose-700 dark:text-rose-300' },
         ].map((s) => (
-          <div key={s.label} className="rounded-lg border px-4 py-3">
+          <div key={s.label} className="glass-card relative overflow-hidden rounded-[18px] border-0 px-4 py-3">
             <p className={`font-reading text-2xl font-bold tabular-nums ${s.tone}`}>{s.value}</p>
             <p className="text-xs text-muted-foreground">{s.label}</p>
           </div>
@@ -60,7 +60,7 @@ export function ReviewMatches({ result, onSwap, onAddPrerequisite, addedRecordId
         )}
       </p>
 
-      <div className="overflow-x-auto rounded-lg border">
+      <div className="glass-card relative overflow-x-auto rounded-[20px] border-0">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b bg-muted/40 text-left text-xs uppercase tracking-wide text-muted-foreground">

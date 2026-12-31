@@ -222,12 +222,21 @@ export function FloatingPomodoro() {
             ? 'Armed and ready to run.'
             : 'No timer armed — start one in the Focus Hub.'
 
+  const dockHidden =
+    pathname === '/' ||
+    pathname.includes('/lesson/') ||
+    pathname.includes('/revise') ||
+    pathname.startsWith('/reader/')
+
   return (
     <div
       ref={wrapRef}
       data-pomodoro-float
       data-pomodoro-state={kind}
-      className={cn('fixed z-40 print:hidden transition-transform duration-300 ease-out', pos === null ? 'bottom-4 right-4' : '')}
+      className={cn(
+        'fixed z-40 print:hidden transition-transform duration-300 ease-out',
+        pos === null ? (dockHidden ? 'bottom-4 right-4 sm:bottom-5 sm:right-5' : 'bottom-20 right-4 sm:bottom-5 sm:right-5') : '',
+      )}
       style={{
         ...(pos !== null && pos.x !== null && pos.y !== null
           ? { left: pos.x, top: pos.y, width: WIDGET_SIZE, height: WIDGET_SIZE }
@@ -246,7 +255,7 @@ export function FloatingPomodoro() {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        className="relative flex h-12 w-12 cursor-grab touch-none select-none items-center justify-center rounded-full border bg-card/95 shadow-lg backdrop-blur transition-[background-color,border-color] active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        className="glass-pill glass-interactive lg-orb-lens relative flex h-12 w-12 cursor-grab touch-none select-none items-center justify-center rounded-full transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-105 active:scale-95 active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         <svg viewBox="0 0 48 48" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden>
           <circle
@@ -308,7 +317,7 @@ export function FloatingPomodoro() {
         )}
       >
         {highUp ? <div className="h-2 w-full" aria-hidden /> : null}
-        <div className="w-full rounded-xl border bg-popover p-3 text-popover-foreground shadow-xl">
+        <div className="glass-strong w-full rounded-[24px] p-3.5 text-popover-foreground">
           <p className="flex items-baseline justify-between gap-2">
             <span className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
               {PHASE_WORD[phase]}

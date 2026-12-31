@@ -48,22 +48,24 @@ function ShelfVisual({ snapshot }: { snapshot: LibrarySnapshot }) {
   return (
     <div
       aria-hidden
-      className="relative hidden select-none self-center overflow-hidden rounded-2xl border bg-card p-6 shadow-sm lg:block"
+      className="glass-card relative hidden select-none self-center overflow-hidden rounded-[28px] p-6 lg:block"
     >
-      <div className="paper-dots pointer-events-none absolute inset-0" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_14%,oklch(0.89_0.075_232/0.48),transparent_56%),radial-gradient(circle_at_84%_88%,oklch(0.92_0.065_66/0.4),transparent_52%)] dark:bg-[radial-gradient(circle_at_18%_14%,oklch(0.32_0.08_245/0.32),transparent_56%),radial-gradient(circle_at_84%_88%,oklch(0.3_0.06_188/0.26),transparent_52%)]" />
+      <div className="paper-dots pointer-events-none absolute inset-0 opacity-65" />
       <div className="relative flex h-[236px] items-end justify-center gap-2.5">
         {/* live spines — real covers, front of the shelf */}
         {liveBooks.slice(0, 3).map((b) => (
           <div
             key={b.id}
-            className="relative flex h-[212px] w-[40px] items-center justify-center rounded-[4px] shadow-[0_6px_14px_-4px_oklch(0_0_0/0.35)]"
+            className="relative flex h-[212px] w-[42px] items-center justify-center overflow-hidden rounded-[6px] shadow-[inset_1px_0_0_oklch(1_0_0/0.35),inset_-2px_0_4px_oklch(0_0_0/0.22),0_10px_22px_-6px_oklch(0_0_0/0.38)]"
             style={{ background: `linear-gradient(165deg, ${b.accent[0]}, ${b.accent[1]})` }}
           >
-            <span className="spine-label whitespace-nowrap px-0.5 text-[10px] font-semibold uppercase text-white/95">
+            <span className="pointer-events-none absolute inset-y-0 left-0 w-2 bg-gradient-to-r from-white/25 to-transparent" />
+            <span className="spine-label relative whitespace-nowrap px-0.5 text-[10px] font-semibold uppercase tracking-[0.04em] text-white/95 [text-shadow:0_1px_2px_rgba(0,0,0,0.28)]">
               {b.title}
             </span>
-            <span className="absolute inset-x-1.5 top-1.5 h-[2px] rounded-full bg-white/25" />
-            <span className="absolute inset-x-1.5 bottom-1.5 h-[2px] rounded-full bg-white/20" />
+            <span className="absolute inset-x-1.5 top-2 h-[2px] rounded-full bg-white/30" />
+            <span className="absolute inset-x-1.5 bottom-2 h-[2px] rounded-full bg-white/22" />
           </div>
         ))}
         <div className="mx-1 h-[204px] w-px bg-border" aria-hidden />
@@ -71,7 +73,7 @@ function ShelfVisual({ snapshot }: { snapshot: LibrarySnapshot }) {
         {planned.slice(0, 5).map((d, i) => (
           <div
             key={d.id}
-            className={`flex items-center justify-center rounded-[4px] border border-muted-foreground/45 bg-muted/70 dark:bg-muted/60 dark:border-muted-foreground/35 ${
+            className={`glass-subtle flex items-center justify-center rounded-[8px] border-dashed border-muted-foreground/45 ${
               i === 3 ? 'h-[182px] w-[32px] rotate-[7deg] translate-y-[3px]' : ''
             }`}
             style={
@@ -87,8 +89,8 @@ function ShelfVisual({ snapshot }: { snapshot: LibrarySnapshot }) {
         ))}
       </div>
       {/* the shelf itself */}
-      <div className="relative mt-3.5 h-2.5 rounded-full bg-gradient-to-r from-primary/50 via-primary/70 to-primary/50 shadow-[0_3px_8px_-2px_oklch(0_0_0/0.25)]" />
-      <p className="relative mt-3.5 text-center text-[11px] leading-4 text-muted-foreground">
+      <div className="relative mt-3.5 h-2.5 rounded-full bg-gradient-to-r from-[oklch(0.62_0.16_244/0.55)] via-[oklch(0.56_0.22_256/0.92)] to-[oklch(0.62_0.14_210/0.55)] shadow-[inset_0_1px_0_oklch(1_0_0/0.55),0_6px_16px_-3px_oklch(0.54_0.22_256/0.45)]" />
+      <p className="glass-pill relative mx-auto mt-3.5 w-fit px-3 py-1 text-center text-[11px] leading-4 text-muted-foreground">
         One shelf is live — {planned.length} more being written, one chapter at a time.
       </p>
     </div>
@@ -110,18 +112,20 @@ function Hero({ snapshot }: { snapshot: LibrarySnapshot }) {
   ]
 
   return (
-    <section className="relative pt-10 sm:pt-14">
-      <div className="paper-dots pointer-events-none absolute inset-0 -z-10" />
+    <section className="relative pt-8 sm:pt-12">
+      <div className="paper-dots pointer-events-none absolute inset-0 -z-10 opacity-45" />
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
         <div className="min-w-0">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground">
+          <div className="glass-pill mb-4 inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium text-foreground/75">
             <Library className="h-3.5 w-3.5 text-primary" aria-hidden />
             A growing digital library · built one chapter at a time
           </div>
-          <h1 className="font-reading text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl">
+          <h1 className="font-reading text-4xl font-bold leading-[1.06] tracking-[-0.025em] sm:text-5xl lg:text-[3.35rem]">
             Every subject,
             <br />
-            <span className="text-primary">from absolute zero to mastery.</span>
+            <span className="bg-gradient-to-r from-[oklch(0.46_0.22_258)] via-[oklch(0.54_0.21_246)] to-[oklch(0.46_0.16_210)] bg-clip-text text-transparent dark:from-[oklch(0.84_0.14_235)] dark:via-[oklch(0.75_0.175_248)] dark:to-[oklch(0.78_0.13_202)]">
+              from absolute zero to mastery.
+            </span>
           </h1>
           <p className="mt-4 max-w-3xl text-lg leading-8 text-muted-foreground">
             Complete digital textbooks with derivations, figures, worked examples and graded
@@ -156,17 +160,14 @@ function Hero({ snapshot }: { snapshot: LibrarySnapshot }) {
         <ShelfVisual snapshot={snapshot} />
       </div>
 
-      {/* inline stat strip */}
-      <dl className="mt-8 flex flex-wrap items-start gap-x-8 gap-y-4 border-t pt-6 sm:mt-10">
-        {statItems.map((s, i) => (
-          <div key={s.label} className="flex items-start gap-8">
-            {i > 0 && <span className="hidden h-9 w-px bg-border sm:block" aria-hidden />}
-            <div>
-              <dd className="font-reading text-2xl font-bold tabular-nums leading-none">
-                {s.value}
-              </dd>
-              <dt className="mt-1.5 text-xs text-muted-foreground">{s.label}</dt>
-            </div>
+      {/* sculpted crystal KPI strip */}
+      <dl className="glass-card mt-8 grid grid-cols-2 divide-y divide-foreground/[0.07] overflow-hidden rounded-[24px] sm:mt-10 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+        {statItems.map((s) => (
+          <div key={s.label} className="px-5 py-4 sm:px-6">
+            <dd className="font-reading text-2xl font-bold tabular-nums leading-none tracking-tight sm:text-[1.7rem]">
+              {s.value}
+            </dd>
+            <dt className="mt-1.5 text-xs font-medium text-muted-foreground">{s.label}</dt>
           </div>
         ))}
       </dl>
@@ -197,20 +198,40 @@ function YourDesk({ snapshot }: { snapshot: LibrarySnapshot }) {
   if (completedCount === 0 && bookmarkList.length === 0 && !resume) return null
 
   const tiles = [
-    { label: 'Lessons completed', value: completedCount, icon: BookOpenCheck },
-    { label: 'Words read', value: wordsRead.toLocaleString(), icon: FileText },
-    { label: 'Terms mastered', value: masteredCount, icon: Library },
-    { label: 'Bookmarks', value: bookmarkList.length, icon: Bookmark },
+    {
+      label: 'Lessons completed',
+      value: completedCount,
+      icon: BookOpenCheck,
+      chip: 'bg-emerald-500/14 text-emerald-700 border-emerald-500/25 dark:bg-emerald-500/18 dark:text-emerald-300',
+    },
+    {
+      label: 'Words read',
+      value: wordsRead.toLocaleString(),
+      icon: FileText,
+      chip: 'bg-sky-500/14 text-sky-700 border-sky-500/25 dark:bg-sky-500/18 dark:text-sky-300',
+    },
+    {
+      label: 'Terms mastered',
+      value: masteredCount,
+      icon: Library,
+      chip: 'bg-indigo-500/14 text-indigo-700 border-indigo-500/25 dark:bg-indigo-500/18 dark:text-indigo-300',
+    },
+    {
+      label: 'Bookmarks',
+      value: bookmarkList.length,
+      icon: Bookmark,
+      chip: 'bg-amber-500/14 text-amber-700 border-amber-500/25 dark:bg-amber-500/18 dark:text-amber-300',
+    },
   ]
 
   return (
-    <section className="mt-10 rounded-2xl border bg-card p-5 shadow-sm sm:mt-12 sm:p-6" aria-label="Your desk">
+    <section className="glass-card mt-10 rounded-[28px] p-5 sm:mt-12 sm:p-6" aria-label="Your desk">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-reading text-lg font-bold">Your desk</h2>
         {resume && (
           <Link
             href={paths.lesson(resume.bookId, resume.id)}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
           >
             Resume {resume.number} {resume.title}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden />
@@ -222,19 +243,21 @@ function YourDesk({ snapshot }: { snapshot: LibrarySnapshot }) {
         {tiles.map((t) => {
           const Icon = t.icon
           return (
-            <div key={t.label} className="rounded-lg border bg-background px-4 py-3">
-              <dd className="flex items-center gap-2 font-reading text-lg font-bold tabular-nums">
-                <Icon className="h-4 w-4 text-primary" aria-hidden />
+            <div key={t.label} className="glass-subtle rounded-2xl px-4 py-3">
+              <dd className="flex items-center gap-2.5 font-reading text-lg font-bold tabular-nums">
+                <span className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-xl border ${t.chip}`}>
+                  <Icon className="h-3.5 w-3.5" aria-hidden />
+                </span>
                 {t.value}
               </dd>
-              <dt className="mt-0.5 text-xs text-muted-foreground">{t.label}</dt>
+              <dt className="mt-1 text-xs text-muted-foreground">{t.label}</dt>
             </div>
           )
         })}
       </div>
 
       {bookmarkList.length > 0 && (
-        <div className="mt-4 flex flex-wrap items-center gap-2 border-t pt-4">
+        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-foreground/10 pt-4">
           <span className="mr-1 inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
             <Bookmark className="h-3.5 w-3.5" aria-hidden /> Bookmarked
           </span>
@@ -242,7 +265,7 @@ function YourDesk({ snapshot }: { snapshot: LibrarySnapshot }) {
             <Link
               key={l.id}
               href={paths.lesson(l.bookId, l.id)}
-              className="inline-flex items-center gap-1.5 rounded-full border bg-background px-3 py-1 text-xs font-medium transition-colors hover:border-primary/50 hover:bg-accent/50"
+              className="glass-pill glass-interactive inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium"
             >
               <span className="text-primary">{l.number}</span>
               <span className="max-w-[180px] truncate">{l.title}</span>
@@ -268,12 +291,17 @@ function BookCard({ book, lessons }: { book: ShelfBook; lessons: LessonStub[] })
   return (
     <Link
       href={paths.book(book.id)}
-      className="group flex w-full gap-5 rounded-xl border bg-card p-4 text-left transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md sm:p-5"
+      className="glass-card glass-lift group relative flex w-full gap-5 overflow-hidden rounded-[26px] p-4 text-left sm:p-5"
     >
-      <div className="w-24 shrink-0 self-start">
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -left-8 -top-8 h-40 w-40 rounded-full opacity-22 transition-opacity duration-300 group-hover:opacity-40 dark:opacity-26 dark:group-hover:opacity-42"
+        style={{ background: `radial-gradient(circle, ${book.accent[0]} 0%, transparent 72%)` }}
+      />
+      <div className="relative w-24 shrink-0 self-start transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-0.5 group-hover:scale-[1.03]">
         <BookCover book={book} />
       </div>
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="relative flex min-w-0 flex-1 flex-col">
         <div className="flex flex-wrap items-center gap-2">
           <h3 className="font-reading text-lg font-bold leading-snug group-hover:text-primary">
             {book.title}
@@ -324,15 +352,21 @@ export function HomeView({ snapshot }: { snapshot: LibrarySnapshot }) {
 
       {/* Shelves with live books */}
       <section id="shelves" className="mt-14 space-y-10 scroll-mt-20">
-        {shelvesWithBooks.map((d) => {
+        {shelvesWithBooks.map((d, si) => {
           const Icon = DISCIPLINE_ICONS[d.id]
           const books = snapshot.books.filter((b) => b.discipline === d.id)
+          const immediate = si === 0 ? books.slice(0, 9) : books
+          const deferred = si === 0 ? books.slice(9) : []
+          const chunks: ShelfBook[][] = []
+          for (let i = 0; i < deferred.length; i += 9) {
+            chunks.push(deferred.slice(i, i + 9))
+          }
           return (
-            <div key={d.id}>
+            <div key={d.id} className={si > 0 ? 'cv-shelf' : undefined}>
               <div className="mb-4 flex items-start justify-between gap-4">
                 <div className="flex items-start gap-3">
-                  <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border bg-card">
-                    <Icon className="h-5 w-5 text-primary" aria-hidden />
+                  <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[oklch(0.65_0.19_242)] via-[oklch(0.56_0.22_256)] to-[oklch(0.47_0.21_268)] text-white shadow-[inset_0_1px_0_0_oklch(1_0_0/0.58),0_8px_18px_-6px_oklch(0.54_0.22_256/0.5)]">
+                    <Icon className="h-5 w-5" aria-hidden />
                   </span>
                   <div>
                     <h2 className="font-reading text-xl font-bold">{d.title}</h2>
@@ -346,7 +380,7 @@ export function HomeView({ snapshot }: { snapshot: LibrarySnapshot }) {
                 </Badge>
               </div>
               <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                {books.map((b) => (
+                {immediate.map((b) => (
                   <BookCard
                     key={b.id}
                     book={b}
@@ -354,6 +388,20 @@ export function HomeView({ snapshot }: { snapshot: LibrarySnapshot }) {
                   />
                 ))}
               </div>
+              {chunks.map((chunk, ci) => (
+                <div
+                  key={`${d.id}-chunk-${ci}`}
+                  className="cv-shelf mt-1 -mx-2 grid gap-4 px-2 py-3 md:grid-cols-2 xl:grid-cols-3"
+                >
+                  {chunk.map((b) => (
+                    <BookCard
+                      key={b.id}
+                      book={b}
+                      lessons={snapshot.lessons.filter((l) => l.bookId === b.id)}
+                    />
+                  ))}
+                </div>
+              ))}
             </div>
           )
         })}
@@ -375,7 +423,7 @@ export function HomeView({ snapshot }: { snapshot: LibrarySnapshot }) {
                 <div
                   key={d.id}
                   title={d.blurb}
-                  className="flex items-center gap-3 rounded-lg border border-dashed px-3.5 py-2.5 transition-colors hover:border-primary/40"
+                  className="glass-subtle glass-interactive flex items-center gap-3 rounded-2xl border-dashed px-3.5 py-2.5"
                 >
                   <Icon className="h-4 w-4 shrink-0 text-muted-foreground/70" aria-hidden />
                   <span className="truncate text-sm font-medium">{d.title}</span>

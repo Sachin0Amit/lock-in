@@ -268,7 +268,7 @@ export function MyBooksView() {
             <div
               role="group"
               aria-label="Shelf overview"
-              className="grid grid-cols-2 gap-3 rounded-xl border bg-card px-4 py-3 shadow-sm sm:grid-cols-4"
+              className="glass-card relative grid grid-cols-2 gap-3 overflow-hidden rounded-[22px] border-0 px-4 py-3.5 sm:grid-cols-4"
             >
               <div>
                 <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">Books</p>
