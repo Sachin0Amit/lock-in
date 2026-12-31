@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2027-01-01 03:24:39 (Asia/Kolkata)",
+  "generated": "2027-01-01 03:58:55 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -231415,6 +231415,108 @@
           "path": "docs/project/DETAILED_LOG.md",
           "add": 2,
           "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "43b2f187c0ab72f31d0d563027ba397d4e50fc0f",
+      "short": "43b2f187",
+      "date": "2026-12-31 21:52",
+      "message": "maths RUN 162: cg ch.6 'The Ellipse' OPENED — 6.1 complete (whole-book law honest-wall: 2 opus waves died empty 8x, orchestrator direct-write; 3+2 figures, quiz [0,1,3,1,1], 10 exercises L1-L4); step-0 pull 779 commits f20a498a->e4d355e0 with strays reconciliation; riders (a) fixed at source in ch-05.ts (5.2 fig1/fig2 re-coordinate + halos, 5.3 svg9 axis 120, live audit deferred on the dev-server 40-boot OOM wall); pin_check_cg6.py 67/67 GREEN (3 spec-bank bugs caught pre-prose); assemble_cg6.py + book.ts swap (ch.6 in-progress 1/4); scoped tsc 0, eslint 0; pack PASS 1213 written; 6.2-6.4 DEBT-FIRST for RUN 163 with full specs + pinned banks",
+      "filesChanged": 14,
+      "insertions": 1999,
+      "deletions": 58,
+      "files": [
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 9,
+          "del": 11
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 136,
+          "del": 27
+        },
+        {
+          "path": "docs/research/cg-ch06-wip/part-cg601-body.ts",
+          "add": 491,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch06-wip/part-cg601-helpers.ts",
+          "add": 155,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cg6.py",
+          "add": 121,
+          "del": 0
+        },
+        {
+          "path": "scripts/boot_dev_retry.sh",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "scripts/close_run162.py",
+          "add": 106,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_cg6.py",
+          "add": 247,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/coordinate-geometry/book.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/data/library/books/mathematics/coordinate-geometry/ch-05.ts",
+          "add": 14,
+          "del": 17
+        },
+        {
+          "path": "src/data/library/books/mathematics/coordinate-geometry/ch-06.ts",
+          "add": 673,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "d9c900b562dc4270aa95c78a064a560cf5606e84",
+      "short": "d9c900b5",
+      "date": "2026-12-31 21:55",
+      "message": "maths RUN 162 push record — SYNCED 43b2f187 (attempt 1 rejected by the exam-gap RUN 63 landing -> FIRST-SHIPPED-STANDS rebase with union-resolved ledgers -> WORK_INVENTORY regenerated on the merged line -> attempt 2 synced, ls-remote == HEAD) — no token",
+      "filesChanged": 2,
+      "insertions": 3,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 1,
+          "del": 1
         },
         {
           "path": "docs/project/WORKLOG.md",
