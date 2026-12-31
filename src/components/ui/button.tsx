@@ -17,8 +17,6 @@ const buttonVariants = cva(
           "lg-thin border text-foreground shadow-none hover:border-[var(--lg-line-strong)] hover:bg-[var(--lg-bg-chrome)]",
         secondary:
           "lg-thin border text-secondary-foreground shadow-none hover:border-[var(--lg-line-strong)] hover:bg-[var(--lg-bg-chrome)]",
-        glass:
-          "lg-thin border text-foreground shadow-none hover:border-[var(--lg-line-strong)] hover:bg-[var(--lg-bg-chrome)]",
         ghost:
           "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
         link: "text-primary underline-offset-4 hover:underline",

@@ -92,13 +92,13 @@ export function BookCover({ book, large = false }: { book: CoverBook; large?: bo
           {book.title}
         </p>
         {book.subtitle && large && (
-          <p className="mt-1 line-clamp-2 max-w-[95%] break-words text-xs leading-[1.3]">
+          <p className="mt-1 line-clamp-2 max-w-[95%] break-words text-[11px] leading-[1.25]">
             {book.subtitle}
           </p>
         )}
       </div>
       {large && (
-        <span className="max-w-full truncate rounded-sm bg-white/15 px-1.5 py-[1px] text-[10px] font-medium leading-normal [text-shadow:0_1px_2px_rgba(0,0,0,0.5)]">
+        <span className="max-w-full truncate rounded-sm bg-white/15 px-1.5 py-[1px] text-[9px] font-medium leading-normal [text-shadow:0_1px_2px_rgba(0,0,0,0.5)]">
           {book.level}
         </span>
       )}

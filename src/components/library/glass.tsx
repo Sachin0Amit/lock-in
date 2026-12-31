@@ -30,17 +30,7 @@
  * queries in globals.css (`lg-solid` overrides live there).
  */
 
-import { useEffect, useState } from 'react'
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { useTheme } from 'next-themes'
-import { BookOpen, BrainCircuit, Moon, Search, Sun, Timer } from 'lucide-react'
-import { IconCircle } from '@/components/ui/icon-circle'
-import { paths } from '@/data/library/derive'
-import { useLessonStubs } from '@/lib/library-client'
-import { useProgress } from './progress-store'
-import { useRevisionBadge } from '@/components/revision/revision-store'
-
+import { useEffect } from 'react'
 
 /* The displacement map (256×256 PNG, base64) — generated with the
  * squircle-bezel physics described in the header. Injected at build
@@ -189,103 +179,4 @@ export function GlassRuntime() {
   }, [])
 
   return null
-}
-
-/* ------------------------------------------------------------------ */
-/* The dock — iOS 26's floating tab bar, rebuilt for the library       */
-/* ------------------------------------------------------------------ */
-
-/** the iOS system palette — vivid, distinct, one per action */
-export const GLASS_COLORS = {
-  blue: 'oklch(0.62 0.19 255)',
-  teal: 'oklch(0.72 0.13 195)',
-  violet: 'oklch(0.6 0.19 295)',
-  green: 'oklch(0.72 0.17 150)',
-  indigo: 'oklch(0.55 0.17 265)',
-  orange: 'oklch(0.75 0.16 65)',
-  coral: 'oklch(0.68 0.2 30)',
-  pink: 'oklch(0.7 0.19 345)',
-}
-
-/** reader routes — the dock steps aside so nothing floats over prose */
-const DOCK_HIDDEN = [/\/lesson\//, /^\/my-books\/[^/]+\/read/]
-
-export function GlassDock() {
-  const pathname = usePathname() ?? '/'
-  const { resolvedTheme, setTheme } = useTheme()
-  const lastLessonId = useProgress((s) => s.lastLessonId)
-  const stubs = useLessonStubs()
-  const due = useRevisionBadge((s) => s.summary?.dueCount ?? 0)
-
-  const resume = lastLessonId ? stubs.find((l) => l.id === lastLessonId) : undefined
-  const start = resume ?? stubs[0]
-  const hidden = DOCK_HIDDEN.some((re) => re.test(pathname))
-  const dark = resolvedTheme === 'dark'
-  /* the dock reads device-local stores (progress, stubs, theme), so it
-     mounts after hydration — server and first client render both emit
-     nothing, then the dock appears. Never a hydration mismatch. */
-  const [mounted, setMounted] = useState(false)
-  useEffect(() => setMounted(true), [])
-
-  /* tell the footer to leave room for the dock (CSS: body.lg-has-dock) */
-  useEffect(() => {
-    document.body.classList.toggle('lg-has-dock', !hidden)
-    return () => document.body.classList.remove('lg-has-dock')
-  }, [hidden])
-
-  /* the header already hides its nav on phones; the dock is the nav there */
-  useEffect(() => {
-    const refresh = useRevisionBadge.getState().refresh
-    void refresh()
-  }, [])
-
-  if (!mounted || hidden) return null
-
-  const openPalette = () => {
-    window.dispatchEvent(
-      new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }),
-    )
-  }
-
-  const active = (href: string) =>
-    href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`)
-
-  return (
-    <nav aria-label="Quick actions" className="lg-dock">
-      <button type="button" className="lg-dock-pill" onClick={openPalette}>
-        <IconCircle icon={Search} color={GLASS_COLORS.blue} small />
-        <span className="hidden sm:inline">Search</span>
-        <kbd className="hidden rounded-md px-1.5 text-[10px] font-semibold text-muted-foreground md:inline">
-          Ctrl K
-        </kbd>
-      </button>
-      {start && (
-        <Link href={paths.lesson(start.bookId, start.id)} className="lg-dock-pill">
-          <IconCircle icon={BookOpen} color={GLASS_COLORS.teal} small />
-          <span className="hidden sm:inline">{resume ? 'Continue' : 'Start reading'}</span>
-        </Link>
-      )}
-      <Link href="/revision" className="lg-dock-pill" aria-current={active('/revision') ? 'page' : undefined}>
-        <IconCircle icon={BrainCircuit} color={GLASS_COLORS.violet} small />
-        <span className="hidden sm:inline">Revision</span>
-        {due > 0 && (
-          <span className="lg-thin rounded-full px-1.5 py-px text-[10px] font-bold tabular-nums">
-            {due}
-          </span>
-        )}
-      </Link>
-      <Link href="/focus" className="lg-dock-pill" aria-current={active('/focus') ? 'page' : undefined}>
-        <IconCircle icon={Timer} color={GLASS_COLORS.orange} small />
-        <span className="hidden sm:inline">Focus</span>
-      </Link>
-      <button
-        type="button"
-        className="lg-dock-pill"
-        aria-label="Toggle dark mode"
-        onClick={() => setTheme(dark ? 'light' : 'dark')}
-      >
-        <IconCircle icon={dark ? Sun : Moon} color={GLASS_COLORS.pink} small />
-      </button>
-    </nav>
-  )
 }

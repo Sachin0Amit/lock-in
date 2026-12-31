@@ -4,7 +4,7 @@ import { ThemeProvider } from "next-themes";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { SiteFooter, SiteHeader } from "@/components/library/site-chrome";
-import { GlassDock, GlassFilters, GlassRuntime, GlassScene } from "@/components/library/glass";
+import { GlassFilters, GlassRuntime, GlassScene } from "@/components/library/glass";
 import { TimerRuntime } from "@/components/focus/timer-runtime";
 import { FloatingPomodoro } from "@/components/focus/floating-pomodoro";
 import { getFirstBookId } from "@/lib/library-db";
@@ -50,7 +50,7 @@ export default async function RootLayout({
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
@@ -59,8 +59,6 @@ export default async function RootLayout({
           <GlassFilters />
           <GlassScene />
           <GlassRuntime />
-          {/* the floating iOS dock — pills tinted by whatever scrolls beneath */}
-          <GlassDock />
           <div className="flex min-h-screen flex-col">
             <SiteHeader />
             <main className="flex-1">{children}</main>
