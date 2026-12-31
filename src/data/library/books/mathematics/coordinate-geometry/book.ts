@@ -4,6 +4,7 @@ import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
+import { chapter6 } from './ch-06'
 
 /**
  * Coordinate Geometry — the sixth book of the Mathematics shelf.
@@ -68,10 +69,9 @@ const chapters: Chapter[] = [
     title: 'The Ellipse',
     summary:
       'The stretched circle: standard equations in every orientation, axes-parallel forms, eccentricity, the focal property, auxiliary and director circles, the parametric form, position of a point, chords bisected at a point, tangents and normals (all forms), and the reflection property that makes the ellipse famous in physics. Areas by the elliptical formula meet Integral Calculus\u2019s doorstep honestly.',
-    status: 'planned',
-    lessons: [],
+    status: 'in-progress',
+    lessons: chapter6.lessons,
     plannedLessons: [
-      'The Standard Ellipse and Its Anatomy',
       'Parametric Form, Chords and Position',
       'Tangents, Normals and the Reflection Property',
       'Diameters, Conjugate Diameters and the Auxiliary Circle',

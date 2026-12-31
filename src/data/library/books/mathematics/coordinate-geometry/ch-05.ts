@@ -916,42 +916,39 @@ const cg502Svg = (w: number, h: number, aria: string, desc: string, body: string
 export const cg502ParametricSvg = (ariaLabel: string, description: string): string => {
   const X = (x: number) => 150 + 13 * x
   const Y = (y: number) => 250 - 13 * y
-  const body = cg502Rect(0, 0, 540, 400, cg502C.white) +
-    cg502Axes(X(0), Y(0), 170, 150) +
-    cg502Parab(X(0), Y(0), 13, 16) +
+  const body = cg502Rect(0, 0, 540, 420, cg502C.white) +
+    cg502Axes(X(0), Y(0), 148, 150) +
+    cg502Parab(X(0), Y(0), 13, 16, cg502C.blue, 3, 158) +
     cg502Dot(X(3), Y(0), cg502C.teal, 5) +
     cg502Halo(X(3) + 6, Y(0) - 10, 'focus (3, 0)', 11.5, cg502C.teal, 'start') +
     cg502Dot(X(0.75), Y(3), cg502C.green, 4.5) +
-    cg502Halo(X(0.75) + 8, Y(3) + 18, 'P(½) = (0.75, 3)', 10.5, cg502C.green, 'start') +
+    cg502Halo(X(0.75) + 8, Y(3) + 2, 'P(½) = (0.75, 3)', 10.5, cg502C.green, 'start') +
     cg502Dot(X(3), Y(6), cg502C.violet, 4.5) +
     cg502Halo(X(3) + 8, Y(6) - 8, 'P(1) = (3, 6)', 10.5, cg502C.violet, 'start') +
     cg502Dot(X(12), Y(12), cg502C.ink, 4.5) +
     cg502Halo(X(12) + 4, Y(12) - 12, 'P(2) = (12, 12)', 10.5, cg502C.ink, 'start') +
     cg502Line(X(12), Y(12), X(3), Y(0), cg502C.amber, 2.2) +
-    cg502Plate(X(9), Y(6), 'SP(2) = a(1 + t²) = 3·5 = 15', 11) +
-    cg502Txt(X(9), Y(6), 'SP(2) = a(1 + t²) = 3·5 = 15', 11, cg502C.ink) +
+    cg502Halo(X(8.6), Y(5.17), 'SP(2) = 15', 11, cg502C.amber) +
     cg502Txt(430, 376, 'P(t) = (3t², 6t) on y² = 12x', 12, cg502C.ink, 'middle', '700')
-  return cg502Svg(540, 400, ariaLabel, description, body)
+  return cg502Svg(540, 420, ariaLabel, description, body)
 }
 
 /* ---------- figure 2: the pinned focal chord t₁ = 2, t₂ = −½ ---------- */
 export const cg502FocalChordSvg = (ariaLabel: string, description: string): string => {
-  const X = (x: number) => 150 + 11 * x
-  const Y = (y: number) => 290 - 11 * y
+  const X = (x: number) => 150 + 10 * x
+  const Y = (y: number) => 280 - 10 * y
   const body = cg502Rect(0, 0, 560, 420, cg502C.white) +
-    cg502Axes(X(0), Y(0), 180, 170) +
-    cg502Parab(X(0), Y(0), 11, 17) +
+    cg502Axes(X(0), Y(0), 148, 132) +
+    cg502Parab(X(0), Y(0), 10, 14, cg502C.blue, 3, 130) +
     cg502Line(X(12), Y(12), X(0.75), Y(-3), cg502C.amber, 3) +
     cg502Dot(X(3), Y(0), cg502C.teal, 5) +
-    cg502Halo(X(3) - 8, Y(0) - 12, 'focus (3, 0)', 11.5, cg502C.teal, 'end') +
+    cg502Halo(X(3) - 8, Y(0) - 8, 'focus (3, 0)', 11.5, cg502C.teal, 'end') +
     cg502Dot(X(12), Y(12), cg502C.violet, 5) +
     cg502Halo(X(12) + 4, Y(12) - 10, 'P(2) = (12, 12)', 11, cg502C.violet, 'start') +
     cg502Dot(X(0.75), Y(-3), cg502C.green, 5) +
     cg502Halo(X(0.75) + 8, Y(-3) + 20, 'P(−½) = (0.75, −3)', 11, cg502C.green, 'start') +
-    cg502Plate(X(7.4), Y(4.6), 'SP₁ = 15', 11) +
-    cg502Txt(X(7.4), Y(4.6), 'SP₁ = 15', 11, cg502C.ink) +
-    cg502Plate(X(1.7), Y(-1.2), 'SP₂ = 15/4', 11) +
-    cg502Txt(X(1.7), Y(-1.2), 'SP₂ = 15/4', 11, cg502C.ink) +
+    cg502Halo(X(5.9), Y(7.2), 'SP₁ = 15', 11, cg502C.amber) +
+    cg502Halo(X(3.1), Y(-2.63), 'SP₂ = 15/4', 11, cg502C.amber) +
     cg502Txt(452, 400, 't₁t₂ = 2·(−½) = −1', 12, cg502C.amber, 'middle', '700')
   return cg502Svg(560, 420, ariaLabel, description, body)
 }
@@ -1878,7 +1875,7 @@ export const cg503SolCubicSvg = (ariaLabel: string, description: string): string
     pts.push(`${pts.length === 0 ? 'M' : 'L'} ${(ox + m * px).toFixed(1)} ${(oy - v * py).toFixed(1)}`)
   }
   const body = cg503Rect(0, 0, 520, 340, cg503C.white) +
-    cg503Axes(ox, oy, 145, 135) +
+    cg503Axes(ox, oy, 145, 120) +
     cg503Txt(ox + 148, oy + 4, 'm', 12, cg503C.ink, 'start') +
     cg503Txt(ox - 12, oy - 135, '3m³ − 6m', 12, cg503C.ink) +
     `<path d="${pts.join(' ')}" fill="none" stroke="${cg503C.blue}" stroke-width="3"/>` +

@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2027-01-01 03:00:48 (Asia/Kolkata)",
+  "generated": "2027-01-01 03:24:39 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -19251,16 +19251,78 @@
             "slug": "the-ellipse",
             "title": "The Ellipse",
             "summary": "The stretched circle: standard equations in every orientation, axes-parallel forms, eccentricity, the focal property, auxiliary and director circles, the parametric form, position of a point, chords bisected at a point, tangents and normals (all forms), and the reflection property that makes the ellipse famous in physics. Areas by the elliptical formula meet Integral Calculus’s doorstep honestly.",
-            "status": "planned",
-            "lessonsWritten": 0,
+            "status": "in-progress",
+            "lessonsWritten": 1,
             "plannedLessons": [
-              "The Standard Ellipse and Its Anatomy",
               "Parametric Form, Chords and Position",
               "Tangents, Normals and the Reflection Property",
               "Diameters, Conjugate Diameters and the Auxiliary Circle"
             ],
-            "lessons": [],
-            "words": 0
+            "lessons": [
+              {
+                "id": "cg-standard-ellipse-anatomy",
+                "number": "6.1",
+                "title": "The Standard Ellipse and Its Anatomy",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 3399,
+                "readMins": 17,
+                "concepts": [
+                  "the standard equation x²/a² + y²/b² = 1",
+                  "foci, vertices and co-vertices",
+                  "eccentricity e = c/a < 1",
+                  "the two directrices x = ±a/e",
+                  "the latus rectum 2b²/a",
+                  "the focal-sum property 2a"
+                ],
+                "objectives": [
+                  "State the focal-sum definition of the ellipse — a curve whose points keep SP₁ + SP₂ = 2a — and certify it on the workhorse witness P(3, 12/5) of x²/25 + y²/9 = 1, where the two focal pieces measure exactly 13/5 and 37/5 and their sum is 10",
+                  "Derive the standard equation from the string property, ending at c² = a² − b², and read the anatomy off the workhorse: foci (±4, 0), vertices (±5, 0), co-vertices (0, ±3), eccentricity e = 4/5, directrices x = ±25/4, latus rectum 18/5",
+                  "Use the eccentricity law SP = e·(distance to the directrix) at the same witness: the directrix gap is 25/4 − 3 = 13/4, and (4/5)(13/4) = 13/5 lands exactly on the focal distance",
+                  "Flip the ellipse upright without fear — x²/9 + y²/25 = 1 has foci (0, ±4), directrices y = ±25/4 and a horizontal latus rectum 18/5 with endpoints (±9/5, ±4) — and classify any point with the position value S₁",
+                  "Shift the whole picture to a new centre — (x−2)²/25 + (y+1)²/9 = 1 lives at (2, −1) with foci (6, −1) and (−2, −1) — and verify the witness (5, 7/5) on it",
+                  "Carry home the focal-distance formulas SP = a − e·x₀ and SP′ = a + e·x₀, whose sum is always 2a, and the honest doorstep fact that the ellipse encloses area πab — 15π ≈ 47.124 on the workhorse"
+                ],
+                "prerequisites": [
+                  "cg-tangents-normals-parabola"
+                ],
+                "sources": [
+                  "cg-ch06-cengage-m3-06",
+                  "cg-ch06-openstax-ca2e-81"
+                ],
+                "blockCounts": {
+                  "para": 13,
+                  "callout": 4,
+                  "heading": 3,
+                  "equation": 6,
+                  "derivation": 1,
+                  "table": 1,
+                  "figure": 3,
+                  "example": 4,
+                  "terms": 1,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "definition": 1,
+                  "warn": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2
+                },
+                "exerciseQuestions": 10,
+                "termsDefined": 7
+              }
+            ],
+            "words": 3399
           },
           {
             "number": 7,
@@ -115800,14 +115862,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 755,
-      "totalLines": 947937,
+      "srcFilesTracked": 756,
+      "totalLines": 948608,
       "byArea": {
         "src/app (routes, pages)": 3735,
         "other": 16747,
         "src/components/library (reader platform)": 9402,
         "src/components/ui (shadcn primitives)": 5444,
-        "src/data/library (content model + books)": 901726,
+        "src/data/library (content model + books)": 902397,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -231313,6 +231375,53 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "acd3613586b7b779cd13127edb196971d3dd7368",
+      "short": "acd36135",
+      "date": "2026-12-31 21:30",
+      "message": "exam-gap lane RUN 63: WORK_INVENTORY regenerated on the merged tree (union of the svg-upgrade + chem RUN 26 + fphys RUN 26 keys with the thermo ch.7 census)",
+      "filesChanged": 1,
+      "insertions": 436,
+      "deletions": 399,
+      "files": [
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 436,
+          "del": 399
+        }
+      ]
+    },
+    {
+      "sha": "d8d43a4a979ccd64a854a1e79b41e91aa822977b",
+      "short": "d8d43a4a",
+      "date": "2026-12-31 21:31",
+      "message": "exam-gap lane RUN 63 push record: a94dc2de..acd36135 synced after the FIRST-SHIPPED-STANDS rebase (svg-upgrade RUN 1 + chem RUN 26 landed mid-fire); ls-remote verified; no token in any file",
+      "filesChanged": 4,
+      "insertions": 8,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -231320,27 +231429,27 @@
     "booksPlannedBacklog": 277,
     "booksLive": 269,
     "chaptersWritten": 274,
-    "chaptersInProgress": 0,
-    "lessonsWritten": 1215,
-    "wordsAuthored": 9305090,
-    "termsDefined": 10741,
-    "quizItems": 6075,
-    "exerciseQuestions": 14199,
+    "chaptersInProgress": 1,
+    "lessonsWritten": 1216,
+    "wordsAuthored": 9308489,
+    "termsDefined": 10748,
+    "quizItems": 6080,
+    "exerciseQuestions": 14209,
     "blockTotals": {
-      "para": 28318,
-      "callout": 7447,
-      "heading": 8078,
+      "para": 28331,
+      "callout": 7451,
+      "heading": 8081,
       "list": 1030,
-      "terms": 1536,
+      "terms": 1537,
       "image": 157,
-      "equation": 1343,
-      "figure": 4664,
-      "derivation": 1860,
-      "table": 2421,
-      "example": 4045,
-      "quiz": 1215,
-      "exercises": 1219,
-      "formula": 3325,
+      "equation": 1349,
+      "figure": 4667,
+      "derivation": 1861,
+      "table": 2422,
+      "example": 4049,
+      "quiz": 1216,
+      "exercises": 1220,
+      "formula": 3330,
       "algorithm": 587,
       "definition": 3,
       "theorem": 1,
