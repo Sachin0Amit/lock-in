@@ -615,8 +615,8 @@
       "figuresUpgraded": 16,
       "failOpen": 0,
       "verdict": "ALL PASS - DOM 0 x16, VLM PASS light+dark x16, premium house palette, captions/aria truthful",
-      "commit": "PENDING",
-      "push": "PENDING"
+      "commit": "dcb7069a",
+      "push": "1f6c6d9e (ls-remote verified refs/heads/main == 1f6c6d9e == local HEAD)"
     }
   ]
 }
