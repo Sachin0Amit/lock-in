@@ -2847,3 +2847,8 @@ docs/research/tm-ch05-wip/*.expanded.json
 !/scripts/e2e-eli5-dld-dev.sh
 # chemistry lane instruments (RUN 26)
 tsconfig.fphys-ch09.json
+!/scripts/assemble_thermo7.py
+!/scripts/verify-thermo-ch07.ts
+!/scripts/e2e-thermo7.sh
+!/scripts/e2e-thermo7.page.js
+!/tsconfig.thermo-ch07.json

@@ -5,6 +5,7 @@ import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
+import { chapter7 } from './ch-07'
 
 /**
  * Thermodynamics — the fifth book of the Engineering shelf (Mechanical branch).
@@ -43,20 +44,7 @@ const chapters: Chapter[] = [
   chapter4,
   chapter5,
   chapter6,
-  {
-    number: 7,
-    slug: 'exergy-and-irreversibility',
-    title: 'Exergy and Irreversibility',
-    summary:
-      'Availability (exergy) as the work potential relative to the dead state; exergy destroyed = entropy generated x ambient temperature; second-law efficiency as the honest efficiency; exergy accounting for closed systems and control volumes; and the availability and irreversibility vocabulary the GATE register prices.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Exergy: the Work Potential',
-      'Exergy Destroyed and Entropy Generated',
-      'Second-Law Efficiency',
-    ],
-  },
+  chapter7,
   {
     number: 8,
     slug: 'gas-power-cycles',

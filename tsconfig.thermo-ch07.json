@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "include": [
+    "src/data/library/books/engineering/thermodynamics/ch-07.ts",
+    "src/data/library/books/engineering/thermodynamics/book.ts",
+    "scripts/verify-thermo-ch07.ts"
+  ]
+}
