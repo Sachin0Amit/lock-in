@@ -1,0 +1,88 @@
+lesson_1.R
+{
+ "number": "1.R",
+ "title": "Unit 1 Completion Review",
+ "id": "dld-unit-1-completion-review",
+ "prereq": [
+  "dld-why-two-levels",
+  "dld-number-base-conversions",
+  "dld-complements-and-signed-representation",
+  "dld-floating-point-fraction-and-exponent",
+  "dld-error-detection-and-correction",
+  "dld-binary-codes-and-storage-registers",
+  "dld-digital-electronics-analog-digital-circuits"
+ ],
+ "sources": [
+  "cs-dld-mano-ch1",
+  "cs-dld-csapp-ch2",
+  "cs-dld-gate-s2",
+  "cs-dld-ieee754"
+ ],
+ "concepts": [
+  "the unit arc",
+  "cross-seat connections",
+  "review drills on the pinned witnesses",
+  "whole-unit self-test",
+  "the bridge to Boolean algebra"
+ ],
+ "objectivesCount": 3,
+ "blockKindSeq": "heading>para>para>figure>para>heading>para>para>para>example>heading>para>table>para>callout>para>example>heading>para>table>figure>para>para>callout>heading>para>table>para>para>para>para>table>para>callout>heading>para>para>table>para>heading>para>list>para>example>quiz>exercises>heading>para>para>para>para>para>para>para>para>heading>para>table>para>heading>para>para>para>para>heading>para>para>para>para>example>callout",
+ "blockCounts": {
+  "heading": 11,
+  "para": 41,
+  "figure": 2,
+  "example": 4,
+  "table": 6,
+  "callout": 4,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "b53a28ff34c96511",
+  "bf2716ddffcbbdc2"
+ ],
+ "quizKeys": [
+  3,
+  4,
+  1,
+  0,
+  2
+ ],
+ "exerciseAnswers": [
+  "even-parity bit 0, odd-parity bit 1",
+  "1000+1001 = 1 0001, +0110 gives 0001 0111 = 17",
+  "-3820 (no end carry \u2192 negative result)",
+  "0xC2DD8000 (sign 1, exponent field 133, fraction 10111011000...0)",
+  "syndrome 3; corrected word 1101001; data 0001",
+  "725 = 1011010101 in binary = (1325)8 = (2D5)16, check-back verified"
+ ],
+ "termNames": [],
+ "tableShapes": [
+  [
+   4,
+   3
+  ],
+  [
+   5,
+   2
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   4,
+   8
+  ]
+ ],
+ "words": 7628
+}

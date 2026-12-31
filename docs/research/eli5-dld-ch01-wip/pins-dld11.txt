@@ -1,0 +1,75 @@
+lesson_1.1
+{
+ "number": "1.1",
+ "title": "The Digital Idea: Why Two Levels",
+ "id": "dld-why-two-levels",
+ "prereq": null,
+ "sources": [
+  "cs-dld-mano-ch1",
+  "cs-dld-gate-s2"
+ ],
+ "concepts": [
+  "two-level signals",
+  "noise margin",
+  "the 2\u207f ladder",
+  "bits per decimal digit",
+  "ADC resolution",
+  "binary vs decimal wires",
+  "the digital idea"
+ ],
+ "objectivesCount": 3,
+ "blockKindSeq": "heading>para>para>para>table>figure>callout>heading>para>callout>para>figure>para>heading>para>para>example>callout>heading>para>para>table>figure>example>heading>para>callout>para>callout>heading>para>table>terms>quiz>exercises>heading>para>para>para>para>para>example>callout",
+ "blockCounts": {
+  "heading": 7,
+  "para": 18,
+  "table": 3,
+  "figure": 3,
+  "callout": 6,
+  "example": 3,
+  "terms": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "0ffb2a9e7353e471",
+  "b8725f1c33d1c83a",
+  "4f6cb3452d83f176"
+ ],
+ "quizKeys": [
+  2,
+  4,
+  1,
+  0,
+  3
+ ],
+ "exerciseAnswers": [
+  "Two levels: $2.500$ V spacing; ten levels: $0.500$ V; margin ratio $5{:}1$, worth about four orders of magnitude in the illustrative model.",
+  "$2^{16} = 65{,}536$ combinations.",
+  "Design A: $2^8 = 256$; design B: $10^8 = 100{,}000{,}000$; the noise-margin argument favors design A.",
+  "$\\log_2 10 = 3.321928$ bits per digit; three digits carry $9.9658$ bits, so the minimum is 10 bits ($2^{10} = 1{,}024 \\ge 1{,}000$).",
+  "8-bit step: $19.531$ mV $= 19{,}531.2\\ \\mu\\text{V}$; ladder: 4-bit $312.500$ mV, 12-bit $1.221$ mV, 16-bit $76.3\\ \\mu\\text{V}$.",
+  "3 wires at $0.500$ V spacing versus 10 wires at $2.500$ V spacing; the priced quantity is reliability \u2014 noise margin per decision."
+ ],
+ "termNames": [
+  "bit",
+  "two-level signal",
+  "noise margin",
+  "ADC (analog-to-digital converter)",
+  "resolution"
+ ],
+ "tableShapes": [
+  [
+   2,
+   10
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   3,
+   6
+  ]
+ ],
+ "words": 7229
+}

@@ -1,0 +1,89 @@
+lesson_1.7
+{
+ "number": "1.7",
+ "title": "Digital Electronics: Analog and Digital Circuits",
+ "id": "dld-digital-electronics-analog-digital-circuits",
+ "prereq": [
+  "dld-why-two-levels",
+  "dld-number-base-conversions"
+ ],
+ "sources": [
+  "cs-dld-mano-ch1",
+  "cs-dld-gate-s2",
+  "cs-dld-csapp-ch2"
+ ],
+ "concepts": [
+  "transistors as switches",
+  "logic families TTL and CMOS",
+  "datasheet voltage levels",
+  "noise margins NM_L and NM_H",
+  "the six gate truth tables",
+  "clock period and propagation delay",
+  "fan-out and static power",
+  "family interfacing",
+  "the analog shadow"
+ ],
+ "objectivesCount": 4,
+ "blockKindSeq": "heading>para>para>para>callout>heading>para>para>equation>para>figure>table>terms>example>formula>callout>para>heading>para>para>figure>table>para>para>callout>heading>para>para>derivation>para>figure>para>example>para>heading>para>table>para>para>para>callout>heading>para>para>callout>para>example>heading>para>para>para>terms>heading>para>para>para>quiz>exercises>heading>para>para>list>para>example>heading>para>para>para>callout",
+ "blockCounts": {
+  "heading": 10,
+  "para": 35,
+  "callout": 6,
+  "equation": 1,
+  "figure": 3,
+  "table": 3,
+  "terms": 2,
+  "example": 4,
+  "formula": 1,
+  "derivation": 1,
+  "quiz": 1,
+  "exercises": 1,
+  "list": 1
+ },
+ "svgAndImageHashes": [
+  "bed31f34b3d49b2d",
+  "4e4b9e9de23ebb29",
+  "8e49cefdde36d672"
+ ],
+ "quizKeys": [
+  4,
+  2,
+  0,
+  3,
+  1
+ ],
+ "exerciseAnswers": [
+  "TTL: NM_L = NM_H = 0.4 V; CMOS: NM_L = NM_H = 1.45 V.",
+  "It wraps every 65.536 ms (0.065536 s).",
+  "Low passes (margin 1.1 V); high fails by 1.1 V; a pull-up resistor to +5 V repairs it.",
+  "TTL \u2248 100 W vs CMOS \u2248 100 \u00b5W static (million-to-one); fan-out 10 vs 50.",
+  "NM_L = 0.75 V and NM_H = 2.95 V; fan-out is capped by the CMOS output's current sourcing, not by voltage."
+ ],
+ "termNames": [
+  "VIL(max)",
+  "VIH(min)",
+  "VOL(max)",
+  "VOH(min)",
+  "Noise margin (NM_L, NM_H)",
+  "Indeterminate band",
+  "Pull-up resistor",
+  "Rise time",
+  "Ground bounce",
+  "Metastability"
+ ],
+ "tableShapes": [
+  [
+   3,
+   6
+  ],
+  [
+   7,
+   6
+  ],
+  [
+   3,
+   8
+  ]
+ ],
+ "words": 7144
+}

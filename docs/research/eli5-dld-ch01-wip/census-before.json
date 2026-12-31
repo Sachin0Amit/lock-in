@@ -1,0 +1,670 @@
+{
+ "chapter": {
+  "number": 1,
+  "slug": "binary-systems",
+  "title": "Binary Systems",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_1.1": {
+  "number": "1.1",
+  "title": "The Digital Idea: Why Two Levels",
+  "id": "dld-why-two-levels",
+  "prereq": null,
+  "sources": [
+   "cs-dld-mano-ch1",
+   "cs-dld-gate-s2"
+  ],
+  "concepts": [
+   "two-level signals",
+   "noise margin",
+   "the 2\u207f ladder",
+   "bits per decimal digit",
+   "ADC resolution",
+   "binary vs decimal wires",
+   "the digital idea"
+  ],
+  "objectivesCount": 3,
+  "blockKindSeq": "heading>para>para>para>table>figure>callout>heading>para>callout>para>figure>para>heading>para>para>example>callout>heading>para>para>table>figure>example>heading>para>callout>para>callout>heading>para>table>terms>quiz>exercises>heading>para>para>para>para>para>example>callout",
+  "blockCounts": {
+   "heading": 7,
+   "para": 18,
+   "table": 3,
+   "figure": 3,
+   "callout": 6,
+   "example": 3,
+   "terms": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "0ffb2a9e7353e471",
+   "b8725f1c33d1c83a",
+   "4f6cb3452d83f176"
+  ],
+  "quizKeys": [
+   2,
+   4,
+   1,
+   0,
+   3
+  ],
+  "exerciseAnswers": [
+   "Two levels: $2.500$ V spacing; ten levels: $0.500$ V; margin ratio $5{:}1$, worth about four orders of magnitude in the illustrative model.",
+   "$2^{16} = 65{,}536$ combinations.",
+   "Design A: $2^8 = 256$; design B: $10^8 = 100{,}000{,}000$; the noise-margin argument favors design A.",
+   "$\\log_2 10 = 3.321928$ bits per digit; three digits carry $9.9658$ bits, so the minimum is 10 bits ($2^{10} = 1{,}024 \\ge 1{,}000$).",
+   "8-bit step: $19.531$ mV $= 19{,}531.2\\ \\mu\\text{V}$; ladder: 4-bit $312.500$ mV, 12-bit $1.221$ mV, 16-bit $76.3\\ \\mu\\text{V}$.",
+   "3 wires at $0.500$ V spacing versus 10 wires at $2.500$ V spacing; the priced quantity is reliability \u2014 noise margin per decision."
+  ],
+  "termNames": [
+   "bit",
+   "two-level signal",
+   "noise margin",
+   "ADC (analog-to-digital converter)",
+   "resolution"
+  ],
+  "tableShapes": [
+   [
+    2,
+    10
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    3,
+    6
+   ]
+  ]
+ },
+ "lesson_1.2": {
+  "number": "1.2",
+  "title": "Number Base Conversions: the Honest Craft",
+  "id": "dld-number-base-conversions",
+  "prereq": [
+   "dld-why-two-levels"
+  ],
+  "sources": [
+   "cs-dld-mano-ch1",
+   "cs-dld-gate-s2"
+  ],
+  "concepts": [
+   "positional notation",
+   "the division ladder",
+   "the multiplication ladder",
+   "octal and hex grouping",
+   "base-r conversion",
+   "check-back verification"
+  ],
+  "objectivesCount": 3,
+  "blockKindSeq": "heading>para>para>equation>terms>table>callout>callout>heading>para>para>figure>derivation>para>example>heading>para>para>example>example>terms>para>list>heading>para>example>callout>formula>heading>para>figure>example>para>heading>para>example>para>heading>para>para>callout>heading>para>para>table>para>callout>para>example>heading>para>example>formula>para>quiz>exercises>heading>para>para>para>para>para>example>para>callout>para",
+  "blockCounts": {
+   "heading": 10,
+   "para": 28,
+   "equation": 1,
+   "terms": 2,
+   "table": 2,
+   "callout": 6,
+   "figure": 2,
+   "derivation": 1,
+   "example": 9,
+   "list": 1,
+   "formula": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "d30c142b6f41fc8b",
+   "f2357dea5512a7d3"
+  ],
+  "quizKeys": [
+   1,
+   2,
+   1,
+   2,
+   3
+  ],
+  "exerciseAnswers": [
+   "(1011010101)2 = (1325)8 = (2D5)16",
+   "15 bits: (110100010111101)2 = (26,813)10",
+   "(0.1101)2",
+   "(243)5",
+   "(11100111)2 = (231)10",
+   "grouping is an identity exactly when b = 2\u1d4f"
+  ],
+  "termNames": [
+   "base (radix)",
+   "positional notation",
+   "place value (weight)",
+   "least / most significant digit",
+   "nibble",
+   "Horner's scheme",
+   "weighted sum",
+   "check-back"
+  ],
+  "tableShapes": [
+   [
+    4,
+    5
+   ],
+   [
+    3,
+    5
+   ]
+  ]
+ },
+ "lesson_1.3": {
+  "number": "1.3",
+  "title": "Complements and Signed Representation",
+  "id": "dld-complements-and-signed-representation",
+  "prereq": [
+   "dld-number-base-conversions"
+  ],
+  "sources": [
+   "cs-dld-mano-ch1",
+   "cs-dld-csapp-ch2",
+   "cs-dld-gate-s2"
+  ],
+  "concepts": [
+   "r's and (r-1)'s complements",
+   "two's-complement subtraction",
+   "TMin/TMax/UMax ranges",
+   "three signed encodings",
+   "sign extension",
+   "overflow detection"
+  ],
+  "objectivesCount": 3,
+  "blockKindSeq": "heading>para>terms>callout>callout>formula>formula>para>derivation>table>heading>para>example>example>para>example>table>heading>para>para>equation>formula>figure>algorithm>example>example>callout>callout>heading>para>figure>example>callout>heading>para>table>example>heading>para>table>para>table>figure>callout>heading>para>example>callout>heading>para>example>callout>heading>para>example>formula>callout>heading>para>example>para>callout>quiz>exercises>heading>para>para>para>para>para>example>heading>para>example>para>callout",
+  "blockCounts": {
+   "heading": 12,
+   "para": 22,
+   "terms": 1,
+   "callout": 11,
+   "formula": 4,
+   "derivation": 1,
+   "table": 5,
+   "example": 13,
+   "equation": 1,
+   "figure": 3,
+   "algorithm": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "fd8d5de0cdad57cf",
+   "3bfe477ca9ac0daf",
+   "209ec87b3cf2ca85"
+  ],
+  "quizKeys": [
+   1,
+   2,
+   2,
+   0,
+   2
+  ],
+  "exerciseAnswers": [
+   "17 with carry; -17 without",
+   "(11111111)2 = 0xFF",
+   "(11111011)2",
+   "signed -38, unsigned 218",
+   "64+64 overflows; -100+-27 fits",
+   "signed -4, unsigned 65,532"
+  ],
+  "termNames": [
+   "complement",
+   "radix complement (r's complement)",
+   "diminished radix complement ((r-1)'s complement)",
+   "end carry"
+  ],
+  "tableShapes": [
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    4
+   ]
+  ]
+ },
+ "lesson_1.4": {
+  "number": "1.4",
+  "title": "Floating-Point: the Fraction and the Exponent",
+  "id": "dld-floating-point-fraction-and-exponent",
+  "prereq": [
+   "dld-complements-and-signed-representation"
+  ],
+  "sources": [
+   "cs-dld-mano-ch1",
+   "cs-dld-csapp-ch2",
+   "cs-dld-ieee754"
+  ],
+  "concepts": [
+   "IEEE 754 fields",
+   "bias 127/1023",
+   "normalization",
+   "machine epsilon",
+   "the 0.1+0.2 witness",
+   "exactness ceilings 2\u00b2\u2074/2\u2075\u00b3",
+   "subnormals"
+  ],
+  "objectivesCount": 3,
+  "blockKindSeq": "heading>para>para>callout>heading>para>equation>para>formula>figure>heading>para>figure>para>example>example>derivation>heading>para>table>para>callout>heading>para>formula>para>heading>para>table>figure>example>callout>heading>para>example>callout>heading>para>example>formula>heading>para>para>callout>example>heading>para>example>para>heading>para>callout>quiz>exercises>heading>para>para>para>para>para>example>heading>para>para>para>para>para>para>callout",
+  "blockCounts": {
+   "heading": 13,
+   "para": 29,
+   "callout": 7,
+   "equation": 1,
+   "formula": 3,
+   "figure": 3,
+   "example": 8,
+   "derivation": 1,
+   "table": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "0e7b2c10a3d516d1",
+   "26d458ae9b212b79",
+   "859eb2dbcecf5929"
+  ],
+  "quizKeys": [
+   1,
+   0,
+   1,
+   1,
+   1
+  ],
+  "exerciseAnswers": [
+   "0x3F800000",
+   "-1.5",
+   "2\u207b\u00b9\u00b2\u2076 then 2\u207b\u00b9\u2074\u2079",
+   "1+eps stores; 1+eps/2 rounds to 1.0",
+   "0xC2DD8000",
+   "residue of order 1e-14; test against a tolerance"
+  ],
+  "termNames": [],
+  "tableShapes": [
+   [
+    5,
+    2
+   ],
+   [
+    3,
+    5
+   ]
+  ]
+ },
+ "lesson_1.5": {
+  "number": "1.5",
+  "title": "Error Detection and Correction: Parity, Hamming",
+  "id": "dld-error-detection-and-correction",
+  "prereq": [
+   "dld-why-two-levels",
+   "dld-complements-and-signed-representation"
+  ],
+  "sources": [
+   "cs-dld-mano-ch1",
+   "cs-dld-csapp-ch2",
+   "cs-dld-gate-s2"
+  ],
+  "concepts": [
+   "parity even and odd",
+   "XOR as the parity computer",
+   "Hamming distance",
+   "the d >= t+1 and d >= 2t+1 laws",
+   "Hamming(7,4) construction",
+   "syndrome decoding",
+   "sphere-packing bound",
+   "reliability arithmetic"
+  ],
+  "objectivesCount": 4,
+  "blockKindSeq": "heading>para>para>callout>para>heading>para>para>equation>table>para>figure>para>example>heading>para>para>callout>para>heading>para>para>equation>para>equation>para>para>table>figure>heading>para>table>derivation>para>table>para>para>figure>para>heading>para>para>list>equation>example>para>heading>para>equation>table>para>para>heading>para>derivation>formula>para>callout>quiz>exercises>heading>para>para>para>para>heading>para>para>para>example>para",
+  "blockCounts": {
+   "heading": 10,
+   "para": 36,
+   "callout": 3,
+   "equation": 5,
+   "table": 5,
+   "figure": 3,
+   "example": 3,
+   "derivation": 2,
+   "list": 1,
+   "formula": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "5cd247f1a448af20",
+   "2c5c0b66b68446a4",
+   "b239772afd0c716a"
+  ],
+  "quizKeys": [
+   4,
+   0,
+   2,
+   1,
+   3
+  ],
+  "exerciseAnswers": [
+   "syndrome $1$; corrected $0000000$; data $0000$",
+   "minimum distance 3: corrects 1, detects 2",
+   "$p = 3$ minimum; $2^2 = 4 < 7$ forbids 2",
+   "wasted 3, 0, 7, 3, 0; perfect at $n = 7$ and $n = 15$",
+   "raw $0.006979$ falls to $2.093 \\times 10^{-5}$ - roughly $333\\times$"
+  ],
+  "termNames": [],
+  "tableShapes": [
+   [
+    7,
+    5
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    7
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    5
+   ]
+  ]
+ },
+ "lesson_1.6": {
+  "number": "1.6",
+  "title": "Binary Codes and Storage Registers",
+  "id": "dld-binary-codes-and-storage-registers",
+  "prereq": [
+   "dld-number-base-conversions",
+   "dld-complements-and-signed-representation"
+  ],
+  "sources": [
+   "cs-dld-mano-ch1",
+   "cs-dld-csapp-ch2",
+   "cs-dld-gate-s2"
+  ],
+  "concepts": [
+   "weighted vs non-weighted codes",
+   "BCD 8421",
+   "the six invalid BCD words",
+   "BCD +6 correction",
+   "excess-3 self-complementing",
+   "Gray code single-step property",
+   "binary-Gray conversion",
+   "ASCII and UTF-8",
+   "register transfer"
+  ],
+  "objectivesCount": 4,
+  "blockKindSeq": "heading>para>para>callout>para>terms>heading>para>table>para>para>figure>para>example>heading>para>para>derivation>para>example>heading>para>para>derivation>callout>terms>para>heading>para>table>para>figure>para>para>heading>para>para>formula>formula>derivation>para>table>example>heading>para>terms>para>table>para>figure>para>callout>heading>terms>para>para>para>para>callout>quiz>exercises>heading>para>para>para>example>heading>para>para>para>callout",
+  "blockCounts": {
+   "heading": 10,
+   "para": 34,
+   "callout": 5,
+   "terms": 4,
+   "table": 4,
+   "figure": 3,
+   "example": 4,
+   "derivation": 3,
+   "formula": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "2af1a7531ba8b187",
+   "1fd63f5b96d10901",
+   "f89d97f929288f95"
+  ],
+  "quizKeys": [
+   0,
+   3,
+   4,
+   2,
+   1
+  ],
+  "exerciseAnswers": [
+   "0001 0101 = 15",
+   "BCD 0010 0111 1001; excess-3 0101 1010 1100",
+   "binary 11011000 = 216; round-trips to 10110100",
+   "0x434F4445",
+   "'A' = 41 one byte; U+0905 = e0 a4 85 three bytes",
+   "R = 181; both registers hold 181 after the copy; -1 = 1111111111111111"
+  ],
+  "termNames": [
+   "code",
+   "weighted code",
+   "non-weighted code",
+   "invalid word",
+   "register",
+   "weighted code",
+   "non-weighted code",
+   "self-complementing code",
+   "control character",
+   "code point",
+   "UTF-8",
+   "register",
+   "register transfer"
+  ],
+  "tableShapes": [
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    8,
+    8
+   ],
+   [
+    4,
+    4
+   ]
+  ]
+ },
+ "lesson_1.7": {
+  "number": "1.7",
+  "title": "Digital Electronics: Analog and Digital Circuits",
+  "id": "dld-digital-electronics-analog-digital-circuits",
+  "prereq": [
+   "dld-why-two-levels",
+   "dld-number-base-conversions"
+  ],
+  "sources": [
+   "cs-dld-mano-ch1",
+   "cs-dld-gate-s2",
+   "cs-dld-csapp-ch2"
+  ],
+  "concepts": [
+   "transistors as switches",
+   "logic families TTL and CMOS",
+   "datasheet voltage levels",
+   "noise margins NM_L and NM_H",
+   "the six gate truth tables",
+   "clock period and propagation delay",
+   "fan-out and static power",
+   "family interfacing",
+   "the analog shadow"
+  ],
+  "objectivesCount": 4,
+  "blockKindSeq": "heading>para>para>para>callout>heading>para>para>equation>para>figure>table>terms>example>formula>callout>para>heading>para>para>figure>table>para>para>callout>heading>para>para>derivation>para>figure>para>example>para>heading>para>table>para>para>para>callout>heading>para>para>callout>para>example>heading>para>para>para>terms>heading>para>para>para>quiz>exercises>heading>para>para>list>para>example>heading>para>para>para>callout",
+  "blockCounts": {
+   "heading": 10,
+   "para": 35,
+   "callout": 6,
+   "equation": 1,
+   "figure": 3,
+   "table": 3,
+   "terms": 2,
+   "example": 4,
+   "formula": 1,
+   "derivation": 1,
+   "quiz": 1,
+   "exercises": 1,
+   "list": 1
+  },
+  "svgAndImageHashes": [
+   "bed31f34b3d49b2d",
+   "4e4b9e9de23ebb29",
+   "8e49cefdde36d672"
+  ],
+  "quizKeys": [
+   4,
+   2,
+   0,
+   3,
+   1
+  ],
+  "exerciseAnswers": [
+   "TTL: NM_L = NM_H = 0.4 V; CMOS: NM_L = NM_H = 1.45 V.",
+   "It wraps every 65.536 ms (0.065536 s).",
+   "Low passes (margin 1.1 V); high fails by 1.1 V; a pull-up resistor to +5 V repairs it.",
+   "TTL \u2248 100 W vs CMOS \u2248 100 \u00b5W static (million-to-one); fan-out 10 vs 50.",
+   "NM_L = 0.75 V and NM_H = 2.95 V; fan-out is capped by the CMOS output's current sourcing, not by voltage."
+  ],
+  "termNames": [
+   "VIL(max)",
+   "VIH(min)",
+   "VOL(max)",
+   "VOH(min)",
+   "Noise margin (NM_L, NM_H)",
+   "Indeterminate band",
+   "Pull-up resistor",
+   "Rise time",
+   "Ground bounce",
+   "Metastability"
+  ],
+  "tableShapes": [
+   [
+    3,
+    6
+   ],
+   [
+    7,
+    6
+   ],
+   [
+    3,
+    8
+   ]
+  ]
+ },
+ "lesson_1.R": {
+  "number": "1.R",
+  "title": "Unit 1 Completion Review",
+  "id": "dld-unit-1-completion-review",
+  "prereq": [
+   "dld-why-two-levels",
+   "dld-number-base-conversions",
+   "dld-complements-and-signed-representation",
+   "dld-floating-point-fraction-and-exponent",
+   "dld-error-detection-and-correction",
+   "dld-binary-codes-and-storage-registers",
+   "dld-digital-electronics-analog-digital-circuits"
+  ],
+  "sources": [
+   "cs-dld-mano-ch1",
+   "cs-dld-csapp-ch2",
+   "cs-dld-gate-s2",
+   "cs-dld-ieee754"
+  ],
+  "concepts": [
+   "the unit arc",
+   "cross-seat connections",
+   "review drills on the pinned witnesses",
+   "whole-unit self-test",
+   "the bridge to Boolean algebra"
+  ],
+  "objectivesCount": 3,
+  "blockKindSeq": "heading>para>para>figure>para>heading>para>para>para>example>heading>para>table>para>callout>para>example>heading>para>table>figure>para>para>callout>heading>para>table>para>para>para>para>table>para>callout>heading>para>para>table>para>heading>para>list>para>example>quiz>exercises>heading>para>para>para>para>para>para>para>para>heading>para>table>para>heading>para>para>para>para>heading>para>para>para>para>example>callout",
+  "blockCounts": {
+   "heading": 11,
+   "para": 41,
+   "figure": 2,
+   "example": 4,
+   "table": 6,
+   "callout": 4,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "b53a28ff34c96511",
+   "bf2716ddffcbbdc2"
+  ],
+  "quizKeys": [
+   3,
+   4,
+   1,
+   0,
+   2
+  ],
+  "exerciseAnswers": [
+   "even-parity bit 0, odd-parity bit 1",
+   "1000+1001 = 1 0001, +0110 gives 0001 0111 = 17",
+   "-3820 (no end carry \u2192 negative result)",
+   "0xC2DD8000 (sign 1, exponent field 133, fraction 10111011000...0)",
+   "syndrome 3; corrected word 1101001; data 0001",
+   "725 = 1011010101 in binary = (1325)8 = (2D5)16, check-back verified"
+  ],
+  "termNames": [],
+  "tableShapes": [
+   [
+    4,
+    3
+   ],
+   [
+    5,
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    8
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "1.1": 7229,
+  "1.2": 7025,
+  "1.3": 7309,
+  "1.4": 7400,
+  "1.5": 7213,
+  "1.6": 7305,
+  "1.7": 7144,
+  "1.R": 7628
+ }
+}

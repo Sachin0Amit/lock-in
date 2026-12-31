@@ -1,0 +1,12 @@
+
+export const chapter1: Chapter = {
+  number: 1,
+  slug: 'binary-systems',
+  title: 'Binary Systems',
+  summary: 'Why does every computer speak in two levels instead of ten? Because two levels give each decision the widest moat against noise, and that certainty is the cheapest thing to build. This chapter walks the whole ladder: binary numbers and base conversions (the honest craft, cross-referenced to Arithmetic and Number Systems), octal and hexadecimal as binary wearing short sleeves, complements and signed representation with fixed-point pricing, floating-point representation (the fraction and the exponent - the IEEE 754 guard bits cross-referenced to Computer Organization and Architecture\u2019s arithmetic chapter), error detection and correction (parity, Hamming distance, the (7,4) syndrome, sphere-packing - COA grows it onto memory), binary codes (BCD and its +6 correction, excess-3, Gray, ASCII and UTF-8) and storage registers - closing at the analog/digital boundary where the electronics floor meets Computer Organization\u2019s datapath.',
+  status: 'complete',
+  lessons: [
+    lesson11, lesson12, lesson13, lesson14, lesson15, lesson16, lesson17, lesson1R,
+  ],
+  plannedLessons: [],
+}

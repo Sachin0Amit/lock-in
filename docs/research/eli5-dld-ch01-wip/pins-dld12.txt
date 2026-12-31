@@ -1,0 +1,78 @@
+lesson_1.2
+{
+ "number": "1.2",
+ "title": "Number Base Conversions: the Honest Craft",
+ "id": "dld-number-base-conversions",
+ "prereq": [
+  "dld-why-two-levels"
+ ],
+ "sources": [
+  "cs-dld-mano-ch1",
+  "cs-dld-gate-s2"
+ ],
+ "concepts": [
+  "positional notation",
+  "the division ladder",
+  "the multiplication ladder",
+  "octal and hex grouping",
+  "base-r conversion",
+  "check-back verification"
+ ],
+ "objectivesCount": 3,
+ "blockKindSeq": "heading>para>para>equation>terms>table>callout>callout>heading>para>para>figure>derivation>para>example>heading>para>para>example>example>terms>para>list>heading>para>example>callout>formula>heading>para>figure>example>para>heading>para>example>para>heading>para>para>callout>heading>para>para>table>para>callout>para>example>heading>para>example>formula>para>quiz>exercises>heading>para>para>para>para>para>example>para>callout>para",
+ "blockCounts": {
+  "heading": 10,
+  "para": 28,
+  "equation": 1,
+  "terms": 2,
+  "table": 2,
+  "callout": 6,
+  "figure": 2,
+  "derivation": 1,
+  "example": 9,
+  "list": 1,
+  "formula": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "d30c142b6f41fc8b",
+  "f2357dea5512a7d3"
+ ],
+ "quizKeys": [
+  1,
+  2,
+  1,
+  2,
+  3
+ ],
+ "exerciseAnswers": [
+  "(1011010101)2 = (1325)8 = (2D5)16",
+  "15 bits: (110100010111101)2 = (26,813)10",
+  "(0.1101)2",
+  "(243)5",
+  "(11100111)2 = (231)10",
+  "grouping is an identity exactly when b = 2\u1d4f"
+ ],
+ "termNames": [
+  "base (radix)",
+  "positional notation",
+  "place value (weight)",
+  "least / most significant digit",
+  "nibble",
+  "Horner's scheme",
+  "weighted sum",
+  "check-back"
+ ],
+ "tableShapes": [
+  [
+   4,
+   5
+  ],
+  [
+   3,
+   5
+  ]
+ ],
+ "words": 7025
+}

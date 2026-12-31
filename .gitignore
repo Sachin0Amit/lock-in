@@ -2827,3 +2827,21 @@ docs/research/tm-ch05-wip/*.expanded.json
 !/scripts/repair_md4_parts.py
 !/scripts/fix_md4_audit.py
 !/scripts/e2e-md4.sh
+
+# eli5 retrofit lane wip (RUN 13, digital-logic-design)
+!/docs/research/eli5-dld-ch01-wip/
+!/docs/research/eli5-dld-ch02-wip/
+!/docs/research/eli5-dld-ch03-wip/
+!/docs/research/eli5-dld-ch04-wip/
+!/docs/research/eli5-dld-ch05-wip/
+!/docs/research/eli5-dld-ch06-wip/
+!/docs/research/eli5-dld-ch07-wip/
+!/docs/research/eli5-dld-ch08-wip/
+!/docs/research/eli5-dld-ch09-wip/
+!/docs/research/eli5-dld-ch10-wip/
+!/scripts/eli5_dld.py
+!/scripts/bank_dld_grounds.py
+!/scripts/eli5_dld_check_seat.py
+!/scripts/gen_dld_seat_specs.py
+!/scripts/e2e-eli5-dld-perlesson.sh
+!/scripts/e2e-eli5-dld-dev.sh

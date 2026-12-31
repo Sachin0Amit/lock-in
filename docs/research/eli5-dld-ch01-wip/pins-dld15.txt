@@ -1,0 +1,84 @@
+lesson_1.5
+{
+ "number": "1.5",
+ "title": "Error Detection and Correction: Parity, Hamming",
+ "id": "dld-error-detection-and-correction",
+ "prereq": [
+  "dld-why-two-levels",
+  "dld-complements-and-signed-representation"
+ ],
+ "sources": [
+  "cs-dld-mano-ch1",
+  "cs-dld-csapp-ch2",
+  "cs-dld-gate-s2"
+ ],
+ "concepts": [
+  "parity even and odd",
+  "XOR as the parity computer",
+  "Hamming distance",
+  "the d >= t+1 and d >= 2t+1 laws",
+  "Hamming(7,4) construction",
+  "syndrome decoding",
+  "sphere-packing bound",
+  "reliability arithmetic"
+ ],
+ "objectivesCount": 4,
+ "blockKindSeq": "heading>para>para>callout>para>heading>para>para>equation>table>para>figure>para>example>heading>para>para>callout>para>heading>para>para>equation>para>equation>para>para>table>figure>heading>para>table>derivation>para>table>para>para>figure>para>heading>para>para>list>equation>example>para>heading>para>equation>table>para>para>heading>para>derivation>formula>para>callout>quiz>exercises>heading>para>para>para>para>heading>para>para>para>example>para",
+ "blockCounts": {
+  "heading": 10,
+  "para": 36,
+  "callout": 3,
+  "equation": 5,
+  "table": 5,
+  "figure": 3,
+  "example": 3,
+  "derivation": 2,
+  "list": 1,
+  "formula": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "5cd247f1a448af20",
+  "2c5c0b66b68446a4",
+  "b239772afd0c716a"
+ ],
+ "quizKeys": [
+  4,
+  0,
+  2,
+  1,
+  3
+ ],
+ "exerciseAnswers": [
+  "syndrome $1$; corrected $0000000$; data $0000$",
+  "minimum distance 3: corrects 1, detects 2",
+  "$p = 3$ minimum; $2^2 = 4 < 7$ forbids 2",
+  "wasted 3, 0, 7, 3, 0; perfect at $n = 7$ and $n = 15$",
+  "raw $0.006979$ falls to $2.093 \\times 10^{-5}$ - roughly $333\\times$"
+ ],
+ "termNames": [],
+ "tableShapes": [
+  [
+   7,
+   5
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   4,
+   5
+  ]
+ ],
+ "words": 7213
+}

@@ -1,0 +1,70 @@
+lesson_1.4
+{
+ "number": "1.4",
+ "title": "Floating-Point: the Fraction and the Exponent",
+ "id": "dld-floating-point-fraction-and-exponent",
+ "prereq": [
+  "dld-complements-and-signed-representation"
+ ],
+ "sources": [
+  "cs-dld-mano-ch1",
+  "cs-dld-csapp-ch2",
+  "cs-dld-ieee754"
+ ],
+ "concepts": [
+  "IEEE 754 fields",
+  "bias 127/1023",
+  "normalization",
+  "machine epsilon",
+  "the 0.1+0.2 witness",
+  "exactness ceilings 2\u00b2\u2074/2\u2075\u00b3",
+  "subnormals"
+ ],
+ "objectivesCount": 3,
+ "blockKindSeq": "heading>para>para>callout>heading>para>equation>para>formula>figure>heading>para>figure>para>example>example>derivation>heading>para>table>para>callout>heading>para>formula>para>heading>para>table>figure>example>callout>heading>para>example>callout>heading>para>example>formula>heading>para>para>callout>example>heading>para>example>para>heading>para>callout>quiz>exercises>heading>para>para>para>para>para>example>heading>para>para>para>para>para>para>callout",
+ "blockCounts": {
+  "heading": 13,
+  "para": 29,
+  "callout": 7,
+  "equation": 1,
+  "formula": 3,
+  "figure": 3,
+  "example": 8,
+  "derivation": 1,
+  "table": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "0e7b2c10a3d516d1",
+  "26d458ae9b212b79",
+  "859eb2dbcecf5929"
+ ],
+ "quizKeys": [
+  1,
+  0,
+  1,
+  1,
+  1
+ ],
+ "exerciseAnswers": [
+  "0x3F800000",
+  "-1.5",
+  "2\u207b\u00b9\u00b2\u2076 then 2\u207b\u00b9\u2074\u2079",
+  "1+eps stores; 1+eps/2 rounds to 1.0",
+  "0xC2DD8000",
+  "residue of order 1e-14; test against a tolerance"
+ ],
+ "termNames": [],
+ "tableShapes": [
+  [
+   5,
+   2
+  ],
+  [
+   3,
+   5
+  ]
+ ],
+ "words": 7400
+}
