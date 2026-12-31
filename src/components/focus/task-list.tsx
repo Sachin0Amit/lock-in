@@ -111,7 +111,7 @@ export function TaskList({
         <Card className="border-dashed bg-card/40">
           <CardContent className="flex flex-col items-center gap-2 py-10 text-center">
             <ListTodo className="h-8 w-8 text-muted-foreground/60" aria-hidden />
-            <p className="text-lg font-semibold tracking-tight">The list is clear</p>
+            <p className="font-reading text-lg font-bold">The list is clear</p>
             <p className="max-w-sm text-sm text-muted-foreground">
               Add what you are locking in on today — give it a pomodoro estimate and link it to a
               library topic so every bell also counts as study time.

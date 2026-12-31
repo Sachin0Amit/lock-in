@@ -88,9 +88,7 @@ function CalloutBlock({
 }) {
   const s = CALLOUT_STYLES[tone]
   return (
-    <aside
-      className={`my-6 rounded-xl border px-5 py-3.5 shadow-[inset_0_1px_0_oklch(1_0_0/0.5)] dark:shadow-[inset_0_1px_0_oklch(1_0_0/0.07)] ${s.box}`}
-    >
+    <aside className={`my-6 rounded-lg border px-5 py-3.5 ${s.box}`}>
       <div className="mb-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
         <span className={`text-[0.68rem] font-bold uppercase tracking-[0.16em] ${s.ink}`}>
           {s.label}
@@ -166,7 +164,7 @@ function SolutionFigures({ figures }: { figures: SolutionFigure[] }) {
       {figures.map((f, i) => (
         <figure key={i}>
           <div
-            className="figure-plate overflow-x-auto rounded-xl bg-[#fffdf5] px-3 py-3.5 text-[#1c1917] [&_svg]:mx-auto [&_svg]:h-auto [&_svg]:w-full [&_svg]:max-w-2xl"
+            className="overflow-x-auto rounded-lg border border-stone-300 bg-[#fffdf5] px-3 py-3.5 text-[#1c1917] shadow-sm dark:border-stone-500 [&_svg]:mx-auto [&_svg]:h-auto [&_svg]:w-full [&_svg]:max-w-2xl"
             dangerouslySetInnerHTML={{ __html: f.svg }}
           />
           <figcaption className="mx-auto mt-1.5 max-w-2xl text-center text-[13px] leading-5 text-muted-foreground">
@@ -247,12 +245,12 @@ function ExampleBlock({
   return (
     <section className="my-7" aria-label={`Illustration ${no}`}>
       <div className="flex items-center gap-3">
-        <span className="inline-flex items-center rounded-full bg-gradient-to-r from-[oklch(0.50_0.155_268)] to-[oklch(0.47_0.155_280)] px-3 py-[3px] text-[11px] font-bold tracking-[0.14em] text-white shadow-[inset_0_1px_0_oklch(1_0_0/0.3)]">
+        <span className="inline-flex items-center rounded-full bg-[var(--book-green)] px-3 py-[3px] text-[11px] font-bold tracking-[0.14em] text-white">
           ILLUSTRATION {no}
         </span>
         <span className="h-px flex-1 bg-[var(--book-sage-line)]" aria-hidden />
       </div>
-      <p className="lg-thin mt-2.5 rounded-xl px-5 py-3 font-reading text-[0.98em] font-semibold leading-7 text-foreground/95">
+      <p className="mt-2.5 rounded-lg bg-[var(--book-sage)] px-5 py-3 font-reading text-[0.98em] font-semibold leading-7 text-foreground/95">
         <RichText text={title} host={hl ? `${hl}.t` : undefined} />
       </p>
       <div className="mt-4">
@@ -300,8 +298,8 @@ function DerivationBlock({
             </li>
           ))}
         </ol>
-        <div className="lg-thin mt-2 rounded-xl px-4 py-3">
-          <span className="mr-2 rounded-full bg-gradient-to-r from-[oklch(0.50_0.155_268)] to-[oklch(0.47_0.155_280)] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-[inset_0_1px_0_oklch(1_0_0/0.3)]">
+        <div className="mt-2 rounded-md border border-[var(--book-green)]/40 bg-[var(--book-sage)] px-4 py-3">
+          <span className="mr-2 rounded bg-[var(--book-green)] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
             Result
           </span>
           <span className="text-[0.95em] leading-7 text-foreground">
@@ -329,7 +327,7 @@ function FormulaBlock({
   hl?: string
 }) {
   return (
-    <aside className="lg my-6 overflow-hidden rounded-[1.2rem]">
+    <aside className="my-6 overflow-hidden rounded-lg border border-[var(--book-sage-line)]">
       <div className="flex items-center gap-2 border-b border-[var(--book-sage-line)] bg-[var(--book-sage)] px-4 py-2">
         <Sigma className="h-4 w-4 shrink-0 text-[var(--book-green-ink)]" aria-hidden />
         <span className="text-sm font-semibold tracking-wide text-[var(--book-green-ink)]">
@@ -364,7 +362,7 @@ function AlgorithmBlock({
   hl?: string
 }) {
   return (
-    <section className="lg my-7 overflow-hidden rounded-[1.2rem]">
+    <section className="my-7 overflow-hidden rounded-lg border border-stone-300/80 dark:border-stone-700">
       <header className="border-b border-[var(--book-sage-line)] bg-[var(--book-sage)] px-5 py-2.5">
         <div className="flex items-center gap-2">
           <ListOrdered className="h-4 w-4 text-[var(--book-green-ink)]" aria-hidden />
@@ -455,8 +453,8 @@ function QuizBlock({
   }
 
   return (
-    <section className="lg my-7 overflow-hidden rounded-[1.2rem]">
-      <header className="flex flex-wrap items-center gap-2 bg-gradient-to-r from-[oklch(0.50_0.155_268)] to-[oklch(0.47_0.155_280)] px-5 py-2.5 text-white shadow-[inset_0_1px_0_oklch(1_0_0/0.25)]">
+    <section className="my-7 overflow-hidden rounded-lg border border-stone-300/80 dark:border-stone-700">
+      <header className="flex flex-wrap items-center gap-2 bg-[var(--book-green)] px-5 py-2.5 text-white">
         <BookOpen className="h-4 w-4 text-white/90" aria-hidden />
         <h3 className="font-reading text-sm font-bold uppercase tracking-[0.14em]">
           {title ?? 'Check yourself'}
@@ -485,19 +483,19 @@ function QuizBlock({
                   const isAnswer = oi === item.answer
                   const isChosen = chosen === oi
                   let cls =
-                    'lg-thin hover:-translate-y-0.5 hover:border-primary/45 hover:bg-accent hover:shadow-[0_6px_18px_-6px_oklch(0.45_0.12_260/0.35)] text-foreground active:scale-[0.99] active:translate-y-0'
+                    'border-border bg-card hover:border-primary/50 hover:bg-accent/60 text-foreground'
                   if (answered && isAnswer)
-                    cls = 'border border-emerald-500/70 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200 shadow-[inset_0_1px_0_oklch(1_0_0/0.4)]'
+                    cls = 'border-emerald-500/70 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200'
                   else if (answered && isChosen)
-                    cls = 'border border-rose-500/70 bg-rose-50 text-rose-900 dark:bg-rose-950/40 dark:text-rose-200 shadow-[inset_0_1px_0_oklch(1_0_0/0.4)]'
-                  else if (answered) cls = 'lg-thin opacity-60'
+                    cls = 'border-rose-500/70 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200'
+                  else if (answered) cls = 'border-border bg-card opacity-60'
                   return (
                     <button
                       key={oi}
                       type="button"
                       disabled={answered}
                       onClick={() => choose(qi, oi)}
-                      className={`flex min-h-11 items-center gap-2.5 rounded-xl px-3.5 py-2 text-left text-sm transition-all disabled:cursor-default ${cls}`}
+                      className={`flex min-h-11 items-center gap-2.5 rounded-md border px-3.5 py-2 text-left text-sm transition-colors disabled:cursor-default ${cls}`}
                     >
                       <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[11px] font-semibold">
                         {answered && isAnswer ? <Check className="h-3 w-3" /> : String.fromCharCode(65 + oi)}
@@ -631,8 +629,8 @@ function ExercisesBlock({
   }
 
   return (
-    <section className="lg my-7 overflow-hidden rounded-[1.2rem]">
-      <header className="flex flex-wrap items-center gap-2 bg-gradient-to-r from-[oklch(0.50_0.155_268)] to-[oklch(0.47_0.155_280)] px-5 py-2.5 text-white shadow-[inset_0_1px_0_oklch(1_0_0/0.25)]">
+    <section className="my-7 overflow-hidden rounded-lg border border-stone-300/80 dark:border-stone-700">
+      <header className="flex flex-wrap items-center gap-2 bg-[var(--book-green)] px-5 py-2.5 text-white">
         <h3 className="font-reading text-sm font-bold uppercase tracking-[0.14em]">
           {title ?? 'Exercises'}
         </h3>
@@ -671,7 +669,7 @@ function ExercisesBlock({
                       <ChevronRight className="h-3.5 w-3.5 transition-transform group-data-[state=open]:rotate-90" aria-hidden />
                       Show solution
                     </CollapsibleTrigger>
-                    <CollapsibleContent className="lg-thin mt-2 rounded-xl border-l-2 border-[var(--book-green)]/60 px-4 py-3 text-sm leading-7 text-foreground/90">
+                    <CollapsibleContent className="mt-2 rounded-md border-l-2 border-[var(--book-green)]/60 bg-[var(--book-sage)]/50 px-4 py-3 text-sm leading-7 text-foreground/90">
                       <SolutionBody q={q} hl={hl ? `${hl}.x${si}.${qi}` : undefined} />
                       {lessonId && blockIndex !== undefined && (
                         <div className="mt-3 border-t border-[var(--book-sage-line)]/60 pt-2.5">
@@ -767,13 +765,13 @@ export function BlockRenderer({ blocks, lessonId }: { blocks: Block[]; lessonId?
             return <CalloutBlock key={i} tone={b.tone} title={b.title} text={b.text} hl={`${i}`} />
           case 'terms':
             return (
-              <dl key={i} className="lg my-6 overflow-hidden rounded-[1.2rem]">
+              <dl key={i} className="my-6 overflow-hidden rounded-lg border border-stone-300/80 dark:border-stone-700">
                 {b.items.map((t, ti) => (
                   <div
                     key={ti}
                     className={`grid gap-1 px-5 py-3.5 sm:grid-cols-[minmax(9rem,auto)_1fr] sm:gap-5 ${
                       ti !== b.items.length - 1 ? 'border-b border-border/70' : ''
-                    } ${ti % 2 === 1 ? 'bg-[var(--book-sage)]/60' : ''}`}
+                    } ${ti % 2 === 1 ? 'bg-muted/30' : ''}`}
                   >
                     <dt className="font-reading text-base font-bold text-[var(--book-green-ink)]">{t.term}</dt>
                     <dd className="text-[0.92em] leading-6 text-foreground/90">
@@ -821,7 +819,7 @@ export function BlockRenderer({ blocks, lessonId }: { blocks: Block[]; lessonId?
             return (
               <figure key={i} className="my-8">
                 <div
-                  className="figure-plate overflow-x-auto rounded-2xl bg-[#fffdf5] px-4 py-5 text-[#1c1917] [&_svg]:mx-auto [&_svg]:h-auto [&_svg]:w-full [&_svg]:max-w-4xl"
+                  className="overflow-x-auto rounded-lg border border-stone-300 bg-[#fffdf5] px-4 py-5 text-[#1c1917] shadow-sm dark:border-stone-500 [&_svg]:mx-auto [&_svg]:h-auto [&_svg]:w-full [&_svg]:max-w-4xl"
                   dangerouslySetInnerHTML={{ __html: b.svg }}
                 />
                 <figcaption className="mx-auto mt-2.5 max-w-4xl text-center text-sm leading-6 text-muted-foreground">
@@ -836,7 +834,7 @@ export function BlockRenderer({ blocks, lessonId }: { blocks: Block[]; lessonId?
             // VLM-audited) — deliberately outside the Figure N numbering.
             return (
               <figure key={i} className="my-8">
-                <div className="lg relative mx-auto aspect-[2/1] w-full max-w-4xl overflow-hidden rounded-2xl">
+                <div className="relative mx-auto aspect-[2/1] w-full max-w-4xl overflow-hidden rounded-lg border border-stone-300/80 bg-muted shadow-sm dark:border-stone-700">
                   <Image
                     src={b.src}
                     alt={b.alt}

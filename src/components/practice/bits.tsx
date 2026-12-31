@@ -92,7 +92,7 @@ export function ReadinessDial({
         className="absolute inset-[10%] flex flex-col items-center justify-center rounded-full bg-background"
         style={{ fontSize: size >= 80 ? '1.25rem' : '1rem' }}
       >
-        <span className="font-bold tabular-nums tracking-tight">{v}</span>
+        <span className="font-reading font-bold tabular-nums">{v}</span>
         {label && size >= 80 && (
           <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
             {label}

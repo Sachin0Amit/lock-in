@@ -36,7 +36,7 @@ export function ReviewMatches({ result, onSwap, onAddPrerequisite, addedRecordId
           { label: 'not available', value: result.coverage.notAvailable, tone: 'text-rose-700 dark:text-rose-300' },
         ].map((s) => (
           <div key={s.label} className="rounded-lg border px-4 py-3">
-            <p className={`text-2xl font-bold tabular-nums tracking-tight ${s.tone}`}>{s.value}</p>
+            <p className={`font-reading text-2xl font-bold tabular-nums ${s.tone}`}>{s.value}</p>
             <p className="text-xs text-muted-foreground">{s.label}</p>
           </div>
         ))}

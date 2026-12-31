@@ -56,7 +56,7 @@ function isNavItemActive(href: string, pathname: string): boolean {
 function PrimaryNav() {
   const pathname = usePathname()
   return (
-    <nav aria-label="Primary" className="hidden shrink-0 items-center gap-1 md:flex">
+    <nav aria-label="Primary" className="hidden shrink-0 items-center gap-0.5 md:flex">
       {NAV_ITEMS.map((item) => {
         const active = isNavItemActive(item.href, pathname)
         const Icon = item.icon
@@ -68,10 +68,8 @@ function PrimaryNav() {
                 aria-label={item.label}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition-all active:scale-[0.97]',
-                  active
-                    ? 'bg-gradient-to-b from-[oklch(0.635_0.178_258)] to-[oklch(0.545_0.186_258)] text-white shadow-[inset_0_1px_0_oklch(1_0_0/0.3),0_4px_12px_-4px_oklch(0.5_0.19_258/0.55)] dark:from-[oklch(0.72_0.16_258)] dark:to-[oklch(0.63_0.168_258)]'
-                    : 'text-muted-foreground hover:bg-accent/70 hover:text-foreground',
+                  'flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors hover:bg-accent/60 hover:text-foreground',
+                  active ? 'bg-accent text-foreground' : 'text-muted-foreground',
                 )}
               >
                 <Icon className="h-4 w-4 shrink-0" aria-hidden />
@@ -121,7 +119,7 @@ function AccountChip() {
         <button
           type="button"
           aria-label={`Account: ${user.name}`}
-          className="lg-thin flex h-9 w-9 items-center justify-center rounded-full text-xs font-semibold tracking-wide transition-all hover:border-[var(--lg-line-strong)] hover:shadow-[0_0_0_3px_oklch(0.60_0.17_258/0.18)] active:scale-[0.96]"
+          className="flex h-9 w-9 items-center justify-center rounded-full border bg-card text-xs font-semibold tracking-wide transition-colors hover:border-primary/50"
         >
           {initials}
         </button>
@@ -175,15 +173,13 @@ export function SiteHeader() {
   }, [load])
 
   return (
-    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-4">
-      {/* the floating glass capsule — iOS 26 chrome: detached, rounded,
-          refracting, with a specular rim that reacts to the scroll state */}
-      <div className="lg lg-chrome mx-auto flex h-14 w-full max-w-page items-center gap-3 rounded-[1.35rem] px-3.5 shadow-none sm:px-5">
+    <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur-md">
+      <div className="mx-auto flex h-14 w-full max-w-page items-center gap-3 px-4 sm:px-6">
         <Link href={paths.home()} className="flex shrink-0 items-center gap-2.5" aria-label="LockIn Library home">
-          <span className="flex h-8 w-8 items-center justify-center rounded-[0.7rem] bg-gradient-to-br from-[oklch(0.63_0.18_258)] via-[oklch(0.60_0.19_280)] to-[oklch(0.64_0.19_320)] text-white shadow-[inset_0_1px_0_oklch(1_0_0/0.4),0_4px_10px_-3px_oklch(0.5_0.19_260/0.6)]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-sm">
             <Library className="h-4 w-4" aria-hidden />
           </span>
-          <span className="hidden text-[1.05rem] font-semibold tracking-tight lg:block">
+          <span className="hidden font-reading text-lg font-bold tracking-tight lg:block">
             LockIn <span className="font-normal text-muted-foreground">Library</span>
           </span>
         </Link>
@@ -217,7 +213,7 @@ export function SiteHeader() {
           <RevisionDueChip />
           {completedCount > 0 && (
             <span
-              className="lg-thin mr-1 hidden items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300 sm:inline-flex"
+              className="mr-1 hidden items-center gap-1.5 rounded-full border bg-card px-2.5 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300 sm:inline-flex"
               title={`${completedCount} lessons completed`}
             >
               <BookOpenCheck className="h-3.5 w-3.5" aria-hidden />
@@ -235,15 +231,14 @@ export function SiteHeader() {
 
 export function SiteFooter({ firstBookId = 'foundation-mathematics' }: { firstBookId?: string }) {
   return (
-    <footer className="mt-auto px-3 pb-3 pt-2 sm:px-4 sm:pb-4">
-      <div className="lg mx-auto w-full max-w-page rounded-[1.35rem]">
-        <div className="grid w-full grid-cols-1 gap-6 px-6 py-7 sm:grid-cols-[minmax(0,1fr)_auto]">
+    <footer className="mt-auto border-t bg-muted/30">
+      <div className="mx-auto grid w-full max-w-page grid-cols-1 gap-6 px-4 py-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:px-6">
         <div>
           <div className="flex items-center gap-2.5">
-            <span className="flex h-7 w-7 items-center justify-center rounded-[0.6rem] bg-gradient-to-br from-[oklch(0.63_0.18_258)] via-[oklch(0.60_0.19_280)] to-[oklch(0.64_0.19_320)] text-white shadow-[inset_0_1px_0_oklch(1_0_0/0.4)]">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-sm">
               <Library className="h-3.5 w-3.5" aria-hidden />
             </span>
-            <span className="text-base font-semibold tracking-tight">
+            <span className="font-reading text-base font-bold tracking-tight">
               LockIn <span className="font-normal text-muted-foreground">Library</span>
             </span>
           </div>
@@ -290,16 +285,15 @@ export function SiteFooter({ firstBookId = 'foundation-mathematics' }: { firstBo
           </a>
         </nav>
       </div>
-      <div className="border-t border-border/60">
-        <div className="mx-auto flex w-full max-w-page flex-wrap items-center justify-between gap-2 px-6 py-3 text-xs text-foreground/70">
+      <div className="border-t">
+        <div className="mx-auto flex w-full max-w-page flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs text-foreground/70 sm:px-6">
           <p>Books are TypeScript data · progress saved on this device.</p>
           <p className="hidden sm:block">
-            Press <kbd className="lg-thin rounded-md px-1.5 py-0.5 font-sans font-semibold">Ctrl</kbd>{' '}
-            <kbd className="lg-thin rounded-md px-1.5 py-0.5 font-sans font-semibold">K</kbd> to
+            Press <kbd className="rounded border bg-card px-1.5 py-0.5 font-sans font-semibold">Ctrl</kbd>{' '}
+            <kbd className="rounded border bg-card px-1.5 py-0.5 font-sans font-semibold">K</kbd> to
             search the library
           </p>
         </div>
-      </div>
       </div>
     </footer>
   )

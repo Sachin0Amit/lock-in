@@ -34,13 +34,13 @@ export function ProgressZone({ readiness, attempts }: Props) {
     <div className="space-y-8">
       <section
         aria-label="Library readiness"
-        className="flex flex-wrap items-center gap-6 lg rounded-[1.25rem] p-5 sm:p-6"
+        className="flex flex-wrap items-center gap-6 rounded-xl border bg-card p-5 shadow-sm sm:p-6"
       >
         {readiness ? (
           <>
             <ReadinessDial value={readiness.library.readiness} size={104} label="ready" />
             <div className="min-w-0 flex-1">
-              <h2 className="text-lg font-semibold tracking-tight">Whole library</h2>
+              <h2 className="font-reading text-lg font-bold">Whole library</h2>
               <p className="mb-3 text-sm text-muted-foreground">
                 {readiness.library.chaptersTracked} of {readiness.library.chaptersTotal} chapters
                 tracked in your ledger
@@ -79,7 +79,7 @@ export function ProgressZone({ readiness, attempts }: Props) {
 
       {/* books — compact rows, per-chapter expandable */}
       <section aria-label="Book readiness">
-        <h2 className="mb-3 text-lg font-semibold tracking-tight">Your books</h2>
+        <h2 className="mb-3 font-reading text-lg font-bold">Your books</h2>
         {readiness && readiness.books.length > 0 ? (
           <div className="overflow-hidden rounded-xl border">
             {readiness.books.map((b) => (
@@ -95,7 +95,7 @@ export function ProgressZone({ readiness, attempts }: Props) {
 
       {/* attempts — papers and drills in one list */}
       <section aria-label="Recent attempts">
-        <h2 className="mb-3 flex items-center gap-2 text-lg font-semibold tracking-tight">
+        <h2 className="mb-3 flex items-center gap-2 font-reading text-lg font-bold">
           <History className="h-4 w-4 text-muted-foreground" aria-hidden /> Recent attempts
         </h2>
         {attempts === null ? (

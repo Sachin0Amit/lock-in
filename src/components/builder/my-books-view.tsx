@@ -272,19 +272,19 @@ export function MyBooksView() {
             >
               <div>
                 <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">Books</p>
-                <p className="text-lg font-semibold tracking-tight tabular-nums">{stats.count}</p>
+                <p className="font-reading text-lg font-bold tabular-nums">{stats.count}</p>
               </div>
               <div>
                 <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">Curated topics</p>
-                <p className="text-lg font-semibold tracking-tight tabular-nums">{stats.topics}</p>
+                <p className="font-reading text-lg font-bold tabular-nums">{stats.topics}</p>
               </div>
               <div>
                 <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">Avg reading</p>
-                <p className="text-lg font-semibold tracking-tight tabular-nums">{stats.reading}%</p>
+                <p className="font-reading text-lg font-bold tabular-nums">{stats.reading}%</p>
               </div>
               <div>
                 <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">Avg coverage</p>
-                <p className="text-lg font-semibold tracking-tight tabular-nums">
+                <p className="font-reading text-lg font-bold tabular-nums">
                   {stats.coverage}%
                   {stats.missing > 0 && (
                     <span className="ml-1 text-xs font-normal text-muted-foreground">
@@ -317,7 +317,7 @@ export function MyBooksView() {
               <BookOpen className="h-7 w-7" aria-hidden />
             </span>
             <div>
-              <h2 className="text-xl font-semibold tracking-tight">
+              <h2 className="font-reading text-xl font-bold">
                 {filter === 'archived' ? 'No archived books' : filter === 'draft' ? 'No drafts yet' : 'Your shelf is empty'}
               </h2>
               <p className="mx-auto mt-1 max-w-md text-sm leading-6 text-muted-foreground">
@@ -343,7 +343,7 @@ export function MyBooksView() {
                 <div className="flex min-w-0 flex-1 flex-col">
                   <div className="flex items-start justify-between gap-2">
                     <Link href={`/my-books/${book.id}`} className="min-w-0">
-                      <h2 className="truncate text-base font-semibold tracking-tight leading-snug group-hover:underline">{book.title}</h2>
+                      <h2 className="truncate font-reading text-base font-bold leading-snug group-hover:underline">{book.title}</h2>
                     </Link>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>

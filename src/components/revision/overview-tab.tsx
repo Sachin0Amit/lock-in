@@ -64,7 +64,7 @@ function StatTile({
         <Icon className="h-4 w-4" aria-hidden />
         <span className="text-xs font-medium">{label}</span>
       </div>
-      <p className="mt-1.5 text-2xl font-bold tabular-nums tracking-tight leading-none">{value}</p>
+      <p className="mt-1.5 font-reading text-2xl font-bold tabular-nums leading-none">{value}</p>
       {sub && <p className="mt-1 text-xs text-muted-foreground">{sub}</p>}
     </div>
   )
@@ -204,11 +204,11 @@ export function OverviewTab({ overview, onChanged, onOpenSession }: Props) {
   return (
     <div className="space-y-6">
       {/* hero */}
-      <section className="relative overflow-hidden lg rounded-[1.25rem] p-5 sm:p-6">
+      <section className="relative overflow-hidden rounded-xl border bg-card p-5 sm:p-6">
         <BrainCircuit className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 text-primary/10" aria-hidden />
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0 max-w-xl">
-            <h2 className="text-2xl font-bold tracking-[-0.02em]">Your revision plan</h2>
+            <h2 className="font-reading text-2xl font-bold tracking-tight">Your revision plan</h2>
             <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
               {summary.dueCount > 0
                 ? `${summary.dueCount} item${summary.dueCount === 1 ? ' is' : 's are'} due and ${summary.watchCount} more ${summary.watchCount === 1 ? 'is' : 'are'} drifting — the schedule picked them from your ledger, ranked by forgetting risk.`
@@ -332,7 +332,7 @@ export function OverviewTab({ overview, onChanged, onOpenSession }: Props) {
       {/* queue */}
       <section aria-label="Revision queue">
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="text-lg font-semibold tracking-tight">What to revise next</h3>
+          <h3 className="font-reading text-lg font-bold">What to revise next</h3>
           <span className="text-xs text-muted-foreground">
             ranked by urgency — risk, overdue days, weak mastery and prerequisite duty
           </span>
@@ -424,7 +424,7 @@ export function OverviewTab({ overview, onChanged, onOpenSession }: Props) {
                   <span className="w-20 shrink-0 text-xs font-medium text-muted-foreground">
                     {STATE_LABELS[state]}
                   </span>
-                  <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted/50 shadow-[inset_0_1px_1px_oklch(0_0_0/0.15)]">
+                  <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
                     <div
                       className={`h-full rounded-full ${STATE_STYLES[state].bar}`}
                       style={{ width: `${Math.max(1, pct)}%` }}
@@ -444,12 +444,12 @@ export function OverviewTab({ overview, onChanged, onOpenSession }: Props) {
       {leastRevised.chapters.length > 0 && (
         <section aria-label="Least revised">
           <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-lg font-semibold tracking-tight">Needs your attention</h3>
+            <h3 className="font-reading text-lg font-bold">Needs your attention</h3>
             <span className="text-xs text-muted-foreground">fewest passes · oldest touch</span>
           </div>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {leastRevised.chapters.slice(0, 6).map((c) => (
-              <div key={c.refId} className="flex items-center gap-3 lg-thin rounded-xl p-3.5">
+              <div key={c.refId} className="flex items-center gap-3 rounded-xl border bg-card/60 p-3.5">
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold">{c.label}</p>
                   <p className="mt-0.5 text-xs text-muted-foreground">

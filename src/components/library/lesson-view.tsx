@@ -150,7 +150,7 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
-            className="lg-thin mb-5 inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-full px-4 py-1.5 text-sm text-muted-foreground"
+            className="mb-5 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground"
           >
             <Link href={paths.home()} className="hover:text-foreground hover:underline">
               Library
@@ -165,7 +165,7 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
             </span>
           </nav>
 
-          {/* Lesson header — the chapter opener */}
+          {/* Lesson header — Cengage chapter-opener family (green ink) */}
           <header className="mb-8 border-t-2 border-[var(--book-green)] pt-4">
             <p className="mb-2 text-sm font-bold uppercase tracking-[0.18em] text-[var(--book-green-ink)]">
               Lesson {lesson.number}
@@ -174,10 +174,10 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
               {lesson.title}
             </h1>
             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-muted-foreground">
-              <span className="lg-thin inline-flex items-center gap-1.5 rounded-full px-3 py-1">
+              <span className="inline-flex items-center gap-1.5">
                 <Clock3 className="h-3.5 w-3.5" aria-hidden /> {readMins} min read
               </span>
-              <span className="lg-thin inline-flex items-center gap-1.5 rounded-full px-3 py-1">
+              <span className="inline-flex items-center gap-1.5">
                 <ListTree className="h-3.5 w-3.5" aria-hidden /> {words.toLocaleString()} words
               </span>
             </div>
@@ -197,7 +197,7 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
 
             {/* Prerequisites */}
             {prereqs.length > 0 && (
-              <div className="lg-thin mt-5 rounded-xl px-5 py-4">
+              <div className="mt-5 rounded-lg border px-5 py-4">
                 <p className="mb-2 text-sm font-semibold">Before this lesson</p>
                 <div className="flex flex-wrap items-center gap-2">
                   {prereqs.map((p) => {
@@ -233,7 +233,7 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
             )}
 
             {lesson.objectives && (
-              <div className="lg-thin mt-5 rounded-xl px-5 py-4">
+              <div className="mt-5 rounded-lg border border-[var(--book-sage-line)] bg-[var(--book-sage)] px-5 py-4">
                 <p className="mb-1.5 text-sm font-semibold text-[var(--book-green-ink)]">
                   By the end of this lesson you will be able to
                 </p>
@@ -265,7 +265,7 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
               handles (the 2026-12-05 follow-up) */}
           <div
             ref={bodyRef}
-            className="lesson-body lg-paper font-reading rounded-[1.4rem] px-5 py-8 sm:px-10 sm:py-10"
+            className="lesson-body font-reading"
             style={{ ['--fs' as string]: String(fontScale) }}
           >
             <BlockRenderer blocks={lesson.blocks} lessonId={lesson.id} />
@@ -283,7 +283,7 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
 
           {/* Sources */}
           {lesson.sources && lesson.sources.length > 0 && (
-            <aside className="lg-thin mt-10 rounded-xl border-dashed px-5 py-4">
+            <aside className="mt-10 rounded-lg border border-dashed px-5 py-4">
               <p className="mb-2 flex items-center gap-1.5 text-sm font-semibold">
                 <ExternalLink className="h-4 w-4 text-primary" aria-hidden /> Sources consulted for
                 this lesson
@@ -338,7 +338,7 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
                 </TooltipTrigger>
                 <TooltipContent>Saved on this device · shortcut: B</TooltipContent>
               </Tooltip>
-              <div className="lg-thin ml-auto flex items-center gap-1 rounded-full p-0.5">
+              <div className="ml-auto flex items-center gap-1 rounded-md border p-0.5">
                 <Button
                   variant="ghost"
                   size="icon"
@@ -365,7 +365,7 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
 
             {/* revision schedule line — the ledger's promise for this lesson */}
             {ledgerEntry && (
-              <p className="lg-thin flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-xl px-4 py-2.5 text-xs text-muted-foreground">
+              <p className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-lg border border-primary/25 bg-primary/[0.06] px-4 py-2.5 text-xs text-muted-foreground">
                 <RotateCcw className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden />
                 <span>
                   Revision pass <span className="font-semibold text-foreground/80">{ledgerEntry.passes}</span> ·
@@ -395,25 +395,25 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
 
             <p className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
               <span className="inline-flex items-center gap-1.5">
-                <kbd className="lg-thin rounded-md px-1.5 py-0.5 font-sans font-semibold">←</kbd>
-                <kbd className="lg-thin rounded-md px-1.5 py-0.5 font-sans font-semibold">→</kbd>
+                <kbd className="rounded border bg-muted px-1.5 py-0.5 font-sans font-semibold">←</kbd>
+                <kbd className="rounded border bg-muted px-1.5 py-0.5 font-sans font-semibold">→</kbd>
                 previous / next lesson
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <kbd className="lg-thin rounded-md px-1.5 py-0.5 font-sans font-semibold">B</kbd>
+                <kbd className="rounded border bg-muted px-1.5 py-0.5 font-sans font-semibold">B</kbd>
                 bookmark
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <kbd className="lg-thin rounded-md px-1.5 py-0.5 font-sans font-semibold">C</kbd>
+                <kbd className="rounded border bg-muted px-1.5 py-0.5 font-sans font-semibold">C</kbd>
                 complete
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <kbd className="lg-thin rounded-md px-1.5 py-0.5 font-sans font-semibold">Ctrl</kbd>
+                <kbd className="rounded border bg-muted px-1.5 py-0.5 font-sans font-semibold">Ctrl</kbd>
                 + drag — box highlighter
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <kbd className="lg-thin rounded-md px-1.5 py-0.5 font-sans font-semibold">Ctrl</kbd>
-                + <kbd className="lg-thin rounded-md px-1.5 py-0.5 font-sans font-semibold">S</kbd>
+                <kbd className="rounded border bg-muted px-1.5 py-0.5 font-sans font-semibold">Ctrl</kbd>
+                + <kbd className="rounded border bg-muted px-1.5 py-0.5 font-sans font-semibold">S</kbd>
                 sticky note at the pointer
               </span>
             </p>
@@ -422,7 +422,7 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
               {prev ? (
                 <Link
                   href={paths.lesson(prev.bookId, prev.lessonId)}
-                  className="lg lg-card group flex items-center gap-3 rounded-2xl p-4 text-left hover:-translate-y-0.5"
+                  className="group flex items-center gap-3 rounded-lg border p-4 text-left transition-colors hover:border-primary/50 hover:bg-accent/50"
                 >
                   <ArrowLeft className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden />
                   <span>
@@ -438,7 +438,7 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
               {next ? (
                 <Link
                   href={paths.lesson(next.bookId, next.lessonId)}
-                  className="lg lg-card group flex items-center justify-end gap-3 rounded-2xl p-4 text-right hover:-translate-y-0.5"
+                  className="group flex items-center justify-end gap-3 rounded-lg border p-4 text-right transition-colors hover:border-primary/50 hover:bg-accent/50"
                 >
                   <span>
                     <span className="block text-xs uppercase tracking-wide text-muted-foreground">Next</span>
@@ -451,7 +451,7 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
               ) : (
                 <Link
                   href={paths.book(book.id)}
-                  className="lg group flex items-center justify-end gap-3 rounded-2xl border-dashed p-4 text-right transition-all hover:-translate-y-0.5 hover:border-[var(--lg-line-strong)]"
+                  className="group flex items-center justify-end gap-3 rounded-lg border border-dashed p-4 text-right transition-colors hover:border-primary/50 hover:bg-accent/50"
                 >
                   <span>
                     <span className="block text-xs uppercase tracking-wide text-muted-foreground">End of written lessons</span>

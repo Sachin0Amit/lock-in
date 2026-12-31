@@ -37,10 +37,10 @@ export function ForecastStrip({ entries, activity, dueNow, onQuickSession }: Pro
   return (
     <section
       aria-label="Memory forecast"
-      className="lg-thin rounded-[1.2rem] p-4 sm:p-5"
+      className="rounded-xl border bg-card/60 p-4 sm:p-5"
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-lg font-semibold tracking-tight">The next 7 days</h3>
+        <h3 className="font-reading text-lg font-bold">The next 7 days</h3>
         <span className="text-xs text-muted-foreground">
           projected from your ledger — nothing revised means everything waits
         </span>

@@ -86,7 +86,7 @@ export function RevisionHub() {
   if ((error || !overview) && !loading) {
     return (
       <div className="mx-auto max-w-md px-4 py-16 text-center sm:px-6">
-        <p className="text-xl font-semibold tracking-tight">Something went wrong</p>
+        <p className="font-reading text-xl font-bold">Something went wrong</p>
         <p className="mt-2 text-sm text-muted-foreground">
           {error ?? 'Your revision data could not be loaded.'}
         </p>
@@ -114,7 +114,7 @@ export function RevisionHub() {
             <BrainCircuit className="h-5 w-5" aria-hidden />
           </span>
           <div>
-            <h1 className="text-2xl font-bold tracking-[-0.02em] sm:text-3xl">
+            <h1 className="font-reading text-2xl font-bold tracking-tight sm:text-3xl">
               Revision Hub
             </h1>
             <p className="text-sm text-muted-foreground">

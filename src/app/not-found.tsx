@@ -8,7 +8,7 @@ export default function NotFound() {
       <span className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/15">
         <BookX className="h-7 w-7 text-primary" aria-hidden />
       </span>
-      <h1 className="text-3xl font-bold tracking-[-0.02em]">This shelf is empty</h1>
+      <h1 className="font-reading text-3xl font-bold tracking-tight">This shelf is empty</h1>
       <p className="mt-3 max-w-md leading-7 text-muted-foreground">
         The page you asked for does not exist — it may be a book or lesson that has not been
         written yet, or an address that changed. The library itself is one click away.

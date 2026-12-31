@@ -1519,7 +1519,7 @@ export function HighlightsPanel({
   }
 
   return (
-    <div className="lg rounded-[1.2rem]">
+    <div className="rounded-lg border bg-card">
       <Collapsible defaultOpen={false}>
         <div className="flex flex-wrap items-center gap-2 px-4 py-2.5">
           <CollapsibleTrigger className="group flex items-center gap-2 text-sm font-semibold">

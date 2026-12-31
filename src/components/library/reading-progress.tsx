@@ -1,7 +1,6 @@
 'use client'
 
-/** Scroll-linked reading progress bar — a gradient hairline that floats
- * directly beneath the glass header capsule on lesson pages. */
+/** Scroll-linked reading progress bar, shown under the header on lesson pages. */
 import { motion, useScroll, useSpring } from 'framer-motion'
 import { useEffect } from 'react'
 
@@ -15,15 +14,10 @@ export function ReadingProgress() {
   }, [scrollYProgress])
 
   return (
-    <div
+    <motion.div
       aria-hidden
-      className="pointer-events-none fixed left-1/2 top-[4.15rem] z-40 h-[3px] w-[min(90rem,calc(100vw-1.5rem))] -translate-x-1/2 overflow-hidden rounded-full"
-    >
-      <div className="absolute inset-0 rounded-full bg-foreground/10" />
-      <motion.div
-        style={{ scaleX }}
-        className="h-full w-full origin-left rounded-full bg-gradient-to-r from-[oklch(0.60_0.19_258)] via-[oklch(0.62_0.19_285)] to-[oklch(0.70_0.19_330)]"
-      />
-    </div>
+      style={{ scaleX }}
+      className="fixed left-0 right-0 top-14 z-40 h-0.5 origin-left bg-[var(--book-green)]"
+    />
   )
 }
