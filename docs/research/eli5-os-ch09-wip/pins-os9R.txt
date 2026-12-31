@@ -1,0 +1,94 @@
+lesson_9.R
+{
+ "number": "9.R",
+ "title": "Unit 9 Completion Review",
+ "id": "os-unit-9-completion-review",
+ "prereq": [
+  "os-protection-domains-access-matrices",
+  "os-security-mechanism-census",
+  "os-virtual-machines-manager-managed"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch16-17",
+  "cs-os-osc10e-ch18"
+ ],
+ "concepts": [
+  "the unit census: three seats, three engine-verified flagships",
+  "the concept map: the ring ladder to the domain to the matrix to the two readings to the portals",
+  "the three bloodlines: mechanism-vs-policy, least privilege, the manager managed",
+  "the honest trades: ACL vs capability, canary vs overflow, VM vs container, the type ladder",
+  "the self-test ladder: the cousin matrix, the cousin salt, the cousin ledger",
+  "the spaced-repetition week plan",
+  "the doorstep: ch.10 the synthesis \u2014 the manager on one page, the craft census, Distributed and Cloud"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>para>list>table>figure>para>formula>callout>terms>heading>para>figure>para>para>para>para>example>callout>heading>para>para>para>para>heading>para>para>para>para>algorithm>figure>table>callout>heading>para>list>para>example>para>para>table>figure>callout>heading>para>para>para>para>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 25,
+  "list": 2,
+  "table": 3,
+  "figure": 4,
+  "formula": 1,
+  "callout": 5,
+  "terms": 1,
+  "example": 2,
+  "algorithm": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "d6f8c25b6e0ffdce",
+  "cc4c3719843e4b83",
+  "2d8b8a01eced273a",
+  "961e6623aa24840b"
+ ],
+ "quizKeys": [
+  1,
+  2,
+  4,
+  3,
+  0
+ ],
+ "exerciseAnswers": [
+  "ACL columns: ledger.db 3, rates.cfg 2, vault drive 1, spill log 2 \u2014 total 8; capability rows: E1 3, E2 2, E3 3 \u2014 total 8; ledger.db\u2019s writer is E1 alone; the spill log\u2019s appenders are E2 and E3; only E1 touches the vault drive.",
+  "Offset 72; span 80 \u2014 the 16 bytes over are the saved FP plus the return address; the canary\u2019s blind-guess bill is $2^{64} = 18,446,744,073,709,551,616$; it is checked against the value planted at entry, and it prices the hijack rather than healing the bug.",
+  "Type 0: IBM LPAR, Oracle LDOM (firmware, dedicated \u2014 creation fails if the vCPUs are not free); type 1: Xen, Hyper-V, KVM, vSphere/ESXi (bare metal, OSes inside the VMs); type 2: VirtualBox, VMware Workstation, Parallels (hosted, rides a host OS); the tell is what it boots on; paravirtualization makes the guest know and cooperate.",
+  "passwd: name, password, uid, gid, gecos, home, shell; shadow: login, hash, lastchg, min, max, warn, inactive, expire, flag; x = hash in shadow, * = disabled, blank = no password required; shadow is root-readable only; passwd, chfn and chsh run setuid root.",
+  "A 12-bit salt gives $2^{12} = 4,096$ variants; unsalted, 8,000 trials; salted, 8,000 \u00d7 2 \u00d7 4,096 = 65,536,000 trials \u2014 an 8,192-fold multiplier, the hashes (2) times the variants (4,096).",
+  "Pinned run: all four execute, the three required pass and accumulate, the requisite fails and aborts \u2014 deny. Variation: pam_unix fails but is required, so counting continues \u2014 all four still execute, and the accumulated failure denies again; the road changes (abort vs accumulate), the verdict does not.",
+  "The interpreter: 3 layers consulted, found at the python runtime layer; the base utility: 4 layers consulted, found at the distro base; a write copies up into the fresh 6th COW layer \u2014 and the 5-layer image stays immutable, with the host kernel shared and no guest kernel to boot.",
+  "D4 may transfer its tape read and append to D2 (transfer sits in the D4\u2192D2 cell), making D2\u2019s tape cell {read, append}; a switch \u2014 D1\u2192D3, switch in the cell \u2014 is a rebind with zero hardware crossings; revocation costs worst case 14 cells scanned without indirection, one entry with back-pointers; the column edits once, the row chases.",
+  "32 GB configured on 24 GB \u2014 ratio $\\frac{4}{3}$, about 1.33; the identical 25% is 4 \u00d7 2 GB shared down to one copy, saving 6 GB; the honest footprint is 32 \u2212 6 = 26 GB, still 2 GB over \u2014 the rest rides on untouched pages, exactly as the pinned 24-on-16 ledger\u2019s 20 GB rode past 16.",
+  "6 syscall gates + 2 trap gates = 8 gates; the switch adds zero crossings, being a rebind rather than a trap; the pinned walk\u2019s 4 syscalls + 1 timer interrupt = 5 gates is the same arithmetic with different operands.",
+  "ch.1 \u2192 the ring ladder and the hypervisor\u2019s problem; ch.2 \u2192 the domain; ch.6 \u2192 the guest\u2019s shadow tables; ch.8 \u2192 the shadow file; ch.10 \u2192 the manager on one page (boot to file, mechanisms beside), the craft census (Gantt traces, banker\u2019s tables, fault arithmetic), and the doorsteps \u2014 Distributed Systems and Cloud Computing, 9.3\u2019s VMs handed over, with the case studies on the Drive."
+ ],
+ "termNames": [
+  "protection vs security",
+  "domain",
+  "access matrix",
+  "ACL (the column reading)",
+  "capability list (the row reading)",
+  "the portals (copy and switch)",
+  "stack canary",
+  "salt",
+  "PAM control flags",
+  "the type ladder",
+  "the container fence"
+ ],
+ "tableShapes": [
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   7
+  ]
+ ],
+ "words": 12264
+}

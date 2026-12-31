@@ -1,0 +1,93 @@
+lesson_9.3
+{
+ "number": "9.3",
+ "title": "Virtual Machines: the Manager Managed",
+ "id": "os-virtual-machines-manager-managed",
+ "prereq": [
+  "os-security-mechanism-census",
+  "os-paging-translation-walked"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch18",
+  "cs-os-hlw3e-ch17"
+ ],
+ "concepts": [
+  "the definition: one machine as many, the identical interface, Popek and Goldberg (1974)",
+  "the history: CP/67, the collapse, the 1998 return",
+  "the building blocks: trap-and-emulate, the popf honesty, binary translation, VT-x/AMD-V",
+  "the type census: 0 firmware, 1 bare-metal, 2 hosted \u2014 the named products",
+  "the life cycle: create, clone, sprawl, delete (the type-0 refusal)",
+  "the overcommit ledger: 24 GB on 16 GB, ratio 1.5, the 4-GB dedup saving",
+  "the 4-crossing type-2 round trip",
+  "the container: namespaces + cgroups, the 5-layer image walk, the 6th COW layer, no guest kernel",
+  "the pitfalls and the JVM runtime pole (the Cloud Computing doorstep declared)"
+ ],
+ "objectivesCount": 7,
+ "blockKindSeq": "heading>para>para>callout>para>figure>para>terms>heading>para>para>callout>para>heading>para>para>algorithm>figure>para>para>callout>terms>heading>para>list>para>para>callout>para>heading>para>para>para>table>para>para>derivation>para>para>heading>para>figure>derivation>example>formula>callout>heading>para>para>para>table>para>para>para>figure>algorithm>example>para>heading>para>para>example>para>callout>heading>para>callout>list>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 9,
+  "para": 34,
+  "callout": 7,
+  "figure": 4,
+  "terms": 3,
+  "algorithm": 2,
+  "list": 2,
+  "table": 2,
+  "derivation": 2,
+  "example": 3,
+  "formula": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "697003b86d6b7cd3",
+  "8c2dd1c5533d74e3",
+  "a8be961ebe2ed319",
+  "ad4e89af2cb789a7"
+ ],
+ "quizKeys": [
+  1,
+  4,
+  0,
+  2,
+  3
+ ],
+ "exerciseAnswers": [
+  "IBM LPAR and Oracle LDOM \u2192 type 0 (firmware partition, dedicated); Xen, Hyper-V, KVM, vSphere ESXi \u2192 type 1 (bare-metal \u2014 the OS runs inside the VMs); VirtualBox, VMware Workstation \u2192 type 2 (hosted application).",
+  "create (two vCPUs, memory, disk, one NIC via DHCP) \u2192 run (the guest boots its own kernel) \u2192 clone (a copy with a new name and address) \u2192 delete (free the disk first, then forget the configuration); on type 0, creation fails if the two vCPUs are not free and unallocated.",
+  "Ratio 24/16 = 1.5; the identical 25% merges 3 \u00d7 2 GB into one copy, saving 4 GB; the footprint falls to 20 GB \u2014 still over the 16 GB owned, the remainder riding on idle pages.",
+  "guest user \u2192 guest kernel (trap 1) \u2192 the VMM in host user mode \u2192 the host kernel (trap 2), and the return doubles it: 2 \u00d7 2 = 4 mode crossings; the type-1 world removes the host-kernel leg \u2014 one crossing fewer per call.",
+  "popf does not trap in user mode (fidelity broken) \u2192 binary translation rewrites the special instructions (VMware, 1998) \u2192 VT-x/AMD-V root and nonroot modes make every privileged attempt exit to the VMM \u2014 the traps real again, the 1974 bar enforced by silicon.",
+  "namespaces (pid, net, mnt, uts, ipc, user) fence the views; cgroups (CPU, memory, I/O) fence the budgets; no guest kernel to boot \u2014 and the price: weaker isolation (the shared kernel), the root-container danger, and image sprawl."
+ ],
+ "termNames": [
+  "host",
+  "guest",
+  "VMM (hypervisor)",
+  "virtualization",
+  "the Popek and Goldberg bar",
+  "trap-and-emulate",
+  "VCPU",
+  "special instructions",
+  "binary translation",
+  "hardware virtualization",
+  "container",
+  "namespace",
+  "cgroup",
+  "image layer",
+  "copy-on-write (copy-up)",
+  "overcommit",
+  "JVM"
+ ],
+ "tableShapes": [
+  [
+   4,
+   3
+  ],
+  [
+   3,
+   2
+  ]
+ ],
+ "words": 12298
+}

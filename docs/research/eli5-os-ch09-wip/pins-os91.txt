@@ -1,0 +1,101 @@
+lesson_9.1
+{
+ "number": "9.1",
+ "title": "Protection Domains and Access Matrices",
+ "id": "os-protection-domains-access-matrices",
+ "prereq": [
+  "os-unit-8-completion-review",
+  "os-system-calls-kernel-versus-user"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch16-17",
+  "cs-os-hlw3e-ch7"
+ ],
+ "concepts": [
+  "protection vs security: the internal law against the external war",
+  "mechanism vs policy: the split that makes both thinkable",
+  "the ring census: 4 defined, 2 mainstream-used, the gate arithmetic (5 crossings)",
+  "the domain: a set of object-right pairs, the UNIX uid echo",
+  "the 4x5 access-matrix roster: 14 non-empty cells, the row and column questions",
+  "the two readings: the ACL column [4,4,2,2,2] and the capability row [3,3,4,4] \u2014 14 both ways",
+  "the copy-and-switch portals: transfer and switch, the 0-crossing rebind",
+  "revocation: the ACL one-edit against the capability chase (14 worst case)",
+  "the policy families: RBAC, MAC, capability systems, language-based"
+ ],
+ "objectivesCount": 7,
+ "blockKindSeq": "heading>para>para>callout>para>callout>para>terms>heading>para>equation>para>figure>para>algorithm>para>callout>para>heading>para>callout>para>para>terms>heading>para>para>figure>para>table>example>callout>para>heading>para>para>para>figure>table>formula>derivation>example>para>terms>callout>para>heading>para>algorithm>example>para>callout>para>heading>para>list>para>para>terms>para>callout>heading>para>para>para>para>para>table>callout>heading>para>para>list>quiz>exercises",
+ "blockCounts": {
+  "heading": 9,
+  "para": 35,
+  "callout": 9,
+  "terms": 4,
+  "equation": 1,
+  "figure": 3,
+  "algorithm": 2,
+  "table": 3,
+  "example": 3,
+  "formula": 1,
+  "derivation": 1,
+  "list": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "1f8772c92abd9059",
+  "e07fe06f38edd053",
+  "4dd9acbfe9bcb9ac"
+ ],
+ "quizKeys": [
+  1,
+  2,
+  0,
+  4,
+  3
+ ],
+ "exerciseAnswers": [
+  "20 cells \u00b7 14 non-empty \u00b7 6 empty \u00b7 rates.txt writers D1 + D4 \u00b7 log-stream appenders D3 + D4",
+  "5 crossings \u2014 4 syscall gates + 1 trap gate; every crossing lands on the predefined guarded path, never on an address of the caller\u2019s choosing",
+  "ACL 4 + 4 + 2 + 2 + 2 = 14 \u00b7 capability 3 + 3 + 4 + 4 = 14 \u2014 one matrix, two readings, one census",
+  "D2\u2019s tape cell becomes {read, append}; D4 keeps its right (a copy, not a move; the census grows to 15); the switch costs 0 hardware crossings",
+  "ACL: 1 edit in the tape column \u00b7 capability worst case: all 14 non-empty cells \u00b7 with indirection: 1 entry",
+  "the euid becomes root\u2019s (the actor\u2019s row \u2014 root\u2019s capability list); the ruid stays the user\u2019s (the owner); the program itself is the policy that contains the switch"
+ ],
+ "termNames": [
+  "protection",
+  "security",
+  "mechanism",
+  "policy",
+  "principle of least privilege",
+  "need-to-know",
+  "domain",
+  "object",
+  "access right",
+  "static association",
+  "dynamic association",
+  "domain switch",
+  "access-control list (ACL)",
+  "capability",
+  "capability list",
+  "global table",
+  "lock\u2013key mechanism",
+  "revocation",
+  "back-pointers",
+  "indirection",
+  "reacquisition"
+ ],
+ "tableShapes": [
+  [
+   6,
+   4
+  ],
+  [
+   4,
+   2
+  ],
+  [
+   3,
+   4
+  ]
+ ],
+ "words": 10534
+}

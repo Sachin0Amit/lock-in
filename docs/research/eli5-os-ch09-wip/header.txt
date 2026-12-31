@@ -1,0 +1,158 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Operating Systems - chapter 9 "Protection, Security and Virtual
+ * Machines" (whole-chapter 4-of-4: CS RUN 41, 2026-12-09 — the last
+ * content chapter before ch.10's synthesis closes the book; opened and
+ * closed in one run by the swarm: twelve part files; the pins engine
+ * ALL GREEN 51/51 before any prose — OUR OWN 4x5 access-matrix roster
+ * (14 non-empty cells, the ACL [4,4,2,2,2] and capability [3,3,4,4]
+ * totals reading the same 14 two ways, the copy/switch portals, the
+ * 5-gate arithmetic), the smash geometry (64-byte buffer, return
+ * address at offset 72, the 80-byte span, the 2^64 canary), the salt
+ * arithmetic (16-bit salt = 65,536 variants, the 196,608x dictionary
+ * multiplier), the /etc/passwd 7-field and /etc/shadow 9-field
+ * censuses, the PAM four-module stack with the requisite verdict, the
+ * hypervisor type census (type 0 firmware partitions / type 1
+ * bare-metal / type 2 hosted), the overcommit ledger (24 GB configured
+ * on a 16-GB host, ratio 1.5, the 4-GB KSM dedup saving, the
+ * 4-crossing type-2 round trip) and the 5-layer container image walk
+ * (the 3-layer lookup, the 6th copy-on-write layer).
+ *
+ * PROVENANCE: ground = cs-os-osc10e-ch16-17 (Silberschatz, Galvin,
+ * Gagne, Operating System Concepts 10e ch.16 Security + ch.17
+ * Protection, banked extracts) + cs-os-osc10e-ch18 (ch.18 Virtual
+ * Machines, banked) + cs-os-hlw3e-ch7 (Brian Ward, How Linux Works 3e
+ * ch.7 users/authentication — the passwd/shadow/PAM craft, banked) +
+ * cs-os-hlw3e-ch17 (ch.17 Virtualization — VirtualBox/Docker/Kubernetes,
+ * banked).
+ * STUDY-NEVER-REPRODUCE absolute: every roster, stack frame, ledger,
+ * layer walk, figure, quiz item and exercise below is OUR OWN,
+ * engine-pinned in scripts/pins_os9.py and closed per-lesson by the Z
+ * census (verify-cs-os-ch09.ts).
+ */
+// ---------------------------------------------------------------------------
+// 91 part part-os91-a.ts
+// ---------------------------------------------------------------------------
+
+// ==================== seat 9.1, part a — the guard, the ladder, the domain, the roster ====================
+// Figure builders: THE RING LADDER (the 4-defined / 2-used census, the gates, the 5-crossing arithmetic)
+// and THE ACCESS MATRIX (the seat’s own 4 × 5 roster, 14 non-empty cells) — both used in this part.
+
+function os91RingLadderSvg(): string {
+  const F = 'font-family="ui-sans-serif, system-ui, sans-serif"'
+  const halo = 'stroke="#ffffff" stroke-width="3" paint-order="stroke"'
+  const bandLabel = (x: number, y: number, t: string, fill: string, w: string) =>
+    `<text x="${x}" y="${y}" font-size="10.5" font-weight="${w}" fill="${fill}" ${halo} ${F}>${t}</text>`
+  return `<svg viewBox="0 0 760 600" role="img" aria-label="The ring ladder: four concentric rings — ring 0 the kernel at the center, filled green, holding the full privilege set; rings 1 and 2 dashed, defined but unused by mainstream systems; ring 3 the outer boundary, where user code runs. Two gate arrows cross from user code into ring 0 — the syscall gate and the trap or interrupt gate. Three side cards state the ring law (ring i is a subset of ring j for any j less than i, after Bell–LaPadula), the census (four rings defined, two used — kernel in ring 0, user code in ring 3), and the gates (the syscall instruction, traps and interrupts, each crossing landing on a predefined guarded path). The bottom band prices the gate arithmetic: a ring-3 process issuing 4 syscalls and taking 1 timer interrupt crosses 5 gates." xmlns="http://www.w3.org/2000/svg">
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE RING LADDER — FOUR RINGS DEFINED, TWO USED</text>
+
+  <!-- the ladder: ring 0 the filled kernel disk; rings 1-2 dashed (defined, unused); ring 3 the user boundary -->
+  <circle cx="250" cy="290" r="200" fill="none" stroke="#7c3aed" stroke-width="2"/>
+  <circle cx="250" cy="290" r="148" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <circle cx="250" cy="290" r="96" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <circle cx="250" cy="290" r="44" fill="#2563eb"/>
+  <text x="250" y="286" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff" ${F}>ring 0</text>
+  <text x="250" y="301" text-anchor="middle" font-size="9.5" fill="#ffffff" ${F}>the kernel</text>
+
+  <!-- band labels on the up-right diagonal -->
+  ${bandLabel(302, 244, '1 · defined — unused', '#334155', '400')}
+  ${bandLabel(339, 207, '2 · defined — unused', '#334155', '400')}
+  ${bandLabel(376, 171, '3 · user code', '#7c3aed', '700')}
+
+  <!-- gate 1: the syscall instruction, from user code (ring 3) down into ring 0 -->
+  <line x1="250" y1="130" x2="250" y2="238" stroke="#7c3aed" stroke-width="2"/>
+  <path d="M 250 247 L 244 235 L 256 235 Z" fill="#7c3aed"/>
+  ${bandLabel(262, 140, 'the syscall gate', '#7c3aed', '700')}
+  ${bandLabel(262, 158, 'from user code into the kernel', '#1e293b', '400')}
+
+  <!-- gate 2: the trap / interrupt gate, entering from the top-left of user code -->
+  <line x1="120" y1="168" x2="209" y2="250" stroke="#7c3aed" stroke-width="2"/>
+  <path d="M 219 259 L 205 254 L 213 246 Z" fill="#7c3aed"/>
+  ${bandLabel(30, 150, 'the trap / interrupt gate', '#7c3aed', '700')}
+
+  <!-- side cards: the law, the census, the gates -->
+  <rect x="486" y="64" width="250" height="112" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="498" y="88" font-size="11.5" font-weight="700" fill="#1e293b" ${F}>THE RING LAW</text>
+  <text x="498" y="110" font-size="10" fill="#1e293b" ${F}>ring i provides a SUBSET of ring</text>
+  <text x="498" y="126" font-size="10" fill="#1e293b" ${F}>j’s functionality, for any j &lt; i —</text>
+  <text x="498" y="142" font-size="10" fill="#1e293b" ${F}>ring 0, the innermost, holds the</text>
+  <text x="498" y="158" font-size="10" fill="#1e293b" ${F}>full set (after Bell–LaPadula)</text>
+
+  <rect x="486" y="192" width="250" height="112" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="498" y="216" font-size="11.5" font-weight="700" fill="#1e293b" ${F}>THE CENSUS</text>
+  <text x="498" y="238" font-size="10" fill="#1e293b" ${F}>x86 defines FOUR rings, 0–3;</text>
+  <text x="498" y="254" font-size="10" fill="#1e293b" ${F}>mainstream systems use TWO —</text>
+  <text x="498" y="270" font-size="10" fill="#1e293b" ${F}>kernel in ring 0 · user in ring 3;</text>
+  <text x="498" y="286" font-size="10" fill="#1e293b" ${F}>rings 1 and 2: defined, unpopulated</text>
+
+  <rect x="486" y="320" width="250" height="112" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="498" y="344" font-size="11.5" font-weight="700" fill="#1e293b" ${F}>THE GATES</text>
+  <text x="498" y="366" font-size="10" fill="#1e293b" ${F}>the syscall instruction, traps and</text>
+  <text x="498" y="382" font-size="10" fill="#1e293b" ${F}>interrupts — each crossing shifts</text>
+  <text x="498" y="398" font-size="10" fill="#1e293b" ${F}>execution into a PREDEFINED guarded</text>
+  <text x="498" y="414" font-size="10" fill="#1e293b" ${F}>path: arguments only, not addresses</text>
+
+  <!-- the gate arithmetic -->
+  <rect x="24" y="506" width="712" height="78" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="380" y="534" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed" ${halo} ${F}>OUR OWN GATE ARITHMETIC — a ring-3 process issues 4 syscalls and takes 1 timer interrupt</text>
+  <text x="380" y="558" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>4 syscall gates + 1 trap gate = 5 crossings — chapter 1’s mode-bit census, priced again</text>
+</svg>`
+}
+
+function os91AccessMatrixSvg(): string {
+  const F = 'font-family="ui-sans-serif, system-ui, sans-serif"'
+  const objects = ['ledger.txt', 'rates.txt', 'invoice.txt', 'tape drive', 'log stream']
+  const domainNames = ['D1 · build service', 'D2 · billing service', 'D3 · night auditor', 'D4 · on-call engineer']
+  const rights: (string | null)[][] = [
+    ['read', 'write', null, 'append', null],
+    ['read', 'read', 'write', null, null],
+    ['read', 'read', 'read', null, 'append'],
+    ['read', 'write', null, 'read + append', 'append'],
+  ]
+  const headerCells = objects
+    .map((name, j) => {
+      const x = 196 + j * 100
+      const mark = name === 'rates.txt' || name === 'log stream'
+      return `<rect x="${x}" y="44" width="100" height="28" fill="#2563eb"/>
+  <text x="${x + 50}" y="62" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff" ${F}>${name}</text>${mark ? `<line x1="${x + 35}" y1="72" x2="${x + 65}" y2="72" stroke="#7c3aed" stroke-width="2"/>` : ''}`
+    })
+    .join('\n  ')
+  const bodyRows = rights
+    .map((row, i) => {
+      const y = 72 + i * 62
+      const cells = row
+        .map((r, j) => {
+          const x = 196 + j * 100
+          if (r === null) {
+            return `<rect x="${x}" y="${y}" width="100" height="62" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="${x + 50}" y="${y + 37}" text-anchor="middle" font-size="10.5" fill="#94a3b8" ${F}>—</text>`
+          }
+          const hot = i === 3 && j === 3
+          return `<rect x="${x}" y="${y}" width="100" height="62" rx="4" fill="${hot ? '#e2e8f0' : '#e2e8f0'}" stroke="${hot ? '#7c3aed' : '#2563eb'}" stroke-width="${hot ? 1.8 : 1.2}"/>
+  <text x="${x + 50}" y="${y + 37}" text-anchor="middle" font-size="10.5" font-weight="${hot ? '700' : '400'}" fill="${hot ? '#7c3aed' : '#1e293b'}" ${F}>${r}</text>`
+        })
+        .join('\n  ')
+      return `<rect x="56" y="${y}" width="140" height="62" rx="4" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="68" y="${y + 37}" font-size="10.5" font-weight="600" fill="#1e293b" ${F}>${domainNames[i]}</text>
+  ${cells}`
+    })
+    .join('\n  ')
+  return `<svg viewBox="0 0 760 480" role="img" aria-label="The access-matrix roster: a 4 by 5 grid — rows the domains D1 build service, D2 billing service, D3 night auditor, D4 on-call engineer; columns the objects ledger.txt, rates.txt, invoice.txt, the tape drive, the log stream. Filled cells: D1 read ledger, write rates, append tape; D2 read ledger, read rates, write invoice; D3 read ledger, read rates, read invoice, append log; D4 read ledger, write rates, read plus append tape, append log. Fourteen cells are filled, six are dashed empty. The lower bands give the census — 20 cells, 14 non-empty, 6 empty, with D4 equal to D1 on ledger and rates and strictly wider on tape — and the two census questions: the rates.txt writers D1 and D4, the log-stream appenders D3 and D4." xmlns="http://www.w3.org/2000/svg">
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE ACCESS-MATRIX ROSTER — 4 DOMAINS × 5 OBJECTS, 14 NON-EMPTY</text>
+
+  <rect x="56" y="44" width="140" height="28" fill="#2563eb"/>
+  <text x="126" y="62" text-anchor="middle" font-size="9.5" font-weight="600" fill="#ffffff" ${F}>domain ↓ · object →</text>
+  ${headerCells}
+  ${bodyRows}
+
+  <rect x="24" y="336" width="712" height="48" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  <text x="380" y="356" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" ${F}>THE CENSUS — 20 cells · 14 non-empty · 6 empty</text>
+  <text x="380" y="373" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>D4 = D1 on ledger.txt and rates.txt, and STRICTLY wider on the tape: D1 append only · D4 read + append</text>
+
+  <rect x="24" y="392" width="712" height="56" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="380" y="414" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed" ${F}>THE TWO CENSUS QUESTIONS</text>
+  <text x="380" y="434" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>who can WRITE rates.txt? — D1 and D4 (the writers census) · who can APPEND to the log stream? — D3 and D4 (the appenders census)</text>
+</svg>`
+}
+

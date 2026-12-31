@@ -1,0 +1,410 @@
+{
+ "chapter": {
+  "number": 9,
+  "slug": "protection-security-and-vms",
+  "title": "Protection, Security and Virtual Machines",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_9.1": {
+  "number": "9.1",
+  "title": "Protection Domains and Access Matrices",
+  "id": "os-protection-domains-access-matrices",
+  "prereq": [
+   "os-unit-8-completion-review",
+   "os-system-calls-kernel-versus-user"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch16-17",
+   "cs-os-hlw3e-ch7"
+  ],
+  "concepts": [
+   "protection vs security: the internal law against the external war",
+   "mechanism vs policy: the split that makes both thinkable",
+   "the ring census: 4 defined, 2 mainstream-used, the gate arithmetic (5 crossings)",
+   "the domain: a set of object-right pairs, the UNIX uid echo",
+   "the 4x5 access-matrix roster: 14 non-empty cells, the row and column questions",
+   "the two readings: the ACL column [4,4,2,2,2] and the capability row [3,3,4,4] \u2014 14 both ways",
+   "the copy-and-switch portals: transfer and switch, the 0-crossing rebind",
+   "revocation: the ACL one-edit against the capability chase (14 worst case)",
+   "the policy families: RBAC, MAC, capability systems, language-based"
+  ],
+  "objectivesCount": 7,
+  "blockKindSeq": "heading>para>para>callout>para>callout>para>terms>heading>para>equation>para>figure>para>algorithm>para>callout>para>heading>para>callout>para>para>terms>heading>para>para>figure>para>table>example>callout>para>heading>para>para>para>figure>table>formula>derivation>example>para>terms>callout>para>heading>para>algorithm>example>para>callout>para>heading>para>list>para>para>terms>para>callout>heading>para>para>para>para>para>table>callout>heading>para>para>list>quiz>exercises",
+  "blockCounts": {
+   "heading": 9,
+   "para": 35,
+   "callout": 9,
+   "terms": 4,
+   "equation": 1,
+   "figure": 3,
+   "algorithm": 2,
+   "table": 3,
+   "example": 3,
+   "formula": 1,
+   "derivation": 1,
+   "list": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "1f8772c92abd9059",
+   "e07fe06f38edd053",
+   "4dd9acbfe9bcb9ac"
+  ],
+  "quizKeys": [
+   1,
+   2,
+   0,
+   4,
+   3
+  ],
+  "exerciseAnswers": [
+   "20 cells \u00b7 14 non-empty \u00b7 6 empty \u00b7 rates.txt writers D1 + D4 \u00b7 log-stream appenders D3 + D4",
+   "5 crossings \u2014 4 syscall gates + 1 trap gate; every crossing lands on the predefined guarded path, never on an address of the caller\u2019s choosing",
+   "ACL 4 + 4 + 2 + 2 + 2 = 14 \u00b7 capability 3 + 3 + 4 + 4 = 14 \u2014 one matrix, two readings, one census",
+   "D2\u2019s tape cell becomes {read, append}; D4 keeps its right (a copy, not a move; the census grows to 15); the switch costs 0 hardware crossings",
+   "ACL: 1 edit in the tape column \u00b7 capability worst case: all 14 non-empty cells \u00b7 with indirection: 1 entry",
+   "the euid becomes root\u2019s (the actor\u2019s row \u2014 root\u2019s capability list); the ruid stays the user\u2019s (the owner); the program itself is the policy that contains the switch"
+  ],
+  "termNames": [
+   "protection",
+   "security",
+   "mechanism",
+   "policy",
+   "principle of least privilege",
+   "need-to-know",
+   "domain",
+   "object",
+   "access right",
+   "static association",
+   "dynamic association",
+   "domain switch",
+   "access-control list (ACL)",
+   "capability",
+   "capability list",
+   "global table",
+   "lock\u2013key mechanism",
+   "revocation",
+   "back-pointers",
+   "indirection",
+   "reacquisition"
+  ],
+  "tableShapes": [
+   [
+    6,
+    4
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    3,
+    4
+   ]
+  ]
+ },
+ "lesson_9.2": {
+  "number": "9.2",
+  "title": "The Security Mechanism Census",
+  "id": "os-security-mechanism-census",
+  "prereq": [
+   "os-protection-domains-access-matrices",
+   "os-the-process-concept"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch16-17",
+   "cs-os-hlw3e-ch7"
+  ],
+  "concepts": [
+   "the five violations: confidentiality, integrity, availability, theft of service, denial of service",
+   "the program-threat census: trojan, trap door, login spoofer, overflow, virus, worm",
+   "the smash geometry: 64-byte buffer, return address at 72, the 80-byte span",
+   "the canary: a $2^{64}$ blind guess",
+   "cryptography at census level: symmetric, asymmetric, the one-time pad (the Cybersecurity cross-reference declared)",
+   "the salt arithmetic: 65,536 variants, the 196,608x dictionary multiplier",
+   "the Linux craft: /etc/passwd 7 fields, /etc/shadow 9 fields, the field-2 conventions",
+   "the PAM stack: required accumulates, requisite aborts",
+   "the defense census: virus protection, auditing, IDS, firewall, hardening"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>para>terms>figure>table>callout>para>heading>para>para>para>para>para>callout>terms>heading>para>para>figure>para>para>derivation>example>para>callout>para>heading>para>para>para>para>callout>heading>para>para>para>para>para>callout>terms>heading>para>para>para>para>figure>derivation>example>terms>heading>para>para>para>para>figure>table>table>callout>terms>para>heading>para>para>para>figure>para>algorithm>example>callout>terms>heading>para>para>para>para>para>para>table>callout>heading>para>para>formula>formula>formula>quiz>exercises",
+  "blockCounts": {
+   "heading": 10,
+   "para": 45,
+   "terms": 6,
+   "figure": 5,
+   "table": 4,
+   "callout": 8,
+   "derivation": 2,
+   "example": 3,
+   "algorithm": 1,
+   "formula": 3,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "8d505b47a04b9874",
+   "a28b5d7f8ef55ca1",
+   "7f55984d1f64a947",
+   "91faed9e9d1503d1",
+   "4c4f0dfd558a89d6"
+  ],
+  "quizKeys": [
+   2,
+   4,
+   3,
+   1,
+   0
+  ],
+  "exerciseAnswers": [
+   "(a) breach of confidentiality \u00b7 (b) breach of integrity \u00b7 (c) breach of availability \u00b7 (d) theft of service \u00b7 (e) denial of service.",
+   "16 bytes of overflow = the saved frame pointer + the return address; the smash span is 80; a 64-bit canary demands $2^{64}$ = 18,446,744,073,709,551,616 blind guesses.",
+   "unsalted 10,000 trials; salted 1,966,080,000 trials; the multiplier is 196,608 = 3 \u00d7 65,536.",
+   "all four modules execute; the three required passes accumulate; the requisite failure aborts the login \u2014 PAM returns DENY.",
+   "seven: name, password, uid, gid, gecos, home, shell; nine: login, hash, lastchg, min, max, warn, inactive, expire, flag; x \u2192 hash in shadow, * \u2192 login disabled, blank \u2192 no password (fix it); the tools run as root only for their one narrow edit.",
+   "the requisite now aborts at line one; the three required modules never run; the verdict is still DENY."
+  ],
+  "termNames": [
+   "threat",
+   "attack",
+   "breach of confidentiality",
+   "breach of integrity",
+   "breach of availability",
+   "theft of service",
+   "denial of service",
+   "trojan horse",
+   "trap door (back door)",
+   "logic bomb",
+   "login spoofer",
+   "virus",
+   "worm",
+   "stack canary",
+   "symmetric encryption",
+   "asymmetric encryption",
+   "key distribution",
+   "one-time pad",
+   "hash function",
+   "salt",
+   "one-time password",
+   "false positive (biometrics)",
+   "false negative (biometrics)",
+   "dictionary attack",
+   "/etc/passwd",
+   "/etc/shadow",
+   "gecos",
+   "setuid root",
+   "PAM (pluggable authentication modules)",
+   "control argument",
+   "requisite"
+  ],
+  "tableShapes": [
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    5
+   ]
+  ]
+ },
+ "lesson_9.3": {
+  "number": "9.3",
+  "title": "Virtual Machines: the Manager Managed",
+  "id": "os-virtual-machines-manager-managed",
+  "prereq": [
+   "os-security-mechanism-census",
+   "os-paging-translation-walked"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch18",
+   "cs-os-hlw3e-ch17"
+  ],
+  "concepts": [
+   "the definition: one machine as many, the identical interface, Popek and Goldberg (1974)",
+   "the history: CP/67, the collapse, the 1998 return",
+   "the building blocks: trap-and-emulate, the popf honesty, binary translation, VT-x/AMD-V",
+   "the type census: 0 firmware, 1 bare-metal, 2 hosted \u2014 the named products",
+   "the life cycle: create, clone, sprawl, delete (the type-0 refusal)",
+   "the overcommit ledger: 24 GB on 16 GB, ratio 1.5, the 4-GB dedup saving",
+   "the 4-crossing type-2 round trip",
+   "the container: namespaces + cgroups, the 5-layer image walk, the 6th COW layer, no guest kernel",
+   "the pitfalls and the JVM runtime pole (the Cloud Computing doorstep declared)"
+  ],
+  "objectivesCount": 7,
+  "blockKindSeq": "heading>para>para>callout>para>figure>para>terms>heading>para>para>callout>para>heading>para>para>algorithm>figure>para>para>callout>terms>heading>para>list>para>para>callout>para>heading>para>para>para>table>para>para>derivation>para>para>heading>para>figure>derivation>example>formula>callout>heading>para>para>para>table>para>para>para>figure>algorithm>example>para>heading>para>para>example>para>callout>heading>para>callout>list>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 9,
+   "para": 34,
+   "callout": 7,
+   "figure": 4,
+   "terms": 3,
+   "algorithm": 2,
+   "list": 2,
+   "table": 2,
+   "derivation": 2,
+   "example": 3,
+   "formula": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "697003b86d6b7cd3",
+   "8c2dd1c5533d74e3",
+   "a8be961ebe2ed319",
+   "ad4e89af2cb789a7"
+  ],
+  "quizKeys": [
+   1,
+   4,
+   0,
+   2,
+   3
+  ],
+  "exerciseAnswers": [
+   "IBM LPAR and Oracle LDOM \u2192 type 0 (firmware partition, dedicated); Xen, Hyper-V, KVM, vSphere ESXi \u2192 type 1 (bare-metal \u2014 the OS runs inside the VMs); VirtualBox, VMware Workstation \u2192 type 2 (hosted application).",
+   "create (two vCPUs, memory, disk, one NIC via DHCP) \u2192 run (the guest boots its own kernel) \u2192 clone (a copy with a new name and address) \u2192 delete (free the disk first, then forget the configuration); on type 0, creation fails if the two vCPUs are not free and unallocated.",
+   "Ratio 24/16 = 1.5; the identical 25% merges 3 \u00d7 2 GB into one copy, saving 4 GB; the footprint falls to 20 GB \u2014 still over the 16 GB owned, the remainder riding on idle pages.",
+   "guest user \u2192 guest kernel (trap 1) \u2192 the VMM in host user mode \u2192 the host kernel (trap 2), and the return doubles it: 2 \u00d7 2 = 4 mode crossings; the type-1 world removes the host-kernel leg \u2014 one crossing fewer per call.",
+   "popf does not trap in user mode (fidelity broken) \u2192 binary translation rewrites the special instructions (VMware, 1998) \u2192 VT-x/AMD-V root and nonroot modes make every privileged attempt exit to the VMM \u2014 the traps real again, the 1974 bar enforced by silicon.",
+   "namespaces (pid, net, mnt, uts, ipc, user) fence the views; cgroups (CPU, memory, I/O) fence the budgets; no guest kernel to boot \u2014 and the price: weaker isolation (the shared kernel), the root-container danger, and image sprawl."
+  ],
+  "termNames": [
+   "host",
+   "guest",
+   "VMM (hypervisor)",
+   "virtualization",
+   "the Popek and Goldberg bar",
+   "trap-and-emulate",
+   "VCPU",
+   "special instructions",
+   "binary translation",
+   "hardware virtualization",
+   "container",
+   "namespace",
+   "cgroup",
+   "image layer",
+   "copy-on-write (copy-up)",
+   "overcommit",
+   "JVM"
+  ],
+  "tableShapes": [
+   [
+    4,
+    3
+   ],
+   [
+    3,
+    2
+   ]
+  ]
+ },
+ "lesson_9.R": {
+  "number": "9.R",
+  "title": "Unit 9 Completion Review",
+  "id": "os-unit-9-completion-review",
+  "prereq": [
+   "os-protection-domains-access-matrices",
+   "os-security-mechanism-census",
+   "os-virtual-machines-manager-managed"
+  ],
+  "sources": [
+   "cs-os-osc10e-ch16-17",
+   "cs-os-osc10e-ch18"
+  ],
+  "concepts": [
+   "the unit census: three seats, three engine-verified flagships",
+   "the concept map: the ring ladder to the domain to the matrix to the two readings to the portals",
+   "the three bloodlines: mechanism-vs-policy, least privilege, the manager managed",
+   "the honest trades: ACL vs capability, canary vs overflow, VM vs container, the type ladder",
+   "the self-test ladder: the cousin matrix, the cousin salt, the cousin ledger",
+   "the spaced-repetition week plan",
+   "the doorstep: ch.10 the synthesis \u2014 the manager on one page, the craft census, Distributed and Cloud"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>para>list>table>figure>para>formula>callout>terms>heading>para>figure>para>para>para>para>example>callout>heading>para>para>para>para>heading>para>para>para>para>algorithm>figure>table>callout>heading>para>list>para>example>para>para>table>figure>callout>heading>para>para>para>para>callout>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 25,
+   "list": 2,
+   "table": 3,
+   "figure": 4,
+   "formula": 1,
+   "callout": 5,
+   "terms": 1,
+   "example": 2,
+   "algorithm": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "d6f8c25b6e0ffdce",
+   "cc4c3719843e4b83",
+   "2d8b8a01eced273a",
+   "961e6623aa24840b"
+  ],
+  "quizKeys": [
+   1,
+   2,
+   4,
+   3,
+   0
+  ],
+  "exerciseAnswers": [
+   "ACL columns: ledger.db 3, rates.cfg 2, vault drive 1, spill log 2 \u2014 total 8; capability rows: E1 3, E2 2, E3 3 \u2014 total 8; ledger.db\u2019s writer is E1 alone; the spill log\u2019s appenders are E2 and E3; only E1 touches the vault drive.",
+   "Offset 72; span 80 \u2014 the 16 bytes over are the saved FP plus the return address; the canary\u2019s blind-guess bill is $2^{64} = 18,446,744,073,709,551,616$; it is checked against the value planted at entry, and it prices the hijack rather than healing the bug.",
+   "Type 0: IBM LPAR, Oracle LDOM (firmware, dedicated \u2014 creation fails if the vCPUs are not free); type 1: Xen, Hyper-V, KVM, vSphere/ESXi (bare metal, OSes inside the VMs); type 2: VirtualBox, VMware Workstation, Parallels (hosted, rides a host OS); the tell is what it boots on; paravirtualization makes the guest know and cooperate.",
+   "passwd: name, password, uid, gid, gecos, home, shell; shadow: login, hash, lastchg, min, max, warn, inactive, expire, flag; x = hash in shadow, * = disabled, blank = no password required; shadow is root-readable only; passwd, chfn and chsh run setuid root.",
+   "A 12-bit salt gives $2^{12} = 4,096$ variants; unsalted, 8,000 trials; salted, 8,000 \u00d7 2 \u00d7 4,096 = 65,536,000 trials \u2014 an 8,192-fold multiplier, the hashes (2) times the variants (4,096).",
+   "Pinned run: all four execute, the three required pass and accumulate, the requisite fails and aborts \u2014 deny. Variation: pam_unix fails but is required, so counting continues \u2014 all four still execute, and the accumulated failure denies again; the road changes (abort vs accumulate), the verdict does not.",
+   "The interpreter: 3 layers consulted, found at the python runtime layer; the base utility: 4 layers consulted, found at the distro base; a write copies up into the fresh 6th COW layer \u2014 and the 5-layer image stays immutable, with the host kernel shared and no guest kernel to boot.",
+   "D4 may transfer its tape read and append to D2 (transfer sits in the D4\u2192D2 cell), making D2\u2019s tape cell {read, append}; a switch \u2014 D1\u2192D3, switch in the cell \u2014 is a rebind with zero hardware crossings; revocation costs worst case 14 cells scanned without indirection, one entry with back-pointers; the column edits once, the row chases.",
+   "32 GB configured on 24 GB \u2014 ratio $\\frac{4}{3}$, about 1.33; the identical 25% is 4 \u00d7 2 GB shared down to one copy, saving 6 GB; the honest footprint is 32 \u2212 6 = 26 GB, still 2 GB over \u2014 the rest rides on untouched pages, exactly as the pinned 24-on-16 ledger\u2019s 20 GB rode past 16.",
+   "6 syscall gates + 2 trap gates = 8 gates; the switch adds zero crossings, being a rebind rather than a trap; the pinned walk\u2019s 4 syscalls + 1 timer interrupt = 5 gates is the same arithmetic with different operands.",
+   "ch.1 \u2192 the ring ladder and the hypervisor\u2019s problem; ch.2 \u2192 the domain; ch.6 \u2192 the guest\u2019s shadow tables; ch.8 \u2192 the shadow file; ch.10 \u2192 the manager on one page (boot to file, mechanisms beside), the craft census (Gantt traces, banker\u2019s tables, fault arithmetic), and the doorsteps \u2014 Distributed Systems and Cloud Computing, 9.3\u2019s VMs handed over, with the case studies on the Drive."
+  ],
+  "termNames": [
+   "protection vs security",
+   "domain",
+   "access matrix",
+   "ACL (the column reading)",
+   "capability list (the row reading)",
+   "the portals (copy and switch)",
+   "stack canary",
+   "salt",
+   "PAM control flags",
+   "the type ladder",
+   "the container fence"
+  ],
+  "tableShapes": [
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    7
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "9.1": 10534,
+  "9.2": 12019,
+  "9.3": 12298,
+  "9.R": 12264
+ }
+}

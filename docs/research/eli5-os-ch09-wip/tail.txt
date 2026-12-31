@@ -1,0 +1,18 @@
+// ---------------------------------------------------------------------------
+// Chapter 9 export
+// ---------------------------------------------------------------------------
+
+export const chapter9: Chapter = {
+  number: 9,
+  slug: 'protection-security-and-vms',
+  title: 'Protection, Security and Virtual Machines',
+  summary: 'The manager as guard, told small: the guard and the fence are different jobs. Protection domains and the access matrix (who may touch what — the castle of round walls, domains as rooms, rights as keys; the ACL/capability two readings, the copy-and-switch portals, the policy families), the security mechanism census (attacks named and defenses priced — the five violations, the chess-clock trojan, the key under the mat, the smash geometry and the canary, the salt arithmetic, one-time passwords, the PAM craft — the Cybersecurity cross-reference declared), and virtual machines as the manager managed (a babysitter for whole computers: the hypervisor type ladder, trap-and-emulate, the overcommit ledger, the container fence — the modern deployment echo handed to Cloud Computing).',
+  status: 'complete',
+  lessons: [
+  lesson91,
+  lesson92,
+  lesson93,
+  lesson9R
+  ],
+  plannedLessons: [],
+}

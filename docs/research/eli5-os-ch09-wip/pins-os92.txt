@@ -1,0 +1,115 @@
+lesson_9.2
+{
+ "number": "9.2",
+ "title": "The Security Mechanism Census",
+ "id": "os-security-mechanism-census",
+ "prereq": [
+  "os-protection-domains-access-matrices",
+  "os-the-process-concept"
+ ],
+ "sources": [
+  "cs-os-osc10e-ch16-17",
+  "cs-os-hlw3e-ch7"
+ ],
+ "concepts": [
+  "the five violations: confidentiality, integrity, availability, theft of service, denial of service",
+  "the program-threat census: trojan, trap door, login spoofer, overflow, virus, worm",
+  "the smash geometry: 64-byte buffer, return address at 72, the 80-byte span",
+  "the canary: a $2^{64}$ blind guess",
+  "cryptography at census level: symmetric, asymmetric, the one-time pad (the Cybersecurity cross-reference declared)",
+  "the salt arithmetic: 65,536 variants, the 196,608x dictionary multiplier",
+  "the Linux craft: /etc/passwd 7 fields, /etc/shadow 9 fields, the field-2 conventions",
+  "the PAM stack: required accumulates, requisite aborts",
+  "the defense census: virus protection, auditing, IDS, firewall, hardening"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>para>terms>figure>table>callout>para>heading>para>para>para>para>para>callout>terms>heading>para>para>figure>para>para>derivation>example>para>callout>para>heading>para>para>para>para>callout>heading>para>para>para>para>para>callout>terms>heading>para>para>para>para>figure>derivation>example>terms>heading>para>para>para>para>figure>table>table>callout>terms>para>heading>para>para>para>figure>para>algorithm>example>callout>terms>heading>para>para>para>para>para>para>table>callout>heading>para>para>formula>formula>formula>quiz>exercises",
+ "blockCounts": {
+  "heading": 10,
+  "para": 45,
+  "terms": 6,
+  "figure": 5,
+  "table": 4,
+  "callout": 8,
+  "derivation": 2,
+  "example": 3,
+  "algorithm": 1,
+  "formula": 3,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "8d505b47a04b9874",
+  "a28b5d7f8ef55ca1",
+  "7f55984d1f64a947",
+  "91faed9e9d1503d1",
+  "4c4f0dfd558a89d6"
+ ],
+ "quizKeys": [
+  2,
+  4,
+  3,
+  1,
+  0
+ ],
+ "exerciseAnswers": [
+  "(a) breach of confidentiality \u00b7 (b) breach of integrity \u00b7 (c) breach of availability \u00b7 (d) theft of service \u00b7 (e) denial of service.",
+  "16 bytes of overflow = the saved frame pointer + the return address; the smash span is 80; a 64-bit canary demands $2^{64}$ = 18,446,744,073,709,551,616 blind guesses.",
+  "unsalted 10,000 trials; salted 1,966,080,000 trials; the multiplier is 196,608 = 3 \u00d7 65,536.",
+  "all four modules execute; the three required passes accumulate; the requisite failure aborts the login \u2014 PAM returns DENY.",
+  "seven: name, password, uid, gid, gecos, home, shell; nine: login, hash, lastchg, min, max, warn, inactive, expire, flag; x \u2192 hash in shadow, * \u2192 login disabled, blank \u2192 no password (fix it); the tools run as root only for their one narrow edit.",
+  "the requisite now aborts at line one; the three required modules never run; the verdict is still DENY."
+ ],
+ "termNames": [
+  "threat",
+  "attack",
+  "breach of confidentiality",
+  "breach of integrity",
+  "breach of availability",
+  "theft of service",
+  "denial of service",
+  "trojan horse",
+  "trap door (back door)",
+  "logic bomb",
+  "login spoofer",
+  "virus",
+  "worm",
+  "stack canary",
+  "symmetric encryption",
+  "asymmetric encryption",
+  "key distribution",
+  "one-time pad",
+  "hash function",
+  "salt",
+  "one-time password",
+  "false positive (biometrics)",
+  "false negative (biometrics)",
+  "dictionary attack",
+  "/etc/passwd",
+  "/etc/shadow",
+  "gecos",
+  "setuid root",
+  "PAM (pluggable authentication modules)",
+  "control argument",
+  "requisite"
+ ],
+ "tableShapes": [
+  [
+   3,
+   5
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   5
+  ]
+ ],
+ "words": 12019
+}
