@@ -139,12 +139,12 @@ const mdPF3 = (): string => {
   g.push(mdPTxt(450, 22, 'AT THE WORST POINT — ONE SHEAR DOWN, ONE SHEAR SIDEWAYS', 11.5, c802.ink))
   g.push(mdPPlate(50, 38, 800, 270, '#f1f4f0'))
   // zoom on the top corner of weld 2
-  g.push(mdPCirc(330, 150, 130, '#f7fafc', c802.sep, 1.2))
+  g.push(mdPCirc(330, 150, 122, '#f7fafc', c802.sep, 1.2))
   g.push(mdPDot(330, 150, c802.red, 7))
   g.push(mdPHalo(330, 130, 'the top corner', 11, c802.red))
   // direct shear (vertical, down)
   g.push(mdPArrow(330, 150, 330, 250, c802.teal, 3.5))
-  g.push(mdPHalo(344, 244, "tau' = 23.573786 (down)", 11, c802.tealInk, 'start'))
+  g.push(mdPHalo(344, 268, "tau' = 23.573786 (down)", 11, c802.tealInk, 'start'))
   // twist shear (horizontal, outward)
   g.push(mdPArrow(330, 150, 480, 150, c802.amber, 3.5))
   g.push(mdPHalo(376, 140, "tau'' = 74.642089 (sideways)", 11, c802.amber, 'start'))
@@ -152,7 +152,7 @@ const mdPF3 = (): string => {
   g.push(mdPArrow(330, 150, 470, 244, c802.red, 3.5))
   g.push(mdPHalo(486, 250, 'tau_max = 78.276209', 11.5, c802.red, 'start'))
   // perpendicular note
-  g.push(mdPRect(600, 90, 200, 150, '#eef2ee', c802.teal, 1.6, 8))
+  g.push(mdPRect(600, 84, 200, 144, '#eef2ee', c802.teal, 1.6, 8))
   g.push(mdPHalo(700, 116, 'why the simple', 11, c802.tealInk))
   g.push(mdPHalo(700, 136, 'square-root law:', 11, c802.tealInk))
   g.push(mdPHalo(700, 166, "the two shears", 11, c802.ink))
@@ -220,7 +220,7 @@ function mdOTxt3(): string {
 const mdPF6 = (): string => {
   const g: string[] = []
   g.push(mdPTxt(450, 22, 'THE LOAD WALK — HOW MUCH P THE h-6 GROUP HONESTLY CARRIES', 11.5, c802.ink))
-  g.push(mdPPlate(50, 38, 800, 250, '#f1f4f0'))
+  g.push(mdPPlate(50, 38, 800, 238, '#f1f4f0'))
   g.push(mdPArrow(120, 230, 120, 60, c802.mid, 1.8))
   g.push(mdPArrow(120, 230, 760, 230, c802.mid, 1.8))
   g.push(mdPHalo(104, 70, 'tau_max', 11, c802.mid))
@@ -232,7 +232,7 @@ const mdPF6 = (): string => {
   const x96 = 120 + (29434.230747 / 30000) * 580
   const y96 = 230 - (96 / 110) * 170
   g.push(mdPDot(x96, y96, c802.red, 6))
-  g.push(mdPHalo(x96 - 8, y96 - 12, '29,434.230747 -> 96.0', 11, c802.red, 'end'))
+  g.push(mdPHalo(x96, y96 + 22, '29,434.230747 -> 96.0', 11, c802.red))
   g.push(mdPLine(120, 230 - (96 / 110) * 170, 760, 230 - (96 / 110) * 170, c802.red, 1.6, '6 4'))
   g.push(mdPHalo(700, 230 - (96 / 110) * 170 - 10, 'the allowable ceiling', 10.5, c802.red, 'end'))
   g.push(mdPTxt(450, 288, 'stress is linear in P — the margin trades place for load, and the line prices the trade', 11, c802.mid))
@@ -405,7 +405,7 @@ export const lessonMd404: Lesson = {
             'So, n = 96/78.276209 = 1.226426.',
             'Hence the verdict in two words: SAFE but thin — 96 covers the corner with barely a quarter of itself to spare.',
             '∴ tau_max = 78.276209; n = 1.226426.',
-          ], answer: 'tau_max = sqrt(23.573786\u00b2 + 74.642089\u00b2) = 78.276209 N/mm\u00b2; n = 96/78.276209 = 1.226426 — safe but thin.', figures: [mdPS1()] },
+          ], answer: 'tau_max = sqrt(23.573786\u00b2 + 74.642089\u00b2) = 78.276209 N/mm\u00b2; n = 96/78.276209 = 1.226426 — safe but thin.', figures: [{ caption: 'the read drawn: direct shear and torsion composed at the far corner — tau-direct 23.573786 and tau-torsion 74.642089 compose to tau_max 78.276209 N/mm2, n = 1.226426, safe but thin', svg: mdPS1() }] },
       ] },
       { level: 'L3', questions: [
         { q: 'Walk the size lever: recompute tau\u2019, tau\u2019\u2019, tau_max and n at h = 10.',
@@ -415,7 +415,7 @@ export const lessonMd404: Lesson = {
             'So, tau_max = sqrt(14.144272\u00b2 + 44.785254\u00b2) = 46.965725 N/mm\u00b2.',
             'Hence n = 96/46.965725 = 2.044044 — the margin more than half-recovers its courage.',
             '∴ tau\u2019 14.144272, tau\u2019\u2019 44.785254, tau_max 46.965725, n = 2.044044.',
-          ], answer: 'At h 10: tau\u2019 14.144272, tau\u2019\u2019 44.785254, tau_max 46.965725, n = 2.044044 — the throat lever spent honestly.', figures: [mdPS2()] },
+          ], answer: 'At h 10: tau\u2019 14.144272, tau\u2019\u2019 44.785254, tau_max 46.965725, n = 2.044044 — the throat lever spent honestly.', figures: [{ caption: 'the checkout drawn: the two honest trades — the size walk h 6 to 10 lifts the margin 1.226426 to 2.044044, and the load walk prices P_max 29,434.230747 N', svg: mdPS2() }] },
         { q: 'Walk the load lever: what P lands tau_max exactly on 96 for the h-6 group, and why is the answer exactly proportional?',
           solution: [
             'Sol. Both components are proportional to P (through A and M): tau_max = P*k with k = 78.276209/24,000.',
@@ -441,7 +441,7 @@ export const lessonMd404: Lesson = {
             'So, at the top corner of a vertical bead, the radius runs diagonally up-and-out — its perpendicular is exactly horizontal.',
             'Hence down meets horizontal at EXACTLY 90 degrees: sqrt of squares, no approximation, at the top (and bottom) corner of a vertical-weld pair under a vertical load.',
             '∴ Exact at the vertical corners; NOT perpendicular at intermediate points along the bead — there the honest composition uses the full vector angle.',
-          ], answer: 'Down meets the twist\u2019s perpendicular exactly at 90 degrees at the top/bottom corners; mid-bead points need the general vector angle.', figures: [mdPS1()] },
+          ], answer: 'Down meets the twist\u2019s perpendicular exactly at 90 degrees at the top/bottom corners; mid-bead points need the general vector angle.', figures: [{ caption: 'the read drawn: direct shear and torsion composed at the far corner — tau-direct 23.573786 and tau-torsion 74.642089 compose to tau_max 78.276209 N/mm2, n = 1.226426, safe but thin', svg: mdPS1() }] },
         { q: 'An eccentricity lands at e = 100 instead of 150 (same P, same group). Walk tau\u2019\u2019, tau_max and n — and name the law the walk demonstrates.',
           solution: [
             'Sol. M = 24,000*100 = 2,400,000 — the twist falls with e; tau\u2019 never moves (P and A unchanged): 23.573786.',
@@ -450,7 +450,6 @@ export const lessonMd404: Lesson = {
             'Hence the law: shrinking e taxes only the TWIST — the direct share is e-blind; the margin climbs from 1.226426 to 1.743809.',
             '∴ tau\u2019\u2019 49.761393, tau_max 55.052628, n = 1.743809 — moving the load\u2019s line is the free lever.',
           ], answer: 'At e = 100: tau\u2019\u2019 = 49.761393, tau_max = 55.052628, n = 1.743809 — e-taxes only the twist; tau\u2019 is e-blind.' },
-      ] },
         { q: 'The reviewer asks why the composition at MID-bead is not the same sqrt-of-squares shortcut. Answer honestly with the vector geometry.',
           solution: [
             'Sol. The shortcut is exact ONLY where the two components are perpendicular.',
@@ -477,7 +476,7 @@ export const lessonMd404: Lesson = {
             'Then r_max = sqrt(70\u00b2 + 60\u00b2) = sqrt(8500) = 92.195444; tau\u2019 = 48,000/(2*120*7.07) = 28.285... tau\u2019\u2019 = 48,000*150*92.195444/(1,464,000*7.07) = 67.35...',
             'Hence tau_max = sqrt(28.29\u00b2 + 67.35\u00b2) \u2248 73.05 — n \u2248 1.3148: honest margin, bought with SPAN (the b\u00b2 lever), not the torch alone.',
             '∴ The winning trade: spread the group — span scales as the square, and the twist\u2019s premium yields to geometry before yield does.',
-          ], answer: 'b = 140 with h = 10: tau_max about 73.05, n about 1.31 — the span lever (b\u00b2) buys what the throat alone cannot.', figures: [mdPS2()] },
+          ], answer: 'b = 140 with h = 10: tau_max about 73.05, n about 1.31 — the span lever (b\u00b2) buys what the throat alone cannot.', figures: [{ caption: 'the checkout drawn: the two honest trades — the size walk h 6 to 10 lifts the margin 1.226426 to 2.044044, and the load walk prices P_max 29,434.230747 N', svg: mdPS2() }] },
       ] },
       { level: 'L6', questions: [
         { q: 'Assemble the whole chapter in one breath: the four arithmetics, the one habit, and the shelf\u2019s next door.',
@@ -487,7 +486,7 @@ export const lessonMd404: Lesson = {
             'So, 4.3 priced the throat: 0.707*h = 5.656 EXACT, the pair 108,595.2, the butt\u2019s full-parent 144,000 — continuity at the throat\u2019s counter.',
             'Hence 4.4 twisted the group: 23.573786 + 74.642089 composed to 78.276209, the margin bought back to 2.044044 — the worst point, honestly composed.',
             '∴ One habit across all four: declare the register, split the load, price the honest section, compose at the worst point, sign the margin — and chapter 5\u2019s shafts inherit the discipline whole.',
-          ], answer: 'The bolt\u2019s diagram, the rivet\u2019s census, the throat\u2019s price, the group\u2019s twist — one habit, four arithmetics, and the shaft chapter next.', figures: [mdPS1()] },
+          ], answer: 'The bolt\u2019s diagram, the rivet\u2019s census, the throat\u2019s price, the group\u2019s twist — one habit, four arithmetics, and the shaft chapter next.', figures: [{ caption: 'the read drawn: direct shear and torsion composed at the far corner — tau-direct 23.573786 and tau-torsion 74.642089 compose to tau_max 78.276209 N/mm2, n = 1.226426, safe but thin', svg: mdPS1() }] },
       ] },
     ] },
     { kind: 'quiz', title: 'Check yourself — seat 4.4', items: [

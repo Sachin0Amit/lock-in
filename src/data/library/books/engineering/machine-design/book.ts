@@ -2,16 +2,19 @@ import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
+import { chapter4 } from './ch-04'
 
 /**
  * Machine Design — the fourth book of the Engineering shelf (Mechanical branch).
  *
- * STATUS: IN PROGRESS (ENG RUN 56, 2026-12-31) — ch.1 'The Design Discipline'
+ * STATUS: IN PROGRESS (ENG RUN 57, 2026-12-31) — ch.1 'The Design Discipline'
  * COMPLETE (3 of 3 — closed ENG RUN 54), ch.2 'Static Loading and the
- * Failure Theories' COMPLETE (3 of 3 — closed ENG RUN 55) and ch.3 'Fatigue
- * and the S-N Diagram' COMPLETE (3 of 3 — closed ENG RUN 56, all three seats
- * orchestrator direct-write on the banked specs, all BORN ELI5);
- * chs 4-9 planned — 9 chapters /
+ * Failure Theories' COMPLETE (3 of 3 — closed ENG RUN 55), ch.3 'Fatigue
+ * and the S-N Diagram' COMPLETE (3 of 3 — closed ENG RUN 56) and ch.4
+ * 'Joints: Bolted, Riveted and Welded' COMPLETE (4 of 4 — closed ENG RUN 57,
+ * all four seats orchestrator direct-write on the banked specs, all BORN
+ * ELI5);
+ * chs 5-9 planned — 9 chapters /
  * 63 planned lessons, zero written. Lesson ids will use the `md-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -35,21 +38,7 @@ const chapters: Chapter[] = [
   chapter1,
   chapter2,
   chapter3,
-  {
-    number: 4,
-    slug: 'joints-bolted-riveted-welded',
-    title: 'Joints: Bolted, Riveted and Welded',
-    summary:
-      'Threaded fasteners and the bolt as a preloaded spring — the joint diagram under external load; bolt strength grades and preloading discipline; riveted joints (butt and lap, efficiency); welded joints — butt and fillet welds priced by the throat, treated under combined loading; eccentric loaded welds and the honest inspection census.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Bolt as a Preloaded Spring',
-      'Riveted Joints and Their Efficiency',
-      'Fillet and Butt Welds Priced',
-      'Eccentric Loads on Weld Groups',
-    ],
-  },
+  chapter4,
   {
     number: 5,
     slug: 'shafts-keys-couplings',

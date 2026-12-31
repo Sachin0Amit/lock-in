@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-31 06:57:41 (Asia/Kolkata)",
+  "generated": "2026-12-31 14:28:26 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -55892,7 +55892,7 @@
         "description": "The design discipline itself: the design process, codes and standards, factor of safety and its honest choice; design for static loading with the failure theories (maximum principal stress, shear, distortion energy); stress concentration factors; then fatigue — the S-N diagram, endurance limit and its modifying factors, fluctuating stresses by Goodman and Gerber/Soderberg, cumulative damage named; and the element catalogue priced by GATE — bolted, riveted and welded joints; shafts under combined bending and torsion with keys and couplings; spur, helical, bevel and worm gearing as loaded members (the Lewis form factor and wear loads); sliding and rolling-contact bearings with the Petroff/Sommerfeld glimpse and bearing-life arithmetic; springs (tension/compression, torsion); brakes and clutches; and the design synthesis that closes the mechanical branch’s core. Cross-references Strength of Materials (the stress engines), Materials Science (material selection) and Theory of Machines (the kinematics behind every element).",
         "status": "planned",
         "chaptersPlanned": 9,
-        "chaptersWritten": 3,
+        "chaptersWritten": 4,
         "chapters": [
           {
             "number": 1,
@@ -56486,16 +56486,274 @@
             "slug": "joints-bolted-riveted-welded",
             "title": "Joints: Bolted, Riveted and Welded",
             "summary": "Threaded fasteners and the bolt as a preloaded spring — the joint diagram under external load; bolt strength grades and preloading discipline; riveted joints (butt and lap, efficiency); welded joints — butt and fillet welds priced by the throat, treated under combined loading; eccentric loaded welds and the honest inspection census.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Bolt as a Preloaded Spring",
-              "Riveted Joints and Their Efficiency",
-              "Fillet and Butt Welds Priced",
-              "Eccentric Loads on Weld Groups"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "md-bolt-preloaded-spring",
+                "number": "4.1",
+                "title": "The Bolt as a Preloaded Spring",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6755,
+                "readMins": 34,
+                "concepts": [
+                  "preload",
+                  "joint diagram",
+                  "bolt stiffness",
+                  "member stiffness",
+                  "load factor",
+                  "clamp force",
+                  "separation",
+                  "gasket"
+                ],
+                "objectives": [
+                  "Open the chapter’s family album: bolts are the removable joint, and this lesson prices the hidden thing a tightened bolt actually sells — the clamp.",
+                  "Name the two springs and their rates: bolt k_b = A_t*E/L_b = 421,500 N/mm EXACT, members k_m = 4*k_b = 1,686,000 N/mm EXACT, and read the load factor C = k_b/(k_b+k_m) = 0.2 EXACT off the joint diagram.",
+                  "Walk the external load P = 16,000 N through the joint: the bolt gains C*P = 3,200 N EXACT to 41,135 N EXACT, the clamp loses (1−C)*P = 12,800 N EXACT to 25,135 N EXACT.",
+                  "Keep the two guard rails honest: the separation cliff at P_sep = F_i/(1−C) = 47,418.75 N EXACT and OUR 0.2*S_p preload floor of 10,116 N EXACT, with the floor walk priced at 34,773.75 N EXACT.",
+                  "Claim the fatigue payoff in one line: preload raises the mean (450 → 487.959668 MPa) and divides the amplitude by exactly 1/C — 189.798339 down to 37.959668 MPa.",
+                  "Bridge wrench to preload with the K = 0.2 nut factor: T = 91.044 N.m EXACT, and know where that bridge sags (the gasket world, the friction scatter)."
+                ],
+                "prerequisites": [
+                  "md-miners-rule-cumulative"
+                ],
+                "sources": [
+                  "eng-md-ch4-shigley-ch89",
+                  "eng-md-ch4-boltjoint-web",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 19,
+                  "callout": 4,
+                  "terms": 1,
+                  "figure": 6,
+                  "derivation": 2,
+                  "table": 1,
+                  "example": 2,
+                  "list": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "md-riveted-joints-efficiency",
+                "number": "4.2",
+                "title": "Riveted Joints and Their Efficiency",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6393,
+                "readMins": 32,
+                "concepts": [
+                  "rivet",
+                  "lap joint",
+                  "butt joint",
+                  "pitch",
+                  "tearing",
+                  "single shear",
+                  "double shear",
+                  "bearing",
+                  "efficiency",
+                  "margin"
+                ],
+                "objectives": [
+                  "Meet the OLDEST fastener: the rivet never preloads anything — it is a soft filler pin whose whole census (tear, shear, crush) must be honest from the first bolt.",
+                  "Read the repeating cell: one pitch p = 56 mm of a t = 10 mm plate with one d = 16 mm rivet — design one cell honestly and the whole seam is designed.",
+                  "Price the solid strip and the three failure capacities on OUR register: solid 67,200 N EXACT, tearing 48,000 N EXACT (5/7), single shear 18,095.573685 N, bearing 28,800 N EXACT (3/7).",
+                  "Report the lap joint’s efficiency honestly: the shear bar governs at 0.269279 — a 27 percent tax on the plate.",
+                  "Walk the butt joint’s mode flip: double shear lifts the shear bar to 0.538559 EXACTLY twice, and the governing mode FLIPS to bearing (3/7 = 0.428571).",
+                  "Keep the shop rules honest: the 1.5*d margin (24 mm EXACT), the pitch levers, and the seal question (caulking named, not reproduced)."
+                ],
+                "prerequisites": [
+                  "md-bolt-preloaded-spring"
+                ],
+                "sources": [
+                  "eng-md-ch4-shigley-ch89",
+                  "eng-md-ch4-khurmi-rivets",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 22,
+                  "callout": 3,
+                  "terms": 1,
+                  "figure": 6,
+                  "derivation": 1,
+                  "table": 1,
+                  "example": 2,
+                  "list": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "md-fillet-butt-welds",
+                "number": "4.3",
+                "title": "Fillet and Butt Welds Priced",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6361,
+                "readMins": 32,
+                "concepts": [
+                  "fillet weld",
+                  "butt weld",
+                  "leg size",
+                  "throat",
+                  "weld length",
+                  "parallel weld",
+                  "transverse weld",
+                  "weld allowable"
+                ],
+                "objectives": [
+                  "Meet the family’s third answer: the weld is not a fastener at all — it melts the parts into one, and the joint’s whole price lives on one skinny section.",
+                  "Name the two forms and their sections: the FILLET’s corner bead with leg h and perpendicular throat, and the BUTT’s full-thickness fused seam.",
+                  "Carry the throat law to OUR register: h = 8 gives t = 0.707*h = 5.656 mm EXACT, with the true throat 5.656854 named honestly — the shop rounds down, the margin keeps the difference.",
+                  "Price the fillet family on our allowables (tau_w 96, sigma_w 120): single fillet 54,297.6 N EXACT, lap pair 108,595.2 N EXACT, transverse pair 135,744 N EXACT.",
+                  "Price the butt seam at full thickness: 12*100*120 = 144,000 N EXACT — the weld that reaches the parent metal’s own line.",
+                  "Walk the length backwards: a 96,000 N demand needs 176.803395 mm of throat, 88.401697 mm per side — and the shop rounds UP."
+                ],
+                "prerequisites": [
+                  "md-bolt-preloaded-spring"
+                ],
+                "sources": [
+                  "eng-md-ch4-shigley-ch89",
+                  "eng-md-ch4-weld-web",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 20,
+                  "callout": 3,
+                  "terms": 1,
+                  "figure": 6,
+                  "table": 1,
+                  "derivation": 1,
+                  "example": 1,
+                  "list": 2,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "md-eccentric-weld-groups",
+                "number": "4.4",
+                "title": "Eccentric Loads on Weld Groups",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6350,
+                "readMins": 32,
+                "concepts": [
+                  "eccentric load",
+                  "weld group",
+                  "centroid",
+                  "direct shear",
+                  "secondary shear",
+                  "polar moment",
+                  "resultant",
+                  "factor of safety"
+                ],
+                "objectives": [
+                  "Meet the chapter’s last honest complication: a load applied OFF the weld group’s centroid pulls AND twists at once — M = P*e is the twist.",
+                  "Split the load honestly: direct shear tau’ = P/A = 23.573786 N/mm² everywhere (down), and secondary shear tau’’ = M*r/(J*t) growing with distance from the centroid.",
+                  "Price the group’s geometry on OUR register: throat 4.242 EXACT, area 1,018.08 EXACT, line polar moment J = 888,000 EXACT, worst corner r_max = 78.102497.",
+                  "Compose the worst point honestly: tau’ down and tau’’ sideways meet at 90 degrees — tau_max = sqrt(tau’² + tau’’²) = 78.276209 N/mm².",
+                  "Report the margin and fix it: n = 1.226426 is SAFE but thin; the size walk to h = 10 buys n = 2.044044, and the load walk prices P_max = 29,434.230747 N.",
+                  "Close the chapter: the bolt’s clamp, the rivet’s census, the throat’s price, and now the group’s twist — one family, four honest arithmetics."
+                ],
+                "prerequisites": [
+                  "md-fillet-butt-welds"
+                ],
+                "sources": [
+                  "eng-md-ch4-shigley-ch89",
+                  "eng-md-ch4-weld-web",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 19,
+                  "figure": 6,
+                  "callout": 3,
+                  "terms": 1,
+                  "table": 1,
+                  "derivation": 1,
+                  "example": 2,
+                  "list": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 25859
           },
           {
             "number": 5,
@@ -115347,13 +115605,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 753,
-      "totalLines": 944309,
+      "totalLines": 944485,
       "byArea": {
-        "src/app (routes, pages)": 3755,
-        "other": 16705,
-        "src/components/library (reader platform)": 9198,
-        "src/components/ui (shadcn primitives)": 5483,
-        "src/data/library (content model + books)": 898285,
+        "src/app (routes, pages)": 3735,
+        "other": 16747,
+        "src/components/library (reader platform)": 9402,
+        "src/components/ui (shadcn primitives)": 5444,
+        "src/data/library (content model + books)": 898274,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -115368,7 +115626,7 @@
         },
         {
           "file": "blocks.tsx",
-          "lines": 978
+          "lines": 982
         },
         {
           "file": "latex-plot.ts",
@@ -115376,7 +115634,7 @@
         },
         {
           "file": "book-view.tsx",
-          "lines": 498
+          "lines": 501
         },
         {
           "file": "lesson-view.tsx",
@@ -115384,7 +115642,7 @@
         },
         {
           "file": "home-view.tsx",
-          "lines": 411
+          "lines": 439
         },
         {
           "file": "graph-it.tsx",
@@ -115395,16 +115653,16 @@
           "lines": 367
         },
         {
+          "file": "liquid-glass.tsx",
+          "lines": 333
+        },
+        {
           "file": "site-chrome.tsx",
-          "lines": 307
+          "lines": 318
         },
         {
           "file": "command-palette.tsx",
-          "lines": 301
-        },
-        {
-          "file": "glass.tsx",
-          "lines": 292
+          "lines": 303
         },
         {
           "file": "highlight-store.ts",
@@ -115423,6 +115681,10 @@
           "lines": 156
         },
         {
+          "file": "liquid-dock.tsx",
+          "lines": 117
+        },
+        {
           "file": "progress-store.ts",
           "lines": 105
         },
@@ -115431,16 +115693,16 @@
           "lines": 81
         },
         {
-          "file": "on-this-page.tsx",
-          "lines": 64
+          "file": "bits.tsx",
+          "lines": 65
         },
         {
-          "file": "bits.tsx",
-          "lines": 59
+          "file": "on-this-page.tsx",
+          "lines": 62
         },
         {
           "file": "reading-progress.tsx",
-          "lines": 30
+          "lines": 24
         }
       ]
     },
@@ -115593,12 +115855,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -229216,33 +229840,855 @@
           "del": 289
         }
       ]
+    },
+    {
+      "sha": "1514955ba26f4b405ea9740ba084ceec519bb999",
+      "short": "1514955b",
+      "date": "2026-12-31 01:27",
+      "message": "eli5 retrofit lane: RUN 12 run-end — operating-systems FINISHED WHOLE (the campaign's FOURTH whole-book fire): the book close — the description re-voiced per the voice laws (the illusionist's contract, home-first), lib:pack 9,226,291 words + lib:check PASS, routes smoke fresh-content proof (book route 200 serving the new description, lesson routes 200 with live 'In five-year-old words' content); the pointer: operating-systems done 10/10 -> the queue advances to digital-logic-design (the CS shelf's 5th book; its 2026-12-04 authoring HOLD checked at STATE time — the retrofit re-voices exactly the authored chapters); ledgers appended both copies (WORKLOG + DETAILED_LOG + PROGRESS eli5Run12 + WORK_INVENTORY regenerated); 10 chapters, 47 lessons, +16,963 words, 10 chapter pushes ea2404a0..064421ae + this close",
+      "filesChanged": 9,
+      "insertions": 605,
+      "deletions": 50,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ELI5_RETROFIT_POINTER.json",
+          "add": 18,
+          "del": 6
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 538,
+          "del": 43
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/book.ts",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "479e7268f1f7084ac43bb2d5093b0df057231508",
+      "short": "479e7268",
+      "date": "2026-12-31 09:29",
+      "message": "Revert \"liquid glass v2 — the owner's iPhone reference matched: near-colorless glass that borrows its colour from behind (blur+saturate, dark adds a contrast() pass that brightens dark regions and tames bright ones like a real pill over a gold tile), glass-thickness gradient, distinct saturated aurora fields on a dark showcase stage (now the default theme), tinted glass book tiles with 2rem serif titles led by vivid icon circles, the floating iOS dock (Search/Continue/Revision/Focus/Theme, tinted by whatever scrolls beneath, hidden on reader routes), glass-pill hero CTAs, lifted-glass active nav; dock mount-gated (hydration clean); VLM-verified dark+light across home/reader/book/revision; build green\"",
+      "filesChanged": 10,
+      "insertions": 120,
+      "deletions": 541,
+      "files": [
+        {
+          "path": "README.md",
+          "add": 5,
+          "del": 23
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 0,
+          "del": 9
+        },
+        {
+          "path": "src/app/globals.css",
+          "add": 86,
+          "del": 312
+        },
+        {
+          "path": "src/app/layout.tsx",
+          "add": 2,
+          "del": 4
+        },
+        {
+          "path": "src/components/library/book-view.tsx",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/components/library/glass.tsx",
+          "add": 1,
+          "del": 110
+        },
+        {
+          "path": "src/components/library/home-view.tsx",
+          "add": 21,
+          "del": 41
+        },
+        {
+          "path": "src/components/library/site-chrome.tsx",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/components/ui/button.tsx",
+          "add": 0,
+          "del": 2
+        },
+        {
+          "path": "src/components/ui/icon-circle.tsx",
+          "add": 0,
+          "del": 35
+        }
+      ]
+    },
+    {
+      "sha": "eca497f5f5169c88a0b5494e51e1d337abe3b7ce",
+      "short": "eca497f5",
+      "date": "2026-12-31 09:29",
+      "message": "Revert \"full-site liquid glass redesign: the iOS 26 design language across every layer — aurora backdrop, true SVG refraction bezel (Snell-Descartes squircle displacement map, Chromium-enhanced, graceful blur fallback), pointer-reactive specular rims/glare/sheen, floating capsule header, glass cards/TOCs/palette/dialogs/tabs/buttons, near-opaque paper-glass reading pane so text/KaTeX/SVGs stay crisp (VLM-audited ~13:1), SF-style sans app surfaces with serif kept for reading, light+dark aurora recipes, Reduce Transparency/Contrast/Motion honored; production build green, VLM-verified light+dark on every major route\"",
+      "filesChanged": 48,
+      "insertions": 458,
+      "deletions": 1350,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 0,
+          "del": 2
+        },
+        {
+          "path": "README.md",
+          "add": 0,
+          "del": 40
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 0,
+          "del": 11
+        },
+        {
+          "path": "scripts/gen-glass-displacement.py",
+          "add": 0,
+          "del": 81
+        },
+        {
+          "path": "scripts/inject-glass-map.mjs",
+          "add": 0,
+          "del": 25
+        },
+        {
+          "path": "src/app/globals.css",
+          "add": 193,
+          "del": 713
+        },
+        {
+          "path": "src/app/layout.tsx",
+          "add": 0,
+          "del": 6
+        },
+        {
+          "path": "src/app/not-found.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/builder/builder-app.tsx",
+          "add": 12,
+          "del": 12
+        },
+        {
+          "path": "src/components/builder/my-books-view.tsx",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "src/components/builder/reader-view.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/builder/review-matches.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/builder/signin-view.tsx",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/components/focus/floating-pomodoro.tsx",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/components/focus/focus-hub.tsx",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/components/focus/stats-tab.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/focus/task-list.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/library/blocks.tsx",
+          "add": 22,
+          "del": 24
+        },
+        {
+          "path": "src/components/library/book-view.tsx",
+          "add": 15,
+          "del": 15
+        },
+        {
+          "path": "src/components/library/command-palette.tsx",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/components/library/flashcards.tsx",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/components/library/glass.tsx",
+          "add": 0,
+          "del": 182
+        },
+        {
+          "path": "src/components/library/glossary-view.tsx",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "src/components/library/highlight-layer.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/library/home-view.tsx",
+          "add": 23,
+          "del": 23
+        },
+        {
+          "path": "src/components/library/lesson-view.tsx",
+          "add": 20,
+          "del": 20
+        },
+        {
+          "path": "src/components/library/on-this-page.tsx",
+          "add": 24,
+          "del": 26
+        },
+        {
+          "path": "src/components/library/reading-progress.tsx",
+          "add": 5,
+          "del": 11
+        },
+        {
+          "path": "src/components/library/site-chrome.tsx",
+          "add": 17,
+          "del": 23
+        },
+        {
+          "path": "src/components/library/sticky-layer.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/practice/bits.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/practice/drill-runner.tsx",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/components/practice/exam-runner.tsx",
+          "add": 20,
+          "del": 20
+        },
+        {
+          "path": "src/components/practice/launch-deck.tsx",
+          "add": 9,
+          "del": 18
+        },
+        {
+          "path": "src/components/practice/mistakes-zone.tsx",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "src/components/practice/practice-hub.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/practice/progress-zone.tsx",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/components/revision/forecast-strip.tsx",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/components/revision/insights-tab.tsx",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "src/components/revision/knowledge-graph.tsx",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "src/components/revision/overview-tab.tsx",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "src/components/revision/progress-tab.tsx",
+          "add": 10,
+          "del": 10
+        },
+        {
+          "path": "src/components/revision/revision-hub.tsx",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/components/revision/revision-session.tsx",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/components/ui/button.tsx",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "src/components/ui/card.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/ui/progress.tsx",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/components/ui/tabs.tsx",
+          "add": 2,
+          "del": 2
+        }
+      ]
+    },
+    {
+      "sha": "ff044edb442ee67d03429c2900f44642fa1a7b4b",
+      "short": "ff044edb",
+      "date": "2026-12-31 02:21",
+      "message": "ENG RUN 57 bank: machine-design ch.4 'Joints: Bolted, Riveted and Welded' — the verify-first ground before any prose — reference-scan-first pass banked (SOURCE_LOG eng-md-ch4-shigley-ch89 the EXACT live 8.1-8.15 + 9.1-9.10 register via the LoC ECIP TOC, REAL BOOK; eng-md-ch4-khurmi-rivets the Indian pole corroborated via the MRCET notes TOC + S. Chand record; eng-md-ch4-boltjoint-web Bolt Science + UP ME401 + RoyMech; eng-md-ch4-weld-web the throat band); MD_CH04_MASTER_PLAN (4 seats md401-md404, prereq chain md-miners-rule-cumulative -> 4.1 -> 4.2 -> 4.3 -> 4.4, helper families mdM/mdN/mdO/mdP palettes c772/c782/c792/c802); pin_check_md4.py 81/81 ALL GREEN pre-prose (6 hand-constant slips + 1 key-name slip caught incl. the orchestrator's own tau'' and eta_shear divisions); registers M17-M20 (bolt: A_t 84.3 declared, S_p 600/S_y 640, k_b 421500, k_m 1686000, C 0.2 EXACT, F_i 37935 EXACT, the 0.2*S_p floor 10116 EXACT, P 16000 -> F_b 41135 / F_c 25135 EXACT, sigma_b 487.959668, n_y 1.311584, P_sep 47418.75 EXACT, floor walk 34773.75 EXACT, amplitude law 37.959668 vs 189.798339 ratio C EXACT, T 91.044 N.m; rivets: solid 67200, tear 48000 eta 5/7, single shear 18095.573685 eta 0.269279, bearing 28800 eta 3/7, lap governing shear, butt double shear 36191.147369 eta 0.538559 -> mode FLIPS to bearing, margin 24 EXACT; welds: throat 5.656 EXACT vs true 5.656854, single fillet 54297.6, pair 108595.2 EXACT, true-throat 108611.601590, transverse 135744 EXACT, butt 144000 EXACT, length walk 176.803395/88.401697; eccentric: throat 4.242 EXACT, A 1018.08, tau' 23.573786, J 888000 EXACT, r 78.102497, M 3,600,000 EXACT, tau'' 74.642089, tau_max 78.276209, n 1.226426, size walk h10 n 2.044044, load walk 29434.230747); keys seated FREE vs the FRESH LIVE census (1,208 lessons / 856 distinct, dumped 2026-12-31T02:15:09.268Z) md401 [0,3,3,2,1] / md402 [4,1,4,2,3] / md403 [1,0,3,0,2] / md404 [4,2,1,0,1] spreads 4/4/4/5/4/4; 4 born-ELI5 specs banked",
+      "filesChanged": 11,
+      "insertions": 707,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch04-wip/MD_CH04_MASTER_PLAN.md",
+          "add": 32,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch04-wip/quiz_census.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch04-wip/seated_keys.json",
+          "add": 35,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch04-wip/spec-md401.md",
+          "add": 72,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch04-wip/spec-md402.md",
+          "add": 68,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch04-wip/spec-md403.md",
+          "add": 66,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch04-wip/spec-md404.md",
+          "add": 75,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_md4.py",
+          "add": 263,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe_md4_keys.py",
+          "add": 79,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "c6760683f8a5b2e100963086fce7e72041ae4fcc",
+      "short": "c6760683",
+      "date": "2026-12-31 03:32",
+      "message": "ENG RUN 57 staged deferral: machine-design ch.4 'Joints: Bolted, Riveted and Welded' — the honest fallback (the RUN 48/50/53/55/56 staged precedent). The ground was banked+pushed pre-prose (ff044edb): SOURCE_LOG eng-md-ch4-shigley-ch89 (the EXACT live 8.1-8.15 + 9.1-9.10 register via the LoC ECIP TOC, REAL BOOK) + eng-md-ch4-khurmi-rivets (the Indian pole) + eng-md-ch4-boltjoint-web + eng-md-ch4-weld-web; MD_CH04_MASTER_PLAN + 4 born-ELI5 specs; pin_check_md4.py 81/81 ALL GREEN before any prose; keys seated FREE vs the FRESH LIVE census (1,208 lessons / 856 distinct, dumped 2026-12-31T02:15:09.268Z): md401 [0,3,3,2,1] / md402 [4,1,4,2,3] / md403 [1,0,3,0,2] / md404 [4,2,1,0,1] spreads 4/4/4/5/4/4. The swarm wave died empty 4/4 (the degraded-gateway law, ELEVENTH cycle) and ALL FOUR seats were ORCHESTRATOR DIRECT-WRITTEN on the banked specs — md401 6,671 / md402 6,157 / md403 6,090 / md404 6,036 counted words (floor 6000, countLessonWords truth), 6-7 body figures + 2 solution figures each, exercises 15 per seat with the Sol./Now,/So,/Hence staircase, all born-ELI5. THE DEFERRAL: the quiz-seating helper's shift-offset splice bug ATE characters in the parts' exercise regions (eaten md prefixes / missing [md openers in the figures fields) and the repair raced a sandbox storage incoherence (reads flipped between snapshots across processes); the corruption is fully characterized and mechanically repairable, but the parse errors in three seats were not provably clearable inside the cap — per the whole-chapter fallback law the chapter stays OPEN: book.ts reverted to the planned ch.4 object (chs 1-3 untouched, STATUS at RUN 56), the unimported ch-04.ts draft deleted, the four parts + the instruments (assemble_md4.py, verify-md-ch04.ts written and banked) committed in the wip. Ledgers appended both twins (WORKLOG/DETAILED_LOG/PROGRESS +engRun57/SOURCE_LOG); the ENG pointer -> RUN 58 (mechanical repair -> assemble -> full gate chain -> close whole). No lesson in flight; the tree's buildable state = origin's. No token in any file.",
+      "filesChanged": 14,
+      "insertions": 2601,
+      "deletions": 27,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 43,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 43,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 11,
+          "del": 20
+        },
+        {
+          "path": "docs/research/md-ch04-wip/part-md401.ts",
+          "add": 575,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch04-wip/part-md402.ts",
+          "add": 550,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch04-wip/part-md403.ts",
+          "add": 527,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch04-wip/part-md404.ts",
+          "add": 554,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_md4.py",
+          "add": 156,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_md4.py",
+          "add": 13,
+          "del": 4
+        },
+        {
+          "path": "scripts/verify-md-ch04.ts",
+          "add": 101,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "8541c61d765188a3fc76934768c6b8c0f1bdbf84",
+      "short": "8541c61d",
+      "date": "2026-12-31 03:33",
+      "message": "ENG RUN 57 push record: first-try sync ff044edb..c6760683, ls-remote verified refs/heads/main == c6760683f8a5b2e100963086fce7e72041ae4fcc == local HEAD; tree clean; md ch.4 OPEN at its staged census (4 seats banked 6,671/6,157/6,090/6,036 words + the verify-first ground), chs 1-3 COMPLETE untouched, the pointer at RUN 58 (mechanical repair -> assemble -> close whole). No token in any file.",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "a8a3714fd7f2347436a73ad2108a6799a231f95a",
+      "short": "a8a3714f",
+      "date": "2026-12-31 12:12",
+      "message": "feat(ui): iOS 26 Liquid Glass redesign for light and dark modes with scroll and GPU optimizations",
+      "filesChanged": 55,
+      "insertions": 1799,
+      "deletions": 485,
+      "files": [
+        {
+          "path": "src/app/globals.css",
+          "add": 812,
+          "del": 90
+        },
+        {
+          "path": "src/app/layout.tsx",
+          "add": 13,
+          "del": 1
+        },
+        {
+          "path": "src/components/builder/builder-app.tsx",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/components/builder/my-books-view.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/builder/reader-view.tsx",
+          "add": 15,
+          "del": 14
+        },
+        {
+          "path": "src/components/builder/review-matches.tsx",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/components/builder/signin-view.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/focus/floating-pomodoro.tsx",
+          "add": 12,
+          "del": 3
+        },
+        {
+          "path": "src/components/focus/focus-hub.tsx",
+          "add": 27,
+          "del": 17
+        },
+        {
+          "path": "src/components/focus/pomodoro-timer.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/focus/stats-tab.tsx",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/components/focus/task-list.tsx",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/components/library/bits.tsx",
+          "add": 9,
+          "del": 3
+        },
+        {
+          "path": "src/components/library/blocks.tsx",
+          "add": 22,
+          "del": 16
+        },
+        {
+          "path": "src/components/library/book-view.tsx",
+          "add": 10,
+          "del": 7
+        },
+        {
+          "path": "src/components/library/command-palette.tsx",
+          "add": 8,
+          "del": 6
+        },
+        {
+          "path": "src/components/library/flashcards.tsx",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/components/library/glossary-view.tsx",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "src/components/library/home-view.tsx",
+          "add": 94,
+          "del": 46
+        },
+        {
+          "path": "src/components/library/lesson-view.tsx",
+          "add": 18,
+          "del": 18
+        },
+        {
+          "path": "src/components/library/liquid-dock.tsx",
+          "add": 116,
+          "del": 0
+        },
+        {
+          "path": "src/components/library/liquid-glass.tsx",
+          "add": 332,
+          "del": 0
+        },
+        {
+          "path": "src/components/library/on-this-page.tsx",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "src/components/library/reading-progress.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/library/site-chrome.tsx",
+          "add": 114,
+          "del": 97
+        },
+        {
+          "path": "src/components/practice/bits.tsx",
+          "add": 12,
+          "del": 12
+        },
+        {
+          "path": "src/components/practice/drill-runner.tsx",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/components/practice/launch-deck.tsx",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/components/practice/mistakes-zone.tsx",
+          "add": 9,
+          "del": 9
+        },
+        {
+          "path": "src/components/practice/practice-hub.tsx",
+          "add": 29,
+          "del": 19
+        },
+        {
+          "path": "src/components/practice/progress-zone.tsx",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "src/components/revision/due-chip.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/revision/forecast-strip.tsx",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/components/revision/insights-tab.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/revision/overview-tab.tsx",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "src/components/revision/revision-banner.tsx",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "src/components/revision/revision-hub.tsx",
+          "add": 29,
+          "del": 19
+        },
+        {
+          "path": "src/components/revision/revision-store.ts",
+          "add": 22,
+          "del": 11
+        },
+        {
+          "path": "src/components/ui/alert-dialog.tsx",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/components/ui/badge.tsx",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "src/components/ui/button.tsx",
+          "add": 9,
+          "del": 9
+        },
+        {
+          "path": "src/components/ui/card.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/ui/checkbox.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/ui/command.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/ui/dialog.tsx",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/components/ui/dropdown-menu.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/ui/input.tsx",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/components/ui/popover.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/ui/progress.tsx",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/components/ui/select.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/ui/sheet.tsx",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "src/components/ui/switch.tsx",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/components/ui/tabs.tsx",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/components/ui/textarea.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/ui/tooltip.tsx",
+          "add": 1,
+          "del": 2
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 272,
+    "chaptersWritten": 273,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1208,
-    "wordsAuthored": 9258304,
-    "termsDefined": 10669,
-    "quizItems": 6040,
-    "exerciseQuestions": 14094,
+    "lessonsWritten": 1212,
+    "wordsAuthored": 9284163,
+    "termsDefined": 10703,
+    "quizItems": 6060,
+    "exerciseQuestions": 14154,
     "blockTotals": {
-      "para": 28132,
-      "callout": 7421,
-      "heading": 8035,
-      "list": 1022,
-      "terms": 1526,
+      "para": 28212,
+      "callout": 7434,
+      "heading": 8060,
+      "list": 1027,
+      "terms": 1530,
       "image": 157,
       "equation": 1339,
-      "figure": 4625,
-      "derivation": 1852,
-      "table": 2414,
-      "example": 4024,
-      "quiz": 1208,
-      "exercises": 1212,
+      "figure": 4649,
+      "derivation": 1857,
+      "table": 2418,
+      "example": 4031,
+      "quiz": 1212,
+      "exercises": 1216,
       "formula": 3313,
       "algorithm": 587,
       "definition": 3,

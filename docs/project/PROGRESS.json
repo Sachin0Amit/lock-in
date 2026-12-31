@@ -6642,5 +6642,55 @@
    "eng-md-ch4-weld-web",
    "gate-2026-me-syllabus"
   ]
+ },
+ "engRun58": {
+  "date": "2026-12-31",
+  "fire": "13:35 IST (trace cron-agent-loop-202612311605)",
+  "chapter": "machine-design ch.4 'Joints: Bolted, Riveted and Welded'",
+  "state": "CLOSED COMPLETE 4 of 4 — the RUN 57 staged deferral mechanically repaired: 15 solution-figure fields restored to the type-correct [{caption, svg}] SolutionFigure form with honest captions from the intact figure bodies, 3 misplaced L4 set-closers deleted (md402/403/404), 77 double-escapes collapsed; assembled (ch-04.ts 262,452 bytes; book.ts seats chapter1..4); gates ALL GREEN — verify-md-ch04 70/70 (twice), scoped tsc 0, eslint 0, lib:pack v78 1,212 (+4 EXACT) + lib:check PASS, BUILD 0 (2560 cap, one 137 ridden), e2e-md4.sh 4/4 LESSON OK x 3 modes, amendment-16 audit 20 -> 0 after one at-source cycle (fix_md4_audit.py, 21 asserted edits), VLM light+dark CLEAN; words 6755/6393/6361/6350",
+  "keys": {
+   "md401": [
+    0,
+    3,
+    3,
+    2,
+    1
+   ],
+   "md402": [
+    4,
+    1,
+    4,
+    2,
+    3
+   ],
+   "md403": [
+    1,
+    0,
+    3,
+    0,
+    2
+   ],
+   "md404": [
+    4,
+    2,
+    1,
+    0,
+    1
+   ]
+  },
+  "words": {
+   "md401": 6755,
+   "md402": 6393,
+   "md403": 6361,
+   "md404": 6350
+  },
+  "sources": [
+   "eng-md-ch4-shigley-ch89",
+   "eng-md-ch4-khurmi-rivets",
+   "eng-md-ch4-boltjoint-web",
+   "eng-md-ch4-weld-web",
+   "gate-2026-me-syllabus",
+   "eng-md-ch4-repair-run58"
+  ]
  }
 }

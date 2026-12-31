@@ -2822,3 +2822,8 @@ docs/research/tm-ch05-wip/*.expanded.json
 !/scripts/e2e-pol7.sh
 !/scripts/e2e-pol7-lesson.page.js
 !/docs/research/eli5-os-ch10-wip/
+
+# ENG RUN 58 lane instruments: the repair + audit-fix scripts + the ch.4 e2e battery (whitelisted run 58)
+!/scripts/repair_md4_parts.py
+!/scripts/fix_md4_audit.py
+!/scripts/e2e-md4.sh

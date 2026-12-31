@@ -63,7 +63,7 @@ const mdOPlate = (x: number, y: number, w: number, h: number, fill = c792.panel)
 const mdOF1 = (): string => {
   const g: string[] = []
   g.push(mdOTxt(450, 22, 'THE FILLET\u2019S CROSS-SECTION — THE THROAT IS THE ONLY PASSPORT', 11.5, c792.ink))
-  g.push(mdOPlate(50, 38, 800, 280, '#f1f4f0'))
+  g.push(mdOPlate(50, 38, 800, 252, '#f1f4f0'))
   // plate edges
   g.push(mdORect(140, 120, 300, 44, '#dfe7df', c792.sep, 1.8))
   g.push(mdORect(440, 120, 300, 44, '#e7ddd0', c792.sep, 1.8))
@@ -113,7 +113,7 @@ const mdOF2 = (): string => {
 const mdOF3 = (): string => {
   const g: string[] = []
   g.push(mdOTxt(450, 22, 'THE LAP PAIR IN PLAN — TWO PARALLEL BEADS SHARE P', 11.5, c792.ink))
-  g.push(mdOPlate(50, 38, 800, 260, '#f1f4f0'))
+  g.push(mdOPlate(50, 38, 800, 254, '#f1f4f0'))
   // top plate over bottom plate
   g.push(mdORect(180, 80, 440, 70, '#dfe7df', c792.sep, 1.8))
   g.push(mdORect(140, 170, 520, 70, '#e7ddd0', c792.sep, 1.8))
@@ -177,9 +177,9 @@ const mdOF5 = (): string => {
   g.push(mdOHalo(74, 168, 'P = 96,000', 11, c792.red))
   g.push(mdOHalo(430, 236, 'bracket plate welded to the column — the layout sketch pays the round-up', 11, c792.ink))
   g.push(mdOPill(640, 130, 'L_total = P/(t*tau)', 11))
-  g.push(mdOTxt(640, 168, '96,000/(5.656*96)', 11, c792.mid))
-  g.push(mdOTxt(640, 190, '= 176.803395 mm total', 11, c792.mid))
-  g.push(mdOTxt(640, 212, '88.401697 per side', 11, c792.mid))
+  g.push(mdOTxt(660, 168, '96,000/(5.656*96)', 11, c792.mid))
+  g.push(mdOTxt(660, 190, '= 176.803395 mm total', 11, c792.mid))
+  g.push(mdOTxt(660, 212, '88.401697 per side', 11, c792.mid))
   g.push(mdOTxt(450, 272, 'the shop rounds UP, never down — a bead is cut by the torch, not by the calculator', 11, c792.tealInk))
   return mdOSvg(900, 288, 'The length walk layout: a bracket with two beads of 88.4 millimetres per side for the 96000 newton demand', g.join(''))
 }
@@ -368,7 +368,7 @@ export const lessonMd403: Lesson = {
             'So, the tension allowable enters because the pull tears across the bead rather than sliding along it.',
             'Hence the modern discipline prices ALL fillets conservatively by throat and the governing allowable — the old 1.414 transverse bonus is left to the margin.',
             '∴ 135,744 N EXACT, priced the conservative uniform way.',
-          ], answer: 'Transverse pair 135,744 N EXACT via 2*t*L*sigma_w — the pull tears across the bead, so the tension allowable governs.', figures: [mdOS1()] },
+          ], answer: 'Transverse pair 135,744 N EXACT via 2*t*L*sigma_w — the pull tears across the bead, so the tension allowable governs.', figures: [{ caption: 'the read drawn: the transverse pair priced across the bead — 2*5.656*100*120 = 135,744 N EXACT; the pull tears across the bead, so the tension allowable governs the transverse fillet', svg: mdOS1() }] },
         { q: 'A bracket must carry 96,000 N on h-8 fillets (tau_w 96). Compute the required total throat length and the per-side length for a two-bead layout.',
           solution: [
             'Sol. Walk backwards: L_total = P/(t*tau_w) = 96,000/(5.656*96).',
@@ -376,7 +376,7 @@ export const lessonMd403: Lesson = {
             'So, two beads share it: 88.401697 mm per side.',
             'Hence the shop rounds UP to 90 per side — the rounded pair carries 97,758.72 N, above demand.',
             '∴ 176.803395 mm total; 88.401697 per side; lay 90.',
-          ], answer: 'Total 176.803395 mm; 88.401697 mm per side — round up to 90 and the pair carries 97,758.72 N.', figures: [mdOS2()] },
+          ], answer: 'Total 176.803395 mm; 88.401697 mm per side — round up to 90 and the pair carries 97,758.72 N.', figures: [{ caption: 'the checkout drawn: the length walk from demand to millimetres — 96,000/542.976 = 176.803395 mm total, 88.401697 per side, laid at 90 so the rounded pair carries 97,758.72 N above demand', svg: mdOS2() }] },
       ] },
       { level: 'L3', questions: [
         { q: 'Compare the butt seam\u2019s 144,000 N EXACT against the transverse pair\u2019s 135,744 N EXACT on the same 100 mm run, and name what the 6 percent difference buys.',
@@ -412,7 +412,7 @@ export const lessonMd403: Lesson = {
             'So, L_total = 135,000/678.72 = 198.9 mm total, 99.5 mm per side — a comfortable 100 mm bead.',
             'Hence the honest layout: h = 10, two beads of 100 mm (inside the h <= 12 ceiling), carrying 2*7.07*100*96 = 135,744 EXACT >= 135,000 PASS.',
             '∴ Both levers together: h 10 at 100 per side — the balanced answer, inside every fence.',
-          ], answer: 'At h 10: 198.9 mm total, 99.5 per side — lay h-10 beads of 100 mm, carrying 135,744 EXACT against the 135,000 demand.', figures: [mdOS1()] },
+          ], answer: 'At h 10: 198.9 mm total, 99.5 per side — lay h-10 beads of 100 mm, carrying 135,744 EXACT against the 135,000 demand.', figures: [{ caption: 'the read drawn: the transverse pair priced across the bead — 2*5.656*100*120 = 135,744 N EXACT; the pull tears across the bead, so the tension allowable governs the transverse fillet', svg: mdOS1() }] },
         { q: 'Explain, with the heat-affected zone, why the butt\u2019s full-parent brag needs inspection while the fillet\u2019s conservative pricing does not.',
           solution: [
             'Sol. The arc overheats parent metal beside every bead — the HAZ re-hardens locally.',
@@ -420,8 +420,7 @@ export const lessonMd403: Lesson = {
             'So, the equality must be PROVEN — radiography and ultrasonics look for the hidden defects.',
             'Hence the fillet never claimed the parent\u2019s strength: its conservative throat price carries its own margin, so a small HAZ surprise does not break the design\u2019s promise.',
             '∴ The brag is bought with inspection; the conservative price is its own insurance.',
-          ], answer: 'The butt claims the parent line and must prove penetration and a sound HAZ; the fillet\u2019s conservative throat price carries its margin by construction.', figures: [mdOS2()] },
-      ] },
+          ], answer: 'The butt claims the parent line and must prove penetration and a sound HAZ; the fillet\u2019s conservative throat price carries its margin by construction.', figures: [{ caption: 'the checkout drawn: the length walk from demand to millimetres — 96,000/542.976 = 176.803395 mm total, 88.401697 per side, laid at 90 so the rounded pair carries 97,758.72 N above demand', svg: mdOS2() }] },
         { q: 'Two layouts carry the same 108,595.2 N EXACT: two h-8 beads of 100 mm, or two h-10 beads of 80 mm. Compare them honestly and name what arbitrates.',
           solution: [
             'Sol. Both are legal on the walk: the register\u2019s currency is throat-run (t x L), and 5.656*200 = 7.07*160 EXACTLY.',

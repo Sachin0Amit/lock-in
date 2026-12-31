@@ -72,7 +72,7 @@ const mdMPlate = (x: number, y: number, w: number, h: number, fill = c772.panel)
 const mdMF1 = (): string => {
   const g: string[] = []
   g.push(mdMTxt(450, 22, 'THE JOINT DIAGRAM — TWO SPRINGS SHARE P, NOT EQUALLY', 11.5, c772.ink))
-  g.push(mdMPlate(50, 38, 800, 300, '#f1f4f0'))
+  g.push(mdMPlate(50, 34, 800, 290, '#f1f4f0'))
   // the preloaded state (left)
   g.push(mdMTxt(235, 60, 'PRELOADED (no outside load)', 11.5, c772.tealInk))
   g.push(mdMRect(200, 80, 24, 120, '#dfe7df', c772.sep, 1.4))
@@ -89,7 +89,7 @@ const mdMF1 = (): string => {
   g.push(mdMLine(646, 90, 646, 194, c772.teal, 3))
   g.push(mdMZig(646, 90))
   g.push(mdMArrow(745, 60, 745, 200, c772.red, 3))
-  g.push(mdMTxt(745, 48, 'P', 12, c772.red))
+  g.push(mdMTxt(745, 54, 'P', 12, c772.red))
   g.push(mdMHalo(655, 215, 'bolt +3,200 N (C*P) → 41,135 N', 11, c772.ink))
   g.push(mdMHalo(655, 232, 'clamp −12,800 N ((1−C)*P) → 25,135 N', 11, c772.ink))
   g.push(mdMHalo(655, 258, 'the bolt barely notices: C = 0.2', 11, c772.amber))
@@ -141,7 +141,7 @@ const mdMF2 = (): string => {
 const mdMF3 = (): string => {
   const g: string[] = []
   g.push(mdMTxt(450, 22, 'THE WALK AS P GROWS — BOLT UP A FIFTH, CLAMP DOWN FOUR FIFTHS', 11.5, c772.ink))
-  g.push(mdMPlate(50, 38, 800, 300, '#f1f4f0'))
+  g.push(mdMPlate(50, 38, 800, 292, '#f1f4f0'))
   const steps: [number, string, number, number][] = [
     [130, 'P = 0', 37935, 37935],
     [300, 'P = 8,000', 39535, 31335],
@@ -153,12 +153,14 @@ const mdMF3 = (): string => {
     const hC = fc / 47418.75 * 200
     g.push(mdMRect(x - 16, 280 - hB, 14, hB, '#d8e5d8', c772.teal, 1.6))
     g.push(mdMRect(x + 2, 280 - hC, 14, hC, '#e7ddd0', c772.amber, 1.6))
-    g.push(mdMHalo(x, 296, label, 10.5, c772.ink))
   }
   g.push(mdMArrow(90, 280, 90, 70, c772.mid, 1.6))
   g.push(mdMTxt(84, 62, 'N', 10.5, c772.mid))
   g.push(mdMPoly([[104, 279], [270, 265], [440, 251], [610, 237]], c772.teal, 2.2))
   g.push(mdMPoly([[104, 279], [270, 289], [440, 299], [610, 309]], c772.amber, 2.2))
+  for (const [x, label] of steps) {
+    g.push(mdMHalo(x, 296, label, 10.5, c772.ink))
+  }
   g.push(mdMHalo(700, 236, 'F_b: 37,935 → 41,135', 10.5, c772.ink, 'start'))
   g.push(mdMHalo(700, 312, 'F_c: 37,935 → 25,135', 10.5, c772.ink, 'start'))
   g.push(mdMLine(660, 80, 660, 280, c772.red, 1.6, '6 4'))
@@ -173,7 +175,7 @@ const mdMF3 = (): string => {
 const mdMF4 = (): string => {
   const g: string[] = []
   g.push(mdMTxt(450, 22, 'THE CLIFF — CLAMP VS LOAD, AND THE TWO GUARD RAILS', 11.5, c772.ink))
-  g.push(mdMPlate(50, 38, 800, 290, '#f1f4f0'))
+  g.push(mdMPlate(50, 38, 800, 282, '#f1f4f0'))
   g.push(mdMArrow(120, 290, 120, 60, c772.mid, 1.8))
   g.push(mdMArrow(120, 290, 800, 290, c772.mid, 1.8))
   g.push(mdMTxt(96, 70, 'F_c', 11, c772.mid))
@@ -239,7 +241,7 @@ const mdMF6 = (): string => {
     g.push(mdMHalo(132, y + 5, name, 11.5, c772.ink, 'start'))
     g.push(mdMTxt(668, y + 5, detail, 10.5, c772.mid, 'end'))
   }
-  g.push(mdMPill(400, 316, 'T = K*F_i*d = 0.2*37,935*12 = 91.044 N.m', 11))
+  g.push(mdMPill(400, 306, 'T = K*F_i*d = 0.2*37,935*12 = 91.044 N.m', 11))
   g.push(mdMTxt(450, 336, 'the wrench does not know S_p — it knows torque; the K = 0.2 nut factor is the honest bridge', 11, c772.mid))
   return mdMSvg(900, 352, 'The tightening ladder from finger tight through the shop floor and the reusable rule to the yield door, with the torque pill', g.join(''))
 }
@@ -461,7 +463,7 @@ export const lessonMd401: Lesson = {
             'So, the ratio is (C*P/A_t)/(P/A_t) = C — exactly, with no approximation.',
             'Hence on OUR joint: unpreloaded amplitude 16,000/84.3 = 189.798339 MPa; preloaded 0.2*16,000/84.3 = 37.959668 MPa; ratio 0.2 EXACT.',
             '∴ The amplitude divides by 1/C: preload raises the mean and never raises the swing.',
-          ], answer: 'Ratio = (C*P/A_t)/(P/A_t) = C EXACTLY — 37.959668 vs 189.798339 MPa on our register.', figures: [mdMS1()] },
+          ], answer: 'Ratio = (C*P/A_t)/(P/A_t) = C EXACTLY — 37.959668 vs 189.798339 MPa on our register.', figures: [{ caption: 'the read drawn: the unpreloaded swing 0 to 189.798339 MPa against the narrow preloaded band 37.959668 around the raised mean 487.959668 — same P, the amplitude divides by 1/C exactly', svg: mdMS1() }] },
         { q: 'A designer proposes doubling the grip length from 40 to 80 mm and keeping everything else. Walk the effect on k_b, C, and the bolt\u2019s fatigue swing.',
           solution: [
             'Sol. k_b = A_t*E/L_b halves: 421,500 falls to 210,750 N/mm.',
@@ -487,7 +489,7 @@ export const lessonMd401: Lesson = {
             'So, C = k_b/(k_b+k_m) climbs toward 1: the bolt feels nearly everything.',
             'Hence the bolt\u2019s fatigue amplitude rises (the protection shrinks toward zero — the jar fills faster), and the cliff walks LEFT (P_sep = F_i/(1−C) shrinks).',
             '∴ Soft gasket: k_m down, C up, swing up, cliff left — the famous C-breaker, managed by preload discipline.',
-          ], answer: 'The gasket\u2019s series compliance drops k_m, raises C toward 1, enlarges the bolt\u2019s swing, and pulls the separation cliff left.', figures: [mdMS2()] },
+          ], answer: 'The gasket\u2019s series compliance drops k_m, raises C toward 1, enlarges the bolt\u2019s swing, and pulls the separation cliff left.', figures: [{ caption: 'the checkout drawn: the clamp line falling gently for the steel joint (C = 0.2) and steeply for the gasketed one — series compliance collapses k_m, breaks C toward 1 and walks the separation cliff left', svg: mdMS2() }] },
         { q: 'Two identical joints are built on the same drawings. One is torqued on gritted threads (K = 0.3), one on oiled threads (K = 0.15), same wrench setting. Which fails, and how?',
           solution: [
             'Sol. Torque buys preload through T = K*F_i*d: at fixed T, F_i scales as 1/K.',
@@ -539,7 +541,7 @@ export const lessonMd401: Lesson = {
 function mdMS1(): string {
   const g: string[] = []
   g.push(mdMTxt(430, 20, 'THE AMPLITUDE LAW — SAME P, TWO SWINGS', 11.5, c772.ink))
-  g.push(mdMPlate(30, 34, 800, 220, '#f1f4f0'))
+  g.push(mdMPlate(30, 34, 800, 212, '#f1f4f0'))
   g.push(mdMRect(70, 70, 300, 36, '#fbeaea', c772.red, 1.6))
   g.push(mdMHalo(80, 62, 'no preload: 0 → 189.798339 MPa', 11, c772.ink, 'start'))
   g.push(mdMLine(70, 106, 370, 106, c772.sep, 1))
