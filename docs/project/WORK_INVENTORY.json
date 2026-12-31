@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2027-01-01 02:35:14 (Asia/Kolkata)",
+  "generated": "2027-01-01 02:37:32 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -115605,13 +115605,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 754,
-      "totalLines": 946748,
+      "totalLines": 946749,
       "byArea": {
         "src/app (routes, pages)": 3735,
         "other": 16747,
         "src/components/library (reader platform)": 9402,
         "src/components/ui (shadcn primitives)": 5444,
-        "src/data/library (content model + books)": 900537,
+        "src/data/library (content model + books)": 900538,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -231030,6 +231030,249 @@
         {
           "path": "docs/project/WORKLOG.md",
           "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "a9dec0830f8a6bca1ef16d0a72269354431902bd",
+      "short": "a9dec083",
+      "date": "2026-12-31 21:04",
+      "message": "chem: RUN 26 riders paid + ch.9 staged 9/10 — the RUN 25 debt cleared in full (build 0 at the 2560 cap + routes 200 x10 incl. 4 rasters; e2e-fphys8.sh 204/204 ALL PASS quiz-5/5-live on [0,3,2,1,3]/[1,2,3,2,0]/[1,3,1,0,2]/[2,0,1,2,3]; amendment-16 DOM audit 24 SVGs -> 0 issues after ONE at-source cycle in the wip parts — 8.2's two-graph caption split to the clear band + T re-seated off the arrowhead, 8.3's bath label shortened and re-seated — with the pack-before-build law re-learned: lib:pack v74 then rebuild, else stale strings; VLM light+dark sweep CLEAN, the one light-81 header flag disproven by the geometry probe (headerBottom 58 vs title top 224, the RUN-50 fold precedent), rasters 4/4 CLEAN under the NO-WATERMARK GATE) + ch.9 'The Gaseous and Surface Registers' STAGED 9 of 10 — pin_check_fphys9.py 92/92 ALL GREEN pre-prose (LibreTexts A8 fetched live for the 10-gas a/b register; the disk keph203 proven mislabeled physics and rejected; NCERT registers corroborated via mirrors + SATHEE + DESM), 10 keys probed FREE vs the live 1,212-key bank (fphys9_key_census.ts, pairwise spread >= 4: [0,1,4,4,2]/[0,2,0,3,4]/[0,2,1,0,4]/[0,2,1,4,1]/[0,2,3,2,4]/[0,2,4,1,1]/[0,3,2,4,4]/[0,4,0,1,2]/[0,4,1,2,0]/[0,4,1,3,3]), SPEC_CORE.md + the degraded-gateway ladder ridden (wave 1: 10/10 EMPTY; wave 2 + solos landed 9 seats tsc-strict at 6,283-7,642 counted words, born-ELI5, caret-free, audit-ready figure plans) while 9.8 died empty FOUR times — the staged-deferral law: book.ts untouched, chs 1-8 COMPLETE, the 9 parts + engine + spec banked in docs/research/fphys-ch09-wip/; pointer -> RUN 27 (9.8 direct-write on its spec, rasters through the no-watermark gate, assemble_fphys9, full gate chain, close whole); ledgers + WORK_INVENTORY + instruments shipped",
+      "filesChanged": 31,
+      "insertions": 11312,
+      "deletions": 7033,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 6639,
+          "del": 6629
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 404,
+          "del": 395
+        },
+        {
+          "path": "docs/research/fphys-ch08-wip/part-fphys802.ts",
+          "add": 3,
+          "del": 2
+        },
+        {
+          "path": "docs/research/fphys-ch08-wip/part-fphys803.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fphys-ch09-wip/SPEC_CORE.md",
+          "add": 57,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch09-wip/part-fphys901.ts",
+          "add": 308,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch09-wip/part-fphys902.ts",
+          "add": 339,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch09-wip/part-fphys903.ts",
+          "add": 362,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch09-wip/part-fphys904.ts",
+          "add": 372,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch09-wip/part-fphys905.ts",
+          "add": 344,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch09-wip/part-fphys906.ts",
+          "add": 382,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch09-wip/part-fphys907.ts",
+          "add": 455,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch09-wip/part-fphys909.ts",
+          "add": 467,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch09-wip/part-fphys910.ts",
+          "add": 467,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch09-wip/pin_check_fphys9.py",
+          "add": 180,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-fphys8-svg.sh",
+          "add": 41,
+          "del": 0
+        },
+        {
+          "path": "scripts/census_fphys8_seats.py",
+          "add": 25,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-81.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-82.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-83.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-84.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys8.sh",
+          "add": 82,
+          "del": 0
+        },
+        {
+          "path": "scripts/fphys9_key_census.ts",
+          "add": 33,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fphys8_e2e.py",
+          "add": 66,
+          "del": 0
+        },
+        {
+          "path": "scripts/vlm-sweep-fphys8.sh",
+          "add": 42,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/physical-chemistry/ch-08.ts",
+          "add": 4,
+          "del": 3
+        }
+      ]
+    },
+    {
+      "sha": "b018988c123a7bbbd61ea36f6eb28627b51a2159",
+      "short": "b018988c",
+      "date": "2026-12-31 21:04",
+      "message": "chem: RUN 26 push record — first-try sync e4d355e0..a9dec083, ls-remote verified; the pointer at RUN 27",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "dcb7069a811eafb50fe452e296730ae2ef626512",
+      "short": "dcb7069a",
+      "date": "2026-12-31 21:06",
+      "message": "svg upgrade: foundation-mathematics ch-01 'Numbers and Place Value' — lane run 1, all 16 SVG figures premium-upgraded and verified — DOM 0 x16, strict VLM PASS light+dark x16, house palette complete",
+      "filesChanged": 10,
+      "insertions": 1273,
+      "deletions": 164,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_VERIFICATION_PROTOCOL.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SVG_UPGRADE_LOG.md",
+          "add": 47,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SVG_UPGRADE_POINTER.json",
+          "add": 622,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 369,
+          "del": 7
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-01.ts",
+          "add": 164,
+          "del": 157
+        },
+        {
+          "path": "tsconfig.fm-ch01-svg.json",
+          "add": 12,
           "del": 0
         }
       ]
