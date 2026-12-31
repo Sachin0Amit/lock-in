@@ -5,17 +5,19 @@ import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
+import { chapter7 } from './ch-07'
 
 /**
  * Political Science — the first book of the Polity & Governance branch.
  *
-  * STATUS: IN-PROGRESS (exam-gap lane RUN 36, 2026-12-20) — ch.1 'What Is Politics?'
+  * STATUS: IN-PROGRESS (exam-gap lane RUN 62, 2026-12-31) — ch.1 'What Is Politics?'
  * COMPLETE 5/5 (run 6-resume) + ch.2 'The Concepts of Political Theory' COMPLETE
  * 4/4 (RUN 15) + ch.3 'Ideologies and the Political Economy' COMPLETE 4/4 (RUN 20)
- * + ch.4 'Democracy and Representation' COMPLETE 4/4 (RUN 24) + ch.5 'Constitutions and Institutions' COMPLETE 3/3 (RUN 36) and ch.6
- * 'The Indian Constitution' COMPLETE 4/4 (RUN 48, 2026-12-25, the ALL-SUBJECTS
- * rotation slot 6's sixth visit). Chapters 7-10 planned. Lesson ids use the
- * `pol-` prefix (verified unused across all existing lesson ids).
+ * + ch.4 'Democracy and Representation' COMPLETE 4/4 (RUN 24) + ch.5 'Constitutions
+ * and Institutions' COMPLETE 3/3 (RUN 36) + ch.6 'The Indian Constitution' COMPLETE
+ * 4/4 (RUN 48) and ch.7 'The Indian State at Work' COMPLETE 5/5 (RUN 62, 2026-12-31,
+ * the ALL-SUBJECTS rotation slot 6's seventh visit). Chapters 8-10 planned. Lesson
+ * ids use the `pol-` prefix (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Political Science owns the theory-and-polity register. International Relations owns the inter-state order (Heywood’s world-order chapters are named here, priced there); Public Administration owns the administrative machinery (the Wilson-to-New-Public-Management arc); Law and Legal Studies owns the constitutional-law depth (this book’s constitutional chapters are the political reading of the same text — cross-referenced both ways); Ethics owns the public-values register; the Mathematics shelf’s statistics book owns the psephology’s statistical craft (cross-referenced).
  *
@@ -34,28 +36,7 @@ const chapters: Chapter[] = [
   chapter4,
   chapter5,
   chapter6,
-  {
-    number: 7,
-    slug: 'the-indian-state-working',
-    title: 'The Indian State at Work',
-    summary:
-      'The machinery in action: the union and the states\u2019 functions and responsibilities, the federal structure\u2019s issues and challenges (the GS2 line — fiscal federalism\u2019s devolution priced), the panchayati and municipal devolution; the parliament and state legislatures\u2019 conduct of business; the executive and the judiciary\u2019s structure and functioning; the Representation of People\u2019s Act\u2019s salient features; the constitutional posts and the statutory, regulatory and quasi-judicial bodies\u2019 census.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Federal Structure\u2019s Challenges',
-      'The Organs at Work',
-      'The Bodies\u2019 Census',
-      'The Union Executive: President, Prime Minister and Council of Ministers',
-      'Parliament: Lok Sabha, Rajya Sabha and Committees',
-      'The Judiciary and Judicial Review',
-      'Federalism, State Governments and Local Bodies',
-      'The Election Commission and Electoral Reforms',
-      'Constitutional and Statutory Bodies: CAG to UPSC',
-      'Theories of the State - liberal, neo-liberal, Marxist, pluralist, post-colonial and feminist',
-      'Legislatures and the Judiciary',
-    ],
-  },
+  chapter7,
   {
     number: 8,
     slug: 'identity-politics-india',

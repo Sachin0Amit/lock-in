@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-31 03:31:11 (Asia/Kolkata)",
+  "generated": "2026-12-31 06:46:17 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -65412,7 +65412,7 @@
         "description": "The discipline in one arc. What politics is (power, authority, legitimacy, the state’s definitions) and the approaches; the political theory core — freedom, equality, social justice, rights, citizenship, secularism, nationalism as CONTESTED concepts each with their thinkers; the ideologies — liberalism, conservatism, socialism, nationalism, feminism, ecologism, with political economy and globalisation; democracy’s models and legitimacy, elections, representation, voting behaviour; constitutions, the rule of law, executives, legislatures, judiciaries and the separation of powers; then the Indian spine: the Constitution’s making, salient features, fundamental rights and duties, the federal structure, parliament, the executive and the judiciary, elections and the RPA, constitutional bodies; parties, pressure groups, political culture and identity politics; Indian political thought (Kautilya, Gandhi, Ambedkar, Aurobindo); the comparative glance; and the world-order pointer. Cross-references International Relations (the world-order depth), Public Administration (the governance machinery) and Law and Legal Studies (the constitutional-law depth) and hands off to the Humanities shelf’s Ethics for public-values register.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 6,
+        "chaptersWritten": 7,
         "chapters": [
           {
             "number": 1,
@@ -67066,23 +67066,336 @@
             "slug": "the-indian-state-working",
             "title": "The Indian State at Work",
             "summary": "The machinery in action: the union and the states’ functions and responsibilities, the federal structure’s issues and challenges (the GS2 line — fiscal federalism’s devolution priced), the panchayati and municipal devolution; the parliament and state legislatures’ conduct of business; the executive and the judiciary’s structure and functioning; the Representation of People’s Act’s salient features; the constitutional posts and the statutory, regulatory and quasi-judicial bodies’ census.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Federal Structure’s Challenges",
-              "The Organs at Work",
-              "The Bodies’ Census",
-              "The Union Executive: President, Prime Minister and Council of Ministers",
-              "Parliament: Lok Sabha, Rajya Sabha and Committees",
-              "The Judiciary and Judicial Review",
-              "Federalism, State Governments and Local Bodies",
-              "The Election Commission and Electoral Reforms",
-              "Constitutional and Statutory Bodies: CAG to UPSC",
-              "Theories of the State - liberal, neo-liberal, Marxist, pluralist, post-colonial and feminist",
-              "Legislatures and the Judiciary"
+            "status": "complete",
+            "lessonsWritten": 5,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pol-theories-of-the-state",
+                "number": "7.1",
+                "title": "The State and Its Theories",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7782,
+                "readMins": 39,
+                "concepts": [
+                  "the four elements of the state",
+                  "the one-axis question",
+                  "the six families of state theory",
+                  "the night-watchman state",
+                  "base and superstructure",
+                  "the veil of ignorance",
+                  "the welfare ladder 3 + 4 = 7"
+                ],
+                "objectives": [
+                  "Define the state through its four elements and say what each element contributes.",
+                  "Ask the axis question — whose interest does state power serve? — and use it to sort any thinker into a family.",
+                  "Pin each family to its anchor books and years, from Locke 1689 to MacKinnon 1989.",
+                  "Reproduce the Indian mixed register: the 42nd Amendment of 18 December 1976 and Articles 39(b) and 39(c).",
+                  "Derive the function ladder 3 + 4 = 7 and place any state on its staircase."
+                ],
+                "prerequisites": [
+                  "pol-amendments-census"
+                ],
+                "sources": [
+                  "source:pol-ch7-ground",
+                  "source:laxmikanth-scan",
+                  "source:ncert-caw"
+                ],
+                "blockCounts": {
+                  "heading": 11,
+                  "para": 40,
+                  "callout": 4,
+                  "terms": 2,
+                  "formula": 2,
+                  "figure": 4,
+                  "derivation": 2,
+                  "example": 1,
+                  "table": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 16
+              },
+              {
+                "id": "pol-federal-structure-challenges",
+                "number": "7.2",
+                "title": "The Federal Structure and Its Challenges",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6035,
+                "readMins": 30,
+                "concepts": [
+                  "Article 1 the Union of States",
+                  "the three lists of the Seventh Schedule",
+                  "the divisible pool and the Finance Commission",
+                  "the GST Council 1/3 and 2/3",
+                  "the 73rd and 74th Amendments",
+                  "Article 356 and Bommai",
+                  "the Inter-State Council and the zonal councils"
+                ],
+                "objectives": [
+                  "you can name the three lists and count their entries",
+                  "you can walk Rs 100 of central taxes through the divisible pool",
+                  "you can explain the GST Council’s weighted vote",
+                  "you can draw the three-tier panchayat ladder from the 73rd Amendment",
+                  "you can state the Bommai discipline on President’s Rule",
+                  "you can match each federal machine to its article and year"
+                ],
+                "prerequisites": [
+                  "pol-theories-of-the-state"
+                ],
+                "sources": [
+                  "source:pol-ch7-ground",
+                  "source:laxmikanth-scan",
+                  "source:ncert-caw"
+                ],
+                "blockCounts": {
+                  "para": 36,
+                  "heading": 11,
+                  "callout": 8,
+                  "terms": 1,
+                  "figure": 4,
+                  "derivation": 2,
+                  "table": 1,
+                  "formula": 2,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 3,
+                  "warn": 2,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 4
+              },
+              {
+                "id": "pol-union-executive-parliament",
+                "number": "7.3",
+                "title": "The Union Executive and the Parliament",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6076,
+                "readMins": 30,
+                "concepts": [
+                  "the electoral college and the 2022 tally",
+                  "the three vetoes and the pocket veto",
+                  "Article 123 the ordinance clock",
+                  "the money bill and the Speaker’s certificate",
+                  "the three joint sittings",
+                  "the Tenth Schedule and Kihoto Hollohan",
+                  "the committee census 744"
+                ],
+                "objectives": [
+                  "you can compute the winning quota from the 2022 tally",
+                  "you can name the three vetoes and place the 1986 pocket veto",
+                  "you can walk an ordinary bill and a money bill on their two tracks",
+                  "you can size the Council of Ministers under the 15 percent cap",
+                  "you can count the committee census to 744 seats",
+                  "you can state the anti-defection timeline with its cases"
+                ],
+                "prerequisites": [
+                  "pol-federal-structure-challenges"
+                ],
+                "sources": [
+                  "source:pol-ch7-ground",
+                  "source:laxmikanth-scan",
+                  "source:ncert-caw"
+                ],
+                "blockCounts": {
+                  "para": 34,
+                  "heading": 9,
+                  "figure": 6,
+                  "formula": 2,
+                  "derivation": 2,
+                  "example": 1,
+                  "callout": 5,
+                  "terms": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 1,
+                  "definition": 1,
+                  "insight": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              },
+              {
+                "id": "pol-judiciary-judicial-review",
+                "number": "7.4",
+                "title": "The Judiciary and Judicial Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6052,
+                "readMins": 30,
+                "concepts": [
+                  "judicial review and the Constitution as the rulebook",
+                  "the Supreme Court bench 1 plus 33",
+                  "the collegium and the NJAC strike-down",
+                  "the five jurisdiction doors",
+                  "Article 226 the wider writ door",
+                  "tribunals and Chandra Kumar 1997",
+                  "the PIL doorway"
+                ],
+                "objectives": [
+                  "you can draw the court pyramid and place both writ doors",
+                  "you can name the five jurisdiction doors with their articles",
+                  "you can walk the collegium timeline 1993, 1998, 2015",
+                  "you can route a dispute to its door and defend the routing",
+                  "you can state Chandra Kumar’s guard-rail on tribunals",
+                  "you can explain the PIL doorway with its two witnesses"
+                ],
+                "prerequisites": [
+                  "pol-union-executive-parliament"
+                ],
+                "sources": [
+                  "source:pol-ch7-ground",
+                  "source:laxmikanth-scan",
+                  "source:ncert-caw"
+                ],
+                "blockCounts": {
+                  "para": 27,
+                  "heading": 10,
+                  "terms": 1,
+                  "formula": 2,
+                  "callout": 6,
+                  "figure": 4,
+                  "derivation": 1,
+                  "example": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 2,
+                  "insight": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              },
+              {
+                "id": "pol-bodies-census-rpa",
+                "number": "7.5",
+                "title": "The Bodies’ Census and the RPA",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6068,
+                "readMins": 30,
+                "concepts": [
+                  "constitutional vs statutory vs executive bodies",
+                  "the ECI and the 2023 appointment act",
+                  "the RPA 1950 and 1951",
+                  "Section 8 and Lily Thomas 2013",
+                  "the CAG audit loop",
+                  "the commissions shelf 338, 338A, 338B",
+                  "NOTA and the model code of conduct"
+                ],
+                "objectives": [
+                  "you can sort any body into its drawer with the sorter question",
+                  "you can walk the ECI appointment timeline 1991 to 2023",
+                  "you can compute a Section 8 disqualification window",
+                  "you can name each commission with its article and amendment",
+                  "you can draw the CAG audit loop closed",
+                  "you can place NOTA, MCC and the delimitation freeze in the ECI toolkit"
+                ],
+                "prerequisites": [
+                  "pol-judiciary-judicial-review"
+                ],
+                "sources": [
+                  "source:pol-ch7-ground",
+                  "source:laxmikanth-scan",
+                  "source:ncert-caw"
+                ],
+                "blockCounts": {
+                  "para": 28,
+                  "heading": 11,
+                  "figure": 5,
+                  "terms": 1,
+                  "formula": 2,
+                  "callout": 4,
+                  "derivation": 1,
+                  "table": 1,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 32013
           },
           {
             "number": 8,
@@ -115034,13 +115347,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 751,
-      "totalLines": 941640,
+      "totalLines": 941621,
       "byArea": {
         "src/app (routes, pages)": 3527,
         "other": 16705,
         "src/components/library (reader platform)": 9069,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 896011,
+        "src/data/library (content model + books)": 895992,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -228241,34 +228554,201 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "abf30753f468119cf8707c0dfc4f2d0f25bec482",
+      "short": "abf30753",
+      "date": "2026-12-30 21:57",
+      "message": "exam-gap RUN 61: hindi ch.6 'The Reading and Writing' CLOSED COMPLETE 4 of 4 — the run-59 close chain ridden end to end on the ALL-SUBJECTS rotation slot 5 languages — 6.1 'The Reading Ladder' 7,300 words (banked RUN 60, engine 95/95); 6.2 'The Letter and the Nibandh' 6,167 words ORCHESTRATOR-DIRECT-WRITTEN (seat B died empty twice — the degraded-gateway law, ninth cycle; the personal frame's six pinned parts, the official eight with the vishay line, the 1-3-1 fifths split 60+180+60 = 300 generalized (n/5)+(3n/5)+(n/5) = n on 100/150/200/300/500, the five-row contrast; the DerivationStep/Term shape catches fixed at source) engine 99/99; 6.3 'The Story and the Precis' 6,519 words seat C FIRST-TRY (engine 107/107; the five beats, the five precis disciplines, the VERBATIM 120->40 worked pair byte-exact); 6.4 'The Dictionary and the Fluency Drill' 6,801 words seat D FIRST-TRY (engine 118/118; the five entry fields with the real sukh worked entry, CSTT 1961 + OLA 1963, the 240/2 = 120 and 240/1.5 = 160 rates code-verified, the four-band rubric, the 3-reading protocol) — 26,787 chapter words, born ELI5 throughout; assemble_hin6.py -> ch-06.ts 291,585 bytes + book.ts swapped (chapter6 imported, STATUS refreshed run-61, plannedLessons left: 3 = chs 7-9); verify-hindi-ch06.ts 102/102 ALL GREEN (engines re-run + shipped==parts x4 + the Z census: word floors, keys [4,4,1,0,2]/[0,4,0,3,2]/[2,4,2,4,1]/[1,2,3,3,0] whole-book 25 distinct, 15-exercise census 2/3/3/3/2/2 steps-array, figures 4-5 body + 3-6 solution per lesson, prereq chain 5.4->6.1->6.2->6.3->6.4 resolving to WRITTEN lessons, book integration, global id uniqueness, vivid palette + KaTeX-escape hygiene + evaluated-SVG text, the pinned identities re-computed incl. the byte-exact pair); GATES on the MERGED tree: pin register post-close 49/54 (S4 x4 by design post-assembly + K5 first-shipped-stands — the four sequences shipped at bd5be626 before the siblings' later keys ate the live-census freeness; Z05b 25/25 holds), lint 0 new (17 pre-existing all sibling scratch), scoped tsc via tsconfig.hin-ch06.json 0 in the touched files (293 pre-existing sibling debt rides untouched), pack v5 1,200 written (+4 EXACTLY over the merged 1,196) + lib:check PASS, coverage 874/874, toc 4023/4023, the 4 GB build wall ridden (two exit-137 kills + a silent turbopack death before the clean-fleet 3600-cap build landed), routes 200 x5 on the PROD standalone under NODE --max-old-space-size=2200 (the hin-letter-nibandh 500 CAUGHT AND FIXED: the stale pack's string derivation steps vs the reader's DerivationStep objects — the pack-after-every-source-fix law born), SVG audit 20 SVGs / 0 issues after 12 at-source fixes (the fifths summary label re-seated x 420->500; the five check marks + two white band labels re-inked halo-free; the family tree title re-seated and the overlapping subtitle dropped), e2e-hin6 180 PASS / 0 FAIL (15 checks x 3 viewports x 4 lessons — quiz 5/5 LIVE on the pinned keys x12, show-solution >= 15, KaTeX 0 errors, no overflow 390+1280, dark clean, console 0; the quiz finder learned 6.1's own 'five checks' title; floors calibrated to the observed census); THE MERGED-TREE RE-GATE (the pre-commit census caught the bulk selective restore's silent skip — the per-directory restore completed the sync, hindi ch-01..05 byte-SAME vs the remote, every gate re-run); RESEARCH DUTY add-only from OFFICIAL sources: ielts + the British Council Writing census (Task 1 >=150 words/20 min, Task 2 >=250 words/40 min, double weight) + cambridge-b2first-c1adv + the cambridgeenglish.org fetch the row's own caveat rode (4 papers ~3.5h; R&UE 1h15m/7 parts; Writing 1h20m/2 parts; Listening ~40m); SOURCE_LOG hin-ch06-ground carried; PROGRESS +examGapRun61 (both twins); pointer -> RUN 62 (slot 6 humanities — the political-science standingBook's next planned chapter WHOLE, the HSS collision check at STATE time, the full close-chain method carried); WORK_INVENTORY regenerated on the merged tree; the new instruments whitelisted in .gitignore; no token in any file",
+      "filesChanged": 25,
+      "insertions": 5821,
+      "deletions": 432,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 9,
+          "del": 2
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 9,
+          "del": 4
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 43,
+          "del": 4
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 9,
+          "del": 2
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 447,
+          "del": 399
+        },
+        {
+          "path": "docs/research/hindi-ch06-wip/part-hin602.ts",
+          "add": 499,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch06-wip/part-hin603.ts",
+          "add": 563,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch06-wip/part-hin604.ts",
+          "add": 564,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch06-wip/v-hin602.ts",
+          "add": 219,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch06-wip/v-hin603.ts",
+          "add": 257,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch06-wip/v-hin604.ts",
+          "add": 237,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_hin6.py",
+          "add": 194,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-hin6-lesson.page.js",
+          "add": 37,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-hin6.sh",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-hindi-ch06.ts",
+          "add": 307,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/languages/hindi/book.ts",
+          "add": 6,
+          "del": 21
+        },
+        {
+          "path": "src/data/library/books/languages/hindi/ch-06.ts",
+          "add": 2234,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.hin-ch06.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "721900279d379da3fa37fd3cc0681ad45ad35fea",
+      "short": "72190027",
+      "date": "2026-12-30 22:02",
+      "message": "exam-gap RUN 61 push record: attempt 1 rejected non-fast-forward (ENG RUN 56 landed mid-fire), the FIRST-SHIPPED-STANDS rebase ridden clean (a3c63550 -> abf30753), seven shared-ledger conflicts union-resolved on the remote base, re-gated on the merged line (verify-hindi-ch06 102/102, pack 1,203 + lib:check PASS), attempt 2 synced 622cd1a1..abf30753 HEAD -> main, anonymous ls-remote verified; no token in any file",
+      "filesChanged": 4,
+      "insertions": 8,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 271,
+    "chaptersWritten": 272,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1203,
-    "wordsAuthored": 9223395,
-    "termsDefined": 10631,
-    "quizItems": 6015,
-    "exerciseQuestions": 14019,
+    "lessonsWritten": 1208,
+    "wordsAuthored": 9255408,
+    "termsDefined": 10669,
+    "quizItems": 6040,
+    "exerciseQuestions": 14094,
     "blockTotals": {
-      "para": 27967,
-      "callout": 7394,
-      "heading": 7983,
+      "para": 28132,
+      "callout": 7421,
+      "heading": 8035,
       "list": 1022,
-      "terms": 1520,
+      "terms": 1526,
       "image": 157,
       "equation": 1339,
-      "figure": 4602,
-      "derivation": 1844,
-      "table": 2408,
-      "example": 4019,
-      "quiz": 1203,
-      "exercises": 1207,
-      "formula": 3303,
+      "figure": 4625,
+      "derivation": 1852,
+      "table": 2414,
+      "example": 4024,
+      "quiz": 1208,
+      "exercises": 1212,
+      "formula": 3313,
       "algorithm": 587,
       "definition": 3,
       "theorem": 1,

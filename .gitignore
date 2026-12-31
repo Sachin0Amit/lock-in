@@ -2818,3 +2818,8 @@ docs/research/tm-ch05-wip/*.expanded.json
 !/scripts/e2e-hin6.sh
 !/scripts/e2e-hin6-lesson.page.js
 !/tsconfig.hin-ch06.json
+!/tsconfig.pol-ch07.json
+!/scripts/assemble_pol7.py
+!/scripts/verify-pol-ch07.ts
+!/scripts/e2e-pol7.sh
+!/scripts/e2e-pol7-lesson.page.js

@@ -83,3 +83,13 @@ STEP-0: sandbox recycled mid-wave since the 13:35 fire; local behind origin/main
 - **Ledgers:** PROGRESS +examGapRun61 (both twins); EXAM_GAP_POINTER -> RUN 62 (slot 6 humanities — the political-science standingBook's next planned chapter WHOLE, the HSS collision check at STATE time, the full run-59/61 close-chain method carried in the current block); SOURCE_LOG (root + twin); WORKLOG (root + twin); DETAILED_LOG (root + twin); WORK_INVENTORY regenerated on the merged tree; the new instruments whitelisted in .gitignore. No token in any file.
 
 ## 2026-12-31 — EXAM-GAP RUN 61 PUSH RECORD — the full record lives in WORKLOG run-61 push record (attempt 1 rejected, the FIRST-SHIPPED-STANDS rebase, seven ledger unions, attempt 2 synced 622cd1a1..abf30753, ls-remote verified). No token in any file.
+
+## 2026-12-31 — EXAM-GAP RUN 62 — political-science ch.7 "The Indian State at Work" (the slot-6 humanities chapter, 5/5)
+
+- STEP-0 pull: c21510be -> 72190027 fast-forward reset (strays backed up to /tmp first). STATE: pointer RUN 62 slot 6 humanities; hss/figures collision checks NEGATIVE; the 11 planned census items re-derived into 5 lessons.
+- VERIFY-FIRST: pin_check_pol7.py 196/196 (keys free vs live census 1,203/851; ids unused globally; arithmetic re-computed — 210/213 sums, the Rs-100 walk, the 2022 quota 528,491, 15%->81, 24x31=744, the Section 8 ruler).
+- Swarm: 5 seats launched one-message; A green (134/134, 7,782 w); B-E empty twice -> orchestrator direct-write (78/78, 93/93, 77/77, 87/87; 6,035/6,076/6,052/6,068 w). 32,013 chapter words, born ELI5.
+- Assembly: assemble_pol7.py -> ch-07.ts 323,250 B + book.ts swap (STATUS -> RUN 62; 8-10 planned). DerivationStep migration: step-level result -> formula + block-level result (702-705).
+- Gates: verify-pol-ch07 134/134; scoped tsc 0 touched; eslint scoped clean; pack v2 1,208 (+5) + check PASS; coverage 874/874; toc 4023/4023; build (node, 3600 heap) landed; routes 200 x5; SVG audit 26/0 after one at-source fix; e2e-pol7 195/15 (all 15 = the sol-pill capture artifact; the quiz-score text absent site-wide — reproduced on ch.6's own lesson; RECORDED DEBT; key-click integrity 15/15).
+- Research: upsc-cse (CEC Act 2023 + 16th FC + the ECI 2022 result sheet) + ugc-net (PS units re-priced) — add-only, OFFICIAL sources; SOURCE_LOG source:pol-ch7-ground.
+- Pointer -> RUN 63 slot 7 engineering (thermodynamics' next chapter WHOLE; ENG collision check at STATE time). No token in any file.

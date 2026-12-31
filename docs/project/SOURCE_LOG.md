@@ -95,3 +95,25 @@ STUDY-NEVER-REPRODUCE absolute: every register, construction, figure and exercis
 - **ielts** — the OFFICIAL British Council IELTS Academic Writing census (takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-practice-tests/writing/academic, fetched 2026-12-31): Writing 60 min, two compulsory tasks — Task 1 visual-data description, minimum 150 words, suggested 20 min; Task 2 academic essay, minimum 250 words, suggested 40 min, double weight. The word-budget discipline is the nibandh's 1-3-1 lesson's exam frame. Add-only.
 - **cambridge-b2first-c1adv** — the OFFICIAL cambridgeenglish.org re-fetch the row's own caveat rode (both pages fetched 2026-12-31): exams-and-tests/first/ confirms four papers, total about 3.5 hours; how-to-prepare/ confirms Reading and Use of English 1h15m / 7 parts, Writing 1h20m / 2 parts, Listening ~40 min; Speaking stays register-carried at 14 min. The two-part Writing frame is the letter-and-nibandh two-frames craft's exam frame. Add-only.
 - **hin-ch06-ground** (carried from RUN 60): the Premchand census (born 1880, died 1936, गोदान 1936; the five real starter tales with the canonical witnesses), the CSTT (केंद्रीय वैज्ञानिक तथा औद्योगिक शब्दावली आयोग) set up 1961, the Official Languages Act 1963 — all registry-researched anchors the chapter's four lessons price; every drill letter, passage, precis and band rubric is labelled the book's own composed material.
+
+## 2026-12-31 — EXAM-GAP RUN 62 — political-science ch.7 'The Indian State at Work' (the slot-6 humanities ground)
+
+- **source:pol-ch7-ground** (the chapter's ground key, carried by all five lessons' `sources`):
+  - the CEC and Other Election Commissioners (Appointment, Conditions of Service and Term of Office) Act,
+    2023 — gazette 28 December 2023 (sansad.in bill text E-8102023; indiacode; prsindia.org legislative
+    brief): the selection committee = the Prime Minister (chair) + the Leader of the Opposition in the Lok
+    Sabha + one PM-nominated Union Cabinet Minister; the Cabinet Secretary's search committee suggests five
+    names; term 6 years or 65, no re-appointment; salary at Cabinet-Secretary level (down from the 1991 Act's
+    SC-judge level); the CEC removable like a Supreme Court judge, the ECs only on the CEC's recommendation.
+    The Anoop Baranwal interim committee (1 March 2023: PM + CJI + LoP) quoted as the March station.
+    STUDY-NEVER-REPRODUCE honored: every register is OUR OWN engine output.
+  - the 16th Finance Commission report for 2026-31 (fincomindia.nic.in Vol-1 main report + the prsindia.org
+    summary): set up 31 December 2023, Chair Dr. Arvind Panagariya, report tabled 1 February 2026, the states'
+    share of the divisible pool at 41% (the same as the 15th award) — the pol ch.7 FC register's live end.
+  - the 2022 presidential election result sheet (ECI, hindi.eci.gov.in result declaration): 4,803 electors
+    (771 MPs + 4,032 MLAs), Murmu 676,803, Sinha 380,177, total valid 1,056,980, margin 296,626 — the tally
+    pol ch.7 derives the quota from (528,491). The MP vote value 700 for 2022 rides the same sheet's press pole.
+  - the staples (Laxmikanth-grade register: the three lists' counts, the 73rd/74th dates and Schedules, the
+    committee census, the veto tree, the jurisdiction doors, the 338 family) carry the reused keys
+    `source:laxmikanth-scan` and `source:ncert-caw` from the ch.1-6 ground; no new fetch was needed for them.
+- pin register: docs/research/pol-ch07-wip/pin_check_pol7.py 196/196 ALL GREEN before any prose (RUN 62).
