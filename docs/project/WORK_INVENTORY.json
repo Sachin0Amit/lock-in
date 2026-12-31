@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2027-01-01 02:37:32 (Asia/Kolkata)",
+  "generated": "2027-01-01 03:00:48 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -56844,7 +56844,7 @@
         "description": "The energy discipline: systems, processes and the zeroth law; the first law for closed systems with work and heat as path functions; properties of pure substances read from tables and charts (the T-v and P-v census, quality, the ideal-gas honest limits); control volumes at steady state — nozzles, turbines, compressors, pumps, heat exchangers, throttles — and unsteady fills; the second law as the direction law (Kelvin-Planck and Clausius, reversibility, the Carnot ceiling); entropy with the Clausius inequality, the TdS relations and isentropic processes; exergy and irreversibility; gas power cycles — Otto, Diesel, dual and Brayton with regeneration and reheat; vapour power and refrigeration cycles (Rankine and its improvements, vapour-compression refrigeration and heat pumps); gas mixtures and psychrometry with the psychrometric chart’s honest processes; air-standard engines and compressors; compressible flow through nozzles; and the thermodynamic property relations that close the science. Cross-references Mathematical Methods for Engineering, Heat Transfer (the rate science to this book’s state science) and hands off to Fluid Mechanics and Renewable Energy.",
         "status": "in-progress",
         "chaptersPlanned": 11,
-        "chaptersWritten": 6,
+        "chaptersWritten": 7,
         "chapters": [
           {
             "number": 1,
@@ -58185,16 +58185,212 @@
             "number": 7,
             "slug": "exergy-and-irreversibility",
             "title": "Exergy and Irreversibility",
-            "summary": "Availability (exergy) as the work potential relative to the dead state; exergy destroyed = entropy generated x ambient temperature; second-law efficiency as the honest efficiency; exergy accounting for closed systems and control volumes; and the availability and irreversibility vocabulary the GATE register prices.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Exergy: the Work Potential",
-              "Exergy Destroyed and Entropy Generated",
-              "Second-Law Efficiency"
+            "summary": "Exergy as the work potential measured against the dead state (the useful-work split from the atmosphere’s share, the exergy and anergy of heat at any reservoir grade, the nonflow and flow exergy read term by term), the Gouy-Stodola pricing of destruction (X_dest = T0 S_gen, the two-route ledgers, the decrease-of-exergy principle), and the second-law efficiency (the honest ratio against the reversible benchmark, from engines, refrigerators and heat pumps to the adiabatic turbine’s happy coincidence).",
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "therm-exergy-work-potential",
+                "number": "7.1",
+                "title": "Exergy: the Work Potential",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6237,
+                "readMins": 31,
+                "concepts": [
+                  "exergy",
+                  "the dead state",
+                  "work potential",
+                  "useful work",
+                  "the surroundings work",
+                  "anergy",
+                  "flow exergy"
+                ],
+                "objectives": [
+                  "define the dead state and say why a chosen environment is needed",
+                  "compute the useful work after the atmosphere’s share",
+                  "price the exergy and the anergy of heat at any reservoir temperature",
+                  "evaluate the nonflow exergy of a closed system term by term",
+                  "evaluate the flow exergy of a stream and bridge it to the nonflow case",
+                  "explain why the same heat is worth more in winter than in summer"
+                ],
+                "prerequisites": [
+                  "therm-carnot-ceiling",
+                  "therm-entropy-earned-from-inequality"
+                ],
+                "sources": [
+                  "thermo-ch07-ground"
+                ],
+                "blockCounts": {
+                  "para": 45,
+                  "heading": 6,
+                  "callout": 4,
+                  "figure": 5,
+                  "example": 5,
+                  "equation": 2,
+                  "table": 1,
+                  "derivation": 1,
+                  "terms": 2,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 4
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 13
+              },
+              {
+                "id": "therm-exergy-destroyed-entropy-generated",
+                "number": "7.2",
+                "title": "Exergy Destroyed and Entropy Generated",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6210,
+                "readMins": 31,
+                "concepts": [
+                  "exergy destruction",
+                  "entropy generation",
+                  "the Gouy-Stodola theorem",
+                  "reversible work",
+                  "the decrease-of-exergy principle",
+                  "the exergy balance",
+                  "lost work"
+                ],
+                "objectives": [
+                  "state the Gouy-Stodola theorem and its two routes",
+                  "price the destroyed exergy of the witness engine two independent ways",
+                  "read exergy transfers by heat, work and mass",
+                  "apply the exergy balance to closed systems and devices",
+                  "explain the decrease-of-exergy principle as the universe’s ledger",
+                  "price lost work on real devices: throttles, free expansion, gearboxes and heat exchangers"
+                ],
+                "prerequisites": [
+                  "therm-entropy-generation-priced",
+                  "therm-exergy-work-potential"
+                ],
+                "sources": [
+                  "thermo-ch07-ground"
+                ],
+                "blockCounts": {
+                  "para": 39,
+                  "heading": 6,
+                  "callout": 4,
+                  "figure": 5,
+                  "example": 4,
+                  "derivation": 1,
+                  "table": 1,
+                  "equation": 1,
+                  "list": 1,
+                  "terms": 2,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 4
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 13
+              },
+              {
+                "id": "therm-second-law-efficiency",
+                "number": "7.3",
+                "title": "Second-Law Efficiency",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6239,
+                "readMins": 31,
+                "concepts": [
+                  "second-law efficiency",
+                  "first-law efficiency",
+                  "reversible benchmark",
+                  "exergy recovered",
+                  "exergy supplied",
+                  "COP reversal",
+                  "the honest efficiency"
+                ],
+                "objectives": [
+                  "say why first-law efficiency alone can mislead",
+                  "define second-law efficiency as exergy recovered over exergy supplied",
+                  "compute η_II of a heat engine both ways: η_th/η_rev and W/X_in",
+                  "compute the second-law efficiency of refrigerators and heat pumps from COP ratios",
+                  "price the adiabatic turbine’s η_II and prove it equals the isentropic efficiency",
+                  "read the resistance heater’s honesty census"
+                ],
+                "prerequisites": [
+                  "therm-exergy-destroyed-entropy-generated",
+                  "therm-isentropic-processes-efficiency"
+                ],
+                "sources": [
+                  "thermo-ch07-ground"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 22,
+                  "callout": 5,
+                  "figure": 5,
+                  "derivation": 1,
+                  "equation": 1,
+                  "example": 5,
+                  "terms": 2,
+                  "table": 1,
+                  "list": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 18686
           },
           {
             "number": 8,
@@ -115604,14 +115800,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 754,
-      "totalLines": 946749,
+      "srcFilesTracked": 755,
+      "totalLines": 947937,
       "byArea": {
         "src/app (routes, pages)": 3735,
         "other": 16747,
         "src/components/library (reader platform)": 9402,
         "src/components/ui (shadcn primitives)": 5444,
-        "src/data/library (content model + books)": 900538,
+        "src/data/library (content model + books)": 901726,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -115855,374 +116051,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -231276,34 +231110,237 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "1f6c6d9e761ceac5bea803a4ac4039a24e143174",
+      "short": "1f6c6d9e",
+      "date": "2026-12-31 21:07",
+      "message": "svg upgrade: WORK_INVENTORY regenerated on the merged tree (union of the chem RUN 26 seats + the fm ch-01 svg-upgrade run; deterministic builder output)",
+      "filesChanged": 1,
+      "insertions": 246,
+      "deletions": 3,
+      "files": [
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 246,
+          "del": 3
+        }
+      ]
+    },
+    {
+      "sha": "a94dc2de8d6bab317e9d0e8435f0e897064d852c",
+      "short": "a94dc2de",
+      "date": "2026-12-31 21:07",
+      "message": "svg upgrade: RUN 1 push record — sync dcb7069a+1f6c6d9e first-try after the rebase, ls-remote verified; pointer history carries the shas; ch-02 rides the next fire",
+      "filesChanged": 3,
+      "insertions": 4,
+      "deletions": 2,
+      "files": [
+        {
+          "path": "docs/project/SVG_UPGRADE_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SVG_UPGRADE_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "b9d17c889d5bea1c216de4da27b5f564824f7a93",
+      "short": "b9d17c88",
+      "date": "2026-12-31 21:29",
+      "message": "exam-gap lane RUN 63: thermodynamics ch.7 'Exergy and Irreversibility' closed COMPLETE 3 of 3 — the ALL-SUBJECTS rotation slot 7 (18,686 counted words, engines 100/95/100, verify 134/134, pack 1,215 +3, coverage 874/874, toc 4023/4023, build 0, audit 0, e2e 144/9 recorded-debt class, mobile 390x3); born-ELI5, pin 111/111 pre-prose, keys seated free vs the live census; pointer -> RUN 64 slot 8 cs (DBMS ch.1 whole); gate row quarterly re-verify + EAPCET honest timeout; no token in any file",
+      "filesChanged": 30,
+      "insertions": 10695,
+      "deletions": 6662,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 6648,
+          "del": 6639
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 12,
+          "del": 7
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch07-wip/GROUND.md",
+          "add": 122,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch07-wip/part-therm7A.ts",
+          "add": 326,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch07-wip/part-therm7B.ts",
+          "add": 306,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch07-wip/part-therm7C.ts",
+          "add": 540,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch07-wip/pin_check_thermo7.py",
+          "add": 236,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch07-wip/quiz_census.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch07-wip/spec-therm7A.md",
+          "add": 56,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch07-wip/spec-therm7B.md",
+          "add": 56,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch07-wip/spec-therm7C.md",
+          "add": 57,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch07-wip/v-therm7A.ts",
+          "add": 183,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch07-wip/v-therm7B.ts",
+          "add": 182,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch07-wip/v-therm7C.ts",
+          "add": 182,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_thermo7.py",
+          "add": 147,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-thermo7.page.js",
+          "add": 58,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-thermo7.sh",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-thermo-ch07.ts",
+          "add": 213,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/thermodynamics/book.ts",
+          "add": 2,
+          "del": 14
+        },
+        {
+          "path": "src/data/library/books/engineering/thermodynamics/ch-07.ts",
+          "add": 1199,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.thermo-ch07.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 273,
+    "chaptersWritten": 274,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1212,
-    "wordsAuthored": 9286404,
-    "termsDefined": 10703,
-    "quizItems": 6060,
-    "exerciseQuestions": 14154,
+    "lessonsWritten": 1215,
+    "wordsAuthored": 9305090,
+    "termsDefined": 10741,
+    "quizItems": 6075,
+    "exerciseQuestions": 14199,
     "blockTotals": {
-      "para": 28212,
-      "callout": 7434,
-      "heading": 8060,
-      "list": 1027,
-      "terms": 1530,
+      "para": 28318,
+      "callout": 7447,
+      "heading": 8078,
+      "list": 1030,
+      "terms": 1536,
       "image": 157,
-      "equation": 1339,
-      "figure": 4649,
-      "derivation": 1857,
-      "table": 2418,
-      "example": 4031,
-      "quiz": 1212,
-      "exercises": 1216,
-      "formula": 3313,
+      "equation": 1343,
+      "figure": 4664,
+      "derivation": 1860,
+      "table": 2421,
+      "example": 4045,
+      "quiz": 1215,
+      "exercises": 1219,
+      "formula": 3325,
       "algorithm": 587,
       "definition": 3,
       "theorem": 1,
