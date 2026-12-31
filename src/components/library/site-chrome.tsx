@@ -70,8 +70,8 @@ function PrimaryNav() {
                 className={cn(
                   'flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition-all active:scale-[0.97]',
                   active
-                    ? 'bg-gradient-to-b from-[oklch(0.635_0.178_258)] to-[oklch(0.545_0.186_258)] text-white shadow-[inset_0_1px_0_oklch(1_0_0/0.3),0_4px_12px_-4px_oklch(0.5_0.19_258/0.55)] dark:from-[oklch(0.72_0.16_258)] dark:to-[oklch(0.63_0.168_258)]'
-                    : 'text-muted-foreground hover:bg-accent/70 hover:text-foreground',
+                    ? 'bg-white/60 text-foreground shadow-[inset_0_1px_0_oklch(1_0_0/0.7),0_4px_12px_-4px_oklch(0.3_0.06_260/0.3)] dark:bg-white/[0.16] dark:text-white dark:shadow-[inset_0_1px_0_oklch(1_0_0/0.5),0_4px_12px_-4px_oklch(0_0_0/0.5)]'
+                    : 'text-foreground/75 hover:bg-white/40 hover:text-foreground dark:text-white/75 dark:hover:bg-white/10',
                 )}
               >
                 <Icon className="h-4 w-4 shrink-0" aria-hidden />
@@ -235,7 +235,7 @@ export function SiteHeader() {
 
 export function SiteFooter({ firstBookId = 'foundation-mathematics' }: { firstBookId?: string }) {
   return (
-    <footer className="mt-auto px-3 pb-3 pt-2 sm:px-4 sm:pb-4">
+    <footer className="site-footer mt-auto px-3 pb-3 pt-2 sm:px-4 sm:pb-4">
       <div className="lg mx-auto w-full max-w-page rounded-[1.35rem]">
         <div className="grid w-full grid-cols-1 gap-6 px-6 py-7 sm:grid-cols-[minmax(0,1fr)_auto]">
         <div>

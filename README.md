@@ -36,10 +36,26 @@ The whole site speaks Apple's **Liquid Glass** material language
   top-left (inset highlight stacks), a pointer-tracked glare that
   follows the cursor across every `.lg-card` (`--mx/--my` from
   `GlassRuntime`), and a one-shot sheen sweep on hover.
-- **The aurora.** A fixed scene of five drifting colour blobs + film
-  grain behind everything, so the glass has something worth
-  refracting. Transform-only animations; stops for
-  `prefers-reduced-motion`.
+- **Near-colorless glass that borrows its colour.** Panels carry
+  almost no tint of their own — `blur() saturate() brightness()`, and
+  in dark mode a `contrast()` pass that brightens dark regions while
+  taming bright ones (exactly how an iPhone pill darkens over a gold
+  tile and lightens over black). The colour you see IS the content
+  behind, pulled through a glass-thickness gradient (light top, shade
+  bottom) and a crisp 1px rim.
+- **The aurora.** A fixed scene of five distinct drifting colour
+  fields (violet, teal, gold, blue, magenta) + film grain behind
+  everything, so every glass element picks up a different colour as it
+  moves over them. Dark is the showcase (the default theme); light
+  keeps the same saturated fields. Transform-only animations; stops
+  for `prefers-reduced-motion`.
+- **Tinted glass tiles** (`.lg-tint`) — the big coloured slabs with
+  large serif titles that the book shelves use, each tinted by its
+  book's own accent colour; **icon circles** (`.lg-icon`) — the vivid
+  solid badges that lead every pill; **the floating dock** (`.lg-dock`)
+  — iOS 26's tab bar: a capsule of quick-action pills tinted by
+  whatever scrolls beneath it, hidden on reader routes so nothing
+  floats over prose.
 - **Accessibility mirrors Apple's system settings**: Reduce
   Transparency and Increase Contrast collapse the glass to solid,
   legible surfaces; focus rings stay strong.
@@ -47,7 +63,9 @@ The whole site speaks Apple's **Liquid Glass** material language
 Material classes (see `src/app/globals.css`): `.lg` base panel,
 `.lg-chrome` floating chrome, `.lg-card` interactive card (glare +
 sheen), `.lg-thin` chip glass, `.lg-side` reading-furniture glass,
-`.lg-paper` the reading surface, `.lg-gradient-text` the accent voice.
+`.lg-tint` coloured tile, `.lg-icon` icon circle, `.lg-dock` the
+floating dock, `.lg-paper` the reading surface, `.lg-gradient-text`
+the accent voice.
 Engine pieces live in `src/components/library/glass.tsx`
 (`<GlassFilters/>`, `<GlassScene/>`, `<GlassRuntime/>`); regenerate the
 displacement map with `python3 scripts/gen-glass-displacement.py` then

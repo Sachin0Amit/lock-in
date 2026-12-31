@@ -30,8 +30,15 @@ import { Progress } from '@/components/ui/progress'
 import { paths, type LessonStub, type LibrarySnapshot, type ShelfBook } from '@/data/library/derive'
 import { BookCover } from './book-view'
 import { DISCIPLINE_ICONS, StatusBadge } from './bits'
+import { disciplines as DISCIPLINE_LIST } from '@/data/library/disciplines'
+
+const DISCIPLINE_TITLES: Record<string, string> = Object.fromEntries(
+  DISCIPLINE_LIST.map((d) => [d.id, d.title]),
+)
 import { useProgress } from './progress-store'
 import { RevisionBanner } from '@/components/revision/revision-banner'
+import { IconCircle } from '@/components/ui/icon-circle'
+import { GLASS_COLORS } from './glass'
 
 /* ---------------------------------------------------------------- */
 /* Hero — the living shelf visual                                     */
@@ -48,7 +55,8 @@ function ShelfVisual({ snapshot }: { snapshot: LibrarySnapshot }) {
   return (
     <div
       aria-hidden
-      className="lg lg-card relative hidden select-none self-center overflow-hidden rounded-[1.6rem] p-6 lg:block"
+      className="lg-tint relative hidden select-none self-center overflow-hidden rounded-[1.75rem] p-6 lg:block"
+      style={{ ['--tint' as string]: 'oklch(0.55 0.17 300)' }}
     >
       <div className="paper-dots pointer-events-none absolute inset-0" />
       <div className="relative flex h-[236px] items-end justify-center gap-2.5">
@@ -88,7 +96,7 @@ function ShelfVisual({ snapshot }: { snapshot: LibrarySnapshot }) {
       </div>
       {/* the shelf itself */}
       <div className="relative mt-3.5 h-2.5 rounded-full bg-gradient-to-r from-[oklch(0.60_0.18_258)]/45 via-[oklch(0.62_0.18_285)]/60 to-[oklch(0.70_0.18_330)]/45 shadow-[0_3px_8px_-2px_oklch(0_0_0/0.25)]" />
-      <p className="relative mx-auto mt-3.5 max-w-[26ch] text-center text-[11px] leading-4 text-muted-foreground">
+      <p className="relative mx-auto mt-3.5 max-w-[28ch] text-center text-xs leading-5 text-foreground/80 dark:text-white/80">
         One shelf is live — {planned.length} more being written, one chapter at a time.
       </p>
     </div>
@@ -131,24 +139,24 @@ function Hero({ snapshot }: { snapshot: LibrarySnapshot }) {
 
           <div className="mt-8 flex flex-wrap gap-3">
             {target ? (
-              <Button asChild size="lg" className="h-11 gap-2 px-6">
+              <Button asChild variant="glass" size="lg" className="gap-3 pl-1.5 pr-6">
                 <Link href={paths.lesson(target.bookId, target.id)}>
-                  <PlayCircle className="h-4.5 w-4.5" aria-hidden />
+                  <IconCircle icon={PlayCircle} color={GLASS_COLORS.blue} />
                   {resume ? `Continue — ${resume.number}` : 'Start reading'}
                 </Link>
               </Button>
             ) : (
-              <Button asChild size="lg" className="h-11 gap-2 px-6">
+              <Button asChild variant="glass" size="lg" className="gap-3 pl-1.5 pr-6">
                 <a href="#shelves">
-                  <PlayCircle className="h-4.5 w-4.5" aria-hidden />
+                  <IconCircle icon={PlayCircle} color={GLASS_COLORS.blue} />
                   Start reading
                 </a>
               </Button>
             )}
-            <Button asChild variant="outline" size="lg" className="h-11 gap-2 px-6">
+            <Button asChild variant="glass" size="lg" className="gap-3 pl-1.5 pr-6">
               <a href="#shelves">
+                <IconCircle icon={ArrowDown} color={GLASS_COLORS.teal} />
                 Browse the shelves
-                <ArrowDown className="h-4 w-4" aria-hidden />
               </a>
             </Button>
           </div>
@@ -265,25 +273,37 @@ function BookCard({ book, lessons }: { book: ShelfBook; lessons: LessonStub[] })
   const completed = writtenLessons.filter((l) => completedMap[l.id]).length
   const percent = writtenLessons.length ? Math.round((completed / writtenLessons.length) * 100) : 0
 
+  /* the tile is tinted by the book's own accent — the "Pdf Files" /
+     "Tools" slabs of the reference, each one a different coloured glass */
   return (
     <Link
       href={paths.book(book.id)}
-      className="lg lg-card group flex w-full gap-5 rounded-[1.25rem] p-4 text-left hover:-translate-y-1 sm:p-5"
+      className="lg-tint lg-tint-card group relative flex min-h-[17rem] w-full flex-col justify-end overflow-hidden rounded-[1.75rem] px-6 pb-6 pt-28 text-left hover:-translate-y-1"
+      style={{ ['--tint' as string]: book.accent[0] }}
     >
-      <div className="w-24 shrink-0 self-start">
+      <div className="absolute left-6 top-6 flex flex-col items-start gap-2">
+        <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-foreground/70 dark:text-white/70">
+          {DISCIPLINE_TITLES[book.discipline] ?? 'Library'}
+        </span>
+        <StatusBadge status={book.status} />
+      </div>
+      {/* the cover floats top-right, tilted the way the reference's
+          document icons sit on its tiles */}
+      <div className="absolute right-7 top-7 w-[4.75rem] rotate-[7deg] drop-shadow-[0_14px_18px_oklch(0_0_0/0.35)] transition-transform duration-500 ease-out group-hover:-translate-y-1.5 group-hover:rotate-[3deg]">
         <BookCover book={book} />
       </div>
-      <div className="flex min-w-0 flex-1 flex-col">
-        <div className="flex flex-wrap items-center gap-2">
-          <h3 className="text-[1.05rem] font-semibold leading-snug tracking-tight group-hover:text-primary">
-            {book.title}
-          </h3>
-          <StatusBadge status={book.status} />
-        </div>
-        <p className="mt-1 line-clamp-2 text-sm leading-6 text-muted-foreground">
+      <div className="relative">
+        <h3
+          className={`font-reading font-bold leading-[1.05] tracking-tight text-foreground dark:text-white ${
+            book.title.length > 22 ? 'text-[1.6rem]' : 'text-[2rem]'
+          }`}
+        >
+          {book.title}
+        </h3>
+        <p className="mt-2 line-clamp-2 max-w-[32ch] text-sm leading-6 text-foreground/85 dark:text-white/90">
           {book.subtitle ?? book.description}
         </p>
-        <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-3 text-xs text-muted-foreground">
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-foreground/85 dark:text-white/92">
           <span className="inline-flex items-center gap-1">
             <BookOpenCheck className="h-3.5 w-3.5" aria-hidden /> {stats.written} written
           </span>
@@ -295,8 +315,8 @@ function BookCard({ book, lessons }: { book: ShelfBook; lessons: LessonStub[] })
           </span>
         </div>
         {writtenLessons.length > 0 && (
-          <div className="mt-2.5">
-            <Progress value={percent} className="h-1.5" aria-label="Progress" />
+          <div className="mt-3">
+            <Progress value={percent} className="h-1.5 bg-white/25 dark:bg-white/25" aria-label="Progress" />
           </div>
         )}
       </div>
