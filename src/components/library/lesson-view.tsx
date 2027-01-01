@@ -287,9 +287,9 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
             </span>
           </nav>
 
-          {/* Lesson header — Cengage chapter-opener family (green ink) */}
-          <header className="mb-8 border-t-2 border-[var(--book-green)] pt-4">
-            <p className="mb-2 text-sm font-bold uppercase tracking-[0.18em] text-[var(--book-green-ink)]">
+          {/* Lesson header — chapter-opener family */}
+          <header className="mb-8 border-t-[1.5px] border-[var(--book-green)] pt-4">
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-[var(--book-green-ink)] sm:text-sm">
               Lesson {lesson.number}
             </p>
             <h1 className="font-reading text-3xl font-bold leading-tight tracking-tight text-[var(--book-green-ink)] sm:text-4xl">
@@ -309,7 +309,7 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
                   <Badge
                     key={c}
                     variant="outline"
-                    className="h-auto whitespace-normal rounded-lg border-[var(--book-sage-line)] bg-[var(--book-sage)]/60 font-normal text-[var(--book-green-ink)] text-left leading-relaxed"
+                    className="h-auto whitespace-normal rounded-full border-[var(--book-sage-line)] bg-[var(--book-sage)] px-2.5 py-0.5 text-left text-[12px] font-medium leading-relaxed text-[var(--book-green-ink)]"
                   >
                     {c}
                   </Badge>
@@ -319,7 +319,7 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
 
             {/* Prerequisites */}
             {prereqs.length > 0 && (
-              <div className="mt-5 rounded-lg border px-5 py-4">
+              <div className="mt-5 rounded-2xl border border-border bg-muted/35 px-5 py-4">
                 <p className="mb-2 text-sm font-semibold">Before this lesson</p>
                 <div className="flex flex-wrap items-center gap-2">
                   {prereqs.map((p) => {
@@ -355,7 +355,7 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
             )}
 
             {lesson.objectives && (
-              <div className="mt-5 rounded-lg border border-[var(--book-sage-line)] bg-[var(--book-sage)] px-5 py-4">
+              <div className="mt-5 rounded-2xl border border-[var(--book-sage-line)] bg-[var(--book-sage)] px-5 py-4">
                 <p className="mb-1.5 text-sm font-semibold text-[var(--book-green-ink)]">
                   By the end of this lesson you will be able to
                 </p>

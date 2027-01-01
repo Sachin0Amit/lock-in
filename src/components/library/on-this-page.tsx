@@ -61,7 +61,7 @@ export function OnThisPage({
                 document.getElementById(h.id)?.scrollIntoView({ behavior: 'smooth' })
                 setActive(h.id)
               }}
-              className={`block rounded-xl px-2.5 py-1.5 text-[13px] leading-snug transition-colors ${
+              className={`block rounded-xl px-2.5 py-1.5 text-[13px] leading-snug transition-all duration-200 ${
                 active === h.id
                   ? 'glass-thumb font-semibold text-foreground'
                   : 'text-muted-foreground hover:bg-black/[0.04] hover:text-foreground dark:hover:bg-white/[0.08]'

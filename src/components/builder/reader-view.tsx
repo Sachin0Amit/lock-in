@@ -437,7 +437,10 @@ export function ReaderView() {
         <div className="min-w-0">
           <article className="reading-sheet mx-auto min-h-[calc(100vh-1.5rem)] w-full max-w-[84rem] lg:px-14 xl:px-16">
             {/* breadcrumb */}
-            <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
+            <nav
+              aria-label="Breadcrumb"
+              className="glass-pill mb-6 inline-flex max-w-full flex-wrap items-center gap-1.5 px-3 py-1 text-xs font-medium text-muted-foreground"
+            >
               <Link href="/my-books" className="hover:text-foreground hover:underline">My Custom Books</Link>
               <ChevronRight className="h-3.5 w-3.5" aria-hidden />
               <Link href={`/my-books/${book.id}`} className="hover:text-foreground hover:underline">{book.title}</Link>
@@ -465,9 +468,9 @@ export function ReaderView() {
               </div>
             ) : lessonData ? (
               <>
-                {/* lesson header — same Cengage family as the library reader */}
-                <header className="mb-8 border-t-2 border-[var(--book-green)] pt-4">
-                  <p className="mb-2 text-sm font-bold uppercase tracking-[0.18em] text-[var(--book-green-ink)]">
+                {/* lesson header — chapter-opener family */}
+                <header className="mb-8 border-t-[1.5px] border-[var(--book-green)] pt-4">
+                  <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-[var(--book-green-ink)] sm:text-sm">
                     Lesson {lessonData.record.lessonNumber}
                   </p>
                   <h1 className="font-reading text-3xl font-bold leading-tight tracking-tight text-[var(--book-green-ink)] sm:text-4xl">
@@ -499,7 +502,7 @@ export function ReaderView() {
                   )}
 
                   {lessonData.record.prerequisites.length > 0 && (
-                    <div className="mt-5 rounded-lg border px-5 py-4">
+                    <div className="mt-5 rounded-2xl border border-border bg-muted/35 px-5 py-4">
                       <p className="mb-2 text-sm font-semibold">Before this lesson</p>
                       <div className="flex flex-wrap items-center gap-2">
                         {lessonData.record.prerequisites.map((pid) => {
@@ -526,7 +529,7 @@ export function ReaderView() {
                   )}
 
                   {lessonData.lesson.objectives && lessonData.lesson.objectives.length > 0 && (
-                    <div className="mt-5 rounded-lg border border-[var(--book-sage-line)] bg-[var(--book-sage)] px-5 py-4">
+                    <div className="mt-5 rounded-2xl border border-[var(--book-sage-line)] bg-[var(--book-sage)] px-5 py-4">
                       <p className="mb-1.5 text-sm font-semibold text-[var(--book-green-ink)]">
                         By the end of this lesson you will be able to
                       </p>

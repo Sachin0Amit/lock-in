@@ -114,11 +114,11 @@
   --sidebar-ring: oklch(0.56 0.21 256);
   /* reading serif stack */
   --font-reading: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
-  /* Cengage-style book palette inside the reading pane */
-  --book-green: oklch(0.5 0.105 152);
-  --book-green-ink: oklch(0.42 0.095 152);
-  --book-sage: oklch(0.955 0.022 152);
-  --book-sage-line: oklch(0.85 0.045 152);
+  /* Website-harmonized sapphire textbook palette inside the reading pane */
+  --book-green: oklch(0.47 0.19 256);
+  --book-green-ink: oklch(0.39 0.175 256);
+  --book-sage: oklch(0.948 0.025 248 / 0.86);
+  --book-sage-line: oklch(0.81 0.052 250 / 0.76);
 
   /* ---------- iOS 26 Cut-Crystal Liquid Glass tokens (light) ---------- */
   --lg-clear-bg: linear-gradient(180deg var(--in-oklab), oklch(1 0 0 / 0.68) 0%, oklch(0.992 0.006 242 / 0.44) 48%, oklch(0.985 0.008 252 / 0.36) 100%);
@@ -162,15 +162,17 @@
     inset 0 -1px 0 0 oklch(0.2 0.03 252 / 0.06),
     0 3px 10px -2px oklch(0.18 0.035 255 / 0.16);
   --lg-sheen-color: oklch(1 0 0 / 0.65);
-  /* Reading sheet — calm crystal-clear warm paper framed inside soft bevel */
-  --paper: oklch(0.997 0.003 86);
-  --paper-solid: oklch(0.997 0.003 86);
-  --paper-border: oklch(0.22 0.02 70 / 0.12);
-  --paper-highlight: inset 0 1.5px 0 0 oklch(1 0 0 / 0.98);
+  /* Reading sheet — crisp porcelain pearl crystal paper matching site atmosphere */
+  --paper: oklch(0.996 0.004 248 / 0.9);
+  --paper-solid: oklch(0.997 0.003 248);
+  --paper-border: oklch(0.16 0.032 252 / 0.12);
+  --paper-highlight:
+    inset 0 1.5px 0.5px 0 oklch(1 0 0 / 0.98),
+    inset 0 -1px 0 0 oklch(0.2 0.04 250 / 0.04);
   --paper-shadow:
-    0 0 0 0.5px oklch(0.2 0.02 70 / 0.06),
-    0 6px 18px -6px oklch(0.22 0.02 70 / 0.08),
-    0 28px 68px -28px oklch(0.22 0.025 70 / 0.16);
+    0 0 0 0.5px oklch(0.16 0.03 255 / 0.06),
+    0 6px 18px -6px oklch(0.18 0.035 255 / 0.08),
+    0 28px 68px -26px oklch(0.2 0.045 255 / 0.18);
 }
 
 @supports (background: linear-gradient(in oklab, white, black)) {
@@ -214,10 +216,11 @@
   --sidebar-accent-foreground: oklch(0.95 0.015 245);
   --sidebar-border: oklch(1 0 0 / 0.13);
   --sidebar-ring: oklch(0.715 0.17 248);
-  --book-green: oklch(0.66 0.115 152);
-  --book-green-ink: oklch(0.76 0.105 152);
-  --book-sage: oklch(0.28 0.024 152);
-  --book-sage-line: oklch(0.42 0.05 152);
+  /* Website-harmonized sapphire textbook palette (dark obsidian) */
+  --book-green: oklch(0.51 0.18 256);
+  --book-green-ink: oklch(0.79 0.125 245);
+  --book-sage: oklch(0.24 0.038 254 / 0.52);
+  --book-sage-line: oklch(0.52 0.068 250 / 0.36);
 
   /* ---------- iOS 26 Titanium Obsidian Liquid Glass tokens (dark) ---------- */
   --lg-clear-bg: linear-gradient(180deg var(--in-oklab), oklch(1 0 0 / 0.155) 0%, oklch(0.9 0.02 250 / 0.055) 48%, oklch(1 0 0 / 0.04) 100%);
@@ -261,11 +264,17 @@
     inset 0 -1px 0 0 oklch(0.75 0.05 245 / 0.12),
     0 4px 14px -2px oklch(0 0 0 / 0.58);
   --lg-sheen-color: oklch(1 0 0 / 0.22);
-  --paper: oklch(0.168 0.008 65);
-  --paper-solid: oklch(0.168 0.008 65);
-  --paper-border: oklch(1 0 0 / 0.13);
-  --paper-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.12);
-  --paper-shadow: 0 28px 72px -28px oklch(0 0 0 / 0.88), 0 6px 18px -6px oklch(0 0 0 / 0.5);
+  /* Reading sheet — cool titanium obsidian glass paper matching dark site */
+  --paper: oklch(0.14 0.015 256 / 0.88);
+  --paper-solid: oklch(0.132 0.014 256);
+  --paper-border: oklch(1 0 0 / 0.14);
+  --paper-highlight:
+    inset 0 1.5px 0.5px 0 oklch(1 0 0 / 0.24),
+    inset 0 0 28px 0 oklch(0.72 0.08 248 / 0.04);
+  --paper-shadow:
+    0 0 0 0.5px oklch(1 0 0 / 0.1),
+    0 10px 26px -10px oklch(0 0 0 / 0.65),
+    0 32px 76px -26px oklch(0 0 0 / 0.92);
 }
 
 @layer base {
@@ -721,14 +730,30 @@ dialog,
   }
 }
 
-/* Reading sheet — calm crisp textbook paper inside floating UI, zero warp */
+/* Reading sheet — translucent porcelain / obsidian crystal paper matching site chrome, zero warp */
 .reading-sheet {
   position: relative;
-  background: var(--paper);
+  background: linear-gradient(
+    162deg var(--in-oklab),
+    oklch(1 0 0 / 0.935) 0%,
+    oklch(0.992 0.006 248 / 0.885) 58%,
+    oklch(0.986 0.01 252 / 0.855) 100%
+  );
+  background-clip: padding-box;
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  backdrop-filter: blur(22px) saturate(165%);
   border: 1px solid var(--paper-border);
   border-radius: 26px;
   box-shadow: var(--paper-highlight), var(--paper-shadow);
   padding: 1.35rem 1.15rem 1.5rem;
+}
+.dark .reading-sheet {
+  background: linear-gradient(
+    162deg var(--in-oklab),
+    oklch(0.175 0.019 256 / 0.9) 0%,
+    oklch(0.128 0.014 256 / 0.87) 58%,
+    oklch(0.108 0.013 256 / 0.89) 100%
+  );
 }
 @media (min-width: 640px) {
   .reading-sheet {
@@ -757,8 +782,13 @@ dialog,
   color: #1c1917;
   box-shadow: inset 0 1px 2px oklch(0 0 0 / 0.04);
 }
+.dark .svg-glass-frame {
+  background: oklch(1 0 0 / 0.055);
+  border-color: oklch(1 0 0 / 0.14);
+}
 .dark .svg-plate {
-  border-color: oklch(0.65 0.02 80 / 0.35);
+  border-color: oklch(1 0 0 / 0.18);
+  box-shadow: 0 8px 22px -10px oklch(0 0 0 / 0.6);
 }
 
 [class~="bg-popover"] {
@@ -782,9 +812,13 @@ dialog,
 .lesson-body {
   font-size: calc(1.0625rem * var(--fs, 1));
   line-height: 1.75;
+  overflow-wrap: break-word;
   --card: var(--paper-solid);
   --popover: var(--paper-solid);
   --background: var(--paper-solid);
+}
+.dark .lesson-body {
+  color: oklch(0.935 0.008 248);
 }
 
 .lesson-body .lesson-p {
@@ -795,16 +829,16 @@ dialog,
    that spans the column (owner directive 2026-11-03; authors keep writing
    Title Case — the reader uppercases it). */
 .lesson-body .lesson-h2 {
-  margin: 2.3rem 0 0.8rem;
-  padding-top: 0.5rem;
+  margin: 2.5rem 0 0.85rem;
+  padding-top: 0.6rem;
   padding-bottom: 0;
-  border-top: 2px solid var(--book-green);
+  border-top: 1.5px solid var(--book-green);
   border-bottom: none;
   font-family: var(--font-reading);
-  font-size: 1.2em;
+  font-size: 1.18em;
   font-weight: 700;
   line-height: 1.32;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.055em;
   text-transform: uppercase;
   color: var(--book-green-ink);
 }
@@ -840,7 +874,8 @@ dialog,
   margin: 1.4rem 0;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 0.15rem 0;
+  padding: 0.25rem 0;
+  scrollbar-width: thin;
 }
 
 .math-display .katex-display {

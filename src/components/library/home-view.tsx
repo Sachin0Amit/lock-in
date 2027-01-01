@@ -105,9 +105,9 @@ function Hero({ snapshot }: { snapshot: LibrarySnapshot }) {
   const target = resume ?? start
 
   const statItems = [
-    { label: 'Disciplines', value: stats.disciplines },
-    { label: 'Books', value: stats.books },
-    { label: 'Lessons written', value: stats.written },
+    { label: 'Disciplines', value: stats.disciplines.toLocaleString() },
+    { label: 'Books', value: stats.books.toLocaleString() },
+    { label: 'Lessons written', value: stats.written.toLocaleString() },
     { label: 'Words authored', value: stats.words.toLocaleString() },
   ]
 

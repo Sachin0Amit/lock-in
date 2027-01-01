@@ -45,13 +45,13 @@ import { reportMistakeOutcome } from '@/lib/practice/client-api'
 const CALLOUT_STYLES: Record<CalloutTone, { label: string; box: string; ink: string }> = {
   insight: {
     label: 'Note',
-    box: 'border-amber-300/70 bg-amber-50/80 dark:border-amber-800/60 dark:bg-amber-950/30',
-    ink: 'text-amber-900 dark:text-amber-200',
+    box: 'border-amber-300/65 bg-amber-50/75 dark:border-amber-500/28 dark:bg-amber-500/[0.08]',
+    ink: 'text-amber-900 dark:text-amber-300',
   },
   warn: {
     label: 'Caution',
-    box: 'border-rose-300/70 bg-rose-50/80 dark:border-rose-800/60 dark:bg-rose-950/30',
-    ink: 'text-rose-900 dark:text-rose-200',
+    box: 'border-rose-300/65 bg-rose-50/75 dark:border-rose-500/28 dark:bg-rose-500/[0.08]',
+    ink: 'text-rose-900 dark:text-rose-300',
   },
   definition: {
     label: 'Definition',
@@ -60,18 +60,18 @@ const CALLOUT_STYLES: Record<CalloutTone, { label: string; box: string; ink: str
   },
   theorem: {
     label: 'Theorem',
-    box: 'border-stone-400/70 bg-stone-100/90 dark:border-stone-600/60 dark:bg-stone-800/40',
-    ink: 'text-stone-800 dark:text-stone-200',
+    box: 'border-slate-300/80 bg-slate-100/75 dark:border-white/15 dark:bg-white/[0.055]',
+    ink: 'text-slate-800 dark:text-slate-200',
   },
   historical: {
     label: 'Historical note',
-    box: 'border-orange-300/70 bg-orange-50/80 dark:border-orange-800/60 dark:bg-orange-950/30',
-    ink: 'text-orange-900 dark:text-orange-200',
+    box: 'border-orange-300/65 bg-orange-50/70 dark:border-orange-400/28 dark:bg-orange-400/[0.08]',
+    ink: 'text-orange-900 dark:text-orange-300',
   },
   exam: {
     label: 'Exam corner',
-    box: 'border-teal-300/70 bg-teal-50/80 dark:border-teal-800/60 dark:bg-teal-950/30',
-    ink: 'text-teal-900 dark:text-teal-200',
+    box: 'border-cyan-300/70 bg-cyan-50/75 dark:border-cyan-400/28 dark:bg-cyan-400/[0.08]',
+    ink: 'text-cyan-900 dark:text-cyan-300',
   },
 }
 
@@ -88,7 +88,7 @@ function CalloutBlock({
 }) {
   const s = CALLOUT_STYLES[tone]
   return (
-    <aside className={`my-6 rounded-lg border px-5 py-3.5 ${s.box}`}>
+    <aside className={`my-6 rounded-2xl border px-5 py-3.5 ${s.box}`}>
       <div className="mb-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
         <span className={`text-[0.68rem] font-bold uppercase tracking-[0.16em] ${s.ink}`}>
           {s.label}
@@ -252,7 +252,7 @@ function ExampleBlock({
         </span>
         <span className="h-px flex-1 bg-[var(--book-sage-line)]" aria-hidden />
       </div>
-      <p className="mt-2.5 rounded-lg bg-[var(--book-sage)] px-5 py-3 font-reading text-[0.98em] font-semibold leading-7 text-foreground/95">
+      <p className="mt-2.5 rounded-2xl border border-[var(--book-sage-line)]/70 bg-[var(--book-sage)] px-5 py-3 font-reading text-[0.98em] font-semibold leading-7 text-foreground/95">
         <RichText text={title} host={hl ? `${hl}.t` : undefined} />
       </p>
       <div className="mt-4">
@@ -300,7 +300,7 @@ function DerivationBlock({
             </li>
           ))}
         </ol>
-        <div className="mt-2 rounded-md border border-[var(--book-green)]/40 bg-[var(--book-sage)] px-4 py-3">
+        <div className="mt-2 rounded-2xl border border-[var(--book-sage-line)] bg-[var(--book-sage)] px-4 py-3">
           <span className="mr-2 rounded bg-[var(--book-green)] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
             Result
           </span>
@@ -329,7 +329,7 @@ function FormulaBlock({
   hl?: string
 }) {
   return (
-    <aside className="my-6 overflow-hidden rounded-lg border border-[var(--book-sage-line)]">
+    <aside className="my-6 overflow-hidden rounded-2xl border border-[var(--book-sage-line)]">
       <div className="flex items-center gap-2 border-b border-[var(--book-sage-line)] bg-[var(--book-sage)] px-4 py-2">
         <Sigma className="h-4 w-4 shrink-0 text-[var(--book-green-ink)]" aria-hidden />
         <span className="text-sm font-semibold tracking-wide text-[var(--book-green-ink)]">
@@ -364,14 +364,14 @@ function AlgorithmBlock({
   hl?: string
 }) {
   return (
-    <section className="my-7 overflow-hidden rounded-lg border border-stone-300/80 dark:border-stone-700">
+    <section className="my-7 overflow-hidden rounded-2xl border border-border">
       <header className="border-b border-[var(--book-sage-line)] bg-[var(--book-sage)] px-5 py-2.5">
         <div className="flex items-center gap-2">
           <ListOrdered className="h-4 w-4 text-[var(--book-green-ink)]" aria-hidden />
           <h3 className="font-reading text-base font-semibold text-[var(--book-green-ink)]">Algorithm — {title}</h3>
         </div>
       </header>
-      <div className="overflow-x-auto px-5 py-4">
+      <div className="overflow-x-auto bg-card/40 px-5 py-4">
         <ol className="min-w-max list-none space-y-1.5 font-mono text-sm leading-6">
           {lines.map((l, i) => (
             <li key={i} className="flex gap-3">
@@ -387,7 +387,7 @@ function AlgorithmBlock({
         </ol>
       </div>
       {note && (
-        <p className="border-t border-stone-300/70 bg-muted/30 px-5 py-2.5 text-sm leading-6 text-muted-foreground dark:border-stone-700">
+        <p className="border-t border-border bg-muted/40 px-5 py-2.5 text-sm leading-6 text-muted-foreground">
           <RichText text={note} host={hl ? `${hl}.n` : undefined} />
         </p>
       )}
@@ -455,7 +455,7 @@ function QuizBlock({
   }
 
   return (
-    <section className="my-7 overflow-hidden rounded-lg border border-stone-300/80 dark:border-stone-700">
+    <section className="my-7 overflow-hidden rounded-2xl border border-border">
       <header className="flex flex-wrap items-center gap-2 bg-[var(--book-green)] px-5 py-2.5 text-white">
         <BookOpen className="h-4 w-4 text-white/90" aria-hidden />
         <h3 className="font-reading text-sm font-bold uppercase tracking-[0.14em]">
@@ -545,7 +545,7 @@ function QuizBlock({
           className={`flex flex-wrap items-center gap-3 border-t px-5 py-3.5 text-sm ${
             score === items.length
               ? 'border-emerald-400/50 bg-emerald-50/60 dark:bg-emerald-950/30'
-              : 'border-stone-300/70 bg-muted/40 dark:border-stone-700'
+              : 'border-border bg-muted/40'
           }`}
         >
           <span className="font-semibold">
@@ -631,7 +631,7 @@ function ExercisesBlock({
   }
 
   return (
-    <section className="my-7 overflow-hidden rounded-lg border border-stone-300/80 dark:border-stone-700">
+    <section className="my-7 overflow-hidden rounded-2xl border border-border">
       <header className="flex flex-wrap items-center gap-2 bg-[var(--book-green)] px-5 py-2.5 text-white">
         <h3 className="font-reading text-sm font-bold uppercase tracking-[0.14em]">
           {title ?? 'Exercises'}
@@ -671,7 +671,7 @@ function ExercisesBlock({
                       <ChevronRight className="h-3.5 w-3.5 transition-transform group-data-[state=open]:rotate-90" aria-hidden />
                       Show solution
                     </CollapsibleTrigger>
-                    <CollapsibleContent className="mt-2 rounded-md border-l-2 border-[var(--book-green)]/60 bg-[var(--book-sage)]/50 px-4 py-3 text-sm leading-7 text-foreground/90">
+                    <CollapsibleContent className="mt-2 rounded-xl border-l-2 border-[var(--book-green)]/70 bg-[var(--book-sage)]/55 px-4 py-3 text-sm leading-7 text-foreground/90">
                       <SolutionBody q={q} hl={hl ? `${hl}.x${si}.${qi}` : undefined} />
                       {lessonId && blockIndex !== undefined && (
                         <div className="mt-3 border-t border-[var(--book-sage-line)]/60 pt-2.5">
@@ -759,7 +759,7 @@ export function BlockRenderer({ blocks, lessonId }: { blocks: Block[]; lessonId?
             )
           case 'heading':
             return (
-              <h2 key={i} id={headingAnchor(b.text)} className="lesson-h2 scroll-mt-28">
+              <h2 key={i} id={headingAnchor(b.text)} className="lesson-h2 scroll-mt-6">
                 {b.text}
               </h2>
             )
@@ -767,13 +767,13 @@ export function BlockRenderer({ blocks, lessonId }: { blocks: Block[]; lessonId?
             return <CalloutBlock key={i} tone={b.tone} title={b.title} text={b.text} hl={`${i}`} />
           case 'terms':
             return (
-              <dl key={i} className="my-6 overflow-hidden rounded-lg border border-stone-300/80 dark:border-stone-700">
+              <dl key={i} className="my-6 overflow-hidden rounded-2xl border border-border">
                 {b.items.map((t, ti) => (
                   <div
                     key={ti}
                     className={`grid gap-1 px-5 py-3.5 sm:grid-cols-[minmax(9rem,auto)_1fr] sm:gap-5 ${
                       ti !== b.items.length - 1 ? 'border-b border-border/70' : ''
-                    } ${ti % 2 === 1 ? 'bg-muted/30' : ''}`}
+                    } ${ti % 2 === 1 ? 'bg-[var(--book-sage)]/45' : ''}`}
                   >
                     <dt className="font-reading text-base font-bold text-[var(--book-green-ink)]">{t.term}</dt>
                     <dd className="text-[0.92em] leading-6 text-foreground/90">
@@ -839,7 +839,7 @@ export function BlockRenderer({ blocks, lessonId }: { blocks: Block[]; lessonId?
             return (
               <figure key={i} className="my-8">
                 <div className="svg-glass-frame mx-auto max-w-4xl">
-                  <div className="relative aspect-[2/1] w-full overflow-hidden rounded-[14px] border border-stone-300/60 bg-muted dark:border-stone-600/60">
+                  <div className="relative aspect-[2/1] w-full overflow-hidden rounded-[14px] border border-border bg-muted">
                     <Image
                       src={b.src}
                       alt={b.alt}
@@ -862,7 +862,7 @@ export function BlockRenderer({ blocks, lessonId }: { blocks: Block[]; lessonId?
                     <RichText text={b.caption} host={`${i}.tb`} />
                   </figcaption>
                 )}
-                <div className="overflow-x-auto rounded-lg border">
+                <div className="overflow-x-auto rounded-2xl border border-border">
                   <Table>
                     {b.head.length > 1 && (
                       <TableHeader>
