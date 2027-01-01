@@ -1,0 +1,88 @@
+lesson_7.3
+{
+ "number": "7.3",
+ "title": "The Memory Unit at Logic Level",
+ "id": "dld-memory-unit-logic-level",
+ "prereq": [
+  "dld-rom-pla-logic-as-memory",
+  "dld-decoders-encoders",
+  "dld-register-family-shift-registers"
+ ],
+ "sources": [
+  "cs-dld-mano-ch7",
+  "cs-dld-nptel-seq"
+ ],
+ "concepts": [
+  "operational versus storage registers; the memory unit as banked storage",
+  "RAM honestly named read-write memory; the ROM distinction",
+  "the binary cell: the 8-row census on select, input and state",
+  "the address law 2^k and the decoder literal law 2^k times k",
+  "the 4x3 RAM flagship: write then read back in any order",
+  "the expansion flagship: 16Kx8 from 4Kx4 chips (8 chips, 14 = 12 + 2)",
+  "the coincident-current law of the magnetic-core honesty"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>para>heading>para>terms>heading>para>figure>para>example>para>callout>para>figure>heading>para>para>table>formula>para>para>example>heading>para>para>para>figure>callout>para>heading>para>para>formula>example>table>figure>callout>para>para>heading>para>para>callout>table>para>para>callout>para>para>terms>example>heading>para>para>para>heading>quiz>heading>exercises",
+ "blockCounts": {
+  "heading": 10,
+  "para": 29,
+  "terms": 2,
+  "figure": 4,
+  "example": 4,
+  "callout": 5,
+  "table": 3,
+  "formula": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "73a926bd49fd2003",
+  "9cb1afa83bd7e666",
+  "f070c3b588e722f7",
+  "9c27af75fa0e4caf"
+ ],
+ "quizKeys": [
+  0,
+  2,
+  4,
+  3,
+  1
+ ],
+ "exerciseAnswers": [
+  "Drive $X_1$ and $Y_2$ at $I/2$ each; six cores are half-selected and hold, nine are untouched, and the crossed core alone sees $I = I/2 + I/2$ and flips \u2014 one of sixteen selected.",
+  "X and Y drive the selection, the sense line listens; a stored 1 answers as a sense pulse on its forced way to 0 \u2014 and the rewrite cycle restores it.",
+  "Three planes, $3 \\times 16 = 48$ cores; address 11 drives the fourth-line crossing in every plane; the read returns $100$ \u2014 then the rewrite restores it.",
+  "$4 \\times 2 = 8$ chips; $16{,}384 \\times 8 = 131{,}072 = 8 \\times (4{,}096 \\times 4)$ bits on both ledgers; $14 = 12 + 2$, the high pair driving a 2-to-4 decoder (8 literals) over the four chip-select rows.",
+  "The census \u2014 MAR (where), MBR (what), Read/Write\u2032 (which way) \u2014 is spoken at every level; the cache is the static cell's non-destructive read, DRAM is the destructive read with a sense-and-rewrite: the core's ghost.",
+  "Chips: $8$, split: $14 = 12 + 2$, bits: $131{,}072$; one step out \u2014 $32$ chips, $16 = 12 + 4$ with a 4-to-16 decoder (64 literals), and $65{,}536 \\times 8 = 524{,}288$ bits, both ledgers agreeing."
+ ],
+ "termNames": [
+  "Memory unit",
+  "Word",
+  "RAM",
+  "Binary cell",
+  "MAR",
+  "MBR",
+  "Magnetic core",
+  "Coincident-current selection",
+  "Half-select",
+  "Sense line",
+  "Destructive read",
+  "Rewrite cycle"
+ ],
+ "tableShapes": [
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   3,
+   3
+  ]
+ ],
+ "words": 10534
+}

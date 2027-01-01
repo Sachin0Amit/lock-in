@@ -1,0 +1,200 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Digital Logic Design - chapter 7 "Registers, Counters and the Memory
+ * Unit" (whole-chapter 6-of-6: CS RUN 30, 2026-12-08 - opened at lesson 1
+ * and closed in one run by the single-part swarm: eighteen part files
+ * landed in waves 1-4, with two gateway-timeout seats re-launched clean
+ * (7.1-a's file landed before its report timed out; 7.2-b re-authored
+ * whole). The pins engine ALL GREEN first (scripts/pins_dld7.py ->
+ * pins-dld7.txt): the 32-row parallel-load mux census, the shift-register
+ * witness 1011 (0000->1000->1100->0110->1011), the circulation law and the
+ * serial-transfer traces, the 64-row universal-register census, the serial
+ * adder (0111+0011=1010, carries 1,1,1,0) with the overflow witness
+ * 1011+0110=10001, the ripple 16/16 census with the four-fall witness
+ * 0111->1000, the 200-vs-70 ns timing law, the BCD ripple walk with the
+ * 1010 transient, the synchronous T law, the up-down censuses, the BCD
+ * synchronous D-quartet (D0=Q0', D1=Q3'(Q1 XOR Q0), D2=Q2 XOR (Q1Q0),
+ * D3=Q3Q0'+Q2Q1Q0) with the two-pulse self-correction, the load/RCO
+ * witness, the RAM-cell 8-row census, the 4x3 write/read witness, the
+ * 2^k and 2^k.k laws, the 8-chip 16Kx8 expansion (14=12+2, 131,072 bits),
+ * the coincident-current law, the four-shift distinction on 1011, the
+ * 2's-complement route, the doubling program with the truncation witness,
+ * the ring/orbit census 1,1,2,4,4,4, the Johnson 8-state walk and two-orbit
+ * census, the boundary decode table with the uniform-state honesty, the
+ * 3-bit mod-6 Johnson with the 010<->101 trap and forced reset, the duty
+ * and frequency-division censuses. Chapter 7 COMPLETE: 7.1, 7.2, 7.3, 7.4,
+ * 7.5, 7.R = 41 lessons in the book. Chapter 8 "Asynchronous and
+ * Pulse-Mode Circuits" is next per the CS pointer.
+ *
+ * PROVENANCE: ground = cs-dld-mano-ch7 (Mano, Digital Logic and Computer
+ * Design, ch.7 'Registers, Counters, and the Memory Unit' - Drive cs-14,
+ * real book; extract docs/research/dld-ch07-wip/mano-ch7-ref.txt, PDF
+ * pp.242-285 = book pp.229-270, 3,403 lines) and cs-dld-nptel-seq (NPTEL
+ * 'Digital Circuits and Systems', Prof. S. Srinivasan, IIT Madras, course
+ * 117106086, the banked sequential census incl. L27-L29 up/down counters
+ * and shift registers - internet, logged in SOURCE_LOG.md) - both logged in
+ * docs/project/SOURCE_LOG.md. STUDY-NEVER-REPRODUCE absolute: every
+ * roster, figure, quiz item and exercise below is OUR OWN, engine-pinned
+ * in scripts/pins_dld7.py and closed per-lesson by the Z census
+ * (verify-cs-dld-ch07.ts).
+ */
+// ==================== seat 71 — part-dld71-a.ts ====================
+
+// ---------------------------------------------------------------------------
+// Seat 7.1 — part A (sections 1-2 + the bridge into the shift): from atoms
+// to banks; the parallel-load law; a first look at the other entrance.
+// CS RUN 30 swarm. Carries the two part-A SVG builders:
+//   dld71ParallelLoadSvg — the 4-bit mux-guarded register panel (placed in
+//     section 2 of this part);
+//   dld71ShiftChainSvg — the cascade chain + the witness-walk timeline
+//     (placed at the shift bridge that closes this part).
+// Parts b/c import nothing from here; they only CALL these builders.
+// ---------------------------------------------------------------------------
+
+export function dld71ParallelLoadSvg(): string {
+  const ink = '#1e293b'
+  const muted = '#64748b'
+  const accent = '#2563eb'
+  const accent2 = '#7c3aed'
+  const success = '#059669'
+  const warn = '#d97706'
+  const halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"'
+  let s = ''
+  s += `<svg viewBox="0 0 560 546" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="A 4-bit parallel-load register drawn as four rows, one per bit. In each row the input bit I with its value reaches a 2-to-1 multiplexer on the blue load path, the flip-flop's own Q feeds back into the same mux on the green hold path, one violet select line L equals 1 drives all four muxes, and the amber master clock CP reaches every flip-flop undelayed through its own stub. The register currently holds 0110, the input bus offers 1011, so with L = 1 the next pulse loads 1011. A legend at the bottom gives the colour coding and the dot and crossing conventions.">`
+  s += `<text x="280" y="30" text-anchor="middle" font-size="12.5" font-weight="600" fill="${ink}" ${halo}>the parallel-load law, wired — a 2-to-1 mux guards every D</text>`
+  const rows = [
+    { y: 118, i: '3', iv: '1', qv: '0' },
+    { y: 218, i: '2', iv: '0', qv: '1' },
+    { y: 318, i: '1', iv: '1', qv: '1' },
+    { y: 418, i: '0', iv: '1', qv: '0' },
+  ]
+  for (const r of rows) {
+    const y = r.y
+    // load path (blue): the offered input bit into the mux's top input
+    s += `<text x="98" y="${y - 7}" text-anchor="end" font-size="12" fill="${ink}" ${halo}>I<tspan dy="3" font-size="9">${r.i}</tspan><tspan dy="-3" font-size="12"> = ${r.iv}</tspan></text>`
+    s += `<line x1="104" y1="${y - 11}" x2="150" y2="${y - 11}" stroke="${accent}" stroke-width="1.8"></line>`
+    // the 2-to-1 mux, drawn as the standard trapezoid
+    s += `<path d="M 150 ${y - 22} L 200 ${y - 12} L 200 ${y + 12} L 150 ${y + 22} Z" fill="${accent2}" fill-opacity="0.06" stroke="${ink}" stroke-width="1.6"></path>`
+    s += `<text x="175" y="${y + 4}" text-anchor="middle" font-size="10.5" fill="${muted}" ${halo}>mux</text>`
+    s += `<line x1="200" y1="${y}" x2="250" y2="${y}" stroke="${ink}" stroke-width="1.6"></line>`
+    // the flip-flop
+    s += `<rect x="250" y="${y - 27}" width="78" height="54" fill="${accent}" fill-opacity="0.06" stroke="${ink}" stroke-width="1.8"></rect>`
+    s += `<text x="264" y="${y + 4}" font-size="12" fill="${ink}" ${halo}>D</text>`
+    s += `<text x="316" y="${y + 4}" font-size="12" fill="${ink}" ${halo}>Q</text>`
+    // clock wedge on the right edge (CP arrives here, above the Q pin)
+    s += `<path d="M 328 ${y - 22} L 328 ${y - 12} L 319 ${y - 17} Z" fill="${warn}"></path>`
+    // Q output with the feedback branch dot
+    s += `<line x1="328" y1="${y}" x2="384" y2="${y}" stroke="${ink}" stroke-width="1.6"></line>`
+    s += `<circle cx="356" cy="${y}" r="3" fill="${ink}"></circle>`
+    s += `<text x="394" y="${y + 4}" font-size="12" fill="${ink}" ${halo}>Q<tspan dy="3" font-size="9">${r.i}</tspan><tspan dy="-3" font-size="12"> = ${r.qv}</tspan></text>`
+    // hold path (green): Q loops back into the mux's bottom input
+    s += `<path d="M 356 ${y} V ${y + 48} H 166 V ${y + 19}" fill="none" stroke="${success}" stroke-width="1.8"></path>`
+    // L select jog (violet): from the rail down into the mux's top slant
+    s += `<path d="M 462 ${y - 38} H 158 V ${y - 20}" fill="none" stroke="${accent2}" stroke-width="1.6"></path>`
+    // CP stub (amber): across to the clock wedge, from the master rail
+    s += `<line x1="328" y1="${y - 17}" x2="502" y2="${y - 17}" stroke="${warn}" stroke-width="1.6"></line>`
+  }
+  // the violet L rail: one control line, wired to all four muxes
+  s += `<line x1="462" y1="80" x2="462" y2="380" stroke="${accent2}" stroke-width="1.6"></line>`
+  s += `<circle cx="462" cy="180" r="3" fill="${accent2}"></circle>`
+  s += `<circle cx="462" cy="280" r="3" fill="${accent2}"></circle>`
+  s += `<text x="462" y="66" text-anchor="middle" font-size="12.5" font-weight="600" fill="${accent2}" ${halo}>L = 1</text>`
+  // the amber CP rail: the master clock, raw at every stage
+  s += `<line x1="502" y1="101" x2="502" y2="401" stroke="${warn}" stroke-width="1.6"></line>`
+  s += `<text x="502" y="90" text-anchor="middle" font-size="12" font-weight="600" fill="${warn}" ${halo}>CP</text>`
+  // legend
+  s += `<line x1="40" y1="490" x2="58" y2="490" stroke="${accent}" stroke-width="2.4"></line>`
+  s += `<text x="64" y="494" font-size="10.5" fill="${ink}" ${halo}>load path — the input bus into the mux</text>`
+  s += `<line x1="280" y1="490" x2="298" y2="490" stroke="${success}" stroke-width="2.4"></line>`
+  s += `<text x="304" y="494" font-size="10.5" fill="${ink}" ${halo}>hold path — Q fed back into the mux</text>`
+  s += `<line x1="40" y1="514" x2="58" y2="514" stroke="${accent2}" stroke-width="2.4"></line>`
+  s += `<text x="64" y="518" font-size="10.5" fill="${ink}" ${halo}>L — one select line for all four muxes</text>`
+  s += `<line x1="280" y1="514" x2="298" y2="514" stroke="${warn}" stroke-width="2.4"></line>`
+  s += `<text x="304" y="518" font-size="10.5" fill="${ink}" ${halo}>CP — the master clock, never gated</text>`
+  s += `<text x="280" y="534" text-anchor="middle" font-size="10" font-style="italic" fill="${muted}" ${halo}>dot = connection · plain crossing = no connection</text>`
+  s += `</svg>`
+  return s
+}
+
+export function dld71ShiftChainSvg(): string {
+  const ink = '#1e293b'
+  const muted = '#64748b'
+  const accent = '#2563eb'
+  const success = '#059669'
+  const warn = '#d97706'
+  const grid = '#94a3b8'
+  const halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"'
+  let s = ''
+  s += `<svg viewBox="0 0 680 348" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="Two panels about the shift register. Top panel: the 4-stage cascade — the serial input SI enters the leftmost MSB stage, each stage's Q feeds the next stage's D through a right-pointing arrow, the bits march toward the serial output SO on the right, and one CP rail pulses every stage. Bottom panel: the witness walk — five register boxes labelled start, pulse 1, pulse 2, pulse 3, pulse 4 holding 0000, 1000, 1100, 0110 and 1011; each transition arrow is marked with the serial input bit 1, 1, 0, 1 and the serial output 0; the freshly written leftmost cell is tinted and the final box carries the note that the word 1011 has arrived.">`
+  // ---------- panel A: the cascade chain ----------
+  s += `<text x="30" y="28" font-size="12.5" font-weight="600" fill="${ink}" ${halo}>the cascade — each Q feeds the next stage's D</text>`
+  const stageX = [150, 272, 394, 516]
+  const bitNames = ['3', '2', '1', '0']
+  for (let k = 0; k < 4; k++) {
+    const x = stageX[k]
+    s += `<text x="${x + 42}" y="60" text-anchor="middle" font-size="11" fill="${ink}" ${halo}>FF<tspan dy="3" font-size="8.5">${bitNames[k]}</tspan><tspan dy="-3" font-size="11"> · Q</tspan><tspan dy="3" font-size="8.5">${bitNames[k]}</tspan></text>`
+    s += `<rect x="${x}" y="70" width="84" height="44" fill="${accent}" fill-opacity="0.06" stroke="${ink}" stroke-width="1.6"></rect>`
+    s += `<text x="${x + 12}" y="96" font-size="11.5" fill="${ink}" ${halo}>D</text>`
+    s += `<text x="${x + 72}" y="96" font-size="11.5" fill="${ink}" ${halo}>Q</text>`
+    s += `<path d="M ${x + 42} 114 L ${x + 37.5} 121 L ${x + 46.5} 121 Z" fill="${warn}"></path>`
+    s += `<line x1="${x + 42}" y1="121" x2="${x + 42}" y2="140" stroke="${warn}" stroke-width="1.6"></line>`
+  }
+  s += `<text x="48" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="${ink}" ${halo}>SI</text>`
+  s += `<line x1="60" y1="92" x2="140" y2="92" stroke="${ink}" stroke-width="1.8"></line>`
+  s += `<path d="M 149 92 L 140 87.5 L 140 96.5 Z" fill="${ink}"></path>`
+  for (let k = 0; k < 3; k++) {
+    const x0 = stageX[k] + 84
+    const x1 = stageX[k + 1]
+    s += `<line x1="${x0}" y1="92" x2="${x1 - 10}" y2="92" stroke="${ink}" stroke-width="1.8"></line>`
+    s += `<path d="M ${x1 - 1} 92 L ${x1 - 10} 87.5 L ${x1 - 10} 96.5 Z" fill="${ink}"></path>`
+  }
+  s += `<line x1="600" y1="92" x2="629" y2="92" stroke="${ink}" stroke-width="1.8"></line>`
+  s += `<path d="M 637 92 L 628 87.5 L 628 96.5 Z" fill="${ink}"></path>`
+  s += `<text x="648" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="${ink}" ${halo}>SO</text>`
+  s += `<line x1="150" y1="140" x2="558" y2="140" stroke="${warn}" stroke-width="1.6"></line>`
+  s += `<text x="134" y="144" text-anchor="end" font-size="11.5" font-weight="600" fill="${warn}" ${halo}>CP</text>`
+  s += `<text x="375" y="168" text-anchor="middle" font-size="10.5" font-style="italic" fill="${muted}" ${halo}>SI enters at the MSB end · one pulse moves every bit one place · the tail bit leaves at SO</text>`
+  s += `<line x1="30" y1="186" x2="650" y2="186" stroke="${muted}" stroke-width="1" stroke-dasharray="4 4"></line>`
+  // ---------- panel B: the witness walk ----------
+  s += `<text x="30" y="208" font-size="12.5" font-weight="600" fill="${ink}" ${halo}>the witness walk — the word 1011 fed LSB-first over SI: pulses 1, 1, 0, 1</text>`
+  for (let j = 0; j < 4; j++) {
+    s += `<text x="${40.5 + 21 * j}" y="234" text-anchor="middle" font-size="9.5" fill="${muted}" ${halo}>Q<tspan dy="2.5" font-size="7.5">${bitNames[j]}</tspan></text>`
+  }
+  const words = [
+    { vals: ['0', '0', '0', '0'], label: 'start' },
+    { vals: ['1', '0', '0', '0'], label: 'pulse 1' },
+    { vals: ['1', '1', '0', '0'], label: 'pulse 2' },
+    { vals: ['0', '1', '1', '0'], label: 'pulse 3' },
+    { vals: ['1', '0', '1', '1'], label: 'pulse 4' },
+  ]
+  const si = ['1', '1', '0', '1']
+  const so = ['0', '0', '0', '0']
+  for (let b = 0; b < 5; b++) {
+    const x = 30 + 130 * b
+    const isLast = b === 4
+    if (b > 0) s += `<rect x="${x}" y="242" width="21" height="32" fill="${accent}" fill-opacity="0.10"></rect>`
+    s += `<rect x="${x}" y="242" width="84" height="32" fill="none" stroke="${isLast ? success : ink}" stroke-width="${isLast ? 1.8 : 1.4}"></rect>`
+    for (let j = 1; j < 4; j++) {
+      s += `<line x1="${x + 21 * j}" y1="242" x2="${x + 21 * j}" y2="274" stroke="${grid}" stroke-width="0.8"></line>`
+    }
+    for (let j = 0; j < 4; j++) {
+      const cx = x + 10.5 + 21 * j
+      const col = b === 0 ? muted : j === 0 ? accent : ink
+      s += `<text x="${cx}" y="262" text-anchor="middle" font-size="13" font-weight="700" fill="${col}" ${halo}>${words[b].vals[j]}</text>`
+    }
+    s += `<text x="${x + 42}" y="294" text-anchor="middle" font-size="10.5" fill="${muted}" ${halo}>${words[b].label}</text>`
+    if (b < 4) {
+      const gx = x + 84
+      s += `<line x1="${gx + 4}" y1="260" x2="${gx + 32}" y2="260" stroke="${ink}" stroke-width="1.6"></line>`
+      s += `<path d="M ${gx + 38} 260 L ${gx + 29} 255.5 L ${gx + 29} 264.5 Z" fill="${ink}"></path>`
+      s += `<text x="${gx + 23}" y="249" text-anchor="middle" font-size="10" font-weight="700" fill="${accent}" ${halo}>SI = ${si[b]}</text>`
+      s += `<text x="${gx + 23}" y="277" text-anchor="middle" font-size="10" fill="${muted}" ${halo}>SO = ${so[b]}</text>`
+    }
+  }
+  s += `<text x="592" y="313" text-anchor="middle" font-size="10.5" font-weight="600" fill="${success}" ${halo}>1011 — the word is in</text>`
+  s += `<text x="348" y="336" text-anchor="middle" font-size="11" font-style="italic" fill="${muted}" ${halo}>one wire, one bit per pulse — four pulses carried the whole word in</text>`
+  s += `</svg>`
+  return s
+}
+

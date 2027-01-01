@@ -1,0 +1,96 @@
+lesson_7.5
+{
+ "number": "7.5",
+ "title": "Modulo-n counter: a timing example",
+ "id": "dld-modulo-n-counter-timing",
+ "prereq": [
+  "dld-ripple-versus-synchronous-counters",
+  "dld-decoders-encoders",
+  "dld-counter-design-procedure"
+ ],
+ "sources": [
+  "cs-dld-mano-ch7",
+  "cs-dld-nptel-seq"
+ ],
+ "concepts": [
+  "the timing-signal problem: one-interval, distinguishable, repeating phases",
+  "the ring counter: the circulating 1 and the zero-decoder economy",
+  "the lockout defect: rotation preserves weight, the 6-orbit census",
+  "the Johnson switch-tail: 2n states and the two-orbit census",
+  "the boundary decode table and the uniform-state honesty",
+  "the 3-bit mod-6 Johnson: the odd-n trap and the forced reset",
+  "word-time, duty and the frequency-division census"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>para>list>heading>para>para>para>formula>table>figure>para>example>terms>heading>para>derivation>callout>para>para>heading>para>para>derivation>formula>para>figure>example>para>para>callout>heading>para>table>para>figure>para>para>heading>para>para>para>terms>heading>para>para>table>para>para>example>callout>table>para>heading>para>para>para>formula>table>callout>terms>heading>para>para>callout>heading>quiz>heading>exercises",
+ "blockCounts": {
+  "heading": 11,
+  "para": 32,
+  "list": 1,
+  "formula": 3,
+  "table": 5,
+  "figure": 3,
+  "example": 3,
+  "terms": 3,
+  "derivation": 2,
+  "callout": 5,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "7ead44a77c9e8eea",
+  "09785f195ae14ae8",
+  "422b028c4f50df55"
+ ],
+ "quizKeys": [
+  2,
+  3,
+  1,
+  4,
+  0
+ ],
+ "exerciseAnswers": [
+  "States during pulses 0-7: 00, 01, 10, 11, 00, 01, 10, 11; each phase high in 2 of 8 intervals (duty 25%); CP\u00b7$T_0$ passes pulses 0 and 4 \u2014 one in every four, the $f/4$ word-time train.",
+  "The walk $000 \\to 100 \\to 110 \\to 111 \\to 011 \\to 001 \\to 000$ gives $T_0$..$T_5$; from $101$ the machine walks $101 \\to 010 \\to 101$ forever \u2014 the excluded pair is stuck, not adrift.",
+  "Guard $= Q_2Q_1'Q_0$ (the word 101) driving the common clear: $101 \\to 000$ immediately, $010 \\to 101 \\to 000$ within one pulse; all eight power-up words reach the 6-state cycle.",
+  "Toggles: $Q_0$ 16, $Q_1$ 8, $Q_2$ 4, $Q_3$ 2; periods 2, 4, 8, 16 pulses; outputs at $f/2$, $f/4$, $f/8$, $f/16$ \u2014 each stage halves the frequency of the one below.",
+  "8 pulses; a mod-8 counter on 3 flip-flops; the state-0 phase carries duty $1/8$ with period 8 pulses (the $f/8$ line of the census); CP\u00b7$T_0$ emits one pulse in every eight \u2014 the word-time train.",
+  "Ring: 6 flip-flops, no gates, ritual-bound; binary: 3 flip-flops + 3-input decodes + the unused-code audit; Johnson: 3 flip-flops + 1 guard + four 2-literal and two 3-literal decodes, self-correcting \u2014 the recommended flagship."
+ ],
+ "termNames": [
+  "Ring counter",
+  "Timing signal",
+  "Duty cycle",
+  "Lockout",
+  "Johnson counter",
+  "Boundary decode",
+  "Switch-tail complementarity",
+  "Word-time",
+  "Frequency divider",
+  "Odd-n defect",
+  "Forced-reset correction"
+ ],
+ "tableShapes": [
+  [
+   4,
+   4
+  ],
+  [
+   4,
+   8
+  ],
+  [
+   3,
+   8
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   4,
+   4
+  ]
+ ],
+ "words": 11244
+}

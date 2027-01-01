@@ -1,0 +1,98 @@
+lesson_7.2
+{
+ "number": "7.2",
+ "title": "Counters: Ripple versus Synchronous",
+ "id": "dld-ripple-versus-synchronous-counters",
+ "prereq": [
+  "dld-register-family-shift-registers",
+  "dld-flip-flops-triggering",
+  "dld-counter-design-procedure"
+ ],
+ "sources": [
+  "cs-dld-mano-ch7",
+  "cs-dld-nptel-seq"
+ ],
+ "concepts": [
+  "the counter defined: a register that walks a predetermined sequence",
+  "the ripple family: neighbour-clocked flip-flops and the four-fall witness",
+  "the ripple timing law: 4 x 50 ns = 200 ns versus the synchronous 70 ns",
+  "the BCD ripple counter: the 10-state cycle and the 1010 transient",
+  "the synchronous family: the T law and the up-down censuses",
+  "the BCD synchronous D-quartet with the two-pulse self-correction",
+  "parallel-load counters and the ripple-carry output"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>para>callout>terms>heading>para>para>derivation>figure>para>table>para>example>para>callout>heading>para>derivation>formula>para>figure>para>list>para>heading>para>para>derivation>formula>para>figure>terms>heading>para>derivation>para>formula>list>table>para>figure>heading>para>formula>para>table>example>para>table>callout>heading>para>para>table>formula>para>formula>example>para>terms>callout>heading>para>para>para>heading>quiz>heading>exercises",
+ "blockCounts": {
+  "heading": 10,
+  "para": 28,
+  "callout": 4,
+  "terms": 3,
+  "derivation": 4,
+  "figure": 4,
+  "table": 5,
+  "example": 3,
+  "formula": 6,
+  "list": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "3b5db4c0059adf87",
+  "30d7c42db6668e45",
+  "bacb62f1cd7a4c19",
+  "fbba99cb8d454b80"
+ ],
+ "quizKeys": [
+  4,
+  0,
+  1,
+  3,
+  2
+ ],
+ "exerciseAnswers": [
+  "Load $1100$ (12); count \u00d73 gives $1101, 1110, 1111$; RCO = 1 at $1111$ alone \u2014 a one-state-time window; the fourth pulse wraps to $0000$.",
+  "Ripple $4 \\times 50 = 200$ ns; synchronous $50 + 20 = 70$ ns; ripple transients $0110, 0100, 0000$ on the way to $1000$ \u2014 the trade is zero count gates against cumulative delay.",
+  "$0000\\,1100 \\to 0000\\,1101 \\to 0000\\,1110 \\to 0000\\,1111 \\to 0001\\,0000$ \u2014 12, 13, 14, 15, 16; only the fourth pulse moves the high block, the low block's wrap.",
+  "$D_1$: 1 on $\\{1,2,5,6\\}$, 0 on $\\{0,3,4,7,8,9\\}$; $D_2$: 1 on $\\{3,4,5,6\\}$, 0 on $\\{0,1,2,7,8,9\\}$; don't-cares m10\u2013m15; the groups re-factor exactly to $Q_3'(Q_1 \\oplus Q_0)$ and $Q_2 \\oplus (Q_1Q_0)$.",
+  "Up \u00d73: $0000 \\to 0001 \\to 0010 \\to 0011$ (state 3); down \u00d72: $0011 \\to 0010 \\to 0001$ (state 1) \u2014 one ladder, two directions, the pinned mixed witness.",
+  "$D_k = L\\,I_k + L'\\big(C\\,(Q_k \\oplus T_k) + C'\\,Q_k\\big)$, $T_k = \\prod_{j<k} Q_j$ \u2014 verified on $1100 \\to 1101 \\to 1110 \\to 1111 \\to 0000$ with the hold row intact.",
+  "$12 \\to 13 \\to 4$ (two pulses); one-step routes $10 \\to 9$, $11 \\to 4$, $13 \\to 4$, $15 \\to 8$; also $14 \\to 13 \\to 4$ \u2014 all six codes re-enter within two pulses: the quartet self-corrects."
+ ],
+ "termNames": [
+  "Ripple counter",
+  "Synchronous counter",
+  "Settling time",
+  "BCD counter",
+  "Decode-and-clear truncation",
+  "Transient state",
+  "Direct clear",
+  "Parallel-load counter",
+  "Ripple-carry output (RCO)",
+  "Enable chain",
+  "Terminal count"
+ ],
+ "tableShapes": [
+  [
+   4,
+   17
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   4,
+   10
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   4,
+   3
+  ]
+ ],
+ "words": 11136
+}

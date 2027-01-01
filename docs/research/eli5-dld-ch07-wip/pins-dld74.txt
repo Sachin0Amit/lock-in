@@ -1,0 +1,94 @@
+lesson_7.4
+{
+ "number": "7.4",
+ "title": "Register-Transfer: the Machine Language of Design",
+ "id": "dld-register-transfer-language",
+ "prereq": [
+  "dld-register-family-shift-registers",
+  "dld-complements-and-signed-representation",
+  "dld-adders-subtractors"
+ ],
+ "sources": [
+  "cs-dld-mano-ch7",
+  "cs-dld-nptel-seq"
+ ],
+ "concepts": [
+  "the notation wall: why logic diagrams stop communicating",
+  "the statement grammar: control function, colon, microoperation",
+  "the timing law: an operation fires at a clock pulse when its control is 1",
+  "the shared bus and the multiplexer select census",
+  "the microoperation triad: arithmetic, logic, shift",
+  "the four-shift distinction: the wrap bit is the whole difference",
+  "the doubling program and the truncation-overflow witness"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>heading>para>para>para>equation>para>callout>figure>example>heading>para>para>table>para>para>formula>callout>terms>heading>para>para>figure>para>heading>para>para>para>list>para>callout>terms>heading>para>para>derivation>equation>para>para>figure>heading>para>table>example>figure>heading>para>algorithm>para>para>table>example>para>para>equation>callout>heading>para>para>para>para>terms>heading>para>para>para>heading>quiz>heading>exercises",
+ "blockCounts": {
+  "heading": 12,
+  "para": 33,
+  "equation": 3,
+  "callout": 4,
+  "figure": 4,
+  "example": 3,
+  "table": 3,
+  "formula": 1,
+  "terms": 3,
+  "list": 1,
+  "derivation": 1,
+  "algorithm": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "e797c8d98866f797",
+  "f5ebdbf9a442d8f4",
+  "77122bfebb7f58a8",
+  "13f943f4977671ff"
+ ],
+ "quizKeys": [
+  3,
+  1,
+  4,
+  0,
+  2
+ ],
+ "exerciseAnswers": [
+  "After T0: R2 = 0101; after T1: R1 = 1010 (10), R2 = 0101 (5); V = 0 \u2014 the double is a clean shl because the MSB of 0101 is 0.",
+  "R1 = 0100 and V = 1 \u2014 the register keeps the low four bits of 10100; the lost weight-16 MSB latches into the overflow flag, because a 4-bit register cannot hold 20.",
+  "always @(posedge CP) begin if (T0) R2 <= R1; if (T1) R1 <= R1 + R1; end \u2014 the if tests carry the control functions, the always trigger carries the pulse law, and the <= assignments carry the transfers.",
+  "The bus carries 1010 (select code 10 of the four sources 0000, 0101, 1010, 1111); after T0, R1 = 1010; after T1, R1 = 0100 with V = 1 \u2014 the truncation-overflow witness.",
+  "Both leave 1010 from 0101 and both leave 0110 from 1011; the difference is the carry-out \u2014 the add latches the lost MSB into V = 1, the bare shl discards it: same register, different honesty.",
+  "T0: $R_2 \\leftarrow R_1$; T1: $R_1 \\leftarrow R_1 + R_1,\\ V \\leftarrow c_{out}$ \u2014 from 0101: R1 = 1010, V = 0; from 1010: R1 = 0100, V = 1, and every later control function can read the confession."
+ ],
+ "termNames": [
+  "Register-transfer language",
+  "Microoperation",
+  "Control function",
+  "Bus",
+  "shared bus",
+  "bus select lines",
+  "tri-state buffer",
+  "high-impedance state",
+  "microoperation",
+  "Register-transfer program",
+  "Overflow flag",
+  "Truncation",
+  "Hardware description language (HDL)",
+  "Synthesis"
+ ],
+ "tableShapes": [
+  [
+   4,
+   5
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   5,
+   3
+  ]
+ ],
+ "words": 10934
+}

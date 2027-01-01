@@ -1,0 +1,97 @@
+lesson_7.R
+{
+ "number": "7.R",
+ "title": "Unit 7 Completion Review",
+ "id": "dld-unit-7-completion-review",
+ "prereq": [
+  "dld-register-family-shift-registers",
+  "dld-ripple-versus-synchronous-counters",
+  "dld-memory-unit-logic-level",
+  "dld-register-transfer-language",
+  "dld-modulo-n-counter-timing"
+ ],
+ "sources": [
+  "cs-dld-mano-ch7",
+  "cs-dld-nptel-seq"
+ ],
+ "concepts": [
+  "the unit census: five seats, five engine-verified flagships",
+  "the concept map: flip-flop to register to counter to memory to language to timing",
+  "the three bloodlines: register, decode, lockout",
+  "the honest trades recap: ripple versus sync, serial versus parallel, ring versus Johnson",
+  "the self-test ladder: L1 recall, L2 combine, L3 synthesize",
+  "the spaced-repetition schedule: forgettables against keepers",
+  "the doorstep: asynchronous circuits, HDL, the register-transfer machine"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>heading>para>figure>para>para>para>para>formula>para>para>formula>para>para>para>para>table>heading>para>figure>para>para>para>para>para>callout>callout>terms>heading>para>para>para>para>para>para>para>figure>callout>table>para>example>heading>para>para>para>para>para>para>table>para>heading>para>para>table>para>formula>example>example>example>example>para>example>example>example>para>example>example>example>para>heading>para>para>para>callout>para>table>heading>para>para>para>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 8,
+  "para": 47,
+  "figure": 3,
+  "formula": 3,
+  "table": 5,
+  "callout": 5,
+  "terms": 1,
+  "example": 11,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "81b5a89eb09aca4b",
+  "c0f0cb4185ea3170",
+  "3ed1f62dae072319"
+ ],
+ "quizKeys": [
+  4,
+  2,
+  3,
+  0,
+  1
+ ],
+ "exerciseAnswers": [
+  "00 hold (0110 \u2192 0110), 01 shift-right with $SI_R = 1$ (0110 \u2192 1011), 10 shift-left with $SI_L = 0$ (1011 \u2192 0110), 11 parallel-load (0110 loads 1001 \u2192 1001) \u2014 the 64-row census over all 16 states.",
+  "1K = 10, 4K = 12, 16K = 14, 64K = 16 address bits; 16 chips with $16 = 13 + 3$ (the 3-to-8 decoder, 24 literals); 1,048,576 bits on both ledgers \u2014 a forgettable, re-derived weekly per the amber band of the week plan.",
+  "Ripple: $6 \\times 50 = 300$ ns; synchronous: $50 + 20 = 70$ ns \u2014 the pinned $200$-versus-$70$ law generalized from four flip-flops to six, with the four-fall witness $0111 \\to 1000$ as the named ancestor.",
+  "B: 0000 \u2192 1000 \u2192 1100 \u2192 0110 \u2192 1011; A (circulating): 1011 \u2192 1101 \u2192 1110 \u2192 0111 \u2192 1011 \u2014 B receives the word LSB-first (the transfer law) and A rotates home (the circulation law): a copy at the price of one word time.",
+  "The 10-state walk above; the odd-$n$ trap 01010 \u2194 10101 corrected by detecting $Q_4Q_3'Q_2Q_1'Q_0$ and clearing to 00000; the eight boundary states decode in two literals, the two uniform states honestly in five.",
+  "Forgettables: the boundary-decode table and the expansion arithmetic \u2014 re-derived at days 1, 3, 5 and 7. Keepers: the shift traces and the ripple-vs-sync law \u2014 cold at day 3 (inside the self-test) and day 7. The week: day 1 reread 7.1 + 7.2; day 3 the self-test cold; day 5 the L3 designs; day 7 the map from memory."
+ ],
+ "termNames": [
+  "Register",
+  "Universal register",
+  "Serial adder",
+  "Ripple counter",
+  "Synchronous counter",
+  "Ripple-carry output",
+  "Memory unit",
+  "Address split",
+  "Register-transfer",
+  "Lockout",
+  "Johnson counter",
+  "Timing sequence"
+ ],
+ "tableShapes": [
+  [
+   3,
+   6
+  ],
+  [
+   5,
+   3
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   3,
+   10
+  ],
+  [
+   6,
+   4
+  ]
+ ],
+ "words": 14526
+}

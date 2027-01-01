@@ -1,0 +1,18 @@
+
+export const chapter7: Chapter = {
+  number: 7,
+  slug: 'registers-counters-memory',
+  title: 'Registers, Counters and the Memory Unit',
+  summary:
+    'Now the little machines learn to move and to remember. Registers slide their bits along the row; counters ripple or march together (and the timing decides which); the memory unit keeps whole words of bits, one address at a time. And the register-transfer language writes it all down — the doorstep to Computer Organization and Architecture.',
+  status: 'complete',
+  lessons: [
+    lesson71,
+  lesson72,
+  lesson73,
+  lesson74,
+  lesson75,
+  lesson7R,
+  ],
+  plannedLessons: [],
+}
