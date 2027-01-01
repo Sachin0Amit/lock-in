@@ -5,6 +5,7 @@ import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
+import { chapter7 } from './ch-07'
 
 /**
  * Mechanics — the second book of the Physics shelf.
@@ -44,40 +45,8 @@ const chapters: Chapter[] = [
 
   chapter6,
 
-  {
-    number: 7,
-    slug: 'rotational-dynamics',
-    title: 'Rotational Dynamics',
-    summary:
-      'Torque and moment of inertia with the parallel and perpendicular axis theorems; the rolling register with slipping and rolling friction honestly told; angular momentum conserved — the ice-skater ledger — and the gyroscope named.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Constraints on a Rod Having Combined Translational and Rotational Motion',
-      'Torque and Inertia',
-      'The Axis Theorems',
-      'Rolling Craft',
-      'Angular Momentum',
-      'Rigid-Body Equilibrium and the Torque Balance',
-      'Rolling without Slipping: Rings, Cylinders and Spheres',
-      'Finding Instantaneous Axis of Rotation in Different Situations',
-      'Rolling as Pure Rotation About Point of Contact',
-      'Calculation of Torque',
-      'Dynamics of Combination of Translation and Rotation',
-      'Conditions for Equilibrium',
-      'Couple',
-      'The Eigenvalues of the Inertia Tensor and the Principal Axis Transformation',
-      'Finite Rotations',
-      'The Eigenvalue Equation and the Principal Axis Transformation',
-      'MI of a Square Lamina About Its Diagonal',
-      'MI of a Triangular Lamina About Its Base',
-      'Toppling and Shifting of Normal Reaction',
-      'Radius of Gyration',
-      'The Heavy Symmetrical Top with One Point Fixed',
-      'Infinitesimal Rotations',
-      'Representing Normal Reaction in Different Situations',
-    ],
-  },
+  chapter7,
+
   {
     number: 8,
     slug: 'gravitation-and-orbits',

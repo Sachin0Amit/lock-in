@@ -66,7 +66,7 @@ check('E09 7C-2 order: sphere > cylinder > hollow sphere > ring', Math.sqrt(19.6
 check('E10 7C-3 a = g sin30/1.5 = 3.2667', Math.abs(9.8*0.5/1.5-3.2666666666666667)<1e-9, '')
 check('E11 7C-3 t = 1.10657 s', Math.abs(Math.sqrt(4/(9.8*0.5/1.5))-1.1065666703449764)<1e-6, '')
 check('E12 7C-3 a*t = 3.6148 (consistency)', Math.abs((9.8*0.5/1.5)*Math.sqrt(4/(9.8*0.5/1.5))-Math.sqrt(19.6/1.5))<1e-6, '')
-check('E13 7C-4 a = F/(M+I/R2) = 2 m/s2', Math.abs(6/(2+0.5)-2)<1e-12, '')
+check('E13 7C-4 a = F/(M+I/R2) = 2 m/s2', Math.abs(6/(2+1)-2)<1e-12, '')
 check('E14 7C-4 f = I alpha/R = 2 N forward; F - f = Ma', Math.abs((0.5*2*0.01)*20/0.1-2)<1e-12 && Math.abs(6-2-2*2)<1e-12, '')
 check('E15 7C-5 top point speed 2v = 4 m/s', Math.abs(2*2-4)<1e-12, '')
 """},
