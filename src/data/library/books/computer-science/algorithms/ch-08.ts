@@ -122,7 +122,7 @@ function alg81aTrapSvg(): string {
 
 /* Body figure 3 — the W2 shortest-first trap.                          */
 function alg81bShortTrapSvg(): string {
-  const W = 500, H = 180
+  const W = 620, H = 180
   const scale = (t: number) => 60 + (t / 6) * 360
   let out = `<rect width="${W}" height="${H}" fill="#ffffff"/>`
   const rows = [
@@ -137,7 +137,7 @@ function alg81bShortTrapSvg(): string {
     out += `<text x="${scale(6) + 10}" y="${y + 13}" font-size="10.5" fill="#64748b">${r.note}</text>`
   })
   for (let t = 0; t <= 6; t++) {
-    out += `<text x="${scale(t)}" y="${52 + 3 * 30 - 2}" font-size="10.5" text-anchor="middle" fill="#64748b">${t}</text>`
+    out += `<text x="${scale(t)}" y="${52 + 3 * 30 + 6}" font-size="10.5" text-anchor="middle" fill="#64748b">${t}</text>`
   }
   out += `<text x="${W / 2}" y="20" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">The shortest-first trap: B (2 wide) blocks both A and C</text>`
   out += `<text x="${W / 2}" y="36" font-size="11" text-anchor="middle" fill="#64748b">shortest-first books 1 room-use; the truth is 2 — A then C, since [0,4) ends where [4,6) begins</text>`
@@ -166,7 +166,7 @@ function alg81bSwapSvg(): string {
 
 /* Body figure 5 — the fractional knapsack density bars + fill order.   */
 function alg81bDensitySvg(): string {
-  const W = 500, H = 200
+  const W = 560, H = 200
   const items = [
     { n: 'B', w: 3, v: 21, d: 7.0, take: 3 },
     { n: 'A', w: 5, v: 30, d: 6.0, take: 5 },
@@ -179,11 +179,11 @@ function alg81bDensitySvg(): string {
     const bw = it.d * 34
     out += `<rect x="70" y="${y}" width="${bw}" height="18" rx="4" fill="#2563eb"/>`
     out += `<text x="${70 + bw + 8}" y="${y + 13}" font-size="11" fill="#334155">${it.n}: $${it.v}/unit = ${it.d.toFixed(1)}/kg</text>`
-    out += `<rect x="330" y="${y}" width="${it.take * 13}" height="18" rx="4" fill="${i === 2 ? '#7c3aed' : '#059669'}"/>`
-    out += `<text x="336" y="${y + 13}" font-size="10.5" fill="#ffffff">${it.take} of ${it.w}</text>`
+    out += `<rect x="460" y="${y}" width="${it.take * 16}" height="18" rx="4" fill="${i === 2 ? '#7c3aed' : '#059669'}"/>`
+    out += `<text x="${460 + (it.take * 16) / 2}" y="${y + 13}" font-size="10.5" text-anchor="middle" fill="#ffffff">${it.take} of ${it.w}</text>`
   })
-  out += `<text x="40" y="${44 + 3 * 44 + 4}" font-size="10.5" fill="#64748b">bars = value per kg</text>`
-  out += `<text x="330" y="${44 + 3 * 44 + 4}" font-size="10.5" fill="#64748b">amount taken</text>`
+  out += `<text x="40" y="170" font-size="10.5" fill="#64748b">bars = value per kg</text>`
+  out += `<text x="460" y="170" font-size="10.5" fill="#64748b">amount taken</text>`
   out += `<text x="${W / 2}" y="${H - 14}" font-size="11" font-weight="700" text-anchor="middle" fill="#059669">value = 21 + 30 + 2 × 3 = 57 — the fractional optimum</text>`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Fractional knapsack fill order. Three bars show value per kilogram: B is richest at 7, A next at 6, C poorest at 3. The bag takes all 3 of B, all 5 of A, and only 2 of the 8 units of C, earning 57 total.">${out}</svg>`
 }
@@ -378,7 +378,8 @@ function alg81cZeroOneSvg(): string {
     out += `<text x="230" y="${y + 14}" font-size="10.5" fill="#2563eb">${r[1]}</text>`
     out += `<text x="360" y="${y + 14}" font-size="10.5" fill="${r[2].includes('tie') ? '#059669' : '#dc2626'}">${r[2]}</text>`
   })
-  out += `<text x="${W / 2}" y="${H - 12}" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">verdict: no trap found at this size — the trust ruling rests on the missing proof, not on a caught failure</text>`
+  out += `<text x="${W / 2}" y="172" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">verdict: no trap found at this size</text>`
+  out += `<text x="${W / 2}" y="188" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">the trust ruling rests on the missing proof, not on a caught failure</text>`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="A ledger of four attempted trap rosters for the whole-item knapsack greedy. Each row shows the variant, the greedy value 51, and the ruling tie. The verdict line says no trap was found at this size, so the distrust of the 0/1 greedy rests on the missing proof.">${out}</svg>`
 }
 
@@ -467,7 +468,7 @@ function alg82aMergesSvg(): string {
     out += `<text x="36" y="${y + 12}" font-size="10.5" font-weight="700" fill="#334155">M${m.i}</text>`
     out += `<rect x="88" y="${y}" width="66" height="16" rx="8" fill="#2563eb"/>`
     out += `<text x="121" y="${y + 12}" font-size="10" font-weight="700" text-anchor="middle" fill="#ffffff">${m.a}</text>`
-    out += `<text x="158" y="${y + 12}" font-size="10.5" fill="#64748b">+</text>`
+    out += `<text x="160" y="${y + 12}" font-size="10.5" text-anchor="middle" fill="#64748b">+</text>`
     out += `<rect x="166" y="${y}" width="66" height="16" rx="8" fill="#2563eb"/>`
     out += `<text x="199" y="${y + 12}" font-size="10" font-weight="700" text-anchor="middle" fill="#ffffff">${m.b}</text>`
     out += `<rect x="242" y="${y}" width="52" height="16" rx="8" fill="${m.i === 7 ? '#059669' : '#7c3aed'}"/>`
@@ -479,41 +480,43 @@ function alg82aMergesSvg(): string {
 
 /* Body figure 3 — the Huffman tree with codes and leaf lengths.        */
 function alg82bTreeSvg(): string {
-  const W = 520, H = 300
-  // node positions: root (260,30); depth rows 30/95/160/225
-  const edge = (x1: number, y1: number, x2: number, y2: number, bit: string) =>
-    `<path d="M ${x1} ${y1} L ${x2} ${y2}" stroke="#64748b" stroke-width="1.6"/><text x="${(x1 + x2) / 2 + (bit === '0' ? -7 : 7)}" y="${(y1 + y2) / 2 + 4}" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="middle">${bit}</text>`
-  const node = (x: number, y: number, label: string, leaf: boolean, len?: number) =>
-    `<rect x="${x - 22}" y="${y - 13}" width="44" height="26" rx="${leaf ? 13 : 6}" fill="${leaf ? '#059669' : '#e2e8f0'}" stroke="${leaf ? '#047857' : '#94a3b8'}"/>` +
-    `<text x="${x}" y="${y + 4}" font-size="11" font-weight="700" text-anchor="middle" fill="${leaf ? '#ffffff' : '#1e293b'}">${label}</text>` +
-    (len !== undefined ? `<text x="${x}" y="${y + 24}" font-size="10" font-weight="700" fill="#7c3aed" text-anchor="middle">${len} bits</text>` : '')
+  const W = 640, H = 316
+  const edgeP = (x1: number, y1: number, x2: number, y2: number) =>
+    `<path d="M ${x1} ${y1} L ${x2} ${y2}" stroke="#64748b" stroke-width="1.6"/>`
+  type ND = { x: number; y: number; label: string; leaf: boolean }
+  const nodes: ND[] = [
+    { x: 300, y: 45, label: '1000', leaf: false },
+    { x: 150, y: 105, label: '390', leaf: false }, { x: 430, y: 105, label: '610', leaf: false },
+    { x: 70, y: 165, label: 'T 190 · 2b', leaf: true }, { x: 195, y: 165, label: '200', leaf: false },
+    { x: 330, y: 165, label: '290', leaf: false }, { x: 460, y: 165, label: 'S 320 · 2b', leaf: true },
+    { x: 90, y: 225, label: '90', leaf: false }, { x: 200, y: 225, label: 'N 110 · 3b', leaf: true },
+    { x: 285, y: 225, label: '140', leaf: false }, { x: 380, y: 225, label: 'A 150 · 3b', leaf: true },
+    { x: 55, y: 280, label: 'X 40 · 4b', leaf: true }, { x: 145, y: 280, label: 'I 50 · 4b', leaf: true },
+    { x: 250, y: 280, label: 'O 60 · 4b', leaf: true }, { x: 330, y: 280, label: 'E 80 · 4b', leaf: true },
+  ]
+  const edges: Array<[number, number, string]> = [
+    [0, 1, '0'], [0, 2, '1'], [1, 3, '0'], [1, 4, '1'], [4, 7, '0'], [4, 8, '1'],
+    [7, 11, '0'], [7, 12, '1'], [2, 5, '0'], [2, 6, '1'], [5, 9, '0'], [5, 10, '1'], [9, 13, '0'], [9, 14, '1'],
+  ]
   let out = `<rect width="${W}" height="${H}" fill="#ffffff"/>`
-  // edges root->T5(390) left, root->T6(610) right
-  out += edge(240, 40, 130, 95, '0') + edge(280, 40, 390, 95, '1')
-  // T5 children: T(190) left, T3(200) right
-  out += edge(115, 100, 70, 160, '0') + edge(145, 100, 190, 160, '1')
-  // T3 children: T1(90) left, N right
-  out += edge(175, 168, 105, 225, '0') + edge(205, 168, 245, 225, '1')
-  // T1 children: X, I
-  out += edge(90, 232, 60, 262, '0') + edge(120, 232, 150, 262, '1')
-  // T6 children: T4(290) left, S right
-  out += edge(375, 100, 320, 160, '0') + edge(405, 100, 455, 160, '1')
-  // T4 children: T2(140) left, A right
-  out += edge(305, 168, 280, 225, '0') + edge(335, 168, 365, 225, '1')
-  // T2 children: O, E
-  out += edge(265, 232, 240, 262, '0') + edge(295, 232, 320, 262, '1')
-  out += node(260, 35, '1000', false)
-  out += node(130, 100, '390', false) + node(390, 100, '610', false)
-  out += node(70, 165, '190', false) + node(190, 165, '200', false)
-  out += node(320, 165, '290', false) + node(455, 165, '320', true, 2)
-  out += node(105, 230, '90', false) + node(245, 230, '110', true, 3)
-  out += node(280, 230, '140', false) + node(365, 230, '150', true, 3)
-  out += node(60, 268, 'X 40', true, 4) + node(150, 268, 'I 50', true, 4)
-  out += node(240, 268, 'O 60', true, 4) + node(320, 268, 'E 80', true, 4)
-  out += node(70, 100, 'T 190', true, 2)
+  const bits: Array<{ x: number; y: number; b: string }> = []
+  for (const [a, b, bit] of edges) {
+    const A = nodes[a], B = nodes[b]
+    out += edgeP(A.x, A.y + 13, B.x, B.y - 13)
+    bits.push({ x: (A.x + B.x) / 2 + (bit === '0' ? -10 : 10), y: (A.y + 13 + B.y - 13) / 2, b: bit })
+  }
+  for (const n of nodes) {
+    out += `<rect x="${n.x - 34}" y="${n.y - 13}" width="68" height="26" rx="${n.leaf ? 13 : 6}" fill="${n.leaf ? '#059669' : '#e2e8f0'}" stroke="${n.leaf ? '#047857' : '#94a3b8'}"/>`
+  }
+  for (const n of nodes) {
+    out += `<text x="${n.x}" y="${n.y + 4}" font-size="10" font-weight="700" text-anchor="middle" fill="${n.leaf ? '#ffffff' : '#1e293b'}">${n.label}</text>`
+  }
+  for (const t of bits) {
+    out += `<text x="${t.x}" y="${t.y}" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">${t.b}</text>`
+  }
   out += `<text x="${W / 2}" y="18" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">The derived tree: every left edge writes 0, every right edge writes 1</text>`
-  out += `<text x="${W / 2}" y="292" font-size="10.5" text-anchor="middle" fill="#64748b">leaf lengths: S 2 · T 2 · A 3 · N 3 · O 4 · E 4 · X 4 · I 4 — the rarest sit deepest</text>`
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The Huffman tree. The root holds 1000. Internal nodes show merge weights 390, 610, 190, 200, 290, 140, 90. Leaves show letters with code lengths: S 2, T 2, A 3, N 3, O 4, E 4, X 4, I 4. Left edges are 0, right edges are 1.">${out}</svg>`
+  out += `<text x="${W / 2}" y="306" font-size="10.5" text-anchor="middle" fill="#64748b">leaf lengths ride the leaves (· 2b/3b/4b): S 2 · T 2 · A 3 · N 3 · O 4 · E 4 · X 4 · I 4 — the rarest sit deepest</text>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The Huffman tree. The root holds 1000. Internal nodes show merge weights 390, 610, 190, 200, 290, 140, 90. Leaves show letters with weights and code lengths: S 320 2 bits, T 190 2 bits, A 150 3 bits, N 110 3 bits, O 60 4 bits, E 80 4 bits, X 40 4 bits, I 50 4 bits. Left edges are 0, right edges are 1.">${out}</svg>`
 }
 
 /* Body figure 4 — the Kraft-sum ladder: 1/2 + 2/4 + 2/8 + 4/16 = 1.    */
@@ -533,7 +536,7 @@ function alg82bKraftSvg(): string {
     out += `<rect x="255" y="${y}" width="${r.w * 220}" height="18" rx="4" fill="${r.c}"/>`
   })
   out += `<rect x="255" y="152" width="220" height="18" rx="4" fill="none" stroke="#1e293b" stroke-width="1.5"/>`
-  out += `<text x="255" y="185" font-size="11.5" font-weight="700" fill="#059669">total = 0.5 + 0.25 + 0.25 = 1.0 exactly — a full binary tree</text>`
+  out += `<text x="36" y="185" font-size="11.5" font-weight="700" fill="#059669">total = 0.5 + 0.25 + 0.25 = 1.0 exactly — a full binary tree</text>`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The Kraft sum ladder. Three stacked bars show the code-length shares: two 2-bit codes take half the bar, two 3-bit codes take a quarter, four 4-bit codes take a quarter. The outline bar underneath shows the total fills exactly once — Kraft sum one.">${out}</svg>`
 }
 
@@ -546,10 +549,10 @@ function alg82bIdentitySvg(): string {
   let x = 40
   const colors = ['#2563eb', '#2563eb', '#7c3aed', '#7c3aed', '#059669', '#059669', '#dc2626']
   outs.forEach((o, i) => {
-    const w = (o / 1000) * 200
-    out += `<rect x="${x}" y="46" width="${Math.max(w, 8)}" height="40" fill="${colors[i]}" opacity="0.9"/>`
-    out += `<text x="${x + Math.max(w, 8) / 2}" y="70" font-size="10" font-weight="700" text-anchor="middle" fill="#ffffff">${o}</text>`
-    x += Math.max(w, 8) + 6
+    const w = Math.max((o / 1000) * 120, 26)
+    out += `<rect x="${x}" y="46" width="${w}" height="40" fill="${colors[i]}" opacity="0.9"/>`
+    out += `<text x="${x + w / 2}" y="70" font-size="10" font-weight="700" text-anchor="middle" fill="#ffffff">${o}</text>`
+    x += w + 6
   })
   out += `<text x="40" y="106" font-size="11" fill="#334155">counting 1: 90 + 140 + 200 + 290 + 390 + 610 + 1000 = </text>`
   out += `<text x="430" y="106" font-size="12" font-weight="700" fill="#059669">2720</text>`
@@ -685,8 +688,8 @@ function alg82cSWalkSvg(): string {
   out += `<circle cx="120" cy="60" r="20" fill="#e2e8f0"/><text x="120" y="65" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">1000</text>`
   out += `<circle cx="230" cy="110" r="20" fill="#e2e8f0"/><text x="230" y="115" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">610</text>`
   out += `<circle cx="330" cy="160" r="20" fill="#059669"/><text x="330" y="165" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">S</text>`
-  out += `<path d="M 138 72 L 212 98" stroke="#64748b" stroke-width="1.8"/><text x="168" y="80" font-size="12" font-weight="700" fill="#2563eb">1</text>`
-  out += `<path d="M 248 122 L 312 150" stroke="#64748b" stroke-width="1.8"/><text x="275" y="130" font-size="12" font-weight="700" fill="#2563eb">1</text>`
+  out += `<path d="M 138 72 L 212 98" stroke="#64748b" stroke-width="1.8"/><text x="168" y="72" font-size="12" font-weight="700" fill="#2563eb">1</text>`
+  out += `<path d="M 248 122 L 312 150" stroke="#64748b" stroke-width="1.8"/><text x="275" y="122" font-size="12" font-weight="700" fill="#2563eb">1</text>`
   out += `<text x="330" y="60" font-size="10.5" fill="#64748b">right turn = 1</text>`
   out += `<text x="330" y="76" font-size="10.5" fill="#64748b">right turn = 1</text>`
   out += `<text x="330" y="92" font-size="11" font-weight="700" fill="#059669">code 11 — depth 2</text>`
@@ -695,7 +698,7 @@ function alg82cSWalkSvg(): string {
 
 /* Solution figure — the swap-and-collapse proof skeleton.              */
 function alg82cSwapProofSvg(): string {
-  const W = 520, H = 180
+  const W = 540, H = 180
   let out = `<rect width="${W}" height="${H}" fill="#ffffff"/>`
   const boxes = [
     { x: 25, t: '1. any optimum T', c: '#e2e8f0', tc: '#1e293b' },
@@ -760,7 +763,7 @@ export const lesson82: Lesson = {
 
 /* Body figure 1 — the hiring timeline: 8 candidates, best-so-far flags.*/
 function alg83aHiringSvg(): string {
-  const W = 520, H = 210
+  const W = 520, H = 228
   const ranks = [3, 1, 4, 2, 5, 6, 7, 8]
   const cands = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8']
   let best = 0
@@ -781,7 +784,7 @@ function alg83aHiringSvg(): string {
     out += `<text x="${isBest ? 200 : 0}" y="${y + 11}" font-size="9.8" font-weight="700" fill="#ffffff">${isBest ? 'YES' : ''}</text>`
     out += `<text x="330" y="${y + 12}" font-size="10.5" fill="${isBest ? '#059669' : '#94a3b8'}" font-weight="${isBest ? '700' : '400'}">${isBest ? `hire #${r > 0 ? '' : ''}${''} — pay ch` : 'interview only'}</text>`
   })
-  out += `<text x="${W / 2}" y="${H - 8}" font-size="11" font-weight="700" text-anchor="middle" fill="#059669">this random order hires 6 times — a costly week (8 + 6 × ch)</text>`
+  out += `<text x="${W / 2}" y="218" font-size="11" font-weight="700" text-anchor="middle" fill="#059669">this random order hires 6 times — a costly week (8 + 6 × ch)</text>`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="A table of eight interview days. Each day shows the candidate's rank and whether it beats everyone so far. Ranks 3, 1, 4, 2, 5, 6, 7, 8 hire on days 1, 3, 5, 6, 7 and 8: six hires, an expensive week.">${out}</svg>`
 }
 
@@ -828,9 +831,9 @@ function alg83bHnSvg(): string {
   ;[10, 30, 50, 70, 100].forEach((n) => {
     out += `<text x="${sx(n)}" y="186" font-size="10.5" text-anchor="middle" fill="#64748b">${n}</text>`
   })
-  out += `<text x="478" y="${sy(5.187378) + 4}" font-size="10.5" font-weight="700" fill="#059669">H₁₀₀ = 5.187378</text>`
+  out += `<text x="494" y="32" font-size="10.5" font-weight="700" text-anchor="end" fill="#059669">H₁₀₀ = 5.187378</text>`
   out += `<text x="240" y="${sy(2.717857) - 8}" font-size="10.5" font-weight="700" fill="#059669">H₈ = 2.717857</text>`
-  out += `<text x="400" y="52" font-size="10.5" fill="#7c3aed">ln n (dashed companion)</text>`
+  out += `<text x="110" y="145" font-size="10.5" fill="#7c3aed">ln n (dashed companion)</text>`
   out += `<text x="478" y="170" font-size="10.5" text-anchor="end" fill="#64748b">n</text>`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The harmonic growth curve H n from 1 to about 5.187 at n equals 100, with the dashed natural log curve running just beneath it. Marked points at n 8 value 2.717857 and n 100 value 5.187378.">${out}</svg>`
 }
@@ -866,7 +869,11 @@ function alg83cHistSvg(): string {
     const x = 60 + i * 56
     const bh = (count / maxV) * 150
     out += `<rect x="${x}" y="${180 - bh}" width="40" height="${bh}" rx="3" fill="${i < 3 ? '#2563eb' : i < 5 ? '#059669' : '#7c3aed'}"/>`
-    out += `<text x="${x + 20}" y="${172 - bh}" font-size="9.8" text-anchor="middle" fill="#334155">${count.toLocaleString('en-US')}</text>`
+    if (bh > 40) {
+      out += `<text x="${x + 20}" y="${196 - bh}" font-size="9.8" text-anchor="middle" fill="#ffffff">${count.toLocaleString('en-US')}</text>`
+    } else {
+      out += `<text x="${x + 20}" y="${172 - bh}" font-size="9.8" text-anchor="middle" fill="#334155">${count.toLocaleString('en-US')}</text>`
+    }
     out += `<text x="${x + 20}" y="196" font-size="10.5" text-anchor="middle" fill="#64748b">${hires}</text>`
   })
   out += `<text x="${W / 2}" y="${H - 6}" font-size="11" font-weight="700" text-anchor="middle" fill="#059669">mean 2.712810 — theory says H₈ = 2.717857; the gap is 0.005 (0.2%)</text>`
@@ -887,7 +894,8 @@ function alg83bIndicatorSvg(): string {
   out += `<path d="M 60 130 L 440 130" stroke="#334155" stroke-width="1.5" marker-end="url(#a83i)"/>`
   out += `<defs><marker id="a83i" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#334155"/></marker></defs>`
   out += `<text x="${W / 2}" y="152" font-size="11.5" font-weight="700" text-anchor="middle" fill="#059669">total hires = X₁ + X₂ + … + X₈, so expected hires = 1 + 1/2 + … + 1/8 = H₈</text>`
-  out += `<text x="${W / 2}" y="172" font-size="10.5" text-anchor="middle" fill="#64748b">linearity of expectation needs NO independence — the flags may be tangled and the sum still holds</text>`
+  out += `<text x="${W / 2}" y="168" font-size="10.5" text-anchor="middle" fill="#64748b">linearity of expectation needs NO independence</text>`
+  out += `<text x="${W / 2}" y="182" font-size="10.5" text-anchor="middle" fill="#64748b">the flags may be tangled and the sum still holds</text>`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Eight small boxes labelled X one through X eight, each with its value one over i underneath, and an arrow summing them: expected hires equal the harmonic sum.">${out}</svg>`
 }
 
@@ -992,7 +1000,6 @@ function alg83cStackSvg(): string {
   parts.forEach((p, i) => {
     const w = p * 120
     out += `<rect x="${x}" y="46" width="${Math.max(w, 12)}" height="36" fill="${colors[i]}" opacity="0.92"/>`
-    out += `<text x="${x + Math.max(w, 12) / 2}" y="68" font-size="9.8" font-weight="700" text-anchor="middle" fill="${i === 0 ? '#ffffff' : '#1e293b'}">${p === 1 ? '1' : p.toFixed(3).replace(/0+$/, '').replace(/\.$/, '')}</text>`
     x += Math.max(w, 12) + 3
   })
   out += `<text x="50" y="110" font-size="10.5" fill="#64748b">bar widths proportional to 1/i — the seed flag alone is half the total</text>`
@@ -1012,7 +1019,7 @@ function alg83cSymSvg(): string {
     out += `<text x="${x + 19}" y="68" font-size="10" text-anchor="middle" fill="#334155">p${i}</text>`
   }
   out += `<circle cx="${60 + 7 * 52 + 19}" cy="40" r="12" fill="#059669"/>`
-  out += `<text x="${60 + 7 * 52 + 19}" y="44" font-size="10" font-weight="700" text-anchor="middle" fill="#ffffff">★</text>`
+  out += `<text x="${60 + 7 * 52 + 19}" y="44" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">★</text>`
   out += `<text x="${W / 2}" y="112" font-size="11" fill="#334155" text-anchor="middle">fix the other i − 1 people in any order</text>`
   out += `<text x="${W / 2}" y="132" font-size="11" fill="#334155" text-anchor="middle">slide the newcomer through the i positions — exactly one is the crown</text>`
   out += `<text x="${W / 2}" y="158" font-size="11.5" font-weight="700" text-anchor="middle" fill="#059669">P(crown) = 1/i — pure symmetry, no dice needed per day</text>`
@@ -1086,13 +1093,13 @@ function alg84aBirthdaySvg(): string {
   out += `<text x="474" y="${sy(0.5) + 4}" font-size="10" fill="#dc2626">1/2</text>`
   out += `<line x1="${sx(23)}" y1="30" x2="${sx(23)}" y2="185" stroke="#059669" stroke-width="1.2" stroke-dasharray="3 3"/>`
   out += `<circle cx="${sx(23)}" cy="${sy(0.507297)}" r="4" fill="#059669"/>`
-  out += `<text x="${sx(23) + 6}" y="${sy(0.507297) - 6}" font-size="10.5" font-weight="700" fill="#059669">n=23 → 0.507297</text>`
+  out += `<text x="222" y="130" font-size="10.5" font-weight="700" fill="#059669">n=23 → 0.507297</text>`
   ;[10, 20, 30, 40, 50, 60].forEach((n) => {
     out += `<text x="${sx(n)}" y="198" font-size="10.5" text-anchor="middle" fill="#64748b">${n}</text>`
   })
   out += `<text x="10" y="${sy(0.411438)}" font-size="10" fill="#64748b">20: 0.411</text>`
   out += `<text x="10" y="${sy(0.706316)}" font-size="10" fill="#64748b">30: 0.706</text>`
-  out += `<text x="462" y="30" font-size="10.5" fill="#64748b">n people</text>`
+  out += `<text x="494" y="212" font-size="10.5" text-anchor="end" fill="#64748b">n people</text>`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The birthday collision probability curve rising from near zero to about 0.97 by sixty people, with the half line crossed at 23 people where the probability is 0.507297.">${out}</svg>`
 }
 
@@ -1137,9 +1144,9 @@ function alg84bBitArraySvg(): string {
   out += `<text x="105" y="164" font-size="10.5" font-weight="700" text-anchor="middle" fill="#ffffff">key "cat"</text>`
   out += `<path d="M 150 160 L 220 160 L 220 108" stroke="#7c3aed" stroke-width="1.5" fill="none" marker-end="url(#a84h)"/>`
   out += `<path d="M 150 164 L 280 178 L 300 178" stroke="#7c3aed" stroke-width="1.5" fill="none" marker-end="url(#a84h)"/>`
-  out += `<text x="320" y="182" font-size="9.8" fill="#7c3aed">hash1, hash2, hash3 — three bits asked</text>`
+  out += `<text x="320" y="172" font-size="9.8" fill="#7c3aed">hash1, hash2, hash3 — three bits asked</text>`
   out += `<defs><marker id="a84h" markerWidth="7" markerHeight="7" refX="5" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 z" fill="#7c3aed"/></marker></defs>`
-  out += `<text x="60" y="188" font-size="10" fill="#64748b">lookup: ALL three bits set → report "maybe present" (or lie)</text>`
+  out += `<text x="60" y="192" font-size="10" fill="#64748b">lookup: ALL three bits set → report "maybe present" (or lie)</text>`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="A Bloom filter picture: two rows of 50 small cells, 26 of them green, with a key cat sending three hash arrows to the array and the lookup rule written underneath.">${out}</svg>`
 }
 
@@ -1162,7 +1169,8 @@ function alg84bKSweepSvg(): string {
   const marks: Array<[number, number, string]> = [[3, 0.017411, 'k=3: 0.0174'], [6, 0.008436, 'k=6: 0.0084'], [7, 0.008194, 'k=7: 0.0082 (min)'], [10, 0.010186, 'k=10: 0.0102']]
   marks.forEach(([k, p, label]) => {
     out += `<circle cx="${sx(k)}" cy="${sy(p)}" r="4" fill="${k === 7 ? '#059669' : '#dc2626'}"/>`
-    out += `<text x="${sx(k) + 6}" y="${sy(p) - 8}" font-size="10" font-weight="700" fill="${k === 7 ? '#059669' : '#dc2626'}">${label}</text>`
+    const dy = k === 6 || k === 10 ? -28 : k === 7 ? -12 : -8
+    out += `<text x="${sx(k) + 6}" y="${sy(p) + dy}" font-size="10" font-weight="700" fill="${k === 7 ? '#059669' : '#dc2626'}">${label}</text>`
   })
   ;[1, 3, 5, 7, 9, 11, 13, 14].forEach((k) => {
     out += `<text x="${sx(k)}" y="194" font-size="10.5" text-anchor="middle" fill="#64748b">${k}</text>`
@@ -1180,20 +1188,20 @@ function alg84bNoFnSvg(): string {
   // present key: all bits set (green path)
   out += `<rect x="40" y="44" width="100" height="22" rx="11" fill="#059669"/>`
   out += `<text x="90" y="59" font-size="10.5" font-weight="700" text-anchor="middle" fill="#ffffff">key added ✓</text>`
-  out += `<path d="M 140 55 L 240 55" stroke="#059669" stroke-width="2" marker-end="url(#a84g)"/>`
-  out += `<rect x="245" y="40" width="120" height="30" rx="6" fill="#dcfce7" stroke="#059669"/>`
+  out += `<path d="M 140 55 L 230 55" stroke="#059669" stroke-width="2" marker-end="url(#a84g)"/>`
+  out += `<rect x="232" y="40" width="146" height="30" rx="6" fill="#dcfce7" stroke="#059669"/>`
   out += `<text x="305" y="59" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">3 bits SET — all found</text>`
-  out += `<text x="440" y="59" font-size="10.5" fill="#059669" font-weight="700">report present ✓ always true</text>`
+  out += `<text x="384" y="59" font-size="10.5" fill="#059669" font-weight="700">present — always true</text>`
   // absent key: maybe path
   out += `<rect x="40" y="100" width="100" height="22" rx="11" fill="#e2e8f0"/>`
   out += `<text x="90" y="115" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">never added</text>`
   out += `<path d="M 140 111 L 240 111" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#a84r)"/>`
-  out += `<rect x="245" y="96" width="120" height="30" rx="6" fill="#fee2e2" stroke="#dc2626"/>`
-  out += `<text x="305" y="115" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">3 bits — maybe set by others</text>`
-  out += `<text x="440" y="111" font-size="10.5" fill="#dc2626" font-weight="700">may lie "present" (p)</text>`
+  out += `<rect x="226" y="96" width="158" height="30" rx="6" fill="#fee2e2" stroke="#dc2626"/>`
+  out += `<text x="305" y="115" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">maybe set by others</text>`
+  out += `<text x="390" y="111" font-size="10.5" fill="#dc2626" font-weight="700">may lie "present"</text>`
   out += `<defs><marker id="a84g" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#059669"/></marker><marker id="a84r" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#dc2626"/></marker></defs>`
   out += `<text x="${W / 2}" y="152" font-size="10.5" text-anchor="middle" fill="#64748b">adding a key only SETS bits — it can never unset another key's bits</text>`
-  out += `<text x="${W / 2}" y="170" font-size="10.5" text-anchor="middle" fill="#64748b">so the answer "absent" is always correct; only "present" can be a lie (the FP 0.0176)</text>`
+  out += `<text x="${W / 2}" y="170" font-size="10.5" text-anchor="middle" fill="#64748b">so the answer "absent" is always correct; only "present" can be a lie</text>`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Two rows. A key that was added always finds its three bits set, so the present answer is always true. A key never added may still find its three bits set by other keys, so the present answer can lie. Absent answers are always honest.">${out}</svg>`
 }
 
@@ -1207,7 +1215,7 @@ function alg84cCousinsSvg(): string {
   out += `<text x="140" y="88" font-size="10.5" text-anchor="middle" fill="#334155">n people, d = 365 days</text>`
   out += `<text x="140" y="106" font-size="10.5" text-anchor="middle" fill="#334155">P(collision) crosses 1/2 at n = 23</text>`
   out += `<text x="140" y="126" font-size="10.5" text-anchor="middle" fill="#334155">the pair census: n(n−1)/2 pairs</text>`
-  out += `<text x="140" y="144" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2563eb">10 bits/key ← 23 people ← shared logic</text>`
+  out += `<text x="140" y="144" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2563eb">10 bits/key ← 23 people</text>`
   out += `<rect x="270" y="44" width="220" height="110" rx="10" fill="#dcfce7"/>`
   out += `<text x="380" y="68" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e293b">the Bloom filter</text>`
   out += `<text x="380" y="88" font-size="10.5" text-anchor="middle" fill="#334155">n keys, m bits, k hashes</text>`
@@ -1332,13 +1340,14 @@ function alg84cTradeSvg(): string {
   out += `<text x="${W / 2}" y="20" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">The k-trade at m/n = 10: lies bought with CPU</text>`
   out += `<text x="150" y="52" font-size="11" font-weight="700" text-anchor="end" fill="#334155">k = 3</text>`
   out += `<rect x="160" y="38" width="310" height="20" rx="4" fill="#dc2626"/>`
-  out += `<text x="476" y="52" font-size="11" font-weight="700" fill="#dc2626">0.0174</text>`
+  out += `<text x="494" y="32" font-size="11" font-weight="700" text-anchor="end" fill="#dc2626">0.0174</text>`
   out += `<text x="150" y="86" font-size="11" font-weight="700" text-anchor="end" fill="#334155">k = 7</text>`
   out += `<rect x="160" y="72" width="146" height="20" rx="4" fill="#059669"/>`
   out += `<text x="312" y="86" font-size="11" font-weight="700" fill="#059669">0.0082</text>`
   out += `<text x="160" y="112" font-size="10.5" fill="#64748b">2.12× fewer lies; 7 hash computations per query instead of 3</text>`
   out += `<text x="160" y="132" font-size="10.5" fill="#64748b">same memory budget — the dial is k, the price is CPU</text>`
-  out += `<text x="${W / 2}" y="158" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2563eb">hashes are cheap; lies are not — unless queries are hot, then k = 3 is honest engineering</text>`
+  out += `<text x="${W / 2}" y="148" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2563eb">hashes are cheap; lies are not — unless queries are hot</text>`
+  out += `<text x="${W / 2}" y="162" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2563eb">then k = 3 is honest engineering</text>`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Two bars comparing false positive rates: k 3 at 0.0174 in red, k 7 at 0.0082 in green. The trade note says the same memory budget is split by the hash-count dial.">${out}</svg>`
 }
 

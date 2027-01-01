@@ -73,10 +73,10 @@ function fib71aTreeSvg(): string {
     const idx = nodes.length
     const rep = seen.has(k)
     seen.add(k)
-    nodes.push({ k, x: 0, y: 62 + d * 56, d, rep })
+    nodes.push({ k, x: 0, y: 40 + d * 44, d, rep })
     if (parent >= 0) edges.push([parent, idx])
     if (k < 2) {
-      nodes[idx].x = 55 + leafCursor * 95
+      nodes[idx].x = 40 + leafCursor * 56
       leafCursor++
     } else {
       const l = build(k - 1, d + 1, idx)
@@ -111,7 +111,7 @@ function fib71aMultSvg(): string {
   let s = '<svg viewBox="0 0 840 300" role="img" aria-label="How many times each helper runs inside the naive tree for fibonacci of 6. Fibonacci of 1 is the worst hurt, asked 8 times. Fibonacci of 0 is asked 5 times and fibonacci of 2 also 5 times. Fibonacci of 5 and fibonacci of 6 are asked once each." font-family="ui-sans-serif, system-ui, sans-serif">'
   s += '<rect x="6" y="6" width="828" height="288" rx="12" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>'
   s += '<text x="36" y="44" font-size="12.5" font-weight="700" fill="#334155">the multiplicity ledger for the fib(6) tree — calls of each helper</text>'
-  const rowY0 = 74
+  const rowY0 = 60
   for (let i = 0; i < labs.length; i++) {
     const y = rowY0 + i * 30
     s += '<text x="120" y="' + (y + 14) + '" text-anchor="end" font-size="11.5" fill="#334155">' + labs[i] + '</text>'
@@ -207,7 +207,7 @@ function fib71bGrowthSvg(): string {
     s += '<text x="' + (x + bw / 2) + '" y="' + (base + 16) + '" text-anchor="middle" font-size="10.5" fill="#64748b">' + i + '</text>'
   }
   s += '<text x="' + (x0 + 0 * pitch + 8 + bw / 2) + '" y="' + (base + 32) + '" text-anchor="middle" font-size="10.5" fill="#64748b">n</text>'
-  s += '<text x="470" y="296" font-size="11" font-weight="700" fill="#dc2626">C(10) = 177 calls — the top bar is 177 times taller than the first</text>'
+  s += '<text x="440" y="296" font-size="11" font-weight="700" fill="#dc2626">C(10) = 177 calls — the top bar is 177 times taller than the first</text>'
   s += '</svg>'
   return s
 }
@@ -715,7 +715,7 @@ function rod72bCallLadderSvg(): string {
     if (i < 9) {
       s += '<line x1="' + (126 + w) + '" y1="' + (y + 30) + '" x2="' + (126 + w) + '" y2="' + (y + 36) + '" stroke="#dc2626" stroke-width="1.6"/>'
       s += '<polygon points="' + (126 + w) + ',' + (y + 40) + ' ' + (121 + w) + ',' + (y + 32) + ' ' + (131 + w) + ',' + (y + 32) + '" fill="#dc2626"/>'
-      s += '<text x="' + (140 + w) + '" y="' + (y + 38) + '" font-size="11" font-weight="700" fill="#dc2626">×2</text>'
+      s += '<text x="' + (140 + w) + '" y="' + (y + 34) + '" font-size="11" font-weight="700" fill="#dc2626">×2</text>'
     }
   })
   s += '<text x="40" y="470" font-size="11.5" font-weight="700" fill="#334155">the pinned census reads 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024 — one extra inch, twice the calls</text>'
@@ -734,10 +734,15 @@ function rod72bFillOrderSvg(): string {
   arrows.forEach(([k, label], a) => {
     const x1 = centers[4]
     const x2 = centers[k]
-    const lift = 60 + a * 26
+    const lift = 56 + a * 20
     s += '<path d="M ' + x1 + ' ' + (yTop - 26) + ' C ' + x1 + ' ' + (yTop - lift - 30) + ', ' + x2 + ' ' + (yTop - lift - 24) + ', ' + x2 + ' ' + (yTop - 26) + '" fill="none" stroke="#2563eb" stroke-width="1.6" opacity="0.85"/>'
     s += '<polygon points="' + x2 + ',' + (yTop - 22) + ' ' + (x2 - 5) + ',' + (yTop - 32) + ' ' + (x2 + 5) + ',' + (yTop - 32) + '" fill="#2563eb"/>'
-    s += '<text x="' + ((x1 + x2) / 2) + '" y="' + (yTop - lift - 16) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2563eb">' + label + '</text>'
+  })
+  arrows.forEach(([k, label], a) => {
+    const x1 = centers[4]
+    const x2 = centers[k]
+    const lift = 56 + a * 20
+    s += '<text x="' + ((x1 + x2) / 2) + '" y="' + (yTop - lift - 34) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">' + label + '</text>'
   })
   const status = ['done', 'done', 'done', 'done', 'filling', 'waiting', 'waiting']
   status.forEach((st: string, k: number) => {
@@ -807,15 +812,15 @@ function rod72bReconWalkSvg(): string {
   })
   s += '<line x1="256" y1="120" x2="326" y2="120" stroke="#334155" stroke-width="1.8"/>'
   s += '<polygon points="334,120 322,114 322,126" fill="#334155"/>'
-  s += '<text x="295" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">sell 3 in — $8</text>'
+  s += '<text x="295" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">sell 3 in — $8</text>'
   s += '<line x1="546" y1="120" x2="616" y2="120" stroke="#334155" stroke-width="1.8"/>'
   s += '<polygon points="624,120 612,114 612,126" fill="#334155"/>'
-  s += '<text x="585" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">sell 6 in — $17</text>'
+  s += '<text x="585" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">sell 6 in — $17</text>'
   s += '<rect x="170" y="182" width="80" height="28" rx="14" fill="#2563eb"/>'
   s += '<text x="210" y="201" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">3 in</text>'
   s += '<rect x="460" y="182" width="80" height="28" rx="14" fill="#059669"/>'
   s += '<text x="500" y="201" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">6 in</text>'
-  s += '<text x="600" y="201" font-size="12.5" font-weight="700" fill="#1e293b">check: $8 + $17 = $25 = r(9) — the walk never lies</text>'
+  s += '<text x="40" y="228" font-size="12.5" font-weight="700" fill="#1e293b">check: $8 + $17 = $25 = r(9) — the walk never lies</text>'
   s += '</svg>'
   return s
 }
@@ -904,7 +909,7 @@ function rod72cGreedyTrapSvg(): string {
   s += '<text x="40" y="74" font-size="11.5" font-weight="700" fill="#7c3aed">greedy: grab the best price-per-inch first</text>'
   s += '<rect x="40" y="84" width="180" height="34" rx="6" fill="#7c3aed"/>'
   s += '<text x="130" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">3 in — $8</text>'
-  s += '<rect x="228" y="84" width="60" height="34" rx="6" fill="#94a3b8"/>'
+  s += '<rect x="224" y="84" width="70" height="34" rx="6" fill="#94a3b8"/>'
   s += '<text x="258" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">1 in — $1</text>'
   s += '<text x="52" y="132" font-size="10.5" fill="#64748b">8/3 ≈ 2.67 per inch</text>'
   s += '<text x="232" y="132" font-size="10.5" fill="#64748b">1.00 per inch</text>'
@@ -919,7 +924,8 @@ function rod72cGreedyTrapSvg(): string {
   s += '<text x="180" y="244" font-size="10.5" fill="#64748b">2.50 per inch</text>'
   s += '<rect x="470" y="196" width="170" height="34" rx="17" fill="#e2e8f0" stroke="#059669" stroke-width="1.6"/>'
   s += '<text x="555" y="218" text-anchor="middle" font-size="13.5" font-weight="700" fill="#059669">best total $10</text>'
-  s += '<text x="40" y="284" font-size="11.5" font-weight="700" fill="#334155">the equal split wins by a whole dollar — greedy trusted price-per-inch and lost. For n = 6 the per-inch best is the 6-inch piece (17/6 ≈ 2.83): greedy stumbles right sometimes, wrong other times, and never knows which.</text>'
+  s += '<text x="40" y="274" font-size="11.5" font-weight="700" fill="#334155">the equal split wins by a whole dollar — greedy trusted price-per-inch and lost.</text>'
+  s += '<text x="40" y="290" font-size="11" font-weight="700" fill="#334155">for n = 6 the per-inch best is the 6-inch piece itself (17/6 ≈ 2.83): greedy stumbles right, wrong — never knowing which.</text>'
   s += '</svg>'
   return s
 }
@@ -1309,7 +1315,7 @@ function lcs73aRuleSvg(): string {
   s += '<circle cx="120" cy="150" r="17" fill="#059669"/><text x="120" y="155" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">+1</text>'
   s += '<line x1="145" y1="140" x2="185" y2="120" stroke="#059669" stroke-width="2.4"/><polygon points="190,117 180,117 185,126" fill="#059669"/>'
   s += '<rect x="192" y="105" width="56" height="30" rx="6" fill="#059669"/><text x="220" y="125" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">diagonal</text>'
-  s += '<text x="210" y="200" text-anchor="middle" font-size="10.5" fill="#334155">c[i][j] = c[i−1][j−1] + 1 — the match joins the answer</text>'
+  s += '<text x="210" y="206" text-anchor="middle" font-size="10.5" fill="#334155">c[i][j] = c[i−1][j−1] + 1 — the match joins the answer</text>'
   s += '<rect x="420" y="66" width="340" height="150" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>'
   s += '<text x="590" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">letters DIFFER</text>'
   s += '<circle cx="500" cy="150" r="17" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/><text x="500" y="155" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">max</text>'
@@ -1317,7 +1323,7 @@ function lcs73aRuleSvg(): string {
   s += '<rect x="566" y="105" width="52" height="30" rx="6" fill="#2563eb"/><text x="592" y="125" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">above</text>'
   s += '<line x1="524" y1="160" x2="560" y2="175" stroke="#2563eb" stroke-width="2.4"/><polygon points="566,178 556,171 560,166" fill="#2563eb"/>'
   s += '<rect x="566" y="160" width="52" height="30" rx="6" fill="#2563eb"/><text x="592" y="180" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">left</text>'
-  s += '<text x="590" y="200" text-anchor="middle" font-size="10.5" fill="#334155">c[i][j] = max(c[i−1][j], c[i][j−1]) — drop one letter, keep the best</text>'
+  s += '<text x="590" y="206" text-anchor="middle" font-size="10.5" fill="#334155">c[i][j] = max(c[i−1][j], c[i][j−1]) — drop one letter, keep the best</text>'
   s += '</svg>'
   return s
 }
@@ -1383,7 +1389,7 @@ function mcm73bTriangleSvg(): string {
     '4,5': '1250', '4,6': '2750',
     '5,6': '3750',
   }
-  const cw = 108, ch = 36, x0 = 96, y0 = 76
+  const cw = 96, ch = 36, x0 = 96, y0 = 76
   let s = '<svg viewBox="0 0 800 400" role="img" aria-label="The cost triangle for the matrix chain. Only cells above the diagonal hold numbers because a chain needs at least two matrices. The cheapest full chain cost is 10750, sitting at the top right corner. The triangle fills band by band, short chains first." font-family="ui-sans-serif, system-ui, sans-serif">'
   s += '<rect x="6" y="6" width="788" height="388" rx="12" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>'
   s += '<text x="36" y="42" font-size="12.5" font-weight="700" fill="#334155">the m-table of the chain A1…A6 — upper triangle only (15 subproblem cells)</text>'
@@ -1408,8 +1414,8 @@ function mcm73bTriangleSvg(): string {
 
 /* Body figure — the optimal split tree of the parenthesization. */
 function mcm73bTreeSvg(): string {
-  let s = '<svg viewBox="0 0 800 280" role="img" aria-label="The optimal split tree. The full chain 1 to 6 splits after matrix 5. The left part 1 to 5 splits after 1. Its right part 2 to 5 splits after 3. That right part 3 to 5 splits after 4. Reading the leaves left to right gives the order A1, then A2 A3 together, then A4 A5 together, then A6." font-family="ui-sans-serif, system-ui, sans-serif">'
-  s += '<rect x="6" y="6" width="788" height="268" rx="12" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>'
+  let s = '<svg viewBox="0 0 800 300" role="img" aria-label="The optimal split tree. The full chain 1 to 6 splits after matrix 5. The left part 1 to 5 splits after 1. Its right part 2 to 5 splits after 3. That right part 3 to 5 splits after 4. Reading the leaves left to right gives the order A1, then A2 A3 together, then A4 A5 together, then A6." font-family="ui-sans-serif, system-ui, sans-serif">'
+  s += '<rect x="6" y="6" width="788" height="288" rx="12" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>'
   s += '<text x="36" y="42" font-size="12.5" font-weight="700" fill="#334155">the s-table split walk for (1,6): split after 5, then after 1, then 3, then 4</text>'
   const boxes: Array<[string, number, number, string]> = [
     ['(1,6) split k=5', 400, 84, '#2563eb'],
@@ -1428,7 +1434,7 @@ function mcm73bTreeSvg(): string {
     const a = boxes[e[0]], b = boxes[e[1]]
     s += '<line x1="' + a[1] + '" y1="' + (a[2] + 14) + '" x2="' + b[1] + '" y2="' + (b[2] - 16) + '" stroke="#94a3b8" stroke-width="1.8"/>'
   }
-  s += '<text x="36" y="256" font-size="11" font-weight="700" fill="#059669">leaves read left-to-right: ((A1(A2(A3(A4A5))))A6) — the pinned optimal order</text>'
+  s += '<text x="36" y="276" font-size="11" font-weight="700" fill="#059669">leaves read left-to-right: ((A1(A2(A3(A4A5))))A6) — the pinned optimal order</text>'
   s += '</svg>'
   return s
 }
@@ -1559,7 +1565,7 @@ function knap73cLadderSvg(): string {
     s += '<text x="' + (x + bw / 2) + '" y="' + (base - h - 8) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">' + vals[i] + '</text>'
     s += '<text x="' + (x + bw / 2) + '" y="' + (base + 20) + '" text-anchor="middle" font-size="11" fill="#64748b">' + labs[i] + '</text>'
   }
-  s += '<text x="470" y="236" font-size="11" font-weight="700" fill="#059669">the last lift is E\'s: 35 → 38 (+3) — the +3 the table pinned</text>'
+  s += '<text x="420" y="236" font-size="11" font-weight="700" fill="#059669">the last lift is E\'s: 35 → 38 (+3) — the +3 the table pinned</text>'
   s += '</svg>'
   return s
 }
@@ -2033,18 +2039,18 @@ function stateShapes74dSvg(): string {
   s += '<text x="150" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">INDEX</text>'
   s += '<circle cx="90" cy="128" r="6" fill="#2563eb"/><circle cx="150" cy="128" r="6" fill="#2563eb"/><circle cx="210" cy="128" r="6" fill="#2563eb"/>'
   s += '<line x1="90" y1="128" x2="210" y2="128" stroke="#94a3b8" stroke-width="2"/>'
-  s += '<text x="150" y="166" text-anchor="middle" font-size="10.5" fill="#334155">fib, rod, coins, LIS</text>'
+  s += '<text x="150" y="172" text-anchor="middle" font-size="10.5" fill="#334155">fib, rod, coins, LIS</text>'
   s += '<rect x="290" y="64" width="220" height="130" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.8"/>'
   s += '<text x="400" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#7c3aed">PAIR</text>'
   for (const gx of [340, 400, 460]) for (const gy of [118, 148]) {
     s += '<rect x="' + (gx - 14) + '" y="' + (gy - 10) + '" width="28" height="20" rx="4" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>'
   }
-  s += '<text x="400" y="166" text-anchor="middle" font-size="10.5" fill="#334155">LCS, knapsack</text>'
+  s += '<text x="400" y="172" text-anchor="middle" font-size="10.5" fill="#334155">LCS, knapsack</text>'
   s += '<rect x="540" y="64" width="220" height="130" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.8"/>'
   s += '<text x="650" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">INTERVAL</text>'
   s += '<rect x="580" y="122" width="140" height="24" rx="6" fill="#059669"/>'
   s += '<circle cx="580" cy="134" r="6" fill="#ffffff"/><circle cx="720" cy="134" r="6" fill="#ffffff"/>'
-  s += '<text x="650" y="166" text-anchor="middle" font-size="10.5" fill="#334155">matrix-chain</text>'
+  s += '<text x="650" y="172" text-anchor="middle" font-size="10.5" fill="#334155">matrix-chain</text>'
   s += '<text x="36" y="222" font-size="11" font-weight="700" fill="#334155">one counter, two budgets, or a span with two ends — almost every classroom DP is one of the three</text>'
   s += '</svg>'
   return s

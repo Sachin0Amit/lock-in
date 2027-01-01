@@ -194,8 +194,8 @@ function alg61ServiceMeshBfsSvg(): string {
   s += node(545, 270, 'db', '2')
   s += node(820, 140, 'mail', '3')
   s += node(820, 250, 'worker', '3')
-  s += '<text x="468" y="326" font-size="11.5" fill="#64748b">dashed = same-level cross edges: cache-db (level 2), mail-worker (level 3)</text>'
-  s += '<text x="430" y="356" font-size="11.5" fill="#dc2626" font-weight="700">the triangle api-cache-db: one odd cycle — the mesh is NOT bipartite</text>'
+  s += '<text x="468" y="343" font-size="11.5" fill="#64748b">dashed = same-level cross edges: cache-db (level 2), mail-worker (level 3)</text>'
+  s += '<text x="430" y="361" font-size="11.5" fill="#dc2626" font-weight="700">the triangle api-cache-db: one odd cycle — the mesh is NOT bipartite</text>'
   s += '</svg>'
   return s
 }
@@ -486,7 +486,7 @@ function alg61EdgeClassDeckSvg(): string {
   s += dn(930, 160, 'c3', '#94a3b8', 'GRAY d 3')
   s += '<text x="354" y="172" font-size="9.5" fill="#7c3aed" font-weight="700">a to c: forward</text>'
   s += '<text x="612" y="152" font-size="9.5" fill="#7c3aed" font-weight="700">lint to docs: f 10 &lt; f 16</text>'
-  s += '<text x="780" y="196" font-size="9.5" fill="#dc2626" font-weight="700">c3 to c1: the ancestor is GRAY — cycle</text>'
+  s += '<text x="700" y="214" font-size="9.5" fill="#dc2626" font-weight="700">c3 to c1: the ancestor is GRAY — cycle</text>'
   s += '<text x="30" y="220" font-size="12" fill="#1e293b" font-weight="700">the colour law: WHITE = undiscovered, GRAY = on the stack, BLACK = finished</text>'
   s += '<text x="30" y="246" font-size="11.5" fill="#64748b">directed DFS classifies by colour and finish time; undirected DFS finds only TREE and BACK</text>'
   s += '<text x="30" y="270" font-size="11.5" fill="#64748b">D1 has 3 tree, 6 cross, 0 back, 0 forward — the DAG certificate</text>'
@@ -703,7 +703,7 @@ function alg61QueueReplaySvg(): string {
 function alg61CycleCertifySvg(): string {
   let s = '<svg viewBox="0 0 1000 300" role="img" aria-label="The cycle-certification stack snapshot for witness D2: when c3 discovers that its edge points back to c1, the GRAY stack holds c1, c2, c3 from bottom to top. The edge c3 to c1 strikes the stack bottom — the GRAY ancestor — and is stamped a back edge, certifying the cycle c1 to c2 to c3 to c1." font-family="ui-sans-serif, system-ui, sans-serif">'
   s += '<rect x="8" y="8" width="984" height="252" rx="12" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>'
-  s += '<text x="30" y="40" font-size="13" font-weight="800" fill="#1e293b">the recursion stack at the moment c3 examines its edge</text>'
+  s += '<text x="30" y="38" font-size="13" font-weight="800" fill="#1e293b">the recursion stack at the moment c3 examines its edge</text>'
   s += '<rect x="60" y="140" width="90" height="34" rx="8" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>'
   s += '<text x="105" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">c1 · GRAY</text>'
   s += '<rect x="180" y="92" width="90" height="34" rx="8" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>'
@@ -711,7 +711,7 @@ function alg61CycleCertifySvg(): string {
   s += '<rect x="300" y="44" width="90" height="34" rx="8" fill="#dc2626" stroke="#334155" stroke-width="1.5"/>'
   s += '<text x="345" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">c3 · GRAY</text>'
   s += '<text x="60" y="196" font-size="11" fill="#64748b">stack bottom (discovered first)</text>'
-  s += '<text x="300" y="26" font-size="11" fill="#64748b">stack top (exploring now)</text>'
+  s += '<text x="470" y="26" font-size="11" fill="#64748b">stack top (exploring now)</text>'
   s += '<path d="M 345 78 C 430 60, 470 130, 158 140" fill="none" stroke="#dc2626" stroke-width="2"/>'
   s += '<polygon points="152,142 166,136 164,148" fill="#dc2626"/>'
   s += '<text x="470" y="110" font-size="12.5" fill="#dc2626" font-weight="700">c3 to c1: the target is GRAY — BACK EDGE</text>'
@@ -1084,11 +1084,11 @@ function alg62KruskalLedgerSvg(): string {
   ]
   let s = '<svg viewBox="0 0 1000 420" role="img" aria-label="The Kruskal ledger for witness W: twelve rows in ascending weight order. The seven takes, a-b 1, c-d 2, a-c 3, d-e 5, f-g 6, e-f 7, g-h 8, sum to 32. The five refusals, b-c 4, b-d 9, e-g 10, f-h 11 and c-e 12, each hit endpoints already in one component. Seven merges and five refusals cover all twelve finds." font-family="ui-sans-serif, system-ui, sans-serif">'
   s += '<rect x="8" y="8" width="984" height="372" rx="12" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>'
-  s += '<text x="36" y="38" font-size="12" font-weight="800" fill="#334155">#</text>'
-  s += '<text x="90" y="38" font-size="12" font-weight="800" fill="#334155">edge</text>'
-  s += '<text x="210" y="38" font-size="12" font-weight="800" fill="#334155">weight</text>'
-  s += '<text x="330" y="38" font-size="12" font-weight="800" fill="#334155">verdict</text>'
-  s += '<text x="520" y="38" font-size="12" font-weight="800" fill="#334155">union-find note</text>'
+  s += '<text x="36" y="30" font-size="12" font-weight="800" fill="#334155">#</text>'
+  s += '<text x="90" y="30" font-size="12" font-weight="800" fill="#334155">edge</text>'
+  s += '<text x="210" y="30" font-size="12" font-weight="800" fill="#334155">weight</text>'
+  s += '<text x="330" y="30" font-size="12" font-weight="800" fill="#334155">verdict</text>'
+  s += '<text x="520" y="30" font-size="12" font-weight="800" fill="#334155">union-find note</text>'
   rows.forEach(([i, e, w, v], idx) => {
     const y = 56 + idx * 26
     const take = v === 'TAKE'
@@ -1234,7 +1234,7 @@ function alg62PrimGrowthSvg(): string {
     '<text x="' + x + '" y="' + (y + 40) + '" text-anchor="middle" font-size="10.5" fill="' + (inTree ? '#059669' : '#64748b') + '">' + key + '</text>'
   const line = (x1: number, y1: number, x2: number, y2: number, w: string, col: string) =>
     '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="2"/>' +
-    '<text x="' + ((x1 + x2) / 2 + 10) + '" y="' + ((y1 + y2) / 2 - 6) + '" font-size="11" font-weight="700" fill="#1e293b">' + w + '</text>'
+    '<text x="' + ((x1 + x2) / 2 + 10) + '" y="' + ((y1 + y2) / 2 - 6) + '" font-size="11" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">' + w + '</text>'
   // left panel: tree a,b,c,d
   s += node(120, 140, 'a', true, 'seed')
   s += node(280, 110, 'b', true, 'key 1')
@@ -1261,7 +1261,7 @@ function alg62PrimGrowthSvg(): string {
   s += line(836, 240, 916, 200, '7', '#059669')
   s += line(836, 250, 762, 308, '6', '#059669')
   s += line(762, 320, 878, 312, '8', '#059669')
-  s += '<text x="545" y="322" font-size="11.5" fill="#059669" font-weight="700">extraction keys 1, 3, 2, 5, 7, 6, 8 — the same seven edges as Kruskal</text>'
+  s += '<text x="30" y="372" font-size="11.5" fill="#059669" font-weight="700">extraction keys 1, 3, 2, 5, 7, 6, 8 — the same seven edges as Kruskal</text>'
   s += '</svg>'
   return s
 }
@@ -1290,7 +1290,7 @@ function alg62CutPropertySvg(): string {
   s += '<line x1="352" y1="150" x2="540" y2="150" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6 4"/>'
   s += '<circle cx="450" cy="132" r="13" fill="#e2e8f0" stroke="#64748b"/>'
   s += '<text x="450" y="137" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">12</text>'
-  s += '<text x="300" y="300" font-size="12.5" fill="#059669" font-weight="700">the minimum crossing edge d-e 5 is in the MST · c-e 12 crosses but loses</text>'
+  s += '<text x="300" y="310" font-size="12.5" fill="#059669" font-weight="700">the minimum crossing edge d-e 5 is in the MST · c-e 12 crosses but loses</text>'
   s += '</svg>'
   return s
 }
@@ -1311,7 +1311,7 @@ function alg62CyclePropertySvg(): string {
   s += '<text x="510" y="130" font-size="12.5" font-weight="800" fill="#dc2626">4 — the CYCLE MAXIMUM: refused</text>'
   s += '<text x="620" y="170" font-size="11.5" fill="#64748b">a-b 1 and a-c 3 already connect b and c</text>'
   s += '<text x="620" y="190" font-size="11.5" fill="#64748b">through a — paying 4 more buys nothing</text>'
-  s += '<text x="30" y="252" font-size="12.5" fill="#1e293b" font-weight="700">the cycle property: the heaviest edge of any cycle belongs to NO MST — Kruskal\'s refusals are it happening live</text>'
+  s += '<text x="30" y="266" font-size="12.5" fill="#1e293b" font-weight="700">the cycle property: the heaviest edge of any cycle belongs to NO MST — Kruskal\'s refusals are it happening live</text>'
   s += '</svg>'
   return s
 }
@@ -1451,7 +1451,7 @@ function alg62CostRaceSvg(): string {
     s += '<rect x="' + x0 + '" y="' + y + '" width="' + w.toFixed(0) + '" height="26" rx="6" fill="' + col + '"/>'
     s += '<text x="' + (x0 + w + 14).toFixed(0) + '" y="' + (y + 18) + '" font-size="13" font-weight="800" fill="#1e293b">' + v + '</text>'
   })
-  s += '<text x="30" y="252" font-size="11.5" fill="#64748b">the two grey designs are OUR illustrative alternatives priced on W\'s own weights — the MST undercuts both</text>'
+  s += '<text x="30" y="266" font-size="11.5" fill="#64748b">the two grey designs are OUR illustrative alternatives priced on W\'s own weights — the MST undercuts both</text>'
   s += '</svg>'
   return s
 }
@@ -2367,7 +2367,7 @@ function alg63SettleSealSvg(): string {
   s += '<circle cx="200" cy="150" r="26" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>'
   s += '<circle cx="200" cy="150" r="34" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3 3"/>'
   s += '<text x="200" y="146" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">hub2</text>'
-  s += '<text x="200" y="192" text-anchor="middle" font-size="11.5" fill="#64748b">d 2, SEALED</text>'
+  s += '<text x="200" y="204" text-anchor="middle" font-size="11.5" fill="#64748b">d 2, SEALED</text>'
   s += '<circle cx="480" cy="240" r="26" fill="#ffffff" stroke="#059669" stroke-width="2"/>'
   s += '<text x="480" y="236" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">hub4</text>'
   s += '<text x="480" y="292" text-anchor="middle" font-size="11.5" fill="#64748b">extracted at 3</text>'
@@ -3092,7 +3092,7 @@ function alg64CutEnumerationSvg(): string {
   }
   s += '<rect x="510" y="52" width="64" height="30" rx="8" fill="#059669"/>'
   s += '<text x="542" y="73" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">MIN</text>'
-  s += '<text x="30" y="380" font-size="12.5" font-weight="800" fill="#1e293b">the census is exhaustive: 2&#179; = 8 subsets of { a, b, c } &#8212; the minimum 17 is UNIQUE, and its crossing edges are exactly the saturated ones</text>'
+  s += '<text x="30" y="380" font-size="11.5" font-weight="800" fill="#1e293b">the census is exhaustive: 2&#179; = 8 subsets of { a, b, c } &#8212; the minimum 17 is UNIQUE, and its crossing edges are exactly the saturated ones</text>'
   s += '</svg>'
   return s
 }
