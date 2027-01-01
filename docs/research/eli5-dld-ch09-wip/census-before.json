@@ -1,0 +1,379 @@
+{
+ "chapter": {
+  "number": 9,
+  "slug": "programmable-and-modern-logic",
+  "title": "Programmable and Modern Logic",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_9.1": {
+  "number": "9.1",
+  "title": "Hardware Description Languages: the RTL Idea",
+  "id": "dld-hardware-description-languages",
+  "prereq": [
+   "dld-flip-flops-triggering",
+   "dld-counter-design-procedure",
+   "dld-register-transfer-language"
+  ],
+  "sources": [
+   "cs-dld-proglogic-census",
+   "cs-dld-mano-ch5"
+  ],
+  "concepts": [
+   "the RTL idea: registers and the combinational clouds between them, written as code",
+   "the standards census: Verilog IEEE 1364 with the 1364.1 synthesis subset, SystemVerilog IEEE 1800, VHDL IEEE 1076",
+   "the three description styles: structural, dataflow, behavioural",
+   "the register flagship: a 4-bit register with synchronous reset inferred as 4 D flip-flops",
+   "the counter flagship: the 3-bit up counter\u2019s next-state equations re-derived from code",
+   "the two readers: simulator and synthesiser, the synthesizable-subset law",
+   "HDL as specification, not program"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>para>para>callout>table>para>para>para>terms>heading>para>equation>para>para>figure>para>derivation>para>callout>list>para>heading>para>table>para>figure>para>para>para>example>para>terms>callout>heading>para>algorithm>para>para>algorithm>para>equation>callout>example>para>heading>para>algorithm>para>derivation>para>para>callout>heading>para>figure>para>algorithm>para>list>callout>para>heading>para>para>callout>para>quiz>exercises",
+  "blockCounts": {
+   "para": 34,
+   "callout": 7,
+   "table": 2,
+   "terms": 2,
+   "heading": 6,
+   "equation": 2,
+   "figure": 3,
+   "derivation": 2,
+   "list": 2,
+   "example": 2,
+   "algorithm": 4,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "fe2f21678ac52ab8",
+   "1eacc0d03adc0ecf",
+   "98ca20e78b754229"
+  ],
+  "quizKeys": [
+   0,
+   1,
+   2,
+   0,
+   4
+  ],
+  "exerciseAnswers": [
+   "A: structural, 0 flip-flops (a cloud). B: behavioural, 4 flip-flops (a register bank) plus its reset-select cloud.",
+   "module acc4 (input clk, input [3:0] x, output reg [3:0] acc); always @(posedge clk) acc <= acc + x; endmodule \u2014 4 flip-flops and a 4-bit adder cloud.",
+   "q after E1..E8: 1011, 0110, 0000, 1010, 0011, 1110, 0101, 1000 \u2014 the 0000 at E3 is the synchronous clear.",
+   "101 \u2192 110 checks out (D = 0, 1, 1); 011 \u2192 100 checks out (D = 0, 0, 1); the all-flip edges are 011 \u2192 100 and 111 \u2192 000, where Q1\u00b7Q0 = 1.",
+   "Synthesizable: (a) 4 D flip-flops; (b) an AND-inverter cloud; (c) a case-selected cloud. Simulation-only: (d) a delay, (e) display I/O, (f) an initial value.",
+   "Three lines inside the posedge block; 3 flip-flops; the pinned equations hold whenever rst = 0, and rst = 1 selects 000."
+  ],
+  "termNames": [
+   "Hardware description language",
+   "Register-transfer level",
+   "Verilog",
+   "VHDL",
+   "SystemVerilog",
+   "Testbench",
+   "Structural style",
+   "Dataflow style",
+   "Behavioural style",
+   "Combinational cloud",
+   "Inference",
+   "Synchronous reset",
+   "Asynchronous reset"
+  ],
+  "tableShapes": [
+   [
+    3,
+    3
+   ],
+   [
+    4,
+    3
+   ]
+  ]
+ },
+ "lesson_9.2": {
+  "number": "9.2",
+  "title": "From PLA to FPGA: the Programmable Ladder",
+  "id": "dld-from-pla-to-fpga",
+  "prereq": [
+   "dld-rom-pla-logic-as-memory",
+   "dld-multiplexers-data-selector",
+   "dld-memory-unit-logic-level"
+  ],
+  "sources": [
+   "cs-dld-proglogic-census",
+   "cs-dld-mano-ch5"
+  ],
+  "concepts": [
+   "the PLA: programmable AND plane and programmable OR plane, the shared product-term economy",
+   "the 82S100 census: 16 inputs x 48 product terms x 8 outputs",
+   "the PAL trade: programmable AND, fixed OR \u2014 faster, cheaper, no sharing",
+   "the CPLD: PAL macrocell blocks plus a programmable interconnect",
+   "the LUT law: a k-input LUT holds 2^k configuration bits read by 2^k \u2212 1 muxes",
+   "the FPGA fabric: LUT and flip-flop elements, routing sea, IO blocks, block RAM and DSP",
+   "the fracturable pair: two 4-LUTs and a mux cover any 5-input function",
+   "the ladder census: which rung still wins which job"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>para>list>para>callout>terms>heading>para>para>equation>para>figure>example>table>algorithm>para>para>callout>para>terms>heading>para>para>table>para>callout>heading>para>para>para>callout>heading>para>formula>derivation>figure>example>formula>para>example>algorithm>para>para>para>list>figure>para>callout>terms>heading>para>table>para>callout>para>para>callout>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 26,
+   "list": 2,
+   "callout": 7,
+   "terms": 3,
+   "equation": 1,
+   "figure": 3,
+   "example": 3,
+   "table": 3,
+   "algorithm": 2,
+   "formula": 2,
+   "derivation": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "0c7d972b87560d5e",
+   "26a49aca962e0934",
+   "f45ca9357cdbd440"
+  ],
+  "quizKeys": [
+   3,
+   3,
+   0,
+   1,
+   2
+  ],
+  "exerciseAnswers": [
+   "4 bits and 3 muxes; 16 and 15; 64 and 63.",
+   "PLA \u2014 both planes; PAL \u2014 the AND plane; CPLD \u2014 macrocells plus interconnect; FPGA \u2014 LUT bits plus routing.",
+   "Four distinct terms; a 3 \u00d7 5 \u00d7 2 array; 11 programmed fuses.",
+   "32 rails; 1,536 AND-plane sites and 384 OR-plane sites; 1,920 in total \u2014 48 times the teaching array.",
+   "65,536 functions of four variables; the 4-LUT holds any one of them at a time; 16 at k = 2 and 256 at k = 3.",
+   "F0 = v\u00b7w and F1 = v\u00b7w + x\u00b7y; 32 bits \u2014 the same count a true 5-LUT needs.",
+   "PLA: a 3 \u00d7 5 \u00d7 2 array; PAL: 4 slots with zero slack; FPGA: 2 LUTs and 32 bits."
+  ],
+  "termNames": [
+   "Programmable logic device",
+   "Configuration bit",
+   "Sum-of-products form",
+   "Plane",
+   "Fuse site",
+   "AND plane",
+   "OR plane",
+   "Program table",
+   "Shared product term",
+   "Look-up table (LUT)",
+   "Readout tree",
+   "Fracturable pair",
+   "Basic logic element (BLE)",
+   "Fabric",
+   "Block RAM"
+  ],
+  "tableShapes": [
+   [
+    7,
+    5
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    5,
+    4
+   ]
+  ]
+ },
+ "lesson_9.3": {
+  "number": "9.3",
+  "title": "The Synthesis Flow and Verification Craft",
+  "id": "dld-synthesis-flow-verification",
+  "prereq": [
+   "dld-hardware-description-languages",
+   "dld-from-pla-to-fpga",
+   "dld-analysis-sequential-circuits"
+  ],
+  "sources": [
+   "cs-dld-proglogic-census",
+   "cs-dld-mano-ch5"
+  ],
+  "concepts": [
+   "the 7-station flow: elaboration, synthesis, technology mapping, placement, routing, static timing, bitstream",
+   "the arithmetic of mapping: the full adder as a one-bit 2-LUT slice",
+   "the ripple flagship: 64 LUTs at carry depth 32",
+   "the timing budget: 32 stages x 0.5 ns + 1.2 + 0.8 = 18.0 ns",
+   "the verification census: testbench, coverage, equivalence, static timing, gate-level simulation",
+   "the open-tool roster: Yosys, nextpnr, Verilator, Icarus Verilog",
+   "mappings followed by verifiers: the flow as a chain of proof obligations"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>callout>para>list>para>para>para>para>para>para>para>para>figure>table>algorithm>terms>callout>callout>para>heading>para>equation>para>derivation>example>para>figure>table>para>para>formula>formula>callout>heading>para>equation>derivation>example>para>callout>para>heading>para>list>para>algorithm>para>figure>example>para>callout>para>figure>para>callout>para>para>callout>heading>para>table>para>heading>para>table>callout>para>para>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 33,
+   "callout": 9,
+   "list": 2,
+   "figure": 4,
+   "table": 4,
+   "algorithm": 2,
+   "terms": 2,
+   "equation": 2,
+   "derivation": 2,
+   "example": 3,
+   "formula": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "2735f514f9645193",
+   "f1f9cb92b5a59f92",
+   "5943190a95d54df3",
+   "c7b12bb5073e9dc6"
+  ],
+  "quizKeys": [
+   4,
+   0,
+   4,
+   2,
+   1
+  ],
+  "exerciseAnswers": [
+   "Visited 000 through 101 \u2014 six of eight states (75%); the wrap arm never executes.",
+   "8 LUTs, carry depth 4, clock-period ceiling 4.0 ns.",
+   "LUT count $2n$, depth $n$, ceiling $(0.5n + 2.0)$ ns; at $n = 32$: 64 LUTs, depth 32, 18.0 ns.",
+   "$1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4$; the wrap fires on the eighth free edge; a five-edge run never takes it.",
+   "16 rows; the proof reasons over functions, not samples; static timing analysis owns frequency.",
+   "3 flip-flops; 64 LUTs; 18.0 ns; testbench, equivalence checking, static timing analysis, gate-level simulation.",
+   "A static hazard (8.2); the zero-delay RTL model hides intermediate states; negedge sampling reads only settled values."
+  ],
+  "termNames": [
+   "Elaboration",
+   "Lint",
+   "Netlist",
+   "Technology mapping",
+   "Placement",
+   "Routing",
+   "Static timing analysis",
+   "Bitstream",
+   "Testbench",
+   "Device under test",
+   "Code coverage",
+   "Equivalence checking",
+   "Static timing analysis",
+   "Gate-level simulation",
+   "Open tools"
+  ],
+  "tableShapes": [
+   [
+    3,
+    7
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    5
+   ]
+  ]
+ },
+ "lesson_9.R": {
+  "number": "9.R",
+  "title": "Unit 9 Completion Review",
+  "id": "dld-unit-9-completion-review",
+  "prereq": [
+   "dld-hardware-description-languages",
+   "dld-from-pla-to-fpga",
+   "dld-synthesis-flow-verification"
+  ],
+  "sources": [
+   "cs-dld-proglogic-census",
+   "cs-dld-mano-ch5"
+  ],
+  "concepts": [
+   "the unit census: three seats, three engine-verified flagships",
+   "the concept map: notation to code to fabric to bitstream",
+   "the three bloodlines: abstraction, economics, verification",
+   "the honest trades recap: hand-drawn versus synthesised, PLA sharing versus PAL speed, ripple depth versus pipeline",
+   "the self-test ladder: L1 recall, L2 combine, L3 synthesize",
+   "the spaced-repetition week plan",
+   "the doorstep: ch.10\u2019s whole-book map and COA\u2019s data path"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>para>equation>callout>para>para>formula>formula>figure>para>para>table>callout>heading>para>figure>para>para>para>para>para>terms>para>heading>para>para>para>para>callout>para>para>callout>para>example>heading>para>para>para>para>derivation>para>table>para>heading>para>list>table>example>para>heading>para>list>para>para>para>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 35,
+   "equation": 1,
+   "callout": 5,
+   "formula": 2,
+   "figure": 2,
+   "table": 3,
+   "terms": 1,
+   "example": 2,
+   "derivation": 1,
+   "list": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "caf6f41112970eb3",
+   "4e7fe39cd37a3e33"
+  ],
+  "quizKeys": [
+   2,
+   2,
+   3,
+   0,
+   4
+  ],
+  "exerciseAnswers": [
+   "elaboration and lint \u2192 synthesis \u2192 technology mapping + packing \u2192 placement \u2192 routing \u2192 static timing analysis \u2192 bitstream generation.",
+   "4, 16 and 64 bits; 65,536 functions of four variables, any one of which fits a single 4-LUT; a 15-mux tree reads it out.",
+   "16 LUTs and carry depth 8 \u2014 between the cousin (8 LUTs, depth 4) and the flagship (64 LUTs, depth 32).",
+   "3 flip-flops for 5 states; 4 for 9 states \u2014 6.3's question at code level.",
+   "18.0 ns; certified by static timing analysis (station 6); cured by pipelining or carry-look-ahead at 4.2's cost law.",
+   "driver: clock plus reset plus run; checker: count follows 0\u20267 with a clean wrap past 3'b111; coverage: both if-branches executed; the testbench itself stays simulation-only \u2014 the honest 1364.1 contract.",
+   "bands: 0-4 re-walk, 5-7 drill the forgettables, 8-10 maintain; forgettable days 2 and 6; keeper days 1, 3, 4 and 5; Day 7 rests and previews ch.10."
+  ],
+  "termNames": [
+   "RTL",
+   "Synthesizable subset",
+   "Lookup table (LUT)",
+   "Fracturable pair",
+   "Macrocell",
+   "Program table",
+   "Bitstream",
+   "Static timing analysis",
+   "Formal equivalence checking",
+   "Code coverage",
+   "NRE"
+  ],
+  "tableShapes": [
+   [
+    3,
+    8
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    2,
+    10
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "9.1": 8440,
+  "9.2": 8295,
+  "9.3": 9570,
+  "9.R": 8761
+ }
+}

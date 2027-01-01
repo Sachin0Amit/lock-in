@@ -1,0 +1,100 @@
+lesson_9.3
+{
+ "number": "9.3",
+ "title": "The Synthesis Flow and Verification Craft",
+ "id": "dld-synthesis-flow-verification",
+ "prereq": [
+  "dld-hardware-description-languages",
+  "dld-from-pla-to-fpga",
+  "dld-analysis-sequential-circuits"
+ ],
+ "sources": [
+  "cs-dld-proglogic-census",
+  "cs-dld-mano-ch5"
+ ],
+ "concepts": [
+  "the 7-station flow: elaboration, synthesis, technology mapping, placement, routing, static timing, bitstream",
+  "the arithmetic of mapping: the full adder as a one-bit 2-LUT slice",
+  "the ripple flagship: 64 LUTs at carry depth 32",
+  "the timing budget: 32 stages x 0.5 ns + 1.2 + 0.8 = 18.0 ns",
+  "the verification census: testbench, coverage, equivalence, static timing, gate-level simulation",
+  "the open-tool roster: Yosys, nextpnr, Verilator, Icarus Verilog",
+  "mappings followed by verifiers: the flow as a chain of proof obligations"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>callout>para>list>para>para>para>para>para>para>para>para>figure>table>algorithm>terms>callout>callout>para>heading>para>equation>para>derivation>example>para>figure>table>para>para>formula>formula>callout>heading>para>equation>derivation>example>para>callout>para>heading>para>list>para>algorithm>para>figure>example>para>callout>para>figure>para>callout>para>para>callout>heading>para>table>para>heading>para>table>callout>para>para>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 33,
+  "callout": 9,
+  "list": 2,
+  "figure": 4,
+  "table": 4,
+  "algorithm": 2,
+  "terms": 2,
+  "equation": 2,
+  "derivation": 2,
+  "example": 3,
+  "formula": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "2735f514f9645193",
+  "f1f9cb92b5a59f92",
+  "5943190a95d54df3",
+  "c7b12bb5073e9dc6"
+ ],
+ "quizKeys": [
+  4,
+  0,
+  4,
+  2,
+  1
+ ],
+ "exerciseAnswers": [
+  "Visited 000 through 101 \u2014 six of eight states (75%); the wrap arm never executes.",
+  "8 LUTs, carry depth 4, clock-period ceiling 4.0 ns.",
+  "LUT count $2n$, depth $n$, ceiling $(0.5n + 2.0)$ ns; at $n = 32$: 64 LUTs, depth 32, 18.0 ns.",
+  "$1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4$; the wrap fires on the eighth free edge; a five-edge run never takes it.",
+  "16 rows; the proof reasons over functions, not samples; static timing analysis owns frequency.",
+  "3 flip-flops; 64 LUTs; 18.0 ns; testbench, equivalence checking, static timing analysis, gate-level simulation.",
+  "A static hazard (8.2); the zero-delay RTL model hides intermediate states; negedge sampling reads only settled values."
+ ],
+ "termNames": [
+  "Elaboration",
+  "Lint",
+  "Netlist",
+  "Technology mapping",
+  "Placement",
+  "Routing",
+  "Static timing analysis",
+  "Bitstream",
+  "Testbench",
+  "Device under test",
+  "Code coverage",
+  "Equivalence checking",
+  "Static timing analysis",
+  "Gate-level simulation",
+  "Open tools"
+ ],
+ "tableShapes": [
+  [
+   3,
+   7
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   5
+  ]
+ ],
+ "words": 9570
+}

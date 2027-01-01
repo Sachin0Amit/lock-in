@@ -1,0 +1,89 @@
+lesson_9.R
+{
+ "number": "9.R",
+ "title": "Unit 9 Completion Review",
+ "id": "dld-unit-9-completion-review",
+ "prereq": [
+  "dld-hardware-description-languages",
+  "dld-from-pla-to-fpga",
+  "dld-synthesis-flow-verification"
+ ],
+ "sources": [
+  "cs-dld-proglogic-census",
+  "cs-dld-mano-ch5"
+ ],
+ "concepts": [
+  "the unit census: three seats, three engine-verified flagships",
+  "the concept map: notation to code to fabric to bitstream",
+  "the three bloodlines: abstraction, economics, verification",
+  "the honest trades recap: hand-drawn versus synthesised, PLA sharing versus PAL speed, ripple depth versus pipeline",
+  "the self-test ladder: L1 recall, L2 combine, L3 synthesize",
+  "the spaced-repetition week plan",
+  "the doorstep: ch.10\u2019s whole-book map and COA\u2019s data path"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>para>equation>callout>para>para>formula>formula>figure>para>para>table>callout>heading>para>figure>para>para>para>para>para>terms>para>heading>para>para>para>para>callout>para>para>callout>para>example>heading>para>para>para>para>derivation>para>table>para>heading>para>list>table>example>para>heading>para>list>para>para>para>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 35,
+  "equation": 1,
+  "callout": 5,
+  "formula": 2,
+  "figure": 2,
+  "table": 3,
+  "terms": 1,
+  "example": 2,
+  "derivation": 1,
+  "list": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "caf6f41112970eb3",
+  "4e7fe39cd37a3e33"
+ ],
+ "quizKeys": [
+  2,
+  2,
+  3,
+  0,
+  4
+ ],
+ "exerciseAnswers": [
+  "elaboration and lint \u2192 synthesis \u2192 technology mapping + packing \u2192 placement \u2192 routing \u2192 static timing analysis \u2192 bitstream generation.",
+  "4, 16 and 64 bits; 65,536 functions of four variables, any one of which fits a single 4-LUT; a 15-mux tree reads it out.",
+  "16 LUTs and carry depth 8 \u2014 between the cousin (8 LUTs, depth 4) and the flagship (64 LUTs, depth 32).",
+  "3 flip-flops for 5 states; 4 for 9 states \u2014 6.3's question at code level.",
+  "18.0 ns; certified by static timing analysis (station 6); cured by pipelining or carry-look-ahead at 4.2's cost law.",
+  "driver: clock plus reset plus run; checker: count follows 0\u20267 with a clean wrap past 3'b111; coverage: both if-branches executed; the testbench itself stays simulation-only \u2014 the honest 1364.1 contract.",
+  "bands: 0-4 re-walk, 5-7 drill the forgettables, 8-10 maintain; forgettable days 2 and 6; keeper days 1, 3, 4 and 5; Day 7 rests and previews ch.10."
+ ],
+ "termNames": [
+  "RTL",
+  "Synthesizable subset",
+  "Lookup table (LUT)",
+  "Fracturable pair",
+  "Macrocell",
+  "Program table",
+  "Bitstream",
+  "Static timing analysis",
+  "Formal equivalence checking",
+  "Code coverage",
+  "NRE"
+ ],
+ "tableShapes": [
+  [
+   3,
+   8
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   2,
+   10
+  ]
+ ],
+ "words": 8761
+}

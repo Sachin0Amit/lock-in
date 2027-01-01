@@ -1,0 +1,87 @@
+lesson_9.1
+{
+ "number": "9.1",
+ "title": "Hardware Description Languages: the RTL Idea",
+ "id": "dld-hardware-description-languages",
+ "prereq": [
+  "dld-flip-flops-triggering",
+  "dld-counter-design-procedure",
+  "dld-register-transfer-language"
+ ],
+ "sources": [
+  "cs-dld-proglogic-census",
+  "cs-dld-mano-ch5"
+ ],
+ "concepts": [
+  "the RTL idea: registers and the combinational clouds between them, written as code",
+  "the standards census: Verilog IEEE 1364 with the 1364.1 synthesis subset, SystemVerilog IEEE 1800, VHDL IEEE 1076",
+  "the three description styles: structural, dataflow, behavioural",
+  "the register flagship: a 4-bit register with synchronous reset inferred as 4 D flip-flops",
+  "the counter flagship: the 3-bit up counter\u2019s next-state equations re-derived from code",
+  "the two readers: simulator and synthesiser, the synthesizable-subset law",
+  "HDL as specification, not program"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>para>callout>table>para>para>para>terms>heading>para>equation>para>para>figure>para>derivation>para>callout>list>para>heading>para>table>para>figure>para>para>para>example>para>terms>callout>heading>para>algorithm>para>para>algorithm>para>equation>callout>example>para>heading>para>algorithm>para>derivation>para>para>callout>heading>para>figure>para>algorithm>para>list>callout>para>heading>para>para>callout>para>quiz>exercises",
+ "blockCounts": {
+  "para": 34,
+  "callout": 7,
+  "table": 2,
+  "terms": 2,
+  "heading": 6,
+  "equation": 2,
+  "figure": 3,
+  "derivation": 2,
+  "list": 2,
+  "example": 2,
+  "algorithm": 4,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "fe2f21678ac52ab8",
+  "1eacc0d03adc0ecf",
+  "98ca20e78b754229"
+ ],
+ "quizKeys": [
+  0,
+  1,
+  2,
+  0,
+  4
+ ],
+ "exerciseAnswers": [
+  "A: structural, 0 flip-flops (a cloud). B: behavioural, 4 flip-flops (a register bank) plus its reset-select cloud.",
+  "module acc4 (input clk, input [3:0] x, output reg [3:0] acc); always @(posedge clk) acc <= acc + x; endmodule \u2014 4 flip-flops and a 4-bit adder cloud.",
+  "q after E1..E8: 1011, 0110, 0000, 1010, 0011, 1110, 0101, 1000 \u2014 the 0000 at E3 is the synchronous clear.",
+  "101 \u2192 110 checks out (D = 0, 1, 1); 011 \u2192 100 checks out (D = 0, 0, 1); the all-flip edges are 011 \u2192 100 and 111 \u2192 000, where Q1\u00b7Q0 = 1.",
+  "Synthesizable: (a) 4 D flip-flops; (b) an AND-inverter cloud; (c) a case-selected cloud. Simulation-only: (d) a delay, (e) display I/O, (f) an initial value.",
+  "Three lines inside the posedge block; 3 flip-flops; the pinned equations hold whenever rst = 0, and rst = 1 selects 000."
+ ],
+ "termNames": [
+  "Hardware description language",
+  "Register-transfer level",
+  "Verilog",
+  "VHDL",
+  "SystemVerilog",
+  "Testbench",
+  "Structural style",
+  "Dataflow style",
+  "Behavioural style",
+  "Combinational cloud",
+  "Inference",
+  "Synchronous reset",
+  "Asynchronous reset"
+ ],
+ "tableShapes": [
+  [
+   3,
+   3
+  ],
+  [
+   4,
+   3
+  ]
+ ],
+ "words": 8440
+}

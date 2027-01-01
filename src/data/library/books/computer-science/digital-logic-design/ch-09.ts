@@ -163,53 +163,53 @@ export function dld91StylesSvg(): string {
 export const blocks91a: Block[] = [
   {
     kind: 'para',
-    text: "Set the book of chapters 1 through 8 on the desk and look at what your own hands have built. You wired the gates of the 2.4 census into every shape ch.2 asked for, and you steered data through the 2-to-1 multiplexer of 5.2. You stored bits in the flip-flops of 6.1, made them count in 6.4, and marched bytes through the registers of 7.1; you drew the state diagrams of 6.2, priced paths with the timing budget of 7.5, and in 5.4 you even programmed logic directly, writing a PLA's AND-OR plane as a table of product terms. Every one of those machines fit on a page and in your head — and that was deliberate: you were learning the craft one machine at a time."
+    text: "Look back at what your own hands have built. Set the machines of chapters 1 through 8 on the desk, like little toys you made yourself. You wired the gates of the 2.4 census into every shape ch.2 asked for. You steered data through the 2-to-1 **multiplexer** of 5.2 — a tiny gate that lets one select bit choose between two roads. You stored bits in the **flip-flops** of 6.1 — tiny one-bit memory seats. You made them count in 6.4, and marched whole bytes through the registers of 7.1. You drew the state diagrams of 6.2. You priced paths with the timing budget of 7.5. And in 5.4 you even programmed logic directly, writing a PLA's AND-OR plane as a table of product terms. Every one of those machines fit on a page, and in your head. That was deliberate. You were learning the craft one little machine at a time."
   },
   {
     kind: 'para',
-    text: "Now ask the honest question, the one this chapter exists to answer. A modern chip does not hold four flip-flops or one 3-bit counter; it holds millions of gates, and nobody — not an engineer, not a drafting department — draws that many symbols one at a time. Even if the drawing could be finished, the document would be unreadable: a million-gate schematic cannot be checked, modified, or reused by any human reader. The schematic method that carried you from ch.1 to ch.8 collapses under its own weight exactly when the machines become interesting."
+    text: "Now ask the honest question. It is the question this whole chapter exists to answer. A modern chip does not hold four flip-flops, or one little 3-bit counter. It holds millions of gates. Could you draw millions of gates, one symbol at a time? Nobody could — not one engineer, not a whole drafting department. And suppose the drawing did get finished. It would be unreadable: a million-gate schematic cannot be checked, modified, or reused by any human reader. So the schematic method that carried you from ch.1 to ch.8 collapses under its own weight — exactly when the machines become interesting."
   },
   {
     kind: 'para',
-    text: "The industry's answer is disarmingly textual. Describe the hardware in a hardware description language — an HDL — and let software do the drawing. You write, in code-like text, what the circuit is made of and what it must do; a simulator reads the text and executes it, so behaviour can be checked before anything exists; a synthesiser reads the same text and produces a gate-level netlist from it. Two families dominate the practice — Verilog and VHDL — and both are old enough to have grown standards, revisions, and a settled division of labour between the humans who specify and the tools that build."
+    text: "So the industry did something surprising. It stopped drawing, and it wrote. You describe the hardware in a **hardware description language** — an HDL. The name is long, so people just say HDL. It is like a recipe, but for gates: text that says what a circuit is made of and what it must do. Then two helpful readers look at your text. A **simulator** runs it, so behaviour can be checked before anything exists. A **synthesiser** reads the same text and produces a gate-level netlist from it. Two families dominate the practice — Verilog and VHDL. Both are old enough to have grown standards and revisions, and a settled division of labour: the humans who specify, and the tools that build."
   },
   {
     kind: 'callout',
     tone: 'historical',
     title: 'The standards census',
-    text: "Both families are pinned by IEEE standards, and the numbers are worth memorising because examiners quote them. Verilog is the IEEE 1364 family; its 2005 revision is 1364-2005, and the RTL synthesis subset — the honest contract between what the code says and what a tool will build — is a standard of its own, IEEE 1364.1-2002. SystemVerilog, the verification-era extension of the family, is IEEE 1800. VHDL is IEEE 1076, born in 1987 and revised through 2008. Two families, four standards, one idea: hardware described as text."
+    text: "Both families are pinned down by IEEE standards, and the numbers are worth memorising, because examiners quote them. Verilog is the IEEE 1364 family. Its 2005 revision is 1364-2005. The RTL synthesis subset — the honest contract between what the code says and what a tool will build — is a standard of its own: IEEE 1364.1-2002. SystemVerilog, the verification-era extension of the family, is IEEE 1800. VHDL is IEEE 1076. It was born in 1987 and revised through 2008. Two families, four standards, one idea. Hardware described as text."
   },
   {
     kind: 'table',
     caption: 'The two HDL families at a glance',
     head: ['Family', 'Standard', 'Flavour'],
     rows: [
-      ['Verilog', 'IEEE 1364 — the 2005 revision is 1364-2005; the synthesis subset is IEEE 1364.1-2002', 'Terse and C-shaped; few keywords, casual types'],
+      ['Verilog', 'IEEE 1364 — the 2005 revision is 1364-2005; the synthesis subset is IEEE 1364.1-2002', 'Short and C-shaped; few keywords, casual types'],
       ['SystemVerilog', 'IEEE 1800', 'The Verilog family grown for verification — testbench vocabulary on top of RTL'],
-      ['VHDL', 'IEEE 1076 — born 1987, revised through 2008', 'Verbose and strongly typed; the compiler refuses to guess']
+      ['VHDL', 'IEEE 1076 — born 1987, revised through 2008', 'Long-winded and strongly typed; the compiler refuses to guess']
     ]
   },
   {
     kind: 'para',
-    text: "A word on flavour, because the two families feel different to type. Verilog is compact: begin and end stand in for braces, but the semicolons, the operators, and the general casualness come from C. VHDL has the opposite temperament — every port carries a declared type, every process declares what wakes it, and nothing is left to inference that could have been written out. Neither flavour changes the hardware: the same mux, the same register, the same counter can be said in either tongue. This lesson writes its flagship excerpts in Verilog and walks the VHDL twin alongside, because the ideas — registers, clouds, styles, readers — are identical, and the examinations may quote either family."
+    text: "One word on flavour, because the two families feel different when you type them. Verilog is the compact one. It writes begin and end where other languages put braces. But the semicolons, the operators, and the general casualness come from C — it feels friendly and loose. VHDL has the opposite temperament. Every port must carry a declared type. Every process must say what wakes it up. Nothing is left for the tool to guess if it could have been written out. Neither flavour changes the hardware. The same mux, the same register, the same counter can be said in either tongue — one story, two languages. This lesson writes its flagship excerpts in Verilog and walks the VHDL twin alongside. The ideas — registers, clouds, styles, readers — are identical. And the examinations may quote either family."
   },
   {
     kind: 'para',
-    text: "The deeper shift is in what you are asked to write. In ch.2 you derived Boolean equations and simplified them by hand; in ch.4 you priced two-level forms against 4.2's cost law; in 6.4 you filled K-maps to extract a counter's next-state equations. In the HDL world those derivations change employer: you state the behaviour — on every clock edge, load this register, unless reset is high — and the synthesiser re-derives the equations, simplifies them, and maps them onto whatever the target fabric provides. The craft of ch.1 through ch.8 does not become obsolete; it becomes the tool's inner machinery — and your hard-won ability to read a circuit is exactly what lets you check what the machine produced."
+    text: "Here is the deeper shift: a change in what you are asked to write. In ch.2 you derived Boolean equations and simplified them by hand. In ch.4 you priced two-level forms against 4.2's cost law. In 6.4 you filled K-maps to pull out a counter's next-state equations. In the HDL world, those jobs change employer. You just state the behaviour: on every clock edge, load this register, unless reset is high. The synthesiser re-derives the equations for you. It simplifies them. It maps them onto whatever the target fabric provides. Does the craft of ch.1 through ch.8 become obsolete? No — it becomes the tool's inner machinery. And your hard-won ability to read a circuit is exactly what lets you check what the machine produced."
   },
   {
     kind: 'para',
-    text: "The lesson walks the idea in seven strides. The RTL idea itself comes first, and it will look familiar, because it is exactly the register-transfer notation of 7.4, now written as code. Then come the three description styles, each demonstrated on one small flagship device — the 2-to-1 multiplexer of 5.2. Then two machines you have already built by hand, the register of 7.1 and the counter of 6.4, rebuilt as code so you can watch the tool infer precisely what you once drew. Finally the two readers of every HDL text — the simulator and the synthesiser — and the honest contract, IEEE 1364.1-2002, drawn between them."
+    text: "The lesson walks the idea in seven strides. First comes the RTL idea itself. It will look familiar, because it is exactly the register-transfer notation of 7.4, now written as code. Then come the three description styles. Each one gets a small flagship device to show off on — the 2-to-1 multiplexer of 5.2. Then come two machines you have already built by hand: the register of 7.1 and the counter of 6.4. We rebuild them as code, so you can watch the tool infer precisely what you once drew. Last come the two readers of every HDL text — the simulator and the synthesiser — and the honest contract drawn between them: IEEE 1364.1-2002."
   },
   {
     kind: 'terms',
     items: [
-      { term: 'Hardware description language', def: 'A text language for describing the structure and the behaviour of digital hardware, written to be read by simulation and synthesis tools rather than executed as a program on a processor.' },
-      { term: 'Register-transfer level', def: 'The abstraction that sees a synchronous circuit as register banks — the state — with combinational clouds computing between them; the level at which modern digital design is written.' },
-      { term: 'Verilog', def: 'The IEEE 1364 family of hardware description languages; its 2005 revision is 1364-2005, and IEEE 1364.1-2002 defines the RTL synthesis subset.' },
-      { term: 'VHDL', def: 'The IEEE 1076 hardware description language, born in 1987 and revised through 2008; the strongly typed, verbose member of the pair.' },
-      { term: 'SystemVerilog', def: 'The IEEE 1800 extension of the Verilog family, carrying the verification vocabulary on top of RTL.' },
-      { term: 'Testbench', def: 'The simulation-only harness that instantiates a design, manufactures its clock, drives its inputs, and checks its outputs; it is never intended to become hardware.' }
+      { term: 'Hardware description language', def: 'A text language for describing the structure and the behaviour of digital hardware. It is written to be read by simulation and synthesis tools, not run as a program on a processor.' },
+      { term: 'Register-transfer level', def: 'The abstraction that sees a synchronous circuit as register banks — the state — with combinational clouds computing between them. It is the level at which modern digital design is written.' },
+      { term: 'Verilog', def: 'The IEEE 1364 family of hardware description languages. Its 2005 revision is 1364-2005, and IEEE 1364.1-2002 defines the RTL synthesis subset.' },
+      { term: 'VHDL', def: 'The IEEE 1076 hardware description language, born in 1987 and revised through 2008. It is the long-winded, strongly typed member of the pair.' },
+      { term: 'SystemVerilog', def: 'The IEEE 1800 extension of the Verilog family. It carries the verification vocabulary on top of RTL.' },
+      { term: 'Testbench', def: 'The simulation-only harness that instantiates a design, manufactures its clock, drives its inputs, and checks its outputs. It is never meant to become hardware.' }
     ]
   },
   {
@@ -218,64 +218,64 @@ export const blocks91a: Block[] = [
   },
   {
     kind: 'para',
-    text: "Here is the whole idea in one sentence, and everything else in this lesson is a consequence of it: a synchronous digital circuit is registers — the state — plus the combinational clouds between them. You have met this decomposition before. In 7.4 you described machines as register transfers, writing B ← F(A) to mean: at the guarded clock edge, register bank B captures the value that the logic F computes from bank A. That notation was already an abstraction — it refused to say what F was made of — and it is exactly the abstraction the HDL world adopted and named: the register-transfer level, RTL. An RTL description names the banks, states the transfers, and leaves the interiors of the clouds to the tools."
+    text: "Here is the whole idea in one sentence. Everything else in this lesson is a consequence of it. A synchronous digital circuit is registers — the state — plus the **combinational clouds** between them. Picture little boxes that hold numbers between tick and tock: those are the registers. Picture the busy workers between the boxes, computing the next number: those are the clouds. You have met this decomposition before. In 7.4 you described machines as register transfers, writing B ← F(A) to mean: at the guarded clock edge, register bank B captures the value that the logic F computes from bank A. That notation was already an abstraction — it refused to say what F was made of. And it is exactly the abstraction the HDL world adopted and named: the **register-transfer level**, RTL. An RTL description names the banks, states the transfers, and leaves the insides of the clouds to the tools."
   },
   {
     kind: 'equation',
     latex: 'B \\leftarrow F(A)',
-    note: "7.4's register transfer, whole: at every clock edge, bank B captures the cloud's output F(A). The RTL idea is this line, written as code."
+    note: "7.4's register transfer, whole: at every clock edge, bank B captures the cloud's output F(A). The RTL idea is this very line, written as code."
   },
   {
     kind: 'para',
-    text: "In code the translation is nearly word for word, and Verilog's spelling is worth memorising. A register bank becomes one always @(posedge clk) block — read it aloud as whenever clk rises, do the following — and the block's body states the transfer. A cloud becomes either a continuous assign or a combinational always @(*) block, so called because it re-evaluates whenever any input it reads changes. One piece of 7.4 notation, two code shapes: posedge blocks for the registers, assigns and @(*) blocks for the clouds. And notice what you never write: the word flip-flop. The tool sees the pattern — a signal assigned only inside a posedge block — and infers 6.1's D flip-flops for you. In RTL the register is inferred, never instantiated."
+    text: "In code the translation is nearly word for word, and Verilog's spelling is worth memorising. A register bank becomes one always @(posedge clk) block. Read it aloud as: whenever clk rises, do the following. The block's body states the transfer. A cloud becomes either a continuous assign or a combinational always @(*) block. It is called combinational because it re-evaluates whenever any input it reads changes. One piece of 7.4 notation, two code shapes: posedge blocks for the registers, assigns and @(*) blocks for the clouds. And notice what you never write: the word flip-flop. The tool sees the pattern — a signal assigned only inside a posedge block — and infers 6.1's D flip-flops for you. In RTL the register is inferred, never instantiated."
   },
   {
     kind: 'para',
-    text: "A note on vocabulary, because it trips everyone exactly once. A netlist names structure: this gate, that wire, this instance — a picture of the finished machine, typed out. An RTL description names behaviour: this bank, that transfer, this cloud — a promise about what the machine does at each edge. The synthesiser's entire job is to cross from the second language to the first, and 9.3 will walk that crossing station by station. When an examination hands you code and asks netlist or RTL, the tell is the clock: netlists have no posedge blocks, and RTL lives on them."
+    text: "A note on vocabulary, because it trips everyone exactly once. A **netlist** names structure: this gate, that wire, this instance — a picture of the finished machine, typed out. An RTL description names behaviour: this bank, that transfer, this cloud — a promise about what the machine does at each edge. The synthesiser's whole job is to cross from the second language to the first. Lesson 9.3 will walk that crossing, station by station. When an examination hands you code and asks netlist or RTL, here is the tell: look for the clock. Netlists have no posedge blocks. RTL lives on them."
   },
   {
     kind: 'figure',
-    caption: "The RTL picture: input data d3..d0 enters register bank A on the left, the combinational cloud computes F between the banks, and register bank B captures the result on the right; one clock rail drives both banks through the wedge 6.1 drew on every flip-flop, and the dashed corner carries 7.4's register-transfer notation — B ← F(A) at every posedge — now written as code.",
+    caption: "The RTL picture: input data d3..d0 enters register bank A on the left; the combinational cloud computes F between the banks; register bank B captures the result on the right. One clock rail drives both banks, entering through the wedge 6.1 drew on every flip-flop. The dashed corner carries 7.4's register-transfer notation — B ← F(A) at every posedge — now written as code.",
     svg: dld91RtlSvg()
   },
   {
     kind: 'para',
-    text: "Read the picture from left to right. The input data d3..d0 enters register bank A; the cloud computes F from the bank's contents; bank B captures the cloud's output at the next edge; the results leave on the right as b3..b0. One clock rail serves both banks — note the wedge where it enters each box, the same wedge 6.1 drew on the control input of every flip-flop — and the dashed corner carries the entire story in one line: 7.4's transfer, now code. Substitute F = add one and bank A = the count register, and the picture becomes 6.4's counter; substitute F = the reset-selected data and it becomes this lesson's register flagship."
+    text: "Read the picture from left to right, like a sentence. The input data d3..d0 enters register bank A. The cloud computes F from the bank's contents. Bank B captures the cloud's output at the next edge. The results leave on the right as b3..b0. One clock rail serves both banks. Note the wedge where it enters each box — the same wedge 6.1 drew on the control input of every flip-flop. And the dashed corner carries the entire story in one line: 7.4's transfer, now code. Want a game? Substitute F = add one and bank A = the count register, and the picture becomes 6.4's counter. Substitute F = the reset-selected data, and it becomes this lesson's register flagship."
   },
   {
     kind: 'derivation',
     title: "From 7.4's transfer to a posedge block",
-    statement: "Every register transfer 7.4 ever wrote — B ← F(A), guarded by the clock — converts to RTL code by a fixed ritual, and the ritual is worth running once by hand.",
+    statement: "Every register transfer 7.4 ever wrote — B ← F(A), guarded by the clock — converts to RTL code by a fixed ritual. The ritual is worth running once by hand, slowly.",
     steps: [
-      { label: 'Name the transfer', formula: 'B \\leftarrow F(A)', explanation: "Decide what the edge does: bank B takes the value the cloud F computes from bank A. Nothing is said about gates — 7.4's notation already refused that detail, and RTL keeps the refusal." },
-      { label: 'Guard it with the clock edge', formula: 'clk: 0 \\to 1 \\;\\Rightarrow\\; B \\leftarrow F(A)', explanation: "The transfer fires only at a rising edge of clk — precisely the guard that 7.4's control functions supplied, now carried by the clock signal itself." },
-      { label: 'Write the bank as a posedge block', explanation: "One always @(posedge clk) block per bank, its body assigning B from the cloud's output with the nonblocking assignment. The cloud F is written separately — an assign or an @(*) block — and never inside the clock guard." },
-      { label: 'Count what the tool infers', formula: '\\text{flops} = \\text{width of } B', explanation: "Every posedge block infers flip-flops, one per bit of the signal it assigns: a 4-bit bank is 4 D flip-flops, a 3-bit counter is 3. This count is the examiner's favourite question." }
+      { label: 'Name the transfer', formula: 'B \\leftarrow F(A)', explanation: "Decide what the edge does: bank B takes the value the cloud F computes from bank A. Nothing is said about gates. 7.4's notation already refused that detail, and RTL keeps the refusal." },
+      { label: 'Guard it with the clock edge', formula: 'clk: 0 \\to 1 \\;\\Rightarrow\\; B \\leftarrow F(A)', explanation: "The transfer fires only at a rising edge of clk. That is precisely the guard 7.4's control functions supplied — now carried by the clock signal itself." },
+      { label: 'Write the bank as a posedge block', explanation: "One always @(posedge clk) block per bank. Its body assigns B from the cloud's output, using the nonblocking assignment. The cloud F is written separately — an assign or an @(*) block — and never inside the clock guard." },
+      { label: 'Count what the tool infers', formula: '\\text{flops} = \\text{width of } B', explanation: "Every posedge block infers flip-flops, one per bit of the signal it assigns. A 4-bit bank is 4 D flip-flops; a 3-bit counter is 3. This count is the examiner's favourite question." }
     ],
-    result: "One bank, one posedge block: $b \\le F(a)$ at every rising edge of clk, with F living in its own cloud — 7.4's transfer, now text the tools can read."
+    result: "One bank, one posedge block: $b \\le F(a)$ at every rising edge of clk, with F living in its own cloud. 7.4's transfer, now text the tools can read."
   },
   {
     kind: 'para',
-    text: "Notice what the picture insists upon: the clock. In 8.1 you saw what happens to a machine that abandons the discipline — ripple counters whose stages fire one after another, the asynchronous zoo where behaviour depends on gate delays instead of on a ruling edge. The RTL world takes the opposite default: an always @(posedge clk) block is meaningless without a clock, every register in a description is edge-triggered unless you fight the language, and clouds are given zero delay in simulation. The synchronous discipline you priced in 7.5 — one clock, one setup-and-hold budget per path — is not an option you select here; it is the water the language swims in."
+    text: "Now notice what the picture insists upon: the clock. In 8.1 you saw what happens to a machine that drops the discipline. Ripple counters whose stages fire one after another, like dominoes. The asynchronous zoo, where behaviour depends on gate delays instead of on a ruling edge. The RTL world takes the opposite default. An always @(posedge clk) block is meaningless without a clock. Every register in a description is edge-triggered unless you fight the language. Clouds are given zero delay in simulation. The synchronous discipline you priced in 7.5 — one clock, one setup-and-hold budget per path — is not an option you select here. It is the water the language swims in."
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'Every posedge block is a bank of flip-flops',
-    text: "Read RTL by counting, not by parsing. One always @(posedge clk) block that assigns a k-bit signal infers exactly k D flip-flops — 6.1's devices, produced by pattern rather than by name. This lesson's register flagship infers 4; the counter flagship infers 3. No posedge block, no flops: assigns and @(*) blocks are clouds, and clouds remember nothing. Twenty seconds of counting turns any examination excerpt into a flop census."
+    text: "Read RTL by counting, not by parsing. One always @(posedge clk) block that assigns a k-bit signal infers exactly k D flip-flops — 6.1's devices, produced by pattern rather than by name. This lesson's register flagship infers 4. The counter flagship infers 3. No posedge block, no flops: assigns and @(*) blocks are clouds, and clouds remember nothing. Twenty seconds of counting turns any examination excerpt into a flop census. Count first, understand second — that is the whole trick."
   },
   {
     kind: 'list',
     items: [
-      'A signal assigned only inside an always @(posedge clk) block is a register; the bank\u2019s flop count is the signal\u2019s width in bits.',
-      'Continuous assigns and always @(*) blocks build the combinational clouds between the banks; they hold no state and need no clock.',
-      'Nonblocking assignments (<=) sequence the registers; blocking assignments (=) and continuous assigns serve the clouds — and mixing the two inside one posedge block is a classic design bug.',
-      'The clock reaches every bank by name: the synchronous discipline of 8.1 is the language\u2019s default, not an afterthought.'
+      'A signal assigned only inside an always @(posedge clk) block is a register. The bank\u2019s flop count is the signal\u2019s width in bits.',
+      'Continuous assigns and always @(*) blocks build the combinational clouds between the banks. They hold no state and need no clock.',
+      'Nonblocking assignments (<=) sequence the registers. Blocking assignments (=) and continuous assigns serve the clouds. Mixing the two inside one posedge block is a classic design bug.',
+      'The clock reaches every bank by name. The synchronous discipline of 8.1 is the language\u2019s default, not an afterthought.'
     ]
   },
   {
     kind: 'para',
-    text: "Why does this one abstraction carry million-gate designs? Because it splits the labour cleanly. The cloud's interior — the one place where minimisation, technology, and the hazards of 8.2 live — is handed to the synthesiser, which 9.3 will follow through a seven-station flow from your text down to the configuration bitstream. Your code states the transfers; the tool sweats the gates. But before the tools can be trusted with anything, you must be able to say a circuit in more than one register of speech — and an HDL, generously, offers exactly three."
+    text: "Why does this one abstraction carry million-gate designs? Because it splits the labour cleanly. The cloud's interior — the one place where minimisation, technology, and the hazards of 8.2 live — is handed to the synthesiser. Lesson 9.3 will follow it through a seven-station flow, from your text down to the configuration bitstream. Your code states the transfers. The tool sweats the gates. But before the tools can be trusted with anything, you must be able to say a circuit in more than one register of speech. How many registers does an HDL offer? Generously, exactly three."
   }
 ]
 
@@ -406,7 +406,7 @@ export const blocks91b: Block[] = [
   },
   {
     kind: 'para',
-    text: "An HDL lets you describe one circuit at three depths, and the census has stable names for them. Structural code names instances — gates and modules wired together, which is the 2.5-style block diagram typed out as text. Dataflow code writes equations — the Boolean algebra of ch.2 and ch.4, expressed as continuous assigns. Behavioural code states rules — always blocks and processes whose if and case sentences say what must happen, never how to wire it, in the spirit 6.2 used for state diagrams. The three styles are not three languages; they are three registers of speech, and working designers mix them freely inside a single module."
+    text: "An HDL lets you describe one circuit at three depths, and the census has stable names for them. **Structural** code names instances: gates and modules wired together. It is the 2.5-style block diagram, typed out as text. **Dataflow** code writes equations: the Boolean algebra of ch.2 and ch.4, expressed as continuous assigns. **Behavioural** code states rules: always blocks and processes whose if and case sentences say what must happen, never how to wire it — the spirit 6.2 used for state diagrams. The three styles are not three languages. They are three registers of speech. And working designers mix them freely inside a single module."
   },
   {
     kind: 'table',
@@ -420,58 +420,58 @@ export const blocks91b: Block[] = [
   },
   {
     kind: 'para',
-    text: "To see the three depths at work we need a flagship small enough to hold in one glance and rich enough to contain a choice, and the natural candidate is 5.2's own: the 2-to-1 multiplexer, y = a·s′ + b·s. When s = 0 the a-term survives; when s = 1 the b-term does. That little select equation is the mux law that grew into every bigger multiplexer — and 9.2 will grow it one stage further, into the readout tree of a look-up table. For now it gives us one device and three ways to say it."
+    text: "To see the three depths at work we need a flagship. It should be small enough to hold in one glance, and rich enough to contain a choice. The natural candidate is 5.2's own: the 2-to-1 multiplexer, y = a·s′ + b·s. Watch it work. When s = 0, the a-term survives. When s = 1, the b-term does. That little select equation is the mux law, and it grew into every bigger multiplexer. Lesson 9.2 will grow it one stage further, into the readout tree of a look-up table. For now it gives us one device and three ways to say it."
   },
   {
     kind: 'figure',
-    caption: "One device, three descriptions: the 2-to-1 multiplexer of 5.2 as a structural netlist of named gates (left), as a single continuous assign carrying the Boolean equation (centre), and as a behavioural always block stating the selection rule (right).",
+    caption: "One device, three descriptions: the 2-to-1 multiplexer of 5.2 drawn as a structural netlist of named gates (left), written as a single continuous assign carrying the Boolean equation (centre), and stated as a behavioural always block — just the selection rule (right).",
     svg: dld91StylesSvg()
   },
   {
     kind: 'para',
-    text: "The structural style is 5.2's schematic typed line by line. Name the wires — w1 for the a-product, w2 for the b-product, sn for the inverted select — then instantiate one inverter, two ANDs, and one OR: and g1(w1, a, sn); and g2(w2, b, s); or g3(y, w1, w2);. The text is a netlist: it says exactly what exists and how it is wired, and nothing about why. That honesty has a price and a value. The price is that you are drawing by typing — the description does not scale down to human effort any better than the schematic did up to machine size. The value is hierarchy: structural code is how modules instantiate modules, which is exactly how the fabric-level IP blocks of 9.2 are stitched into real designs."
+    text: "The structural style is 5.2's schematic, typed line by line. First name the wires: w1 for the a-product, w2 for the b-product, sn for the inverted select. Then instantiate one inverter, two ANDs, and one OR: and g1(w1, a, sn); and g2(w2, b, s); or g3(y, w1, w2);. The text is a netlist. It says exactly what exists and how it is wired, and nothing about why. That honesty has a price and a value. The price: you are drawing by typing. This way of writing does not scale down to human effort any better than the schematic scaled up to machine size. The value: hierarchy. Structural code is how modules instantiate modules — exactly how the fabric-level IP blocks of 9.2 are stitched into real designs."
   },
   {
     kind: 'para',
-    text: "The dataflow style drops the netlist and keeps the mathematics. One continuous assign — assign y = (a & ~s) | (b & s); — states the entire ch.2 equation for the mux, and the tool takes the algebra from there: it will simplify, restructure, and map the expression onto the target's primitives, with 4.2's cost law quietly working for the machine instead of against you. Continuous means continuous: an assign is not a statement executed once but a standing equivalence — whenever a, b, or s changes, y is recomputed, with no clock involved and no memory kept. Every assign is a cloud; no assign is a bank."
+    text: "The dataflow style drops the netlist and keeps the mathematics. One continuous assign — assign y = (a & ~s) | (b & s); — states the entire ch.2 equation for the mux. The tool takes the algebra from there. It will simplify, restructure, and map the expression onto the target's primitives, with 4.2's cost law quietly working for the machine instead of against you. And continuous means continuous. An assign is not a statement that runs once. It is a standing equivalence: whenever a, b, or s changes, y is recomputed. No clock involved. No memory kept. Every assign is a cloud. No assign is a bank."
   },
   {
     kind: 'para',
-    text: "The behavioural style refuses to mention wiring at all. always @(*) begin if (s) y = b; else y = a; end says only the rule of selection: when s is 1 the answer is b, otherwise a. This is the register of 6.2 — you described state machines there by states and transitions, never by gates — and it scales the same way: the designer states what the machine must do, and the synthesiser chooses how. The cloud that implements the rule is the tool's invention; your code never names a single gate, and that is the point."
+    text: "The behavioural style refuses to mention wiring at all. always @(*) begin if (s) y = b; else y = a; end says only the rule of selection: when s is 1 the answer is b, otherwise a. This is the register of 6.2. You described state machines there by states and transitions, never by gates. It scales the same way. The designer states what the machine must do. The synthesiser chooses how. The cloud that implements the rule is the tool's invention. Your code never names a single gate — and that is the point."
   },
   {
     kind: 'example',
     title: 'Illustration 1. Say the 2-to-1 mux in all three styles',
     steps: [
-      "Take the structural excerpt first: one inverter, two AND gates, and one OR, threaded on three named wires — the 2.5-style picture typed as text, and only four sentences long.",
-      "So, the dataflow excerpt compresses the same fact into one standing equation, $y = a\\cdot s' + b\\cdot s$, written as a single assign — no instances, no wire names, just the algebra of ch.2.",
-      "Now the behavioural excerpt refuses even the equation: if (s) y = b; else y = a; states the rule of selection and leaves both the netlist and the Boolean form to the tool's choosing.",
-      "Check all three against the device's two-line table: with s = 0 every excerpt yields y = a; with s = 1 every excerpt yields y = b. One truth table, three ways to say it.",
-      "Hence the styles differ in what they promise, not in what they build — the synthesiser is free to draw the same gates for all three, and 9.3's equivalence checkers can prove that it did."
+      "Take the structural excerpt first. One inverter, two AND gates, and one OR, threaded on three named wires — the 2.5-style picture typed as text, only four sentences long.",
+      "So, the dataflow excerpt compresses the same fact into one standing equation, $y = a\\cdot s' + b\\cdot s$, written as a single assign. No instances, no wire names — just the algebra of ch.2.",
+      "Now the behavioural excerpt refuses even the equation. if (s) y = b; else y = a; states the rule of selection, and leaves both the netlist and the Boolean form for the tool to choose.",
+      "Check all three against the device's two-line table. With s = 0, every excerpt yields y = a. With s = 1, every excerpt yields y = b. One truth table, three ways to say it.",
+      "Hence the styles differ in what they promise, not in what they build. The synthesiser is free to draw the same gates for all three, and 9.3's equivalence checkers can prove that it did."
     ],
-    answer: "All three excerpts specify the same multiplexer; the style chooses what your text promises — wiring, equation, or rule — and the hardware is free to be identical."
+    answer: "All three excerpts specify the same multiplexer. The style chooses what your text promises — wiring, equation, or rule. The hardware is free to be identical."
   },
   {
     kind: 'para',
-    text: "Which style when? Structural when structure is the point: boundaries, hierarchy, the instantiation of bought or reused blocks — the places where you must promise exact wiring. Dataflow when the design is equations: datapaths, arithmetic, the assign-per-signal style that reads like a page of ch.4. Behavioural when the design is rules: controllers, FSMs, the 6.2 territory of states and transitions. Real modules mix all three — a datapath of assigns wrapped in a controller written as case statements, the whole instantiated inside a structural shell — and the mixture is idiomatic, not sloppy."
+    text: "Which style, when? Structural, when structure is the point: boundaries, hierarchy, the instantiation of bought or reused blocks — the places where you must promise exact wiring. Dataflow, when the design is equations: datapaths, arithmetic, the assign-per-signal style that reads like a page of ch.4. Behavioural, when the design is rules: controllers, FSMs, the 6.2 territory of states and transitions. Real modules mix all three. A datapath of assigns, wrapped in a controller written as case statements, the whole instantiated inside a structural shell. That mixture is idiomatic, not sloppy — it is how working designers actually write."
   },
   {
     kind: 'terms',
     items: [
-      { term: 'Structural style', def: 'Description by instance: gates and modules named and wired in code — a netlist in text, the 2.5-style picture typed out.' },
-      { term: 'Dataflow style', def: 'Description by continuous assignment: the Boolean equations of ch.2 and ch.4 written as standing assigns.' },
-      { term: 'Behavioural style', def: 'Description by procedural rule: always blocks and processes with if and case, stating what must happen rather than how to wire it.' },
-      { term: 'Combinational cloud', def: 'The logic a tool builds between registers from assigns and always @(*) blocks; it holds no state and needs no clock.' },
-      { term: 'Inference', def: "The synthesiser's act of creating hardware from a code pattern — a posedge block infers flip-flops without any flip-flop ever being named." },
-      { term: 'Synchronous reset', def: 'A reset sampled inside the clock edge, so the clear happens only at an edge — the rule the register flagship follows.' },
-      { term: 'Asynchronous reset', def: 'A reset named in the sensitivity list, acting the moment it rises, with no clock involved.' }
+      { term: 'Structural style', def: 'Description by instance: gates and modules named and wired in code. It is a netlist in text — the 2.5-style picture, typed out.' },
+      { term: 'Dataflow style', def: 'Description by continuous assignment: the Boolean equations of ch.2 and ch.4, written as standing assigns.' },
+      { term: 'Behavioural style', def: 'Description by procedural rule: always blocks and processes with if and case. They state what must happen, not how to wire it.' },
+      { term: 'Combinational cloud', def: 'The logic a tool builds between registers, from assigns and always @(*) blocks. It holds no state and needs no clock.' },
+      { term: 'Inference', def: "The synthesiser's act of creating hardware from a code pattern. A posedge block infers flip-flops, though no flip-flop is ever named." },
+      { term: 'Synchronous reset', def: 'A reset sampled inside the clock edge, so the clear happens only at an edge. The register flagship follows this rule.' },
+      { term: 'Asynchronous reset', def: 'A reset named in the sensitivity list. It acts the moment it rises, with no clock involved.' }
     ]
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'Style is a description choice, not a hardware choice',
-    text: "The three mux excerpts above can synthesise to the same gates, and when a mapping differs, 9.3's formal equivalence checking can prove the netlists equal anyway. What the styles change is what your text promises: structure promises wiring, dataflow promises equations, behaviour promises rules. Choose the weakest promise that still carries your intent — the strongest description that remains easy to change."
+    text: "The three mux excerpts above can synthesise to the same gates. And when a mapping differs, 9.3's formal equivalence checking can prove the netlists equal anyway. What the styles change is what your text promises. Structure promises wiring. Dataflow promises equations. Behaviour promises rules. Choose the weakest promise that still carries your intent — the strongest description that stays easy to change."
   },
   {
     kind: 'heading',
@@ -479,7 +479,7 @@ export const blocks91b: Block[] = [
   },
   {
     kind: 'para',
-    text: "The first flagship is a machine you drew in 7.1: a 4-bit register with parallel load, upgraded with one modern necessity — a reset that can clear the bank. The specification is behavioural and brief: at every rising clock edge, if rst is high the bank takes 0000; otherwise it takes the input d. Two sentences of intent — and the synthesiser turns them into exactly the hardware you should expect. Here is the intent, in Verilog:"
+    text: "The first flagship is a machine you drew in 7.1: a 4-bit register with parallel load, upgraded with one modern necessity — a reset that can clear the bank. The specification is behavioural and short. At every rising clock edge, if rst is high, the bank takes 0000. Otherwise it takes the input d. Two sentences of intent — and the synthesiser turns them into exactly the hardware you should expect. Here is the intent, in Verilog:"
   },
   {
     kind: 'algorithm',
@@ -495,11 +495,11 @@ export const blocks91b: Block[] = [
   },
   {
     kind: 'para',
-    text: "Read it the RTL way. The module line is the boundary — inputs, outputs, nothing else, exactly the interface a structural parent would instantiate. Inside there is exactly one posedge block, so the register file is one bank: 4 bits wide, hence 4 inferred D flip-flops. The body is a two-way select — q takes 0000 when rst is sampled high at the edge, d otherwise. And note the honesty about reg: the keyword on the port line says only that procedural code assigns this signal; it does not say that this becomes a register. What makes hardware is the pattern — the posedge guard — not the keyword. Write reg without a clock and you have built nothing but a variable the simulator can poke."
+    text: "Read it the RTL way. The module line is the boundary: inputs, outputs, nothing else — exactly the interface a structural parent would instantiate. Inside there is exactly one posedge block. So the register file is one bank: 4 bits wide, hence 4 inferred D flip-flops. The body is a two-way select. q takes 0000 when rst is sampled high at the edge; otherwise it takes d. Now note the honesty about reg. The keyword on the port line says only that procedural code assigns this signal. It does not say that this becomes a register. What makes hardware is the pattern — the posedge guard — not the keyword. Write reg without a clock, and you have built nothing but a variable the simulator can poke."
   },
   {
     kind: 'para',
-    text: "The same machine in VHDL wears the same skeleton with more ceremony. The entity states the interface as a unit of its own; the architecture states the body; a process woken by clk guards its whole interior with if rising_edge(clk); and inside that guard sits the same two-way select. Where Verilog wrote always @(posedge clk), VHDL writes the rising_edge test — the same edge guard in a different spelling. To keep the excerpt self-contained we use the simple bit and bit_vector types rather than the richer standard-logic libraries:"
+    text: "The same machine in VHDL wears the same skeleton, with more ceremony. The entity states the interface as a unit of its own. The architecture states the body. A process woken by clk guards its whole interior with if rising_edge(clk); and inside that guard sits the same two-way select. Where Verilog wrote always @(posedge clk), VHDL writes the rising_edge test — the same edge guard in a different spelling. To keep the excerpt self-contained we use the simple bit and bit_vector types, not the richer standard-logic libraries:"
   },
   {
     kind: 'algorithm',
@@ -524,34 +524,34 @@ export const blocks91b: Block[] = [
   },
   {
     kind: 'para',
-    text: "Now hand reg4 to the synthesiser and read its output the way you once read schematics. One posedge block assigning a 4-bit signal: a bank of 4 D flip-flops — 6.1's devices, inferred wholesale. The if/else in the body is not control flow to be executed; it is a per-bit select. Each flip-flop's D input must see d when rst is 0 and 0 when rst is 1, so the tool builds one small AND-OR cloud to compute that select — the mux law of 5.2, once per bit — and wires the cloud's output in front of all four flops. The bank of 7.1 plus a reset gate: that is the whole machine."
+    text: "Now hand reg4 to the synthesiser, and read its output the way you once read schematics. One posedge block assigning a 4-bit signal: a bank of 4 D flip-flops — 6.1's devices, inferred wholesale. The if/else in the body is not control flow to be executed. It is a per-bit select. Each flip-flop's D input must see d when rst is 0, and 0 when rst is 1. So the tool builds one small AND-OR cloud to compute that select — the mux law of 5.2, once per bit — and wires the cloud's output in front of all four flops. The bank of 7.1 plus a reset gate: that is the whole machine."
   },
   {
     kind: 'equation',
     latex: "q \\leftarrow rst' \\cdot d + rst \\cdot 0",
-    note: "The reset select the tool builds in front of each flop — a two-way choose collapsed to one AND-OR cloud, the mux law of 5.2 once per bit, with the rst branch wired to the constant 0."
+    note: "The reset select the tool builds in front of each flop: a two-way choose collapsed to one AND-OR cloud. The mux law of 5.2, once per bit, with the rst branch wired to the constant 0."
   },
   {
     kind: 'callout',
     tone: 'definition',
     title: 'Synchronous versus asynchronous reset',
-    text: "The reset's species is decided by where it is sampled, not by its name. Sampled inside the clock edge — if (rst) written under always @(posedge clk), or nested inside if rising_edge(clk) — the reset is synchronous: it acts only at edges, and the bank clears on the first edge that sees it. Named in the wake-up list — always @(posedge clk or posedge rst), or a process sensitive to rst with the clear outside the edge test — it is asynchronous: it acts the moment rst rises, clock or no clock. The register flagship keeps the reset inside the edge, so that every change of state, the clear included, rides the clock."
+    text: "The reset's species is decided by where it is sampled, not by its name. Sampled inside the clock edge — if (rst) written under always @(posedge clk), or nested inside if rising_edge(clk) — the reset is synchronous: it acts only at edges, and the bank clears on the first edge that sees it. Named in the wake-up list — always @(posedge clk or posedge rst), or a process sensitive to rst with the clear outside the edge test — it is asynchronous: it acts the moment rst rises, clock or no clock. In five-year-old words: a synchronous reset is an eraser that waits for the teacher's tick — the clock edge — before wiping the board clean; an asynchronous reset wipes the board the instant you pick it up, tick or no tick. The register flagship keeps the reset inside the edge, so that every change of state, the clear included, rides the clock."
   },
   {
     kind: 'example',
     title: 'Illustration 2. Walk reg4 through the synthesiser',
     steps: [
-      "Take the module and count posedge blocks: one. Every posedge block infers a register bank, and its target q is 4 bits wide.",
-      "So the flop count is 4 — 6.1's D flip-flops, inferred by pattern; the tool never saw the word flip-flop anywhere in the text.",
-      "Now read the body as hardware: if (rst) q <= 4'b0000; else q <= d; is a two-way select feeding each flop's D input, so each bit sees the cloud q ← rst′·d + rst·0.",
-      "Check against the specification: at an edge where rst = 1 the bank captures 0000; at every other edge it captures d — and the L2 exercises trace the whole eight-edge strip, reset included.",
+      "Take the module and count the posedge blocks: one. Every posedge block infers a register bank, and its target q is 4 bits wide.",
+      "So the flop count is 4 — 6.1's D flip-flops, inferred by pattern. The tool never saw the word flip-flop anywhere in the text.",
+      "Now read the body as hardware. if (rst) q <= 4'b0000; else q <= d; is a two-way select feeding each flop's D input. So each bit sees the cloud q ← rst′·d + rst·0.",
+      "Check against the specification. At an edge where rst = 1, the bank captures 0000. At every other edge it captures d. The L2 exercises trace the whole eight-edge strip, reset included.",
       "Hence reg4 costs 4 D flip-flops plus one AND-OR reset-select cloud — the machine 7.1 drew by hand, produced here by four lines of pattern."
     ],
     answer: "Four D flip-flops and one reset-select cloud: the register of 7.1, inferred rather than drawn."
   },
   {
     kind: 'para',
-    text: "Why insist that the reset ride the clock? Because 8.1 taught the price of machines whose parts change state on different triggers: behaviour that depends on delays, races that no diagram can settle. A synchronous clear keeps every state change — load and clear alike — on the one discipline carrier, so the timing story stays the 7.5 story: one clock, one setup-and-hold budget per path. Asynchronous reset earns its keep mainly at power-up, where a bank must come up cleared before any clock exists at all; even then, its release is steered back inside the clock's discipline before the machine is allowed to run."
+    text: "Why insist that the reset ride the clock? Because 8.1 taught the price of machines whose parts change state on different triggers. Behaviour that depends on delays. Races that no diagram can settle. A synchronous clear keeps every state change — load and clear alike — on the one discipline carrier. So the timing story stays the 7.5 story: one clock, one setup-and-hold budget per path. Asynchronous reset earns its keep mainly at power-up. There, a bank must come up cleared before any clock exists at all. Even then, its release is steered back inside the clock's discipline before the machine is allowed to run."
   },
   {
     kind: 'heading',
@@ -559,7 +559,7 @@ export const blocks91b: Block[] = [
   },
   {
     kind: 'para',
-    text: "The second flagship needs no introduction — it is 6.4's 3-bit up counter, the machine whose next-state equations you once derived from K-maps, walking 000, 001, 010 around to 111 and back to 000. In RTL the whole orbit is four lines:"
+    text: "The second flagship needs no introduction. It is 6.4's 3-bit up counter — the machine whose next-state equations you once derived from K-maps, walking 000, 001, 010 around to 111 and back to 000. In RTL the whole orbit is four lines:"
   },
   {
     kind: 'algorithm',
@@ -574,33 +574,33 @@ export const blocks91b: Block[] = [
   },
   {
     kind: 'para',
-    text: "Read it the same way. One posedge block, a 3-bit target: three inferred flip-flops, holding the state you used to call Q2 Q1 Q0. Everything else — the comparison with 111, the '+ 1' — stands outside the edge guard, so it is cloud: combinational logic the tool must construct to feed the flops' D inputs. And here is the quietly remarkable part. You never wrote a next-state equation, never filled a K-map, never chose a state encoding. You wrote 'count + 1' and one wrap test — and the synthesiser derives, entirely on its own, the same equations the K-maps of 6.4 produced:"
+    text: "Read it the same way. One posedge block, a 3-bit target: three inferred flip-flops, holding the state you used to call Q2 Q1 Q0. Everything else — the comparison with 111, the '+ 1' — stands outside the edge guard. So it is cloud: combinational logic the tool must construct to feed the flops' D inputs. And here is the quietly remarkable part. You never wrote a next-state equation. You never filled a K-map. You never chose a state encoding. You wrote 'count + 1' and one wrap test — and the synthesiser derives, entirely on its own, the same equations the K-maps of 6.4 produced:"
   },
   {
     kind: 'derivation',
     title: 'Why count + 1 yields the pinned equations',
-    statement: 'Adding one to a stored 3-bit count is a Boolean function of the stored bits; the tool unrolls it into per-bit next-state equations, and lands on 6.4\u2019s K-map results.',
+    statement: 'Adding one to a stored 3-bit count is a Boolean function of the stored bits. The tool unrolls it into per-bit next-state equations, and lands on 6.4\u2019s K-map results.',
     steps: [
-      { label: 'Bit 0 toggles unconditionally', formula: "D_0 = Q_0'", explanation: "Adding 1 flips the low bit whatever it was: a NOT gate and nothing more. No condition, no carry — the cheapest bit in every counter." },
-      { label: 'Bit 1 flips on a carry from bit 0', formula: 'D_1 = Q_1 \\oplus Q_0', explanation: 'Bit 1 changes exactly when bit 0 was 1 — the XOR is the flip-on-condition operator, and the condition is the incoming carry.' },
-      { label: 'Bit 2 flips on a carry from both', formula: 'D_2 = Q_2 \\oplus (Q_1 \\cdot Q_0)', explanation: 'Bit 2 changes only when bits 1 and 0 were both 1 — Q1·Q0 is the carry into the top bit, the very product term the K-map of 6.4 surfaced.' },
-      { label: 'The wrap test closes the orbit', formula: 'Q_2Q_1Q_0 = 111', explanation: "The comparison with 3'b111 fires only at the top of the orbit. Three-bit storage already discards the carry out — 111 + 1 is 000 with or without the test — so the test mostly says the orbit's shape out loud." }
+      { label: 'Bit 0 toggles unconditionally', formula: "D_0 = Q_0'", explanation: "Adding 1 flips the low bit, whatever it was. A NOT gate and nothing more. No condition, no carry — the cheapest bit in every counter." },
+      { label: 'Bit 1 flips on a carry from bit 0', formula: 'D_1 = Q_1 \\oplus Q_0', explanation: 'Bit 1 changes exactly when bit 0 was 1. The XOR is the flip-on-condition operator, and the condition is the incoming carry.' },
+      { label: 'Bit 2 flips on a carry from both', formula: 'D_2 = Q_2 \\oplus (Q_1 \\cdot Q_0)', explanation: 'Bit 2 changes only when bits 1 and 0 were both 1. Q1·Q0 is the carry into the top bit — the very product term the K-map of 6.4 surfaced.' },
+      { label: 'The wrap test closes the orbit', formula: 'Q_2Q_1Q_0 = 111', explanation: "The comparison with 3'b111 fires only at the top of the orbit. Three-bit storage already discards the carry out: 111 + 1 is 000 with or without the test. So the test mostly says the orbit's shape out loud." }
     ],
     result: "The tool re-derives $D_0 = Q_0'$, $D_1 = Q_1 \\oplus Q_0$, $D_2 = Q_2 \\oplus (Q_1 \\cdot Q_0)$ — the same equations the K-maps of 6.4 produced, now inferred from four lines of intent."
   },
   {
     kind: 'para',
-    text: "Pause on what just happened, because it is the pivot of the whole chapter. The K-map did not stop mattering; it changed employer. In 6.4 you were the minimiser: you drew the map, grouped the ones, and extracted D2 = Q2 ⊕ (Q1·Q0) by hand. In the HDL world the tool runs that derivation in microseconds, at a scale no map could hold, and your job moves up a level — to specifying the orbit and checking the tool's reading of it. The L2 exercises put you back on the checking side: verify the equations transition by transition, around the eight-state ring."
+    text: "Pause on what just happened. It is the pivot of the whole chapter. The K-map did not stop mattering. It changed employer. In 6.4 you were the minimiser: you drew the map, grouped the ones, and extracted D2 = Q2 ⊕ (Q1·Q0) by hand. In the HDL world the tool runs that derivation in microseconds, at a scale no map could hold. Your job moves up a level: specifying the orbit, and checking the tool's reading of it. The L2 exercises put you back on the checking side. Verify the equations transition by transition, around the eight-state ring."
   },
   {
     kind: 'para',
-    text: "What does '+ 1' cost? The full answer belongs to 9.2 and 9.3, but the shape of it starts here. The increment is a Boolean function of three inputs feeding each flop, and 9.2's fabric computes such functions in look-up tables — the LUT law says a k-input LUT holds $2^k$ configuration bits, so a 3-input function fits with room to spare. The counter's orbit, meanwhile, deserves a picture: eight states in a ring, one posedge per arrow, with the bits that flip tagged on every edge. Two edges flip all three bits — 011 → 100 and 111 → 000 — and both are exactly the states where Q1·Q0 = 1, where the carry reaches the top. That ring is the L2 exercise's figure."
+    text: "What does '+ 1' cost? The full answer belongs to 9.2 and 9.3, but the shape of it starts here. The increment is a Boolean function of three inputs feeding each flop. 9.2's fabric computes such functions in look-up tables — the LUT law says a k-input LUT holds $2^k$ configuration bits, so a 3-input function fits with room to spare. The counter's orbit deserves a picture too. Eight states in a ring, one posedge per arrow, with the bits that flip tagged on every edge. Two edges flip all three bits — 011 → 100 and 111 → 000. Both are exactly the states where Q1·Q0 = 1, where the carry reaches the top. That ring is the L2 exercise's figure."
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'Quick marks: read code the RTL way',
-    text: "The examination lens loves this lesson because the marks are mechanical once you own the reading. Given a short excerpt: first find the always @(posedge clk) blocks — each one is a register bank, and its flop count is the width of the signal it assigns (reg4 → 4, count3 → 3). Then find the assigns and @(*) blocks — clouds, holding nothing. Then name the style from the shapes: instances → structural, assigns → dataflow, if/case → behavioural. Twenty seconds of counting, three safe marks — and the modern syllabus's HDL item is precisely this reading."
+    text: "The examination lens loves this lesson, because the marks are mechanical once you own the reading. Given a short excerpt, first find the always @(posedge clk) blocks. Each one is a register bank, and its flop count is the width of the signal it assigns (reg4 → 4, count3 → 3). Then find the assigns and @(*) blocks — clouds, holding nothing. Then name the style from the shapes: instances → structural, assigns → dataflow, if/case → behavioural. Twenty seconds of counting, three safe marks. The modern syllabus's HDL item is precisely this reading."
   }
 ]
 
@@ -706,16 +706,16 @@ export const blocks91c: Block[] = [
   },
   {
     kind: 'para',
-    text: "The deepest habit change in HDL work is that your text now has two readers, and they ask different questions. The simulator executes the code event by event: it never builds gates, it works out what the signals do as time passes — and for RTL, each statement runs in zero simulated time, so time advances only at events such as clock edges and input changes. The synthesiser reads the same text as a construction order: it maps the RTL onto the target fabric's primitives — flip-flops, look-up tables, wires. Same code, two readers, two questions: does it behave, and what does it cost."
+    text: "The deepest habit change in HDL work is that your text now has two readers, and they ask different questions. Think of two friends reading the same recipe. One cooks it in a pretend kitchen, just to see whether it works. The other lists the real kitchen it needs — every pot, every pan. The simulator executes the code event by event. It never builds gates. It works out what the signals do as time passes. For RTL, each statement runs in zero simulated time, so time advances only at events such as clock edges and input changes. The synthesiser reads the same text as a construction order. It maps the RTL onto the target fabric's primitives — flip-flops, look-up tables, wires. Same code, two readers, two questions. Does it behave? And what does it cost?"
   },
   {
     kind: 'figure',
-    caption: "The two readers: the simulator executes the counter excerpt event by event — the testbench drives inputs and checks outputs — while the synthesiser maps the same lines onto the target's primitives and prices the result.",
+    caption: "The two readers: the simulator executes the counter excerpt event by event — the testbench drives the inputs and checks the outputs — while the synthesiser maps the same lines onto the target's primitives and prices the result.",
     svg: dld91TwoReadersSvg()
   },
   {
     kind: 'para',
-    text: "Simulation is where designs are debugged, and the driving is done by a testbench — a second module that exists only in simulation. The bench instantiates the design under test, manufactures the clock, waves the inputs, and checks the outputs against expectations. Notice what the bench is made of: an initial block that runs once, a forever loop toggling the clock every #5 time units, a display task reporting what happened. Every one of those constructs is honest and useful in simulation — and not one of them is a gate. Which brings us to the contract."
+    text: "Simulation is where designs get debugged, and the driving is done by a **testbench** — a second module that exists only in simulation. The bench instantiates the design under test. It manufactures the clock. It waves the inputs, and checks the outputs against expectations. Notice what the bench is made of: an initial block that runs once, a forever loop toggling the clock every #5 time units, a display task reporting what happened. Every one of those constructs is honest and useful in simulation. And not one of them is a gate. Which brings us to the contract."
   },
   {
     kind: 'algorithm',
@@ -735,27 +735,27 @@ export const blocks91c: Block[] = [
   },
   {
     kind: 'para',
-    text: "The contract has a standard number: IEEE 1364.1-2002, the RTL synthesis subset. Its content is a short, honest list of what simulates but does not synthesise — constructs whose meaning is about running a simulation, not about being a machine. Testbenches as a whole sit outside it: nothing that manufactures stimuli belongs in silicon. The # delay is the simulator's wait — no synchronous circuit contains a gate that waits a fixed time; the circuit's timing comes from the fabric's real delays, which 9.3's static timing analysis prices after mapping, not from the code. Initial values assigned at declaration, file and display I/O, and while-loops without a clock bound: all meaningful to the simulator, all meaningless to a bank of flip-flops."
+    text: "The contract has a standard number: IEEE 1364.1-2002, the RTL synthesis subset. Its content is a short, honest list of what simulates but does not synthesise — constructs whose meaning is about running a simulation, not about being a machine. Testbenches as a whole sit outside it. Nothing that manufactures stimuli belongs in silicon. The # delay is the simulator's wait. No synchronous circuit contains a gate that waits a fixed time. The circuit's timing comes from the fabric's real delays, which 9.3's static timing analysis prices after mapping — not from the code. Initial values assigned at declaration, file and display I/O, and while-loops without a clock bound: all meaningful to the simulator, all meaningless to a bank of flip-flops."
   },
   {
     kind: 'list',
     items: [
       'Testbenches — the whole stimulus-and-check apparatus, from module tb_reg4 down to its final finish task.',
-      'Delays — #10 and its kin ask the simulator to wait; no gate waits.',
+      'Delays — #10 and its kin ask the simulator to wait. No gate waits.',
       'Initial-value side effects — reg [3:0] t = 4\u2019d5; initialises a simulation variable, not a power-up state.',
       'File and display I/O — $display, $fopen and their friends talk to the operator, not to the circuit.',
-      'Clock-less while-loops — an unbounded while (!done) has no clock edge to pace it, so it has no hardware meaning.'
+      'Clock-less while-loops — an unbounded while (!done) has no clock edge to pace it. So it has no hardware meaning.'
     ]
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The classic trap: it simulates, so it must build',
-    text: "A design can simulate beautifully and synthesise to nothing — or, worse, to something else. The # delay mistaken for timing is the standard failure: the simulation appears to work because the bench waits, while the synthesiser either ignores the delay or rejects the design outright. Keep two vocabularies: the synthesizable trio — posedge blocks, continuous assigns, @(*) blocks — for the design, and the full language for the bench that tests it. When an examination asks whether a construct is synthesizable, ask one question: what gate could this be? If no gate can wait, print, or loop forever, no gate will."
+    text: "A design can simulate beautifully and synthesise to nothing — or, worse, to something else. The # delay mistaken for timing is the standard failure. The simulation appears to work because the bench waits. Meanwhile the synthesiser either ignores the delay or rejects the design outright. Keep two vocabularies. The synthesizable trio — posedge blocks, continuous assigns, @(*) blocks — belongs to the design. The full language belongs to the bench that tests it. When an examination asks whether a construct is synthesizable, ask one question: what gate could this be? If no gate can wait, print, or loop forever, no gate will."
   },
   {
     kind: 'para',
-    text: "Between the two readers stands the whole modern flow, and it is the next lesson's map: elaboration and lint, synthesis to a technology-independent netlist, technology mapping to the fabric's LUTs, placement, routing, static timing analysis, and the bitstream — seven stations from your text to the chip, walked in 9.3. The fabric itself is 9.2's subject: the look-up tables that hold your clouds as $2^k$-bit truth tables, the same law that lets a single 4-LUT hold any one of the 65,536 four-input functions. And in COA you will meet the payoff: the data path of a processor is described exactly this way — register banks, clouds, and one clock — by engineers who have never drawn a gate."
+    text: "Between the two readers stands the whole modern flow, and it is the next lesson's map. Elaboration and lint. Synthesis to a technology-independent netlist. Technology mapping to the fabric's LUTs. Placement. Routing. Static timing analysis. The bitstream. Seven stations from your text to the chip, walked in 9.3. The fabric itself is 9.2's subject: the look-up tables that hold your clouds as $2^k$-bit truth tables — the same law that lets a single 4-LUT hold any one of the 65,536 four-input functions. And in COA you will meet the payoff. The data path of a processor is described exactly this way — register banks, clouds, and one clock — by engineers who have never drawn a gate."
   },
   {
     kind: 'heading',
@@ -763,21 +763,21 @@ export const blocks91c: Block[] = [
   },
   {
     kind: 'para',
-    text: "Hold on to the deepest distinction, because every confusion in HDL thinking traces back to violating it: an HDL is a specification, not a program. It runs on no CPU, and it executes in no order — first this line, then that one is the simulator's convenience, not a property of the machine. When you write always @(posedge clk) q <= d; you are not instructing anything; you are describing a bank of flip-flops that will exist, wired so that each rising edge captures d. The text is the machine the way a score is the music — the synthesiser is the orchestra that realises it, and the fabric of 9.2 is the hall it plays in."
+    text: "Hold on to the deepest distinction, because every confusion in HDL thinking traces back to breaking it. An HDL is a specification, not a program. It runs on no CPU. It executes in no order — first this line, then that one is the simulator's convenience, not a property of the machine. When you write always @(posedge clk) q <= d; you are not instructing anything. You are describing a bank of flip-flops that will exist, wired so that each rising edge captures d. The text is the machine the way a score is the music. The synthesiser is the orchestra that plays it. The fabric of 9.2 is the hall it plays in."
   },
   {
     kind: 'para',
-    text: "The chapter so far, in one breath. A circuit is registers and the clouds between them — 7.4's transfers, now code. One posedge block per bank, and every posedge block is k flip-flops wide. Three styles say one device: structure promises wiring, dataflow promises equations, behaviour promises rules — the 2-to-1 mux of 5.2 said all three. The register flagship infers 4 D flip-flops and one reset-select cloud, with the reset sampled inside the edge. The counter flagship re-derives D0 = Q0′, D1 = Q1 ⊕ Q0, D2 = Q2 ⊕ (Q1·Q0) — 6.4's K-map results, machine-made. And the two readers split the labour, with IEEE 1364.1-2002 drawing the honest line between what runs and what builds."
+    text: "Here is the chapter so far, in one breath. A circuit is registers and the clouds between them — 7.4's transfers, now code. One posedge block per bank. Every posedge block is k flip-flops wide. Three styles say one device: structure promises wiring, dataflow promises equations, behaviour promises rules — the 2-to-1 mux of 5.2 said all three. The register flagship infers 4 D flip-flops and one reset-select cloud, with the reset sampled inside the edge. The counter flagship re-derives D0 = Q0′, D1 = Q1 ⊕ Q0, D2 = Q2 ⊕ (Q1·Q0) — 6.4's K-map results, machine-made. And the two readers split the labour, with IEEE 1364.1-2002 drawing the honest line between what runs and what builds."
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The specification mindset',
-    text: "Ask of every line you write: what hardware is this? If the answer is a register bank, it belongs in a posedge block, and its width is its flop count. If it is a cloud, it belongs in an assign or an @(*) block. If the answer is nothing — it is about running the test — it belongs in the bench, and only in the bench. That one question, asked line by line, is the entire synthesis subset in practice."
+    text: "Ask of every line you write: what hardware is this? If the answer is a register bank, it belongs in a posedge block, and its width is its flop count. If it is a cloud, it belongs in an assign or an @(*) block. If the answer is nothing — the line is about running the test — it belongs in the bench, and only in the bench. That one question, asked line by line, is the entire synthesis subset in practice."
   },
   {
     kind: 'para',
-    text: "Where the road goes next. Lesson 9.2 descends into the fabric itself: the look-up tables your clouds become, their $2^k$ configuration bits, and the PLA and CPLD ancestors they grew from — 5.4's program tables were already configuration data wearing a different hat. Lesson 9.3 walks the seven stations between your text and the bitstream, with the open tools — Yosys, nextpnr, Verilator, and Icarus Verilog — riding the same rails as the vendor suites. In COA, every data path you will ever analyse is an RTL description wearing a processor; and ch.10's whole-book map shows this chapter as the hinge where drawing became describing. For the GATE paper, the modern syllabus names HDL basics and the design flow outright — and this lesson's counting habits are the quick marks."
+    text: "Where does the road go next? Lesson 9.2 descends into the fabric itself: the look-up tables your clouds become, their $2^k$ configuration bits, and the PLA and CPLD ancestors they grew from — 5.4's program tables were already configuration data wearing a different hat. Lesson 9.3 walks the seven stations between your text and the bitstream. The open tools — Yosys, nextpnr, Verilator, and Icarus Verilog — ride the same rails as the vendor suites. In COA, every data path you will ever analyse is an RTL description wearing a processor. And ch.10's whole-book map shows this chapter as the hinge where drawing became describing. For the GATE paper, the modern syllabus names HDL basics and the design flow outright — and this lesson's counting habits are the quick marks."
   },
   {
     kind: 'quiz',
@@ -793,7 +793,7 @@ export const blocks91c: Block[] = [
           'IEEE 1076-2008'
         ],
         answer: 0,
-        explain: "IEEE 1364.1-2002 is the separate standard that defines the synthesizable subset. IEEE 1364-2005 is the language revision itself — the grammar, not the contract. IEEE 1800 is SystemVerilog, the verification-era extension of the family. IEEE 1076 is VHDL in both its 1987 birth and its 2008 revision — a different family altogether. Only the .1 standard says what a synthesiser will build."
+        explain: "IEEE 1364.1-2002 is the separate standard that defines the synthesizable subset. IEEE 1364-2005 is the language revision itself — the grammar, not the contract. IEEE 1800 is SystemVerilog, the verification-era extension of the family. IEEE 1076 is VHDL, in both its 1987 birth and its 2008 revision — a different family altogether. So only the .1 standard says what a synthesiser will build."
       },
       {
         q: 'In the register flagship, one always @(posedge clk) block assigns the 4-bit signal q. How many D flip-flops does the synthesiser infer?',
@@ -805,7 +805,7 @@ export const blocks91c: Block[] = [
           '16 — one flop per truth-table row'
         ],
         answer: 1,
-        explain: "Every posedge block infers a register bank whose width is the assigned signal's: 4 bits means 4 D flip-flops — 6.1's devices, inferred by pattern. Counting one flop per always block forgets the width. Doubling for the reset branch double-counts, because the reset is a select cloud in front of each flop, not extra flops. And a reg guarded by a clock edge is precisely hardware — it is a reg without a clock that builds nothing. 16 confuses a register with a truth table."
+        explain: "Every posedge block infers a register bank whose width is the assigned signal's. So 4 bits means 4 D flip-flops — 6.1's devices, inferred by pattern. Counting one flop per always block forgets the width. Doubling for the reset branch double-counts: the reset is a select cloud in front of each flop, not extra flops. And a reg guarded by a clock edge is precisely hardware — it is a reg without a clock that builds nothing. The 16 answer confuses a register with a truth table."
       },
       {
         q: 'For the 3-bit up counter, what next-state equation does the synthesiser derive for bit 1?',
@@ -817,7 +817,7 @@ export const blocks91c: Block[] = [
           "$D_1 = Q_0'$"
         ],
         answer: 2,
-        explain: "Bit 1 flips exactly when bit 0 was 1 — the incoming carry — so $D_1 = Q_1 \\oplus Q_0$, the XOR flip-on-condition. A bare complement $D_1 = Q_1'$ would flip bit 1 every step, which is the low bit's job; the AND form $Q_1 \\cdot Q_0$ is the carry itself, not the next state; the three-input expression is bit 2's equation, which waits for the carry $Q_1 \\cdot Q_0$; and $Q_0'$ is not a next-state function of bit 1 at all. The trio the tool derives is $D_0 = Q_0'$, $D_1 = Q_1 \\oplus Q_0$, $D_2 = Q_2 \\oplus (Q_1 \\cdot Q_0)$ — 6.4's K-map results."
+        explain: "Bit 1 flips exactly when bit 0 was 1 — the incoming carry — so $D_1 = Q_1 \\oplus Q_0$, the XOR flip-on-condition. A bare complement $D_1 = Q_1'$ would flip bit 1 every step; that is the low bit's job. The AND form $Q_1 \\cdot Q_0$ is the carry itself, not the next state. The three-input expression is bit 2's equation, which waits for the carry $Q_1 \\cdot Q_0$. And $Q_0'$ is not a next-state function of bit 1 at all. The trio the tool derives is $D_0 = Q_0'$, $D_1 = Q_1 \\oplus Q_0$, $D_2 = Q_2 \\oplus (Q_1 \\cdot Q_0)$ — 6.4's K-map results."
       },
       {
         q: 'Which of these constructs simulates but does NOT synthesise — outside the 1364.1 subset?',
@@ -829,7 +829,7 @@ export const blocks91c: Block[] = [
           'A module instance wiring a mux into a datapath'
         ],
         answer: 0,
-        explain: "A # delay asks the simulator to wait a fixed time, and no gate waits — the circuit's timing comes from the fabric's real delays, priced after mapping — so delays sit outside the subset. The posedge block, the continuous assign, and the @(*) case are the synthesizable trio: register bank, cloud, cloud. The module instance is structural description, and hierarchy is exactly what synthesis handles. The subset's census of outsiders: testbenches, delays, initial-value side effects, file I/O, and clock-less while-loops."
+        explain: "A # delay asks the simulator to wait a fixed time, and no gate waits. The circuit's timing comes from the fabric's real delays, priced after mapping. So delays sit outside the subset. The posedge block, the continuous assign, and the @(*) case are the synthesizable trio: register bank, cloud, cloud. The module instance is structural description, and hierarchy is exactly what synthesis handles. The subset's census of outsiders: testbenches, delays, initial-value side effects, file I/O, and clock-less while-loops."
       },
       {
         q: "The register flagship clears its bank with if (rst) q <= 4'b0000; written inside always @(posedge clk). What kind of reset is that?",
@@ -841,7 +841,7 @@ export const blocks91c: Block[] = [
           'A synchronous reset — it acts only at edges that sample rst high'
         ],
         answer: 4,
-        explain: "The reset is sampled inside the clock edge, so it is synchronous: the bank clears on the first rising edge that sees rst high, and never between edges. An asynchronous reset would name rst in the wake-up list — always @(posedge clk or posedge rst) — acting without a clock. It is not combinational, because it changes state and so must be clocked; it is not a style name, because any style can express a hardware classification; and it is emphatically synthesizable — a reset is part of the machine, not the bench. The rule: where the reset is sampled decides its species."
+        explain: "The reset is sampled inside the clock edge, so it is synchronous. The bank clears on the first rising edge that sees rst high, and never between edges. An asynchronous reset would name rst in the wake-up list — always @(posedge clk or posedge rst) — acting without a clock. It is not combinational, because it changes state and so must be clocked. It is not a style name, because any style can express a hardware classification. And it is emphatically synthesizable — a reset is part of the machine, not the bench. The rule: where the reset is sampled decides its species."
       }
     ]
   },
@@ -856,10 +856,10 @@ export const blocks91c: Block[] = [
             q: 'Two excerpts are handed to you. Excerpt A: and g1(w1, a, sn); and g2(w2, b, s); or g3(y, w1, w2); — the structural mux of Illustration 1. Excerpt B: the reg4 module of this lesson. For each excerpt, name the description style and state how many flip-flops a synthesiser infers.',
             solution: [
               "Take excerpt A and hunt for an edge guard: there is no always block and no clock, only gate instances threaded on named wires.",
-              'So nothing in A holds state — it is a netlist in code, the structural style, and the inferred flop count is 0; the three gates form one small combinational cloud computing y = a·s′ + b·s.',
+              'So nothing in A holds state. It is a netlist in code — the structural style — and the inferred flop count is 0. The three gates form one small combinational cloud computing y = a·s′ + b·s.',
               'Now excerpt B: it has exactly one always @(posedge clk) block, and the signal it assigns, q, is 4 bits wide.',
-              "So B infers 4 D flip-flops — one per bit — plus the small AND-OR cloud computing the reset select q ← rst′·d; its body's if/else makes its style behavioural.",
-              'Check by counting, the examination way: posedge blocks × assigned width. A gives 0 × anything = 0; B gives 1 block × 4 bits = 4.',
+              "So B infers 4 D flip-flops — one per bit — plus the small AND-OR cloud computing the reset select q ← rst′·d. Its body's if/else makes its style behavioural.",
+              'Check by counting, the examination way: posedge blocks × assigned width. A gives 0 × anything = 0. B gives 1 block × 4 bits = 4.',
               'Hence A builds a cloud and B builds a bank: the clock guard is the whole difference.'
             ],
             answer: 'A: structural, 0 flip-flops (a cloud). B: behavioural, 4 flip-flops (a register bank) plus its reset-select cloud.'
@@ -867,11 +867,11 @@ export const blocks91c: Block[] = [
           {
             q: '7.4 wrote an accumulator transfer as: at every clock edge, ACC ← ACC + X, with ACC and X both 4 bits wide. Write the Verilog skeleton for this transfer, and state what the synthesiser infers.',
             solution: [
-              'Take the transfer and split it into its two halves: the register is ACC, and the cloud is the + X — an addition of two 4-bit operands.',
-              'So write one posedge block for the register and keep the addition inside its body: always @(posedge clk) acc <= acc + x; with acc declared as a 4-bit reg.',
-              'Now count what the tool builds: one posedge block assigning a 4-bit signal infers 4 D flip-flops; the addition stands outside the edge guard, so it becomes a combinational cloud — a 4-bit adder feeding the flops\u2019 D inputs.',
-              'Check the width of the arithmetic: 4-bit storage discards the carry out, so the sum wraps around its orbit of 16 values — $2^4 = 16$, one step from the pinned 4.',
-              'Hence the skeleton is three lines — ports, the posedge block, the transfer — and the hardware is 4 flops plus one adder cloud: 7.4\u2019s notation, executable.'
+              'Take the transfer and split it into two halves. The register is ACC. The cloud is the + X — an addition of two 4-bit operands.',
+              'So write one posedge block for the register, and keep the addition inside its body: always @(posedge clk) acc <= acc + x; with acc declared as a 4-bit reg.',
+              'Now count what the tool builds. One posedge block assigning a 4-bit signal infers 4 D flip-flops. The addition stands outside the edge guard, so it becomes a combinational cloud — a 4-bit adder feeding the flops\u2019 D inputs.',
+              'Check the width of the arithmetic. 4-bit storage discards the carry out, so the sum wraps around its orbit of 16 values — $2^4 = 16$, one step from the pinned 4.',
+              'Hence the skeleton is three lines — ports, the posedge block, the transfer — and the hardware is 4 flops plus one adder cloud. 7.4\u2019s notation, executable.'
             ],
             answer: 'module acc4 (input clk, input [3:0] x, output reg [3:0] acc); always @(posedge clk) acc <= acc + x; endmodule — 4 flip-flops and a 4-bit adder cloud.'
           }
@@ -883,9 +883,9 @@ export const blocks91c: Block[] = [
           {
             q: 'The register flagship is driven across eight rising edges E1 to E8: rst is high across E3 only, and D presents 1011, 0110, 1101, 1010, 0011, 1110, 0101, 1000 at E1 through E8. Give q after each edge.',
             solution: [
-              'Take the specification first: the reset is synchronous — sampled inside the edge — so q changes only at edges, and rst matters only at the edges it spans.',
+              'Take the specification first. The reset is synchronous — sampled inside the edge. So q changes only at edges, and rst matters only at the edges it spans.',
               'So at E1 and E2 rst is low and the bank simply loads: after E1, q = 1011; after E2, q = 0110.',
-              'Now E3: rst is high across that edge, so the clear branch wins and the load is ignored — after E3, q = 0000, even though D presented 1101.',
+              'Now E3: rst is high across that edge, so the clear branch wins and the load is ignored. After E3, q = 0000, even though D presented 1101.',
               'Check the remaining edges with rst low: after E4, q = 1010 (the D present at E4); after E5, q = 0011; after E6, q = 1110; after E7, q = 0101; after E8, q = 1000.',
               'Hence the strip reads 1011, 0110, 0000, 1010, 0011, 1110, 0101, 1000 — one edge stolen by the clear, seven faithful loads.'
             ],
@@ -903,7 +903,7 @@ export const blocks91c: Block[] = [
               'Take the equations the tool derives from count3: D0 = Q0′, D1 = Q1 ⊕ Q0, D2 = Q2 ⊕ (Q1·Q0).',
               'So for 101 → 110: D0 = 1′ = 0; D1 = 0 ⊕ 1 = 1; D2 = 1 ⊕ (0·1) = 1. Next state 110 — the orbit agrees.',
               'Now for 011 → 100: D0 = 1′ = 0; D1 = 1 ⊕ 1 = 0; D2 = 0 ⊕ (1·1) = 1. Next state 100 — the carry reached the top bit.',
-              'Check which edges flip all three bits: Q0 always flips (D0 = Q0′); Q1 flips when Q0 = 1; Q2 flips when Q1·Q0 = 1 — and that product is 1 only in states 011 and 111.',
+              'Check which edges flip all three bits. Q0 always flips (D0 = Q0′). Q1 flips when Q0 = 1. Q2 flips when Q1·Q0 = 1 — and that product is 1 only in states 011 and 111.',
               'Hence the all-flip edges are exactly 011 → 100 and 111 → 000, the two places on the ring where the carry climbs to bit 2 — the two red edges in the orbit figure.'
             ],
             answer: '101 → 110 checks out (D = 0, 1, 1); 011 → 100 checks out (D = 0, 0, 1); the all-flip edges are 011 → 100 and 111 → 000, where Q1·Q0 = 1.',
@@ -923,9 +923,9 @@ export const blocks91c: Block[] = [
             q: "Sort these six constructs into synthesizable and simulation-only: (a) always @(posedge clk) q <= d; with q four bits wide; (b) assign y = a & ~s; (c) always @(*) with a case selecting y; (d) #10 clk = ~clk; inside an initial block; (e) a display task reporting a mismatch; (f) reg [3:0] t = 4'd5; at declaration. For each synthesizable construct, say what the tool builds.",
             solution: [
               'Take the one-question test from the warn callout: what gate could this be?',
-              'So (a) is a register bank — a 4-bit target inside one posedge block infers 4 D flip-flops; (b) is a continuous assign, a combinational cloud — one AND with an inverter; (c) is an @(*) case, another cloud — the behavioural style of the same mux 5.2 drew.',
-              'Now the outsiders: (d) is a delay — no gate waits — though it is exactly how a bench manufactures a clock; (e) is display I/O, talking to the operator; (f) is an initial-value side effect on a declaration, which initialises a simulation variable, not silicon.',
-              'Check against the 1364.1 census: testbenches, delays, initial-value side effects, file and display I/O, and clock-less while-loops sit outside the subset — (d), (e), (f) are three of them — while the posedge block, the assign, and the @(*) case are the trusted trio.',
+              'So (a) is a register bank — a 4-bit target inside one posedge block infers 4 D flip-flops. (b) is a continuous assign, a combinational cloud — one AND with an inverter. (c) is an @(*) case, another cloud — the behavioural style of the same mux 5.2 drew.',
+              'Now the outsiders. (d) is a delay — no gate waits — though it is exactly how a bench manufactures a clock. (e) is display I/O, talking to the operator. (f) is an initial-value side effect on a declaration: it initialises a simulation variable, not silicon.',
+              'Check against the 1364.1 census. Testbenches, delays, initial-value side effects, file and display I/O, and clock-less while-loops sit outside the subset — (d), (e), (f) are three of them. The posedge block, the assign, and the @(*) case are the trusted trio.',
               'Hence the sorter has two columns: left, (a), (b), (c) — flops and clouds; right, (d), (e), (f) — bench language that simulates and never builds.'
             ],
             answer: 'Synthesizable: (a) 4 D flip-flops; (b) an AND-inverter cloud; (c) a case-selected cloud. Simulation-only: (d) a delay, (e) display I/O, (f) an initial value.',
@@ -941,8 +941,8 @@ export const blocks91c: Block[] = [
             solution: [
               'Take the reset branch from reg4 — it lived inside the edge guard — and graft it in front of the counter\u2019s own logic.',
               "So the block becomes: always @(posedge clk) if (rst) count <= 3'b000; else if (count == 3'b111) count <= 3'b000; else count <= count + 1;",
-              'Now classify: one posedge block, a 3-bit target — 3 D flip-flops, as before; and the reset test sits inside the edge, so the clear is synchronous, riding the clock exactly as 8.1\u2019s discipline demands.',
-              'Check the equations with rst low: the else branch is the original code, so the tool derives the same next-state equations D0 = Q0′, D1 = Q1 ⊕ Q0, D2 = Q2 ⊕ (Q1·Q0); with rst high, the select forces the D inputs to 0 and the next state is 000.',
+              'Now classify. One posedge block, a 3-bit target — 3 D flip-flops, as before. The reset test sits inside the edge, so the clear is synchronous, riding the clock exactly as 8.1\u2019s discipline demands.',
+              'Check the equations with rst low. The else branch is the original code, so the tool derives the same next-state equations D0 = Q0′, D1 = Q1 ⊕ Q0, D2 = Q2 ⊕ (Q1·Q0). With rst high, the select forces the D inputs to 0, and the next state is 000.',
               'Hence the graft costs nothing in flops — the reset is a select cloud in front of the bank, rst′ choosing between the increment cloud and the constant 000, the same AND-OR shape reg4\u2019s clear used.'
             ],
             answer: 'Three lines inside the posedge block; 3 flip-flops; the pinned equations hold whenever rst = 0, and rst = 1 selects 000.'
@@ -952,6 +952,21 @@ export const blocks91c: Block[] = [
     ]
   }
 ]
+
+// ---------------------------------------------------------------------------
+// Lesson 9.1 export (orchestrator-written; the part files carry the blocks)
+// ---------------------------------------------------------------------------
+
+export const lesson91: Lesson = {
+  id: 'dld-hardware-description-languages',
+  number: '9.1',
+  title: 'Hardware Description Languages: the RTL Idea',
+  concepts: ['the RTL idea: registers and the combinational clouds between them, written as code', 'the standards census: Verilog IEEE 1364 with the 1364.1 synthesis subset, SystemVerilog IEEE 1800, VHDL IEEE 1076', 'the three description styles: structural, dataflow, behavioural', 'the register flagship: a 4-bit register with synchronous reset inferred as 4 D flip-flops', 'the counter flagship: the 3-bit up counter’s next-state equations re-derived from code', 'the two readers: simulator and synthesiser, the synthesizable-subset law', 'HDL as specification, not program'],
+  objectives: ['state the RTL trio and match it to 7.4’s register-transfer notation', 'classify any HDL excerpt as structural, dataflow or behavioural', 'read a posedge block and count the flip-flops it infers', 'derive the counter’s next-state equations from the always block', 'separate the synthesizable subset from the simulation-only constructs', 'explain why an HDL is a specification of hardware, not a program'],
+  prerequisites: ['dld-flip-flops-triggering', 'dld-counter-design-procedure', 'dld-register-transfer-language'],
+  sources: ['cs-dld-proglogic-census', 'cs-dld-mano-ch5'],
+  blocks: [...blocks91a, ...blocks91b, ...blocks91c],
+}
 
 // ==================== seat 92 — part-dld92-a.ts ====================
 
@@ -1102,15 +1117,15 @@ export const blocks92a: Block[] = [
   },
   {
     kind: 'para',
-    text: "Chapter 5 ended every minimisation story the same way: here is the truth table, here is the two-level netlist, go and buy the gates. Even 5.4's programmable logic array, which let you trade a gate drawing for a program table, arrived as a circuit technique — a fixed part doing one flexible job. This lesson turns that question inside out. What if the chip is bought first — blank, general, identical to ten thousand siblings on the same reel — and the function is poured in afterwards, as data? That single inversion, chip before function, is the whole of programmable logic, and it deserves a careful climb: each rung of the ladder buys the same inversion at a different price in speed, density and honest engineering.",
+    text: "Think of a plain cookie before any icing goes on. The cookie is bought first. The icing is chosen later. Chips can work the same way. Chapter 5 ended every minimisation story the same way: here is the truth table, here is the two-level netlist, go and buy the gates. Even 5.4's programmable logic array, which let you trade a gate drawing for a program table, arrived as a circuit technique — a fixed part doing one flexible job. This lesson turns that question inside out. What if the chip is bought first — blank, general, identical to ten thousand siblings on the same reel — and the function is poured in afterwards, as data? That single inversion, chip before function, is the whole of programmable logic. It deserves a careful climb. Each rung of the ladder buys the same inversion at a different price in speed, density and honest engineering.",
   },
   {
     kind: 'para',
-    text: 'Why would anyone manufacture a blank chip at all? Because variety is expensive. A factory that must stock a mask set for every function sells a warehouse of part numbers; a factory that stocks one blank part and a programming fixture sells one part number and every function at once. The same economy serves the bench: a mistake in a fixed part is scrap metal, while a mistake in a programmable part is an edit and a refill. Inventory, iteration and repair all pull in one direction — towards silicon whose function is decided after the silicon exists. That is the commercial engine under the whole ladder, and it has been running for half a century without slowing down.',
+    text: 'Why would anyone manufacture a blank chip at all? Because variety is expensive. Imagine a toy factory that must build a new mould for every toy it sells. It needs a whole warehouse just for moulds. Now imagine a factory that makes one plain toy and lets you paint it at home. It keeps one mould — and still sells every toy at once. Chips work the same way. A factory that must stock a mask set for every function sells a warehouse of part numbers; a factory that stocks one blank part and a programming fixture sells one part number and every function at once. The same economy serves the bench: a mistake in a fixed part is scrap metal, while a mistake in a programmable part is an edit and a refill. Inventory, iteration and repair all pull in one direction — towards silicon whose function is decided after the silicon exists. That is the commercial engine under the whole ladder, and it has been running for half a century without slowing down.',
   },
   {
     kind: 'para',
-    text: 'The honest ladder from PLA to FPGA has four rungs, and each rung answers one question: what, exactly, is programmable? On the first rung the PLA programs both of its logic planes, buying the most general two-level form money can purchase. On the second, the PAL fixes one plane and programs only the other, trading generality for speed and price. On the third, the CPLD scatters whole PAL-family blocks across one die and programs the wiring between them. On the fourth, the FPGA replaces the AND-OR structure itself with a sea of look-up tables, flip-flops and routing switches, and the function stops being a netlist at all — it becomes a column of bits. Each climb trades some raw speed for scope, and — this is the honest part — no rung retires the rung beneath it.',
+    text: 'The honest ladder from PLA to FPGA has four rungs, and each rung answers one question: what, exactly, is programmable? On the first rung the **PLA** programs both of its logic planes, buying the most general two-level form money can purchase. On the second, the **PAL** fixes one plane and programs only the other, trading generality for speed and price. On the third, the **CPLD** scatters whole PAL-family blocks across one die and programs the wiring between them. On the fourth, the **FPGA** replaces the AND-OR structure itself with a sea of **look-up tables**, flip-flops and routing switches, and the function stops being a netlist at all — it becomes a column of bits. Each climb trades some raw speed for scope. And — this is the honest part — no rung retires the rung beneath it.',
   },
   {
     kind: 'list',
@@ -1124,24 +1139,24 @@ export const blocks92a: Block[] = [
   },
   {
     kind: 'para',
-    text: "Two old friends will carry most of the weight. 5.2's mux law — steer a multiplexer with some inputs and feed it constants, and it implements any function of those inputs — returns as the readout mechanism inside every look-up table in this lesson. 5.4's program table, the discipline that mapped a truth table onto a PLA's fuses, returns unchanged as the pin map of every plane we program. When registers appear, they are 6.1's flip-flops wearing macrocell clothes; when speed is priced, it is 7.5's budget arithmetic; when real wires carry real delay, 8.2's hazards are waiting, exactly as before. Nothing in this chapter is new logic. It is the logic you already own, re-housed so that the housing is bought and the logic is poured.",
+    text: "Two old friends will carry most of the weight. 5.2's mux law — steer a multiplexer with some inputs and feed it constants, and it implements any function of those inputs — returns as the readout mechanism inside every look-up table in this lesson. 5.4's program table, the discipline that mapped a truth table onto a PLA's fuses, returns unchanged as the pin map of every plane we program. When registers appear, they are 6.1's flip-flops wearing macrocell clothes. When speed is priced, it is 7.5's budget arithmetic. When real wires carry real delay, 8.2's hazards are waiting, exactly as before. Nothing in this chapter is new logic. It is the logic you already own, re-housed so that the housing is bought and the logic is poured.",
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The one question behind the ladder',
-    text: 'Every programmable-logic architecture is an answer to a single question: what does the manufacturer ship blank, and what does the user pour in? A PLA pours two planes of fuses. A PAL pours one. A CPLD pours macrocell choices and the wiring between blocks. An FPGA pours the truth tables themselves — the function is data. Hold that question steady and every architecture you meet, in this chapter or in a datasheet, reads like a sentence you already know.',
+    text: 'Every programmable-logic architecture is an answer to a single question: what does the manufacturer ship blank, and what does the user pour in? A PLA pours two planes of fuses. A PAL pours one. A CPLD pours macrocell choices and the wiring between blocks. An FPGA pours the truth tables themselves — the function is data. In five-year-old words: the shop sells an empty lunchbox, and you choose what goes inside — a small snack box (the PLA), one shelf of treats (the PAL), several small boxes with strings between them (the CPLD), or the whole menu written out as a list (the FPGA). Hold that question steady and every architecture you meet, in this chapter or in a datasheet, reads like a sentence you already know.',
   },
   {
     kind: 'terms',
     items: [
       {
         term: 'Programmable logic device',
-        def: 'any chip shipped with its logic connections — or its stored functions — unspecified, to be configured by the user after manufacture; the PLA, the PAL and its GAL descendants, the CPLD and the FPGA are all members of the family.',
+        def: 'a chip that arrives with its logic not yet decided — you configure it after it is made; the PLA, the PAL and its GAL descendants, the CPLD and the FPGA are all members of the family.',
       },
       {
         term: 'Configuration bit',
-        def: 'one unit of the data poured into a blank part: a fuse choice, a switch setting, or one SRAM cell of a look-up table.',
+        def: 'one unit of the data you pour into a blank part: one fuse choice, one switch setting, or one SRAM cell of a look-up table.',
       },
       {
         term: 'Sum-of-products form',
@@ -1149,25 +1164,25 @@ export const blocks92a: Block[] = [
       },
       {
         term: 'Plane',
-        def: 'a regular grid of programmable crossings inside an AND-OR array: the AND plane builds many product terms, the OR plane sums them into outputs.',
+        def: 'a regular grid of programmable crossings inside an AND-OR array: the AND plane builds the product terms, and the OR plane sums them into outputs.',
       },
       {
         term: 'Fuse site',
-        def: 'one programmable crossing of an input rail and a product line — left open or made connected by the programming step.',
+        def: 'one programmable crossing of an input rail and a product line — you leave it open, or the programming step makes it connected.',
       },
     ],
   },
   {
     kind: 'heading',
-    text: 'The PLA rung: two programmable planes',
+    text: 'The PLA rung: two planes you can program',
   },
   {
     kind: 'para',
-    text: "A PLA is two grids and nothing more. Each input is buffered into both polarities, so input A enters the AND plane on two rails, A and A′, and B and C do the same. Horizontal product lines cross all the rails, and at every crossing sits a fuse site: leave it open and that rail does not exist for that line; program it and the literal joins the product. A line fused to A and B computes $A\\cdot B$; a line fused to A′ alone computes $A'$, ignoring B and C entirely. The product lines then cross a second grid, the OR plane, where each output's OR gate is fused to whichever terms its function names. That is the whole machine: one plane manufactures a shared pool of product terms, the other sums selected terms into every output at once.",
+    text: "A PLA is two grids and nothing more. Picture two wire fences crossed over each other, with a tiny choice waiting at every crossing. Each input is buffered into both polarities, so input A enters the **AND plane** on two rails, A and A′, and B and C do the same. Horizontal product lines cross all the rails, and at every crossing sits a **fuse site**. Leave it open, and that rail does not exist for that line. Program it, and the literal joins the product. A line fused to A and B computes $A\\cdot B$. A line fused to A′ alone computes $A'$, ignoring B and C entirely. The product lines then cross a second grid, the **OR plane**, where each output's OR gate is fused to whichever terms its function names. That is the whole machine. One plane manufactures a shared pool of product terms. The other sums selected terms into every output at once.",
   },
   {
     kind: 'para',
-    text: "This is 5.4's program table, read as a fuse map. The table's inputs columns tell the AND plane which rails to fuse; its outputs columns tell the OR plane which lines each OR gate takes. Nothing about the discipline changed between the textbook page and the banked flagship part — only the scale, which we will price honestly in a page. The pair we will program everywhere in this lesson is the one the census arithmetic hangs on:",
+    text: "This is 5.4's program table, read as a fuse map. The table's inputs columns tell the AND plane which rails to fuse. Its outputs columns tell the OR plane which lines each OR gate takes. Nothing about the discipline changed between the textbook page and the banked flagship part — only the scale, and we will price that honestly in a page. The pair we will program everywhere in this lesson is the one the census arithmetic hangs on:",
   },
   {
     kind: 'equation',
@@ -1176,22 +1191,22 @@ export const blocks92a: Block[] = [
   },
   {
     kind: 'para',
-    text: "Count with me, because counting is the whole discipline. $F_1$ is a sum of two products, so it occupies two product lines: $A\\cdot B$ and $A'\\cdot C$. $F_2$ likewise occupies two: $A'$ and $B'\\cdot C$. The shared plane must hold the DISTINCT terms — the union of what the outputs need, not the sum of their needs — and here all four are different: $A'\\cdot C$ is a narrower term than $A'$, and neither equals $A\\cdot B$ or $B'\\cdot C$. So the plane needs exactly four product lines, which fills a four-line plane to the brim with nothing to spare. The honest census adds one more column and specifies the teaching array as 3 inputs × 5 product terms × 2 outputs. That fifth line is not padding — it is the PLA's whole argument carried in a single slot, as the PAL rung will presently demonstrate.",
+    text: "Count with me, because counting is the whole discipline. $F_1$ is a sum of two products, so it occupies two product lines: $A\\cdot B$ and $A'\\cdot C$. $F_2$ likewise occupies two: $A'$ and $B'\\cdot C$. The shared plane must hold the DISTINCT terms — the union of what the outputs need, not the sum of their needs. Here all four are different: $A'\\cdot C$ is a narrower term than $A'$, and neither equals $A\\cdot B$ or $B'\\cdot C$. So the plane needs exactly four product lines. That fills a four-line plane to the brim, with nothing to spare. The honest census adds one more column and specifies the teaching array as 3 inputs × 5 product terms × 2 outputs. That fifth line is not padding. It is the PLA's whole argument carried in a single slot, as the PAL rung will presently demonstrate.",
   },
   {
     kind: 'figure',
     caption:
-      'The teaching PLA drawn as a fuse map. Six input rails — A, A′, B, B′, C, C′ — cross five shared product lines in the programmable AND plane; seven filled dots tie in the four distinct terms A·B, A′·C, A′ and B′·C, and the programmable OR plane sums P1 + P2 into F1 and P3 + P4 into F2. The fifth column stands unprogrammed — the honest census’s spare slot.',
+      'The teaching PLA drawn as a fuse map. Six input rails — A, A′, B, B′, C, C′ — cross five shared product lines in the programmable AND plane. Seven filled dots tie in the four distinct terms A·B, A′·C, A′ and B′·C, and the programmable OR plane sums P1 + P2 into F1 and P3 + P4 into F2. The fifth column stands unprogrammed — the honest census’s spare slot.',
     svg: dld92PlaPlaneSvg(),
   },
   {
     kind: 'example',
     title: 'Illustration 1. Program the teaching PLA',
     steps: [
-      'Take the pair above and the 3 × 5 × 2 array of the figure: six input rails (A, A′, B, B′, C, C′), five product lines P1 to P5, and two OR gates F1 and F2 waiting on the right.',
-      "So, fuse the AND plane line by line: P1 takes A and B; P2 takes A′ and C; P3 takes A′ alone; P4 takes B′ and C. Every other crossing on those lines stays open — a rail that is not fused simply does not exist for that term.",
-      "Now, the OR plane: F1's gate is fused to P1 and P2, giving $F_1 = A\\cdot B + A'\\cdot C$; F2's gate is fused to P3 and P4, giving $F_2 = A' + B'\\cdot C$.",
-      'Check the fuse count against the drawing: seven AND-plane dots (two + two + one + two) and four OR-plane dots — eleven programmed fuses on a field of thirty AND sites and ten OR sites.',
+      'Take the pair above and the 3 × 5 × 2 array of the figure. It has six input rails (A, A′, B, B′, C, C′), five product lines P1 to P5, and two OR gates F1 and F2 waiting on the right.',
+      "So, fuse the AND plane line by line: P1 takes A and B; P2 takes A′ and C; P3 takes A′ alone; P4 takes B′ and C. Every other crossing on those lines stays open. A rail that is not fused simply does not exist for that term.",
+      "Now, the OR plane: F1's gate is fused to P1 and P2, giving $F_1 = A\\cdot B + A'\\cdot C$. F2's gate is fused to P3 and P4, giving $F_2 = A' + B'\\cdot C$.",
+      'Check the fuse count against the drawing: seven AND-plane dots (two + two + one + two) and four OR-plane dots. That is eleven programmed fuses, on a field of thirty AND sites and ten OR sites.',
       'Hence the program table is the pin map: the same table 5.4 taught, one dot per entry, with the fifth line left untouched as the census’s spare.',
     ],
     answer: 'Eleven fuses: seven in the AND plane, four in the OR plane; P5 stays blank.',
@@ -1223,40 +1238,40 @@ export const blocks92a: Block[] = [
   },
   {
     kind: 'para',
-    text: "Notice what the A′ line quietly teaches: a product term does not have to name every input. P3 ignores B and C entirely — for that term they are don't-cares — so a one-literal term lives happily in a three-input plane. Which terms to form at all is the minimisation question of chapters 3 through 5: the K-map or the algebra picks the cheapest term set, and the PLA merely hosts whatever set you bring. That is why the program table, not the fuse pattern, is the real design document — it is the minimised function written in the array's own handwriting, and two different fuse maps can carry the same table.",
+    text: "Notice what the A′ line quietly teaches: a product term does not have to name every input. P3 ignores B and C entirely — for that term they are don't-cares. So a one-literal term lives happily in a three-input plane. Which terms to form at all is the minimisation question of chapters 3 through 5: the K-map or the algebra picks the cheapest term set, and the PLA merely hosts whatever set you bring. That is why the program table, not the fuse pattern, is the real design document. It is the minimised function written in the array's own handwriting. And two different fuse maps can carry the same table.",
   },
   {
     kind: 'para',
-    text: "Now the scale. The banked flagship of 5.4's extract is the 82S100-class array: 16 inputs, 48 product terms, 8 outputs. Read those numbers as a census of the machine we just built. Sixteen inputs arrive on thirty-two true-and-complement rails; forty-eight shared product lines cross them; eight OR gates wait on the right. Our flagship pair would cost the big part almost nothing — four of the forty-eight lines and two of the eight OR gates, leaving the plane forty-four lines deep for every other function the board needs. The program table that filled five lines fills forty-eight with the same discipline: one more column of dots, that is all.",
+    text: "Now the scale. The banked flagship of 5.4's extract is the 82S100-class array: 16 inputs, 48 product terms, 8 outputs. Read those numbers as a census of the machine we just built. Sixteen inputs arrive on thirty-two true-and-complement rails. Forty-eight shared product lines cross them. Eight OR gates wait on the right. Our flagship pair would cost the big part almost nothing — four of the forty-eight lines and two of the eight OR gates, leaving the plane forty-four lines deep for every other function the board needs. The program table that filled five lines fills forty-eight with the same discipline: one more column of dots, that is all.",
   },
   {
     kind: 'callout',
     tone: 'historical',
     title: 'The 82S100 and the one-time fuse',
-    text: 'The classic PLA flagship was a bipolar part with real fuses: programming literally blew the unwanted links open, and a mistake on line one meant a new chip. The discipline this demanded is worth admiring — the program table was checked twice because it was the only copy of the function, and the fuse map was burned once, forever. Later eras made the fuse a stored charge that could be erased and rewritten, but the census that sizes an array is unchanged to this day: inputs, product terms, outputs — the three numbers that open every datasheet in the family.',
+    text: 'The classic PLA flagship was a bipolar part with real fuses: programming literally blew the unwanted links open, and a mistake on line one meant a new chip. The discipline this demanded is worth admiring. The program table was checked twice, because it was the only copy of the function, and the fuse map was burned once, forever. Later eras made the fuse a stored charge that could be erased and rewritten. But the census that sizes an array is unchanged to this day: inputs, product terms, outputs — the three numbers that open every datasheet in the family.',
   },
   {
     kind: 'para',
-    text: "Honesty about the price, before the next rung attacks it. Two programmable planes in series mean two fuse arrays on every input-to-output path, longer shared lines driven across the whole die, and more silicon spent per function than a fixed part would ever pay. The PLA buys the most general two-level form available — arbitrary products, arbitrary sums, terms shared across every output — and pays for that generality in speed and in cost per function. 7.5's arithmetic applies without modification: every series structure a signal crosses charges its delay to the path budget, and two programmed planes are two structures. The economy is real, and so is the bill. That bill, not fashion, is what the PAL rung sets out to cut.",
+    text: "Honesty about the price, before the next rung attacks it. Two programmable planes in series mean two fuse arrays on every input-to-output path. They mean longer shared lines driven across the whole die, and more silicon spent per function than a fixed part would ever pay. The PLA buys the most general two-level form available — arbitrary products, arbitrary sums, terms shared across every output — and pays for that generality in speed and in cost per function. 7.5's arithmetic applies without modification: every series structure a signal crosses charges its delay to the path budget, and two programmed planes are two structures. The economy is real, and so is the bill. That bill, not fashion, is what the PAL rung sets out to cut.",
   },
   {
     kind: 'terms',
     items: [
       {
         term: 'AND plane',
-        def: "the programmable grid in which input rails cross product lines; each programmed fuse adds a literal to that line's product.",
+        def: "the programmable grid where input rails cross product lines; each programmed fuse adds one literal to that line's product.",
       },
       {
         term: 'OR plane',
-        def: "the programmable grid in which product lines cross output gates; each programmed fuse adds a term to that output's sum.",
+        def: "the programmable grid where product lines cross output gates; each programmed fuse adds one term to that output's sum.",
       },
       {
         term: 'Program table',
-        def: 'the truth-table-shaped worksheet that maps a function onto a PLA’s fuses: input columns name literals, output columns name sums.',
+        def: 'the truth-table-shaped worksheet that maps a function onto a PLA’s fuses: the input columns name literals, and the output columns name sums.',
       },
       {
         term: 'Shared product term',
-        def: 'a product line that any output’s OR gate may fuse to — one line serves many sums, which is the PLA’s whole economy.',
+        def: 'a product line that any output’s OR gate may fuse to — one line serves many sums. That sharing is the PLA’s whole economy.',
       },
     ],
   },
@@ -1375,11 +1390,11 @@ export const blocks92b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The PAL keeps the PLA’s first grid and deletes the second one’s freedom. The AND plane remains a sea of programmable crossings, but each output’s OR gate is now wired at manufacture to a fixed allotment of product lines — the metal, not a fuse map, decides which terms each output may ever see. One plane to program instead of two; shorter wires; a smaller die. The PAL is cheaper and faster than the PLA it economises, and for a very large class of functions nobody misses what was deleted. The name says it precisely: a programmable array logic part is an array whose logic is half bought, half poured.',
+    text: 'The PAL keeps the PLA’s first grid and deletes the second one’s freedom. Think of it as a worksheet with the answer blanks glued shut. The AND plane remains a sea of programmable crossings, but each output’s OR gate is now wired at manufacture to a fixed allotment of product lines — the metal, not a fuse map, decides which terms each output may ever see. One plane to program instead of two. Shorter wires. A smaller die. The PAL is cheaper and faster than the PLA it economises, and for a very large class of functions nobody misses what was deleted. The name says it precisely: a programmable array logic part is an array whose logic is half bought, half poured.',
   },
   {
     kind: 'para',
-    text: 'The census of our flagship pair shows exactly what was lost. On a PAL, F1 gets its own slots and F2 gets its own — two and two, four slots in all, and the pair fits with every slot used. But the fit is brittle. Suppose F2 grew a third product term while F1 still needed only one: the fixed allotment is helpless, because F2’s extra term has nowhere to go while F1’s unused capacity sits stranded on the wrong output. The PLA shrugs at the same change — the shared plane holds the union of terms, so the growth lands in the fifth column, which is precisely why the honest census bought it. Product terms are not shared across outputs on a PAL; that single sentence is the whole trade.',
+    text: 'The census of our flagship pair shows exactly what was lost. On a PAL, F1 gets its own slots and F2 gets its own — two and two, four slots in all, and the pair fits with every slot used. But the fit is brittle. Suppose F2 grew a third product term while F1 still needed only one. The fixed allotment is helpless, because F2’s extra term has nowhere to go while F1’s unused capacity sits stranded on the wrong output. The PLA shrugs at the same change — the shared plane holds the union of terms, so the growth lands in the fifth column, which is precisely why the honest census bought it. Product terms are not shared across outputs on a PAL. That single sentence is the whole trade.',
   },
   {
     kind: 'table',
@@ -1395,13 +1410,13 @@ export const blocks92b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'One refinement kept the PAL idea alive through generations of parts: make the macrocell programmable. The output cell — the OR tap, an optional flip-flop, a polarity choice, and a feedback path back into the AND plane — became itself a small configuration word, and the blown fuse became an electrically erasable stored charge, so the part could be reprogrammed instead of thrown away. Generic array logic, the GAL, is remembered for exactly this move: not a new logic architecture, but a PAL whose output cell forgives you. The macrocell, born here, is the atom the next rung will copy by the dozen.',
+    text: 'One refinement kept the PAL idea alive through generations of parts: make the **macrocell** programmable. The output cell — the OR tap, an optional flip-flop, a polarity choice, and a feedback path back into the AND plane — became itself a small configuration word. And the blown fuse became an electrically erasable stored charge, so the part could be reprogrammed instead of thrown away. Generic array logic, the GAL, is remembered for exactly this move: not a new logic architecture, but a PAL whose output cell forgives you. The macrocell, born here, is the atom the next rung will copy by the dozen.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The macrocell borrows a register',
-    text: 'The moment an optional flip-flop sits inside the output cell, 6.1’s device list becomes a catalogue of configuration choices: registered or combinational, true or complemented polarity, feedback from the pin or from the flop. Sequential design stops being a separate chip family. A counter’s next-state equations from 6.4 — one flip-flop per state bit, feedback wired through the plane — collapse onto one macrocell per bit, and the state machine of 6.3 becomes a routing decision rather than a board full of parts.',
+    text: 'The moment an optional flip-flop sits inside the output cell, 6.1’s device list becomes a catalogue of configuration choices: registered or combinational, true or complemented polarity, feedback from the pin or from the flop. Sequential design stops being a separate chip family. A counter’s next-state equations from 6.4 — one flip-flop per state bit, feedback wired through the plane — collapse onto one macrocell per bit. And the state machine of 6.3 becomes a routing decision rather than a board full of parts.',
   },
   {
     kind: 'heading',
@@ -1409,21 +1424,21 @@ export const blocks92b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Scale the PAL idea past one output bank and you reach the third rung. A CPLD is several PAL-family macrocell blocks fabricated on one die, plus the new programmable thing: an interconnect that can wire any block’s output to any block’s inputs. Each block keeps its AND-OR speed and structure — the rung below is not discarded, it is replicated — and the interconnect adds the PLA’s old trick at a different level. Where the PLA shared product terms between OR gates, the CPLD shares whole functions between blocks, routing decoder outputs and state registers wherever the design wants them.',
+    text: 'Scale the PAL idea past one output bank and you reach the third rung. Picture a street of small PAL houses, with roads between them you can re-draw at will. A **CPLD** is several PAL-family macrocell blocks fabricated on one die, plus the new programmable thing: an **interconnect** that can wire any block’s output to any block’s inputs. Each block keeps its AND-OR speed and structure — the rung below is not discarded, it is replicated — and the interconnect adds the PLA’s old trick at a different level. Where the PLA shared product terms between OR gates, the CPLD shares whole functions between blocks, routing decoder outputs and state registers wherever the design wants them.',
   },
   {
     kind: 'para',
-    text: "This is where the register earns its keep. A CPLD macrocell is a PAL slice with 6.1's flip-flop inside: the combinational cloud of 7.4's register-transfer view becomes the block's AND-OR plane, and the register becomes the macrocell's flop. A 3-bit up counter maps onto three macrocells exactly — 6.4's next-state equations $D_0 = Q_0'$, $D_1 = Q_1 \\oplus Q_0$ and $D_2 = Q_2 \\oplus (Q_1 \\cdot Q_0)$ are three sums of products, one per bit, and the interconnect closes the loop from each Q back into the planes. What 7.1 called a register, the CPLD calls a column of macrocells; the state machine that once needed a chip boundary now needs a routing choice.",
+    text: "This is where the register earns its keep. A CPLD macrocell is a PAL slice with 6.1's flip-flop inside. The combinational cloud of 7.4's register-transfer view becomes the block's AND-OR plane, and the register becomes the macrocell's flop. A 3-bit up counter maps onto three macrocells exactly. 6.4's next-state equations $D_0 = Q_0'$, $D_1 = Q_1 \\oplus Q_0$ and $D_2 = Q_2 \\oplus (Q_1 \\cdot Q_0)$ are three sums of products, one per bit, and the interconnect closes the loop from each Q back into the planes. What 7.1 called a register, the CPLD calls a column of macrocells. The state machine that once needed a chip boundary now needs a routing choice.",
   },
   {
     kind: 'para',
-    text: 'The honest verdict on the rung: CPLDs win at glue logic and wide fan-in decoding. A macrocell’s wide AND plane eats a wide address decoder in one pass, and the paths are short and predictable — 7.5’s budget arithmetic stays honest because the interconnect’s delays are few and known, which is also why 8.2’s hazard discipline remains tractable here. When a board needs a handful of interfaces glued, a bus decoded, a reset sequenced — logic that is wide, shallow and timing-critical — the CPLD is still the right rung, and it still ships in enormous volume.',
+    text: 'The honest verdict on the rung: CPLDs win at glue logic and wide fan-in decoding. A macrocell’s wide AND plane eats a wide address decoder in one pass. The paths are short and predictable — 7.5’s budget arithmetic stays honest because the interconnect’s delays are few and known, which is also why 8.2’s hazard discipline remains tractable here. When a board needs a handful of interfaces glued, a bus decoded, a reset sequenced — logic that is wide, shallow and timing-critical — the CPLD is still the right rung, and it still ships in enormous volume.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The interconnect is the rung’s real invention',
-    text: 'A CPLD is not “a bigger PAL” any more than a city is “a bigger house”. The blocks are deliberately small and fast; what is new is that every block output is also a routing resource — any output can feed any input across the die. The third rung is the first where the wires, not the gates, are the scarce resource the tools fight over. The FPGA rung will raise that fact to a whole discipline.',
+    text: 'A CPLD is not “a bigger PAL” any more than a city is “a bigger house”. The blocks are deliberately small and fast. What is new is that every block output is also a routing resource — any output can feed any input across the die. The third rung is the first where the wires, not the gates, are the scarce resource the tools fight over. The FPGA rung will raise that fact to a whole discipline.',
   },
   {
     kind: 'heading',
@@ -1431,7 +1446,7 @@ export const blocks92b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The fourth rung changes the logic itself. A macrocell computes sums of products because its AND-OR structure cannot compute anything else; a look-up table computes whatever its memory says. The idea is 5.4’s ROM, shrunk to a single cell: a ROM holding an n-input function’s table has $2^n$ words, and a 4-input function needs 16 words — exactly the 16 configuration bits of a 4-LUT. The same sixteen words that were once a memory part are now one logic cell. State the law for every k and you have the arithmetic of the whole rung: the bits are the function, the silicon is bought, and the pouring is data.',
+    text: 'The fourth rung changes the logic itself. A macrocell computes sums of products because its AND-OR structure cannot compute anything else. A **look-up table** computes whatever its memory says. The idea is 5.4’s ROM, shrunk to a single cell: a ROM holding an n-input function’s table has $2^n$ words, and a 4-input function needs 16 words — exactly the 16 **configuration bits** of a 4-LUT. The same sixteen words that were once a memory part are now one logic cell. State the law for every k and you have the arithmetic of the whole rung: the bits are the function, the silicon is bought, and the pouring is data.',
   },
   {
     kind: 'formula',
@@ -1480,9 +1495,9 @@ export const blocks92b: Block[] = [
     title: 'Illustration 2. The bit-count arithmetic on a 6-LUT',
     steps: [
       'Take a 6-LUT and apply the law: $2^6 = 64$ configuration bits, one per truth-table row, and $2^6 - 1 = 63$ two-input muxes to steer the readout — stages of 32, 16, 8, 4, 2 and 1.',
-      'So the ladder of sizes reads: a 2-LUT holds 4 bits behind 3 muxes; a 4-LUT holds 16 behind 15; the 6-LUT holds 64 behind 63. The bit count doubles with each input; the mux count is always exactly one less than the cell count.',
+      'So the ladder of sizes reads: a 2-LUT holds 4 bits behind 3 muxes; a 4-LUT holds 16 behind 15; the 6-LUT holds 64 behind 63. The bit count doubles with each input. The mux count is always exactly one less than the cell count.',
       'Now price the other side — how many functions there are to hold. The census of Boolean functions counts $2^{2^k}$ of them: k = 2 gives 16, k = 3 gives 256, k = 4 gives 65,536, and each extra input squares the catalogue — $256 = 16^2$ and $65{,}536 = 256^2$.',
-      'Check the imbalance, because it is the rung’s whole economy: adding an input doubles the bits a LUT must hold but squares the functions it might be asked to hold. At k = 4, the 16-bit column is one of 65,536 possible columns.',
+      'Check the imbalance, because it is the rung’s whole economy: adding an input doubles the bits a LUT must hold, but it squares the functions it might be asked to hold. At k = 4, the 16-bit column is one of 65,536 possible columns.',
       'Hence the LUT pays for generality in memory, not in gate structure: one cell design, reprogrammed, covers the entire catalogue one function at a time.',
     ],
     answer: 'A 6-LUT: 64 bits and 63 muxes; the 4-LUT’s 16 bits are one column out of 65,536.',
@@ -1495,13 +1510,13 @@ export const blocks92b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Watch the readout do 5.2’s mux law four times over. A 4-to-1 mux, its selects driven by two inputs and its data pins wired to constants, implements any function of two variables — sixteen functions from one wiring. The 4-LUT is the same construction with the ladder climbed: a 16-to-1 selection, built as a tree of fifteen 2-to-1 muxes, steered by all four inputs at once, with the constants promoted to a writable column of SRAM. Illustration 3 traces one address all the way through the anatomy figure, so the tree stops being a diagram and becomes a mechanism.',
+    text: 'Watch the readout do 5.2’s mux law four times over. A 4-to-1 mux, its selects driven by two inputs and its data pins wired to constants, implements any function of two variables — sixteen functions from one wiring. The 4-LUT is the same construction with the ladder climbed: a 16-to-1 selection, built as a tree of fifteen 2-to-1 muxes, steered by all four inputs at once, with the constants promoted to a writable column of SRAM. Illustration 3 traces one address all the way through the anatomy figure. Then the tree stops being a diagram and becomes a mechanism.',
   },
   {
     kind: 'example',
     title: 'Illustration 3. Trace one readout of the 4-LUT',
     steps: [
-      'Take the anatomy figure’s column: the cells are loaded with the 4-input odd-parity function, $F = A_3 \\oplus A_2 \\oplus A_1 \\oplus A_0$, so cell c[i] holds 1 exactly when the binary spelling of i contains an odd number of 1s — the column reads 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0 from c[0] to c[15].',
+      'Take the anatomy figure’s column: the cells are loaded with the 4-input odd-parity function, $F = A_3 \\oplus A_2 \\oplus A_1 \\oplus A_0$, so cell c[i] holds 1 exactly when the binary spelling of i contains an odd number of 1s. The column reads 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0 from c[0] to c[15].',
       'So apply the word $A_3 A_2 A_1 A_0 = 1011$: read as a binary address it selects cell c[11], whose bit is 1 — three of the four inputs are high, an odd count.',
       'Now walk the tree of the figure: $A_0 = 1$ makes every leaf mux take its odd-numbered input, so the sixth leaf — the one serving c[10] and c[11] — passes c[11]’s 1; $A_1 = 1$ picks the second input of the third stage-2 mux, which that leaf feeds; $A_2 = 0$ takes the first input of the second stage-3 mux, the one our stage-2 mux feeds; and $A_3 = 1$ settles the final mux on its second input.',
       'Check: four steered choices — 1, 1, 0, 1 — walk the path c[11] → leaf 6 → stage-2 mux 3 → stage-3 mux 2 → the final mux → F, and the output is 1, the odd parity of three high inputs.',
@@ -1525,15 +1540,15 @@ export const blocks92b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Sit with that census for a moment, because it is the philosophical hinge of the chapter. A 4-input function IS a 16-bit number — the column — and loading a LUT is nothing but writing that number into SRAM. There are 65,536 possible columns, and the fabric does not care which one arrives. The same cell is a NAND gate in the morning and a BCD decoder in the afternoon; reconfiguration is just rewriting a number. Lower rungs poured fuse choices; this rung pours the function itself, and the function has become small enough to fit in a register.',
+    text: 'Sit with that census for a moment, because it is the philosophical hinge of the chapter. A 4-input function IS a 16-bit number — the column — and loading a LUT is nothing but writing that number into SRAM. There are 65,536 possible columns, and the fabric does not care which one arrives. In five-year-old words: a LUT is a little answer book with 16 lines. You write the answers once. The inputs just pick which line to read out. The same cell is a NAND gate in the morning and a BCD decoder in the afternoon. Reconfiguration is just rewriting a number. Lower rungs poured fuse choices. This rung pours the function itself, and the function has become small enough to fit in a register.',
   },
   {
     kind: 'para',
-    text: "One more census closes the rung's arithmetic: the fracturable pair. Two 4-LUTs feeding one 2:1 mux, steered by a fifth input e, implement any 5-input function. The argument is Shannon's expansion — the mux law one last time — with the fifth input split out: $F = e'\\cdot F_0 + e\\cdot F_1$, where $F_0 = F(a,b,c,d,0)$ and $F_1 = F(a,b,c,d,1)$ are the two cofactors, each an ordinary 4-input function and so each at home in one 4-LUT. The pair spends $16 + 16 = 32$ bits — exactly what a true 5-LUT would hold — and a 6-LUT's 64 bits re-slice the same way into two 5-LUTs sharing one configuration memory: the standard 6-LUT-as-two-5-LUTs split that makes the part fracturable. One die, chosen by configuration: a single 6-input function, or two 5-input functions and a mux.",
+    text: "One more census closes the rung's arithmetic: the **fracturable pair**. Two 4-LUTs feeding one 2:1 mux, steered by a fifth input e, implement any 5-input function. The argument is Shannon's expansion — the mux law one last time — with the fifth input split out: $F = e'\\cdot F_0 + e\\cdot F_1$, where $F_0 = F(a,b,c,d,0)$ and $F_1 = F(a,b,c,d,1)$ are the two cofactors. Each is an ordinary 4-input function, so each is at home in one 4-LUT. The pair spends $16 + 16 = 32$ bits — exactly what a true 5-LUT would hold. And a 6-LUT's 64 bits re-slice the same way into two 5-LUTs sharing one configuration memory: the standard 6-LUT-as-two-5-LUTs split that makes the part fracturable. One die, chosen by configuration: a single 6-input function, or two 5-input functions and a mux.",
   },
   {
     kind: 'para',
-    text: "Wrap the LUT with its register and you have the fabric's atom, the basic logic element: a BLE is one LUT plus 6.1's D flip-flop, so every site can be combinational or registered, and the 7.1 register of old is now one configuration choice among thousands of neighbours. Around that atom grows the fabric itself — a sea of BLEs in a programmable routing grid, ringed by IO blocks, with block RAM and DSP slices waiting at the edges for the tables and multipliers that would smother a LUT sea. The census of what is programmable has quietly become everything: each LUT's bits, each flip-flop's use, every routing switch, every IO's direction.",
+    text: "Wrap the LUT with its register and you have the fabric's atom, the **basic logic element**. A **BLE** is one LUT plus 6.1's D flip-flop, so every site can be combinational or registered, and the 7.1 register of old is now one configuration choice among thousands of neighbours. Around that atom grows the **fabric** itself — a sea of BLEs in a programmable routing grid, ringed by IO blocks, with **block RAM** and **DSP slices** waiting at the edges for the tables and multipliers that would smother a LUT sea. The census of what is programmable has quietly become everything: each LUT's bits, each flip-flop's use, every routing switch, every IO's direction.",
   },
   {
     kind: 'list',
@@ -1553,13 +1568,13 @@ export const blocks92b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Notice what the fabric does to the design act itself. On the lower rungs you bought structure — a plane, a macrocell, an interconnect — and poured a fuse map into its gaps. On the fourth rung the structure is uniform and the function is a bitstream: a file of configuration bits, poured through the flow 9.3 will walk station by station, from HDL to placed-and-routed netlist. 9.1’s two readers return here in force: the simulator asks whether the HDL behaves, the synthesiser asks what it costs in LUTs, and both answers are priced in this section’s census — bits, muxes, cells. Even 8.2’s hazards have not left; they moved into the routing sea, where static timing analysis catches them at a scale no oscilloscope could.',
+    text: 'Notice what the fabric does to the design act itself. On the lower rungs you bought structure — a plane, a macrocell, an interconnect — and poured a fuse map into its gaps. On the fourth rung the structure is uniform and the function is a **bitstream**: a file of configuration bits, poured through the flow 9.3 will walk station by station, from HDL to placed-and-routed netlist. 9.1’s two readers return here in force. The simulator asks whether the HDL behaves. The synthesiser asks what it costs in LUTs. And both answers are priced in this section’s census — bits, muxes, cells. Even 8.2’s hazards have not left; they moved into the routing sea, where static timing analysis catches them at a scale no oscilloscope could.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'Generality is not free',
-    text: 'A 6-LUT spends 64 configuration bits and a six-level mux tree on a function a PAL might have finished with two product terms and one plane. The fabric’s answer is honest arithmetic: a BLE site is cheap because millions of them ship, and the mapping tools pack functions to fit — but the rung’s speed story is exactly this trade. It is why the wide decoder stayed a CPLD job, and why the ladder keeps all four rungs alive.',
+    text: 'A 6-LUT spends 64 configuration bits and a six-level mux tree on a function a PAL might have finished with two product terms and one plane. The fabric’s answer is honest arithmetic: a BLE site is cheap because millions of them ship, and the mapping tools pack functions to fit. But the rung’s speed story is exactly this trade. It is why the wide decoder stayed a CPLD job, and why the ladder keeps all four rungs alive.',
   },
   {
     kind: 'terms',
@@ -1578,7 +1593,7 @@ export const blocks92b: Block[] = [
       },
       {
         term: 'Basic logic element (BLE)',
-        def: 'the fabric’s atom: one LUT plus a flip-flop, so each site is combinational or registered.',
+        def: 'the fabric’s atom: one LUT plus a flip-flop, so each site can be combinational or registered.',
       },
       {
         term: 'Fabric',
@@ -1751,7 +1766,7 @@ export const blocks92c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Four rungs, one question, and now one table. Set the architectures side by side and the ladder reads as a sequence of answers to “what is programmable?” — the PLA says both planes, the PAL says one, the CPLD says the wiring between blocks, the FPGA says the truth tables themselves. Keep the census rather than the folklore: it is the honest version of a hundred marketing slides, and every entry in it is a number or a claim this lesson has already earned.',
+    text: 'Four rungs, one question, and now one table. Set the architectures side by side and the ladder reads as a sequence of answers to “what is programmable?”. The PLA says both planes. The PAL says one. The CPLD says the wiring between blocks. The FPGA says the truth tables themselves. Keep the census rather than the folklore: it is the honest version of a hundred marketing slides, and every entry in it is a number or a claim this lesson has already earned.',
   },
   {
     kind: 'table',
@@ -1790,21 +1805,21 @@ export const blocks92c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The honest footnotes matter more than the table. First, the ladder is not a timeline: all four rungs ship today, and a single board can carry three of them at once — an FPGA for the heavy logic, a CPLD beside it gluing and decoding, and a compact array part holding a fixed function where volume and price argue for it. Second, the rungs nest: the CPLD’s blocks are PAL-family macrocells; the FPGA’s BLEs are look-up tables wrapped with registers; even the 82S100’s census language — inputs, product terms, outputs — still sizes every datasheet in the family. Third, the trade is real in both directions: climb for scope, descend for speed and predictability. Nobody on this ladder is anybody else’s boss.',
+    text: 'The honest footnotes matter more than the table. First, the ladder is not a timeline: all four rungs ship today, and a single board can carry three of them at once — an FPGA for the heavy logic, a CPLD beside it gluing and decoding, and a compact array part holding a fixed function where volume and price argue for it. Second, the rungs nest. The CPLD’s blocks are PAL-family macrocells. The FPGA’s BLEs are look-up tables wrapped with registers. Even the 82S100’s census language — inputs, product terms, outputs — still sizes every datasheet in the family. Third, the trade is real in both directions: climb for scope, descend for speed and predictability. Nobody on this ladder is anybody else’s boss.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The ladder is a trade, not a timeline',
-    text: 'Do not read the four rungs as generations with winners. The PLA’s shared plane still wins when many outputs must share an expensive pool of product terms; the PAL still wins cheap, fast, fixed sums; the CPLD still wins wide decoding with predictable timing; the FPGA wins whenever the design outgrows all of the above. Choosing a rung is an engineering decision about what should be programmable — not an upgrade ritual.',
+    text: 'Do not read the four rungs as generations with winners. The PLA’s shared plane still wins when many outputs must share an expensive pool of product terms. The PAL still wins cheap, fast, fixed sums. The CPLD still wins wide decoding with predictable timing. The FPGA wins whenever the design outgrows all of the above. Choosing a rung is an engineering decision about what should be programmable — not an upgrade ritual.',
   },
   {
     kind: 'para',
-    text: 'The ladder also closes the chapter’s opening promise. 9.1 gave you the HDL in which a function is described; this lesson gave you the fabric it will be poured into; 9.3 walks the pouring itself — the seven stations from HDL elaboration to bitstream — and prices the mapping arithmetic: how a full adder’s two equations become two 4-LUTs, how a carry chain’s depth is what the timing analyser walks, how 7.5’s budget becomes static analysis. Chapter 10 climbs one more level over exactly this fabric — the register-level machine — and computer organisation builds its whole data path from the LUTs and carry chains introduced here. Even 8.2’s hazards reappear, tamed: the fabric’s routed wires have delay, and the flow’s timing analysis is hazard discipline at industrial scale.',
+    text: 'The ladder also closes the chapter’s opening promise. 9.1 gave you the HDL in which a function is described. This lesson gave you the fabric it will be poured into. 9.3 walks the pouring itself — the seven stations from HDL elaboration to bitstream — and prices the mapping arithmetic: how a full adder’s two equations become two 4-LUTs, how a carry chain’s depth is what the timing analyser walks, how 7.5’s budget becomes static analysis. Chapter 10 climbs one more level over exactly this fabric — the register-level machine — and computer organisation builds its whole data path from the LUTs and carry chains introduced here. Even 8.2’s hazards reappear, tamed: the fabric’s routed wires have delay, and the flow’s timing analysis is hazard discipline at industrial scale.',
   },
   {
     kind: 'para',
-    text: 'So end where the lesson began: the chip is bought first, and the function arrives later, as data. On the bottom rung the data is a fuse map — dots on a program table, one per crossing, eleven of them for our flagship pair. On the top rung the data is the column — sixteen bits, one of 65,536, written into a cell that does not care which. Between those two rungs lies the whole idea of programmable logic: structure becomes a commodity, and the engineer’s product becomes the number that is poured in. That is why the census arithmetic — $2^k$ bits, $2^k - 1$ muxes, $2^{2^k}$ functions, 4, 16, 64 — is worth carrying in your head: it is the price list of the modern craft.',
+    text: 'So end where the lesson began: the chip is bought first, and the function arrives later, as data. On the bottom rung the data is a fuse map — dots on a program table, one per crossing, eleven of them for our flagship pair. On the top rung the data is the column — sixteen bits, one of 65,536, written into a cell that does not care which. Between those two rungs lies the whole idea of programmable logic: structure becomes a commodity, and the engineer’s product becomes the number that is poured in. That is why the census arithmetic — $2^k$ bits, $2^k - 1$ muxes, $2^{2^k}$ functions, 4, 16, 64 — is worth carrying in your head. It is the price list of the modern craft.',
   },
   {
     kind: 'callout',
@@ -1827,7 +1842,7 @@ export const blocks92c: Block[] = [
         ],
         answer: 3,
         explain:
-          'The LUT law gives $2^6 = 64$ bits — one per truth-table row — and the readout census gives $2^6 - 1 = 63$ two-input muxes, in stages of 32, 16, 8, 4, 2 and 1. “32 bits and 31 muxes” is the 5-LUT’s census, $2^5$ all the way down; “48 and 47” matches no LUT at all — 48 is the 82S100’s product-term count, not a power of two; “12 and 6” confuses bits with inputs; and “64 and 64” forgets that the tree needs one fewer mux than it has cells — the final mux consumes the last pair, leaving 63.',
+          'The LUT law gives $2^6 = 64$ bits — one per truth-table row — and the readout census gives $2^6 - 1 = 63$ two-input muxes, in stages of 32, 16, 8, 4, 2 and 1. “32 bits and 31 muxes” is the 5-LUT’s census, $2^5$ all the way down. “48 and 47” matches no LUT at all — 48 is the 82S100’s product-term count, not a power of two. “12 and 6” confuses bits with inputs. And “64 and 64” forgets that the tree needs one fewer mux than it has cells — the final mux consumes the last pair, leaving 63.',
       },
       {
         q: 'The teaching pair $F_1 = A\\cdot B + A\'\\cdot C$ and $F_2 = A\' + B\'\\cdot C$ is poured into one PLA. How many distinct product terms must the shared AND plane actually provide?',
@@ -1840,7 +1855,7 @@ export const blocks92c: Block[] = [
         ],
         answer: 3,
         explain:
-          'Each output needs two product terms, and all four are distinct: a shared plane reuses whole product lines, not fragments, so $A\'\\cdot C$ cannot double for $A\'$ — it is a narrower term with its own line. The union is therefore four, which exactly fills a four-line plane; the honest census then buys the fifth slot that makes the array a 3-input × 5-product-term × 2-output part. “2” invents one term per output; “3” is the trap of merging $A\'$ into $A\'\\cdot C$; “5” quotes the array’s size rather than the pair’s need; “6” double-counts both outputs.',
+          'Each output needs two product terms, and all four are distinct. A shared plane reuses whole product lines, not fragments, so $A\'\\cdot C$ cannot double for $A\'$ — it is a narrower term with its own line. The union is therefore four, which exactly fills a four-line plane. The honest census then buys the fifth slot that makes the array a 3-input × 5-product-term × 2-output part. “2” invents one term per output. “3” is the trap of merging $A\'$ into $A\'\\cdot C$. “5” quotes the array’s size rather than the pair’s need. “6” double-counts both outputs.',
       },
       {
         q: 'How many two-input multiplexers read out a 4-LUT, and what steers them?',
@@ -1866,7 +1881,7 @@ export const blocks92c: Block[] = [
         ],
         answer: 1,
         explain:
-          'The PAL is the PLA with the OR plane’s freedom deleted: you program the AND crossings while each output’s OR gate is wired at manufacture to a fixed allotment of product lines — cheaper and faster, but terms are not shared and unused slots on one output are stranded. Option 0 is the PLA, stated twice over. Option 2 inverts the rung: no shipped family fixes the AND plane and programs the OR. Option 3 describes no PLD — even the CPLD’s macrocell blocks keep programmable AND planes, and its new programmable piece is the interconnect. Option 4 is a fiction: “both planes programmable” is precisely what the PAL economises away.',
+          'The PAL is the PLA with the OR plane’s freedom deleted. You program the AND crossings while each output’s OR gate is wired at manufacture to a fixed allotment of product lines — cheaper and faster, but terms are not shared and unused slots on one output are stranded. Option 0 is the PLA, stated twice over. Option 2 inverts the rung: no shipped family fixes the AND plane and programs the OR. Option 3 describes no PLD — even the CPLD’s macrocell blocks keep programmable AND planes, and its new programmable piece is the interconnect. Option 4 is a fiction: “both planes programmable” is precisely what the PAL economises away.',
       },
       {
         q: 'Two 4-LUTs whose outputs feed a 2:1 mux steered by a fifth input e implement —',
@@ -1903,17 +1918,17 @@ export const blocks92c: Block[] = [
           {
             q: 'Name the rung. For each architecture — PLA, PAL, CPLD, FPGA — name the programmable element, the job it still wins, and where the register lives in each.',
             solution: [
-              'Take the ladder from the bottom. The PLA programs both planes and shares its product terms across every output; it wins wide two-level logic with shared terms, and it has no register at all — the part is combinational, so state must live elsewhere.',
-              'So the PAL programs only the AND plane, the OR allotment being fixed metal; it wins cheap, fast, fixed-shape sums of products, and the register enters as the macrocell’s optional flip-flop.',
-              'Now the CPLD: whole PAL-family macrocell blocks plus a programmable interconnect wiring any output to any input; it wins glue logic and wide fan-in decoding, and every macrocell carries its own flip-flop — 6.1’s device as standard equipment.',
-              'Check the FPGA: the programmable elements are the LUT configuration bits, the routing switches and the IO choices; it wins big, irregular, dense designs, and the flip-flop sits beside every LUT as the BLE’s second half.',
+              'Take the ladder from the bottom. The PLA programs both planes and shares its product terms across every output. It wins wide two-level logic with shared terms, and it has no register at all — the part is combinational, so state must live elsewhere.',
+              'So the PAL programs only the AND plane, the OR allotment being fixed metal. It wins cheap, fast, fixed-shape sums of products, and the register enters as the macrocell’s optional flip-flop.',
+              'Now the CPLD: whole PAL-family macrocell blocks plus a programmable interconnect wiring any output to any input. It wins glue logic and wide fan-in decoding, and every macrocell carries its own flip-flop — 6.1’s device as standard equipment.',
+              'Check the FPGA: the programmable elements are the LUT configuration bits, the routing switches and the IO choices. It wins big, irregular, dense designs, and the flip-flop sits beside every LUT as the BLE’s second half.',
               'Hence the ladder in one breath: planes, one plane, blocks plus wiring, truth tables plus routing — and the register climbs from absent, to optional, to per-bit, to beside every cell.',
             ],
             answer: 'PLA — both planes; PAL — the AND plane; CPLD — macrocells plus interconnect; FPGA — LUT bits plus routing.',
             figures: [
               {
                 caption:
-                  'The programmable ladder, bottom rung to top. Each rung highlights what is bought blank and poured later: the PLA’s two fuse planes, the PAL’s one programmable plane beside its fixed OR, the CPLD’s macrocell blocks tied by a programmable interconnect bar, and the FPGA’s sea of LUT-plus-flip-flop tiles. The side arrows record the climb: the programmable element generalises and the logic per chip grows, rung by rung.',
+                  'The programmable ladder, bottom rung to top. Each rung highlights what is bought blank and poured later: the PLA’s two fuse planes, the PAL’s one programmable plane beside its fixed OR, the CPLD’s macrocell blocks tied by a programmable interconnect bar, and the FPGA’s sea of LUT-plus-flip-flop tiles. The side arrows record the climb: the programmable element generalises, and the logic per chip grows, rung by rung.',
                 svg: dld92LadderSvg(),
               },
             ],
@@ -1927,8 +1942,8 @@ export const blocks92c: Block[] = [
             q: 'Program the teaching PLA. For the pair $F_1 = A\\cdot B + A\'\\cdot C$ and $F_2 = A\' + B\'\\cdot C$: (a) list the distinct product terms the shared AND plane must generate; (b) explain why the honest census is a 3-input × 5-product-term × 2-output array; (c) count the fuses actually programmed.',
             solution: [
               'Take each output as a sum of products: $F_1$ needs $A\\cdot B$ and $A\'\\cdot C$; $F_2$ needs $A\'$ and $B\'\\cdot C$ — two terms each.',
-              'So collect the union: $A\\cdot B$, $A\'\\cdot C$, $A\'$, $B\'\\cdot C$ — four distinct terms, because the plane shares whole product lines, and $A\'\\cdot C$ can neither replace $A\'$ nor be replaced by it.',
-              'Now size the plane: four lines exactly fill a four-line array with zero slack, so the honest census buys one spare column — the 3-input × 5-product-term × 2-output part, the fifth line left for growth.',
+              'So collect the union: $A\\cdot B$, $A\'\\cdot C$, $A\'$, $B\'\\cdot C$ — four distinct terms. The plane shares whole product lines, and $A\'\\cdot C$ can neither replace $A\'$ nor be replaced by it.',
+              'Now size the plane: four lines exactly fill a four-line array with zero slack. So the honest census buys one spare column — the 3-input × 5-product-term × 2-output part, the fifth line left for growth.',
               'Check the fuse count against the fuse map: the AND plane dots are 2 + 2 + 1 + 2 = 7, and the OR plane takes 2 dots for $F_1$ plus 2 for $F_2$ — 4.',
               'Hence 7 + 4 = 11 programmed fuses: the pair pours in with the spare column still blank.',
             ],
@@ -1941,7 +1956,7 @@ export const blocks92c: Block[] = [
               'So the AND plane offers 32 rails × 48 product lines = 1,536 fuse sites — every crossing is a programmable choice.',
               'Now the OR plane: 48 product lines × 8 output gates = 384 sites.',
               'Check the total: 1,536 + 384 = 1,920 programmable sites on one die.',
-              'Hence the comparison of the figure: the teaching array offers 6 rails × 5 lines = 30 AND sites and 5 lines × 2 ORs = 10 OR sites, 40 in all — so the flagship carries 1,920 / 40 = 48 times the teaching array’s programmable sites. Same rung, two scales.',
+              'Hence the comparison of the figure: the teaching array offers 6 rails × 5 lines = 30 AND sites and 5 lines × 2 ORs = 10 OR sites, 40 in all. So the flagship carries 1,920 / 40 = 48 times the teaching array’s programmable sites. Same rung, two scales.',
             ],
             answer: '32 rails; 1,536 AND-plane sites and 384 OR-plane sites; 1,920 in total — 48 times the teaching array.',
             figures: [
@@ -1957,7 +1972,7 @@ export const blocks92c: Block[] = [
             solution: [
               'Take the shape of a function: a 4-variable function is a column of $2^4 = 16$ output bits, one per row of its truth table.',
               'So count the columns: each of the 16 bits is free, giving $2^{16} = 65{,}536$ functions of four variables — the census $2^{2^k}$ evaluated at k = 4.',
-              'Now the LUT: it holds exactly one 16-bit column at a time, so one of the 65,536 — but any one of them, since reconfiguring the SRAM rewrites the column.',
+              'Now the LUT: it holds exactly one 16-bit column at a time. So it holds one of the 65,536 — but any one of them, since reconfiguring the SRAM rewrites the column.',
               'Check the smaller rungs: k = 2 gives $2^{4} = 16$ functions, and k = 3 gives $2^{8} = 256$.',
               'Hence the pattern: each extra input doubles the column and squares the catalogue — 16, then 256, then 65,536 — while the LUT’s cost merely doubles its bits.',
             ],
@@ -1971,9 +1986,9 @@ export const blocks92c: Block[] = [
           {
             q: 'The fracturable pair. (a) Show that two 4-LUTs plus a 2:1 mux steered by the fifth input implement any 5-input function. (b) Apply the construction to $F = v\\cdot w + x\\cdot y\\cdot z$, naming what each LUT holds. (c) Compare the pair’s configuration-bit count with a true 5-LUT’s, and with the 6-LUT’s fracturing.',
             solution: [
-              'Take Shannon’s expansion on the fifth input: $F = z\'\\cdot F_0 + z\\cdot F_1$, where $F_0 = F(v,w,x,y,0)$ and $F_1 = F(v,w,x,y,1)$ are the two cofactors — each an ordinary 4-input function, so each fits one 4-LUT, and the mux steered by z chooses between them.',
+              'Take Shannon’s expansion on the fifth input: $F = z\'\\cdot F_0 + z\\cdot F_1$, where $F_0 = F(v,w,x,y,0)$ and $F_1 = F(v,w,x,y,1)$ are the two cofactors. Each is an ordinary 4-input function, so each fits one 4-LUT, and the mux steered by z chooses between them.',
               'So apply it to $F = v\\cdot w + x\\cdot y\\cdot z$: with z = 0 the z-term vanishes, giving $F_0 = v\\cdot w$; with z = 1 it is present, giving $F_1 = v\\cdot w + x\\cdot y$. Load LUT0 with the first and LUT1 with the second.',
-              'Now check the bits: 16 per LUT, so the pair spends $16 + 16 = 32$ configuration bits — exactly the $2^5 = 32$ a true 5-LUT would need; no economy, but no waste either.',
+              'Now check the bits: 16 per LUT, so the pair spends $16 + 16 = 32$ configuration bits — exactly the $2^5 = 32$ a true 5-LUT would need. No economy, but no waste either.',
               'Check the 6-LUT tie: the standard 6-LUT holds $2^6 = 64$ bits and fractures as two 5-LUTs sharing one configuration memory — the same split one size up, 64 bits re-sliced as two 32-bit tables.',
               'Hence any 5-input function is two loaded LUTs and one steering mux away — the census behind the fracturable part.',
             ],
@@ -1989,11 +2004,11 @@ export const blocks92c: Block[] = [
           {
             q: 'Price the pair three ways. The flagship pair (both outputs are 3-input functions) is to be built (a) on the teaching PLA, (b) on a PAL whose two outputs get a fixed two product terms each, and (c) on an FPGA of 4-LUTs. Count the programmable resource each rung spends, and state the census lesson.',
             solution: [
-              'Take the PLA: the pair needs four distinct product terms plus the honest spare — the 3-input × 5-product-term × 2-output array, with the union of terms held in one shared plane and growth landing anywhere it is needed.',
+              'Take the PLA: the pair needs four distinct product terms plus the honest spare — the 3-input × 5-product-term × 2-output array. The union of terms is held in one shared plane, and growth lands anywhere it is needed.',
               'So the PAL: two slots per output fits exactly — 2 + 2 = 4 slots, every one used, zero slack. If $F_2$ grew a third term, the fixed allotment would strand $F_1$’s capacity, while the PLA’s fifth column absorbed the change without ceremony.',
-              'Now the FPGA: $F_1$ and $F_2$ are functions of three inputs, and a 4-LUT holds any function of up to four — one LUT per output, so two LUTs and $16 + 16 = 32$ configuration bits, with no sum-of-products expansion required at all.',
+              'Now the FPGA: $F_1$ and $F_2$ are functions of three inputs, and a 4-LUT holds any function of up to four — one LUT per output. So two LUTs and $16 + 16 = 32$ configuration bits, with no sum-of-products expansion required at all.',
               'Check the contrast: the planes count product terms — 4, plus the spare — while the fabric counts cells and bits — 2 LUTs, 32 bits. Different currencies for the same function.',
-              'Hence the census lesson: rung choice is a pricing decision — the PLA sells shared terms, the PAL sells fixed speed, and the fabric sells generality by the bit.',
+              'Hence the census lesson: rung choice is a pricing decision. The PLA sells shared terms, the PAL sells fixed speed, and the fabric sells generality by the bit.',
             ],
             answer: 'PLA: a 3 × 5 × 2 array; PAL: 4 slots with zero slack; FPGA: 2 LUTs and 32 bits.',
           },
@@ -2002,6 +2017,21 @@ export const blocks92c: Block[] = [
     ],
   },
 ]
+
+// ---------------------------------------------------------------------------
+// Lesson 9.2 export (orchestrator-written; the part files carry the blocks)
+// ---------------------------------------------------------------------------
+
+export const lesson92: Lesson = {
+  id: 'dld-from-pla-to-fpga',
+  number: '9.2',
+  title: 'From PLA to FPGA: the Programmable Ladder',
+  concepts: ['the PLA: programmable AND plane and programmable OR plane, the shared product-term economy', 'the 82S100 census: 16 inputs x 48 product terms x 8 outputs', 'the PAL trade: programmable AND, fixed OR — faster, cheaper, no sharing', 'the CPLD: PAL macrocell blocks plus a programmable interconnect', 'the LUT law: a k-input LUT holds 2^k configuration bits read by 2^k − 1 muxes', 'the FPGA fabric: LUT and flip-flop elements, routing sea, IO blocks, block RAM and DSP', 'the fracturable pair: two 4-LUTs and a mux cover any 5-input function', 'the ladder census: which rung still wins which job'],
+  objectives: ['program a small PLA from a two-output function pair, and count the distinct product terms it needs', 'state the PAL trade against the PLA in one sentence each way', 'place the CPLD between the PAL and the FPGA on the ladder', 'compute LUT bit counts and mux-tree sizes with the 2^k laws', 'trace a LUT readout for one input combination', 'walk the ladder census table rung by rung'],
+  prerequisites: ['dld-rom-pla-logic-as-memory', 'dld-multiplexers-data-selector', 'dld-memory-unit-logic-level'],
+  sources: ['cs-dld-proglogic-census', 'cs-dld-mano-ch5'],
+  blocks: [...blocks92a, ...blocks92b, ...blocks92c],
+}
 
 // ==================== seat 93 — part-dld93-a.ts ====================
 
@@ -2117,25 +2147,25 @@ ${inner}
 export const blocks93a: Block[] = [
   {
     kind: 'heading',
-    text: 'The Synthesis Flow: Code In, Configuration Out',
+    text: 'The Synthesis Flow: Code Goes In, Configuration Comes Out',
   },
   {
     kind: 'para',
-    text: 'Lesson 9.1 taught us to *write* the circuit: registers plus the combinational clouds between them, captured in a hardware description language — Verilog under IEEE 1364, SystemVerilog under IEEE 1800, VHDL under IEEE 1076 — with every *always @(posedge clk)* block standing for a bank of flip-flops. Lesson 9.2 taught us to *buy* the circuit: the field-programmable gate array and the whole ladder of programmable logic that climbs to it, whose configurable element is the lookup table — the LUT — surrounded by flip-flops, a sea of programmable wires, and input/output blocks. Between the writing and the buying stands the question this lesson answers in full: **who turns the code into configuration, and why can you trust them?** The answer is the *synthesis flow* — the industrial, tool-driven discipline that reads register-transfer level code at one end and streams a configuration bitstream out the other, seven stations later.',
+    text: 'Picture a giant kitchen. It has stations: one chops, one cooks, one tastes and checks. This lesson has stations too — seven of them — and it stands on the two lessons behind it. Lesson 9.1 taught us to *write* the circuit: registers plus the combinational clouds between them, captured in a hardware description language — Verilog under IEEE 1364, SystemVerilog under IEEE 1800, VHDL under IEEE 1076. Every *always @(posedge clk)* block stands for a bank of flip-flops. Lesson 9.2 taught us to *buy* the circuit: the field-programmable gate array and the whole ladder of programmable logic that climbs to it. Its configurable element is the lookup table — the LUT — surrounded by flip-flops, a sea of programmable wires, and input/output blocks. Between the writing and the buying stands the question this lesson answers in full: **who turns the code into configuration, and why can you trust them?** The answer is the *synthesis flow*. It is the industrial, tool-driven discipline that reads register-transfer level code at one end. Seven stations later, it streams a configuration bitstream out the other.',
   },
   {
     kind: 'para',
-    text: 'The framing we will use is deliberately honest, because it is the framing the tools themselves enforce: **every station of the flow is a mapping problem with a verifier behind it.** A *mapping* takes a description in one form and re-expresses it in another without changing the machine it describes — source text becomes a bound design, RTL becomes a netlist of gates, a netlist becomes LUTs and flip-flops, blocks become physical sites, nets become routed wires, and the finished design becomes a stream of configuration bits. A *verifier* then asks a sharp question about that mapping: is it legal, is it equivalent to what came before, does it meet the timing budget, does it fit the fabric? A mapping without its verifier is a rumour; a verifier without its mapping is a question about nothing. The seven stations ahead are seven such pairings, and the habit of pairing them is what lets a design with a hundred thousand logic elements be trusted at all.',
+    text: 'Here is our framing. It is honest, because the tools themselves enforce it: **every station of the flow is a mapping problem with a verifier behind it.** What is a *mapping*? It takes a description in one form and says it again in another form, without changing the machine it describes. Source text becomes a bound design. RTL becomes a netlist of gates. A netlist becomes LUTs and flip-flops. Blocks become physical sites. Nets become routed wires. The finished design becomes a stream of configuration bits. What is a *verifier*? It asks a sharp question about that mapping: is it legal? Is it equivalent to what came before? Does it meet the timing budget? Does it fit the fabric? A mapping without its verifier is a rumour. A verifier without its mapping is a question about nothing. The seven stations ahead are seven such pairings. And the habit of pairing them is what lets a design with a hundred thousand logic elements be trusted at all.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'Map, then verify — the habit that scales',
-    text: 'Elaboration maps text to a design, and lint verifies it against the synthesizable subset. Synthesis maps RTL to a netlist, and an equivalence checker verifies the netlist against the RTL. Technology mapping maps the netlist to LUTs and flip-flops, and the budget verifies the cost. Placement and routing map to sites and wires, and the legality and connectivity checks verify them. Static timing analysis prices the result, and the sign-off enforces the clock. Seven mappings, seven verifiers — the flow is not a pipeline of magic boxes but a chain of small, checkable claims.',
+    text: 'Elaboration maps text to a design, and lint verifies it against the synthesizable subset. Synthesis maps RTL to a netlist, and an equivalence checker verifies the netlist against the RTL. Technology mapping maps the netlist to LUTs and flip-flops, and the budget verifies the cost. Placement maps blocks to sites; routing maps nets to wires — and the legality and connectivity checks verify them. Static timing analysis prices the result, and the sign-off enforces the clock. Seven mappings, seven verifiers. The flow is not a pipeline of magic boxes. It is a chain of small, checkable claims.',
   },
   {
     kind: 'para',
-    text: 'Nothing here is new in kind — only in scale, and in who does the work. In chapter 5 you *were* the synthesis flow: K-map in hand, you minimised Boolean equations and computed a program table — a ROM word table, or the fuse pattern for a PLA plane like the 82S100’s 16 × 48 × 8 array of inputs, product terms, and outputs. That computation is exactly what stations 2 and 3 perform, at a scale no hand can reach, and the verifiers are what let you trust a result nobody checked line by line. The lineage runs the other way too: the register-transfer notation of 7.4 — destination ← source, register by register — is precisely the RTL that 9.1 wrote as code. The synthesis flow is that notation’s compiler, and this lesson is its user manual.',
+    text: 'Nothing here is new in kind. Only the scale is new — and who does the work. In chapter 5, you *were* the synthesis flow. You took a K-map in hand. You minimised Boolean equations. You computed a program table: a ROM word table, or the fuse pattern for a PLA plane like the 82S100’s 16 × 48 × 8 array of inputs, product terms, and outputs. Stations 2 and 3 perform that very computation, at a scale no hand can reach. And the verifiers are what let you trust a result nobody checked line by line. The family tree runs the other way too. The register-transfer notation of 7.4 — destination ← source, register by register — is exactly the RTL that 9.1 wrote as code. So the synthesis flow is that notation’s compiler, and this lesson is its user manual.',
   },
   {
     kind: 'list',
@@ -2152,27 +2182,27 @@ export const blocks93a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Before we walk the stations one by one, recall the two readers from 9.1, because the whole flow hangs on their two questions. The *simulator* executes the code event by event — in zero time, for RTL — and answers: **does it behave?** The *synthesiser* maps the code onto the target’s primitives and answers: **what does it cost?** Stations 1 through 7 are the cost question’s industrial machinery; the verification craft of section 5 is the behaviour question’s. A designer who confuses the two ships a cheap design that does not work, or a correct design that cannot be built — and the flow, properly read, refuses to let either happen quietly.',
+    text: 'Before we walk the stations one by one, recall the two readers from 9.1. The whole flow hangs on their two questions. The *simulator* executes the code event by event — in zero time, for RTL — and answers: **does it behave?** The *synthesiser* maps the code onto the target’s primitives and answers: **what does it cost?** Stations 1 through 7 are the cost question’s industrial machinery. The verification craft of section 5 is the behaviour question’s. Mix the two up, and you ship a cheap design that does not work, or a correct design that cannot be built. The flow, properly read, refuses to let either happen quietly.',
   },
   {
     kind: 'para',
-    text: '**Station 1 — elaboration and lint.** The tool first *elaborates* the design: it reads the source module by module, binds parameters, resolves the instance hierarchy, and produces one coherent design database — text becomes structure. Then it *lints*: the design is checked against the synthesizable subset, the contract IEEE 1364.1-2002 fixes for Verilog. Testbench constructs — delays, initial-value side effects, file input and output, while-loops without a clock bound — simulate happily but will not synthesise, and lint says so now, in seconds, where a fix costs one line. The verifier of this station is the lint itself, and its gift is cheap failure: reject the unmappable before anything is built.',
+    text: '**Station 1 — elaboration and lint.** First the tool *elaborates* the design. It reads the source module by module. It binds parameters. It resolves the instance hierarchy. It produces one coherent design database — text becomes structure. Then it *lints*: the design is checked against the synthesizable subset, the contract IEEE 1364.1-2002 fixes for Verilog. Some testbench constructs — delays, initial-value side effects, file input and output, while-loops without a clock bound — simulate happily but will not synthesise. Lint says so now, in seconds, while a fix still costs one line. The verifier of this station is the lint itself, and its gift is cheap failure: reject the unmappable before anything is built.',
   },
   {
     kind: 'para',
-    text: '**Station 2 — synthesis.** The heart of the flow. RTL is mapped to a *technology-independent netlist*: a plain list of generic gates and registers, deliberately unfinished — no LUTs yet, no fabric, just Boolean logic and state. Here the tool re-derives the equations of chapters 2 and 4 at a scale no K-map can reach. The 9.1 counter is the miniature case: from *if (count == 3’b111) count <= 0; else count <= count + 1;* the tool derives $D_0 = Q_0\'$, $D_1 = Q_1 \\oplus Q_0$, $D_2 = Q_2 \\oplus (Q_1 \\cdot Q_0)$ — the very next-state equations your K-maps produced in 6.4, now inferred from code. Every posedge block infers flip-flops: 6.1’s devices reborn as inference. Behind the station stands its verifier — formal equivalence checking, section 5’s theorem that the netlist is the same machine as the RTL.',
+    text: '**Station 2 — synthesis.** This is the heart of the flow. RTL is mapped to a *technology-independent netlist*: a plain list of generic gates and registers, deliberately unfinished. No LUTs yet. No fabric. Just Boolean logic and state. Here the tool re-derives the equations of chapters 2 and 4, at a scale no K-map can reach. The 9.1 counter is the miniature case: from *if (count == 3’b111) count <= 0; else count <= count + 1;* the tool derives $D_0 = Q_0\'$, $D_1 = Q_1 \\oplus Q_0$, $D_2 = Q_2 \\oplus (Q_1 \\cdot Q_0)$ — the very next-state equations your K-maps produced in 6.4, now inferred from code. Every posedge block infers flip-flops: 6.1’s devices reborn as inference. Behind the station stands its verifier — formal equivalence checking, section 5’s theorem that the netlist is the same machine as the RTL.',
   },
   {
     kind: 'para',
-    text: '**Station 3 — technology mapping.** The generic netlist is re-expressed in the fabric’s own primitives — LUTs and flip-flops — and the pieces are packed into the fabric’s logic blocks. This is where 9.2’s LUT law turns into an invoice: a k-input LUT holds $2^k$ configuration bits — 16 for a 4-LUT — and any one function of up to four inputs fits a single such LUT, any one of the 65,536 four-input functions in the census. The mapper’s art is packing: cover every gate of the netlist with as few LUTs and flip-flops as the fabric allows. Section 3 turns this station into arithmetic you can do on paper — a full adder, a 32-bit ripple flagship, a five-state controller, a register bank — because the counting is genuinely that simple. The verifier here is the budget: how many LUTs, how many flip-flops — and equivalence once more, since re-expression must not change the machine.',
+    text: '**Station 3 — technology mapping.** Now the generic netlist is re-expressed in the fabric’s own primitives — LUTs and flip-flops — and the pieces are packed into the fabric’s logic blocks. This is where 9.2’s LUT law turns into an invoice. A k-input LUT holds $2^k$ configuration bits — 16 for a 4-LUT — and any one function of up to four inputs fits a single such LUT, any one of the 65,536 four-input functions in the census. The mapper’s art is packing: cover every gate of the netlist with as few LUTs and flip-flops as the fabric allows. Section 3 turns this station into arithmetic you can do on paper — a full adder, a 32-bit ripple flagship, a five-state controller, a register bank — because the counting is genuinely that simple. The verifier here is the budget: how many LUTs, how many flip-flops. And equivalence once more, since re-expression must not change the machine.',
   },
   {
     kind: 'para',
-    text: '**Station 4 — placement.** Every packed logic block is assigned a physical site on the die. Placement is optimisation under constraint: blocks that talk to each other should sit near each other, because every wire the next station must close costs delay, and the die’s area is finite. A placement that scatters a 64-LUT adder across the fabric is routable but slow; a placement that packs too greedily may be unroutable at all. The verifier is the *legality check*: every block on exactly one real site, no two blocks on one site, nothing hanging off the edge of the die.',
+    text: '**Station 4 — placement.** Every packed logic block is assigned a physical site on the die. Placement is optimisation under constraint. Blocks that talk to each other should sit near each other, because every wire the next station must close costs delay, and the die’s area is finite. Picture desks in a classroom: friends sit close, so passing notes is quick — but there are only so many desks. A placement that scatters a 64-LUT adder across the fabric is routable but slow; a placement that packs too greedily may be unroutable at all. The verifier is the *legality check*: every block on exactly one real site, no two blocks on one site, nothing hanging off the edge of the die.',
   },
   {
     kind: 'para',
-    text: '**Station 5 — routing.** The programmable wires are poured through the switch boxes of 9.2’s routing sea until every net in the netlist is physically closed. Routing prices the wires as surely as mapping priced the logic — the bitstream will carry configuration bits for connections as well as for LUT contents, so a design’s bill is logic plus wire. The verifier is the *connectivity check*: every net closed from driver to load, no opens, no shorts, every promised connection a real wire in the sea.',
+    text: '**Station 5 — routing.** The programmable wires are poured through the switch boxes of 9.2’s routing sea until every net in the netlist is physically closed. Routing prices the wires as surely as mapping priced the logic. The bitstream will carry configuration bits for connections as well as for LUT contents, so a design’s bill is logic plus wire. The verifier is the *connectivity check*: every net closed from driver to load, no opens, no shorts, every promised connection a real wire in the sea.',
   },
   {
     kind: 'para',
@@ -2180,12 +2210,12 @@ export const blocks93a: Block[] = [
   },
   {
     kind: 'para',
-    text: '**Station 7 — bitstream generation.** The final mapping: the placed, routed design becomes a bitstream — a long file of configuration bits, 16 for the truth table of every 4-LUT, plus the bits that set the wires and the input/output blocks. This is 5.4’s fuse map reborn as SRAM cells: where the 82S100’s user blew fuses to program a plane, the FPGA’s user streams bits to configure a sea. The verifier is the *configuration check*: the stream must describe exactly the placed, routed design — nothing more, nothing less.',
+    text: '**Station 7 — bitstream generation.** The final mapping: the placed, routed design becomes a bitstream — a long file of configuration bits, 16 for the truth table of every 4-LUT, plus the bits that set the wires and the input/output blocks. This is 5.4’s fuse map reborn as SRAM cells. Where the 82S100’s user blew fuses to program a plane, the FPGA’s user streams bits to configure a sea. The verifier is the *configuration check*: the stream must describe exactly the placed, routed design — nothing more, nothing less.',
   },
   {
     kind: 'figure',
     caption:
-      'The synthesis flow as a pipeline: HDL enters at the left and a configuration bitstream leaves at the right. Each box is a mapping; the pill beneath it names the verifier that checks it. Technology mapping (blue) is the station section 3 prices; static timing analysis (violet) is the station section 4 sums.',
+      'The synthesis flow as a pipeline. HDL enters at the left, and a configuration bitstream leaves at the right. Each box is a mapping; the pill beneath it names the verifier that checks it. Technology mapping (blue) is the station section 3 prices; static timing analysis (violet) is the station section 4 sums.',
     svg: dld93FlowSvg(),
   },
   {
@@ -2219,13 +2249,13 @@ export const blocks93a: Block[] = [
   {
     kind: 'terms',
     items: [
-      { term: 'Elaboration', def: 'The flow’s first reading pass: the tool loads the design module by module, binds parameters, and resolves the hierarchy into one coherent design — text becomes structure.' },
-      { term: 'Lint', def: 'The verifier of elaboration: a rule set that rejects constructs outside the synthesizable subset — delays, initial-value side effects, file I/O, unbounded loops — before any hardware is built.' },
-      { term: 'Netlist', def: 'A list of gates, registers, and their connections. Station 2 emits a technology-independent netlist; station 3 re-expresses it in the fabric’s LUTs and flip-flops.' },
-      { term: 'Technology mapping', def: 'The station that re-expresses the netlist in the fabric’s own primitives — LUTs and flip-flops — and packs them into logic blocks.' },
-      { term: 'Placement', def: 'The assignment of every packed logic block to one physical site on the die.' },
-      { term: 'Routing', def: 'The pouring of every net through the programmable switch boxes so that each connection is physically realised.' },
-      { term: 'Static timing analysis', def: 'The station that walks every register-to-register path, prices each one, and names the critical path — the frequency answer simulation cannot give.' },
+      { term: 'Elaboration', def: 'The flow’s first reading pass: the tool loads the design module by module, binds the parameters, and resolves the hierarchy into one coherent design — text becomes structure.' },
+      { term: 'Lint', def: 'The verifier of elaboration: a rule set that rejects anything outside the synthesizable subset — delays, initial-value side effects, file I/O, unbounded loops — before any hardware is built.' },
+      { term: 'Netlist', def: 'A plain list of gates, registers, and their connections. Station 2 emits a technology-independent netlist; station 3 re-expresses it in the fabric’s LUTs and flip-flops.' },
+      { term: 'Technology mapping', def: 'The station that re-expresses the netlist in the fabric’s own primitives — LUTs and flip-flops — and packs the pieces into logic blocks.' },
+      { term: 'Placement', def: 'The assignment that gives every packed logic block one physical site on the die — its own site, no sharing.' },
+      { term: 'Routing', def: 'The pouring of every net through the programmable switch boxes, so that each promised connection becomes a real wire.' },
+      { term: 'Static timing analysis', def: 'The station that walks every register-to-register path, prices each one, and names the critical path — the frequency answer that simulation cannot give.' },
       { term: 'Bitstream', def: 'The file of configuration bits — 16 for every 4-LUT, plus the routing bits — streamed to the chip to make it become the design.' },
     ],
   },
@@ -2233,17 +2263,17 @@ export const blocks93a: Block[] = [
     kind: 'callout',
     tone: 'historical',
     title: 'From fuse maps to bitstreams',
-    text: 'In 5.4 you were the entire flow. You took two Boolean equations, minimised them with a K-map, and computed a program table: which ROM words to fill, or which fuses to blow on a 16 × 48 × 8 PLA plane — our own three-input, five-product-term, two-output teaching array was a solid afternoon’s work. A 32-bit adder would have meant 64 functions and a week of hand checking. The modern flow performs the same program-table computation in seconds — and the verifiers are what let you believe a result nobody checked by hand. That, and not raw speed, is the industrial revolution.',
+    text: 'In 5.4, you were the entire flow. You took two Boolean equations. You minimised them with a K-map. You computed a program table: which ROM words to fill, or which fuses to blow on a 16 × 48 × 8 PLA plane — our own three-input, five-product-term, two-output teaching array was a solid afternoon’s work. A 32-bit adder would have meant 64 functions and a week of hand checking. The modern flow performs the same program-table computation in seconds — and the verifiers are what let you believe a result nobody checked by hand. That, and not raw speed, is the industrial revolution.',
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The GATE lens: the flow in order',
-    text: 'The modern Digital Logic syllabus names HDL basics, PLD architectures, and the design flow as examinable territory. Expect order questions — which station follows which, what each one consumes and produces — and the numerical marks this lesson drills twice over: the LUT-count arithmetic of section 3 and the 18.0 ns timing budget of section 4. If you can list the seven stations with their verifiers and reproduce both arithmetic tables, the flow questions are free marks.',
+    text: 'The modern Digital Logic syllabus names HDL basics, PLD architectures, and the design flow as examinable territory. Expect order questions — which station follows which, what each one consumes and produces. Expect the numerical marks too, and this lesson drills them twice over: the LUT-count arithmetic of section 3 and the 18.0 ns timing budget of section 4. Can you list the seven stations with their verifiers? Can you reproduce both arithmetic tables? Then the flow questions are free marks.',
   },
   {
     kind: 'para',
-    text: 'Two of the seven stations, though, are not merely stops on a tour — they are where a designer’s judgement lives, and each earns its own section. Station 3, technology mapping, is where the fabric’s arithmetic bites: section 3 maps a full adder, a 32-bit ripple-carry flagship, its 4-bit cousin, a five-state controller, and a register bank — by hand, with numbers you can reproduce on paper. Station 6, static timing analysis, is where the discipline’s price is named: section 4 sums the flagship’s budget to 18.0 ns and prices the two classic cures in a sentence each. Cost first, then speed — the engineer’s oldest pair of questions, now in the mapper’s own numbers.',
+    text: 'Two of the seven stations, though, are not merely stops on a tour — they are where a designer’s judgement lives, and each earns its own section. Station 3, technology mapping, is where the fabric’s arithmetic bites: section 3 maps a full adder, a 32-bit ripple-carry flagship, its 4-bit cousin, a five-state controller, and a register bank — by hand, with numbers you can reproduce on paper. Station 6, static timing analysis, is where the discipline’s price is named: section 4 sums the flagship’s budget to 18.0 ns and prices the two classic cures in a sentence each. Cost first, then speed. They are the engineer’s oldest pair of questions, now in the mapper’s own numbers.',
   },
 ]
 
@@ -2323,20 +2353,20 @@ ${inner}
 export const blocks93b: Block[] = [
   {
     kind: 'heading',
-    text: 'The Arithmetic of Mapping',
+    text: 'The Arithmetic of Mapping: What Each Piece Costs',
   },
   {
     kind: 'para',
-    text: 'Station 3’s question is the oldest one in logic design — *what does it cost?* — asked at LUT granularity, and 9.2’s LUT law is the whole tariff. A k-input LUT holds $2^k$ configuration bits, and because those bits *are* a truth table, any one of the $2^{2^k}$ Boolean functions of k variables fits: all 16 two-input functions, all 256 three-input functions, all 65,536 four-input functions, one 4-LUT each. Mapping is therefore mostly an exercise in counting inputs — and when a function’s inputs are few, the arithmetic is honest, exact, and small enough to do on paper. We start with the smallest useful datapath there is: one bit of an adder.',
+    text: 'Station 3’s question is the oldest one in logic design — *what does it cost?* — now asked at LUT granularity, and 9.2’s LUT law is the whole tariff. A k-input LUT holds $2^k$ configuration bits, and because those bits *are* a truth table, any one of the $2^{2^k}$ Boolean functions of k variables fits: all 16 two-input functions, all 256 three-input functions, all 65,536 four-input functions, one 4-LUT each. So mapping is mostly an exercise in counting inputs. When a function’s inputs are few, the arithmetic is honest, exact, and small enough to do on paper. Where do we start? With the smallest useful datapath there is: one bit of an adder.',
   },
   {
     kind: 'equation',
     latex: 's = a \\oplus b \\oplus c_{\\mathrm{in}}, \\qquad c_{\\mathrm{out}} = a \\cdot b + c_{\\mathrm{in}} \\cdot (a \\oplus b)',
-    note: 'The full adder of chapter 4, arranged as two functions of the same three inputs — the arrangement that decides its LUT bill.',
+    note: 'The full adder of chapter 4, arranged as two functions of the same three inputs — and that arrangement decides its LUT bill.',
   },
   {
     kind: 'para',
-    text: 'Read the two functions as the mapper reads them. The sum $s = a \\oplus b \\oplus c_{\\mathrm{in}}$ depends on exactly three inputs — the two operand bits and the incoming carry — so it is one three-input function. The carry-out $c_{\\mathrm{out}} = a \\cdot b + c_{\\mathrm{in}} \\cdot (a \\oplus b)$ also reads exactly three inputs: it too is one three-input function. Neither needs more than three, so neither needs two LUTs; neither is a constant, so neither needs fewer than one. One bit slice of a ripple-carry adder therefore costs **exactly two 4-LUTs** — one for the sum, one for the carry — with an input pin to spare on each. The fabric also keeps a dedicated carry path beside the general-purpose LUTs for exactly this chain, but the honest census prices the general route: two LUTs, no discount.',
+    text: 'Read the two functions the way the mapper reads them. The sum $s = a \\oplus b \\oplus c_{\\mathrm{in}}$ depends on exactly three inputs — the two operand bits and the incoming carry — so it is one three-input function. The carry-out $c_{\\mathrm{out}} = a \\cdot b + c_{\\mathrm{in}} \\cdot (a \\oplus b)$ also reads exactly three inputs, so it too is one three-input function. Neither needs more than three, so neither needs two LUTs. Neither is a constant, so neither needs fewer than one. So one bit slice of a ripple-carry adder costs **exactly two 4-LUTs** — one for the sum, one for the carry — with an input pin to spare on each. The fabric also keeps a dedicated carry path beside the general-purpose LUTs, built for exactly this chain. But the honest census prices the general route: two LUTs, no discount.',
   },
   {
     kind: 'derivation',
@@ -2346,46 +2376,46 @@ export const blocks93b: Block[] = [
       {
         label: 'Count the sum’s inputs',
         formula: 's = a \\oplus b \\oplus c_{\\mathrm{in}}',
-        explanation: 'The sum reads exactly three signals: the two operand bits and the incoming carry. It is one three-input Boolean function.',
+        explanation: 'The sum reads exactly three signals: the two operand bits and the incoming carry. So it is one three-input Boolean function.',
       },
       {
         label: 'Apply the LUT law',
         formula: '2^4 = 16 \\text{ configuration bits}',
-        explanation: 'A 4-LUT holds 16 configuration bits — its truth table — so any one of the 256 three-input functions fits a single 4-LUT, with one input pin unused.',
+        explanation: 'A 4-LUT holds 16 configuration bits — its whole truth table. So any one of the 256 three-input functions fits a single 4-LUT, with one input pin to spare.',
       },
       {
         label: 'Count the carry’s inputs',
         formula: 'c_{\\mathrm{out}} = a \\cdot b + c_{\\mathrm{in}} \\cdot (a \\oplus b)',
-        explanation: 'The carry-out reads the same three signals: a second three-input function, hence a second 4-LUT.',
+        explanation: 'The carry-out reads the same three signals. It is a second three-input function — hence a second 4-LUT.',
       },
       {
         label: 'Total the slice',
         formula: '1 + 1 = 2 \\text{ LUTs}',
-        explanation: 'No function in the slice needs more than three inputs, so nothing forces a second LUT per function; neither output is free, so nothing removes one. The bill is exact.',
+        explanation: 'No function in the slice needs more than three inputs, so nothing forces a second LUT per function. Neither output is free, so nothing removes one. The bill is exact.',
       },
     ],
-    result: 'One full-adder bit slice = **2 LUTs** — the unit every wider number in this section is built from.',
+    result: 'One full-adder bit slice = **2 LUTs** — the little unit every wider number in this section is built from.',
   },
   {
     kind: 'example',
     title: 'Illustration 1. Map one full-adder slice by hand',
     steps: [
-      'Take the full adder of chapter 4 as the mapper meets it: $s = a \\oplus b \\oplus c_{\\mathrm{in}}$ and $c_{\\mathrm{out}} = a \\cdot b + c_{\\mathrm{in}} \\cdot (a \\oplus b)$, two functions of the same three inputs.',
-      'So fill the sum LUT: its 16 configuration bits hold the truth table of three-input XOR — 000 gives 0, 011 gives 0, 111 gives 1, and so on for all eight rows; the fourth input pin simply never steers.',
+      'Take the full adder of chapter 4, just as the mapper meets it: $s = a \\oplus b \\oplus c_{\\mathrm{in}}$ and $c_{\\mathrm{out}} = a \\cdot b + c_{\\mathrm{in}} \\cdot (a \\oplus b)$ — two functions of the same three inputs.',
+      'So fill the sum LUT: its 16 configuration bits hold the truth table of three-input XOR — 000 gives 0, 011 gives 0, 111 gives 1, and so on for all eight rows. The fourth input pin simply never steers.',
       'Now fill the carry LUT: its 16 bits hold the truth table of the majority-style carry — 011, 101, 110, and 111 all give 1, and the other four rows give 0.',
       'Check the bill: two three-input functions, two 4-LUTs, one spare pin each — and zero flip-flops, because an adder slice is pure combinational logic.',
       'Hence the unit price: 2 LUTs per bit slice, with the fabric’s dedicated carry path available when speed matters more than the general-purpose route.',
     ],
-    answer: 'One bit slice = 2 LUTs; each LUT’s 16 configuration bits are literally the function’s truth table, read out exactly as 5.4 read a ROM.',
+    answer: 'One bit slice = 2 LUTs. Each LUT’s 16 configuration bits are literally the function’s truth table, read out exactly as 5.4 read a ROM.',
   },
   {
     kind: 'para',
-    text: 'Now replicate the slice. A 32-bit ripple-carry adder is 32 such slices chained carry to carry, so the LUT bill is $32 \\times 2 = 64$ LUTs — and the *carry depth* is 32, because the carry-out of slice i is the carry-in of slice i+1, and the last carry cannot arrive until the 31 before it have. Depth, not LUT count, is what station 6 will price. The small cousin behaves identically in miniature: a 4-bit ripple adder costs $4 \\times 2 = 8$ LUTs at a carry depth of 4. Both numbers fall out of the one slice law — an n-bit ripple-carry adder costs $2n$ LUTs and ripples with carry depth $n$: linear cost, linear depth, one law.',
+    text: 'Now replicate the slice. A 32-bit ripple-carry adder is 32 such slices, chained carry to carry, so the LUT bill is $32 \\times 2 = 64$ LUTs — and the *carry depth* is 32. Why 32? The carry-out of slice i is the carry-in of slice i+1, and the last carry cannot arrive until the 31 before it have. Depth, not LUT count, is what station 6 will price. The small cousin behaves the same way in miniature: a 4-bit ripple adder costs $4 \\times 2 = 8$ LUTs at a carry depth of 4. Both numbers fall out of the one slice law. An n-bit ripple-carry adder costs $2n$ LUTs and ripples with carry depth $n$: linear cost, linear depth, one law.',
   },
   {
     kind: 'figure',
     caption:
-      'The 32-bit ripple flagship, mapped. Every slice holds the two LUTs of Illustration 1, and the carry chain walks all 32 slices — the highlighted critical path, launched by the operand registers’ 1.2 ns clk-to-Q, staged at 0.5 ns per carry, and landed at the sum registers’ 0.8 ns setup. The budget line at the bottom sums to 18.0 ns.',
+      'The 32-bit ripple flagship, mapped. Every slice holds the two LUTs of Illustration 1, and the carry chain walks all 32 slices. That highlighted line is the critical path: launched by the operand registers’ 1.2 ns clk-to-Q, staged at 0.5 ns per carry, and landed at the sum registers’ 0.8 ns setup. The budget line at the bottom sums to 18.0 ns.',
     svg: dld93RippleMapSvg(),
   },
   {
@@ -2402,11 +2432,11 @@ export const blocks93b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Sequential designs price by a second law, and 6.3’s state-assignment question returns in modern dress: *how many encoding bits?* Our flagship controller has five states — idle, load, count, verify, done — and a binary encoding needs $b = \\lceil \\log_2 5 \\rceil = 3$ state flip-flops, because two flip-flops offer only $2^2 = 4$ codes, one state short, while three offer $2^3 = 8$. Five of those eight codes are visited; three are never reached, and the mapper treats them as don’t-cares — chapter 4’s don’t-care lessons, folded automatically into smaller next-state equations. The one-hot alternative spends a flip-flop per state — 5 flip-flops, no decoding — trading register width for decode logic, the same trade 6.3 set for hand design. Hence the census line: the state register is 3 flip-flops. The next-state *logic* is priced by the mapper from the state table, which is why the honest LUT entry for the controller is a dash: that count depends on the state diagram’s detail, not on the encoding width.',
+    text: 'Sequential designs price by a second law, and 6.3’s state-assignment question returns in modern dress: *how many encoding bits?* Our flagship controller has five states — idle, load, count, verify, done — and a binary encoding needs $b = \\lceil \\log_2 5 \\rceil = 3$ state flip-flops. Why? Two flip-flops offer only $2^2 = 4$ codes, one state short, while three offer $2^3 = 8$. Five of those eight codes are visited; three are never reached, and the mapper treats them as don’t-cares — chapter 4’s don’t-care lessons, folded automatically into smaller next-state equations. The one-hot alternative spends a flip-flop per state — 5 flip-flops, no decoding — trading register width for decode logic, the same trade 6.3 set for hand design. Hence the census line: the state register is 3 flip-flops. The next-state *logic* is priced by the mapper from the state table, which is why the honest LUT entry for the controller is a dash: that count depends on the state diagram’s detail, not on the encoding width.',
   },
   {
     kind: 'para',
-    text: 'The register bank is the degenerate case that proves the law: n bits of pure storage are n flip-flops and *zero* LUTs — a 32-bit bank is 32 flip-flops and no logic at all, exactly 7.1’s registers and 6.1’s devices with nothing left to map. This is why RTL discipline matters: every posedge block infers a register, so every accidentally re-registered signal quietly adds a column of flip-flops to the bill. The census reads like an accountant’s ledger, and the accountant’s rule is one line: combinational cloud, count the LUTs; state, count the flip-flops.',
+    text: 'The register bank is the case that proves the law: n bits of pure storage are n flip-flops and *zero* LUTs — a 32-bit bank is 32 flip-flops and no logic at all, exactly 7.1’s registers and 6.1’s devices with nothing left to map. This is why RTL discipline matters. Every posedge block infers a register, so every accidentally re-registered signal quietly adds a column of flip-flops to the bill. The census reads like an accountant’s ledger, and the accountant’s rule is one line. Combinational cloud? Count the LUTs. State? Count the flip-flops.',
   },
   {
     kind: 'formula',
@@ -2424,15 +2454,15 @@ export const blocks93b: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'The census habit',
-    text: 'Every number in the census table came from one of four one-line laws: the slice law (2 LUTs per adder bit), the ripple law ($2n$ LUTs at depth $n$), the encoding law ($\\lceil \\log_2 s \\rceil$ flip-flops for s states), and the storage law (n bits, n flip-flops, no LUTs). A designer who prices a design before running the tools reads a synthesis report the way an accountant reads a ledger: the only surprises left are the interesting ones.',
+    text: 'Every number in the census table came from one of four one-line laws. The slice law: 2 LUTs per adder bit. The ripple law: $2n$ LUTs at depth $n$. The encoding law: $\\lceil \\log_2 s \\rceil$ flip-flops for s states. And the storage law: n bits, n flip-flops, no LUTs. A designer who prices a design before running the tools reads a synthesis report the way an accountant reads a ledger. The only surprises left are the interesting ones.',
   },
   {
     kind: 'heading',
-    text: 'The Timing Budget',
+    text: 'The Timing Budget: How Fast Can the Clock Run?',
   },
   {
     kind: 'para',
-    text: 'Station 6 walks every register-to-register path in the placed, routed design and prices it with real delays; the slowest walk is named the critical path, and the clock must respect it. For the 32-bit ripple flagship the walk is short to describe. The path launches at the operand registers: the clock edge appears at the register output after the clk-to-Q delay of 1.2 ns. It then traverses the carry chain — 32 stages at 0.5 ns per stage, the depth the census promised — arriving at the last slice after $32 \\times 0.5 = 16.0$ ns. And it must land: the sum registers require their inputs stable 0.8 ns before the next clock edge, the setup time. The clock period must exceed the total — 7.5’s timing law, now in the mapper’s own numbers.',
+    text: 'Station 6 walks every register-to-register path in the placed, routed design and prices it with real delays; the slowest walk is named the critical path, and the clock must respect it. For the 32-bit ripple flagship the walk is short to describe — think of a relay race. There is a start, a long line of runners, and a finish that must be reached before the whistle blows. The path launches at the operand registers: the clock edge appears at the register output after the clk-to-Q delay of 1.2 ns. It then traverses the carry chain — 32 stages at 0.5 ns per stage, the depth the census promised — arriving at the last slice after $32 \\times 0.5 = 16.0$ ns. And it must land: the sum registers require their inputs stable 0.8 ns before the next clock edge, the setup time. The clock period must exceed the total — 7.5’s timing law, now in the mapper’s own numbers.',
   },
   {
     kind: 'equation',
@@ -2447,22 +2477,22 @@ export const blocks93b: Block[] = [
       {
         label: 'Launch',
         formula: 't_{\\mathrm{co}} = 1.2 \\ \\mathrm{ns}',
-        explanation: 'The path begins when the clock edge drives a and b out of the operand registers — the clk-to-Q delay every launch pays exactly once.',
+        explanation: 'The path begins when the clock edge drives a and b out of the operand registers. This is the clk-to-Q delay, and every launch pays it exactly once.',
       },
       {
         label: 'Traverse',
         formula: '32 \\times 0.5 = 16.0 \\ \\mathrm{ns}',
-        explanation: 'The carry ripples through 32 stages, one per slice, at 0.5 ns each — the depth-32 chain the mapping census drew.',
+        explanation: 'The carry ripples through 32 stages, one per slice, at 0.5 ns each — the depth-32 chain the mapping census drew. Each stage is one short leg of the relay.',
       },
       {
         label: 'Land',
         formula: 't_{\\mathrm{su}} = 0.8 \\ \\mathrm{ns}',
-        explanation: 'The arriving sum must be stable 0.8 ns before the next edge — the setup requirement at the sum registers.',
+        explanation: 'The arriving sum must be stable 0.8 ns before the next edge — the setup requirement at the sum registers. The runner is in position before the whistle.',
       },
       {
         label: 'Total',
         formula: '1.2 + 16.0 + 0.8 = 18.0 \\ \\mathrm{ns}',
-        explanation: 'Three terms, no others: the path holds nothing but the launch, the carry chain, and the landing.',
+        explanation: 'Three terms, no others: the path holds nothing but the launch, the carry chain, and the landing. Start, race, finish.',
       },
     ],
     result: 'The clock period must exceed **18.0 ns** — the ripple discipline’s honest price, and the number station 6 reports as the critical path.',
@@ -2473,25 +2503,25 @@ export const blocks93b: Block[] = [
     steps: [
       'Take the flagship: 64 LUTs, carry depth 32, launched at 1.2 ns, staged at 0.5 ns, landed at 0.8 ns.',
       'So sum the budget: $1.2 + 32 \\times 0.5 + 0.8 = 18.0$ ns — the period must exceed it, which is to say the frequency must stay below about 55.6 MHz.',
-      'Now check the 4-bit cousin with the same launch and landing: $1.2 + 4 \\times 0.5 + 0.8 = 4.0$ ns — the same fixed register overhead wrapped around a quarter of the carry.',
-      'Check the overhead itself: the cousin’s $1.2 + 0.8 = 2.0$ ns is half its whole 4.0 ns budget, but only a ninth of the flagship’s 18.0 ns — depth dominates as n grows.',
-      'Hence the ceiling scales with the adder’s *discipline*, not its LUT count: the flagship holds eight times the cousin’s logic but pays four and a half times its budget, because depth grows linearly while the overhead stays fixed.',
+      'Now check the 4-bit cousin with the same launch and landing: $1.2 + 4 \\times 0.5 + 0.8 = 4.0$ ns. The same fixed register overhead, wrapped around a quarter of the carry.',
+      'Check the overhead itself: the cousin’s $1.2 + 0.8 = 2.0$ ns is half its whole 4.0 ns budget, but only a ninth of the flagship’s 18.0 ns. Depth dominates as n grows.',
+      'Hence the ceiling scales with the adder’s *discipline*, not its LUT count. The flagship holds eight times the cousin’s logic but pays four and a half times its budget, because depth grows linearly while the overhead stays fixed.',
     ],
-    answer: 'The 32-bit ripple needs T > 18.0 ns (below about 55.6 MHz); the 4-bit cousin needs T > 4.0 ns — and the difference is depth, not logic.',
+    answer: 'The 32-bit ripple needs T > 18.0 ns (below about 55.6 MHz); the 4-bit cousin needs T > 4.0 ns. The difference is depth, not logic.',
   },
   {
     kind: 'para',
-    text: 'Chapter 4’s cost law chose ripple-carry for its small gate count, and the fabric honours that judgement: 64 LUTs is a modest bill. But the fabric re-prices the other half of the trade, because the timing budget is a *depth* charge, not a logic charge — and ripple’s depth is its discipline. The two classic cures, priced in a sentence each. *Pipelining* registers the middle of the chain: cut the 32-bit carry with a pipeline register after 16 slices and the worst stage becomes $1.2 + 16 \\times 0.5 + 0.8 = 10.0$ ns — roughly half the ceiling, bought with 32 more flip-flops and one extra cycle of latency. *Carry-look-ahead* computes blocks of carries in parallel instead of waiting for the ripple: the depth falls from 32 stages to a handful of wide functions, and the LUT bill rises to pay for the width — 4.2’s trade, unchanged since chapter 4, now invoiced in LUTs. In both cures the two laws of this lesson move in opposite directions: the depth falls; the station count does not — the flow runs all seven stations identically either way.',
+    text: 'Chapter 4’s cost law chose ripple-carry for its small gate count, and the fabric honours that judgement: 64 LUTs is a modest bill. But the fabric re-prices the other half of the trade, because the timing budget is a *depth* charge, not a logic charge — and ripple’s depth is its discipline. Here are the two classic cures, priced in a sentence each. *Pipelining* registers the middle of the chain: cut the 32-bit carry with a pipeline register after 16 slices, and the worst stage becomes $1.2 + 16 \\times 0.5 + 0.8 = 10.0$ ns — roughly half the ceiling, bought with 32 more flip-flops and one extra cycle of latency. *Carry-look-ahead* computes blocks of carries in parallel instead of waiting for the ripple: the depth falls from 32 stages to a handful of wide functions, and the LUT bill rises to pay for the width — 4.2’s trade, unchanged since chapter 4, now invoiced in LUTs. In both cures the two laws of this lesson move in opposite directions. The depth falls. The station count does not — the flow runs all seven stations identically either way.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The tool maps what you wrote — including its discipline',
-    text: 'Synthesis will cheerfully hand you 64 LUTs of ripple-carry and then report an 18.0 ns ceiling, because the tool’s loyalty is to your RTL, not to your intent. The arithmetic of section 3 told you the LUT bill before the tools ran; the sum of this section told you the speed before the tools ran. A designer who cannot predict either number is not reading a synthesis report — merely admiring it.',
+    text: 'Synthesis will cheerfully hand you 64 LUTs of ripple-carry and then report an 18.0 ns ceiling, because the tool’s loyalty is to your RTL, not to your intent. The arithmetic of section 3 told you the LUT bill before the tools ran. The sum of this section told you the speed before the tools ran. A designer who cannot predict either number is not reading a synthesis report — merely admiring it.',
   },
   {
     kind: 'para',
-    text: 'Notice, though, what the budget argument quietly assumed: that the mapped netlist is *the same machine* as the RTL, and that the behaviour you simulated is the behaviour the fabric will show. Both assumptions are exactly that — assumptions — until something verifies them. That something is the verification craft, and it is the last system this chapter has to teach: five verifiers, five different questions, one habit.',
+    text: 'Notice, though, what the budget argument quietly assumed: that the mapped netlist is *the same machine* as the RTL, and that the behaviour you simulated is the behaviour the fabric will show. Both assumptions are exactly that — assumptions — until something verifies them. That something is the verification craft, and it is the last system this chapter has to teach. Five verifiers, five different questions, one habit.',
   },
 ]
 
@@ -2648,10 +2678,10 @@ export function dld93CoverageSvg(): string {
 }
 
 export const blocks93c: Block[] = [
-  { kind: 'heading', text: "The verification craft" },
+  { kind: 'heading', text: "The Verification Craft: Five Questions, Five Checkers" },
   {
     kind: 'para',
-    text: "The seven stations turn RTL into a bitstream, and the arithmetic and the timing budget priced the two stations that dominate the bill. But a mapping you cannot check is a guess wearing a progress bar, so the industrial flow keeps a second census beside the first: five verification witnesses, each answering one question none of the others can. The stations ask *what does it cost?*; the witnesses ask *does it behave?*, *did the tests reach everything?*, *is it still the same machine?*, *how fast can the clock run?* and *does it still behave when the delays are real?*.",
+    text: "The seven stations turn RTL into a bitstream, and the arithmetic and the timing budget priced the two stations that dominate the bill. But a mapping you cannot check is a guess wearing a progress bar. So the industrial flow keeps a second census beside the first: five verification witnesses, each answering one question none of the others can. The stations ask *what does it cost?* The witnesses ask *does it behave?*, *did the tests reach everything?*, *is it still the same machine?*, *how fast can the clock run?* and *does it still behave when the delays are real?*.",
   },
   {
     kind: 'list',
@@ -2666,7 +2696,7 @@ export const blocks93c: Block[] = [
   },
   {
     kind: 'para',
-    text: "Recall the two readers from 9.1: the same Verilog text is read by a *simulator*, which executes it event by event, and by a *synthesiser*, which maps it onto the fabric's primitives. The testbench is a module written for the first reader only. Inside it, everything the IEEE 1364.1 synthesis subset forbids — the number-sign delay, the initial block, file output, the loop without a clock bound — is not merely legal but the whole point: this is the code that makes simulated time happen. The testbench instantiates the device under test (the DUT — our 3-bit up counter from 9.1, the register-transfer notation of 7.4 written as code, whose next-state equations $D_0 = Q_0'$, $D_1 = Q_1 \\oplus Q_0$ and $D_2 = Q_2 \\oplus (Q_1 \\cdot Q_0)$ are 6.4's K-map results). It generates the clock. It choreographs the stimulus. And — the organ that separates a testbench from a random number generator — it checks what comes back.",
+    text: "Picture a school play. The design under test is the cast on stage. The testbench is the teacher at the side: it rings the bell, hands out the lines, and checks every scene against the script. Now recall the two readers from 9.1: the same Verilog text is read by a *simulator*, which executes it event by event, and by a *synthesiser*, which maps it onto the fabric's primitives. The testbench is a module written for the first reader only. Inside it, everything the IEEE 1364.1 synthesis subset forbids — the number-sign delay, the initial block, file output, the loop without a clock bound — is not merely legal but the whole point. This is the code that makes simulated time happen. The testbench instantiates the device under test (the DUT — our 3-bit up counter from 9.1, the register-transfer notation of 7.4 written as code, whose next-state equations $D_0 = Q_0'$, $D_1 = Q_1 \\oplus Q_0$ and $D_2 = Q_2 \\oplus (Q_1 \\cdot Q_0)$ are 6.4's K-map results). It generates the clock. It choreographs the stimulus. And — the organ that separates a testbench from a random number generator — it checks what comes back.",
   },
   {
     kind: 'algorithm',
@@ -2690,11 +2720,11 @@ export const blocks93c: Block[] = [
   },
   {
     kind: 'para',
-    text: "Three organs, in the order the skeleton shows them. The clock generator is an always block that toggles the clock every 5 ns — a 10 ns period, an infinite loop the simulator runs happily and no synthesiser would ever accept. The stimulus holds reset across two active edges and then releases the counter into twelve free edges. The checker is the interesting one. It compares the DUT's count against a reference written from the specification — reset holds 0, otherwise add 1 modulo 8 — and never against a copy of the DUT's own code, because a bug copied into the reference passes twice. It samples at the falling edge, half a period clear of the active edge, so every comparison reads a settled value. One honest wrinkle deserves its sentence: the count register is unknown until the first active edge clocks the reset through — an unknown value before the first clock is normal Verilog, not a fault — and our checker's first falling edge conveniently arrives only after that edge has done its work.",
+    text: "Three organs, in the order the skeleton shows them. The clock generator is an always block that toggles the clock every 5 ns — a 10 ns period, an infinite loop the simulator runs happily and no synthesiser would ever accept. The stimulus holds reset across two active edges, then releases the counter into twelve free edges. The checker is the interesting one. It compares the DUT's count against a reference written from the specification — reset holds 0, otherwise add 1 modulo 8 — and never against a copy of the DUT's own code. Why not? A bug copied into the reference passes twice. It samples at the falling edge, half a period clear of the active edge, so every comparison reads a settled value. One honest wrinkle deserves its sentence: the count register is unknown until the first active edge clocks the reset through. An unknown value before the first clock is normal Verilog, not a fault — and our checker's first falling edge conveniently arrives only after that edge has done its work.",
   },
   {
     kind: 'figure',
-    caption: "The testbench panel. Around the DUT: the stimulus (reset across two edges, then twelve free edges), the clock generator (a 10 ns period) and the checker (the reference law and the comparison at every negedge). Below, the run itself — the count reads unknown until the first active edge, rests at 0 through reset, walks the orbit 1…7, wraps to 0 on the eighth free edge, and ends at 4.",
+    caption: "The testbench panel. Around the DUT: the stimulus (reset across two edges, then twelve free edges), the clock generator (a 10 ns period) and the checker (the reference law, and the comparison at every negedge). Below sits the run itself — the count reads unknown until the first active edge, rests at 0 through reset, walks the orbit 1…7, wraps to 0 on the eighth free edge, and ends at 4.",
     svg: dld93TestbenchSvg(),
   },
   {
@@ -2705,57 +2735,57 @@ export const blocks93c: Block[] = [
       "So the expected orbit is forced: after reset the count leaves 000, and each free edge adds 1 modulo 8, giving the twelve values $1, 2, 3, 4, 5, 6, 7$, the wrap to $0$, then $1, 2, 3, 4$.",
       "Now watch the eighth free edge: before it the count is $111_2$, and the increment arm computes $111_2 + 1 = 1000_2$ — three bits keep $000_2$, exactly the reference's $(7 + 1) \\bmod 8 = 0$.",
       "Check every falling edge of the run: fourteen comparisons against the reference, and every one of them matched — two during reset, twelve across the free run, the wrap included.",
-      "Hence the testbench's verdict for this run: the machine behaved, for every cycle driven. That last clause is the honesty clause — fourteen cycles is a sample, not a certificate — and it is exactly why the census continues with coverage, equivalence, timing analysis and the gate-level re-run.",
+      "Hence the testbench's verdict for this run: the machine behaved, for every cycle driven. That last clause is the honesty clause. Fourteen cycles is a sample, not a certificate — and it is exactly why the census continues with coverage, equivalence, timing analysis and the gate-level re-run.",
     ],
-    answer: "The checker witnesses the whole free orbit — including the wrap on the eighth free edge — and reports zero mismatches; what it certifies is the fourteen cycles driven, no more.",
+    answer: "The checker witnesses the whole free orbit — including the wrap on the eighth free edge — and reports zero mismatches. What it certifies is the fourteen cycles driven, no more.",
   },
   {
     kind: 'para',
-    text: "A testbench answers *does it behave?* only for the cycles it actually drove, and a percentage is the honest way to say how much that was. Code coverage instruments the RTL and reports three fractions: the statements that executed at least once, the branch outcomes actually taken, and the states actually visited. Our counter makes all three census-able by hand. Its always block has three executable arms — the reset arm, the wrap arm and the increment arm. Its branch points have four outcomes — rst taken and not taken, wrap taken and not taken. Its state register has 8 states.",
+    text: "A testbench answers *does it behave?* only for the cycles it actually drove, and a percentage is the honest way to say how much that was. Code coverage instruments the RTL and reports three fractions: the statements that executed at least once, the branch outcomes actually taken, and the states actually visited. Our counter lets us do all three by hand. Its always block has three executable arms — the reset arm, the wrap arm and the increment arm. Its branch points have four outcomes — rst taken and not taken, wrap taken and not taken. Its state register has 8 states.",
   },
   {
     kind: 'callout',
     tone: 'definition',
     title: "Code coverage, honestly defined",
-    text: "Line coverage is the fraction of executable statements that ran at least once; branch coverage, the fraction of if and case directions actually taken; state coverage, the fraction of a machine's states actually visited. All three are properties of the tests, not of the design: 100% line coverage certifies that every statement ran, not that any statement was right. A checker compared against a wrong reference earns 100% just as happily.",
+    text: "Line coverage is the fraction of executable statements that ran at least once; branch coverage, the fraction of if and case directions actually taken; state coverage, the fraction of a machine's states actually visited. In five-year-old words: coverage is the checklist after a treasure hunt — it says which hiding places the searchers actually looked in, never whether the treasure was found. All three are properties of the tests, not of the design: 100% line coverage certifies that every statement ran, not that any statement was right. A checker compared against a wrong reference earns 100% just as happily.",
   },
   {
     kind: 'para',
-    text: "Now make the run impatient: shorten the free run from twelve edges to five. The counter walks 001, 010, 011, 100, 101 and stops — six of its eight states; the states 110 and 111 stay dark. Because the count never reaches 111, the wrap arm never executes: 2 of the 3 arms ran. Of the four branch outcomes, three were taken — reset both ways, and the wrap not taken — while the wrap direction never fired: 3 of 4. The tool prints the report shown below: lines 2 of 3 (67%), branches 3 of 4 (75%), states 6 of 8 (75%). Restore the twelve-edge run and all three bars close to 100% — and the honest sentence survives the change: the report certifies what the tests reached, never what the machine does.",
+    text: "Now make the run impatient: shorten the free run from twelve edges to five. The counter walks 001, 010, 011, 100, 101 and stops — six of its eight states. The states 110 and 111 stay dark. Because the count never reaches 111, the wrap arm never executes: 2 of the 3 arms ran. Of the four branch outcomes, three were taken — reset both ways, and the wrap not taken — while the wrap direction never fired: 3 of 4. The tool prints the report shown below: lines 2 of 3 (67%), branches 3 of 4 (75%), states 6 of 8 (75%). Restore the twelve-edge run, and all three bars close to 100% — and the honest sentence survives the change: the report certifies what the tests reached, never what the machine does.",
   },
   {
     kind: 'figure',
-    caption: "The impatient five-edge coverage report. The wrap arm never ran (lines 2 of 3), the wrap direction was never taken (branches 3 of 4), and the states 110 and 111 were never visited (states 6 of 8).",
+    caption: "The impatient five-edge coverage report. The wrap arm never ran (lines 2 of 3). The wrap direction was never taken (branches 3 of 4). And the states 110 and 111 were never visited (states 6 of 8).",
     svg: dld93CoverageSvg(),
   },
   {
     kind: 'para',
-    text: "Coverage counts what a sample touched; the flow's middle stations need a stronger witness. After synthesis rewrites the RTL as a netlist of gates, and again after technology mapping re-expresses those gates as LUTs and flip-flops, something must certify that the mapping changed the machine's form without changing its function. Simulation cannot: our counter's complete transition table has 16 rows — 8 states times 2 values of rst — and a testbench drives 14 of them at best in the run above, while the flagship adder faces two 32-bit operands, $2^{64}$ input combinations, a number no regression run will ever enumerate. Formal equivalence checking takes the other road: it treats both descriptions as functions, and proves them equal.",
+    text: "Coverage counts what a sample touched; the flow's middle stations need a stronger witness. After synthesis rewrites the RTL as a netlist of gates, and again after technology mapping re-expresses those gates as LUTs and flip-flops, something must certify that the mapping changed the machine's form without changing its function. Simulation cannot. Our counter's complete transition table has 16 rows — 8 states times 2 values of rst — and a testbench drives 14 of them at best in the run above, while the flagship adder faces two 32-bit operands: $2^{64}$ input combinations, a number no regression run will ever enumerate. Formal equivalence checking takes the other road: it treats both descriptions as functions, and proves them equal.",
   },
   {
     kind: 'callout',
     tone: 'theorem',
     title: "Equivalence checking is a theorem, not a test",
-    text: "The prover establishes that the RTL and the mapped netlist compute identical next-state and output functions for every input combination and every state — all 16 rows for the counter, all $2^{64}$ for the adder. A failed test witnesses a bug; a passed test proves only that the sampled cases behaved. A proof needs no samples at all: synthesis may rewrite, restructure or share logic as freely as it likes, and the theorem still holds as long as the functions stay equal.",
+    text: "The prover establishes that the RTL and the mapped netlist compute identical next-state and output functions for every input combination and every state — all 16 rows for the counter, all $2^{64}$ for the adder. In five-year-old words: a test tastes a few cookies from the batch; a proof checks the whole recipe, so you know about every cookie without tasting one. A failed test witnesses a bug; a passed test proves only that the sampled cases behaved. A proof needs no samples at all: synthesis may rewrite, restructure or share logic as freely as it likes, and the theorem still holds as long as the functions stay equal.",
   },
   {
     kind: 'para',
-    text: "The fourth witness owns the question the simulator cannot touch. An RTL simulation knows simulated time — our clock ticks every 10 ns — but the RTL model itself carries no propagation delays: the count changes the instant the edge fires, as if every gate were infinitely fast. So no number of runs can say how fast the clock may be allowed to run. Static timing analysis answers by arithmetic instead: it walks every register-to-register path in the mapped design and prices the slowest one — the timing law the book has carried since 7.5, now enforced by a tool. On the flagship of the timing-budget section the walk was $32 \\times 0.5 + 1.2 + 0.8 = 18.0$ ns: 32 carry stages at 0.5 ns, launched by a 1.2 ns clk-to-Q and captured against a 0.8 ns setup. Placement and routing then make the answer real — once station 5 has poured the wires, the walk re-prices every path with the routed wire delays included, and names the critical one. Timing analysis is the verifier standing behind stations 4 through 6.",
+    text: "The fourth witness owns the question the simulator cannot touch. An RTL simulation knows simulated time — our clock ticks every 10 ns — but the RTL model itself carries no propagation delays: the count changes the instant the edge fires, as if every gate were infinitely fast. So no number of runs can say how fast the clock may be allowed to run. Static timing analysis answers by arithmetic instead: it walks every register-to-register path in the mapped design and prices the slowest one — the timing law the book has carried since 7.5, now enforced by a tool. On the flagship of the timing-budget section the walk was $32 \\times 0.5 + 1.2 + 0.8 = 18.0$ ns: 32 carry stages at 0.5 ns, launched by a 1.2 ns clk-to-Q and captured against a 0.8 ns setup. Placement and routing then make the answer real. Once station 5 has poured the wires, the walk re-prices every path with the routed wire delays included, and names the critical one. Timing analysis is the verifier standing behind stations 4 through 6.",
   },
   {
     kind: 'para',
-    text: "The fifth witness re-runs the same testbench against a different machine. After routing, the design exists as a netlist of the fabric's actual LUTs and flip-flops, and every cell carries the delay the timing walk measured. In this gate-level simulation the model finally has physics: signals take time to travel, and a cloud of logic does not land all at once. Here — and only here — chapter 8's hazards surface. The static hazard of 8.2: one input change reaches a gate by two paths of different length, and the output pulses briefly before settling to the value it held all along. The zero-delay RTL model could not show it, because in that model every path has the same length, namely zero. Our checker's falling-edge discipline is what keeps the pulse from being read as a failure — a glitch lives in the first nanoseconds after the active edge, and the checker samples half a period away.",
+    text: "The fifth witness re-runs the same testbench against a different machine. After routing, the design exists as a netlist of the fabric's actual LUTs and flip-flops, and every cell carries the delay the timing walk measured. In this gate-level simulation the model finally has physics: signals take time to travel, and a cloud of logic does not land all at once. Here — and only here — chapter 8's hazards surface. The static hazard of 8.2: one input change reaches a gate by two paths of different length, and the output pulses briefly before settling to the value it held all along. The zero-delay RTL model could not show it, because in that model every path has the same length, namely zero. Our checker's falling-edge discipline is what keeps the pulse from being read as a failure. A glitch lives in the first nanoseconds after the active edge, and the checker samples half a period away.",
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: "Where 8.2's hazards live",
-    text: "Chapter 8 met the static hazard as a paper exercise on a gate circuit. In the flow it has an exact address: the post-route netlist, run gate-level with real delays. The RTL testbench cannot see the pulse; the gate-level re-run cannot miss it. And at scale — when the design is thousands of LUTs deep — nobody runs the experiment at all, and static timing analysis prices the paths instead. The census's five witnesses divide the labour; no one of them sees the whole machine.",
+    text: "Chapter 8 met the static hazard as a paper exercise on a gate circuit. In the flow it has an exact address: the post-route netlist, run gate-level with real delays. The RTL testbench cannot see the pulse; the gate-level re-run cannot miss it. And at scale — when the design is thousands of LUTs deep — nobody runs the experiment at all, and static timing analysis prices the paths instead. The census's five witnesses divide the labour. No one of them sees the whole machine.",
   },
-  { kind: 'heading', text: "The open-tool census" },
+  { kind: 'heading', text: "The open-tool census: the same flow, no licence" },
   {
     kind: 'para',
-    text: "The seven stations and the five witnesses are a method, not a product, and the proof is that the whole chain runs on open tools, without a single licence. The open-tool census names four. Yosys reads the design, lints it against the synthesizable subset, synthesises the RTL to a netlist and maps it to LUTs and flip-flops — stations 1 through 3. nextpnr places the mapped blocks, routes the wires through the switch boxes, runs the timing walk and writes the configuration bitstream — stations 4 through 7. Verilator and Icarus Verilog are the simulators — the first reader of the two-readers census — and between them they cover both simulation duties of the verification census: the RTL testbench before mapping, and the gate-level re-run against the annotated netlist after routing.",
+    text: "The seven stations and the five witnesses are a method, not a product. And the proof? The whole chain runs on open tools, without a single licence. The open-tool census names four. Yosys reads the design, lints it against the synthesizable subset, synthesises the RTL to a netlist and maps it to LUTs and flip-flops — stations 1 through 3. nextpnr places the mapped blocks, routes the wires through the switch boxes, runs the timing walk and writes the configuration bitstream — stations 4 through 7. Verilator and Icarus Verilog are the simulators — the first reader of the two-readers census — and between them they cover both simulation duties of the verification census: the RTL testbench before mapping, and the gate-level re-run against the annotated netlist after routing.",
   },
   {
     kind: 'table',
@@ -2770,12 +2800,12 @@ export const blocks93c: Block[] = [
   },
   {
     kind: 'para',
-    text: "Between the two simulators the division is temperament: Verilator compiles the design ahead of time and runs it at speed, which is what a long regression — the same tests re-run after every edit — wants; Icarus Verilog interprets event by event, which is what a small design under a desk lamp wants. The vendor suites deserve exactly one sentence, and here it is: they run the same seven stations with their own solvers behind the licences. For the craft, the census carries a quieter moral — the tools are interchangeable because the method is the content. Learn the stations and the witnesses, and any vendor's manual becomes a dictionary, not a textbook; and a student with Yosys, nextpnr and a simulator can drive Verilog to bitstream — write, map, check, prove, price — without asking anyone's permission.",
+    text: "Between the two simulators the division is temperament. Verilator compiles the design ahead of time and runs it at speed — that is what a long regression wants, the same tests re-run after every edit. Icarus Verilog interprets event by event — that is what a small design under a desk lamp wants. The vendor suites deserve exactly one sentence, and here it is: they run the same seven stations with their own solvers behind the licences. For the craft, the census carries a quieter moral — the tools are interchangeable because the method is the content. Learn the stations and the witnesses, and any vendor's manual becomes a dictionary, not a textbook. And a student with Yosys, nextpnr and a simulator can drive Verilog to bitstream — write, map, check, prove, price — without asking anyone's permission.",
   },
   { kind: 'heading', text: "The close: a chain of mappings, each with its verifier" },
   {
     kind: 'para',
-    text: "Read the lesson's engine one last time and it compresses to a single sentence: the synthesis flow is a chain of mappings, each followed by a verifier. Synthesis asks *what does it cost?* — and the LUT arithmetic of the mapping section answered in hardware: 2 LUTs a bit slice, 64 for the 32-bit ripple, 8 for the 4-bit cousin, 3 flip-flops for 5 states. The testbench asks *does it behave?* — for the cycles driven, as far as the sample reaches. Equivalence asks *is it still the same machine?* — and answers with a theorem over all inputs. Timing analysis asks *how fast?* — and answers with a sum, 18.0 ns on the flagship. Gate-level simulation asks *does it still behave with real delays?* — and lets chapter 8's hazards testify. Even the bitstream has its arithmetic: $2^k$ configuration bits per LUT, streamed to the chip at station 7 — and the 16 bits of the 4-LUT are exactly 5.4's 16 ROM words for a 4-input truth table, now scattered across the fabric.",
+    text: "Read the lesson's engine one last time, and it compresses to a single sentence: the synthesis flow is a chain of mappings, each followed by a verifier. Synthesis asks *what does it cost?* — and the LUT arithmetic of the mapping section answered in hardware: 2 LUTs a bit slice, 64 for the 32-bit ripple, 8 for the 4-bit cousin, 3 flip-flops for 5 states. The testbench asks *does it behave?* — for the cycles driven, as far as the sample reaches. Equivalence asks *is it still the same machine?* — and answers with a theorem over all inputs. Timing analysis asks *how fast?* — and answers with a sum, 18.0 ns on the flagship. Gate-level simulation asks *does it still behave with real delays?* — and lets chapter 8's hazards testify. Even the bitstream has its arithmetic: $2^k$ configuration bits per LUT, streamed to the chip at station 7. And the 16 bits of the 4-LUT are exactly 5.4's 16 ROM words for a 4-input truth table, now scattered across the fabric.",
   },
   {
     kind: 'table',
@@ -2793,20 +2823,20 @@ export const blocks93c: Block[] = [
     kind: 'callout',
     tone: 'exam',
     title: "The GATE lens: two numerical marks",
-    text: "The exam's Digital Logic section names HDL basics, PLD architectures and the design flow — and two of this lesson's numbers come up as fast arithmetic. The LUT count: a full adder is two 3-input functions, so 2 LUTs a slice; the 32-bit ripple is 64 LUTs at carry depth 32; the 4-bit cousin is 8 LUTs at depth 4; and 5 controller states need $\\lceil \\log_2 5 \\rceil = 3$ flip-flops — 6.3's state-assignment question returning as an encoding-width question. The timing sum: $32 \\times 0.5 + 1.2 + 0.8 = 18.0$ ns. Drill both until they are reflexes — they are marks, not mysteries.",
+    text: "The exam's Digital Logic section names HDL basics, PLD architectures and the design flow — and two of this lesson's numbers come up as fast arithmetic. The LUT count: a full adder is two 3-input functions, so 2 LUTs a slice; the 32-bit ripple is 64 LUTs at carry depth 32; the 4-bit cousin is 8 LUTs at depth 4; and 5 controller states need $\\lceil \\log_2 5 \\rceil = 3$ flip-flops — 6.3's state-assignment question returning as an encoding-width question. The timing sum: $32 \\times 0.5 + 1.2 + 0.8 = 18.0$ ns. Drill both until they are reflexes. They are marks, not mysteries.",
   },
   {
     kind: 'para',
-    text: "Where does the flow ship? Forward into computer organisation, where this logic becomes architecture: the 64-LUT adder is an ALU slice waiting for a datapath; the $n$-bit register bank — $n$ flip-flops and not one LUT — is a register file; the 3-flip-flop controller is a control unit. The architect is the customer of the flow: somebody hands over a mapped, verified, timed data path and says *make it compute*. And forward to chapter 10, which steps back over the whole staircase the book has climbed — gates, combinational blocks, sequential machines, memory, programmable fabric, and now the flow itself — and shows the whole book as one narrative with one moral: every layer of the tower is logic, mapped and verified.",
+    text: "Where does the flow ship? Forward into computer organisation, where this logic becomes architecture: the 64-LUT adder is an ALU slice waiting for a datapath; the $n$-bit register bank — $n$ flip-flops and not one LUT — is a register file; the 3-flip-flop controller is a control unit. The architect is the customer of the flow: somebody hands over a mapped, verified, timed data path and says *make it compute*. And forward to chapter 10, which steps back over the whole staircase the book has climbed — gates, combinational blocks, sequential machines, memory, programmable fabric, and now the flow itself. It shows the whole book as one story with one moral: every layer of the tower is logic, mapped and verified.",
   },
   {
     kind: 'para',
-    text: "So the chapter's arc closes: 9.1 wrote the code, 9.2 bought the fabric, 9.3 ran the flow. Every station was a mapping; behind every mapping stood a verifier. Write, map, check, prove, price — and check again. That is the modern craft of digital logic, and the tools, open or licensed, merely speed it up.",
+    text: "So the chapter's arc closes: 9.1 wrote the code, 9.2 bought the fabric, 9.3 ran the flow. Every station was a mapping. Behind every mapping stood a verifier. Write, map, check, prove, price — and check again. That is the modern craft of digital logic, and the tools, open or licensed, merely speed it up.",
   },
   {
     kind: 'terms',
     items: [
-      { term: "Testbench", def: "a companion module, written in the full language, that generates the clock, drives the stimulus and checks the outputs of a design in simulation; the synthesiser never reads it." },
+      { term: "Testbench", def: "a companion module, written in the full language. It generates the clock, drives the stimulus and checks the outputs of a design in simulation — and the synthesiser never reads it." },
       { term: "Device under test", def: "the design module the testbench instantiates and verifies — here, the 3-bit up counter of 9.1." },
       { term: "Code coverage", def: "the fraction of a design's executable statements, branch outcomes and states that a test suite actually reached — a property of the tests, not of the design." },
       { term: "Equivalence checking", def: "a formal proof that two circuit descriptions compute identical functions over every input combination — a theorem, not a test." },
@@ -2829,7 +2859,7 @@ export const blocks93c: Block[] = [
           "The testbench is read only by the simulator — the subset governs what the synthesiser must accept in the design, and the testbench is not part of the design.",
         ],
         answer: 4,
-        explain: "The 1364.1 subset is a contract between the design module and the synthesiser; the testbench is a companion module whose only reader is the simulator — the first of the two readers from 9.1. Option 0 has it backwards: a conforming synthesiser must reject, not absorb, a delay. Option 1 confuses simulated time with hardware — delays do not become gates. Option 2 reverses the instantiation: the testbench instantiates the DUT, never the reverse. Option 3 invents a target distinction; the subset is about constructs, and it is the testbench's non-design status, not its target, that exempts it.",
+        explain: "The 1364.1 subset is a contract between the design module and the synthesiser. The testbench is a companion module whose only reader is the simulator — the first of the two readers from 9.1. Option 0 has it backwards: a conforming synthesiser must reject, not absorb, a delay. Option 1 confuses simulated time with hardware — delays do not become gates. Option 2 reverses the instantiation: the testbench instantiates the DUT, never the reverse. Option 3 invents a target distinction. The subset is about constructs, and it is the testbench's non-design status, not its target, that exempts it.",
       },
       {
         q: "The impatient five-edge run reports line coverage of 2 of 3 — the wrap arm never executed. In general, what does a 100% line-coverage figure certify?",
@@ -2841,7 +2871,7 @@ export const blocks93c: Block[] = [
           "Every state of the design was compared against a reference and matched.",
         ],
         answer: 0,
-        explain: "Coverage is a reach metric: 100% line coverage means every statement executed at least once. Option 1 is exhaustive verification — the equivalence prover's territory, and no finite test run gets there. Option 2 is the equivalence checker's theorem, which coverage neither states nor implies. Option 3 belongs to static timing analysis, which is indifferent to which lines ran. Option 4 conflates state coverage — states visited — with checking: a run can visit all 8 states and still compare against a wrong reference.",
+        explain: "Coverage is a reach metric: 100% line coverage means every statement executed at least once. Option 1 is exhaustive verification — the equivalence prover's territory, and no finite test run gets there. Option 2 is the equivalence checker's theorem, which coverage neither states nor implies. Option 3 belongs to static timing analysis, which is indifferent to which lines ran. Option 4 conflates state coverage — states visited — with checking. A run can visit all 8 states and still compare against a wrong reference.",
       },
       {
         q: "Technology mapping has just re-expressed the counter as LUTs and flip-flops, and formal equivalence checking returns PASS. What has been established?",
@@ -2853,7 +2883,7 @@ export const blocks93c: Block[] = [
           "The netlist and the RTL compute identical next-state and output functions for every input and every state — a theorem over the complete table.",
         ],
         answer: 4,
-        explain: "Equivalence checking is a proof, not a sample: it establishes function equality over all cases — all 16 transition rows of the counter, not merely the driven ones. Option 0 describes gate-level simulation, which re-runs vectors; the proof needs none. Option 1 is wrong twice: the RTL has no speed to compare against, and equivalence says nothing about timing — that is the timing walk's question. Option 2 is the most a testbench could claim — agreement on a sample — which is precisely what the theorem goes beyond. Option 3 confuses a proof with a cost report; the prover compares functions, not LUT counts, and a correct mapping is free to change them.",
+        explain: "Equivalence checking is a proof, not a sample: it establishes function equality over all cases — all 16 transition rows of the counter, not merely the driven ones. Option 0 describes gate-level simulation, which re-runs vectors. The proof needs none. Option 1 is wrong twice: the RTL has no speed to compare against, and equivalence says nothing about timing — that is the timing walk's question. Option 2 is the most a testbench could claim — agreement on a sample — which is precisely what the theorem goes beyond. Option 3 confuses a proof with a cost report. The prover compares functions, not LUT counts, and a correct mapping is free to change them.",
       },
       {
         q: "On the pinned fabric prices — 1.2 ns clk-to-Q, 0.5 ns per carry stage, 0.8 ns setup — what ceiling does static timing analysis report for the 32-bit ripple flagship's clock period?",
@@ -2882,7 +2912,7 @@ export const blocks93c: Block[] = [
               "Take the orbit: reset leaves the counter in state 000, and every free edge adds 1 modulo 8.",
               "So five free edges walk through 001, 010, 011, 100 and 101 — six distinct states visited.",
               "Now the fraction: 6 of the 8 states is 75%; the states 110 and 111 stay dark.",
-              "Check the arms: the reset arm ran during reset, the increment arm ran on all five edges — but the wrap arm, the one that fires when the count reaches 111, never ran, because the count never got there.",
+              "Check the arms: the reset arm ran during reset, and the increment arm ran on all five edges. But the wrap arm — the one that fires when the count reaches 111 — never ran, because the count never got there.",
               "Hence the tool reports: lines 2 of 3 (67%), branch outcomes 3 of 4 (75%), states 6 of 8 (75%) — the coverage panel of this section, printed by hand.",
             ],
             answer: "Visited 000 through 101 — six of eight states (75%); the wrap arm never executes.",
@@ -2927,7 +2957,7 @@ export const blocks93c: Block[] = [
               "So the expected vector is $1, 2, 3, 4, 5, 6, 7$, then the wrap to $0$, then $1, 2, 3, 4$ — twelve values, one and a half orbits of the 8-state cycle.",
               "Now the wrap sits on the eighth free edge: after seven edges the count is $111_2$, and the increment computes $111_2 + 1 = 1000_2$ — three bits keep $000_2$, which is the reference's $(7 + 1) \\bmod 8 = 0$.",
               "Check the checker at that edge: it samples at the negedge, half a period clear, and compares the settled 0 against the reference's 0 — a match.",
-              "Hence a run cut to five edges never reaches the wrap: the vector shortens to 1 through 5, the wrap direction stays untaken, and the coverage report opens exactly the gaps of the first exercise.",
+              "Hence a run cut to five edges never reaches the wrap: the vector shortens to 1 through 5. The wrap direction stays untaken, and the coverage report opens exactly the gaps of the first exercise.",
             ],
             answer: "$1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4$; the wrap fires on the eighth free edge; a five-edge run never takes it.",
             figures: [
@@ -2944,7 +2974,7 @@ export const blocks93c: Block[] = [
               "So the equivalence checker proves 16 of 16 rows: for every state and every input value, the netlist's next state equals the RTL's.",
               "Now the contrast with sampling: our bench drove fourteen active edges — fourteen transitions witnessed, a sample of the table, not a certificate over it.",
               "Check the adder for scale: two 32-bit operands present $2^{64}$ input combinations, and no test run enumerates those — yet the prover closes the case, because it reasons about the functions as a whole, algebraically, not by trying cases.",
-              "Hence 16 rows, closed by proof; the bench samples, the prover certifies — and the frequency question, which neither answers, belongs to static timing analysis.",
+              "Hence 16 rows, closed by proof. The bench samples; the prover certifies. And the frequency question, which neither answers, belongs to static timing analysis.",
             ],
             answer: "16 rows; the proof reasons over functions, not samples; static timing analysis owns frequency.",
           },
@@ -2959,7 +2989,7 @@ export const blocks93c: Block[] = [
               "Take the two flagships: a controller with 5 states needs $\\lceil \\log_2 5 \\rceil = 3$ encoding flip-flops, leaving $8 - 5 = 3$ of the 8 codes unused — 6.3's state-assignment question returned as an encoding-width question.",
               "So the adder costs $32 \\times 2 = 64$ LUTs at carry depth 32.",
               "Now the budget: $32 \\times 0.5 + 1.2 + 0.8 = 18.0$ ns — the ceiling the ripple discipline buys on this fabric.",
-              "Check the witnesses: the testbench, with coverage behind it, for behaviour; formal equivalence checking for sameness after mapping; static timing analysis for frequency; gate-level simulation for behaviour with real delays.",
+              "Check the witnesses. The testbench, with coverage behind it, for behaviour. Formal equivalence checking for sameness after mapping. Static timing analysis for frequency. Gate-level simulation for behaviour with real delays.",
               "Hence 3 flip-flops, 64 LUTs, an 18.0 ns ceiling — and four different witnesses behind the four questions.",
             ],
             answer: "3 flip-flops; 64 LUTs; 18.0 ns; testbench, equivalence checking, static timing analysis, gate-level simulation.",
@@ -2980,6 +3010,21 @@ export const blocks93c: Block[] = [
     ],
   },
 ]
+
+// ---------------------------------------------------------------------------
+// Lesson 9.3 export (orchestrator-written; the part files carry the blocks)
+// ---------------------------------------------------------------------------
+
+export const lesson93: Lesson = {
+  id: 'dld-synthesis-flow-verification',
+  number: '9.3',
+  title: 'The Synthesis Flow and Verification Craft',
+  concepts: ['the 7-station flow: elaboration, synthesis, technology mapping, placement, routing, static timing, bitstream', 'the arithmetic of mapping: the full adder as a one-bit 2-LUT slice', 'the ripple flagship: 64 LUTs at carry depth 32', 'the timing budget: 32 stages x 0.5 ns + 1.2 + 0.8 = 18.0 ns', 'the verification census: testbench, coverage, equivalence, static timing, gate-level simulation', 'the open-tool roster: Yosys, nextpnr, Verilator, Icarus Verilog', 'mappings followed by verifiers: the flow as a chain of proof obligations'],
+  objectives: ['list the seven stations and name each station’s verifier', 'map a full adder onto two 4-LUTs by hand', 'scale the LUT count and carry depth for n-bit ripple adders', 'compute the timing budget of a ripple chain and state the pipelining trade', 'write a testbench skeleton for the counter flagship', 'distinguish what the simulator proves from what equivalence and static timing prove'],
+  prerequisites: ['dld-hardware-description-languages', 'dld-from-pla-to-fpga', 'dld-analysis-sequential-circuits'],
+  sources: ['cs-dld-proglogic-census', 'cs-dld-mano-ch5'],
+  blocks: [...blocks93a, ...blocks93b, ...blocks93c],
+}
 
 // ==================== seat 9R — part-dld9R-a.ts ====================
 
@@ -3287,68 +3332,68 @@ export const blocks9Ra: Block[] = [
   },
   {
     kind: 'para',
-    text: "This lesson closes Unit 9, and a closing review owes you more than a summary. A summary repeats; a review re-derives. We will walk the unit's three seats once more — 9.1 the RTL idea, 9.2 the programmable ladder, 9.3 the synthesis flow — and check that every flagship number still stands: the LUT counts, the plane census, the timing budget. Then the lesson turns outward: a concept map that names every bridge, the three bloodlines that explain why the craft moved, a re-tally of the honest trades, a ten-question self-test you grade yourself, and a one-week drill plan that schedules the forgetting. Chapter 9's claim was bold — the same logic you built by hand in chapters 4 through 8 can now be specified in an HDL and mapped onto programmable fabric — and this review is where the claim either holds together or falls apart.",
+    text: "This lesson closes Unit 9, and a closing review owes you more than a summary. A summary repeats. A review re-derives. So think of the last day of school. A good teacher does not read the old notes aloud again. She asks you to rebuild each lesson from memory. That is what we do here. We will walk the unit's three seats once more — 9.1 the RTL idea, 9.2 the programmable ladder, 9.3 the synthesis flow — and check that every flagship number still stands: the LUT counts, the plane census, the timing budget. Then the lesson turns outward. There is a concept map that names every bridge. There are the three bloodlines that explain why the craft moved. There is a re-tally of the honest trades. There is a ten-question self-test you grade yourself. And there is a one-week drill plan that schedules the forgetting. Chapter 9's claim was bold. The same logic you built by hand in chapters 4 through 8 can now be written in an **HDL** — a hardware description language, code that describes a circuit. And that code can be mapped onto programmable fabric. This review is where the claim either holds together or falls apart.",
   },
   {
     kind: 'para',
-    text: "Seat 9.1 modernised how logic is written. The RTL idea says a circuit is registers plus the combinational clouds between them — exactly the register-transfer notation of 7.4, now written as code: always @(posedge clk) blocks for the registers, continuous assigns and processes for the clouds. Every posedge block infers a register, which is why a 4-bit register with synchronous reset costs exactly 4 D flip-flops — 6.1's devices, 7.1's gathering, summoned by inference instead of drawn by hand. The same seat then met the two readers. The simulator executes the text event by event, in zero time for RTL, and answers one question: *does it behave?* The synthesiser maps the same text onto the target's primitives and answers the other: *what does it cost?* One text, two readers, two verdicts.",
+    text: "Seat 9.1 updated how logic is written. The **RTL** idea says a circuit is **registers** plus the **combinational clouds** between them. A register is a little bag that holds one number until the clock's bell rings. The clouds are all the busy thinking that happens between the bags. This is exactly the register-transfer notation of 7.4, now written as code: always @(posedge clk) blocks for the registers, continuous assigns and processes for the clouds. And here is the magic trick. Every posedge block infers a register, which is why a 4-bit register with synchronous reset costs exactly 4 D flip-flops — 6.1's devices, 7.1's gathering, summoned by inference instead of drawn by hand. The same seat then met the two readers. The **simulator** executes the text event by event, in zero time for RTL, and answers one question: *does it behave?* The **synthesiser** maps the same text onto the target's primitives and answers the other: *what does it cost?* One text, two readers, two verdicts.",
   },
   {
     kind: 'para',
-    text: "The three description styles deserve one more pass, because professionals choose among them daily. Structural description — gate and module instances — is a netlist in code: it says exactly what hardware you mean and nothing more, which makes it the style of leaf cells and of models that must mirror a known netlist. Dataflow — continuous assigns — spells each cloud as equations, and suits the arithmetic edges of a design. Behavioural — always blocks with if and case — thinks in intent and lets the synthesiser find the gates, which is where most modern RTL lives. The census is small; the judgement is in feeding the right reader, and the two-readers idea is what keeps that judgement honest.",
+    text: "The three description styles deserve one more pass, because professionals choose among them daily. **Structural description** — gate and module instances — is a **netlist** in code: the full list of parts and wires, typed out. It says exactly what hardware you mean and nothing more, which makes it the style of leaf cells and of models that must mirror a known netlist. **Dataflow** — continuous assigns — spells each cloud as equations, and suits the arithmetic edges of a design. **Behavioural** — always blocks with if and case — thinks in intent and lets the synthesiser find the gates, which is where most modern RTL lives. The census is small. The judgement is in feeding the right reader, and the two-readers idea is what keeps that judgement honest.",
   },
   {
     kind: 'para',
-    text: "The counter flagship tied the seat to its ancestors. The 3-bit up counter whose K-maps you drew in 6.4 has next-state equations $D_0 = Q_0'$, $D_1 = Q_1 \\oplus Q_0$ and $D_2 = Q_2 \\oplus (Q_1 \\cdot Q_0)$, and the behavioural line if (count == 3'b111) count <= 0; else count <= count + 1; infers precisely those equations — the synthesiser re-derives your K-maps from an if-statement. The standards census framed it all in law: Verilog is IEEE 1364, with its 2005 revision numbered 1364-2005 and the RTL synthesis subset contracted under IEEE 1364.1-2002; SystemVerilog is IEEE 1800; VHDL is IEEE 1076, born in 1987 and revised through 2008. Those numbers are pure recall — nothing about them can be derived — which is exactly why the drill plan at the end of this lesson schedules them for spaced repetition rather than trusting them to chance.",
+    text: "The counter flagship tied the seat to its ancestors. The 3-bit up counter whose K-maps you drew in 6.4 has next-state equations $D_0 = Q_0'$, $D_1 = Q_1 \\oplus Q_0$ and $D_2 = Q_2 \\oplus (Q_1 \\cdot Q_0)$. And the behavioural line if (count == 3'b111) count <= 0; else count <= count + 1; infers precisely those equations — the synthesiser re-derives your K-maps from an if-statement. The standards census framed it all in law. Verilog is IEEE 1364, with its 2005 revision numbered 1364-2005. The RTL synthesis subset is contracted under IEEE 1364.1-2002. SystemVerilog is IEEE 1800. VHDL is IEEE 1076, born in 1987 and revised through 2008. Those numbers are pure recall — nothing about them can be derived. That is exactly why the drill plan at the end of this lesson schedules them for spaced repetition rather than trusting them to chance.",
   },
   {
     kind: 'equation',
     latex: "D_0 = Q_0' \\qquad D_1 = Q_1 \\oplus Q_0 \\qquad D_2 = Q_2 \\oplus (Q_1 \\cdot Q_0)",
-    note: "6.4's next-state equations for the 3-bit up counter — the K-map answer, now inferred from the if/else count loop instead of drawn by hand.",
+    note: "6.4's next-state equations for the 3-bit up counter. The K-map answer, now inferred from the if/else count loop instead of drawn by hand.",
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: "The subset law is a contract, not a scolding",
-    text: "Testbenches, delays (#), initial-value side effects, file I/O and while-loops without a clock bound all simulate — and none of them synthesize. IEEE 1364.1-2002 draws the line honestly: simulation is the richer world, synthesis the narrower, and the professional move is knowing which world each line of your text belongs to. The two-readers idea and the subset law are the same idea seen from both sides of the border.",
+    text: "Testbenches, delays (#), initial-value side effects, file I/O and while-loops without a clock bound all simulate — and none of them synthesize. IEEE 1364.1-2002 draws the line honestly. Simulation is the richer world. Synthesis is the narrower one. The professional move is knowing which world each line of your text belongs to. The two-readers idea and the subset law are the same idea seen from both sides of the border. In five-year-old words: some lines of your text are pretend-play only. They are wonderful for imagining — and they must never be asked to become real gates. The subset law is the list that says which is which.",
   },
   {
     kind: 'para',
-    text: "Seat 9.2 modernised what logic is written onto. The programmable ladder has four rungs, and every rung is an economics answer wearing a circuit diagram. The PLA offers a programmable AND plane feeding a programmable OR plane; its banked flagship, the 82S100 of 5.4's program tables, is a 16 × 48 × 8 array — sixteen inputs, forty-eight product terms, eight outputs, every term shareable by every output. The PAL freezes the OR plane: cheaper and faster, but each output sees only its allotted product terms, with no sharing across outputs. The CPLD sets several PAL-family macrocell blocks on one die and adds a programmable interconnect that wires outputs back to inputs — the many-PALs-on-one-chip step. The FPGA replaces the AND-OR core entirely: lookup tables plus flip-flops in a routing sea, ringed by IO blocks and block RAM/DSP slices.",
+    text: "Seat 9.2 updated what logic is written onto. The programmable ladder has four rungs, and every rung is an economics answer wearing a circuit diagram. The **PLA** offers a programmable AND plane feeding a programmable OR plane. Its banked flagship, the 82S100 of 5.4's program tables, is a 16 × 48 × 8 array — sixteen inputs, forty-eight product terms, eight outputs, every term shareable by every output. The **PAL** freezes the OR plane: cheaper and faster, but each output sees only its allotted product terms, with no sharing across outputs. The **CPLD** sets several PAL-family **macrocell** blocks on one die and adds a programmable interconnect that wires outputs back to inputs — the many-PALs-on-one-chip step. And the **FPGA** replaces the AND-OR core entirely: lookup tables plus flip-flops in a routing sea, ringed by IO blocks and block RAM/DSP slices.",
   },
   {
     kind: 'para',
-    text: "The LUT is the load-bearing idea of the top rung, and its law is pure arithmetic. A k-input LUT holds $2^k$ SRAM configuration bits, so the 2-LUT holds 4 bits, the 4-LUT holds 16 and the 6-LUT holds 64 — and any Boolean function of k inputs fits, a promise no AND-OR plane can make. The function census counts what that promise buys: Boolean functions of k variables number $2^{2^k}$, so four variables give $2^{16} = 65{,}536$ functions, and a single 4-LUT — sixteen bits of SRAM — can hold any one of them. Reading the stored function out is a mux tree of $2^k - 1$ two-input muxes steered by the k inputs: fifteen muxes for the 4-LUT, sixty-three for the 6-LUT — 5.2's mux law returning at the heart of the fabric. And the fracturable pair — two 4-LUTs feeding one 2:1 mux steered by a fifth input — implements any 5-input function on 64 shared bits, the standard split by which a 6-LUT is built as two 5-LUTs.",
+    text: "The **lookup table (LUT)** is the load-bearing idea of the top rung, and its law is pure arithmetic. A LUT is a tiny answer book: its inputs pick the page, and its stored bits hold the answer. A k-input LUT holds $2^k$ **SRAM** configuration bits — SRAM is the little on-chip memory that keeps what you write — so the 2-LUT holds 4 bits, the 4-LUT holds 16 and the 6-LUT holds 64. And any Boolean function of k inputs fits, a promise no AND-OR plane can make. The function census counts what that promise buys. Boolean functions of k variables number $2^{2^k}$, so four variables give $2^{16} = 65{,}536$ functions, and a single 4-LUT — sixteen bits of SRAM — can hold any one of them. Reading the stored function out is a mux tree of $2^k - 1$ two-input **muxes** steered by the k inputs — a mux is a tiny switch that picks one of two roads. That is fifteen muxes for the 4-LUT and sixty-three for the 6-LUT — 5.2's mux law returning at the heart of the fabric. And the **fracturable pair** — two 4-LUTs feeding one 2:1 mux steered by a fifth input — implements any 5-input function on 64 shared bits. It is the standard split by which a 6-LUT is built as two 5-LUTs.",
   },
   {
     kind: 'formula',
     name: 'The LUT law',
     latex: '2^k \\text{ SRAM bits per } k\\text{-input LUT}',
-    note: "So k = 2 gives 4 bits, k = 4 gives 16, k = 6 gives 64 — and any function of the k inputs fits inside the cell.",
+    note: "So k = 2 gives 4 bits, k = 4 gives 16, k = 6 gives 64. And any function of the k inputs fits inside the cell.",
   },
   {
     kind: 'formula',
     name: 'The function census',
     latex: '2^{2^k} \\text{ functions of } k \\text{ variables}',
-    note: "At k = 4 that is $2^{16} = 65{,}536$ functions — and a single 4-LUT can hold any one of them.",
+    note: "At k = 4 that is $2^{16} = 65{,}536$ functions. And a single 4-LUT can hold any one of them.",
   },
   {
     kind: 'figure',
     caption:
-      "The programmable ladder, bottom rung to top, with input and output rails at left and right and each rung's programmable element marked by fuse dots. The PLA fuses both planes (the 82S100's 16 × 48 × 8 census, terms shared across all eight outputs); the PAL fuses only the AND plane — the fixed OR makes it cheaper and faster, with no sharing; the CPLD wires PAL macrocell blocks through a dotted programmable interconnect; the FPGA replaces the AND-OR core with a LUT cell — 16 SRAM bits, any of 65,536 four-input functions — plus flip-flops, routing sea, IO and block RAM/DSP.",
+      "The programmable ladder, bottom rung to top. Input and output rails sit at left and right, and each rung's programmable element is marked by fuse dots. The PLA fuses both planes — the 82S100's 16 × 48 × 8 census, terms shared across all eight outputs. The PAL fuses only the AND plane — the fixed OR makes it cheaper and faster, with no sharing. The CPLD wires PAL macrocell blocks through a dotted programmable interconnect. The FPGA replaces the AND-OR core with a LUT cell — 16 SRAM bits, any of 65,536 four-input functions — plus flip-flops, routing sea, IO and block RAM/DSP.",
     svg: dld9RLadderRecapSvg(),
   },
   {
     kind: 'para',
-    text: "Seat 9.3 modernised the journey between the code and the chip, and its flow has seven stations you should be able to recite like a staircase. The HDL text enters and is read and checked at elaboration and lint — station 1. Synthesis — station 2 — reduces it to a technology-independent netlist. Technology mapping — station 3 — re-derives the equations onto LUTs and flip-flops and packs them into blocks. Placement — station 4 — fixes where those blocks sit. Routing — station 5 — fixes the wires between them. Static timing analysis — station 6 — walks the critical path with real delays and prices the frequency question. Bitstream generation — station 7 — streams the configuration, the $2^k$ bits per LUT, to the chip. The open-tool census is the same staircase without the vendor licences: Yosys for synthesis, nextpnr for place-and-route, Verilator and Icarus Verilog for simulation.",
+    text: "Seat 9.3 updated the journey between the code and the chip, and its flow has seven stations you should be able to recite like a staircase. Picture a car wash: the car goes in muddy, every worker does one small job, and the car comes out shiny. The HDL text enters and is read and checked at elaboration and lint — station 1. Synthesis — station 2 — reduces it to a technology-independent netlist. Technology mapping — station 3 — re-derives the equations onto LUTs and flip-flops and packs them into blocks. Placement — station 4 — fixes where those blocks sit. Routing — station 5 — fixes the wires between them. **Static timing analysis** — station 6 — walks the **critical path** — the slowest road through the machine — with real delays, and prices the frequency question. **Bitstream generation** — station 7 — streams the configuration, the $2^k$ bits per LUT, to the chip. The open-tool census is the same staircase without the vendor licences: Yosys for synthesis, nextpnr for place-and-route, Verilator and Icarus Verilog for simulation.",
   },
   {
     kind: 'para',
-    text: "The seat's arithmetic flagship is the full adder. Its sum $a \\oplus b \\oplus c_{in}$ and its carry-out $a \\cdot b + c_{in} \\cdot (a \\oplus b)$ are each functions of three inputs, so each fits one 4-LUT — one bit slice costs 2 LUTs, riding the fabric's carry chain. Scale to 32 bits and the ripple flagship appears: 64 LUTs with a carry depth of 32, and a critical path of 0.5 ns per stage plus 1.2 ns of clk-to-Q plus 0.8 ns of setup — 18.0 ns, the honest ceiling of the ripple discipline. The small cousin checks out at 8 LUTs and carry depth 4, which is the same arithmetic at a size you can verify in your head. The verification census closed the seat with five layers: the testbench drives inputs and checks outputs in simulation; code coverage measures which RTL lines and states the tests exercised; formal equivalence proves the mapped netlist equals the RTL — a theorem, not a test; static timing analysis closes the frequency question the simulator cannot answer; and gate-level simulation re-runs the tests against the post-route netlist with real delays.",
+    text: "The seat's arithmetic flagship is the full adder. Its sum $a \\oplus b \\oplus c_{in}$ and its carry-out $a \\cdot b + c_{in} \\cdot (a \\oplus b)$ are each functions of three inputs, so each fits one 4-LUT — one bit slice costs 2 LUTs, riding the fabric's carry chain. Scale to 32 bits and the ripple flagship appears: 64 LUTs with a carry depth of 32, and a critical path of 0.5 ns per stage plus 1.2 ns of clk-to-Q plus 0.8 ns of setup — 18.0 ns, the honest ceiling of the ripple discipline. The small cousin checks out at 8 LUTs and carry depth 4, which is the same arithmetic at a size you can verify in your head. The verification census closed the seat with five layers. The **testbench** — a little robot checker you write for your design — drives inputs and checks outputs in simulation. **Code coverage** measures which RTL lines and states the tests exercised. **Formal equivalence** proves the mapped netlist equals the RTL — a theorem, not a test. Static timing analysis closes the frequency question the simulator cannot answer. And **gate-level simulation** re-runs the tests against the post-route netlist with real delays.",
   },
   {
     kind: 'table',
-    caption: "The unit census at a glance — every number engine-verified before it reached this page.",
+    caption: "The unit census at a glance. Every number was engine-verified before it reached this page.",
     head: ["Seat", "The flagship", "The engine-verified numbers"],
     rows: [
       ["9.1 · the RTL idea", "the 4-bit register with synchronous reset", "4 D flip-flops, inferred — every posedge block is a register"],
@@ -3365,7 +3410,7 @@ export const blocks9Ra: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: "The unit in one sentence",
-    text: "The logic you built by hand in chapters 4 through 8 — gates from axioms, minimised by K-maps, sequenced by flip-flops, gathered into registers — is now specified in an HDL and mapped onto programmable fabric, and every number that claim rests on in this lesson was engine-verified before it reached the page. If you keep one sentence from Unit 9, keep that one.",
+    text: "Here is the unit in one breath. The logic you built by hand in chapters 4 through 8 — gates from axioms, minimised by K-maps, sequenced by flip-flops, gathered into registers — is now specified in an HDL and mapped onto programmable fabric. And every number that claim rests on in this lesson was engine-verified before it reached the page. If you keep one sentence from Unit 9, keep that one.",
   },
   {
     kind: 'heading',
@@ -3373,60 +3418,60 @@ export const blocks9Ra: Block[] = [
   },
   {
     kind: 'para',
-    text: "A concept map is honest only if every edge names its bridge, so here is the unit's chain with all bridges named. It begins in 7.4, where register-transfer notation wrote each transfer as an arrow between named registers. The first bridge — notation to code — turns each transfer arrow into an always @(posedge clk) block: the RTL of 9.1 is that notation, written as compilable text. The second bridge — code to fabric — is the synthesiser's cost question answered: the text becomes LUTs and flip-flops on a structure descended from 5.4's program tables. The third bridge — fabric to bitstream — is station 7 of 9.3's flow, where the $2^k$ configuration bits per LUT are streamed onto a blank chip. And the chain runs on past the unit: chapter 10 maps the whole book, and computer organisation receives the register-level machines this logic becomes.",
+    text: "A concept map is honest only if every edge names its bridge, so here is the unit's chain with all bridges named. It begins in 7.4, where register-transfer notation wrote each transfer as an arrow between named registers. The first bridge — notation to code — turns each transfer arrow into an always @(posedge clk) block. The RTL of 9.1 is that notation, written as compilable text. The second bridge — code to fabric — is the synthesiser's cost question answered: the text becomes LUTs and flip-flops on a structure descended from 5.4's program tables. The third bridge — fabric to bitstream — is station 7 of 9.3's flow, where the $2^k$ configuration bits per LUT are streamed onto a blank chip. And the chain runs on past the unit. Chapter 10 maps the whole book, and computer organisation receives the register-level machines this logic becomes.",
   },
   {
     kind: 'figure',
     caption:
-      "The unit as one map. 7.4's register-transfer notation leaves the hand craft of ch.5-8 and crosses the three seats — the RTL idea, the fabric, the flow — over the bridges notation → code, code → fabric and fabric → bitstream, handing on to ch.10 and COA. Beneath the islands, the three bloodlines run left to right through all three seats: abstraction, economics and verification.",
+      "The unit as one map. 7.4's register-transfer notation leaves the hand craft of ch.5-8 and crosses the three seats — the RTL idea, the fabric, the flow. It crosses the bridges notation → code, code → fabric and fabric → bitstream, then hands on to ch.10 and COA. Beneath the islands, the three bloodlines run left to right through all three seats: abstraction, economics and verification.",
     svg: dld9RUnitMapSvg(),
   },
   {
     kind: 'para',
-    text: "The middle bridge deserves a second look, because it is where the unit's oldest and newest ideas shake hands. A PLA program table — 5.4's artifact — is a truth table drawn as fuses: the 82S100's 16 × 48 × 8 plane is programmed by deciding which crossings live and which blow. A LUT is a truth table stored in SRAM — the 4-input table's sixteen rows are the same sixteen words a ROM would hold, and the same sixteen bits a 4-LUT holds. That is the ROM-as-logic bridge in one line: an n-input function table fits a $2^n$-word ROM, and the 4-input table needs 16 words. The program table did not die; it shrank into a cell and multiplied by the hundred thousand.",
+    text: "The middle bridge deserves a second look, because it is where the unit's oldest and newest ideas shake hands. A PLA program table — 5.4's artifact — is a truth table drawn as fuses: the 82S100's 16 × 48 × 8 plane is programmed by deciding which crossings live and which blow. A LUT is a truth table stored in SRAM — the 4-input table's sixteen rows are the same sixteen words a ROM would hold, and the same sixteen bits a 4-LUT holds. That is the ROM-as-logic bridge in one line: an n-input function table fits a $2^n$-word ROM, and the 4-input table needs 16 words. The program table did not die. It shrank into a cell and multiplied by the hundred thousand.",
   },
   {
     kind: 'para',
-    text: "The map's deeper lesson is what each bridge refuses to carry. Notation to code carries structure — registers stay registers, transfers stay transfers — but refuses the gate drawings, and refusing them is the point of abstraction. Code to fabric carries behaviour but refuses the simulation-only constructs: the subset law patrols that bridge, and IEEE 1364.1-2002 is the patrol's written order. Fabric to bitstream carries configuration but refuses intent — once the bits are streamed, the chip neither knows nor cares whether your HDL was elegant. Every bridge drops something on purpose, and being able to say what each bridge drops is the fastest whole-unit review you can run in your head.",
+    text: "The map's deeper lesson is what each bridge refuses to carry. Notation to code carries structure — registers stay registers, transfers stay transfers — but refuses the gate drawings, and refusing them is the point of abstraction. Code to fabric carries behaviour but refuses the simulation-only constructs: the subset law patrols that bridge, and IEEE 1364.1-2002 is the patrol's written order. Fabric to bitstream carries configuration but refuses intent — once the bits are streamed, the chip neither knows nor cares whether your HDL was elegant. Every bridge drops something on purpose. And being able to say what each bridge drops is the fastest whole-unit review you can run in your head.",
   },
   {
     kind: 'para',
-    text: "Walk the chain backwards once, because that is the direction verification faces. From the bitstream, can you recover the RTL? Not by reading it — the bits carry configuration, not intent — which is why formal equivalence checking exists: it proves the mapped netlist still equals the text it came from. From the netlist, can you recover the behaviour? Only by re-running tests against it with real delays — gate-level simulation's job. From the RTL, can you recover the specification? No tool attempts that one at all, which is why the testbench, checked against your own intent, is where professional verification begins. The forward chain builds; the backward chain audits.",
+    text: "Walk the chain backwards once, because that is the direction verification faces. From the bitstream, can you recover the RTL? Not by reading it — the bits carry configuration, not intent — which is why formal equivalence checking exists: it proves the mapped netlist still equals the text it came from. From the netlist, can you recover the behaviour? Only by re-running tests against it with real delays — gate-level simulation's job. From the RTL, can you recover the specification? No tool attempts that one at all, which is why the testbench, checked against your own intent, is where professional verification begins. The forward chain builds. The backward chain audits.",
   },
   {
     kind: 'para',
-    text: "Use the map as a revision instrument, not a poster. Cover an island and reconstruct it from its neighbours: given only the bridges, what must 9.2 have contained? Given the fabric island and the bitstream bridge, what must station 7 do? Given 7.4's notation and the code bridge, what does an always block infer? Each question is answerable in one step from the census table above, and one step is this review's standard of proof — the same standard the engine used when it verified every number in this lesson.",
+    text: "Use the map as a revision game, not a poster. Cover an island and rebuild it from its neighbours: given only the bridges, what must 9.2 have contained? Given the fabric island and the bitstream bridge, what must station 7 do? Given 7.4's notation and the code bridge, what does an always block infer? Each question is answerable in one step from the census table above, and one step is this review's standard of proof — the same standard the engine used when it verified every number in this lesson.",
   },
   {
     kind: 'para',
-    text: "Two habits make the map stick. First, draw it from memory on a blank sheet — the islands hold five lines each, and any line you cannot reproduce names the section to re-read. Second, quiz the bridges: each bridge is a verb phrase — notation to code, code to fabric, fabric to bitstream — and every verb phrase in this unit is also an exam-shaped question. The map is not content; it is a retrieval plan.",
+    text: "Two habits make the map stick. First, draw it from memory on a blank sheet — the islands hold five lines each, and any line you cannot reproduce names the section to re-read. Second, quiz the bridges: each bridge is a verb phrase — notation to code, code to fabric, fabric to bitstream — and every verb phrase in this unit is also an exam-shaped question. The map is not content. It is a retrieval plan.",
   },
   {
     kind: 'terms',
     items: [
       {
         term: 'RTL',
-        def: "Register-transfer level: a circuit described as registers plus the combinational clouds between them — 7.4's notation, written as code.",
+        def: "Register-transfer level. A circuit described as registers plus the combinational clouds between them — 7.4's notation, written as code.",
       },
       {
         term: 'Synthesizable subset',
-        def: "The fragment of the HDL the synthesiser accepts, contracted as IEEE 1364.1-2002; testbenches, delays, initial-value side effects, file I/O and unbounded while-loops stay outside it — they simulate but do not synthesize.",
+        def: "The fragment of the HDL the synthesiser accepts. It is contracted as IEEE 1364.1-2002. Testbenches, delays, initial-value side effects, file I/O and unbounded while-loops stay outside it — they simulate but do not synthesize.",
       },
       {
         term: 'Lookup table (LUT)',
-        def: "A k-input cell holding $2^k$ SRAM configuration bits, able to implement any Boolean function of its inputs — 4 bits at k = 2, 16 at k = 4, 64 at k = 6.",
+        def: "A k-input cell holding $2^k$ SRAM configuration bits. It can implement any Boolean function of its inputs — 4 bits at k = 2, 16 at k = 4, 64 at k = 6. A tiny answer book, its page picked by the inputs.",
       },
       {
         term: 'Fracturable pair',
-        def: "Two 4-LUTs feeding one 2:1 mux steered by a fifth input: any 5-input function on 64 shared bits — how a 6-LUT is really built, as two 5-LUTs.",
+        def: "Two 4-LUTs feeding one 2:1 mux steered by a fifth input. Together they hold any 5-input function on 64 shared bits — how a 6-LUT is really built, as two 5-LUTs.",
       },
       {
         term: 'Macrocell',
-        def: "The PAL-family block — programmable AND, fixed OR, a register at its side — that a CPLD replicates many to a die and wires together with its interconnect.",
+        def: "The PAL-family block — programmable AND, fixed OR, a register at its side. A CPLD replicates it many times on one die and wires the copies together with its interconnect.",
       },
       {
         term: 'Program table',
-        def: "5.4's artifact: the truth table of a PLA drawn as fuse decisions at the plane's crossings — the ancestor of the LUT's SRAM bits.",
+        def: "5.4's artifact. The truth table of a PLA, drawn as fuse decisions at the plane's crossings — the ancestor of the LUT's SRAM bits.",
       },
       {
         term: 'Bitstream',
@@ -3434,7 +3479,7 @@ export const blocks9Ra: Block[] = [
       },
       {
         term: 'Static timing analysis',
-        def: "Station 6 of the flow: walks the critical path with real delays — 18.0 ns on the ripple flagship — and closes the frequency question the simulator cannot.",
+        def: "Station 6 of the flow. It walks the critical path with real delays — 18.0 ns on the ripple flagship — and closes the frequency question the simulator cannot.",
       },
       {
         term: 'Formal equivalence checking',
@@ -3446,13 +3491,13 @@ export const blocks9Ra: Block[] = [
       },
       {
         term: 'NRE',
-        def: "Non-recurring engineering cost — the one-time masks and setup; the fixed-IC rung pays it alone, the programmable rungs share it across every customer.",
+        def: "Non-recurring engineering cost — the one-time masks and setup. The fixed-IC rung pays it alone; the programmable rungs share it across every customer.",
       },
     ],
   },
   {
     kind: 'para',
-    text: "The map names the bridges; the next section walks the three threads beneath them. A map tells you where the unit went — the bloodlines tell you why it went there, and the why is what the exam and the profession both examine.",
+    text: "The map names the bridges; the next section walks the three threads beneath them. A map tells you where the unit went. The bloodlines tell you why it went there. And the why is what the exam and the profession both examine.",
   },
 ]
 
@@ -3546,39 +3591,39 @@ export const blocks9Rb: Block[] = [
   },
   {
     kind: 'para',
-    text: "Three stories run the length of this unit, and calling them bloodlines is deliberate: each is a lineage of ideas in which every generation answers a pressure the previous one created. The abstraction line climbs — gates, then RTL, then netlist, then bitstream — and each level hides the one below it. The economics line marches — fixed IC, then PLA, then PAL, then CPLD, then FPGA — and every rung renegotiates unit cost against NRE, the design-mask trade. The verification line armours up — the eyeball check of 6.5, then the testbench, then coverage, then formal equivalence — because the machines outgrew the eyeball. None of the three is optional reading for the exam either: the modern syllabus's named topics — HDL basics, PLD architectures, the design flow — draw one question from each bloodline.",
+    text: "Three stories run the length of this unit, and calling them bloodlines is deliberate: each is a lineage of ideas in which every generation answers a pressure the previous one created. The **abstraction** line climbs — gates, then RTL, then netlist, then bitstream — and each level hides the one below it. The **economics** line marches — fixed IC, then PLA, then PAL, then CPLD, then FPGA — and every rung renegotiates unit cost against **NRE**, the design-mask trade. The **verification** line armours up — the eyeball check of 6.5, then the testbench, then coverage, then formal equivalence — because the machines outgrew the eyeball. None of the three is optional reading for the exam either: the modern syllabus's named topics — HDL basics, PLD architectures, the design flow — draw one question from each bloodline.",
   },
   {
     kind: 'para',
-    text: "Walk the abstraction line first. At the bottom sit the gates — the book's axioms made silicon. One level up, the RTL of 9.1 describes registers and clouds and refuses to mention gates at all: an always @(posedge clk) block is a register because the synthesiser says so, not because you drew four flip-flops. One level up again, the netlist of stations 2 and 3 names only LUTs, flip-flops and wires: the counter's three next-state equations have become three configuration problems of at most three inputs each — one 4-LUT per equation, 16 bits to a cell. At the top, the bitstream is pure configuration, sixteen bits per LUT streamed at station 7, with no memory of the code it came from. Each level is useful precisely because it cannot see the level below it — the hiding is a service, not a loss, and it is what lets a million-gate design be discussed in a page of text.",
+    text: "Walk the abstraction line first. At the bottom sit the gates — the book's axioms made silicon. One level up, the RTL of 9.1 describes registers and clouds and refuses to mention gates at all. An always @(posedge clk) block is a register because the synthesiser says so, not because you drew four flip-flops. One level up again, the netlist of stations 2 and 3 names only LUTs, flip-flops and wires. The counter's three next-state equations have become three configuration problems of at most three inputs each — one 4-LUT per equation, 16 bits to a cell. At the top, the bitstream is pure configuration, sixteen bits per LUT streamed at station 7, with no memory of the code it came from. Each level is useful precisely because it cannot see the level below it. The hiding is a service, not a loss. And it is what lets a million-gate design be discussed in a page of text.",
   },
   {
     kind: 'para',
-    text: "The economics line tells a money story with a circuit diagram attached. A fixed IC pays the whole NRE — masks, setup, the frozen design — for one product, so its unit cost is glorious at huge volumes and ruinous below them. The PLA amortises the masks across every customer: the vendor freezes the die, you program the fuses, and the 82S100's 16 × 48 × 8 plane serves any sixteen-input, eight-output sum-of-products need that walks in. The PAL trades sharing for speed and silicon: freeze the OR plane as well, give each output its allotted terms, and the die is cheaper and the path faster — with no term borrowing across outputs. The CPLD prints many macrocells on one die and lets a programmable interconnect wire outputs back to inputs. The FPGA abandons the AND-OR core for LUTs — any function of k inputs, not just sums of products — and surrounds them with flip-flops, a routing sea, IO blocks and block RAM/DSP slices. Every rung is the same negotiation: what you pay once versus what you pay per part.",
+    text: "The economics line tells a money story with a circuit diagram attached. Picture a cake shop. A dragon-shaped cake needs a mould made just for it, and the mould costs a fortune — sensible only if you bake a thousand dragon cakes. A plain cookie cutter costs almost nothing and serves every customer. A fixed IC pays the whole NRE — masks, setup, the frozen design — for one product, so its unit cost is glorious at huge volumes and ruinous below them. The PLA amortises the masks across every customer: the vendor freezes the die, you program the fuses, and the 82S100's 16 × 48 × 8 plane serves any sixteen-input, eight-output sum-of-products need that walks in. The PAL trades sharing for speed and silicon: freeze the OR plane as well, give each output its allotted terms, and the die is cheaper and the path faster — with no term borrowing across outputs. The CPLD prints many macrocells on one die and lets a programmable interconnect wire outputs back to inputs. The FPGA abandons the AND-OR core for LUTs — any function of k inputs, not just sums of products — and surrounds them with flip-flops, a routing sea, IO blocks and block RAM/DSP slices. Every rung is the same negotiation: what you pay once versus what you pay per part.",
   },
   {
     kind: 'para',
-    text: "Notice what the economics ladder never renegotiates: the logic itself. F1 = A·B + A′·C fits a PLA's shared plane, a PAL macrocell's allotted terms, or a 4-LUT's sixteen bits — the same function at every rung; only the bill changes. That is why the unit could teach the ladder as economics rather than as new circuit theory: once a function is specified, the rung is a purchase decision. The bloodlines braid at exactly this point — abstraction made the function portable, and portability is what makes the economics line shoppable at all.",
+    text: "Notice what the economics ladder never renegotiates: the logic itself. F1 = A·B + A′·C fits a PLA's shared plane, a PAL macrocell's allotted terms, or a 4-LUT's sixteen bits — the same function at every rung, and only the bill changes. That is why the unit could teach the ladder as economics rather than as new circuit theory: once a function is specified, the rung is a purchase decision. The bloodlines braid at exactly this point — abstraction made the function portable, and portability is what makes the economics line shoppable at all.",
   },
   {
     kind: 'callout',
     tone: 'historical',
     title: "One die, many customers",
-    text: "The economics bloodline begins with a bargain like the 82S100: sixteen inputs, forty-eight product terms, eight outputs, both planes programmable. The vendor paid for the die once, and every customer's design was a fuse pattern in a 5.4-style program table — the mask cost shared across all of them. An FPGA fabric is the same bargain scaled to a routing sea: the chip ships blank, the whole design arrives later as a bitstream, and nobody's logic requires anybody's masks. That is the design-mask trade in one paragraph.",
+    text: "The economics bloodline begins with a bargain like the 82S100: sixteen inputs, forty-eight product terms, eight outputs, both planes programmable. The vendor paid for the die once. Every customer's design was a fuse pattern in a 5.4-style program table — the mask cost shared across all of them. An FPGA fabric is the same bargain scaled to a routing sea. The chip ships blank. The whole design arrives later as a bitstream, and nobody's logic requires anybody's masks. That is the design-mask trade in one paragraph.",
   },
   {
     kind: 'para',
-    text: "The verification line is the unit's conscience. In 6.5 you checked a counter by eyeball: one timing diagram, one wraparound, one satisfied squint. That method does not survive contact with a 64-LUT, depth-32 adder on an 18.0 ns budget — no eyeball prices a critical path, and no eyeball can watch every state of a machine with thousands of them. So the modern census armours up in five layers: the testbench drives inputs and checks outputs in simulation; code coverage reports which RTL lines and states the tests actually exercised; formal equivalence checking proves the mapped netlist equals the RTL — a theorem, not a test; static timing analysis closes the frequency question the simulator cannot answer, because RTL simulation runs in zero time; and gate-level simulation re-runs the testbench against the post-route netlist with real delays.",
+    text: "The verification line is the unit's conscience. In 6.5 you checked a counter by eyeball: one timing diagram, one wraparound, one satisfied squint. That method does not survive contact with a 64-LUT, depth-32 adder on an 18.0 ns budget. No eyeball prices a critical path. No eyeball can watch every state of a machine with thousands of them. So the modern census armours up in five layers. The testbench drives inputs and checks outputs in simulation. Code coverage reports which RTL lines and states the tests actually exercised. Formal equivalence checking proves the mapped netlist equals the RTL — a theorem, not a test. Static timing analysis closes the frequency question the simulator cannot answer, because RTL simulation runs in zero time. And gate-level simulation re-runs the testbench against the post-route netlist with real delays.",
   },
   {
     kind: 'para',
-    text: "Read the census as a chain of blind-spot patches and it stops being a list to memorise. The testbench is finite, so coverage audits it. Coverage says nothing about post-mapping correctness, so formal equivalence proves it. Equivalence says nothing about time, so static timing analysis prices it. The analyser assumes the netlist behaves as routed, so gate-level simulation re-runs the tests with real delays. No layer trusts the layer below — and that structural distrust, not any single tool, is what verification means in the modern flow. It is also how the flow catches at scale the hazards 8.2 taught you to hunt by hand: the races that live between your test vectors are exactly what a timing analyser is for.",
+    text: "Read the census as a chain of blind-spot patches and it stops being a list to memorise. The testbench is finite, so coverage audits it. Coverage says nothing about post-mapping correctness, so formal equivalence proves it. Equivalence says nothing about time, so static timing analysis prices it. The analyser assumes the netlist behaves as routed, so gate-level simulation re-runs the tests with real delays. No layer trusts the layer below. That structural distrust, not any single tool, is what verification means in the modern flow. It is also how the flow catches at scale the hazards 8.2 taught you to hunt by hand: the races that live between your test vectors are exactly what a timing analyser is for.",
   },
   {
     kind: 'callout',
     tone: 'theorem',
     title: "A theorem, not a test",
-    text: "A testbench can show that a bug is present; it can never show that bugs are absent, because it checks only the vectors you thought to drive. Formal equivalence checking changes the verb: it proves that the mapped netlist computes the same functions as the RTL — every input, no sampling, no luck. That is why the census lists it separately from every kind of testing, and why a proof is the only honest answer to the question *did the mapping change my logic?*",
+    text: "A testbench can show that a bug is present. It can never show that bugs are absent, because it checks only the vectors you thought to drive. Formal equivalence checking changes the verb. It proves that the mapped netlist computes the same functions as the RTL — every input, no sampling, no luck. That is why the census lists it separately from every kind of testing, and why a proof is the only honest answer to the question *did the mapping change my logic?* In five-year-old words: tasting one cookie does not prove the whole batch is good. A proof tastes every cookie at once.",
   },
   {
     kind: 'para',
@@ -3588,70 +3633,70 @@ export const blocks9Rb: Block[] = [
     kind: 'example',
     title: "Illustration 1. The bloodlines walked — one counter, three stories",
     steps: [
-      "Take the 3-bit up counter of 6.4 — the one whose K-maps gave $D_0 = Q_0'$, $D_1 = Q_1 \\oplus Q_0$ and $D_2 = Q_2 \\oplus (Q_1 \\cdot Q_0)$. At the gate level it is a page of drawing; that page is the ground floor of the abstraction line.",
-      "So climb one level: the always @(posedge clk) text if (count == 3'b111) count <= 0; else count <= count + 1; says the same machine in behavioural style, and the synthesiser infers the identical equations. The code hides the gates — the first act of abstraction, performed by a semicolon.",
-      "Now let the synthesiser ask its question — what does it cost? Each next-state equation is a function of at most three inputs, so each fits one 4-LUT with 16 configuration bits, and the three state bits ride three flip-flops that 6.1 drew and the code only implied. The netlist level has now hidden the RTL; the bitstream — those 16-bit columns, streamed at station 7 — hides the netlist.",
-      "Check the economics: in the CPLD era this counter would have ridden a single PAL macrocell — a cheap die with a fixed OR plane; on a modern FPGA it costs a few LUTs out of a routing sea, with block RAM and DSP slices idling beside it. The rung is a unit-cost-versus-NRE decision — the logic never changed.",
-      "Hence the audit: in 6.5 you eyeballed this counter's timing diagram; here a testbench drives the wrap at 3'b111, code coverage reports whether that branch ever executed, formal equivalence proves the mapping faithful, and static timing analysis — not the simulator — certifies the register-to-register path.",
+      "Take the 3-bit up counter of 6.4 — the one whose K-maps gave $D_0 = Q_0'$, $D_1 = Q_1 \\oplus Q_0$ and $D_2 = Q_2 \\oplus (Q_1 \\cdot Q_0)$. At the gate level it is a page of drawing. That page is the ground floor of the abstraction line.",
+      "So climb one level: the always @(posedge clk) text if (count == 3'b111) count <= 0; else count <= count + 1; says the same machine in behavioural style. The synthesiser infers the identical equations. The code hides the gates — the first act of abstraction, performed by a semicolon.",
+      "Now let the synthesiser ask its question — what does it cost? Each next-state equation is a function of at most three inputs, so each fits one 4-LUT with 16 configuration bits. The three state bits ride three flip-flops that 6.1 drew and the code only implied. The netlist level has now hidden the RTL. And the bitstream — those 16-bit columns, streamed at station 7 — hides the netlist.",
+      "Check the economics: in the CPLD era this counter would have ridden a single PAL macrocell — a cheap die with a fixed OR plane. On a modern FPGA it costs a few LUTs out of a routing sea, with block RAM and DSP slices idling beside it. The rung is a unit-cost-versus-NRE decision — the logic never changed.",
+      "Hence the audit: in 6.5 you eyeballed this counter's timing diagram. Here a testbench drives the wrap at 3'b111, code coverage reports whether that branch ever executed, formal equivalence proves the mapping faithful, and static timing analysis — not the simulator — certifies the register-to-register path.",
     ],
     answer:
-      "One design, three bloodlines: every level of abstraction was paid for on an economics rung and audited by a verification machine — and the equations never changed. That last clause is the whole unit's alibi.",
+      "One design, three bloodlines. Every level of abstraction was paid for on an economics rung and audited by a verification machine — and the equations never changed. That last clause is the whole unit's alibi.",
   },
   {
     kind: 'heading',
-    text: "The honest trades, re-tallied",
+    text: "The honest trades, counted again",
   },
   {
     kind: 'para',
-    text: "Every seat in this unit ended by confessing what it gave up, and a review that skipped the confessions would be advertising rather than engineering. Four trades are worth re-tallying, and they share one shape: a discipline you keep, a convenience you buy, a price you sign for. The unit's honesty was never that the tools make it easy; it was always that here is the invoice — and the invoice is where the learning lives.",
+    text: "Every seat in this unit ended by confessing what it gave up, and a review that skipped the confessions would be advertising rather than engineering. Four trades are worth re-tallying, and they share one shape: a discipline you keep, a convenience you buy, a price you sign for. The unit's honesty was never that the tools make it easy. It was always that here is the invoice — and the invoice is where the learning lives.",
   },
   {
     kind: 'para',
-    text: "First trade: hand-drawn versus synthesised. The modern flow's claim is not that 4.1's six-step discipline is obsolete — it is that the tool now performs the discipline's drawing steps at a scale no hand can match. But the discipline's thinking steps — specify the behaviour, state the constraints, choose an architecture, know what the equations mean — cannot be delegated, because the synthesiser will faithfully map a bad equation onto beautiful fabric. The K-maps of 6.4 and the mapper's re-derivation at station 2 are the same mathematics pointed in opposite directions, and an engineer who cannot do one cannot check the other. The tool removes the drawing, not the understanding — write that on the workshop wall.",
+    text: "First trade: hand-drawn versus synthesised. The modern flow's claim is not that 4.1's six-step discipline is obsolete. It is that the tool now performs the discipline's drawing steps at a scale no hand can match. But the discipline's thinking steps cannot be delegated: specify the behaviour, state the constraints, choose an architecture, know what the equations mean. The synthesiser will faithfully map a bad equation onto beautiful fabric. The K-maps of 6.4 and the mapper's re-derivation at station 2 are the same mathematics pointed in opposite directions. An engineer who cannot do one cannot check the other. The tool removes the drawing, not the understanding — write that on the workshop wall.",
   },
   {
     kind: 'para',
-    text: "Second trade: simulation versus synthesis — the two readers again, now standing as a design decision. One text faces two readers with different questions: the simulator asks whether it behaves, executing event by event in zero time for RTL; the synthesiser asks what it costs, mapping the text onto LUTs and flip-flops. The subset law is the peace treaty between them: testbenches, delays, initial-value side effects, file I/O and while-loops without a clock bound belong to the simulator's world and are refused at the IEEE 1364.1-2002 border. The professional habit is keeping the border visible — the testbench is allowed to be unbuildable, because its job is to imagine; the synthesised core is obliged to be buildable, because its job is to exist.",
+    text: "Second trade: simulation versus synthesis — the two readers again, now standing as a design decision. One text faces two readers with different questions. The simulator asks whether it behaves, executing event by event in zero time for RTL. The synthesiser asks what it costs, mapping the text onto LUTs and flip-flops. The subset law is the peace treaty between them. Testbenches, delays, initial-value side effects, file I/O and while-loops without a clock bound belong to the simulator's world and are refused at the IEEE 1364.1-2002 border. The professional habit is keeping the border visible. The testbench is allowed to be unbuildable, because its job is to imagine. The synthesised core is obliged to be buildable, because its job is to exist.",
   },
   {
     kind: 'para',
-    text: "Third trade: PLA sharing versus PAL speed, with the unit's own teaching array as witness. F1 = A·B + A′·C needs two product terms; F2 = A′ + B′·C needs two more; none coincide, so the shared AND plane must hold 4 distinct terms — and the honest teaching census grants the plane five slots: a 3-input × 5-PT × 2-out array. That sharing is the PLA's whole personality: on an 82S100-style plane, any of the eight outputs can OR any of the forty-eight terms. The PAL spends the flexibility deliberately — freeze the OR plane, wire each output to its allotted terms, and the die gets cheaper and the path gets faster, but F1 can no longer borrow a term F2 is already using. The census numbers make the trade concrete instead of nostalgic: sharing costs silicon and speed; fixing saves both and loses reuse.",
+    text: "Third trade: PLA sharing versus PAL speed, with the unit's own teaching array as witness. F1 = A·B + A′·C needs two product terms. F2 = A′ + B′·C needs two more. None coincide, so the shared AND plane must hold 4 distinct terms — and the honest teaching census grants the plane five slots: a 3-input × 5-PT × 2-out array. That sharing is the PLA's whole personality: on an 82S100-style plane, any of the eight outputs can OR any of the forty-eight terms. The PAL spends the flexibility deliberately: freeze the OR plane, wire each output to its allotted terms. The die gets cheaper and the path gets faster, but F1 can no longer borrow a term F2 is already using. The census numbers make the trade concrete instead of nostalgic. Sharing costs silicon and speed. Fixing saves both and loses reuse.",
   },
   {
     kind: 'derivation',
     title: "The ripple ceiling, re-priced",
     statement:
-      "The fourth trade's invoice. A 32-bit ripple-carry adder on 4-LUTs pays 2 LUTs per bit — 64 LUTs — and pays again in time, because the carry must walk all 32 slices. Price the register-to-register path from the three pinned costs.",
+      "The fourth trade's invoice. A 32-bit ripple-carry adder on 4-LUTs pays 2 LUTs per bit — 64 LUTs. It pays again in time, because the carry must walk all 32 slices. Price the register-to-register path from the three pinned costs.",
     steps: [
       {
         label: "the chain",
         formula: "32 \\times 0.5\\ \\text{ns} = 16.0\\ \\text{ns}",
         explanation:
-          "Thirty-two carry stages at half a nanosecond each: the ripple depth is the discipline's bill, and depth is exactly what the timing analyser walks.",
+          "Thirty-two carry stages at half a nanosecond each. The ripple depth is the discipline's bill, and depth is exactly what the timing analyser walks.",
       },
       {
         label: "the launch",
         formula: "+\\ 1.2\\ \\text{ns}",
         explanation:
-          "clk-to-Q launches the sum out of the first register's flip-flop — nothing on the path moves before the clock does.",
+          "clk-to-Q launches the sum out of the first register's flip-flop. Nothing on the path moves before the clock does.",
       },
       {
         label: "the landing",
         formula: "+\\ 0.8\\ \\text{ns}",
         explanation:
-          "Setup must still be met at the last flip-flop that receives the final carry — the path's last obligation, and the budget's last cost.",
+          "Setup must still be met at the last flip-flop that receives the final carry. It is the path's last obligation, and the budget's last cost.",
       },
     ],
     result:
-      "$16.0 + 1.2 + 0.8 = 18.0$ ns — the honest ceiling price of the ripple discipline. A pipeline or a carry-look-ahead buys the speed back, and 4.2's cost law prints the new invoice: speed is bought with area.",
+      "$16.0 + 1.2 + 0.8 = 18.0$ ns — the honest ceiling price of the ripple discipline. A pipeline or a carry-look-ahead buys the speed back. And 4.2's cost law prints the new invoice: speed is bought with area.",
   },
   {
     kind: 'para',
-    text: "The cures deserve their own sentence of honour. Pipelining cuts the path by inserting registers along it — each added register is added area and added latency, 4.2's cost law verbatim. Carry-look-ahead cuts the path by computing the carries in parallel trees instead of waiting for the ripple — the classic space-for-time exchange the same law prices. Neither cure is free, and that is the review's point: the trade is never slow versus fast but which invoice you prefer to sign. The 18.0 ns ceiling is simply the price of refusing both cures, and the 4-bit cousin — 8 LUTs at carry depth 4 — shows the same arithmetic at a scale you can check entirely in your head.",
+    text: "The cures deserve their own sentence of honour. Pipelining cuts the path by inserting registers along it — each added register is added area and added latency, 4.2's cost law verbatim. Carry-look-ahead cuts the path by computing the carries in parallel trees instead of waiting for the ripple — the classic space-for-time exchange the same law prices. Neither cure is free. That is the review's point: the trade is never slow versus fast but which invoice you prefer to sign. The 18.0 ns ceiling is simply the price of refusing both cures. And the 4-bit cousin — 8 LUTs at carry depth 4 — shows the same arithmetic at a scale you can check entirely in your head.",
   },
   {
     kind: 'table',
-    caption: "The four honest trades — what each one costs, and what it buys.",
+    caption: "The four honest trades. What each one costs, and what it buys.",
     head: ["The trade", "What you sign away", "What you buy"],
     rows: [
       [
@@ -3678,7 +3723,7 @@ export const blocks9Rb: Block[] = [
   },
   {
     kind: 'para',
-    text: "Read the four trades together and one pattern shows: Unit 9 never sold progress as a free lunch. Behavioural code, blank fabric, machine verification — every modern convenience arrived with an invoice attached, and the unit's habit of printing the invoice is itself the habit to carry into the next chapter. The self-test that follows asks whether you can pay these invoices from memory: compute the counts, name the stations, plan the checks. Grade yourself honestly — the next section hands you the ladder.",
+    text: "Read the four trades together and one pattern shows. Unit 9 never sold progress as a free lunch. Behavioural code, blank fabric, machine verification — every modern convenience arrived with an invoice attached. And the unit's habit of printing the invoice is itself the habit to carry into the next chapter. The self-test that follows asks whether you can pay these invoices from memory: compute the counts, name the stations, plan the checks. Grade yourself honestly — the next section hands you the ladder.",
   },
 ]
 
@@ -3785,7 +3830,7 @@ export const blocks9Rc: Block[] = [
   },
   {
     kind: 'para',
-    text: "Here is the deal the review closes with. Ten questions, three ladder levels, taken cold — no notes, no scrolling back — and graded by you, against the worked answers that follow. L1 is recall: name what was named. L2 is combine: compute what the census arithmetic implies, in one step from a pinned number. L3 is synthesize: plan what a professional would plan. The grading is honest in both directions — no partial credit for vibes, and no trick questions either: every answer below is either a pinned number or exactly one step from one. Score one point per question, ten maximum, then place yourself on the bands in the grading exercise.",
+    text: "Here is the deal the review closes with. Ten questions, three ladder levels, taken cold — no notes, no scrolling back. You grade yourself against the worked answers that follow. L1 is recall: name what was named. L2 is combine: compute what the census arithmetic implies, in one step from a pinned number. L3 is synthesize: plan what a professional would plan. The grading is honest in both directions. No partial credit for vibes, and no trick questions either: every answer below is either a pinned number or exactly one step from one. Score one point per question, ten maximum, then place yourself on the bands in the grading exercise.",
   },
   {
     kind: 'list',
@@ -3805,16 +3850,16 @@ export const blocks9Rc: Block[] = [
   },
   {
     kind: 'table',
-    caption: "The honest answer key — grade yourself strictly, then read the illustration.",
+    caption: "The honest answer key. Grade yourself strictly, then read the illustration.",
     head: ["Question", "The worked answer"],
     rows: [
       [
         "Q1 · the stations",
-        "HDL in → elaboration and lint → synthesis to a technology-independent netlist → technology mapping to LUTs and flip-flops, plus packing → placement → routing → static timing analysis → bitstream generation — seven stations, in exactly that order.",
+        "HDL in → elaboration and lint → synthesis to a technology-independent netlist → technology mapping to LUTs and flip-flops, plus packing → placement → routing → static timing analysis → bitstream generation. Seven stations, in exactly that order.",
       ],
       [
         "Q2 · the bits and the census",
-        "$2^4 = 16$ SRAM bits in a 4-LUT; four-variable functions number $2^{2^4} = 2^{16} = 65{,}536$, and any one of them fits those sixteen bits.",
+        "$2^4 = 16$ SRAM bits in a 4-LUT. Four-variable functions number $2^{2^4} = 2^{16} = 65{,}536$, and any one of them fits those sixteen bits.",
       ],
       [
         "Q3 · the two readers",
@@ -3822,11 +3867,11 @@ export const blocks9Rc: Block[] = [
       ],
       [
         "Q4 · the standards",
-        "Verilog is IEEE 1364 (its 2005 revision is 1364-2005); the RTL synthesis subset is IEEE 1364.1-2002; SystemVerilog is IEEE 1800; VHDL is IEEE 1076 — born 1987, revised through 2008.",
+        "Verilog is IEEE 1364 (its 2005 revision is 1364-2005). The RTL synthesis subset is IEEE 1364.1-2002. SystemVerilog is IEEE 1800. VHDL is IEEE 1076 — born 1987, revised through 2008.",
       ],
       [
         "Q5 · the 8-bit adder",
-        "Two LUTs per bit slice — the sum and the carry-out are each three-input functions — so $2 \\times 8 = 16$ LUTs, carry depth 8.",
+        "Two LUTs per bit slice — the sum and the carry-out are each three-input functions. So $2 \\times 8 = 16$ LUTs, carry depth 8.",
       ],
       [
         "Q6 · the encoding",
@@ -3838,15 +3883,15 @@ export const blocks9Rc: Block[] = [
       ],
       [
         "Q8 · the shared plane",
-        "F1 = A·B + A′·C needs two product terms, F2 = A′ + B′·C needs two, and none coincide — 4 distinct terms in the shared AND plane. The honest teaching census grants 5 slots: a 3-input × 5-PT × 2-out array.",
+        "F1 = A·B + A′·C needs two product terms. F2 = A′ + B′·C needs two. None coincide — 4 distinct terms in the shared AND plane. The honest teaching census grants 5 slots: a 3-input × 5-PT × 2-out array.",
       ],
       [
         "Q9 · the testbench plan",
-        "Instantiate the register, generate the clock, hold the synchronous reset, release it, then walk the sixteen data values; after each posedge, check q against what you drove; report code coverage — did both branches of the always block (reset taken, data taken) execute?",
+        "Instantiate the register. Generate the clock. Hold the synchronous reset, release it, then walk the sixteen data values. After each posedge, check q against what you drove. Report code coverage: did both branches of the always block (reset taken, data taken) execute?",
       ],
       [
         "Q10 · the station",
-        "Station 6 — static timing analysis — certifies the 18.0 ns budget; the RTL simulator runs in zero time and cannot price a path. If the budget slips, the cures are a pipeline or a carry-look-ahead, at 4.2's cost law.",
+        "Station 6 — static timing analysis — certifies the 18.0 ns budget. The RTL simulator runs in zero time and cannot price a path. If the budget slips, the cures are a pipeline or a carry-look-ahead, at 4.2's cost law.",
       ],
     ],
   },
@@ -3855,17 +3900,17 @@ export const blocks9Rc: Block[] = [
     title: "Illustration 2. The self-test worked — three ladder rungs, end to end",
     steps: [
       "Take question 5, the 8-bit ripple-carry adder on 4-LUTs. One bit slice costs 2 LUTs — the sum $a \\oplus b \\oplus c_{in}$ and the carry-out $a \\cdot b + c_{in} \\cdot (a \\oplus b)$ are each functions of three inputs, one 4-LUT apiece.",
-      "So scale by width: $2 \\times 8 = 16$ LUTs, with the carry rippling through all eight slices — depth 8, sitting exactly between the 4-bit cousin at 8 LUTs and depth 4 and the 32-bit flagship at 64 LUTs and depth 32.",
-      "Now question 6, the nine-state controller: a binary encoding needs $\\lceil \\log_2 9 \\rceil = 4$ flip-flops, the same arithmetic that gives 5 states → 3 — 6.3's state-assignment question, asked at code level.",
-      "Check question 7, the path: $32 \\times 0.5 = 16.0$ ns of carry chain, plus 1.2 ns of clk-to-Q, plus 0.8 ns of setup, and $16.0 + 1.2 + 0.8 = 18.0$ ns — the budget station 6 certifies and the zero-time RTL simulator never could.",
-      "Hence the grading rule the worked ladder hands you: if all three computations fell out of your pen without notes, you live on the L2 rung — spend the week on the forgettables, not the keepers.",
+      "So scale by width: $2 \\times 8 = 16$ LUTs, with the carry rippling through all eight slices — depth 8. It sits exactly between the 4-bit cousin at 8 LUTs and depth 4 and the 32-bit flagship at 64 LUTs and depth 32.",
+      "Now question 6, the nine-state controller. A binary encoding needs $\\lceil \\log_2 9 \\rceil = 4$ flip-flops — the same arithmetic that gives 5 states → 3. It is 6.3's state-assignment question, asked at code level.",
+      "Check question 7, the path: $32 \\times 0.5 = 16.0$ ns of carry chain, plus 1.2 ns of clk-to-Q, plus 0.8 ns of setup. That is $16.0 + 1.2 + 0.8 = 18.0$ ns — the budget station 6 certifies and the zero-time RTL simulator never could.",
+      "Hence the grading rule the worked ladder hands you. If all three computations fell out of your pen without notes, you live on the L2 rung. Spend the week on the forgettables, not the keepers.",
     ],
     answer:
       "16 LUTs at depth 8; 4 flip-flops; 18.0 ns — the three computed rungs, each one step from the census.",
   },
   {
     kind: 'para',
-    text: "Three bands, and be strict about which one you are in. Eight to ten: exam-ready — the week ahead is maintenance, not repair. Five to seven: the structure holds; the week should target the forgettables — the standards census and the mux-tree counts, the numbers nothing in your weekly practice re-cements. Zero to four: re-walk the census of section 1 and the concept map before drilling anything, because the ladder's lower rungs carry the upper ones. The grading panel in the exercises draws the same three bands with the ladder levels beneath them, so you can see not just your score but your shape — which level lost you the points, and therefore which section of this lesson owes you a second reading.",
+    text: "Three bands, and be strict about which one you are in. Eight to ten: exam-ready — the week ahead is maintenance, not repair. Five to seven: the structure holds. The week should target the forgettables — the standards census and the mux-tree counts, the numbers nothing in your weekly practice re-cements. Zero to four: re-walk the census of section 1 and the concept map before drilling anything, because the ladder's lower rungs carry the upper ones. The grading panel in the exercises draws the same three bands with the ladder levels beneath them. So you can see not just your score but your shape — which level lost you the points, and therefore which section of this lesson owes you a second reading.",
   },
   {
     kind: 'heading',
@@ -3873,7 +3918,7 @@ export const blocks9Rc: Block[] = [
   },
   {
     kind: 'para',
-    text: "Spaced repetition is the review's last gift, and it begins by sorting the unit's contents into two species. Keepers are what weekly use re-cements anyway: the trio of description styles — structural, dataflow, behavioural — the ladder census of PLA, PAL, CPLD and FPGA, and the seven stations in their fixed order. Forgettables are numbers with no friction and no handle: the standards census (1364, 1364.1-2002, 1800, 1076), the mux-tree counts (15 muxes read a 4-LUT; 63 read a 6-LUT), and the fracturable pair's 64 shared bits. The rule is blunt — keepers get used, forgettables get scheduled — and here is the schedule, one week long, run against the unit's censuses.",
+    text: "Spaced repetition is the review's last gift, and it begins by sorting the unit's contents into two species. Keepers are what weekly use re-cements anyway: the trio of description styles — structural, dataflow, behavioural — the ladder census of PLA, PAL, CPLD and FPGA, and the seven stations in their fixed order. Forgettables are numbers with no friction and no handle: the standards census (1364, 1364.1-2002, 1800, 1076), the mux-tree counts (15 muxes read a 4-LUT; 63 read a 6-LUT), and the fracturable pair's 64 shared bits. The rule is blunt — keepers get used, forgettables get scheduled. And here is the schedule, one week long, run against the unit's censuses.",
   },
   {
     kind: 'list',
@@ -3890,25 +3935,25 @@ export const blocks9Rc: Block[] = [
   },
   {
     kind: 'para',
-    text: "Run the drill as written, not as mood permits: the whole point of writing forgettables on a calendar is that the calendar does not forget. Each day is short. The standards drill is four numbers and two dates, 1987 and 2008; the mux drill is two counts and one pair; the keeper days are walks you could give from memory by Wednesday. If Day 5's cold re-run beats eight of ten, the week has done its work — and if it does not, the calendar already names the culprit: Day 2 or Day 6 skipped.",
+    text: "Run the drill as written, not as mood permits. The whole point of writing forgettables on a calendar is that the calendar does not forget. Each day is short. The standards drill is four numbers and two dates, 1987 and 2008. The mux drill is two counts and one pair. The keeper days are walks you could give from memory by Wednesday. If Day 5's cold re-run beats eight of ten, the week has done its work. And if it does not, the calendar already names the culprit: Day 2 or Day 6 skipped.",
   },
   {
     kind: 'para',
-    text: "And so to the doorstep. Unit 9 was the modern arc: specify in an HDL, map onto programmable fabric, certify with the flow. Chapter 10 now steps back and maps the whole book — the axioms at its beginning, the gates and minimisations, the combinational blocks, the sequential machines, the registers and transfers, the HDL and the fabric you have just reviewed — as one continuous story running from axiom to data path. The map is not a victory lap; it is the scaffold you will hang the next book on.",
+    text: "And so to the doorstep. Unit 9 was the modern arc: specify in an HDL, map onto programmable fabric, certify with the flow. Chapter 10 now steps back and maps the whole book — the axioms at its beginning, the gates and minimisations, the combinational blocks, the sequential machines, the registers and transfers, the HDL and the fabric you have just reviewed — as one continuous story running from axiom to data path. The map is not a victory lap. It is the scaffold you will hang the next book on.",
   },
   {
     kind: 'para',
-    text: "Because computer organisation and architecture receives you exactly where this one leaves off: at register-level machines. The registers and clouds of 9.1 are a register file and the ALU's combinational logic; the 7.4 notation is the notation of data-path description; the 18.0 ns discipline is why pipelining exists as an architectural idea and not merely a logical one. The GATE exam's modern syllabus makes the same hand-off official — HDL basics, PLD architectures and the design flow are named topics — and this unit's censuses are precisely the recall, compute and ordering questions those topics examine.",
+    text: "Computer organisation and architecture receives you exactly where this one leaves off: at register-level machines. The registers and clouds of 9.1 are a register file and the ALU's combinational logic. The 7.4 notation is the notation of data-path description. The 18.0 ns discipline is why pipelining exists as an architectural idea and not merely a logical one. The GATE exam's modern syllabus makes the same hand-off official — HDL basics, PLD architectures and the design flow are named topics. And this unit's censuses are precisely the recall, compute and ordering questions those topics examine.",
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: "On the GATE syllabus",
-    text: "Expect three shapes of question from this unit. Recall: which standard numbers name which languages — 1364, 1364.1-2002, 1800, 1076. Compute: LUT bits from k ($2^k$), functions from k ($2^{2^k}$), flip-flops from states (the ceiling of the log), LUTs from width (2 per bit). Order: the seven stations, in sequence, each with its one job. Every one of those is answered by a census row in section 1 — which is the quiet argument for why this review exists.",
+    text: "Expect three shapes of question from this unit. Recall: which standard numbers name which languages — 1364, 1364.1-2002, 1800, 1076. Compute: LUT bits from k ($2^k$), functions from k ($2^{2^k}$), flip-flops from states (the ceiling of the log), LUTs from width (2 per bit). Order: the seven stations, in sequence, each with its one job. Every one of those is answered by a census row in section 1. That is the quiet argument for why this review exists.",
   },
   {
     kind: 'para',
-    text: "One last walk, then, over the three flagship numbers, the way you would check a toolbox before closing it. The full adder: 2 LUTs, because each of its two outputs is a three-input function. The ripple: 64 LUTs at depth 32, because 2 per bit times 32 bits is arithmetic, not opinion. The ceiling: 18.0 ns, because 16.0 of chain plus 1.2 of launch plus 0.8 of landing is an invoice the timing analyser prints. Close the toolbox. The same logic you built by hand is now specified, mapped and certified — and the whole book, from axiom to data path, is yours to walk.",
+    text: "One last walk, then, over the three flagship numbers — the way you would check a toolbox before closing it. The full adder: 2 LUTs, because each of its two outputs is a three-input function. The ripple: 64 LUTs at depth 32, because 2 per bit times 32 bits is arithmetic, not opinion. The ceiling: 18.0 ns, because 16.0 of chain plus 1.2 of launch plus 0.8 of landing is an invoice the timing analyser prints. Close the toolbox. The same logic you built by hand is now specified, mapped and certified — and the whole book, from axiom to data path, is yours to walk.",
   },
   {
     kind: 'quiz',
@@ -3919,7 +3964,7 @@ export const blocks9Rc: Block[] = [
         options: ["4 bits", "8 bits", "16 bits", "32 bits", "64 bits"],
         answer: 2,
         explain:
-          "The LUT law is arithmetic: a k-input LUT holds $2^k$ SRAM configuration bits, and $2^4 = 16$. Four bits is the 2-LUT's census (k = 2) — a smaller cell from the same law. Eight bits would be a 3-input LUT, a size the fabric census never shipped as a flagship. Thirty-two is not a LUT bit count at all: it is the ripple flagship's carry depth, a number imported from seat 9.3 to trap the half-remembering. Sixty-four is the 6-LUT's census — and also the 32-bit adder's LUT count, two different 64s living one seat apart.",
+          "The LUT law is arithmetic. A k-input LUT holds $2^k$ SRAM configuration bits, and $2^4 = 16$. Four bits is the 2-LUT's census (k = 2) — a smaller cell from the same law. Eight bits would be a 3-input LUT, a size the fabric census never shipped as a flagship. Thirty-two is not a LUT bit count at all. It is the ripple flagship's carry depth — a number imported from seat 9.3 to trap the half-remembering. Sixty-four is the 6-LUT's census, and also the 32-bit adder's LUT count. Two different 64s, living one seat apart.",
       },
       {
         q: "Which station of the 7-station flow prices the design's critical path?",
@@ -3932,7 +3977,7 @@ export const blocks9Rc: Block[] = [
         ],
         answer: 2,
         explain:
-          "Static timing analysis is station 6: it walks the critical path with real delays and closes the frequency question — the 18.0 ns budget of the ripple flagship is its printout. Elaboration and lint, station 1, only reads and checks the text. Synthesis, station 2, maps RTL to a technology-independent netlist — the phrase *technology-independent* itself promises that no delays are known yet. Placement, station 4, fixes where the blocks sit: it feeds timing but certifies nothing. Bitstream generation, station 7, streams the configuration bits and presumes timing already closed — it is the flow's farewell, not its audit.",
+          "Static timing analysis is station 6. It walks the critical path with real delays and closes the frequency question — the 18.0 ns budget of the ripple flagship is its printout. Elaboration and lint, station 1, only reads and checks the text. Synthesis, station 2, maps RTL to a technology-independent netlist — the phrase *technology-independent* itself promises that no delays are known yet. Placement, station 4, fixes where the blocks sit. It feeds timing but certifies nothing. Bitstream generation, station 7, streams the configuration bits and presumes timing already closed — it is the flow's farewell, not its audit.",
       },
       {
         q: "A 32-bit ripple-carry adder is mapped onto 4-LUTs. What is the LUT count, and what is the carry depth?",
@@ -3945,7 +3990,7 @@ export const blocks9Rc: Block[] = [
         ],
         answer: 3,
         explain:
-          "One bit slice costs 2 LUTs — the three-input sum in one 4-LUT, the three-input carry-out in another — so 32 bits take $2 \\times 32 = 64$ LUTs, and the carry must ripple through all 32 slices: depth 32. Halving both numbers, 32 LUTs at depth 16, has no arithmetic behind it. Sixty-four of anything at depth 64 confuses the LUT count with the depth. Sixteen LUTs at depth 8 is the 8-bit adder's mapping — a real census row, but the wrong width. Doubling to 128 LUTs prices a fabric the pins never shipped.",
+          "One bit slice costs 2 LUTs — the three-input sum in one 4-LUT, the three-input carry-out in another. So 32 bits take $2 \\times 32 = 64$ LUTs, and the carry must ripple through all 32 slices: depth 32. Halving both numbers, 32 LUTs at depth 16, has no arithmetic behind it. Sixty-four of anything at depth 64 confuses the LUT count with the depth. Sixteen LUTs at depth 8 is the 8-bit adder's mapping — a real census row, but the wrong width. Doubling to 128 LUTs prices a fabric the pins never shipped.",
       },
       {
         q: "Which construct makes a synthesiser infer a register?",
@@ -3958,7 +4003,7 @@ export const blocks9Rc: Block[] = [
         ],
         answer: 0,
         explain:
-          "Every always @(posedge clk) block infers a register — the 4-bit register flagship is four such flip-flops, inferred and never drawn. A continuous assign builds the combinational clouds: no clock edge, no memory. An initial block sets up simulation and sits outside the IEEE 1364.1-2002 subset — initial-value side effects simulate but do not synthesize. A while-loop without a clock bound is the subset's other famous outlaw, for the same reason: the synthesiser cannot bound the hardware it would need. A gate instance is structural description — a netlist in code — and a plain gate holds no state.",
+          "Every always @(posedge clk) block infers a register — the 4-bit register flagship is four such flip-flops, inferred and never drawn. A continuous assign builds the combinational clouds: no clock edge, no memory. An initial block sets up simulation and sits outside the IEEE 1364.1-2002 subset — initial-value side effects simulate but do not synthesize. A while-loop without a clock bound is the subset's other famous outlaw, for the same reason. The synthesiser cannot bound the hardware it would need. A gate instance is structural description — a netlist in code — and a plain gate holds no state.",
       },
       {
         q: "Which verification method proves the mapped netlist equals the RTL — a theorem, not a test?",
@@ -3971,7 +4016,7 @@ export const blocks9Rc: Block[] = [
         ],
         answer: 4,
         explain:
-          "Formal equivalence checking proves the mapped netlist equals the RTL — every input, no sampling — which is why the census calls it a theorem, not a test. The testbench checks only the vectors you thought to drive. Code coverage measures which lines and states the tests exercised — a fact about the tests, not a claim of correctness. Gate-level simulation re-runs those same finite vectors against the post-route netlist with real delays — still finite. Static timing analysis answers the frequency question, which was never a functional question at all.",
+          "Formal equivalence checking proves the mapped netlist equals the RTL — every input, no sampling. That is why the census calls it a theorem, not a test. The testbench checks only the vectors you thought to drive. Code coverage measures which lines and states the tests exercised — a fact about the tests, not a claim of correctness. Gate-level simulation re-runs those same finite vectors against the post-route netlist with real delays — still finite. Static timing analysis answers the frequency question, which was never a functional question at all.",
       },
     ],
   },
@@ -3983,18 +4028,18 @@ export const blocks9Rc: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: "List the seven stations of the synthesis flow in order, and give one phrase for each station's single job — from HDL in to bitstream out.",
+            q: "List the seven stations of the synthesis flow in order. Give one phrase for each station's single job — from HDL in to bitstream out.",
             solution: [
-              "Take the flow as a staircase you could climb blindfolded: text enters, configuration bits leave, and every station has exactly one job.",
+              "Take the flow as a staircase you could climb blindfolded. Text enters, configuration bits leave, and every station has exactly one job.",
               "So, station by station: elaboration and lint reads the design and checks it; synthesis maps the RTL to a technology-independent netlist; technology mapping re-derives that netlist onto LUTs and flip-flops and packs the cells; placement fixes where the blocks sit; routing fixes the wires between them; static timing analysis prices the critical path; bitstream generation streams the $2^k$ configuration bits per LUT to the chip.",
-              "Now check the count — seven stations after HDL in, none skipped and none doubled, and the order is forced because each station consumes the previous station's output.",
+              "Now check the count — seven stations after HDL in, none skipped and none doubled. The order is forced, because each station consumes the previous station's output.",
               "Hence the memory hook: read it, unbuild it to generic logic, rebuild it in LUTs, place it, wire it, price it, stream it.",
             ],
             answer:
               "elaboration and lint → synthesis → technology mapping + packing → placement → routing → static timing analysis → bitstream generation.",
           },
           {
-            q: "The LUT census, end to end. How many SRAM configuration bits live in a 2-LUT, a 4-LUT and a 6-LUT? How many Boolean functions of four variables exist, how many of them fit a single 4-LUT, and how many two-input muxes read the 4-LUT's table out?",
+            q: "The LUT census, end to end. How many SRAM configuration bits live in a 2-LUT, a 4-LUT and a 6-LUT? How many Boolean functions of four variables exist? How many of them fit a single 4-LUT? And how many two-input muxes read the 4-LUT's table out?",
             solution: [
               "Take the LUT law: a k-input LUT holds $2^k$ SRAM configuration bits.",
               "So, the census runs 4 bits for the 2-LUT, 16 for the 4-LUT and 64 for the 6-LUT.",
@@ -4015,7 +4060,7 @@ export const blocks9Rc: Block[] = [
             solution: [
               "Take the slice: the sum $a \\oplus b \\oplus c_{in}$ and the carry-out $a \\cdot b + c_{in} \\cdot (a \\oplus b)$ are each functions of three inputs, so each fits one 4-LUT — 2 LUTs per bit.",
               "So, scaling by width: $2 \\times 8 = 16$ LUTs, and the carry must ripple through all eight slices — carry depth 8.",
-              "Now set it in the family: the 4-bit cousin maps to 8 LUTs at depth 4, and the 32-bit flagship to 64 LUTs at depth 32, so the 8-bit design lands exactly between them, as the arithmetic says it must.",
+              "Now set it in the family: the 4-bit cousin maps to 8 LUTs at depth 4, and the 32-bit flagship to 64 LUTs at depth 32. The 8-bit design lands exactly between them, as the arithmetic says it must.",
               "Check the pattern, because it is the real lesson: the LUT count scales with width at 2 per bit, and so does the depth you pay for — width is bought twice.",
               "Hence: 16 LUTs, carry depth 8.",
             ],
@@ -4023,18 +4068,18 @@ export const blocks9Rc: Block[] = [
               "16 LUTs and carry depth 8 — between the cousin (8 LUTs, depth 4) and the flagship (64 LUTs, depth 32).",
           },
           {
-            q: "The state-encoding question returns at code level. How many state flip-flops does a five-state controller need, and how many does a nine-state controller need? Whose chapter-section question is this, returning?",
+            q: "The state-encoding question returns at code level. How many state flip-flops does a five-state controller need? And how many does a nine-state controller need? Whose chapter-section question is this, returning?",
             solution: [
               "Take the encoding arithmetic: n states need $\\lceil \\log_2 n \\rceil$ flip-flops under a binary encoding.",
               "So, five states: $\\lceil \\log_2 5 \\rceil = 3$; nine states: $\\lceil \\log_2 9 \\rceil = 4$.",
               "Now name the ancestor: this is 6.3's state-assignment question — how many encoding bits — asked by the synthesiser instead of by the K-map.",
-              "Check the waste honestly: four flip-flops encode sixteen states for nine, so seven codes go unused — the standard price of binary encoding.",
+              "Check the waste honestly: four flip-flops encode sixteen states for nine. So seven codes go unused — the standard price of binary encoding.",
               "Hence the pair to keep: 3 and 4.",
             ],
             answer: "3 flip-flops for 5 states; 4 for 9 states — 6.3's question at code level.",
           },
           {
-            q: "A 32-bit ripple-carry adder runs on a fabric where each carry stage costs 0.5 ns, clk-to-Q is 1.2 ns and setup is 0.8 ns. Compute the register-to-register critical path, name the flow station that certifies it, and name the two cures if the budget slips — together with the law they pay under.",
+            q: "A 32-bit ripple-carry adder runs on a fabric where each carry stage costs 0.5 ns, clk-to-Q is 1.2 ns and setup is 0.8 ns. Compute the register-to-register critical path. Name the flow station that certifies it. And name the two cures if the budget slips — together with the law they pay under.",
             solution: [
               "Take the three costs: the chain, the launch, the landing.",
               "So, the chain first: $32 \\times 0.5 = 16.0$ ns of carry ripple through the depth-32 path.",
@@ -4051,19 +4096,19 @@ export const blocks9Rc: Block[] = [
         level: 'L3',
         questions: [
           {
-            q: "Plan the testbench for the 3-bit up counter — the one whose next-state equations end in $D_2 = Q_2 \\oplus (Q_1 \\cdot Q_0)$. Name the driver, the checker and one coverage question you would report, and say which parts of the plan are simulation-only by the subset law.",
+            q: "Plan the testbench for the 3-bit up counter — the one whose next-state equations end in $D_2 = Q_2 \\oplus (Q_1 \\cdot Q_0)$. Name the driver, the checker and one coverage question you would report. And say which parts of the plan are simulation-only by the subset law.",
             solution: [
               "Take the DUT as the synthesiser sees it: three flip-flops and three next-state equations, written behaviourally as if (count == 3'b111) count <= 0; else count <= count + 1;.",
-              "So, build the driver: a clock generator toggles the clock; the driver holds reset, releases it, and then lets the counter run long enough to wrap.",
-              "Now build the checker: after each posedge, compare count against the expected sequence 0, 1, 2, …, 7, 0 — the wrap at 3'b111 is the corner that matters, so drive at least one full cycle past it.",
-              "Check the coverage question: did the tests execute both branches of the if — the increment branch and the wrap branch? Code coverage answers; formal equivalence is not yet in play, because nothing has been mapped.",
-              "Hence the subset point: the testbench's initial blocks, its delays and its file output simulate but do not synthesize — that is the 1364.1 contract working as designed, since the testbench is for the simulator and only the counter itself is for the synthesiser.",
+              "So, build the driver. A clock generator toggles the clock. The driver holds reset, releases it, and then lets the counter run long enough to wrap.",
+              "Now build the checker: after each posedge, compare count against the expected sequence 0, 1, 2, …, 7, 0. The wrap at 3'b111 is the corner that matters, so drive at least one full cycle past it.",
+              "Check the coverage question: did the tests execute both branches of the if — the increment branch and the wrap branch? Code coverage answers. Formal equivalence is not yet in play, because nothing has been mapped.",
+              "Hence the subset point: the testbench's initial blocks, its delays and its file output simulate but do not synthesize — that is the 1364.1 contract working as designed. The testbench is for the simulator, and only the counter itself is for the synthesiser.",
             ],
             answer:
               "driver: clock plus reset plus run; checker: count follows 0…7 with a clean wrap past 3'b111; coverage: both if-branches executed; the testbench itself stays simulation-only — the honest 1364.1 contract.",
           },
           {
-            q: "Grade-and-plan. Score your ten-question self-test cold, place yourself on the grading panel, and lay out your seven-day drill — say which days are forgettable drills, which are keeper walks, and what Day 7 is for.",
+            q: "Grade-and-plan. Score your ten-question self-test cold. Place yourself on the grading panel. Then lay out your seven-day drill — say which days are forgettable drills, which are keeper walks, and what Day 7 is for.",
             figures: [
               {
                 caption:
@@ -4078,9 +4123,9 @@ export const blocks9Rc: Block[] = [
             ],
             solution: [
               "Take your cold score honestly — no notes, no partial credit, one point per question.",
-              "So, place yourself on the panel: 0-4 of 10 means re-walk the census of section 1 and the concept map before drilling anything; 5-7 means the structure holds and the week should target the forgettables; 8-10 means exam-ready, and the week is maintenance.",
+              "So, place yourself on the panel. 0-4 of 10 means re-walk the census of section 1 and the concept map before drilling anything. 5-7 means the structure holds, and the week should target the forgettables. 8-10 means exam-ready, and the week is maintenance.",
               "Now set the drill from the calendar: Day 1 re-reads the three flagships (2 LUTs per full adder, 64 LUTs at depth 32, the 18.0 ns ceiling); Day 2 drills the standards numbers (1364, 1364.1-2002, 1800, 1076); Day 3 re-walks the ladder and the LUT law (4, 16 and 64 bits; 65,536 functions); Day 4 walks the seven stations; Day 5 re-runs the self-test cold, beating 8 of 10; Day 6 drills the mux-tree counts (15 and 63) and the fracturable pair; Day 7 rests, then previews ch.10.",
-              "Check the spacing logic: the forgettables are scheduled precisely because nothing in ordinary practice re-cements them, while the keepers — the three styles, the ladder census, the station order — hold by weekly use.",
+              "Check the spacing logic. The forgettables are scheduled precisely because nothing in ordinary practice re-cements them. The keepers — the three styles, the ladder census, the station order — hold by weekly use.",
               "Hence the panel and the calendar together: one says where you are, the other tells the week what to do about it.",
             ],
             answer:
@@ -4093,51 +4138,6 @@ export const blocks9Rc: Block[] = [
 ]
 
 // ---------------------------------------------------------------------------
-// Lesson 9.1 export (orchestrator-written; the part files carry the blocks)
-// ---------------------------------------------------------------------------
-
-export const lesson91: Lesson = {
-  id: 'dld-hardware-description-languages',
-  number: '9.1',
-  title: 'Hardware Description Languages: the RTL Idea',
-  concepts: ['the RTL idea: registers and the combinational clouds between them, written as code', 'the standards census: Verilog IEEE 1364 with the 1364.1 synthesis subset, SystemVerilog IEEE 1800, VHDL IEEE 1076', 'the three description styles: structural, dataflow, behavioural', 'the register flagship: a 4-bit register with synchronous reset inferred as 4 D flip-flops', 'the counter flagship: the 3-bit up counter’s next-state equations re-derived from code', 'the two readers: simulator and synthesiser, the synthesizable-subset law', 'HDL as specification, not program'],
-  objectives: ['state the RTL trio and match it to 7.4’s register-transfer notation', 'classify an HDL excerpt as structural, dataflow or behavioural', 'read a posedge block and count the flip-flops it infers', 'derive the counter next-state equations from the always block', 'separate the synthesizable subset from simulation-only constructs', 'explain why an HDL is a specification of hardware, not a program'],
-  prerequisites: ['dld-flip-flops-triggering', 'dld-counter-design-procedure', 'dld-register-transfer-language'],
-  sources: ['cs-dld-proglogic-census', 'cs-dld-mano-ch5'],
-  blocks: [...blocks91a, ...blocks91b, ...blocks91c],
-}
-
-// ---------------------------------------------------------------------------
-// Lesson 9.2 export (orchestrator-written; the part files carry the blocks)
-// ---------------------------------------------------------------------------
-
-export const lesson92: Lesson = {
-  id: 'dld-from-pla-to-fpga',
-  number: '9.2',
-  title: 'From PLA to FPGA: the Programmable Ladder',
-  concepts: ['the PLA: programmable AND plane and programmable OR plane, the shared product-term economy', 'the 82S100 census: 16 inputs x 48 product terms x 8 outputs', 'the PAL trade: programmable AND, fixed OR — faster, cheaper, no sharing', 'the CPLD: PAL macrocell blocks plus a programmable interconnect', 'the LUT law: a k-input LUT holds 2^k configuration bits read by 2^k − 1 muxes', 'the FPGA fabric: LUT and flip-flop elements, routing sea, IO blocks, block RAM and DSP', 'the fracturable pair: two 4-LUTs and a mux cover any 5-input function', 'the ladder census: which rung still wins which job'],
-  objectives: ['program a small PLA from a two-output function pair and count the distinct product terms', 'state the PAL trade against the PLA in one sentence each way', 'place the CPLD between the PAL and the FPGA on the ladder', 'compute LUT bit counts and mux-tree sizes with the 2^k laws', 'trace a LUT readout for one input combination', 'walk the ladder census table rung by rung'],
-  prerequisites: ['dld-rom-pla-logic-as-memory', 'dld-multiplexers-data-selector', 'dld-memory-unit-logic-level'],
-  sources: ['cs-dld-proglogic-census', 'cs-dld-mano-ch5'],
-  blocks: [...blocks92a, ...blocks92b, ...blocks92c],
-}
-
-// ---------------------------------------------------------------------------
-// Lesson 9.3 export (orchestrator-written; the part files carry the blocks)
-// ---------------------------------------------------------------------------
-
-export const lesson93: Lesson = {
-  id: 'dld-synthesis-flow-verification',
-  number: '9.3',
-  title: 'The Synthesis Flow and Verification Craft',
-  concepts: ['the 7-station flow: elaboration, synthesis, technology mapping, placement, routing, static timing, bitstream', 'the arithmetic of mapping: the full adder as a one-bit 2-LUT slice', 'the ripple flagship: 64 LUTs at carry depth 32', 'the timing budget: 32 stages x 0.5 ns + 1.2 + 0.8 = 18.0 ns', 'the verification census: testbench, coverage, equivalence, static timing, gate-level simulation', 'the open-tool roster: Yosys, nextpnr, Verilator, Icarus Verilog', 'mappings followed by verifiers: the flow as a chain of proof obligations'],
-  objectives: ['recite the seven stations and name each station’s verifier', 'map a full adder onto two 4-LUTs by hand', 'scale the LUT count and carry depth for n-bit ripple adders', 'compute the timing budget of a ripple chain and state the pipelining trade', 'write a testbench skeleton for the counter flagship', 'distinguish what the simulator proves from what equivalence and static timing prove'],
-  prerequisites: ['dld-hardware-description-languages', 'dld-from-pla-to-fpga', 'dld-analysis-sequential-circuits'],
-  sources: ['cs-dld-proglogic-census', 'cs-dld-mano-ch5'],
-  blocks: [...blocks93a, ...blocks93b, ...blocks93c],
-}
-
-// ---------------------------------------------------------------------------
 // Lesson 9.R export (orchestrator-written; the part files carry the blocks)
 // ---------------------------------------------------------------------------
 
@@ -4146,7 +4146,7 @@ export const lesson9R: Lesson = {
   number: '9.R',
   title: 'Unit 9 Completion Review',
   concepts: ['the unit census: three seats, three engine-verified flagships', 'the concept map: notation to code to fabric to bitstream', 'the three bloodlines: abstraction, economics, verification', 'the honest trades recap: hand-drawn versus synthesised, PLA sharing versus PAL speed, ripple depth versus pipeline', 'the self-test ladder: L1 recall, L2 combine, L3 synthesize', 'the spaced-repetition week plan', 'the doorstep: ch.10’s whole-book map and COA’s data path'],
-  objectives: ['recite the unit census and match each flagship to its engine verdict', 'walk the concept map edge by edge and name each bridge', 'trace the three bloodlines through the unit and into the shelf', 'take the ten-question self-test cold and grade honestly', 'schedule the week’s drills against the censuses'],
+  objectives: ['say the unit census from memory and match each flagship to its engine verdict', 'walk the concept map edge by edge and name each bridge', 'trace the three bloodlines through the unit and into the shelf', 'take the ten-question self-test cold and grade yourself honestly', 'schedule the week’s drills against the censuses'],
   prerequisites: ['dld-hardware-description-languages', 'dld-from-pla-to-fpga', 'dld-synthesis-flow-verification'],
   sources: ['cs-dld-proglogic-census', 'cs-dld-mano-ch5'],
   blocks: [...blocks9Ra, ...blocks9Rb, ...blocks9Rc],
@@ -4157,7 +4157,7 @@ export const chapter9: Chapter = {
   slug: 'programmable-and-modern-logic',
   title: 'Programmable and Modern Logic',
   summary:
-    'The modern arc the classic chapters door into: hardware description languages (Verilog/VHDL structure and the RTL idea), the programmable ladder from PLA/PAL to CPLD and FPGA (the look-up-table idea), the synthesis flow, and a census of how real digital products are built today — with the logic-verification craft named.',
+    'The modern workshop. First, a language that describes circuits as text (HDL — the recipe you can test before you bake). Then the programmable ladder: PLA to PAL to CPLD to FPGA, chips that wake up blank and become whatever you write. Then the synthesis flow that turns your words into wired gates — and the verification craft that checks every answer before the chip ships.',
   status: 'complete',
   lessons: [
     lesson91,

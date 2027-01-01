@@ -1,0 +1,16 @@
+
+export const chapter9: Chapter = {
+  number: 9,
+  slug: 'programmable-and-modern-logic',
+  title: 'Programmable and Modern Logic',
+  summary:
+    'The modern workshop. First, a language that describes circuits as text (HDL — the recipe you can test before you bake). Then the programmable ladder: PLA to PAL to CPLD to FPGA, chips that wake up blank and become whatever you write. Then the synthesis flow that turns your words into wired gates — and the verification craft that checks every answer before the chip ships.',
+  status: 'complete',
+  lessons: [
+    lesson91,
+  lesson92,
+  lesson93,
+  lesson9R,
+  ],
+  plannedLessons: [],
+}

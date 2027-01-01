@@ -1,0 +1,96 @@
+lesson_9.2
+{
+ "number": "9.2",
+ "title": "From PLA to FPGA: the Programmable Ladder",
+ "id": "dld-from-pla-to-fpga",
+ "prereq": [
+  "dld-rom-pla-logic-as-memory",
+  "dld-multiplexers-data-selector",
+  "dld-memory-unit-logic-level"
+ ],
+ "sources": [
+  "cs-dld-proglogic-census",
+  "cs-dld-mano-ch5"
+ ],
+ "concepts": [
+  "the PLA: programmable AND plane and programmable OR plane, the shared product-term economy",
+  "the 82S100 census: 16 inputs x 48 product terms x 8 outputs",
+  "the PAL trade: programmable AND, fixed OR \u2014 faster, cheaper, no sharing",
+  "the CPLD: PAL macrocell blocks plus a programmable interconnect",
+  "the LUT law: a k-input LUT holds 2^k configuration bits read by 2^k \u2212 1 muxes",
+  "the FPGA fabric: LUT and flip-flop elements, routing sea, IO blocks, block RAM and DSP",
+  "the fracturable pair: two 4-LUTs and a mux cover any 5-input function",
+  "the ladder census: which rung still wins which job"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>para>list>para>callout>terms>heading>para>para>equation>para>figure>example>table>algorithm>para>para>callout>para>terms>heading>para>para>table>para>callout>heading>para>para>para>callout>heading>para>formula>derivation>figure>example>formula>para>example>algorithm>para>para>para>list>figure>para>callout>terms>heading>para>table>para>callout>para>para>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 26,
+  "list": 2,
+  "callout": 7,
+  "terms": 3,
+  "equation": 1,
+  "figure": 3,
+  "example": 3,
+  "table": 3,
+  "algorithm": 2,
+  "formula": 2,
+  "derivation": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "0c7d972b87560d5e",
+  "26a49aca962e0934",
+  "f45ca9357cdbd440"
+ ],
+ "quizKeys": [
+  3,
+  3,
+  0,
+  1,
+  2
+ ],
+ "exerciseAnswers": [
+  "4 bits and 3 muxes; 16 and 15; 64 and 63.",
+  "PLA \u2014 both planes; PAL \u2014 the AND plane; CPLD \u2014 macrocells plus interconnect; FPGA \u2014 LUT bits plus routing.",
+  "Four distinct terms; a 3 \u00d7 5 \u00d7 2 array; 11 programmed fuses.",
+  "32 rails; 1,536 AND-plane sites and 384 OR-plane sites; 1,920 in total \u2014 48 times the teaching array.",
+  "65,536 functions of four variables; the 4-LUT holds any one of them at a time; 16 at k = 2 and 256 at k = 3.",
+  "F0 = v\u00b7w and F1 = v\u00b7w + x\u00b7y; 32 bits \u2014 the same count a true 5-LUT needs.",
+  "PLA: a 3 \u00d7 5 \u00d7 2 array; PAL: 4 slots with zero slack; FPGA: 2 LUTs and 32 bits."
+ ],
+ "termNames": [
+  "Programmable logic device",
+  "Configuration bit",
+  "Sum-of-products form",
+  "Plane",
+  "Fuse site",
+  "AND plane",
+  "OR plane",
+  "Program table",
+  "Shared product term",
+  "Look-up table (LUT)",
+  "Readout tree",
+  "Fracturable pair",
+  "Basic logic element (BLE)",
+  "Fabric",
+  "Block RAM"
+ ],
+ "tableShapes": [
+  [
+   7,
+   5
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   5,
+   4
+  ]
+ ],
+ "words": 8295
+}
