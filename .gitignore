@@ -2883,3 +2883,4 @@ tsconfig.fphys-ch09.json
 !/scripts/e2e-dbms7.sh
 !/scripts/e2e-dbms7.page.js
 !/tsconfig.dbms-ch07.json
+!/scripts/repair_r27_rebase.py

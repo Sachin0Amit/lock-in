@@ -2,11 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-<<<<<<< HEAD
-  "generated": "2027-01-01 06:18:25 (Asia/Kolkata)",
-=======
-  "generated": "2027-01-01 06:48:15 (Asia/Kolkata)",
->>>>>>> afab1530 (chem: RUN 27 close — physical-chemistry ch.9 'The Gaseous and Surface Registers' COMPLETE 10 of 10: the RUN 26 riders paid in full (9.8 orchestrator-direct-written on its banked spec after four empty deaths — 6,222 words born-ELI5 on the pinned vp/γ/capillary/Poiseuille register; ten z-ai rasters through the NO-WATERMARK GATE 10/10; assemble_fphys9.py -> ch-09.ts 622,496 chars + book.ts swap, the planned pool folded out); pin_check_fphys9 92/92, verify-book-fphys9 182/182 (67,663 chapter words, ten keys distinct + bank-disjoint), scoped tsc 0, lint 0 chemistry errors, pack 1,226 written (+10) + check PASS, BUILD 0, routes 200 x10, e2e-fphys9 450 PASS / 0 FAIL (quiz 5/5 live x30 passes), amendment-16 audit 0 x10 after one at-source cycle (15 flags fixed: banned blue hexes swapped in five families, one re-seat, 14 no-halo re-voicings), VLM 30/30 CLEAN after one at-source cycle (9.5's three KaTeX chips re-voiced to plain Unicode); pointer -> RUN 28 (ch.10 'Spectroscopy Foundations' whole); ledgers + WORK_INVENTORY shipped)
+  "generated": "2027-01-01 06:51:11 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -29503,7 +29499,7 @@
             "number": 2,
             "slug": "boolean-algebra-and-logic-gates",
             "title": "Boolean Algebra and Logic Gates",
-            "summary": "Switching algebra from the axioms (Huntington’s postulates priced on example circuits), the basic theorems and the duality craft, Boolean functions and their truth tables, canonical and standard forms (minterms and maxterms — the exact vocabulary the Minimization chapter weaponizes), the gate census from AND/OR/NOT to XOR, and the IC families’ real-world behaviour.",
+            "summary": "Two levels learned to reason in this chapter. First the law: switching algebra built from the axioms — Huntington’s postulates, priced on example circuits. Then the craft: the basic theorems and the duality mirror. Then the vocabulary: Boolean functions and their truth tables, and the canonical and standard forms — minterms and maxterms, the exact words the Minimization chapter weaponizes. Then the physics: the gate census from AND/OR/NOT to XOR, and the IC families’ real-world behaviour.",
             "status": "complete",
             "lessonsWritten": 5,
             "plannedLessons": [],
@@ -29515,8 +29511,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7697,
-                "readMins": 38,
+                "words": 7901,
+                "readMins": 40,
                 "concepts": [
                   "algebraic structure",
                   "Huntington postulates",
@@ -29573,8 +29569,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8434,
-                "readMins": 42,
+                "words": 8643,
+                "readMins": 43,
                 "concepts": [
                   "the theorem ladder T1-T6",
                   "duality principle",
@@ -29636,8 +29632,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8121,
-                "readMins": 41,
+                "words": 8383,
+                "readMins": 42,
                 "concepts": [
                   "minterm",
                   "maxterm",
@@ -29699,8 +29695,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8026,
-                "readMins": 40,
+                "words": 8230,
+                "readMins": 41,
                 "concepts": [
                   "the 16 two-variable functions census",
                   "the gate family AND/OR/NOT/buffer/NAND/NOR/XOR/XNOR",
@@ -29761,7 +29757,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8583,
+                "words": 8666,
                 "readMins": 43,
                 "concepts": [
                   "the unit arc",
@@ -29814,7 +29810,7 @@
                 "termsDefined": 5
               }
             ],
-            "words": 40861
+            "words": 41823
           },
           {
             "number": 3,
@@ -116628,22 +116624,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 756,
-<<<<<<< HEAD
-      "totalLines": 948596,
-=======
-      "totalLines": 948592,
->>>>>>> afab1530 (chem: RUN 27 close — physical-chemistry ch.9 'The Gaseous and Surface Registers' COMPLETE 10 of 10: the RUN 26 riders paid in full (9.8 orchestrator-direct-written on its banked spec after four empty deaths — 6,222 words born-ELI5 on the pinned vp/γ/capillary/Poiseuille register; ten z-ai rasters through the NO-WATERMARK GATE 10/10; assemble_fphys9.py -> ch-09.ts 622,496 chars + book.ts swap, the planned pool folded out); pin_check_fphys9 92/92, verify-book-fphys9 182/182 (67,663 chapter words, ten keys distinct + bank-disjoint), scoped tsc 0, lint 0 chemistry errors, pack 1,226 written (+10) + check PASS, BUILD 0, routes 200 x10, e2e-fphys9 450 PASS / 0 FAIL (quiz 5/5 live x30 passes), amendment-16 audit 0 x10 after one at-source cycle (15 flags fixed: banned blue hexes swapped in five families, one re-seat, 14 no-halo re-voicings), VLM 30/30 CLEAN after one at-source cycle (9.5's three KaTeX chips re-voiced to plain Unicode); pointer -> RUN 28 (ch.10 'Spectroscopy Foundations' whole); ledgers + WORK_INVENTORY shipped)
+      "srcFilesTracked": 758,
+      "totalLines": 954231,
       "byArea": {
         "src/app (routes, pages)": 3735,
         "other": 16747,
         "src/components/library (reader platform)": 9402,
         "src/components/ui (shadcn primitives)": 5444,
-<<<<<<< HEAD
-        "src/data/library (content model + books)": 902385,
-=======
-        "src/data/library (content model + books)": 902381,
->>>>>>> afab1530 (chem: RUN 27 close — physical-chemistry ch.9 'The Gaseous and Surface Registers' COMPLETE 10 of 10: the RUN 26 riders paid in full (9.8 orchestrator-direct-written on its banked spec after four empty deaths — 6,222 words born-ELI5 on the pinned vp/γ/capillary/Poiseuille register; ten z-ai rasters through the NO-WATERMARK GATE 10/10; assemble_fphys9.py -> ch-09.ts 622,496 chars + book.ts swap, the planned pool folded out); pin_check_fphys9 92/92, verify-book-fphys9 182/182 (67,663 chapter words, ten keys distinct + bank-disjoint), scoped tsc 0, lint 0 chemistry errors, pack 1,226 written (+10) + check PASS, BUILD 0, routes 200 x10, e2e-fphys9 450 PASS / 0 FAIL (quiz 5/5 live x30 passes), amendment-16 audit 0 x10 after one at-source cycle (15 flags fixed: banned blue hexes swapped in five families, one re-seat, 14 no-halo re-voicings), VLM 30/30 CLEAN after one at-source cycle (9.5's three KaTeX chips re-voiced to plain Unicode); pointer -> RUN 28 (ch.10 'Spectroscopy Foundations' whole); ledgers + WORK_INVENTORY shipped)
+        "src/data/library (content model + books)": 908020,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -232365,57 +232353,608 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "28062fbd4e5c9158e38a08ccc3a310a69012f6d1",
+      "short": "28062fbd",
+      "date": "2027-01-01 00:49",
+      "message": "exam-gap lane: RUN 64 DBMS ch.7 'Query Processing and Optimization' CLOSED COMPLETE 3 of 3 — the ALL-SUBJECTS rotation slot 8 computer-science",
+      "filesChanged": 33,
+      "insertions": 12321,
+      "deletions": 6759,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 11,
+          "del": 4
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 6676,
+          "del": 6657
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 5,
+          "del": 9
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 40,
+          "del": 27
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 12,
+          "del": 7
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 26,
+          "del": 7
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 297,
+          "del": 32
+        },
+        {
+          "path": "docs/research/dbms-ch07-wip/COMMON_SPEC.md",
+          "add": 146,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch07-wip/GROUND.md",
+          "add": 85,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch07-wip/part-db7A.ts",
+          "add": 450,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch07-wip/part-db7B.ts",
+          "add": 446,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch07-wip/part-db7C.ts",
+          "add": 738,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch07-wip/pin_check_db7.py",
+          "add": 229,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch07-wip/quiz_census.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch07-wip/spec-db7A.md",
+          "add": 52,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch07-wip/spec-db7B.md",
+          "add": 57,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch07-wip/spec-db7C.md",
+          "add": 67,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch07-wip/v-db7A.ts",
+          "add": 220,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch07-wip/v-db7B.ts",
+          "add": 189,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch07-wip/v-db7C.ts",
+          "add": 386,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_dbms7.py",
+          "add": 123,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-svg-overlaps.sh",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-dbms7.page.js",
+          "add": 58,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-dbms7.sh",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-dbms-ch07.ts",
+          "add": 208,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/database-management-systems/book.ts",
+          "add": 2,
+          "del": 14
+        },
+        {
+          "path": "src/data/library/books/computer-science/database-management-systems/ch-07.ts",
+          "add": 1664,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.dbms-ch07.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "6b578cbe4fc765e3acf201400c6a2a0a84a6ada0",
+      "short": "6b578cbe",
+      "date": "2027-01-01 00:49",
+      "message": "exam-gap lane: RUN 64 push record — first-try sync be21f191..28062fbd, ls-remote verified; the pointer at RUN 65 (slot 9 physics)",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "b83a7fdee26abc04e58ec5967a13123cea5ebf20",
+      "short": "b83a7fde",
+      "date": "2027-01-01 01:13",
+      "message": "eli5 retrofit lane: RUN 13 digital-logic-design ch.2 'Boolean Algebra and Logic Gates' closed COMPLETE 5 of 5 — the wave 4-for-5 first-try green (dld21/22/23/24 all +2.5-3.2% growth, checker PASS first-try), dld2R orchestrator direct-written after one empty gateway death (one added-para drift caught by the stitched checker at source and removed; two 'In five-year-old words' glosses added to the minterm/maxterm defs); +1,287 words across the chapter (7901/8643/8383/8230/8617 over floors 7697/8434/8121/8026/8583), chapter summary re-voiced in the tail (law-craft-vocabulary-physics walk); gates: per-seat stitched census 5/5 PASS, assembled ch-02.ts 385,835 bytes, scoped tsc 0, eslint 0, lib:pack + lib:check PASS (269 books / 1216 lessons), battery 10/10 on the dev instrument (quiz 5/5 on seated keys x5, mobile 390 overflow 0 x5, console 0 x5, eli5-markers 2/4/4/6/4); the chapter is gated",
+      "filesChanged": 22,
+      "insertions": 5466,
+      "deletions": 451,
+      "files": [
+        {
+          "path": "docs/research/eli5-dld-ch02-wip/SPEC-CORE.md",
+          "add": 152,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch02-wip/census-before.json",
+          "add": 437,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch02-wip/header.txt",
+          "add": 140,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch02-wip/manifest.txt",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch02-wip/part-eli5-dld21.ts",
+          "add": 623,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch02-wip/part-eli5-dld22.ts",
+          "add": 847,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch02-wip/part-eli5-dld23.ts",
+          "add": 642,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch02-wip/part-eli5-dld24.ts",
+          "add": 936,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch02-wip/part-eli5-dld2R.ts",
+          "add": 663,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch02-wip/pins-dld21.txt",
+          "add": 83,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch02-wip/pins-dld22.txt",
+          "add": 83,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch02-wip/pins-dld23.txt",
+          "add": 85,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch02-wip/pins-dld24.txt",
+          "add": 108,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch02-wip/pins-dld2R.txt",
+          "add": 72,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch02-wip/spec-seat-dld21.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch02-wip/spec-seat-dld22.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch02-wip/spec-seat-dld23.md",
+          "add": 25,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch02-wip/spec-seat-dld24.md",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch02-wip/spec-seat-dld2R.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch02-wip/tail.txt",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-02.ts",
+          "add": 451,
+          "del": 451
+        },
+        {
+          "path": "tsconfig.eli5-dld02.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "083233050295045472e6a359a3603b1e8da0b055",
+      "short": "08323305",
+      "date": "2027-01-01 01:18",
+      "message": "chem: RUN 27 close — physical-chemistry ch.9 'The Gaseous and Surface Registers' COMPLETE 10 of 10: the RUN 26 riders paid in full (9.8 orchestrator-direct-written on its banked spec after four empty deaths — 6,222 words born-ELI5 on the pinned vp/γ/capillary/Poiseuille register; ten z-ai rasters through the NO-WATERMARK GATE 10/10; assemble_fphys9.py -> ch-09.ts 622,496 chars + book.ts swap, the planned pool folded out); pin_check_fphys9 92/92, verify-book-fphys9 182/182 (67,663 chapter words, ten keys distinct + bank-disjoint), scoped tsc 0, lint 0 chemistry errors, pack 1,226 written (+10) + check PASS, BUILD 0, routes 200 x10, e2e-fphys9 450 PASS / 0 FAIL (quiz 5/5 live x30 passes), amendment-16 audit 0 x10 after one at-source cycle (15 flags fixed: banned blue hexes swapped in five families, one re-seat, 14 no-halo re-voicings), VLM 30/30 CLEAN after one at-source cycle (9.5's three KaTeX chips re-voiced to plain Unicode); pointer -> RUN 28 (ch.10 'Spectroscopy Foundations' whole); ledgers + WORK_INVENTORY shipped",
+      "filesChanged": 49,
+      "insertions": 6770,
+      "deletions": 69,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 25,
+          "del": 1
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 23,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 615,
+          "del": 16
+        },
+        {
+          "path": "docs/research/fphys-ch09-wip/part-fphys901.ts",
+          "add": 4,
+          "del": 2
+        },
+        {
+          "path": "docs/research/fphys-ch09-wip/part-fphys903.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fphys-ch09-wip/part-fphys904.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fphys-ch09-wip/part-fphys905.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/fphys-ch09-wip/part-fphys907.ts",
+          "add": 9,
+          "del": 7
+        },
+        {
+          "path": "docs/research/fphys-ch09-wip/part-fphys908.ts",
+          "add": 403,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch09-wip/part-fphys909.ts",
+          "add": 10,
+          "del": 8
+        },
+        {
+          "path": "docs/research/fphys-ch09-wip/part-fphys910.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-9-1-fog.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-9-10-crowd.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-9-2-charcoal.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-9-3-milk.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-9-4-splash.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-9-5-sponge.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-9-6-soap.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-9-7-dew.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-9-8-raindrops.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-9-9-haber.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_fphys9.py",
+          "add": 199,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-91.page.js",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-910.page.js",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-92.page.js",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-93.page.js",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-94.page.js",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-95.page.js",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-96.page.js",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-97.page.js",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-98.page.js",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-99.page.js",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys9.sh",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fphys9_e2e.py",
+          "add": 96,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fphys9_rasters.py",
+          "add": 71,
+          "del": 0
+        },
+        {
+          "path": "scripts/repair_helpers_fphys9.py",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "scripts/ship_fphys9_r27_ledgers.py",
+          "add": 84,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-book-fphys9.ts",
+          "add": 323,
+          "del": 0
+        },
+        {
+          "path": "scripts/vlm-judge-fphys9.py",
+          "add": 60,
+          "del": 0
+        },
+        {
+          "path": "scripts/vlm-sweep-fphys9.sh",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/wm-gate-fphys9.sh",
+          "add": 26,
+          "del": 0
+        },
+        {
+          "path": "scripts/wm-gate-fphys9b.sh",
+          "add": 36,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/physical-chemistry/book.ts",
+          "add": 8,
+          "del": 24
+        },
+        {
+          "path": "src/data/library/books/chemistry/physical-chemistry/ch-09.ts",
+          "add": 3985,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.fphys-ch09.json",
+          "add": 19,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 275,
+    "chaptersWritten": 276,
     "chaptersInProgress": 1,
-<<<<<<< HEAD
-    "lessonsWritten": 1219,
-    "wordsAuthored": 9329309,
-    "termsDefined": 10769,
-    "quizItems": 6095,
-    "exerciseQuestions": 14254,
+    "lessonsWritten": 1229,
+    "wordsAuthored": 9397934,
+    "termsDefined": 10898,
+    "quizItems": 6145,
+    "exerciseQuestions": 14314,
     "blockTotals": {
-      "para": 28432,
-      "callout": 7466,
-      "heading": 8103,
-      "list": 1033,
-      "terms": 1540,
-      "image": 157,
-      "equation": 1352,
-      "figure": 4679,
-      "derivation": 1865,
-      "table": 2425,
-      "example": 4055,
-      "quiz": 1219,
-      "exercises": 1223,
-      "formula": 3343,
-=======
-    "lessonsWritten": 1226,
-    "wordsAuthored": 9376152,
-    "termsDefined": 10877,
-    "quizItems": 6130,
-    "exerciseQuestions": 14269,
-    "blockTotals": {
-      "para": 28595,
-      "callout": 7503,
-      "heading": 8151,
-      "list": 1031,
-      "terms": 1547,
+      "para": 28696,
+      "callout": 7518,
+      "heading": 8173,
+      "list": 1034,
+      "terms": 1550,
       "image": 167,
-      "equation": 1349,
-      "figure": 4707,
-      "derivation": 1861,
-      "table": 2434,
-      "example": 4049,
-      "quiz": 1226,
-      "exercises": 1230,
-      "formula": 3330,
->>>>>>> afab1530 (chem: RUN 27 close — physical-chemistry ch.9 'The Gaseous and Surface Registers' COMPLETE 10 of 10: the RUN 26 riders paid in full (9.8 orchestrator-direct-written on its banked spec after four empty deaths — 6,222 words born-ELI5 on the pinned vp/γ/capillary/Poiseuille register; ten z-ai rasters through the NO-WATERMARK GATE 10/10; assemble_fphys9.py -> ch-09.ts 622,496 chars + book.ts swap, the planned pool folded out); pin_check_fphys9 92/92, verify-book-fphys9 182/182 (67,663 chapter words, ten keys distinct + bank-disjoint), scoped tsc 0, lint 0 chemistry errors, pack 1,226 written (+10) + check PASS, BUILD 0, routes 200 x10, e2e-fphys9 450 PASS / 0 FAIL (quiz 5/5 live x30 passes), amendment-16 audit 0 x10 after one at-source cycle (15 flags fixed: banned blue hexes swapped in five families, one re-seat, 14 no-halo re-voicings), VLM 30/30 CLEAN after one at-source cycle (9.5's three KaTeX chips re-voiced to plain Unicode); pointer -> RUN 28 (ch.10 'Spectroscopy Foundations' whole); ledgers + WORK_INVENTORY shipped)
+      "equation": 1352,
+      "figure": 4719,
+      "derivation": 1865,
+      "table": 2437,
+      "example": 4055,
+      "quiz": 1229,
+      "exercises": 1233,
+      "formula": 3343,
       "algorithm": 587,
       "definition": 3,
       "theorem": 1,

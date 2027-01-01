@@ -6725,7 +6725,6 @@
   ],
   "push": "run-end push per the whole-book law (see WORKLOG for the sha record)"
  },
-<<<<<<< HEAD
  "examGapRun64": {
   "run": "examGapRun64",
   "date": "2027-01-01",
@@ -6744,7 +6743,7 @@
   "instruments": "assemble_dbms7.py, verify-dbms-ch07.ts, e2e-dbms7.sh, e2e-dbms7.page.js, tsconfig.dbms-ch07.json, pin_check_db7.py + the wip bank (GROUND/COMMON_SPEC/spec-db7A-C/v-db7A-C/part-db7A-C) — whitelisted in .gitignore",
   "next": "pointer -> RUN 65 slot 9 physics (modern-physics' next chapter per its book.ts; the PHYSICS lane holds mechanics ch.6 per its pointer — the collision check at STATE time)",
   "noToken": "no token in any file; the PAT lived only inside the single-use HTTPS push/ls-remote URLs"
-=======
+ },
  "chemistryRun27": {
   "run": "chemistryRun27",
   "date": "2027-01-01",
@@ -6764,6 +6763,5 @@
    "pchem-surfaces-interfaces",
    "pchem-maxwell-speeds"
   ]
->>>>>>> afab1530 (chem: RUN 27 close — physical-chemistry ch.9 'The Gaseous and Surface Registers' COMPLETE 10 of 10: the RUN 26 riders paid in full (9.8 orchestrator-direct-written on its banked spec after four empty deaths — 6,222 words born-ELI5 on the pinned vp/γ/capillary/Poiseuille register; ten z-ai rasters through the NO-WATERMARK GATE 10/10; assemble_fphys9.py -> ch-09.ts 622,496 chars + book.ts swap, the planned pool folded out); pin_check_fphys9 92/92, verify-book-fphys9 182/182 (67,663 chapter words, ten keys distinct + bank-disjoint), scoped tsc 0, lint 0 chemistry errors, pack 1,226 written (+10) + check PASS, BUILD 0, routes 200 x10, e2e-fphys9 450 PASS / 0 FAIL (quiz 5/5 live x30 passes), amendment-16 audit 0 x10 after one at-source cycle (15 flags fixed: banned blue hexes swapped in five families, one re-seat, 14 no-halo re-voicings), VLM 30/30 CLEAN after one at-source cycle (9.5's three KaTeX chips re-voiced to plain Unicode); pointer -> RUN 28 (ch.10 'Spectroscopy Foundations' whole); ledgers + WORK_INVENTORY shipped)
  }
 }
