@@ -2916,3 +2916,18 @@ tsconfig.fphys-ch09.json
 !/scripts/gen_fphys10_rasters.py
 !/scripts/wm-gate-fphys10.sh
 !/tsconfig.fphys-ch10.json
+
+# exception: exam-gap RUN 66 modern-physics ch.6 (the eng-RUN-59 whitelist pattern)
+!/scripts/assemble_mod6.py
+!/scripts/verify-mod-ch06.ts
+!/scripts/ship_mod6.py
+!/scripts/e2e-mod5.sh
+!/scripts/e2e-mod5-1.page.js
+!/scripts/e2e-mod5-2.page.js
+!/scripts/e2e-mod5-3.page.js
+!/scripts/e2e-mod5-4.page.js
+!/scripts/e2e-mod6-1.page.js
+!/scripts/e2e-mod6-2.page.js
+!/scripts/e2e-mod6-3.page.js
+!/scripts/e2e-mod6-4.page.js
+!/scripts/e2e-mod6-5.page.js

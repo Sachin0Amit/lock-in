@@ -237,7 +237,7 @@ const m5AFigCurve = (): string => {
   p.push(m5Aarrow(90, 350, 830, 350, m5Apal.ink, 2.2))
   p.push(m5Aarrow(90, 350, 90, 50, m5Apal.ink, 2.2))
   p.push(m5Atxt(104, 64, 'electron wavelength λ (Å)', 11.5, m5Apal.ink, 'start', '700'))
-  p.push(m5Atxt(826, 378, 'accelerating voltage V (volts, log scale)', 11.5, m5Apal.ink, 'end', '700'))
+  p.push(m5Atxt(736, 386, 'accelerating voltage V (volts, log scale)', 11.5, m5Apal.ink, 'end', '700'))
   // faint y grid at 5 and 10 Å
   for (const g of [5, 10]) {
     p.push(m5Aline(90, Y(g), 820, Y(g), m5Apal.grid, 1.2, '4 5'))
@@ -894,7 +894,7 @@ function m5BFig1(): string {
   s += m5Btxt(92, cy + 34, 12, m5Bpal.ink, 'electron gun')
   // crystal at the centre
   s += `<rect x="${cx - 26}" y="${cy - 20}" width="52" height="30" fill="${m5Bpal.panel}" stroke="${m5Bpal.greenInk}" stroke-width="1.8" rx="3"/>`
-  s += m5Btxt(cx, cy - 2, 12, m5Bpal.greenInk, 'Ni crystal')
+  s += m5Btxt(cx, cy - 15, 12, m5Bpal.greenInk, 'Ni crystal')
   // the scattered ray to the detector
   s += `<line x1="${cx}" y1="${cy}" x2="${dx - 4}" y2="${dy - 2}" stroke="${m5Bpal.orange}" stroke-width="2.2"/>`
   // the 50-degree angle mark
@@ -929,15 +929,15 @@ function m5BFig2(): string {
   s += m5Btxt(430, 288, 12, m5Bpal.tealInk, 'scattered beam', 'start')
   // angle marks phi = 65 deg at P1
   s += `<path d="M 360 120 A 60 60 0 0 1 325 174" fill="none" stroke="${m5Bpal.amber}" stroke-width="1.8"/>`
-  s += m5Btxt(378, 106, 13, m5Bpal.ink, 'φ = 65°', 'start')
+  s += m5Btxt(368, 112, 13, m5Bpal.ink, 'φ = 65°', 'start')
   // the deeper ray reflecting off the LOWER plane at (300,200)
-  s += `<line x1="180" y1="348" x2="300" y2="200" stroke="${m5Bpal.mid}" stroke-width="2" stroke-dasharray="6 4"/>`
-  s += `<line x1="300" y1="200" x2="420" y2="348" stroke="${m5Bpal.mid}" stroke-width="2" stroke-dasharray="6 4"/>`
+  s += `<line x1="180" y1="322" x2="300" y2="200" stroke="${m5Bpal.mid}" stroke-width="2" stroke-dasharray="6 4"/>`
+  s += `<line x1="300" y1="200" x2="420" y2="322" stroke="${m5Bpal.mid}" stroke-width="2" stroke-dasharray="6 4"/>`
   // the extra path segments (BC + CD idea simplified): vertical drop d sin(phi) twice
   s += `<line x1="300" y1="120" x2="300" y2="200" stroke="${m5Bpal.orange}" stroke-width="2"/>`
   s += `<line x1="247" y1="184" x2="247" y2="264" stroke="${m5Bpal.orange}" stroke-width="2"/>`
-  s += m5Btxt(288, 156, 12, m5Bpal.red, 'd sinφ', 'end')
-  s += m5Btxt(240, 250, 12, m5Bpal.red, 'd sinφ', 'end')
+  s += m5Btxt(283, 150, 12, m5Bpal.red, 'd sinφ', 'end')
+  s += m5Btxt(240, 258, 12, m5Bpal.red, 'd sinφ', 'end')
   // result label
   s += `<rect x="410" y="60" width="212" height="34" fill="${m5Bpal.panel}" rx="6"/>`
   s += m5Btxt(516, 82, 13, m5Bpal.greenInk, 'path difference = 2d sinφ')
@@ -954,7 +954,7 @@ function m5BFig3(): string {
   // axes
   s += `<line x1="80" y1="290" x2="600" y2="290" stroke="${m5Bpal.ink}" stroke-width="2"/>`
   s += `<line x1="80" y1="290" x2="80" y2="40" stroke="${m5Bpal.ink}" stroke-width="2"/>`
-  s += m5Btxt(340, 318, 12, m5Bpal.ink, 'detector angle (degrees)')
+  s += m5Btxt(340, 330, 12, m5Bpal.ink, 'detector angle (degrees)')
   s += m5Btxt(36, 60, 12, m5Bpal.ink, 'current', 'middle')
   // angle ticks 30..70
   const ax = (deg: number): number => 80 + (deg - 20) * 8.6
@@ -965,7 +965,7 @@ function m5BFig3(): string {
   // the 54 V curve: broad low hump + the 50-degree spike
   s += `<path d="M ${ax(28)} 268 C ${ax(38)} 258, ${ax(46)} 254, ${ax(48)} 246 L ${ax(50)} 88 L ${ax(52)} 246 C ${ax(56)} 254, ${ax(66)} 262, ${ax(72)} 268" fill="none" stroke="${m5Bpal.orange}" stroke-width="2.6"/>`
   s += `<circle cx="${ax(50)}" cy="88" r="4.5" fill="${m5Bpal.orange}"/>`
-  s += m5Btxt(ax(50) + 10, 84, 13, m5Bpal.red, 'the 50° spike at 54 V', 'start')
+  s += m5Btxt(ax(50) + 10, 46, 13, m5Bpal.red, 'the 50° spike at 54 V', 'start')
   // the 44 V flat curve
   s += `<path d="M ${ax(28)} 272 C ${ax(40)} 268, ${ax(55)} 268, ${ax(72)} 272" fill="none" stroke="${m5Bpal.teal}" stroke-width="2.2" stroke-dasharray="7 5"/>`
   s += m5Btxt(ax(62), 246, 12, m5Bpal.tealInk, '44 V: flat — no peak', 'start')
@@ -1005,16 +1005,23 @@ function m5BFig4(): string {
   s += m5Btxt(600, 300 - 1.82 * 68 - 10, 12, m5Bpal.greenInk, '2d = 1.82 Å', 'end')
   s += `<circle cx="${xOn.toFixed(1)}" cy="${(300 - 1.82 * 68).toFixed(1)}" r="4.5" fill="${m5Bpal.red}"/>`
   s += m5Btxt(xOn + 6, 300 - 1.82 * 68 + 26, 12, m5Bpal.red, 'onset 45.408 V', 'start')
-  // marked scan points
-  const marks: Array<[number, string]> = [
-    [48, '48 V'], [54, '54 V'], [59, '59 V'], [64, '64 V'],
-  ]
-  for (const [v, label] of marks) {
+  // marked scan points (labels staggered: 48 V left of its dot, the rest
+  // right of theirs — 59 V and 64 V ride below the hyperbola)
+  for (const [v, label, anchor, dy] of [
+    [48, '48 V', 'end', -12],
+    [54, '54 V', 'start', -12],
+    [59, '59 V', 'start', 26],
+    [64, '64 V', 'start', 44],
+  ] as Array<[number, string, string, number]>) {
     const lam = 12.26426 / Math.sqrt(v)
     const x = 70 + (v / 70) * 480
     const y = 300 - lam * 68
     s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="${m5Bpal.amber}"/>`
-    s += m5Btxt(x, y - 12, 11, m5Bpal.ink, `${label}: ${lam.toFixed(6).slice(0, 8)} Å`)
+    if (anchor === 'end') {
+      s += m5Btxt(x - 9, y + dy, 11, m5Bpal.ink, `${label}: ${lam.toFixed(6).slice(0, 8)} Å`, 'end')
+    } else {
+      s += m5Btxt(x + 9, y + dy, 11, m5Bpal.ink, `${label}: ${lam.toFixed(6).slice(0, 8)} Å`, 'start')
+    }
   }
   s += `</svg>`
   return s
@@ -1394,8 +1401,8 @@ const m5CFigSlit = (): string => {
   // the screen and the bright central band (first dark edges at ±30°)
   p.push(m5Cline(SX, 20, SX, 410, m5Cpal.green, 3.2))
   p.push(m5Cline(SX, Math.max(20, CY - half), SX, Math.min(410, CY + half), m5Cpal.amber, 9))
-  p.push(m5Ctxt(SX + 16, 120, 'the bright', 11.5, m5Cpal.amber, 'start', '700'))
-  p.push(m5Ctxt(SX + 16, 136, 'central band', 11.5, m5Cpal.amber, 'start', '700'))
+  p.push(m5Ctxt(SX + 16, 250, 'the bright', 11.5, m5Cpal.amber, 'start', '700'))
+  p.push(m5Ctxt(SX + 16, 266, 'central band', 11.5, m5Cpal.amber, 'start', '700'))
   // the fan: dashed rays inside the band, first-dark edges at 30°
   for (const deg of [-10, 10]) ray(deg, m5Cpal.teal, 1.6, '2 5')
   for (const deg of [-20, 20]) ray(deg, m5Cpal.teal, 1.6, '2 5')

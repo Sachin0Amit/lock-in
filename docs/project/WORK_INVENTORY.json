@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2027-01-02 04:01:16 (Asia/Kolkata)",
+  "generated": "2027-01-02 04:47:48 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -83668,7 +83668,7 @@
         "description": "The survey book of the modern register: the classical crisis from blackbody radiation, the photon and photoelectric craft, atomic models and hydrogen’s spectra, X-rays, matter waves and the uncertainty discipline, the nucleus at first pass, and the semiconductor device register. Cross-references quantum-mechanics (the duality register), atomic-physics and nuclear-physics — this book hands off to each honestly.",
         "status": "in-progress",
         "chaptersPlanned": 8,
-        "chaptersWritten": 5,
+        "chaptersWritten": 6,
         "chapters": [
           {
             "number": 1,
@@ -85232,17 +85232,359 @@
             "slug": "nucleus-first-pass",
             "title": "The Nucleus at First Pass",
             "summary": "The nuclear size, density and binding-energy arithmetic; the mass defect ledger; radioactivity’s law with the half-life craft and the dating register; and fission and fusion previewed with their energy honesty — the nuclear book’s doorway.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Nuclear Arithmetic",
-              "The Mass Defect",
-              "Radioactivity’s Law",
-              "Fission and Fusion Previewed",
-              "Size of Nuclei"
+            "status": "complete",
+            "lessonsWritten": 5,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "mod-nuclear-arithmetic",
+                "number": "6.1",
+                "title": "Nuclear Arithmetic",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6544,
+                "readMins": 33,
+                "concepts": [
+                  "the nucleus: 99.9+ percent of the mass in a tiny pit",
+                  "Z the proton count, A the mass number, N = A − Z",
+                  "isotopes: same Z, different A",
+                  "isobars: same A (the A = 40 trio)",
+                  "isotones: same N",
+                  "atomic masses and the electron bookkeeping (0.0255 percent for iron)",
+                  "atoms per gram = NA/A",
+                  "the energy ladder: 1 u × c² = 931.49410242 MeV"
+                ],
+                "objectives": [
+                  "read the nuclide symbol A-over-Z and pull out Z, A and N = A − Z in one subtraction",
+                  "classify any pair of nuclides as isotopes, isobars or isotones from what they share",
+                  "explain why nuclear tables quote ATOMIC masses and weigh the electron book for iron and uranium",
+                  "count atoms per gram with NA/A for carbon-12 and uranium-235",
+                  "cash the energy ladder: 1 u × c² = 931.49410242 MeV, 1 MeV = 1.602176634e-13 J, 200 MeV = 3.204353268e-11 J"
+                ],
+                "prerequisites": [
+                  "mod-de-broglie-matter-waves",
+                  "mod-thought-experiments"
+                ],
+                "sources": [
+                  "codata-2018",
+                  "ame2020-atomic-masses",
+                  "openstax-up3-matter-waves",
+                  "jee-main-2026-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 33,
+                  "figure": 4,
+                  "callout": 7,
+                  "equation": 1,
+                  "table": 1,
+                  "example": 2,
+                  "derivation": 2,
+                  "formula": 4,
+                  "list": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "historical": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "mod-mass-defect",
+                "number": "6.2",
+                "title": "The Mass Defect",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6896,
+                "readMins": 34,
+                "concepts": [
+                  "mass defect Δm = Z·mₕ + N·mₙ − M_atom",
+                  "binding energy EB = Δm·c²",
+                  "the 931.49410242 MeV per u exchange rate",
+                  "binding energy per nucleon as the fair currency",
+                  "the electron-books cancellation",
+                  "the BE/A curve and the 8.5 terrace",
+                  "nickel-62, the true peak at 8.7946",
+                  "the two arms: fusion 1.4261, fission 0.93"
+                ],
+                "objectives": [
+                  "compute a nucleus's mass defect from the pinned atomic-mass register, keeping the electron books straight",
+                  "cash a defect in MeV and joules using the 931.49410242 MeV per u exchange rate",
+                  "convert freely between total binding energy and the per-nucleon share",
+                  "read the BE/A curve: the climb, the light-ladder wobble, the 8.5 terrace, the nickel-62 crown, the heavy tail",
+                  "price both arms of the curve — the 1.4261 fusion gain and the 0.93 fission gain — as the doorway to 6.4"
+                ],
+                "prerequisites": [
+                  "mod-nuclear-arithmetic",
+                  "mod-einsteins-equation"
+                ],
+                "sources": [
+                  "codata-2018",
+                  "ame2020-atomic-masses",
+                  "openstax-up3-matter-waves",
+                  "neet-2026-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 24,
+                  "figure": 4,
+                  "callout": 5,
+                  "equation": 1,
+                  "derivation": 1,
+                  "table": 1,
+                  "example": 2,
+                  "list": 1,
+                  "terms": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "mod-radioactivity-law",
+                "number": "6.3",
+                "title": "Radioactivity's Law",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6746,
+                "readMins": 34,
+                "concepts": [
+                  "the decay law N = N₀ exp(−λt)",
+                  "the decay constant λ as per atom per second odds",
+                  "half life and the halving ladder",
+                  "mean life τ = 1.4427 × T½",
+                  "activity A = λN and the becquerel",
+                  "the curie register and its named gap",
+                  "radiocarbon dating",
+                  "the medical and geology clocks"
+                ],
+                "objectives": [
+                  "by the end you will read the decay law N = N₀ exp(−λt) as a per atom lottery, not an aging process",
+                  "by the end you will convert any half life into a decay constant with λ = ln2/T½ and the Julian year",
+                  "by the end you will run the three dials — half life, mean life, activity — for radium 226, iodine 131 and carbon 14",
+                  "by the end you will date a wood shard from its carbon activity and name the register gaps honestly",
+                  "by the end you will explain why the U-235/U-238 asymmetry makes rock clocks possible"
+                ],
+                "prerequisites": [
+                  "mod-mass-defect",
+                  "mod-nuclear-arithmetic"
+                ],
+                "sources": [
+                  "codata-2018",
+                  "ame2020-atomic-masses",
+                  "openstax-up3-matter-waves",
+                  "jee-main-2026-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 28,
+                  "callout": 5,
+                  "figure": 4,
+                  "derivation": 1,
+                  "equation": 1,
+                  "table": 1,
+                  "formula": 4,
+                  "list": 1,
+                  "example": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "mod-fission-fusion-previewed",
+                "number": "6.4",
+                "title": "Fission and Fusion Previewed",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8091,
+                "readMins": 40,
+                "concepts": [
+                  "Fission: the heavy arm of the binding curve",
+                  "Fusion: the light arm of the curve",
+                  "The prompt ledger versus the 200 MeV total",
+                  "The chain reaction and delayed-neutron steering",
+                  "The p-p net reaction and the D-T shot",
+                  "The Coulomb barrier and tunneling"
+                ],
+                "objectives": [
+                  "read the binding-energy curve as a slide and price both arms: 1.4261 MeV per nucleon up from helium, 0.93 down from uranium",
+                  "run the U-235 fission mass ledger and separate the prompt 173.2927 MeV from the ~200 MeV total available, without ever mixing them",
+                  "convert one gram of U-235 into joules, kilowatt-hours and kilograms of coal, and say why the gram beats the tonne",
+                  "run the p-p and D-T fusion ledgers and quote the 9.1016 per-nucleon honesty ratio over fission",
+                  "read the Sun lifetime ledger (10.309 Gyr) and the barrier honesty (kT is 0.003049 of the wall, so tunneling carries the burn)"
+                ],
+                "prerequisites": [
+                  "mod-radioactivity-law",
+                  "mod-mass-defect"
+                ],
+                "sources": [
+                  "codata-2018",
+                  "ame2020-atomic-masses",
+                  "wna-physics-of-nuclear-energy",
+                  "neet-2026-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 30,
+                  "figure": 4,
+                  "callout": 7,
+                  "derivation": 1,
+                  "example": 2,
+                  "table": 1,
+                  "equation": 1,
+                  "formula": 4,
+                  "list": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 2,
+                  "historical": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 7
+              },
+              {
+                "id": "mod-size-of-nuclei",
+                "number": "6.5",
+                "title": "Size of Nuclei",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7282,
+                "readMins": 36,
+                "concepts": [
+                  "nuclear radius and the femtometre scale",
+                  "the radius law R = R0 × the cube root of A, with R0 = 1.2 fm",
+                  "Rutherford's 1911 closest-approach upper bound",
+                  "the electron probe and λ = ħc/E",
+                  "constant nuclear density 2.29412 × 10¹⁷ kg/m³",
+                  "volume proportional to A (the liquid-drop doorway)",
+                  "resolution: why wavelength beats brute force"
+                ],
+                "objectives": [
+                  "explain why no ordinary light wave, hundreds of nm long, can ever resolve a nucleus a few fm across",
+                  "compute Rutherford closest-approach bounds r = k × 2Z/KE for alphas on gold and copper",
+                  "read the probe register λ = ħc/E and decide when an electron resolves the nuclear edge",
+                  "apply the radius law R = R0 × the cube root of A to any A, including the exact Al-27 row at 3.6 fm",
+                  "derive the constant nuclear density 3u/(4πR0³) = 2.29412 × 10¹⁷ kg/m³ and weigh the teaspoon register",
+                  "state why constant density plus the binding-energy terrace opens the liquid-drop doorway"
+                ],
+                "prerequisites": [
+                  "mod-fission-fusion-previewed",
+                  "mod-de-broglie-matter-waves"
+                ],
+                "sources": [
+                  "codata-2018",
+                  "ame2020-atomic-masses",
+                  "openstax-up3-matter-waves",
+                  "jee-main-2026-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 35,
+                  "list": 1,
+                  "callout": 4,
+                  "figure": 4,
+                  "derivation": 2,
+                  "example": 2,
+                  "formula": 3,
+                  "equation": 2,
+                  "table": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 35559
           },
           {
             "number": 7,
@@ -118809,14 +119151,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 766,
-      "totalLines": 976209,
+      "srcFilesTracked": 767,
+      "totalLines": 979806,
       "byArea": {
         "src/app (routes, pages)": 4280,
         "other": 16764,
         "src/components/library (reader platform)": 9826,
         "src/components/ui (shadcn primitives)": 5450,
-        "src/data/library (content model + books)": 929006,
+        "src/data/library (content model + books)": 932603,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -237843,34 +238185,218 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "ec905610aee9c45aa49c0dcbda3bf1340cad2996",
+      "short": "ec905610",
+      "date": "2027-01-01 22:31",
+      "message": "phys: RUN 26 run-end ledgers — WORKLOG run entry + push record (both pushes verified: ground ae750314..d2530bdc, chapter close d2530bdc..3c1d8a76, ls-remote == HEAD at the record), PROGRESS +physicsRun26, SOURCE_LOG +source:pmech-ch07-ground (keph106 on disk as the real-book reference + the UP1 ch.10-11 internet register + the JEE rotation unit — books AND internet both), DETAILED_LOG run line, the PHYSICS pointer re-cut to RUN 27 (the ch.7 live battery + the 7.3/7.4 raster pair DEBT-FIRST, then mechanics ch.8 'Gravitation and Orbits' WHOLE under the v9.11 whole-book cadence — the 7-of-12 book is the run's finish line, never a second book in one run), WORK_INVENTORY regenerated on the closed tree (1,265 written); the v9.11 amendments (owner 2027-01-01) already stand in RUN_PROTOCOL.md's amendment section since RUN 25 recorded them — no re-append needed; the 35-minute law honestly honored: ~27 minutes remained at the ch.7 close, the ch.8 ground does not fit, no next lesson started; no token in any file",
+      "filesChanged": 6,
+      "insertions": 7574,
+      "deletions": 6889,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 6842,
+          "del": 6832
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PHYSICS_AUTHORING_POINTER.json",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 709,
+          "del": 52
+        }
+      ]
+    },
+    {
+      "sha": "7bcfe9af2c77c3bc5760a1a09555f931525e48f4",
+      "short": "7bcfe9af",
+      "date": "2027-01-01 22:36",
+      "message": "cs RUN 81 rider bank: THE DEBT-FIRST RIDERS PAID IN FULL — ch.6 14->0, ch.7 26->0, ch.8 71->0 legacy SVG audit flags fixed at source (fixture-audit infra born: svg_fixture_extract.mjs + audit_svg_fixtures.sh after the box OOM-killed dev and prod lesson-route compiles; the SAME detector on file:// fixtures); the Huffman tree rebuilt geometry-first with haloed bits and folded leaf lengths; scoped tsc 0 + eslint 0 on ch-06/07/08; scripts/e2e-alg8.sh born on the e2e-md5 PROD-STANDALONE pattern, its live battery honestly aborted NO-SERVER (the OOM wall, logged); VLM light sample 6.2/7.2/8.2 = 1 graze halo-fixed + 0 + 0; WORKLOG/PROGRESS/SOURCE_LOG/DETAILED_LOG twins + the CS pointer: RUN 81 continues into computer-organization-architecture ch.1 whole IN THIS FIRE. No token in any file.",
+      "filesChanged": 13,
+      "insertions": 15602,
+      "deletions": 13834,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 6838,
+          "del": 6832
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 6889,
+          "del": 6883
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/research/coa-ch01-wip/stallings-coa11e-ch01-ref.txt",
+          "add": 1701,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/ch-06.ts",
+          "add": 17,
+          "del": 17
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/ch-07.ts",
+          "add": 28,
+          "del": 22
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/ch-08.ts",
+          "add": 82,
+          "del": 73
+        }
+      ]
+    },
+    {
+      "sha": "a84126531b96cf89599348b4e078eefbe88fa71c",
+      "short": "a8412653",
+      "date": "2027-01-01 22:37",
+      "message": "cs RUN 81 rider bank union-merged over phys RUN 26 (FIRST-SHIPPED-STANDS: zero file overlap except the shared ledgers, union-resolved)",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
+    },
+    {
+      "sha": "721875d03a57d6df0dfab4d053b37877a5e86980",
+      "short": "721875d0",
+      "date": "2027-01-01 22:38",
+      "message": "cs RUN 81 ground bank: computer-organization-architecture ch.1 'The Architect's View' pre-prose ground per the verify-first law — pin_check_coa1.py 28/28 ALL GREEN before any prose (the IAS registers text-pinned from the Stallings extract: 4,096 words x 40 bits = 163,840, two 20-bit instructions per word, 8+12 opcode/address split matching 2^12 = 4096 exactly, 21 instructions, AC+MQ with the 80-bit product; ENIAC's ring-of-10 tube digit; the generation census spans; the Moore 2^(t/2) arithmetic; the CS:APP 4-stage compile chain), one wrong pin corrected to the text-supported fact before shipping; SPEC.md 4 seats; SOURCE_LOG twins carry cs-coa-ch01-ground. No token in any file.",
+      "filesChanged": 2,
+      "insertions": 107,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/coa-ch01-wip/SPEC.md",
+          "add": 35,
+          "del": 0
+        },
+        {
+          "path": "docs/research/coa-ch01-wip/pin_check_coa1.py",
+          "add": 72,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "3aa420a2efc0267c03480a1e50ca4d43d30e77fe",
+      "short": "3aa420a2",
+      "date": "2027-01-01 22:39",
+      "message": "cs RUN 81 run-end ledgers: WORKLOG run entry + push record (rider bank a8412653 after the FIRST-SHIPPED-STANDS union-merge over phys RUN 26; COA ground bank 721875d0 first-try; both ls-remote verified), PROGRESS +csRun81 finalized with the valve decision, the CS pointer -> RUN 82 (COA ch.1 whole from the BANKED ground: pin engine 28/28 + SPEC 4 seats; carried debt: the e2e-alg8 live battery + the VLM dark sweep); the time-budget valve honored: ~35 min remained, no lesson started, the pointer STAYS on the in-progress book for the next fire to finish. No token in any file.",
+      "filesChanged": 5,
+      "insertions": 17,
+      "deletions": 5,
+      "files": [
+        {
+          "path": "PROGRESS.json",
+          "add": 2,
+          "del": 1
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 2,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 5,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 283,
+    "chaptersWritten": 284,
     "chaptersInProgress": 1,
-    "lessonsWritten": 1265,
-    "wordsAuthored": 9656317,
-    "termsDefined": 11149,
-    "quizItems": 6325,
-    "exerciseQuestions": 14731,
+    "lessonsWritten": 1270,
+    "wordsAuthored": 9691876,
+    "termsDefined": 11188,
+    "quizItems": 6350,
+    "exerciseQuestions": 14806,
     "blockTotals": {
-      "para": 29726,
-      "callout": 7753,
-      "heading": 8444,
-      "list": 1064,
-      "terms": 1588,
+      "para": 29876,
+      "callout": 7781,
+      "heading": 8477,
+      "list": 1069,
+      "terms": 1593,
       "image": 175,
-      "equation": 1391,
-      "figure": 4911,
-      "derivation": 1901,
-      "table": 2490,
-      "example": 4126,
-      "quiz": 1265,
-      "exercises": 1269,
-      "formula": 3436,
+      "equation": 1397,
+      "figure": 4931,
+      "derivation": 1908,
+      "table": 2495,
+      "example": 4136,
+      "quiz": 1270,
+      "exercises": 1274,
+      "formula": 3455,
       "algorithm": 603,
       "definition": 3,
       "theorem": 1,
