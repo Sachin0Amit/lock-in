@@ -1,0 +1,83 @@
+lesson_3.1
+{
+ "number": "3.1",
+ "title": "The Map Method: Two and Three Variables",
+ "id": "dld-map-method-two-three-vars",
+ "prereq": [
+  "dld-canonical-standard-forms",
+  "dld-boolean-theorems-duality"
+ ],
+ "sources": [
+  "cs-dld-mano-ch3",
+  "cs-dld-nptel-kmap-qm"
+ ],
+ "concepts": [
+  "the map as a pictorial truth table",
+  "Veitch and Karnaugh history",
+  "Gray-coded adjacency",
+  "two-variable map",
+  "three-variable map and wraparound",
+  "pair/quad/octet readings",
+  "prime implicants on the map",
+  "essential prime implicants",
+  "the cyclic map"
+ ],
+ "objectivesCount": 4,
+ "blockKindSeq": "para>para>para>callout>heading>para>para>example>para>heading>para>figure>para>callout>para>figure>formula>para>derivation>para>heading>para>table>para>heading>para>example>para>table>para>heading>para>callout>para>callout>heading>para>para>figure>example>para>callout>callout>heading>para>para>figure>example>para>algorithm>heading>para>para>para>callout>terms>quiz>exercises",
+ "blockCounts": {
+  "para": 27,
+  "callout": 7,
+  "heading": 8,
+  "example": 4,
+  "figure": 4,
+  "formula": 1,
+  "derivation": 1,
+  "table": 2,
+  "algorithm": 1,
+  "terms": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "f1053f8b4807dd65",
+  "a632d8da1cc8adf9",
+  "6a5331aa1de6205e",
+  "f953e88a8ffa87a2"
+ ],
+ "quizKeys": [
+  2,
+  0,
+  4,
+  3,
+  1
+ ],
+ "exerciseAnswers": [
+  "F = y\u2032",
+  "F = \u03a3(0, 1, 2, 3) = x\u2032",
+  "F = \u03a3(1, 3, 5) = x\u2032z + y\u2032z \u2014 already minimal (both pairs essential)",
+  "F = z\u2032 (the wraparound quad)",
+  "essential xy\u2032; minimal forms xy\u2032 + x\u2032z + yz and xy\u2032 + y\u2032z + yz",
+  "no essential PI (owner-count 2 everywhere); covers x\u2032y\u2032 + yz\u2032 + xz and x\u2032z\u2032 + y\u2032z + xy",
+  "the cyclic flagship has two equal 6-literal minimum forms built from equal-size groups \u2014 uniqueness fails"
+ ],
+ "termNames": [
+  "Karnaugh map (K-map)",
+  "Gray code ordering",
+  "wraparound adjacency",
+  "implicant",
+  "prime implicant",
+  "essential prime implicant",
+  "cyclic map"
+ ],
+ "tableShapes": [
+  [
+   4,
+   8
+  ],
+  [
+   4,
+   6
+  ]
+ ],
+ "words": 7148
+}

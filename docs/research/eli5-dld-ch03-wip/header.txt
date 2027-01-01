@@ -1,0 +1,194 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Digital Logic Design - chapter 3 "Simplification of Boolean Functions"
+ * (CLOSED COMPLETE: CS RUN 21 staged the open with seat 3.1 'The Map
+ * Method: Two and Three Variables'; CS RUN 22, 2026-12-04, landed seats
+ * 3.2 'Four-Variable Maps and Beyond', 3.3 'NAND and NOR Implementation',
+ * 3.4 'Don't-Cares and the Tabulation Method' and 3.R 'Unit 3 Completion
+ * Review' — the whole-chapter cadence, the chapter closed COMPLETE in one
+ * run; every seat gated by its _check harness (0 FAIL) and the numbers
+ * pinned in scripts/pins_dld3.py, re-run GREEN at close).
+ *
+ * PROVENANCE: ground = the RUN 21 reference scans banked under citation
+ * keys `cs-dld-mano-ch3` (Mano, Digital Logic and Computer Design, ch.3 -
+ * Drive cs-14, real book; extract docs/research/dld-ch03-wip/mano-ch3-ref.txt,
+ * PDF pages 78-115 = book pages 65-102) and `cs-dld-nptel-kmap-qm`
+ * (NPTEL Digital Systems 106108099, Module 2 K-map + Quine-McCluskey
+ * lectures, internet; extract docs/research/dld-ch03-wip/nptel-kmap-qm-ref.txt)
+ * - both logged in docs/project/SOURCE_LOG.md. STUDY-NEVER-REPRODUCE
+ * absolute: every roster, figure, quiz item and exercise below is OUR OWN,
+ * engine-pinned in scripts/pins_dld3.py (brute-force truth-table
+ * verification, exhaustive pair/quad/octet censuses, full Quine-McCluskey
+ * runs) and closed by the Z census (scripts/verify-cs-book2-ch03.ts).
+ */
+
+// ==================== seat 3.1 — part-dld31-a.ts ====================
+
+/* ------------------------------------------------------------------ */
+/* SVG builders — seat 3.1 The Map Method: Two and Three Variables    */
+/* ------------------------------------------------------------------ */
+
+/** The three-variable map skeleton: Gray columns, wraparound band, cell ids. */
+export function dld31GrayWrapSvg(): string {
+  const F = 'ui-sans-serif, system-ui, sans-serif'
+  const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3"`
+  const cols = [0, 1, 3, 2] // Gray column values yz
+  const colLabels = ['00', '01', '11', '10']
+  const cw = 64, ch = 52, x0 = 96, y0 = 64
+  let cells = ''
+  for (let r = 0; r < 2; r++) {
+    for (let c = 0; c < 4; c++) {
+      const m = r * 4 + cols[c]
+      const cx = x0 + c * cw, cy = y0 + r * ch
+      cells += `<rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>`
+      cells += `<text x="${cx + cw / 2}" y="${cy + ch / 2 + 5}" font-size="14" font-weight="600" fill="#1e293b" text-anchor="middle" ${halo}>m${m}</text>`
+    }
+  }
+  let colHeads = ''
+  for (let c = 0; c < 4; c++) {
+    colHeads += `<text x="${x0 + c * cw + cw / 2}" y="${y0 - 12}" font-size="13" font-weight="600" fill="#2563eb" text-anchor="middle" ${halo}>${colLabels[c]}</text>`
+  }
+  const rowHeads = `<text x="${x0 - 14}" y="${y0 + ch / 2 + 5}" font-size="13" font-weight="600" fill="#2563eb" text-anchor="end" ${halo}>x = 0</text>` +
+    `<text x="${x0 - 14}" y="${y0 + ch + ch / 2 + 5}" font-size="13" font-weight="600" fill="#2563eb" text-anchor="end" ${halo}>x = 1</text>`
+  const yzTitle = `<text x="${x0 + 2 * cw}" y="26" font-size="13" fill="#64748b" text-anchor="middle" ${halo}>columns y z (Gray order)</text>`
+  const xTitle = `<text x="30" y="${y0 + ch}" font-size="13" fill="#64748b" text-anchor="middle" ${halo}>rows x</text>`
+  // wraparound band: left column and right column share y=0
+  const bandY = y0 + 2 * ch + 20
+  const band = `<path d="M ${x0 + cw / 2} ${y0 + 2 * ch + 4} C ${x0 + cw / 2} ${bandY + 10}, ${x0 + 3 * cw + cw / 2} ${bandY + 10}, ${x0 + 3 * cw + cw / 2} ${y0 + 2 * ch + 4}" fill="none" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#dld31arr)"/>`
+  const bandLabel = `<text x="${x0 + 2 * cw}" y="${bandY + 14}" font-size="12.5" fill="#7c3aed" text-anchor="middle" ${halo}>yz = 00 and yz = 10 both carry y = 0 — the map WRAPS</text>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 230" role="img" aria-label="A three-variable Karnaugh map skeleton: two rows labelled x equals 0 and x equals 1, four columns labelled y z in Gray order 00, 01, 11, 10, cell identifiers m0 through m7, and a wraparound band joining the leftmost and rightmost columns because both carry y equals 0." font-family="${F}">
+  <defs><marker id="dld31arr" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#7c3aed"/></marker></defs>
+  ${yzTitle}${xTitle}${colHeads}${rowHeads}${cells}${band}${bandLabel}
+</svg>`
+}
+
+/** The group-size ladder: pair, quad, octet and the literals they keep. */
+export function dld31GroupLadderSvg(): string {
+  const F = 'ui-sans-serif, system-ui, sans-serif'
+  const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3"`
+  const rung = (y: number, title: string, expr: string, lits: string, note: string, accent: string) =>
+    `<rect x="18" y="${y}" width="404" height="52" rx="8" fill="${accent}" fill-opacity="0.10" stroke="${accent}" stroke-width="1.4"/>` +
+    `<text x="36" y="${y + 22}" font-size="13.5" font-weight="600" fill="#1e293b" ${halo}>${title}</text>` +
+    `<text x="36" y="${y + 41}" font-size="12.5" fill="#64748b" ${halo}>${note}</text>` +
+    `<text x="410" y="${y + 26}" font-size="15" font-weight="700" fill="${accent}" text-anchor="end" ${halo}>${expr}</text>` +
+    `<text x="410" y="${y + 43}" font-size="11.5" fill="#64748b" text-anchor="end" ${halo}>${lits}</text>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 248" role="img" aria-label="The group-size ladder on a three-variable map: a pair of two cells keeps two literals, a quad of four cells keeps one literal, an octet of eight cells keeps zero literals and reads as the constant 1." font-family="${F}">
+  ${rung(12, 'single cell', 'x\u2032yz', '3 literals', 'the minterm itself — no grouping', '#dc2626')}
+  ${rung(70, 'pair (2 cells)', 'yz', '2 literals', 'two adjacent cells — one variable changes', '#d97706')}
+  ${rung(128, 'quad (4 cells)', 'z', '1 literal', 'a rectangle of cells — two variables change', '#2563eb')}
+  ${rung(186, 'octet (8 cells)', '1', '0 literals', 'the whole map — every variable changes', '#059669')}
+</svg>`
+}
+
+/** Twin mini-maps: the two tied minimum covers of the cyclic flagship. */
+export function dld31CyclicCoversSvg(): string {
+  const F = 'ui-sans-serif, system-ui, sans-serif'
+  const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3"`
+  const cols = [0, 1, 3, 2]
+  const cw = 46, ch = 40
+  const mini = (x0: number, y0: number, ones: number[], groups: number[][], accent: string, title: string, expr: string): string => {
+    let s = ''
+    for (let r = 0; r < 2; r++) {
+      for (let c = 0; c < 4; c++) {
+        const m = r * 4 + cols[c]
+        const cx = x0 + c * cw, cy = y0 + r * ch
+        const isOne = ones.includes(m)
+        s += `<rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" fill="${isOne ? accent : '#ffffff'}" fill-opacity="${isOne ? 0.14 : 1}" stroke="#1e293b" stroke-width="1"/>`
+        s += `<text x="${cx + cw / 2}" y="${cy + ch / 2 + 4}" font-size="11.5" font-weight="${isOne ? 700 : 400}" fill="${isOne ? accent : '#94a3b8'}" text-anchor="middle" ${halo}>${isOne ? '1' : '0'}</text>`
+      }
+    }
+    // group outlines: 1x2 horizontal pairs (cells in same row, adjacent cols incl wrap) or vertical pairs
+    for (const g of groups) {
+      const pos = g.map(m => {
+        const r = Math.floor(m / 4), cv = m % 4
+        const c = cols.indexOf(cv)
+        return { r, c }
+      })
+      const sameRow = pos.every(p => p.r === pos[0].r)
+      if (sameRow && pos.length === 2) {
+        const r = pos[0].r
+        const c1 = Math.min(pos[0].c, pos[1].c), c2 = Math.max(pos[0].c, pos[1].c)
+        if (c2 - c1 === 1) {
+          s += `<rect x="${x0 + c1 * cw + 3}" y="${y0 + r * ch + 3}" width="${2 * cw - 6}" height="${ch - 6}" fill="none" stroke="${accent}" stroke-width="2"/>`
+        } else {
+          // wraparound pair (cols 0 and 3): draw two end-caps
+          s += `<rect x="${x0 + 3}" y="${y0 + r * ch + 3}" width="${cw - 6}" height="${ch - 6}" fill="none" stroke="${accent}" stroke-width="2"/>`
+          s += `<rect x="${x0 + 3 * cw + 3}" y="${y0 + r * ch + 3}" width="${cw - 6}" height="${ch - 6}" fill="none" stroke="${accent}" stroke-width="2"/>`
+        }
+      } else if (pos.length === 2) {
+        const c = pos[0].c
+        s += `<rect x="${x0 + c * cw + 3}" y="${y0 + 3}" width="${cw - 6}" height="${2 * ch - 6}" fill="none" stroke="${accent}" stroke-width="2"/>`
+      }
+    }
+    s += `<text x="${x0 + 2 * cw}" y="${y0 - 26}" font-size="12.5" font-weight="700" fill="${accent}" text-anchor="middle" ${halo}>${title}</text>`
+    s += `<text x="${x0 + 2 * cw}" y="${y0 - 10}" font-size="12" fill="#64748b" text-anchor="middle" ${halo}>${expr}</text>`
+    return s
+  }
+  const onesF = [0, 1, 2, 5, 6, 7]
+  const left = mini(52, 118, onesF, [[0, 1], [2, 6], [5, 7]], '#2563eb', 'cover A', 'x\u2032y\u2032 + yz\u2032 + xz')
+  const right = mini(268, 118, onesF, [[0, 2], [1, 5], [6, 7]], '#7c3aed', 'cover B', 'x\u2032z\u2032 + y\u2032z + xy')
+  const head = `<text x="220" y="24" font-size="13.5" font-weight="600" fill="#1e293b" text-anchor="middle" ${halo}>F = \u03a3(0, 1, 2, 5, 6, 7) — no essential prime implicant</text>`
+  const head2 = `<text x="220" y="42" font-size="12.5" fill="#64748b" text-anchor="middle" ${halo}>two minimum covers, both 6 literals, both engine-verified — pick either</text>`
+  const tail = `<text x="220" y="216" font-size="12" fill="#64748b" text-anchor="middle" ${halo}>cover A pairs: {0,1} {2,6} {5,7}  ·  cover B pairs: {0,2} {1,5} {6,7}</text>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-9.3 5.2 467.3 219.7" role="img" aria-label="Twin three-variable maps of the cyclic function F with minterms 0, 1, 2, 5, 6 and 7: cover A groups pairs 0-1, 2-6 and 5-7 reading x-prime y-prime plus y z-prime plus x z; cover B groups pairs 0-2, 1-5 and 6-7 reading x-prime z-prime plus y-prime z plus x y. Both cost six literals." font-family="${F}">${head}${head2}${left}${right}${tail}</svg>`
+}
+
+/** Solution figure: the 2-variable map walk for Sigma(0,2). */
+export function dld31TwoVarWalkSvg(): string {
+  const F = 'ui-sans-serif, system-ui, sans-serif'
+  const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3"`
+  const cw = 62, ch = 50, x0 = 130, y0 = 58
+  const cells = [[0, 1], [2, 3]] // m index: row x, col y
+  let s = ''
+  for (let r = 0; r < 2; r++) {
+    for (let c = 0; c < 2; c++) {
+      const m = cells[r][c]
+      const cx = x0 + c * cw, cy = y0 + r * ch
+      const isOne = m === 0 || m === 2
+      s += `<rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" fill="${isOne ? '#059669' : '#ffffff'}" fill-opacity="${isOne ? 0.14 : 1}" stroke="#1e293b" stroke-width="1.2"/>`
+      s += `<text x="${cx + cw / 2}" y="${cy + ch / 2 + 5}" font-size="14" font-weight="700" fill="${isOne ? '#059669' : '#94a3b8'}" text-anchor="middle" ${halo}>${isOne ? '1' : '0'}</text>`
+      s += `<text x="${cx + cw / 2}" y="${cy + ch - 8}" font-size="10.5" fill="#64748b" text-anchor="middle" ${halo}>m${m}</text>`
+    }
+  }
+  const colHeads = `<text x="${x0 + cw / 2}" y="${y0 - 12}" font-size="12.5" font-weight="600" fill="#2563eb" text-anchor="middle" ${halo}>y = 0</text><text x="${x0 + cw + cw / 2}" y="${y0 - 12}" font-size="12.5" font-weight="600" fill="#2563eb" text-anchor="middle" ${halo}>y = 1</text>`
+  const rowHeads = `<text x="${x0 - 12}" y="${y0 + ch / 2 + 4}" font-size="12.5" font-weight="600" fill="#2563eb" text-anchor="end" ${halo}>x = 0</text><text x="${x0 - 12}" y="${y0 + ch + ch / 2 + 4}" font-size="12.5" font-weight="600" fill="#2563eb" text-anchor="end" ${halo}>x = 1</text>`
+  const outline = `<rect x="${x0 + 3}" y="${y0 + 3}" width="${cw - 6}" height="${2 * ch - 6}" fill="none" stroke="#059669" stroke-width="2"/>`
+  const read = `<text x="24" y="196" font-size="13" font-weight="600" fill="#059669" ${halo}>group {m0, m2}: both cells have y = 0, x varies</text>`
+  const read2 = `<text x="24" y="214" font-size="13" font-weight="600" fill="#059669" ${halo}>reading: \u03a3(0, 2) = y\u2032  (one literal saved per cell pair)</text>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 224" role="img" aria-label="Two-variable map walk: the function with ones at minterms 0 and 2, drawn as a two-by-two grid with row x and column y; the two ones sit in the y equals 0 column, so the pair reads y-prime." font-family="${F}">${colHeads}${rowHeads}${s}${outline}${read}${read2}</svg>`
+}
+
+/** Solution figure: the essential-PI drama on G = Sigma(1,3,4,5,7). */
+export function dld31EssentialGSvg(): string {
+  const F = 'ui-sans-serif, system-ui, sans-serif'
+  const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3"`
+  const cols = [0, 1, 3, 2]
+  const cw = 50, ch = 42, x0 = 60, y0 = 74
+  const ones = [1, 3, 4, 5, 7]
+  let s = ''
+  for (let r = 0; r < 2; r++) {
+    for (let c = 0; c < 4; c++) {
+      const m = r * 4 + cols[c]
+      const cx = x0 + c * cw, cy = y0 + r * ch
+      const isOne = ones.includes(m)
+      s += `<rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" fill="${isOne ? '#2563eb' : '#ffffff'}" fill-opacity="${isOne ? 0.12 : 1}" stroke="#1e293b" stroke-width="1"/>`
+      // the m4 highlight circle paints right after its cell rect and BEFORE
+      // the cell labels, so the haloed digit and m-label interrupt it
+      // (house halo law) instead of being cut by the dashes
+      if (m === 4) s += `<circle cx="${x0 + c * cw + cw / 2}" cy="${cy + ch / 2}" r="15" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3 3"/>`
+      s += `<text x="${cx + cw / 2}" y="${cy + ch / 2 + 2}" font-size="12.5" font-weight="${isOne ? 700 : 400}" fill="${isOne ? '#2563eb' : '#94a3b8'}" text-anchor="middle" ${halo}>${isOne ? '1' : '0'}</text>`
+      s += `<text x="${cx + cw / 2}" y="${cy + ch - 5}" font-size="9.5" fill="#64748b" text-anchor="middle" ${halo}>m${m}</text>`
+    }
+  }
+  // m4 sits in exactly one pair {4,5}: horizontal pair in row x=1 between cols 0 and 1
+  const essential = `<rect x="${x0 + 3}" y="${y0 + ch + 3}" width="${2 * cw - 6}" height="${ch - 6}" fill="none" stroke="#d97706" stroke-width="2.2"/>`
+  const head = `<text x="170" y="28" font-size="13" font-weight="600" fill="#1e293b" text-anchor="middle" ${halo}>G = \u03a3(1, 3, 4, 5, 7)</text>`
+  const head2 = `<text x="170" y="46" font-size="12" fill="#64748b" text-anchor="middle" ${halo}>m4 (dashed) joins only m5 — the pair {4,5} = xy\u2032 is ESSENTIAL</text>`
+  const tail = `<text x="170" y="196" font-size="12" fill="#64748b" text-anchor="middle" ${halo}>after the essential xy\u2032, the remainder {1, 3, 7} closes two ways:</text>`
+  const tail2 = `<text x="170" y="212" font-size="12" fill="#64748b" text-anchor="middle" ${halo}>cover P = xy\u2032 + x\u2032z + yz   or   cover Q = xy\u2032 + y\u2032z + yz</text>`
+  const colHeads = ['00', '01', '11', '10'].map((l, c) => `<text x="${x0 + c * cw + cw / 2}" y="${y0 - 10}" font-size="11.5" font-weight="600" fill="#2563eb" text-anchor="middle" ${halo}>${l}</text>`).join('')
+  const rowHeads = `<text x="${x0 - 10}" y="${y0 + ch / 2 + 4}" font-size="11.5" font-weight="600" fill="#2563eb" text-anchor="end" ${halo}>x=0</text><text x="${x0 - 10}" y="${y0 + ch + ch / 2 + 4}" font-size="11.5" font-weight="600" fill="#2563eb" text-anchor="end" ${halo}>x=1</text>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-28.6 9.9 397.3 210.8" role="img" aria-label="The map of G with ones at minterms 1, 3, 4, 5 and 7: minterm 4 is circled dashed and joins only minterm 5, making the pair x y-prime essential; after it the remainder closes either as x-prime z plus y z or as y-prime z plus y z." font-family="${F}">${head}${head2}${colHeads}${rowHeads}${s}${essential}${tail}${tail2}</svg>`
+}
+

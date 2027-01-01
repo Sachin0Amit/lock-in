@@ -1,0 +1,88 @@
+lesson_3.3
+{
+ "number": "3.3",
+ "title": "NAND and NOR Implementation",
+ "id": "dld-nand-nor-implementation",
+ "prereq": [
+  "dld-map-method-two-three-vars",
+  "dld-gate-census-ic-families"
+ ],
+ "sources": [
+  "cs-dld-mano-ch3",
+  "cs-dld-nptel-kmap-qm"
+ ],
+ "concepts": [
+  "two-level AND-OR to NAND-NAND",
+  "De Morgan as a wiring diagram",
+  "the alternate graphic symbol",
+  "bubble-to-bubble reading",
+  "OR-AND to NOR-NOR",
+  "AND-OR-INVERT and OR-AND-INVERT forms",
+  "multilevel bubble pushing",
+  "why NAND and NOR rule the silicon"
+ ],
+ "objectivesCount": 4,
+ "blockKindSeq": "para>para>callout>para>callout>heading>para>callout>derivation>formula>figure>para>example>table>para>para>callout>para>heading>para>table>para>callout>figure>para>para>callout>para>heading>para>derivation>formula>para>example>para>callout>heading>para>para>table>para>formula>para>callout>para>heading>para>para>para>example>figure>algorithm>para>callout>heading>para>para>callout>heading>para>para>para>callout>terms>quiz>exercises",
+ "blockCounts": {
+  "para": 30,
+  "callout": 11,
+  "heading": 7,
+  "derivation": 2,
+  "formula": 3,
+  "figure": 3,
+  "example": 3,
+  "table": 3,
+  "algorithm": 1,
+  "terms": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "34f5231c6ee645d4",
+  "eac766e66d115c73",
+  "1ea6113f14c1d723"
+ ],
+ "quizKeys": [
+  1,
+  4,
+  3,
+  2,
+  0
+ ],
+ "exerciseAnswers": [
+  "2 input bubbles (x\u2032, y\u2032) + 3 two-input NANDs + 1 three-input NAND \u2014 equal to G on all 8 rows",
+  "a two-input NAND \u2014 it computes (ab)\u2032 = a\u2032 + b\u2032, engine-verified on all 4 rows",
+  "3 two-input NORs + 1 input bubble (w\u2032) \u2014 all-NOR; H pinned on all 16 rows",
+  "minimum SOP x\u2032z\u2032 + x\u2032w\u2032 + y\u2032z\u2032 + y\u2032w\u2032 (8 literals, all four quads essential); package form (x\u2032 + y\u2032)(z\u2032 + w\u2032) \u2014 4 literals",
+  "the output stage becomes an OR shape with three input bubbles; the pairs cancel and the net reads x\u2032y\u2032 + yz\u2032 + xz",
+  "x \u2295 y from n1 = NAND(x, y), n2 = NAND(x, n1), n3 = NAND(y, n1), n4 = NAND(n2, n3) \u2014 4 NANDs, engine-verified on all 4 rows",
+  "AND-OR: 4 gates, 3 types, 3 bubbles; NAND-NAND: 4 gates, 1 type, 3 bubbles \u2014 same function, one part number"
+ ],
+ "termNames": [
+  "two-level implementation",
+  "AND-OR structure",
+  "OR-AND structure",
+  "two-level NAND law",
+  "two-level NOR law",
+  "alternate graphic symbol",
+  "bubble-to-bubble reading",
+  "AND-OR-INVERT (AOI)",
+  "OR-AND-INVERT (OAI)",
+  "bubble pushing"
+ ],
+ "tableShapes": [
+  [
+   6,
+   2
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   3,
+   4
+  ]
+ ],
+ "words": 9233
+}

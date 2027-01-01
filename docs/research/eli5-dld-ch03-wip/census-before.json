@@ -1,0 +1,460 @@
+{
+ "chapter": {
+  "number": 3,
+  "slug": "simplification",
+  "title": "Simplification of Boolean Functions",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_3.1": {
+  "number": "3.1",
+  "title": "The Map Method: Two and Three Variables",
+  "id": "dld-map-method-two-three-vars",
+  "prereq": [
+   "dld-canonical-standard-forms",
+   "dld-boolean-theorems-duality"
+  ],
+  "sources": [
+   "cs-dld-mano-ch3",
+   "cs-dld-nptel-kmap-qm"
+  ],
+  "concepts": [
+   "the map as a pictorial truth table",
+   "Veitch and Karnaugh history",
+   "Gray-coded adjacency",
+   "two-variable map",
+   "three-variable map and wraparound",
+   "pair/quad/octet readings",
+   "prime implicants on the map",
+   "essential prime implicants",
+   "the cyclic map"
+  ],
+  "objectivesCount": 4,
+  "blockKindSeq": "para>para>para>callout>heading>para>para>example>para>heading>para>figure>para>callout>para>figure>formula>para>derivation>para>heading>para>table>para>heading>para>example>para>table>para>heading>para>callout>para>callout>heading>para>para>figure>example>para>callout>callout>heading>para>para>figure>example>para>algorithm>heading>para>para>para>callout>terms>quiz>exercises",
+  "blockCounts": {
+   "para": 27,
+   "callout": 7,
+   "heading": 8,
+   "example": 4,
+   "figure": 4,
+   "formula": 1,
+   "derivation": 1,
+   "table": 2,
+   "algorithm": 1,
+   "terms": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "f1053f8b4807dd65",
+   "a632d8da1cc8adf9",
+   "6a5331aa1de6205e",
+   "f953e88a8ffa87a2"
+  ],
+  "quizKeys": [
+   2,
+   0,
+   4,
+   3,
+   1
+  ],
+  "exerciseAnswers": [
+   "F = y\u2032",
+   "F = \u03a3(0, 1, 2, 3) = x\u2032",
+   "F = \u03a3(1, 3, 5) = x\u2032z + y\u2032z \u2014 already minimal (both pairs essential)",
+   "F = z\u2032 (the wraparound quad)",
+   "essential xy\u2032; minimal forms xy\u2032 + x\u2032z + yz and xy\u2032 + y\u2032z + yz",
+   "no essential PI (owner-count 2 everywhere); covers x\u2032y\u2032 + yz\u2032 + xz and x\u2032z\u2032 + y\u2032z + xy",
+   "the cyclic flagship has two equal 6-literal minimum forms built from equal-size groups \u2014 uniqueness fails"
+  ],
+  "termNames": [
+   "Karnaugh map (K-map)",
+   "Gray code ordering",
+   "wraparound adjacency",
+   "implicant",
+   "prime implicant",
+   "essential prime implicant",
+   "cyclic map"
+  ],
+  "tableShapes": [
+   [
+    4,
+    8
+   ],
+   [
+    4,
+    6
+   ]
+  ]
+ },
+ "lesson_3.2": {
+  "number": "3.2",
+  "title": "Four-Variable Maps and Beyond",
+  "id": "dld-four-variable-maps-beyond",
+  "prereq": [
+   "dld-map-method-two-three-vars",
+   "dld-canonical-standard-forms"
+  ],
+  "sources": [
+   "cs-dld-mano-ch3",
+   "cs-dld-nptel-kmap-qm"
+  ],
+  "concepts": [
+   "the four-variable map",
+   "Gray rows and columns",
+   "the four-corner quad",
+   "octet readings",
+   "product-of-sums simplification by grouping zeros",
+   "maxterm reading",
+   "five-variable maps as layers",
+   "six-variable maps",
+   "when the map stops being the right tool"
+  ],
+  "objectivesCount": 4,
+  "blockKindSeq": "para>para>para>heading>para>para>table>para>callout>para>callout>para>heading>para>figure>example>para>callout>para>para>heading>para>para>para>table>para>callout>para>heading>para>para>figure>example>derivation>equation>para>table>para>callout>para>heading>para>para>para>example>figure>equation>table>terms>para>para>callout>heading>para>list>para>algorithm>callout>para>formula>formula>formula>quiz>exercises",
+  "blockCounts": {
+   "para": 30,
+   "heading": 6,
+   "table": 4,
+   "callout": 7,
+   "figure": 3,
+   "example": 3,
+   "derivation": 1,
+   "equation": 2,
+   "terms": 1,
+   "list": 1,
+   "algorithm": 1,
+   "formula": 3,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "54786f0f5cb21298",
+   "0a80bbc85910310b",
+   "b17c4d0f581e7d68"
+  ],
+  "quizKeys": [
+   4,
+   2,
+   1,
+   0,
+   3
+  ],
+  "exerciseAnswers": [
+   "$m_5$: row 01, column 01, neighbours $\\{m_1, m_{13}, m_4, m_7\\}$; $m_{10}$: row 10, column 10, neighbours $\\{m_{14}, m_2, m_{11}, m_8\\}$; $m_{13}$: row 11, column 01, neighbours $\\{m_5, m_9, m_{12}, m_{15}\\}$.",
+   "Corners $\\{m_0, m_2, m_8, m_{10}\\} = y'w'$, with $m_{10}$ covered since $y = 0$ and $w = 0$; the pairwise reading $x'y'w' + xy'w'$ costs 6 literals against the quad's 2.",
+   "$yw' + yz + xw' + xz$ \u2014 8 literals, all four quads essential (census 1s $m_4$, $m_7$, $m_8$, $m_{11}$); the 0-population's POS $(x + y)(z + w')$ at 4 literals is the form to ship.",
+   "$(M_1)(M_5)(M_9)(M_{13}) = (z + w')$; the sign law holds \u2014 $z = 0$ enters as $z$, $w = 1$ enters as $w'$ \u2014 and with $(x + y)$ from $\\{0, 1, 2, 3\\}$, $H = (x + y)(z + w')$.",
+   "Error: two pairs instead of the corner quad. The quad $y'w'$ is prime (growth blocked by the 0s at $m_1$, $m_4$, $m_9$, $m_{12}$) and essential ($m_0$ and $m_8$ each lie in exactly one prime implicant); $E = z + y'w'$, 3 literals.",
+   "Layer $A = 0$: $\\{0, 3, 4, 7, 8, 12\\}$; layer $A = 1$: $\\{16, 20, 24, 28\\}$; the mirror octet merges to $z'w'$ ($A$ drops) and the layer-0 pair stays $A'x'zw$ ($m_{19} = 0$ blocks the cross-layer merge); $K_2 = z'w' + A'x'zw$ on all 32 rows.",
+   "Four Gray-ordered layers ($BA = 00, 01, 11, 10$) over 64 cells; six neighbours per cell (four in-layer plus two cross-layer, one per variable flipped); the map tops out for the eye \u2014 Quine\u2013McCluskey (seat 3.4) is the algorithmic heir."
+  ],
+  "termNames": [
+   "Layer",
+   "Mirror cells",
+   "Cross-layer merge"
+  ],
+  "tableShapes": [
+   [
+    5,
+    4
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    2
+   ]
+  ]
+ },
+ "lesson_3.3": {
+  "number": "3.3",
+  "title": "NAND and NOR Implementation",
+  "id": "dld-nand-nor-implementation",
+  "prereq": [
+   "dld-map-method-two-three-vars",
+   "dld-gate-census-ic-families"
+  ],
+  "sources": [
+   "cs-dld-mano-ch3",
+   "cs-dld-nptel-kmap-qm"
+  ],
+  "concepts": [
+   "two-level AND-OR to NAND-NAND",
+   "De Morgan as a wiring diagram",
+   "the alternate graphic symbol",
+   "bubble-to-bubble reading",
+   "OR-AND to NOR-NOR",
+   "AND-OR-INVERT and OR-AND-INVERT forms",
+   "multilevel bubble pushing",
+   "why NAND and NOR rule the silicon"
+  ],
+  "objectivesCount": 4,
+  "blockKindSeq": "para>para>callout>para>callout>heading>para>callout>derivation>formula>figure>para>example>table>para>para>callout>para>heading>para>table>para>callout>figure>para>para>callout>para>heading>para>derivation>formula>para>example>para>callout>heading>para>para>table>para>formula>para>callout>para>heading>para>para>para>example>figure>algorithm>para>callout>heading>para>para>callout>heading>para>para>para>callout>terms>quiz>exercises",
+  "blockCounts": {
+   "para": 30,
+   "callout": 11,
+   "heading": 7,
+   "derivation": 2,
+   "formula": 3,
+   "figure": 3,
+   "example": 3,
+   "table": 3,
+   "algorithm": 1,
+   "terms": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "34f5231c6ee645d4",
+   "eac766e66d115c73",
+   "1ea6113f14c1d723"
+  ],
+  "quizKeys": [
+   1,
+   4,
+   3,
+   2,
+   0
+  ],
+  "exerciseAnswers": [
+   "2 input bubbles (x\u2032, y\u2032) + 3 two-input NANDs + 1 three-input NAND \u2014 equal to G on all 8 rows",
+   "a two-input NAND \u2014 it computes (ab)\u2032 = a\u2032 + b\u2032, engine-verified on all 4 rows",
+   "3 two-input NORs + 1 input bubble (w\u2032) \u2014 all-NOR; H pinned on all 16 rows",
+   "minimum SOP x\u2032z\u2032 + x\u2032w\u2032 + y\u2032z\u2032 + y\u2032w\u2032 (8 literals, all four quads essential); package form (x\u2032 + y\u2032)(z\u2032 + w\u2032) \u2014 4 literals",
+   "the output stage becomes an OR shape with three input bubbles; the pairs cancel and the net reads x\u2032y\u2032 + yz\u2032 + xz",
+   "x \u2295 y from n1 = NAND(x, y), n2 = NAND(x, n1), n3 = NAND(y, n1), n4 = NAND(n2, n3) \u2014 4 NANDs, engine-verified on all 4 rows",
+   "AND-OR: 4 gates, 3 types, 3 bubbles; NAND-NAND: 4 gates, 1 type, 3 bubbles \u2014 same function, one part number"
+  ],
+  "termNames": [
+   "two-level implementation",
+   "AND-OR structure",
+   "OR-AND structure",
+   "two-level NAND law",
+   "two-level NOR law",
+   "alternate graphic symbol",
+   "bubble-to-bubble reading",
+   "AND-OR-INVERT (AOI)",
+   "OR-AND-INVERT (OAI)",
+   "bubble pushing"
+  ],
+  "tableShapes": [
+   [
+    6,
+    2
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    3,
+    4
+   ]
+  ]
+ },
+ "lesson_3.4": {
+  "number": "3.4",
+  "title": "Don\u2019t-Cares and the Tabulation Method",
+  "id": "dld-dont-cares-tabulation-method",
+  "prereq": [
+   "dld-four-variable-maps-beyond",
+   "dld-map-method-two-three-vars",
+   "dld-binary-codes-and-storage-registers"
+  ],
+  "sources": [
+   "cs-dld-mano-ch3",
+   "cs-dld-nptel-kmap-qm"
+  ],
+  "concepts": [
+   "don\u2019t-care conditions",
+   "incompletely specified functions",
+   "the BCD/excess-3/2421 never-occur sets",
+   "spending don\u2019t-cares as 1s or 0s",
+   "the tabulation (Quine-McCluskey) method",
+   "prime implicant chart",
+   "essential prime implicants",
+   "the cover choice",
+   "why tabulation scales"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>terms>callout>formula>list>para>heading>para>table>para>equation>para>equation>figure>example>para>callout>para>para>heading>para>para>table>para>para>callout>para>heading>para>para>formula>algorithm>para>para>table>para>table>para>figure>para>table>example>para>callout>heading>para>para>table>para>table>para>table>para>para>para>figure>table>para>example>callout>heading>para>para>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 33,
+   "terms": 1,
+   "callout": 6,
+   "formula": 2,
+   "list": 1,
+   "table": 9,
+   "equation": 2,
+   "figure": 3,
+   "example": 3,
+   "algorithm": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "546abaeb36829355",
+   "ec9ed7da9e315a15",
+   "39c6b28e3b77e306"
+  ],
+  "quizKeys": [
+   3,
+   1,
+   0,
+   2,
+   4
+  ],
+  "exerciseAnswers": [
+   "BCD d(10\u201315); excess-3 d(0, 1, 2, 13, 14, 15); 2421 d(5\u201310) \u2014 six free cells each",
+   "F = B3 + B2B1 + B2B0 at 5 literals; all six Xs spent as 1s (the octet alone reaches 10, 11, 12); refusing them costs 9 literals",
+   "no essential PI (two crosses in every column); the tied covers are x'y' + yz' + xz and x'z' + y'z + xy at 6 literals each",
+   "combines touching m11: the pairs {3,11}, {9,11}, {10,11}, then the quads y'w, y'z, xy' and the octet y' \u2014 all illegal once d(11) is spent as 0; x'w' and zw' survive untouched",
+   "prime implicants x'w', zw', y' \u2014 all three essential; the unique minimum is x'w' + zw' + y' (5 literals)",
+   "maps die as instruments at about six variables; Quine\u2013McCluskey replaces them \u2014 dc words enter stage I as material, never the chart as obligation \u2014 and scales to 10+ variables"
+  ],
+  "termNames": [
+   "incompletely specified function",
+   "don't-care condition",
+   "d-list",
+   "never-occur set",
+   "spending",
+   "prime implicant",
+   "essential prime implicant",
+   "prime implicant chart",
+   "tabulation method"
+  ],
+  "tableShapes": [
+   [
+    4,
+    10
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    7,
+    6
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    17
+   ],
+   [
+    3,
+    9
+   ],
+   [
+    11,
+    3
+   ]
+  ]
+ },
+ "lesson_3.R": {
+  "number": "3.R",
+  "title": "Unit 3 Completion Review",
+  "id": "dld-unit-3-completion-review",
+  "prereq": [
+   "dld-map-method-two-three-vars",
+   "dld-four-variable-maps-beyond",
+   "dld-nand-nor-implementation",
+   "dld-dont-cares-tabulation-method"
+  ],
+  "sources": [
+   "cs-dld-mano-ch3",
+   "cs-dld-nptel-kmap-qm"
+  ],
+  "concepts": [
+   "the unit arc from Sigma-lists to silicon",
+   "cross-seat connections",
+   "review drills on the pinned witnesses",
+   "whole-unit self-test",
+   "the bridge to combinational design"
+  ],
+  "objectivesCount": 4,
+  "blockKindSeq": "heading>para>heading>para>para>para>para>figure>para>heading>para>para>callout>derivation>example>callout>equation>terms>para>heading>para>para>para>para>para>figure>para>heading>para>para>formula>para>formula>example>para>para>callout>para>heading>para>para>equation>table>para>para>algorithm>example>para>para>heading>para>table>para>heading>para>list>para>para>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 8,
+   "para": 33,
+   "figure": 2,
+   "callout": 4,
+   "derivation": 1,
+   "example": 3,
+   "equation": 2,
+   "terms": 1,
+   "formula": 2,
+   "table": 2,
+   "algorithm": 1,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "b842c79d2ffa9b8c",
+   "70695f0f17dcd308"
+  ],
+  "quizKeys": [
+   4,
+   0,
+   3,
+   1,
+   2
+  ],
+  "exerciseAnswers": [
+   "$F = z'$ (the wraparound quad \u2014 one literal; two separate pairs would cost 4)",
+   "$F = z + xy$ \u2014 3 literals (the quad $z$ plus the pair $xy$, sharing $m_7$)",
+   "$F = \\Sigma(1,3,5) = x'z + y'z$ \u2014 already minimal (both pairs essential), 4 literals",
+   "$E = z + y'w'$ \u2014 the octet $z$ plus the essential corner quad $y'w'$",
+   "$H = (x + y)(z + w')$ \u2014 POS 4 literals against the SOP's 8, wired as 3 NOR2 + 1 inverter",
+   "census: 2 NOT + 3 two-input NAND + 1 three-input NAND \u2014 one gate type, certified by De Morgan",
+   "$K_2 = z'w' + A'x'zw$ \u2014 the $z'w'$ octet merges across layers; the pair $\\{3,7\\}$ keeps $A'$ because $m_{19}$ is a 0",
+   "with dc: $B_3 + B_2B_1 + B_2B_0$ (5 literals); without: $x'yw + x'yz + xy'z'$ (9) \u2014 dc saves 4",
+   "six PIs, no essential (every column two X's); minimum covers $\\{x'y', yz', xz\\}$ and $\\{x'z', y'z, xy\\}$ at 6 literals",
+   "PIs $x'w'$, $zw'$, $y'$ \u2014 all essential; forced cover $x'w' + zw' + y'$, 5 literals"
+  ],
+  "termNames": [
+   "prime implicant",
+   "essential prime implicant",
+   "cyclic map",
+   "don't-care condition",
+   "two-level implementation"
+  ],
+  "tableShapes": [
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    7
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "3.1": 7148,
+  "3.2": 9133,
+  "3.3": 9233,
+  "3.4": 9074,
+  "3.R": 9292
+ }
+}

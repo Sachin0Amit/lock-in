@@ -1,0 +1,82 @@
+lesson_3.R
+{
+ "number": "3.R",
+ "title": "Unit 3 Completion Review",
+ "id": "dld-unit-3-completion-review",
+ "prereq": [
+  "dld-map-method-two-three-vars",
+  "dld-four-variable-maps-beyond",
+  "dld-nand-nor-implementation",
+  "dld-dont-cares-tabulation-method"
+ ],
+ "sources": [
+  "cs-dld-mano-ch3",
+  "cs-dld-nptel-kmap-qm"
+ ],
+ "concepts": [
+  "the unit arc from Sigma-lists to silicon",
+  "cross-seat connections",
+  "review drills on the pinned witnesses",
+  "whole-unit self-test",
+  "the bridge to combinational design"
+ ],
+ "objectivesCount": 4,
+ "blockKindSeq": "heading>para>heading>para>para>para>para>figure>para>heading>para>para>callout>derivation>example>callout>equation>terms>para>heading>para>para>para>para>para>figure>para>heading>para>para>formula>para>formula>example>para>para>callout>para>heading>para>para>equation>table>para>para>algorithm>example>para>para>heading>para>table>para>heading>para>list>para>para>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 8,
+  "para": 33,
+  "figure": 2,
+  "callout": 4,
+  "derivation": 1,
+  "example": 3,
+  "equation": 2,
+  "terms": 1,
+  "formula": 2,
+  "table": 2,
+  "algorithm": 1,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "b842c79d2ffa9b8c",
+  "70695f0f17dcd308"
+ ],
+ "quizKeys": [
+  4,
+  0,
+  3,
+  1,
+  2
+ ],
+ "exerciseAnswers": [
+  "$F = z'$ (the wraparound quad \u2014 one literal; two separate pairs would cost 4)",
+  "$F = z + xy$ \u2014 3 literals (the quad $z$ plus the pair $xy$, sharing $m_7$)",
+  "$F = \\Sigma(1,3,5) = x'z + y'z$ \u2014 already minimal (both pairs essential), 4 literals",
+  "$E = z + y'w'$ \u2014 the octet $z$ plus the essential corner quad $y'w'$",
+  "$H = (x + y)(z + w')$ \u2014 POS 4 literals against the SOP's 8, wired as 3 NOR2 + 1 inverter",
+  "census: 2 NOT + 3 two-input NAND + 1 three-input NAND \u2014 one gate type, certified by De Morgan",
+  "$K_2 = z'w' + A'x'zw$ \u2014 the $z'w'$ octet merges across layers; the pair $\\{3,7\\}$ keeps $A'$ because $m_{19}$ is a 0",
+  "with dc: $B_3 + B_2B_1 + B_2B_0$ (5 literals); without: $x'yw + x'yz + xy'z'$ (9) \u2014 dc saves 4",
+  "six PIs, no essential (every column two X's); minimum covers $\\{x'y', yz', xz\\}$ and $\\{x'z', y'z, xy\\}$ at 6 literals",
+  "PIs $x'w'$, $zw'$, $y'$ \u2014 all essential; forced cover $x'w' + zw' + y'$, 5 literals"
+ ],
+ "termNames": [
+  "prime implicant",
+  "essential prime implicant",
+  "cyclic map",
+  "don't-care condition",
+  "two-level implementation"
+ ],
+ "tableShapes": [
+  [
+   4,
+   3
+  ],
+  [
+   4,
+   7
+  ]
+ ],
+ "words": 9292
+}

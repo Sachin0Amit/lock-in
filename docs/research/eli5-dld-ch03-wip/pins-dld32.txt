@@ -1,0 +1,88 @@
+lesson_3.2
+{
+ "number": "3.2",
+ "title": "Four-Variable Maps and Beyond",
+ "id": "dld-four-variable-maps-beyond",
+ "prereq": [
+  "dld-map-method-two-three-vars",
+  "dld-canonical-standard-forms"
+ ],
+ "sources": [
+  "cs-dld-mano-ch3",
+  "cs-dld-nptel-kmap-qm"
+ ],
+ "concepts": [
+  "the four-variable map",
+  "Gray rows and columns",
+  "the four-corner quad",
+  "octet readings",
+  "product-of-sums simplification by grouping zeros",
+  "maxterm reading",
+  "five-variable maps as layers",
+  "six-variable maps",
+  "when the map stops being the right tool"
+ ],
+ "objectivesCount": 4,
+ "blockKindSeq": "para>para>para>heading>para>para>table>para>callout>para>callout>para>heading>para>figure>example>para>callout>para>para>heading>para>para>para>table>para>callout>para>heading>para>para>figure>example>derivation>equation>para>table>para>callout>para>heading>para>para>para>example>figure>equation>table>terms>para>para>callout>heading>para>list>para>algorithm>callout>para>formula>formula>formula>quiz>exercises",
+ "blockCounts": {
+  "para": 30,
+  "heading": 6,
+  "table": 4,
+  "callout": 7,
+  "figure": 3,
+  "example": 3,
+  "derivation": 1,
+  "equation": 2,
+  "terms": 1,
+  "list": 1,
+  "algorithm": 1,
+  "formula": 3,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "54786f0f5cb21298",
+  "0a80bbc85910310b",
+  "b17c4d0f581e7d68"
+ ],
+ "quizKeys": [
+  4,
+  2,
+  1,
+  0,
+  3
+ ],
+ "exerciseAnswers": [
+  "$m_5$: row 01, column 01, neighbours $\\{m_1, m_{13}, m_4, m_7\\}$; $m_{10}$: row 10, column 10, neighbours $\\{m_{14}, m_2, m_{11}, m_8\\}$; $m_{13}$: row 11, column 01, neighbours $\\{m_5, m_9, m_{12}, m_{15}\\}$.",
+  "Corners $\\{m_0, m_2, m_8, m_{10}\\} = y'w'$, with $m_{10}$ covered since $y = 0$ and $w = 0$; the pairwise reading $x'y'w' + xy'w'$ costs 6 literals against the quad's 2.",
+  "$yw' + yz + xw' + xz$ \u2014 8 literals, all four quads essential (census 1s $m_4$, $m_7$, $m_8$, $m_{11}$); the 0-population's POS $(x + y)(z + w')$ at 4 literals is the form to ship.",
+  "$(M_1)(M_5)(M_9)(M_{13}) = (z + w')$; the sign law holds \u2014 $z = 0$ enters as $z$, $w = 1$ enters as $w'$ \u2014 and with $(x + y)$ from $\\{0, 1, 2, 3\\}$, $H = (x + y)(z + w')$.",
+  "Error: two pairs instead of the corner quad. The quad $y'w'$ is prime (growth blocked by the 0s at $m_1$, $m_4$, $m_9$, $m_{12}$) and essential ($m_0$ and $m_8$ each lie in exactly one prime implicant); $E = z + y'w'$, 3 literals.",
+  "Layer $A = 0$: $\\{0, 3, 4, 7, 8, 12\\}$; layer $A = 1$: $\\{16, 20, 24, 28\\}$; the mirror octet merges to $z'w'$ ($A$ drops) and the layer-0 pair stays $A'x'zw$ ($m_{19} = 0$ blocks the cross-layer merge); $K_2 = z'w' + A'x'zw$ on all 32 rows.",
+  "Four Gray-ordered layers ($BA = 00, 01, 11, 10$) over 64 cells; six neighbours per cell (four in-layer plus two cross-layer, one per variable flipped); the map tops out for the eye \u2014 Quine\u2013McCluskey (seat 3.4) is the algorithmic heir."
+ ],
+ "termNames": [
+  "Layer",
+  "Mirror cells",
+  "Cross-layer merge"
+ ],
+ "tableShapes": [
+  [
+   5,
+   4
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   4,
+   2
+  ]
+ ],
+ "words": 9133
+}

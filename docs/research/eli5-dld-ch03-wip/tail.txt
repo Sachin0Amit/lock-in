@@ -1,0 +1,13 @@
+
+export const chapter3: Chapter = {
+  number: 3,
+  slug: 'simplification',
+  title: 'Simplification of Boolean Functions',
+  summary:
+    'This chapter taught the algebra to see itself. First the map: the Karnaugh method from two variables to six, its Gray geometry, groupings and the prime-implicant reading. Then the price tags: product-of-sums simplification, won from the zeros. Then the wiring: two-level NAND and NOR implementations, one gate type per board. Then the freedom: don\u2019t-care conditions spent, never forced. And when the eye gives out, the machine takes over — the tabulation (Quine-McCluskey) method, the algorithm K-maps visualize.',
+  status: 'complete',
+  lessons: [
+    lesson31, lesson32, lesson33, lesson34, lesson3R,
+  ],
+  plannedLessons: [],
+}

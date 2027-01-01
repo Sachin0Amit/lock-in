@@ -195,21 +195,21 @@ export function dld31EssentialGSvg(): string {
 export const blocks31a: Block[] = [
   {
     kind: 'para',
-    text: 'Chapter 2 ended with two honest complaints about algebraic simplification. First, it works — the theorems of seat 2.2 really do shrink expressions. Second, it is *awkward*: there are no rules that tell you which theorem to apply next, or when to stop, or whether the answer you reached is actually the smallest one. Minimization by pure algebra is a walk without a map. This chapter hands you the map — literally. The **map method** turns the truth table into a picture in which the algebra becomes seeing: the biggest legal block of 1s you can draw *is* the simplest term you can write.',
+    text: 'Chapter 2 ended with two honest complaints about algebraic simplification. Here is the first. It works — the theorems of seat 2.2 really do shrink expressions. Here is the second. It is *awkward*: no rule tells you which theorem to apply next. No rule tells you when to stop. No rule tells you whether the answer you reached is actually the smallest one. Minimization by pure algebra is a walk without a map. This chapter hands you the map — literally. The **map method** (the truth table drawn as a picture) turns the algebra into seeing: the biggest legal block of 1s you can draw *is* the simplest term you can write.',
   },
   {
     kind: 'para',
-    text: 'The idea is old enough to have two names. Edward Veitch proposed the diagram in 1952 as a refinement of the Venn diagram, and Maurice Karnaugh popularised a slightly re-ordered version in 1953; you will hear both "Veitch diagram" and "Karnaugh map", and the working shorthand is simply **K-map**. What Karnaugh saw is that a truth table wastes its strongest asset: *adjacency*. Two truth-table rows that differ in exactly one input sit anywhere at all in the table, but on a properly laid-out map they are forced to be physical neighbours — and the human eye is extraordinarily good at finding neighbours.',
+    text: 'This idea is old enough to have two names. Edward Veitch proposed the diagram in 1952 as a refinement of the Venn diagram. Maurice Karnaugh popularised a slightly re-ordered version in 1953. So you will hear both "Veitch diagram" and "Karnaugh map". The working shorthand is simply **K-map** — one short name for the picture. What did Karnaugh see? He saw that a truth table wastes its strongest asset: *adjacency* — who sits next to whom. Two truth-table rows that differ in exactly one input sit anywhere at all in the table. But on a properly laid-out map they are forced to be physical neighbours. And the human eye is extraordinarily good at finding neighbours. Your eyes do the searching here. That is the design.',
   },
   {
     kind: 'para',
-    text: 'It is worth pausing on exactly *how* the table becomes the map, because the folding is where beginners lose the thread. A truth table for three variables lists eight rows in counting order, index 0 to 7. The map keeps all eight outcomes but re-files them by their coordinate: the row is x, the column is the Gray-coded pair yz, and the cell holding row i\u2019s outcome is named m followed by that index. Same eight answers, two different filing cabinets — and the second cabinet is arranged so that any two answers whose questions differ in one bit sit in touching drawers. When you place a function on the map you are not computing anything new; you are re-filing the truth table so that its structure becomes visible.',
+    text: 'It is worth pausing on exactly *how* the table becomes the map. The folding is where beginners lose the thread, so go slowly here. A truth table for three variables lists eight rows in counting order, index 0 to 7. The map keeps all eight outcomes but re-files them by their coordinate: the row is x, the column is the Gray-coded pair yz, and the cell holding row i\u2019s outcome is named m followed by that index. Same eight answers, two different filing cabinets. The second cabinet has one magic property: any two answers whose questions differ in one bit sit in touching drawers. So when you place a function on the map you are not computing anything new. You are re-filing the truth table so that its structure becomes visible.',
   },
   {
     kind: 'callout',
     tone: 'historical',
     title: 'Why pictures beat procedures here',
-    text: 'Algebraic minimization is a search problem: at every step many theorems apply, and only some lead to the minimum. The map replaces the search with perception: every legal group of adjacent 1s *is* a valid product term, and bigger groups are always simpler terms. You do not choose the theorems — you choose the groups. The procedure becomes: place the 1s, see the biggest blocks, write them down.',
+    text: 'Algebraic minimization is a search problem: at every step many theorems apply, and only some lead to the minimum. You can wander for hours. The map replaces the search with perception: every legal group of adjacent 1s *is* a valid product term, and bigger groups are always simpler terms. You do not choose the theorems — you choose the groups. The procedure becomes child-simple: place the 1s, see the biggest blocks, write them down. Three moves. Nothing more.',
   },
   {
     kind: 'heading',
@@ -217,26 +217,26 @@ export const blocks31a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'A Boolean function of two variables x and y has four input combinations, so its map has four cells — one per **minterm**, exactly as seat 2.3 defined them. Lay the grid with x labelling the rows (x = 0 on top, x = 1 below) and y labelling the columns (y = 0 left, y = 1 right). The cells then carry the minterm numbers m0, m1, m2, m3 in the reading order of the minterm index: m0 = x\u2032y\u2032 at top-left, m1 = x\u2032y top-right, m2 = xy\u2032 bottom-left, m3 = xy bottom-right. Marking a 1 in the cells where the function is true and a 0 elsewhere reproduces the truth table exactly — the map *is* the truth table, folded into a square.',
+    text: 'A Boolean function of two variables x and y has four input combinations, so its map has four cells — one per **minterm** (one little square for one row of the truth table), exactly as seat 2.3 defined them. Lay the grid with x labelling the rows (x = 0 on top, x = 1 below) and y labelling the columns (y = 0 left, y = 1 right). The cells then carry the minterm numbers m0, m1, m2, m3 in the reading order of the minterm index: m0 = x\u2032y\u2032 at top-left, m1 = x\u2032y top-right, m2 = xy\u2032 bottom-left, m3 = xy bottom-right. Now play the placing game. Mark a 1 in the cells where the function is true. Mark a 0 everywhere else. That reproduces the truth table exactly — the map *is* the truth table, folded into a square.',
   },
   {
     kind: 'para',
-    text: 'Now the payoff. Any two cells that share an edge differ in exactly one variable, so a group of two 1s lets that variable vanish by the complement law of seat 2.2. The engine pins the complete census of two-variable pair readings: \u03a3(1, 3) = y (the right column — both cells have y = 1, x varies), \u03a3(0, 2) = y\u2032 (the left column — both cells have y = 0), \u03a3(2, 3) = x (the bottom row) and \u03a3(0, 1) = x\u2032 (the top row). Each pair reads as the one literal the two cells share. And if all four cells are 1, the group is the whole map and the function reads as the constant 1 — no literals at all.',
+    text: 'Now the payoff. Any two cells that share an edge differ in exactly one variable. So a group of two 1s lets that variable vanish — the complement law of seat 2.2 does the cancelling. The engine pins the complete census of two-variable pair readings: \u03a3(1, 3) = y (the right column — both cells have y = 1, x varies), \u03a3(0, 2) = y\u2032 (the left column — both cells have y = 0), \u03a3(2, 3) = x (the bottom row) and \u03a3(0, 1) = x\u2032 (the top row). Each pair reads as the one literal the two cells share. And if all four cells are 1, the group is the whole map and the function reads as the constant 1 — no literals at all. Look at what a big group eats: every variable that changes inside it.',
   },
   {
     kind: 'example',
     title: 'Illustration 1. Read a two-variable map cold',
     steps: [
-      'Take F = \u03a3(1, 3) — the engine-verified list from the pin table. Place the 1s: m1 = x\u2032y and m3 = xy, the two cells of the right-hand column.',
-      'Look for the biggest legal group: the two 1s are vertically adjacent (x = 0 above, x = 1 below), so they form one column group of two cells.',
-      'Read the group: the cell values share y = 1, while x takes both 0 and 1 inside the group — the varying variable drops out.',
-      'Hence F = y, a single literal. Check it against the minterms: m1 = x\u2032y and m3 = xy both contain y, and no other minterm does.',
+      'Take F = \u03a3(1, 3) — the engine-verified list from the pin table. Place the 1s: m1 = x\u2032y and m3 = xy. Those are the two cells of the right-hand column.',
+      'Look for the biggest legal group. The two 1s are vertically adjacent (x = 0 above, x = 1 below). So they form one column group of two cells.',
+      'Read the group: the cell values share y = 1, while x takes both 0 and 1 inside the group. The varying variable drops out. Just like that.',
+      'Hence F = y, a single literal. Check it against the minterms: m1 = x\u2032y and m3 = xy both contain y, and no other minterm does. One literal, engine-checked.',
     ],
     answer: 'F = \u03a3(1, 3) = y',
   },
   {
     kind: 'para',
-    text: 'The two-variable map is almost too small to be interesting, but it fixes the discipline that everything below reuses: **place the 1s, find the biggest rectangle of adjacent 1s, read off the literals that stay constant inside it.** A group of one cell keeps all its literals (the bare minterm); a pair keeps one fewer; and each doubling of the group halves the literal count again. That trade — bigger group, simpler term — is the entire engine room of this chapter.',
+    text: 'The two-variable map is almost too small to be interesting. But it fixes the discipline that everything below reuses: **place the 1s, find the biggest rectangle of adjacent 1s, read off the literals that stay constant inside it.** A group of one cell keeps all its literals (the bare minterm). A pair keeps one fewer. Each doubling of the group halves the literal count again. That trade — bigger group, simpler term — is the entire engine room of this chapter.',
   },
   {
     kind: 'heading',
@@ -244,57 +244,57 @@ export const blocks31a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'With three variables x, y, z there are eight minterms, and the map becomes a 2\u00d74 grid: the rows still carry x, and the four columns now carry the pair yz. Here is the one genuinely new idea of the seat: the columns are **not** ordered 00, 01, 10, 11 as counting habit suggests. They are ordered in a **Gray code** — 00, 01, 11, 10 — in which neighbouring columns differ in exactly one bit. Under the ordinary order, columns 01 and 10 would sit side by side while differing in *both* bits; adjacency would be destroyed. The Gray order guarantees that any two horizontally neighbouring cells differ in exactly one variable, which is precisely the condition for a legal pair.',
+    text: 'With three variables x, y, z there are eight minterms, and the map becomes a 2\u00d74 grid: the rows still carry x, and the four columns now carry the pair yz. Here is the one genuinely new idea of the seat — and it is a sneaky one. The columns are **not** ordered 00, 01, 10, 11 as counting habit suggests. They are ordered in a **Gray code** (a counting order in which neighbours differ in one bit only) — 00, 01, 11, 10. Look at any two touching columns in that order: they differ in exactly one bit. Under the ordinary order, columns 01 and 10 would sit side by side while differing in *both* bits; adjacency would be destroyed. The Gray order guarantees that any two horizontally neighbouring cells differ in exactly one variable, which is precisely the condition for a legal pair.',
   },
   {
     kind: 'figure',
-    caption: 'The three-variable map skeleton. Columns carry yz in Gray order 00, 01, 11, 10; the minterm numbers follow the index rule m = 4x + yz. The purple band marks the wraparound: the leftmost column (yz = 00) and the rightmost (yz = 10) are adjacent because both carry y = 0.',
+    caption: 'The three-variable map skeleton. Columns carry yz in Gray order 00, 01, 11, 10; the minterm numbers follow the index rule m = 4x + yz. The purple band marks the wraparound: the leftmost column (yz = 00) and the rightmost (yz = 10) are adjacent because both carry y = 0. Keep this picture in your head — every later example reuses it.',
     svg: dld31GrayWrapSvg(),
   },
   {
     kind: 'para',
-    text: 'Read the cell identifiers off the skeleton once, slowly, because every later seat assumes you can place minterms without hesitation. Row x = 0 holds m0, m1, m3, m2 — the Gray column order scrambles the last two — and row x = 1 holds m4, m5, m7, m6 in the same scrambled pattern. The wraparound band in the figure is not decoration: the left column (yz = 00, cells m0 and m4) and the right column (yz = 10, cells m2 and m6) are *adjacent*, because both columns carry y = 0. The map is a cylinder, not a rectangle. Students who forget the wraparound lose exactly the groups that examinations love: the four cells m0, m2, m4, m6 — both wraparound columns together — form one legal quad reading z\u2032.',
+    text: 'Read the cell identifiers off the skeleton once, slowly, because every later seat assumes you can place minterms without hesitation. Row x = 0 holds m0, m1, m3, m2 — the Gray column order scrambles the last two — and row x = 1 holds m4, m5, m7, m6 in the same scrambled pattern. The wraparound band in the figure is not decoration. The left column (yz = 00, cells m0 and m4) and the right column (yz = 10, cells m2 and m6) are *adjacent*, because both columns carry y = 0. Imagine bending the map until its left and right edges meet: the map is a cylinder, not a rectangle. Students who forget the wraparound lose exactly the groups that examinations love. Here is the prize example: the four cells m0, m2, m4, m6 — both wraparound columns together — form one legal quad reading z\u2032.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The wraparound is the most-missed adjacency',
-    text: 'On a three-variable map, the columns yz = 00 and yz = 10 are neighbours. A quad that uses cells from both ends of the map — \u03a3(0, 2, 4, 6) = z\u2032 — is perfectly legal and drops two literals at once. Before you conclude that a 1 is isolated, check the far edge of the map.',
+    text: 'On a three-variable map, the columns yz = 00 and yz = 10 are neighbours. Really — check the figure. A quad that uses cells from both ends of the map — \u03a3(0, 2, 4, 6) = z\u2032 — is perfectly legal and drops two literals at once. So before you conclude that a 1 is isolated, check the far edge of the map. That is where the marks hide.',
   },
   {
     kind: 'para',
-    text: 'The engine pins the census of three-variable group readings that this chapter will reuse as vocabulary. The wraparound quad: \u03a3(0, 2, 4, 6) = z\u2032 — every cell has z = 0, while x and y each take both values. A right-column pair: \u03a3(3, 7) = yz. A full top block: \u03a3(0, 1, 2, 3) = x\u2032 — the whole x = 0 row, both varying variables dropping at once. A vertical stripe: \u03a3(1, 3, 5, 7) = z. A bottom-row pair: \u03a3(6, 7) = xy. And the degenerate case: all eight cells 1 reads as the constant 1. Notice the pattern in the literal counts — a single cell keeps 3 literals, a pair keeps 2, a quad keeps 1, the octet keeps 0. Every group of 2\u1d4f cells kills k literals, because k variables get to vary inside the group and only the constant ones survive into the term.',
+    text: 'The engine pins the census of three-variable group readings that this chapter will reuse as vocabulary. Learn them like friends. The wraparound quad: \u03a3(0, 2, 4, 6) = z\u2032 — every cell has z = 0, while x and y each take both values. A right-column pair: \u03a3(3, 7) = yz. A full top block: \u03a3(0, 1, 2, 3) = x\u2032 — the whole x = 0 row, both varying variables dropping at once. A vertical stripe: \u03a3(1, 3, 5, 7) = z. A bottom-row pair: \u03a3(6, 7) = xy. And the degenerate case: all eight cells 1 reads as the constant 1. Now notice the pattern in the literal counts. A single cell keeps 3 literals. A pair keeps 2. A quad keeps 1. The octet keeps 0. Every group of 2\u1d4f cells kills k literals, because k variables get to vary inside the group and only the constant ones survive into the term.',
   },
   {
     kind: 'figure',
-    caption: 'The group-size ladder. Each doubling of a legal group strips one more literal from the reading: the minterm x\u2032yz (3 literals), a pair yz (2), a quad z (1), the octet (0 — the constant 1). Literal count is wire count, and wire count is cost.',
+    caption: 'The group-size ladder. Each doubling of a legal group strips one more literal from the reading: the minterm x\u2032yz (3 literals), a pair yz (2), a quad z (1), the octet (0 — the constant 1). Literal count is wire count, and wire count is cost. Bigger group, cheaper circuit.',
     svg: dld31GroupLadderSvg(),
   },
   {
     kind: 'formula',
     name: 'The group-size law',
     latex: '2^k \\text{ cells in a legal group} \\;\\Rightarrow\\; n - k \\text{ literals in its reading}',
-    note: 'n = number of variables (here 3). A legal group of 2\u1d4f cells lets k variables take both values, and only the n \u2212 k constants survive into the term.',
+    note: 'n = number of variables (here 3). A legal group of 2\u1d4f cells lets k variables take both values. Only the n \u2212 k constants survive into the term. That is the whole law.',
   },
   {
     kind: 'para',
-    text: 'The connection between the picture and the algebra is worth one explicit look, because it is the theorem that licenses everything the map does. Two adjacent cells differ in exactly one variable; their minterms are therefore identical except that one carries the variable and the other its complement. The OR of the two minterms collapses by the laws of seat 2.2 — and the collapsing term is exactly the reading of the pair.',
+    text: 'The connection between the picture and the algebra is worth one explicit look, because it is the theorem that licenses everything the map does. Two adjacent cells differ in exactly one variable. So their minterms are identical except that one carries the variable and the other its complement. The OR of the two minterms collapses by the laws of seat 2.2 — and the collapsing term is exactly the reading of the pair.',
   },
   {
     kind: 'derivation',
     title: 'Why a pair drops one literal',
     statement: 'On the map, cells m1 = x\u2032y\u2032z and m5 = xy\u2032z are vertical neighbours (x varies, y and z fixed). Show that grouping them reads y\u2032z.',
     steps: [
-      { label: 'Write the two minterms', formula: 'x\u2032y\u2032z + xy\u2032z', explanation: 'the two grouped cells, one from row x = 0 and one from row x = 1, same column yz = 01.' },
-      { label: 'Factor the common part', formula: 'y\u2032z(x\u2032 + x)', explanation: 'both terms contain y\u2032z; the distributive law pulls it out, exactly as in ordinary algebra.' },
-      { label: 'Apply the complement law', formula: 'x\u2032 + x = 1', explanation: 'the postulate P5 of seat 2.1 — a variable OR its complement is always 1.' },
-      { label: 'Absorb the identity', formula: 'y\u2032z \u00b7 1 = y\u2032z', explanation: 'the pair reads as the two literals the cells share; the varying variable x has vanished.' },
+      { label: 'Write the two minterms', formula: 'x\u2032y\u2032z + xy\u2032z', explanation: 'the two grouped cells. One comes from row x = 0, one from row x = 1. Same column, yz = 01.' },
+      { label: 'Factor the common part', formula: 'y\u2032z(x\u2032 + x)', explanation: 'both terms contain y\u2032z, so the distributive law pulls it out — exactly as in ordinary algebra.' },
+      { label: 'Apply the complement law', formula: 'x\u2032 + x = 1', explanation: 'the postulate P5 of seat 2.1: a variable OR its complement is always 1. This is the little engine behind every cancellation.' },
+      { label: 'Absorb the identity', formula: 'y\u2032z \u00b7 1 = y\u2032z', explanation: 'the pair reads as the two literals the cells share. The varying variable x has vanished — watch for that vanish; it is the whole method.' },
     ],
     result: 'A legal pair of cells reads as the product of the literals constant across it — one literal fewer than either minterm alone.',
   },
   {
     kind: 'para',
-    text: 'The derivation generalises without any new idea. A quad lets *two* variables vary, and the double distribution x\u2032y\u2032 + x\u2032y + xy\u2032 + xy collapses through two complement laws to a single literal; the octet collapses three pairs of complements and leaves the constant 1. This is why the group-size ladder is not a coincidence but a theorem: every doubling of the group buys one more pair of complementary literals to cancel. The map is just the algebra, pre-arranged so that the cancellations are visible as geometry.',
+    text: 'The derivation generalises without any new idea. A quad lets *two* variables vary, and the double distribution x\u2032y\u2032 + x\u2032y + xy\u2032 + xy collapses through two complement laws to a single literal. The octet collapses three pairs of complements and leaves the constant 1. This is why the group-size ladder is not a coincidence but a theorem: every doubling of the group buys one more pair of complementary literals to cancel. The map is just the algebra, pre-arranged so that the cancellations are visible as geometry.',
   },
   {
     kind: 'heading',
@@ -321,7 +321,7 @@ export const blocks31a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The flip test is also the fastest correctness check you own. If you have drawn a group and wonder whether it is legal, list the cells and confirm that all but one variable is constant across the set — or, equivalently, that you can pair the cells up so each pair is a flip apart. A diagonal pair like {m1, m6} fails the test twice over (x, y and z all change — three flips, not one), which is exactly why diagonal groups never appear in a correct reading.',
+    text: 'The flip test is also the fastest correctness check you own. If you have drawn a group and wonder whether it is legal, do this. List the cells. Confirm that all but one variable is constant across the set — or, equivalently, that you can pair the cells up so each pair is a flip apart. A diagonal pair like {m1, m6} fails the test twice over (x, y and z all change — three flips, not one). That is exactly why diagonal groups never appear in a correct reading.',
   },
   {
     kind: 'heading',
@@ -329,23 +329,23 @@ export const blocks31a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Real specifications do not always arrive as tidy \u03a3-lists; they arrive as expressions, and seat 2.3\u2019s expansion law is the bridge. To place F = x\u2032z + y\u2032z on the map, expand each product term into the minterms it covers: a product term fixes some variables and leaves the rest free, so its minterm set is every cell matching the fixed part. The engine pins both expansions: x\u2032z fixes x = 0 and z = 1, and y roams, so x\u2032z = \u03a3(1, 3); y\u2032z fixes y = 0 and z = 1, and x roams, so y\u2032z = \u03a3(1, 5). The OR of the sets is the function\u2019s list: F = \u03a3(1, 3, 5). Placement is now mechanical.',
+    text: 'Real specifications do not always arrive as tidy \u03a3-lists; they arrive as expressions, and seat 2.3\u2019s expansion law is the bridge. To place F = x\u2032z + y\u2032z on the map, expand each product term into the minterms it covers. A product term fixes some variables and leaves the rest free, so its minterm set is every cell matching the fixed part. The engine pins both expansions: x\u2032z fixes x = 0 and z = 1, and y roams, so x\u2032z = \u03a3(1, 3); y\u2032z fixes y = 0 and z = 1, and x roams, so y\u2032z = \u03a3(1, 5). The OR of the sets is the function\u2019s list: F = \u03a3(1, 3, 5). Placement is now mechanical — drop in the 1s, and the map is ready to read.',
   },
   {
     kind: 'example',
     title: 'Illustration 2. Expand, place, then check minimality',
     steps: [
       'Take F = x\u2032z + y\u2032z. Expand each term to its minterms: x\u2032z = \u03a3(1, 3) (x = 0, z = 1, y free) and y\u2032z = \u03a3(1, 5) (y = 0, z = 1, x free).',
-      'So the union list is F = \u03a3(1, 3, 5). Place the 1s: m1 and m3 on the top row, m5 on the bottom row; everything else is 0.',
-      'Now, enumerate the pairs inside the 1s: {1,3} = x\u2032z and {1,5} = y\u2032z. The would-be partners m7 is a 0, so no third pair exists and no quad is possible.',
+      'So the union list is F = \u03a3(1, 3, 5). Place the 1s: m1 and m3 on the top row, m5 on the bottom row. Everything else is 0.',
+      'Now, enumerate the pairs inside the 1s: {1,3} = x\u2032z and {1,5} = y\u2032z. The would-be partners m7 is a 0, so no third pair exists and no quad is possible. Count, and stop.',
       'Check the owner census: m3 lies in exactly one pair, and m5 in exactly one — both pairs are essential, so the cover is forced.',
-      'Hence F = x\u2032z + y\u2032z — the given expression was already minimal, and the map has *certified* it rather than merely accepted it.',
+      'Hence F = x\u2032z + y\u2032z — the given expression was already minimal, and the map has *certified* it, not merely accepted it.',
     ],
     answer: 'F = \u03a3(1, 3, 5) = x\u2032z + y\u2032z, already minimal (both pairs essential)',
   },
   {
     kind: 'para',
-    text: 'That last word — *certified* — is the quiet upgrade this seat gives your algebra. When you simplified an expression by hand in chapter 2, the honest answer to "is this the smallest form?" was "probably". The map converts that guess into a check: enumerate the prime implicants, verify the essentials, close the remainder. If the expression you started from is already the minimum, the map will tell you so; if it is not, the map hands you the smaller form with a proof-by-construction. No amount of algebraic cleverness certifies a result the way a complete group census does.',
+    text: 'That last word — *certified* — is the quiet upgrade this seat gives your algebra. When you simplified an expression by hand in chapter 2, the honest answer to "is this the smallest form?" was "probably". The map converts that guess into a check. Enumerate the prime implicants. Verify the essentials. Close the remainder. If the expression you started from is already the minimum, the map will tell you so. If it is not, the map hands you the smaller form with a proof-by-construction. No amount of algebraic cleverness certifies a result the way a complete group census does.',
   },
   {
     kind: 'table',
@@ -362,7 +362,7 @@ export const blocks31a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'One grammar rule governs every group on every map in this book: a legal group is a **rectangle of 2\u1d4f cells** in Gray space — 1\u00d72, 2\u00d71, 1\u00d74, 2\u00d72, 2\u00d74 or 1\u00d78 on the three-variable map — never an L-shape, never a diagonal, never a band of three. The rectangle rule is the map-face of a theorem: a product term covers a subcube of the input space, and subcubes are exactly the rectangles in Gray coordinates. When in doubt, translate the group back into minterms and check that all but k variables are constant across them.',
+    text: 'One grammar rule governs every group on every map in this book: a legal group is a **rectangle of 2\u1d4f cells** in Gray space — 1\u00d72, 2\u00d71, 1\u00d74, 2\u00d72, 2\u00d74 or 1\u00d78 on the three-variable map — never an L-shape, never a diagonal, never a band of three. Why rectangles? The rectangle rule is the map-face of a theorem: a product term covers a subcube of the input space, and subcubes are exactly the rectangles in Gray coordinates. When in doubt, translate the group back into minterms and check that all but k variables are constant across them.',
   },
 ]
 
@@ -375,23 +375,23 @@ export const blocks31b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Group reading needs vocabulary precise enough to argue with. A **group** you have met: a legal rectangle of 1s. An **implicant** is any product term that is 1 only where the function is 1 — every legal group is an implicant, and so is any smaller rectangle inside it. A **prime implicant** is an implicant that is not contained in any larger legal group: you cannot grow it without leaving the 1s. Prime implicants are the only candidates for a minimal expression, because any non-prime group is beaten by the bigger group that contains it. On the map, the prime implicants are exactly the maximal rectangles of 1s.',
+    text: 'Group reading needs vocabulary precise enough to argue with. A **group** you have met: a legal rectangle of 1s. An **implicant** is any product term that is 1 only where the function is 1 — every legal group is an implicant, and so is any smaller rectangle inside it. A **prime implicant** is an implicant that is not contained in any larger legal group: you cannot grow it without leaving the 1s. Why do primes matter? Prime implicants are the only candidates for a minimal expression, because any non-prime group is beaten by the bigger group that contains it. On the map, the prime implicants are exactly the maximal rectangles of 1s — big, and stuck.',
   },
   {
     kind: 'callout',
     tone: 'definition',
     title: 'Prime and essential prime implicants',
-    text: 'An implicant of F is a product term that implies F. A prime implicant (PI) is an implicant that no larger implicant contains. An essential prime implicant is a prime implicant that covers at least one minterm of F which no other prime implicant covers — a 1 reachable from exactly one maximal rectangle. Every minimal expression must contain all the essential prime implicants; they are forced.',
+    text: 'An implicant of F is a product term that implies F. A prime implicant (PI) is an implicant that no larger implicant contains. An essential prime implicant is a prime implicant that covers at least one minterm of F which no other prime implicant covers — a 1 reachable from exactly one maximal rectangle. Every minimal expression must contain all the essential prime implicants; they are forced. In five-year-old words: an implicant is any rectangle-shaped promise that stays true only where F is true; a prime implicant is a promise so big nobody can enlarge it; an essential one is the only promise that reaches some 1 — so it goes in, no argument.',
   },
   {
     kind: 'para',
-    text: 'That last sentence is the working procedure of the whole method, so it deserves a second reading. First find *all* the prime implicants — grow every group until it cannot grow. Then look at each 1 and count how many prime implicants reach it. If a 1 is reached by exactly one prime implicant, that implicant is essential and its term goes into the answer, no discussion. Only after the essentials are in place do you have a genuine choice: the remaining 1s may be coverable in several ways of equal cost, and you pick any cheapest completion. The NPTEL lecture notes we banked phrase it exactly this way — find the smallest set of prime implicants that includes all the essential ones — and the tabulation method of seat 3.4 will turn this same sentence into a chart-and-tick algorithm.',
+    text: 'That last sentence is the working procedure of the whole method, so it deserves a second reading. First find *all* the prime implicants — grow every group until it cannot grow. Then look at each 1 and count how many prime implicants reach it. If a 1 is reached by exactly one prime implicant, that implicant is essential and its term goes into the answer, no discussion. Only after the essentials are in place do you have a genuine choice: the remaining 1s may be coverable in several ways of equal cost, and you pick any cheapest completion. The NPTEL lecture notes we banked phrase it exactly this way — find the smallest set of prime implicants that includes all the essential ones — and the tabulation method of seat 3.4 turns this same sentence into a chart-and-tick algorithm.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'Why "prime" is the right word',
-    text: 'The terminology comes from logic and number theory: a prime implicant cannot be factored into — or covered by — a bigger one, just as a prime number cannot be factored into smaller pieces. And as with primes, the *essential* ones are those that cannot be replaced by any of their colleagues. The map shows both visually: maximal rectangles are prime; rectangles owning a private 1 are essential.',
+    text: 'The terminology comes from logic and number theory: a prime implicant cannot be factored into — or covered by — a bigger one, just as a prime number cannot be factored into smaller pieces. And as with primes, the *essential* ones are those that cannot be replaced by any of their colleagues. The map shows both visually: maximal rectangles are prime; rectangles owning a private 1 are essential. Two ideas, one picture.',
   },
   {
     kind: 'heading',
@@ -399,7 +399,7 @@ export const blocks31b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Most textbook examples are engineered so that the essential prime implicants already cover everything, and the "procedure" collapses to listing them. Engineering is not always so polite. Our pinned **cyclic flagship** is the function F = \u03a3(0, 1, 2, 5, 6, 7), chosen by the engine precisely because it has *no* essential prime implicant at all. Place the 1s: on the x = 0 row, cells m0, m1 and m2 are 1 (m3 is 0); on the x = 1 row, cells m5, m6 and m7 are 1 (m4 is 0). The two 0s sit diagonally across the middle of the map — m3 top-right area and m4 bottom-left — and that diagonal split is what makes the map *cyclic*.',
+    text: 'Most textbook examples are engineered so that the essential prime implicants already cover everything, and the "procedure" collapses to listing them. Engineering is not always so polite. Our pinned **cyclic flagship** is the function F = \u03a3(0, 1, 2, 5, 6, 7), chosen by the engine precisely because it has *no* essential prime implicant at all. Place the 1s: on the x = 0 row, cells m0, m1 and m2 are 1 (m3 is 0); on the x = 1 row, cells m5, m6 and m7 are 1 (m4 is 0). The two 0s sit diagonally across the middle of the map — m3 top-right area and m4 bottom-left. That diagonal split is what makes the map *cyclic*. Nothing here is owned by anyone.',
   },
   {
     kind: 'para',
@@ -407,7 +407,7 @@ export const blocks31b: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'The cyclic flagship F = \u03a3(0, 1, 2, 5, 6, 7) and its two tied minimum covers. Cover A (blue) groups {0,1}, {2,6}, {5,7} and reads x\u2032y\u2032 + yz\u2032 + xz; cover B (purple) groups {0,2}, {1,5}, {6,7} and reads x\u2032z\u2032 + y\u2032z + xy. Both are 6 literals, both are engine-verified equal to F on all 8 rows.',
+    caption: 'The cyclic flagship F = \u03a3(0, 1, 2, 5, 6, 7) and its two tied minimum covers. Cover A (blue) groups {0,1}, {2,6}, {5,7} and reads x\u2032y\u2032 + yz\u2032 + xz; cover B (purple) groups {0,2}, {1,5}, {6,7} and reads x\u2032z\u2032 + y\u2032z + xy. Both are 6 literals, both are engine-verified equal to F on all 8 rows. Two winners, one map.',
     svg: dld31CyclicCoversSvg(),
   },
   {
@@ -417,26 +417,26 @@ export const blocks31b: Block[] = [
       'Take the minterm list F = \u03a3(0, 1, 2, 5, 6, 7). Place the 1s on the Gray map: row x = 0 carries m0, m1, m2 (not m3); row x = 1 carries m5, m6, m7 (not m4).',
       'Now, grow every group. Each 1 has exactly two neighbours among the 1s, and every attempt to fold four cells together hits m3 or m4 — so all six maximal groups are pairs: {0,1}, {0,2}, {1,5}, {2,6}, {5,7}, {6,7}.',
       'Check each 1 for a private owner: every 1 appears in exactly two pairs — the engine census says 2 for all six minterms — so there is no essential prime implicant. The map is cyclic.',
-      'Choose a cover by hand: cover A takes {0,1} = x\u2032y\u2032, {2,6} = yz\u2032 and {5,7} = xz. Check the union: {0,1} \u222a {2,6} \u222a {5,7} = {0,1,2,5,6,7} — every 1 is covered, exactly once.',
+      'Choose a cover by hand: cover A takes {0,1} = x\u2032y\u2032, {2,6} = yz\u2032 and {5,7} = xz. Check the union: {0,1} \u222a {2,6} \u222a {5,7} = {0,1,2,5,6,7} — every 1 is covered, exactly once. Not twice.',
       'Hence F = x\u2032y\u2032 + yz\u2032 + xz, and the engine confirms it equals the minterm list on all 8 input rows. The alternative cover B = x\u2032z\u2032 + y\u2032z + xy is equally valid and equally short.',
     ],
     answer: 'F = x\u2032y\u2032 + yz\u2032 + xz (cover A) or F = x\u2032z\u2032 + y\u2032z + xy (cover B) — both minimal',
   },
   {
     kind: 'para',
-    text: 'The honest lesson of the cyclic map is that **the minimum is not unique**. Cover A and cover B both use three product terms and six literals; the engine verified both against the truth table, and neither can be beaten — a two-pair cover leaves at least two 1s uncovered, so three terms is a floor. When a checker or an examiner accepts "any minimal form", this is why. When a circuit must match a *specific* published expression, you need the whole specification, not just the minterm list — a point that returns with force when don\u2019t-care conditions enter in seat 3.4, because there the freedom is even wider.',
+    text: 'The honest lesson of the cyclic map is that **the minimum is not unique**. Cover A and cover B both use three product terms and six literals. The engine verified both against the truth table, and neither can be beaten — a two-pair cover leaves at least two 1s uncovered, so three terms is a floor. When a checker or an examiner accepts "any minimal form", this is why. And when a circuit must match a *specific* published expression, you need the whole specification, not just the minterm list. That point returns with force when don\u2019t-care conditions enter in seat 3.4, because there the freedom is even wider.',
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'Cyclic maps are an examination favourite',
-    text: 'The GATE Digital Logic paper and every university exam in our banked syllabi love cyclic maps, because they separate students who memorised "essential first" from students who understand it. On a cyclic map, the essentials step returns nothing and the exam wants the tie-breaking judgement. Practise the flagship until you can produce either cover, with its pair census, without notes.',
+    text: 'The GATE Digital Logic paper and every university exam in our banked syllabi love cyclic maps, because they separate students who memorised "essential first" from students who understand it. On a cyclic map, the essentials step returns nothing, and the exam wants the tie-breaking judgement. Practise the flagship until you can produce either cover, with its pair census, without notes. That is the skill being graded.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'Three traps the flip test catches',
-    text: 'Trap one: the illegal shape. Groups must be rectangles of 2\u1d4f cells — an L of three cells or a diagonal pair is never legal, however tempting the drawing looks. Trap two: the odd count. A group of three, five or six cells is never a legal group, because 3, 5 and 6 are not powers of two; six adjacent 1s (a full row of four plus a neighbouring pair, say) must be read as a quad plus a pair, and the two groups may overlap. Trap three — and this one surprises everyone the first time — the answer to "may a cell belong to two groups?" is YES. Overlapping groups are perfectly legal: cover A of the cyclic flagship reuses no cell, but the expansion witness reuses m1 in both of its essential pairs, and bigger maps routinely overlap groups to reach the minimum. The flip test on each group separately is all the law there is.',
+    text: 'Trap one: the illegal shape. Groups must be rectangles of 2\u1d4f cells — an L of three cells or a diagonal pair is never legal, however tempting the drawing looks. Trap two: the odd count. A group of three, five or six cells is never a legal group, because 3, 5 and 6 are not powers of two; six adjacent 1s (a full row of four plus a neighbouring pair, say) must be read as a quad plus a pair, and the two groups may overlap. Trap three — and this one surprises everyone the first time — the answer to "may a cell belong to two groups?" is YES. Overlapping groups are perfectly legal: cover A of the cyclic flagship reuses no cell, but the expansion witness reuses m1 in both of its essential pairs, and bigger maps routinely overlap groups to reach the minimum. The flip test on each group separately is all the law there is. Nothing else gets a vote.',
   },
   {
     kind: 'heading',
@@ -444,7 +444,7 @@ export const blocks31b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Between the tame "essentials cover everything" examples and the fully cyclic flagship sits the most instructive case of all: a map with exactly one essential prime implicant and a genuine choice for the rest. Our second pinned witness is G = \u03a3(1, 3, 4, 5, 7). Its five 1s: m1 and m3 on the top row, m4, m5 and m7 on the bottom. The engine enumerates the pairs: {1,3} = x\u2032z, {1,5} = y\u2032z, {3,7} = yz, {4,5} = xy\u2032 and {5,7} = xz. Again no quad exists — the 1s are too scattered — so the five pairs are the prime implicants.',
+    text: 'Between the tame "essentials cover everything" examples and the fully cyclic flagship sits the most instructive case of all: a map with exactly one essential prime implicant and a genuine choice for the rest. Our second pinned witness is G = \u03a3(1, 3, 4, 5, 7). Its five 1s: m1 and m3 on the top row, m4, m5 and m7 on the bottom. The engine enumerates the pairs: {1,3} = x\u2032z, {1,5} = y\u2032z, {3,7} = yz, {4,5} = xy\u2032 and {5,7} = xz. Again no quad exists — the 1s are too scattered — so the five pairs are the prime implicants. Can you guess which pair will turn out essential?',
   },
   {
     kind: 'para',
@@ -452,7 +452,7 @@ export const blocks31b: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'The essential-implicant drama on G = \u03a3(1, 3, 4, 5, 7). Minterm m4 (dashed ring) has exactly one neighbouring 1, m5, so the pair {4,5} = xy\u2032 is essential. After it, the remainder {1,3,7} closes either as x\u2032z + yz (cover P) or as y\u2032z + yz (cover Q).',
+    caption: 'The essential-implicant drama on G = \u03a3(1, 3, 4, 5, 7). Minterm m4 (dashed ring) has exactly one neighbouring 1, m5, so the pair {4,5} = xy\u2032 is essential. After it, the remainder {1,3,7} closes either as x\u2032z + yz (cover P) or as y\u2032z + yz (cover Q). One forced move, one free choice.',
     svg: dld31EssentialGSvg(),
   },
   {
@@ -469,7 +469,7 @@ export const blocks31b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Notice what the two flagships teach together. The cyclic F shows a map where *nothing* is forced; G shows a map where *one thing* is forced and the rest is free. Every map you will ever meet is a mixture of these two situations: some 1s are private property of a single prime implicant, others are contested ground. The procedure — enumerate the prime implicants, mark the private 1s, ship the essentials, then choose the cheapest completion — handles every mixture, and it is worth stating as an algorithm before the seat closes.',
+    text: 'Notice what the two flagships teach together. The cyclic F shows a map where *nothing* is forced. G shows a map where *one thing* is forced and the rest is free. Every map you will ever meet is a mixture of these two situations: some 1s are private property of a single prime implicant, others are contested ground. The procedure — enumerate the prime implicants, mark the private 1s, ship the essentials, then choose the cheapest completion — handles every mixture. The seat closes with it written as an algorithm.',
   },
   {
     kind: 'algorithm',
@@ -528,32 +528,32 @@ export const blocks31c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Price the method honestly. What it buys: literal count is wire count. The cyclic flagship\u2019s minterm expansion would spell out six 3-literal minterms — eighteen literals, six AND gates and a wide OR — while either minimal cover needs three 2-literal terms, six literals and three AND gates feeding a 3-input OR. In the gate-count economics of seat 2.4, where every literal is an input pin and every term is a gate, the map pays for itself the moment it drops a single literal. And unlike algebraic manipulation, the map *certifies* the result: if you found the biggest legal groups and covered every 1, no smaller two-level expression exists — that is a theorem, not a hope.',
+    text: 'Price the method honestly. What it buys: literal count is wire count. The cyclic flagship\u2019s minterm expansion would spell out six 3-literal minterms — eighteen literals, six AND gates and a wide OR. Either minimal cover needs three 2-literal terms instead: six literals and three AND gates feeding a 3-input OR. In the gate-count economics of seat 2.4, where every literal is an input pin and every term is a gate, the map pays for itself the moment it drops a single literal. And unlike algebraic manipulation, the map *certifies* the result: if you found the biggest legal groups and covered every 1, no smaller two-level expression exists — that is a theorem, not a hope.',
   },
   {
     kind: 'para',
-    text: 'What it costs: the method is an eye method. Its power is perception, and perception saturates. At three variables the map is a comfortable 2\u00d74; at four (seat 3.2) it is a 4\u00d74 that still fits in the visual field, though corners and centre-groups begin to hide; at five it becomes two layered maps and the adjacency is half metaphor; at six, four layers deep, nobody honestly sees the groups any more. The map also cannot tell you *how* to break ties — it exposes them (our two covers) but the choice is yours. Both limits point the same direction: sooner or later minimization must become an *algorithm* that a computer can run, and seat 3.4 builds exactly that, the tabulation method of Quine and McCluskey, which rediscovers prime implicants and essential ones by systematic pairing — no eyes involved.',
+    text: 'What it costs: the method is an eye method. Its power is perception, and perception saturates. At three variables the map is a comfortable 2\u00d74. At four (seat 3.2) it is a 4\u00d74 that still fits in the visual field, though corners and centre-groups begin to hide. At five it becomes two layered maps and the adjacency is half metaphor. At six, four layers deep, nobody honestly sees the groups any more. The map also cannot tell you *how* to break ties — it exposes them (our two covers), but the choice is yours. Both limits point the same direction: sooner or later minimization must become an *algorithm* that a computer can run. Seat 3.4 builds exactly that, the tabulation method of Quine and McCluskey, which rediscovers prime implicants and essential ones by systematic pairing — no eyes involved.',
   },
   {
     kind: 'para',
-    text: 'A word on practice, because this seat is a skill seat in a way the algebra seats were not. Reading maps fast is a matter of drilled pattern recognition, and the pinned witnesses of this lesson are the drill set: the wraparound quad, the vertical stripe, the cyclic flagship, the single-essential flagship, and the already-minimal expansion witness cover essentially every structural situation a three-variable map can present. Work each one from the \u03a3-list to the drawn groups to the read expression until the steps feel automatic — then check yourself against the engine-pinned answers, not against a classmate\u2019s memory. The exam callouts in this seat flag where the marks are lost: the wraparound, the non-unique minimum, and the difference between essential and merely available.',
+    text: 'A word on practice, because this seat is a skill seat in a way the algebra seats were not. Reading maps fast is a matter of drilled pattern recognition, and the pinned witnesses of this lesson are the drill set: the wraparound quad, the vertical stripe, the cyclic flagship, the single-essential flagship, and the already-minimal expansion witness. Together they cover essentially every structural situation a three-variable map can present. Work each one from the \u03a3-list to the drawn groups to the read expression until the steps feel automatic. Then check yourself against the engine-pinned answers — not against a classmate\u2019s memory. The exam callouts in this seat flag where the marks are lost: the wraparound, the non-unique minimum, and the difference between essential and merely available.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The seat in one sentence',
-    text: 'Place the 1s on a Gray-coded map, wrap the edges, grow every group to a maximal rectangle, ship the essentials, then choose any cheapest completion — bigger groups are simpler terms, and the map makes the biggest groups visible.',
+    text: 'Place the 1s on a Gray-coded map, wrap the edges, grow every group to a maximal rectangle, ship the essentials, then choose any cheapest completion — bigger groups are simpler terms, and the map makes the biggest groups visible. Say it back without looking, and you own the seat.',
   },
   {
     kind: 'terms',
     items: [
-      { term: 'Karnaugh map (K-map)', def: 'a truth table folded into a Gray-coded grid in which adjacent cells differ in exactly one variable; the pictorial form of a truth table.' },
-      { term: 'Gray code ordering', def: 'a column (or row) ordering such as 00, 01, 11, 10 in which successive labels differ in exactly one bit — the property that makes map neighbours legal pairs.' },
-      { term: 'wraparound adjacency', def: 'the leftmost and rightmost columns (and top and bottom rows, on four-variable maps) are neighbours; the map is topologically a cylinder (a torus at four variables).' },
+      { term: 'Karnaugh map (K-map)', def: 'a truth table folded into a Gray-coded grid in which adjacent cells differ in exactly one variable — the truth table turned into a picture.' },
+      { term: 'Gray code ordering', def: 'a column (or row) ordering such as 00, 01, 11, 10 in which successive labels differ in exactly one bit — the one-bit rule that makes map neighbours legal pairs.' },
+      { term: 'wraparound adjacency', def: 'the leftmost and rightmost columns are neighbours (and top and bottom rows too, on four-variable maps); the map is really a cylinder — a torus at four variables.' },
       { term: 'implicant', def: 'a product term that is 1 only where the function is 1; on the map, any legal rectangle of 1s.' },
-      { term: 'prime implicant', def: 'an implicant not contained in any larger one; a maximal rectangle of 1s. The only candidates for a minimal expression.' },
-      { term: 'essential prime implicant', def: 'a prime implicant covering at least one minterm that no other prime implicant covers; forced into every minimal expression.' },
-      { term: 'cyclic map', def: 'a map in which every 1 is covered by two or more prime implicants, so no prime implicant is essential and the minimum is not unique.' },
+      { term: 'prime implicant', def: 'an implicant not contained in any larger one — a maximal rectangle of 1s. These are the only candidates for a minimal expression.' },
+      { term: 'essential prime implicant', def: 'a prime implicant covering at least one minterm that no other prime implicant covers; it is forced into every minimal expression.' },
+      { term: 'cyclic map', def: 'a map in which every 1 is covered by two or more prime implicants; nothing is essential, and the minimum is not unique.' },
     ],
   },
   {
@@ -570,7 +570,7 @@ export const blocks31c: Block[] = [
           'To keep the number of cells a power of two',
         ],
         answer: 2,
-        explain: 'Gray ordering guarantees that horizontally neighbouring columns differ in exactly one bit — which is precisely the condition for two adjacent cells to form a legal pair and drop one literal. The increasing-order option is false — the Gray order deliberately scrambles minterm numbers (m2 and m3 swap places). The “arbitrary convention” option is wrong: the ordering is load-bearing, not historical decoration. The wraparound option describes a *consequence* (columns 00 and 10 both carry y = 0) rather than the reason. The power-of-two option is confused: the cell count is 2\u00b3 regardless of ordering.',
+        explain: 'Gray ordering guarantees that horizontally neighbouring columns differ in exactly one bit. That one-bit rule is precisely the condition for two adjacent cells to form a legal pair and drop one literal. The increasing-order option is false — the Gray order deliberately scrambles minterm numbers (m2 and m3 swap places). The “arbitrary convention” option is wrong: the ordering is load-bearing, not historical decoration. The wraparound option describes a *consequence* (columns 00 and 10 both carry y = 0) rather than the reason. The power-of-two option is confused: the cell count is 2\u00b3 regardless of ordering.',
       },
       {
         q: 'A group of four adjacent 1s on a three-variable map reads as a term with how many literals?',
@@ -582,7 +582,7 @@ export const blocks31c: Block[] = [
           '0, because every group reads as the constant 1',
         ],
         answer: 0,
-        explain: 'A quad lets two of the three variables take both values inside it, so only the one constant variable survives: 1 literal. The “one per cell” option confuses cells with literals. The “full variable count” option describes a single cell (the bare minterm). The “one per row covered” option invents a rule that does not exist. The “constant 1” option describes the octet — the full map — not a quad.',
+        explain: 'A quad lets two of the three variables take both values inside it, so only the one constant variable survives: 1 literal. The “one per cell” option confuses cells with literals. The “full variable count” option describes a single cell (the bare minterm). The “one per row covered” option invents a rule that does not exist. The “constant 1” option describes the octet — the full map — not a quad. Count what varies; the rest survives.',
       },
       {
         q: 'On the map of F = \u03a3(0, 1, 2, 5, 6, 7), which statement is true?',
@@ -634,14 +634,14 @@ export const blocks31c: Block[] = [
             solution: [
               'Take the two-variable grid: rows x = 0, x = 1; columns y = 0, y = 1. The minterms are m0 = x\u2032y\u2032, m1 = x\u2032y, m2 = xy\u2032, m3 = xy.',
               'So, mark the 1s: m0 (top-left) and m2 (bottom-left) — both in the y = 0 column. The other two cells take 0.',
-              'Now, find the group: the two 1s are vertically adjacent (x varies from 0 to 1), forming one legal column pair.',
+              'Now, find the group: the two 1s are vertically adjacent (x varies from 0 to 1), forming one legal column pair. One shared edge is all it takes.',
               'Check what stays constant: both cells have y = 0; x takes both values inside the group and must drop.',
               'Hence F = y\u2032 — one literal, engine-verified against the minterm list on all 4 rows.',
             ],
             answer: 'F = y\u2032',
             figures: [
               {
-                caption: 'The two-variable walk: ones at m0 and m2 fill the y = 0 column; the vertical pair (green outline) keeps only the constant y = 0, reading y\u2032.',
+                caption: 'The two-variable walk: ones at m0 and m2 fill the y = 0 column. The vertical pair (green outline) keeps only the constant y = 0, so it reads y\u2032.',
                 svg: dld31TwoVarWalkSvg(),
               },
             ],
@@ -651,7 +651,7 @@ export const blocks31c: Block[] = [
             solution: [
               'Take the x = 0 row: its four cells carry the Gray column values 00, 01, 11, 10, so the minterms are m0, m1, m3, m2 — the list is \u03a3(0, 1, 2, 3) (order is irrelevant inside the list).',
               'Now, grow the group: the whole row is already a legal 1\u00d74 rectangle; nothing bigger exists because the x = 1 row is all 0s.',
-              'Check the constants: x = 0 everywhere inside; y and z each take both values (the columns 00, 01, 11, 10 cover all four yz combinations).',
+              'Check the constants: x = 0 everywhere inside; y and z each take both values (the columns 00, 01, 11, 10 cover all four yz combinations). What stays put is what survives.',
               'Hence F = x\u2032 — one literal — and the engine pins this row in its census of quad readings.',
             ],
             answer: 'F = \u03a3(0, 1, 2, 3) = x\u2032',
@@ -662,7 +662,7 @@ export const blocks31c: Block[] = [
               'Take the expression and expand each product term to its minterm set, per the expansion drill: x\u2032z fixes x = 0 and z = 1 with y free, so x\u2032z = \u03a3(1, 3); y\u2032z fixes y = 0 and z = 1 with x free, so y\u2032z = \u03a3(1, 5).',
               'So the union list is F = \u03a3(1, 3, 5). Place the 1s: m1 and m3 on the x = 0 row, m5 on the x = 1 row; every other cell takes 0.',
               'Now, enumerate the pairs inside the 1s: {1,3} = x\u2032z and {1,5} = y\u2032z — m7 is a 0, so neither m3 nor m5 has any other partner, and no quad can form.',
-              'Check the owner census: m3 has exactly one pair, m5 exactly one — both pairs essential — and m1 is shared between them (a legal overlap).',
+              'Check the owner census: m3 has exactly one pair, m5 exactly one — both pairs essential — and m1 is shared between them (a legal overlap). Overlaps are legal, remember.',
               'Hence F = x\u2032z + y\u2032z with 4 literals — the given expression was already minimal, and the map has certified it rather than merely accepted it.',
             ],
             answer: 'F = \u03a3(1, 3, 5) = x\u2032z + y\u2032z — already minimal (both pairs essential)',
@@ -679,12 +679,12 @@ export const blocks31c: Block[] = [
               'Now, remember the wraparound: yz = 00 and yz = 10 are adjacent (both carry y = 0), so the four 1s form ONE legal quad spanning both end columns.',
               'Check the constants: every cell in the group has z = 0; x takes both values (rows 0 and 1) and y takes both values (columns 00 and 10) inside the group.',
               'Hence F = z\u2032 — a single literal — and the whole quad costs one group instead of two separate pairs.',
-              'Check the trap: pairing without the wraparound ({0,4} in one column, {2,6} in the other) would read x\u2032z\u2032 + xz\u2032 and cost 4 literals; the wraparound quad reads both columns at once for 1 literal.',
+              'Check the trap: pairing without the wraparound ({0,4} in one column, {2,6} in the other) would read x\u2032z\u2032 + xz\u2032 and cost 4 literals; the wraparound quad reads both columns at once for 1 literal. One group beat two.',
             ],
             answer: 'F = z\u2032 (the wraparound quad)',
             figures: [
               {
-                caption: 'The wraparound quad \u03a3(0, 2, 4, 6): the two end columns join through the y = 0 wraparound; z = 0 throughout, so the group reads z\u2032.',
+                caption: 'The wraparound quad \u03a3(0, 2, 4, 6): the two end columns join through the y = 0 wraparound. z = 0 throughout, so the group reads z\u2032.',
                 svg: dld31QuadWrapSvg(),
               },
             ],
@@ -693,7 +693,7 @@ export const blocks31c: Block[] = [
             q: 'For G = \u03a3(1, 3, 4, 5, 7), list every adjacent pair of 1s, mark the essential prime implicant, and give the two minimal forms.',
             solution: [
               'Take the five 1s: m1, m3 (top row), m4, m5, m7 (bottom row). Enumerate pairs by the single-difference rule: {1,3} = x\u2032z, {1,5} = y\u2032z, {3,7} = yz, {4,5} = xy\u2032, {5,7} = xz — five pairs, all engine-pinned.',
-              'Now, count owners: m1 has two, m3 has two, m5 has three, m7 has two — but m4 has exactly one, {4,5}. So xy\u2032 is essential.',
+              'Now, count owners: m1 has two, m3 has two, m5 has three, m7 has two — but m4 has exactly one, {4,5}. So xy\u2032 is essential. That loneliness is the tell.',
               'So, ship the essential and cross off {4,5}: the uncovered remainder is {1, 3, 7}.',
               'Now, close the remainder: {1,3} + {3,7} covers it (cover P), or {1,5} + {3,7} covers it (cover Q). Both stay inside the pinned pair list.',
               'Hence G = xy\u2032 + x\u2032z + yz or G = xy\u2032 + y\u2032z + yz — both 6 literals, both engine-verified on all 8 rows; neither is unique.',
@@ -710,7 +710,7 @@ export const blocks31c: Block[] = [
             solution: [
               'Take the 1s: m0, m1, m2 on the x = 0 row (m3 is 0) and m5, m6, m7 on the x = 1 row (m4 is 0).',
               'Now, enumerate the pairs: {0,1} = x\u2032y\u2032, {0,2} = x\u2032z\u2032, {1,5} = y\u2032z, {2,6} = yz\u2032, {5,7} = xz, {6,7} = xy. Then test every quad: any 2\u00d72 or 1\u00d74 rectangle must include m3 or m4 — both 0s — so no quad exists. The six pairs are exactly the prime implicants.',
-              'Now, count owners: the engine census reads two pairs per minterm (0:2, 1:2, 2:2, 5:2, 6:2, 7:2). A prime implicant is essential only if some minterm has owner-count one — none does. Hence no essential prime implicant exists, and the map is cyclic.',
+              'Now, count owners: the engine census reads two pairs per minterm (0:2, 1:2, 2:2, 5:2, 6:2, 7:2). A prime implicant is essential only if some minterm has owner-count one — none does. Hence no essential prime implicant exists, and the map is cyclic. Evenly owned, nothing forced.',
               'Check the floor: three pairs are needed, because two pairs cover at most four distinct minterms, but F has six 1s. So every minimal expression has exactly three 2-literal terms — six literals.',
               'Hence the two covers: A = x\u2032y\u2032 + yz\u2032 + xz with pairs {0,1}, {2,6}, {5,7}; B = x\u2032z\u2032 + y\u2032z + xy with pairs {0,2}, {1,5}, {6,7}. Both are engine-verified equal to F on all 8 rows — two distinct minimal forms, as promised.',
             ],
@@ -720,7 +720,7 @@ export const blocks31c: Block[] = [
             q: 'A classmate claims that "the minimal SOP of any function is unique once you always choose the largest groups first." Use the cyclic flagship to refute the claim in two sentences.',
             solution: [
               'Take the cyclic flagship F = \u03a3(0, 1, 2, 5, 6, 7): every group on this map is a pair, so "largest first" gives no guidance at all — all candidate groups are the same size.',
-              'So, the greedy instruction cannot distinguish the two engine-verified 6-literal covers x\u2032y\u2032 + yz\u2032 + xz and x\u2032z\u2032 + y\u2032z + xy, both built from equally large groups; the minimum is genuinely not unique, and no tie-breaking rule can make it so.',
+              'So, the greedy instruction cannot distinguish the two engine-verified 6-literal covers x\u2032y\u2032 + yz\u2032 + xz and x\u2032z\u2032 + y\u2032z + xy, both built from equally large groups; the minimum is genuinely not unique, and no tie-breaking rule can make it so. Two answers, both correct — that is the refutation.',
             ],
             answer: 'the cyclic flagship has two equal 6-literal minimum forms built from equal-size groups — uniqueness fails',
           },
@@ -729,6 +729,21 @@ export const blocks31c: Block[] = [
     ],
   },
 ]
+
+// ---------------------------------------------------------------------------
+// Lesson exports (orchestrator-written; the part files carry the blocks)
+// ---------------------------------------------------------------------------
+
+export const lesson31: Lesson = {
+  id: 'dld-map-method-two-three-vars',
+  number: '3.1',
+  title: 'The Map Method: Two and Three Variables',
+  concepts: ['the map as a pictorial truth table', 'Veitch and Karnaugh history', 'Gray-coded adjacency', 'two-variable map', 'three-variable map and wraparound', 'pair/quad/octet readings', 'prime implicants on the map', 'essential prime implicants', 'the cyclic map'],
+  objectives: ['translate any truth table or Sigma-list onto a two- or three-variable map', 'read legal groups and write the simplified product term', 'identify prime and essential prime implicants', 'recognize a cyclic map and break ties honestly'],
+  prerequisites: ['dld-canonical-standard-forms', 'dld-boolean-theorems-duality'],
+  sources: ['cs-dld-mano-ch3', 'cs-dld-nptel-kmap-qm'],
+  blocks: [...blocks31a, ...blocks31b, ...blocks31c],
+}
 
 // ==================== seat 3.2 — part-dld32-a.ts ====================
 
@@ -931,15 +946,15 @@ export function dld32EMapSvg(): string {
 export const blocks32a: Block[] = [
   {
     kind: 'para',
-    text: "Lesson 3.1 trained the reading eye on the eight-cell map: one Gray-coded axis, wraparound columns, prime implicants, and the sobering cyclic case where no group is essential at all. That craft was rehearsal. Most combinational problems an engineer actually meets — a BCD digit checker, the carry logic of a 4-bit adder, the enable tree of a small memory — juggle four input bits, and four bits put sixteen cells on the table. The map you are about to draw is still small enough to grasp in a single glance, yet it hides two structures the eight-cell map could never show: a second wraparound axis, and a legal group sitting at the four corners.",
+    text: "Think of lesson 3.1 as practice on a tiny board. Its map had only eight cells, one Gray-coded axis, and columns that wrapped around like a paper ring. **Gray order** means the steps go 00, 01, 11, 10 — each step flips just one bit. You also met **prime implicants** — the biggest legal groups — and the sobering cyclic case where no group is essential at all. That craft was rehearsal. Real circuits juggle more. A BCD digit checker, the carry logic of a 4-bit adder, the enable tree of a small memory — each of them handles four input bits. Four bits put sixteen cells on the table. The map you are about to draw is still small enough to grasp in a single glance. Yet it hides two structures the eight-cell map could never show. A second wraparound axis. And a legal group sitting at the four corners.",
   },
   {
     kind: 'para',
-    text: "Two things change when the grid grows from eight to sixteen cells. First, both axes — rows and columns — now carry Gray code, so the map wraps left-to-right and top-to-bottom; its true topology is a torus, and the four corner cells become mutual neighbours. Second, the choice of which population to group becomes a real engineering decision: reading the 1s produces a sum-of-products, reading the 0s produces a product-of-sums, and for some functions one population is dramatically cheaper than the other. This lesson drives both moves on engine-verified witnesses, then pushes past sixteen cells to the layered maps that carry five and six variables — and states honestly where the map should be retired.",
+    text: "Two things change when the grid grows from eight to sixteen cells. First, both axes — rows and columns — now carry Gray code, so the map wraps left-to-right AND top-to-bottom. Its true topology is a **torus** — think of a doughnut, where the glued edges make every side touch its far side. On a torus, the four corner cells become mutual neighbours. Second, the choice of which population to group becomes a real engineering decision. Reading the 1s produces a **sum-of-products** — little AND chunks OR-ed together. Reading the 0s produces a **product-of-sums** — little OR chunks AND-ed together. For some functions one population is dramatically cheaper than the other. This lesson drives both moves on engine-verified witnesses. Then it pushes past sixteen cells, to the **layered maps** — stacked copies of the map, one copy per new variable — that carry five and six variables. And it states honestly where the map should be retired.",
   },
   {
     kind: 'para',
-    text: "The running witnesses are pinned by the chapter's engine, so every group, every literal count and every equality below can be trusted to the last row of the truth table: the flagship $F = \\Sigma(0,2,4,5,6,7,8,10,12,13,14,15)$, the essential-corners function $E = \\Sigma(0,2,3,6,7,8,10,11,14,15)$, the product-of-sums witness $H$ with ones at $\\Sigma(4,6,7,8,10,11,12,14,15)$, and the five-variable $K_2 = \\Sigma(0,3,4,7,8,12,16,20,24,28)$. Minimization at four variables is also the single most-asked skill in the GATE exam's Digital Logic section, so each craft rule in this lesson is worth drilling to reflex speed. Read the witnesses actively: cover the reading, draw the map yourself, and check your groups against the engine's verdicts.",
+    text: "Our running witnesses are pinned by the chapter's engine. Pinned means tested against every row of the truth table — so every group, every literal count and every equality below can be trusted to the last row. Meet them: the **flagship** $F = \\Sigma(0,2,4,5,6,7,8,10,12,13,14,15)$, the essential-corners function $E = \\Sigma(0,2,3,6,7,8,10,11,14,15)$, the product-of-sums witness $H$ with ones at $\\Sigma(4,6,7,8,10,11,12,14,15)$, and the five-variable $K_2 = \\Sigma(0,3,4,7,8,12,16,20,24,28)$. Why work this hard? Minimization at four variables is the single most-asked skill in the GATE exam's Digital Logic section. So each craft rule in this lesson is worth drilling until it is as automatic as tying your shoe. Read the witnesses actively: cover the reading, draw the map yourself, and check your groups against the engine's verdicts.",
   },
 
   {
@@ -948,15 +963,15 @@ export const blocks32a: Block[] = [
   },
   {
     kind: 'para',
-    text: "Draw a 4 × 4 grid. Label the rows with the values of $xy$ in Gray order — 00, 01, 11, 10, top to bottom — and the columns with the values of $zw$ in the same Gray order, left to right. The cell at row $xy$ and column $zw$ carries the minterm number $8x + 4y + 2z + w$, exactly the canonical numbering of lesson 2.3: $x$ contributes its weight 8, $y$ its weight 4, $z$ its weight 2 and $w$ its weight 1. The top row, read left to right, therefore holds the minterms 0, 1, 3, 2; the second row repeats that sequence lifted by the row base 4; the third row is lifted by 12; the bottom row by 8. Every row is the same $[0, 1, 3, 2]$ column sequence, translated by its base.",
+    text: "Get a piece of paper. Draw a grid with 4 rows and 4 columns — 16 little boxes. Label the rows with the values of $xy$ in Gray order — 00, 01, 11, 10, top to bottom — and the columns with the values of $zw$ in the same Gray order, left to right. Gray order is the zigzag you just met: each step flips one bit. The cell at row $xy$ and column $zw$ carries the **minterm** number $8x + 4y + 2z + w$, exactly the canonical numbering of lesson 2.3. The weights work like coins: $x$ contributes its weight 8, $y$ its weight 4, $z$ its weight 2 and $w$ its weight 1. So the top row, read left to right, holds the minterms 0, 1, 3, 2. The second row repeats that sequence, lifted by the row base 4. The third row is lifted by 12. The bottom row by 8. Every row is the same $[0, 1, 3, 2]$ column sequence, translated by its base.",
   },
   {
     kind: 'para',
-    text: "The Gray order is not decoration — it is the entire engine of simplification. Two adjacent columns differ in exactly one bit, either $z$ or $w$, and two adjacent rows differ in exactly one bit, either $x$ or $y$. Neighbouring cells therefore differ in exactly one variable, which is precisely the hypothesis of the combining identity $ab + ab' = a$ from lesson 2.2. A group of $2^k$ cells forming a rectangle — with wraparound allowed — collapses to a product term with $4 - k$ literals: a lone cell keeps all four literals, a pair keeps three, a quad keeps two, an octet keeps one, and all sixteen cells would leave zero literals, the constant 1. The map is the truth table of 2.3 folded so that every one-step combination becomes a spatial neighbour.",
+    text: "Why this zigzag order? It is not decoration. It is the entire engine of simplification. Two adjacent columns differ in exactly one bit, either $z$ or $w$. Two adjacent rows differ in exactly one bit, either $x$ or $y$. So neighbouring cells differ in exactly one variable — precisely the hypothesis of the combining identity $ab + ab' = a$ from lesson 2.2. Remember what that identity does: it eats the one variable the two pieces disagree on. Now count the prize. A group of $2^k$ cells forming a rectangle — with wraparound allowed — collapses to a product term with $4 - k$ **literals** (a literal is one written variable, plain or complemented). A lone cell keeps all four literals. A pair keeps three. A quad keeps two. An octet keeps one. All sixteen cells would leave zero literals — the constant 1. The map is the truth table of 2.3 folded so that every one-step combination becomes a spatial neighbour.",
   },
   {
     kind: 'table',
-    caption: 'The blank four-variable map: minterm numbers with rows carrying xy and columns carrying zw, both in Gray order.',
+    caption: 'The blank four-variable map: each box shows its minterm number; rows carry xy, columns carry zw, both in Gray order.',
     head: ['xy \\ zw', '00', '01', '11', '10'],
     rows: [
       ['00', 'm0', 'm1', 'm3', 'm2'],
@@ -967,27 +982,27 @@ export const blocks32a: Block[] = [
   },
   {
     kind: 'para',
-    text: "Every cell of this map has exactly four neighbours — one per variable. Flip $w$ and you move one column left or right; flip $z$ and you move between the two columns that share its $w$ bit — one step for the inner pair 01 ↔ 11, a wraparound leap over two columns for the outer pair 00 ↔ 10; flip $y$ and you move one row up or down; flip $x$ and you make the same choice among rows, one step between 01 and 11 and a wraparound leap between 00 and 10. Walk the census for m0 at the top-left corner: flipping $w$ gives m1, flipping $z$ gives m2, flipping $y$ gives m4, and flipping $x$ gives m8. Those four cells — and not, say, the diagonal neighbours m3 or m5 — are the only cells that can legally pair with m0, because a pair must differ in exactly one bit.",
+    text: "Every cell of this map has exactly four neighbours — one per variable. Hop like on a checkerboard. Flip $w$ and you move one column left or right. Flip $z$ and you move between the two columns that share its $w$ bit — one step for the inner pair 01 ↔ 11, a wraparound leap over two columns for the outer pair 00 ↔ 10. Flip $y$ and you move one row up or down. Flip $x$ and you make the same choice among rows: one step between 01 and 11, a wraparound leap between 00 and 10. Walk the census for m0 at the top-left corner. Flipping $w$ gives m1. Flipping $z$ gives m2. Flipping $y$ gives m4. Flipping $x$ gives m8. Those four cells — and not, say, the diagonal neighbours m3 or m5 — are the only cells that can legally pair with m0. Why? A pair must differ in exactly one bit.",
   },
   {
     kind: 'callout',
     tone: 'definition',
     title: 'The four corners are one quad',
-    text: "The corner cells m0 (0000), m2 (0010), m8 (1000) and m10 (1010) share $y = 0$ and $w = 0$ while $x$ and $z$ run through all four combinations. The pairs m0–m2 and m8–m10 meet across the left–right seam; the pairs m0–m8 and m2–m10 meet across the top–bottom seam — so all four cells together form one legal quad, reading the single term $y'w'$. Examiners know this is the most-missed group on any four-variable question: the double wraparound is easy to accept in theory and easy to forget in a hurry.",
+    text: "The corner cells m0 (0000), m2 (0010), m8 (1000) and m10 (1010) share $y = 0$ and $w = 0$ while $x$ and $z$ run through all four combinations. The pairs m0–m2 and m8–m10 meet across the left–right seam; the pairs m0–m8 and m2–m10 meet across the top–bottom seam — so all four cells together form one legal quad, reading the single term $y'w'$. In five-year-old words: the map's edges are glued like a paper ring, across and down. The corners lean over the glued edges and touch. Four cells that look scattered are really one square block — the **four-corner quad**. Examiners know this is the most-missed group on any four-variable question. The double wraparound is easy to accept in theory and easy to forget in a hurry.",
   },
   {
     kind: 'para',
-    text: "Which shapes are legal groups? Exactly the rectangles of $2^k$ cells — 1, 2, 4, 8 or 16 — read on the torus, where a rectangle may straddle any seam. Lesson 3.1 met every size up to the octet — its whole-map group of eight cells already read as the constant 1 — and the sixteen-cell map adds exactly one new rung: the whole map of sixteen cells, which again reads as the constant 1. Non-rectangles are never legal — an L-shaped trio of cells, or a diagonal pair — because their cells do not share a constant assignment of the variables that would have to drop. When in doubt, translate the shape back into bits: a legal group is a set of cells on which some subset of the four variables is constant while each remaining variable takes both of its values.",
+    text: "Which shapes are legal groups? Exactly the rectangles of $2^k$ cells — 1, 2, 4, 8 or 16 — read on the torus, where a rectangle may straddle any seam. Lesson 3.1 met every size up to the octet — its whole-map group of eight cells already read as the constant 1. The sixteen-cell map adds exactly one new rung: the whole map of sixteen cells, which again reads as the constant 1. Non-rectangles are never legal. An L-shaped trio of cells, or a diagonal pair — no. Their cells do not share a constant assignment of the variables that would have to drop. Here is a test that never lies. When in doubt, translate the shape back into bits. A legal group is a set of cells on which some subset of the four variables is constant, while each remaining variable takes both of its values.",
   },
   {
     kind: 'callout',
     tone: 'historical',
     title: 'Where the map came from',
-    text: "The map is a truth table rearranged. Edward Veitch and Maurice Karnaugh, working on switching theory in the early 1950s — the era when relay contacts were the programmable hardware — independently hit on the idea of reordering rows and columns so that adjacent entries differ in one bit, turning the algebra of combining minterms into a spatial game. The rearrangement costs nothing in information: the same sixteen rows of the truth table are all present. What it buys is pattern visibility, which is exactly what a human minimizer needs and exactly what a computer does not. That asymmetry is why the map rules through five variables, negotiates six, and then hands the baton to the tabulation method of lesson 3.4.",
+    text: "The map is a truth table rearranged — nothing added, nothing lost. Two thinkers, **Edward Veitch** and **Maurice Karnaugh**, were working on switching theory in the early 1950s — the era when relay contacts were the programmable hardware. Each independently hit on the same idea: reorder the rows and columns so that adjacent entries differ in one bit. That turns the algebra of combining minterms into a spatial game — find the pattern with your eyes. The rearrangement costs nothing in information: the same sixteen rows of the truth table are all present. What it buys is pattern visibility. That is exactly what a human minimizer needs, and exactly what a computer does not. That asymmetry is why the map rules through five variables, negotiates six, and then hands the baton to the tabulation method of lesson 3.4.",
   },
   {
     kind: 'para',
-    text: "Placing a $\\Sigma$-list on the grid becomes mechanical once the row bases are second nature. A minterm's row is fixed by its high bits: rows 00, 01, 11 and 10 carry the bases 0, 4, 12 and 8. Subtract the base and whatever remains — 0, 1, 3 or 2 — names the column. m13 sheds the base 12 to leave 1, so it lives at row $xy = 11$, column $zw = 01$; m10 sheds the base 8 to leave 2, so it lives at row $xy = 10$, column $zw = 10$ — the bottom-right corner. The algorithm box near the end of this lesson compresses the drill; with an hour of practice you will place a sixteen-cell list in well under a minute.",
+    text: "Placing a $\\Sigma$-list on the grid becomes as easy as sorting letters into pigeonholes once the row bases are second nature. A minterm's row is fixed by its high bits: rows 00, 01, 11 and 10 carry the bases 0, 4, 12 and 8. Subtract the base. Whatever remains — 0, 1, 3 or 2 — names the column. Try two letters. m13 sheds the base 12 to leave 1, so it lives at row $xy = 11$, column $zw = 01$. m10 sheds the base 8 to leave 2, so it lives at row $xy = 10$, column $zw = 10$ — the bottom-right corner. Can you guess where m9 lands? (Base 8, remainder 1 — row $xy = 10$, column $zw = 01$.) The algorithm box near the end of this lesson compresses the drill. With an hour of practice you will place a sixteen-cell list in well under a minute.",
   },
 
   {
@@ -996,42 +1011,42 @@ export const blocks32a: Block[] = [
   },
   {
     kind: 'para',
-    text: "Here is the lesson's flagship, chosen because it exercises every move the four-variable map owns: $F = \\Sigma(0,2,4,5,6,7,8,10,12,13,14,15)$. Twelve of the sixteen cells are 1 — only m1, m3, m9 and m11 are 0 — so F is a dense function, the kind a decoded control signal or an enable term produces. Written as the canonical sum of minterms from lesson 2.3, F costs 12 product terms of 4 literals each: 48 literals of wiring. The map will hand us the same function in two groups and three literals, and the engine has certified that answer on all sixteen rows — then audited it with an algebraic probe, exactly as a careful solver would.",
+    text: "Here is the lesson's flagship, chosen because it exercises every move the four-variable map owns: $F = \\Sigma(0,2,4,5,6,7,8,10,12,13,14,15)$. Twelve of the sixteen cells are 1 — only m1, m3, m9 and m11 are 0. So F is a dense function, the kind a decoded control signal or an enable term produces. Feel the weight of writing it the long way, as the canonical sum of minterms from lesson 2.3: 12 product terms of 4 literals each. That is 48 literals of wiring. The map will hand us the same function in two groups and three literals. The engine has certified that answer on all sixteen rows — then audited it with an algebraic probe, exactly as a careful solver would.",
   },
   {
     kind: 'figure',
-    caption: "The flagship on the sixteen-cell map: the two middle rows form the octet $y$ (blue), and the four corner cells {0, 2, 8, 10} form the quad $y'w'$ (violet, dashed). The wraparound arcs show the top row and the right column closing onto themselves — the corners are mutually adjacent through both seams. Cell numbers sit top-left in each cell; bold 1s mark F's ones.",
+    caption: "The flagship on the sixteen-cell map. The two middle rows form the octet $y$ (blue). The four corner cells {0, 2, 8, 10} form the quad $y'w'$ (violet, dashed). The wraparound arcs show the top row and the right column closing onto themselves — the corners are mutually adjacent through both seams. Cell numbers sit top-left in each cell; bold 1s mark F's ones.",
     svg: dld32FlagshipMapSvg(),
   },
   {
     kind: 'example',
-    title: 'Illustration 1. Place F on the sixteen-cell map and read it in two groups.',
+    title: 'Illustration 1. Put F on the sixteen-cell map and read it in two groups.',
     steps: [
-      "Take the two middle rows first: rows $xy = 01$ and $xy = 11$ hold 1s in every column — cells {4, 5, 6, 7, 12, 13, 14, 15}. That block is an octet, an octet on four variables leaves a single literal, and the constant bit here is $y = 1$ — so the term is $y$.",
-      "So the only 1s still uncovered are {0, 2, 8, 10} — one in each corner of the map, the four cells that look most scattered and are least so.",
-      "Now read the geometry honestly: the top row wraps onto the bottom row and the left column wraps onto the right column, so those four corners are mutually adjacent — a legal quad drawn on the torus.",
-      "Check the constant bits across the quad: $y = 0$ and $w = 0$ at all four cells while $x$ and $z$ take all four combinations, so the quad reads $y'w'$ — two literals.",
+      "Take the two middle rows first: rows $xy = 01$ and $xy = 11$ hold 1s in every column — cells {4, 5, 6, 7, 12, 13, 14, 15}. That block is an octet. An octet on four variables leaves a single literal. The constant bit here is $y = 1$ — so the term is $y$.",
+      "So the only 1s still uncovered are {0, 2, 8, 10} — one in each corner of the map. They look the most scattered. They are the least.",
+      "Now read the geometry honestly: the top row wraps onto the bottom row, and the left column wraps onto the right column. So those four corners are mutually adjacent — one legal quad drawn on the torus.",
+      "Check the constant bits across the quad: $y = 0$ and $w = 0$ at all four cells, while $x$ and $z$ take all four combinations. So the quad reads $y'w'$ — two literals.",
       "Hence $F = y + y'w'$, engine-verified on all sixteen rows: the octet costs 1 literal, the corner quad costs 2, and the total of 3 stands against the canonical form's 48.",
     ],
-    answer: "$F = y + y'w'$ — 3 literals; the corner quad {0, 2, 8, 10} is one group, never two pairs.",
+    answer: "$F = y + y'w'$ — 3 literals. The corner quad {0, 2, 8, 10} is one group — never two pairs.",
   },
   {
     kind: 'para',
-    text: "Count the winnings and the mechanism behind them. The canonical form pays 48 literals; the map's two groups pay 3. The octet does the heavy lifting — an eight-cell group on four variables leaves a single literal — and the corner quad contributes this lesson's signature move: four cells scattered around the map's edges are in fact one rectangle on a torus. The two groups are disjoint here, each 1 of F covered exactly once, though nothing forbids overlap; groups may share cells freely, and the very next reading will profit from it.",
+    text: "Count the winnings, and the mechanism behind them. The canonical form pays 48 literals; the map's two groups pay 3. The octet does the heavy lifting — an eight-cell group on four variables leaves a single literal. The corner quad contributes this lesson's signature move: four cells scattered around the map's edges are in fact one rectangle on a torus. The two groups are disjoint here — each 1 of F is covered exactly once. But nothing forbids overlap. Groups may share cells freely, and the very next reading will profit from it.",
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The engine audits its own answer',
-    text: "A disciplined map-reader runs one algebraic pass over every reading before inking it, and the chapter's engine models the discipline: after certifying $F = y + y'w'$ on all sixteen rows, it probed whether absorption could compress the answer further, and its verdict is pinned — no. Absorption has the shape $X + XY = X$: it fires when one term contains the other wholesale. Here the octet term $y$ and the corner term $y'w'$ share no literal — one holds $y$ plain, the other holds it complemented — so neither term contains the other, and the law cannot fire. The reading is minimal as drawn, three literals against the canonical form's forty-eight. Keep the habit even though the probe is quick: the theorems of lesson 2.2 are the auditor of last resort, and the thirty seconds they cost is the cheapest insurance in digital logic.",
+    text: "A disciplined map-reader runs one algebraic pass over every reading before inking it. The chapter's engine models the discipline. After certifying $F = y + y'w'$ on all sixteen rows, it probed whether **absorption** could compress the answer further. Its verdict is pinned — no. Absorption has the shape $X + XY = X$: it fires when one term contains the other wholesale. Here the octet term $y$ and the corner term $y'w'$ share no literal — one holds $y$ plain, the other holds it complemented. So neither term contains the other, and the law cannot fire. The reading is minimal as drawn, three literals against the canonical form's 48. Keep the habit even though the probe is quick. The theorems of lesson 2.2 are the auditor of last resort, and the thirty seconds they cost is the cheapest insurance in digital logic.",
   },
   {
     kind: 'para',
-    text: "This flagship also calibrates the word 'minimal'. A cover is minimal when no other cover of the same function scores fewer literals, and a hand reading is only a hypothesis about minimality until the checks have run — the engine's row-by-row certification and its absorption probe are exactly those checks, executed mechanically. Lesson 3.1's cyclic flagship showed that minimal covers need not be unique; this one teaches the complementary discipline, that the cover you draw must survive an audit before you trust it. In an examination, the safe procedure is the one this section has modelled: draw the biggest rectangles the map offers, then let the algebra of 2.2 audit the answer before you commit.",
+    text: "This flagship also calibrates the word **minimal**. A cover is minimal when no other cover of the same function scores fewer literals. But a hand reading is only a hypothesis about minimality until the checks have run. The engine's row-by-row certification and its absorption probe are exactly those checks, executed mechanically. Lesson 3.1's cyclic flagship showed that minimal covers need not be unique. This one teaches the complementary discipline: the cover you draw must survive an audit before you trust it. In an examination, the safe procedure is the one this section has modelled. Draw the biggest rectangles the map offers. Then let the algebra of 2.2 audit the answer before you commit.",
   },
   {
     kind: 'para',
-    text: "So the flagship teaches two habits at once. The geometric habit: the corners are a quad, and drawing them as one group is worth two literals over pairing them separately. The audit habit: a reading is a draft, not a verdict — the algebraic probe gets the last word on whether it stands. The next witness sharpens the first habit into something stronger than thrift, a case where the corner quad is not merely cheaper than the alternatives but logically forced into every possible cover.",
+    text: "So the flagship teaches two habits at once. The geometric habit: the corners are a quad, and drawing them as one group is worth two literals over pairing them separately. The audit habit: a reading is a draft, not a verdict — the algebraic probe gets the last word on whether it stands. The next witness sharpens the first habit into something stronger than thrift. There, the corner quad is not merely cheaper than the alternatives. It is logically forced into every possible cover.",
   },
 ]
 
@@ -1049,19 +1064,19 @@ export const blocks32b: Block[] = [
   },
   {
     kind: 'para',
-    text: "The second witness looks friendlier and bites harder: $E = \\Sigma(0,2,3,6,7,8,10,11,14,15)$, ten ones against six zeros. Start with the biggest rectangle on the board: the two rightmost columns, $zw = 11$ and $zw = 10$ — the $z = 1$ columns, side by side on the right — hold 1s in every row. That block, cells {2, 3, 6, 7, 10, 11, 14, 15}, is an octet whose only constant bit is $z = 1$, and the engine verifies it as exactly the term $z$: one literal for eight cells. Eight of the ten ones vanish in a single stroke, and the survivors are m0 and m8 — the outer cells of the leftmost column, $zw = 00$.",
+    text: "The second witness looks friendlier and bites harder: $E = \\Sigma(0,2,3,6,7,8,10,11,14,15)$, ten ones against six zeros. Start with the biggest rectangle on the board. The two rightmost columns, $zw = 11$ and $zw = 10$ — the $z = 1$ columns, side by side on the right — hold 1s in every row. That block, cells {2, 3, 6, 7, 10, 11, 14, 15}, is an octet whose only constant bit is $z = 1$. The engine verifies it as exactly the term $z$: one literal for eight cells. Eight of the ten ones vanish in a single stroke. The survivors are m0 and m8 — the outer cells of the leftmost column, $zw = 00$.",
   },
   {
     kind: 'para',
-    text: "A hurried reader now pairs m0 with m2 and m8 with m10 — two horizontal wraparound pairs, $x'y'w'$ and $xy'w'$, six literals for four cells. The corners know better: m0, m2, m8 and m10 share $y = 0$ and $w = 0$, so all four belong to one quad, $y'w'$, two literals for the same coverage. The engine pins both facts — the pair reading and its cost of 6, the quad reading and its cost of 2 — and the quad wins by four literals. But price is not this witness's real lesson. Lesson 3.1 defined an essential prime implicant as one that covers some 1 no other prime implicant reaches; on E, that census has teeth, and it concerns exactly the corners.",
+    text: "A hurried reader now pairs m0 with m2 and m8 with m10 — two horizontal wraparound pairs, $x'y'w'$ and $xy'w'$, six literals for four cells. The corners know better. m0, m2, m8 and m10 share $y = 0$ and $w = 0$, so all four belong to one quad, $y'w'$ — two literals for the same coverage. The engine pins both facts: the pair reading and its cost of 6, the quad reading and its cost of 2. The quad wins by four literals. But price is not this witness's real lesson. Lesson 3.1 defined an **essential prime implicant** as one that covers some 1 no other prime implicant reaches. On E, that census has teeth. And it concerns exactly the corners.",
   },
   {
     kind: 'para',
-    text: "List m0's options carefully: its legal pairs are {0, 2} = $x'y'w'$ across the left–right seam and {0, 8} = $y'z'w'$ across the top–bottom seam. Both pairs sit wholly inside the corner quad {0, 2, 8, 10}, so neither pair is prime — a pair contained in a quad is a wasted group, exactly as 3.1's overlapping quads swallowed their own pairs. No octet can reach m0 either: each of the four one-literal candidates that contain m0 trips on a zero of E ($x'$ and $y'$ and $z'$ all include m1, which is 0, and $w'$ includes m4, which is 0). So m0 lies in exactly one prime implicant — the corner quad $y'w'$. The same audit at m8 finds the pairs {0, 8} = $y'z'w'$ and {8, 10} = $xy'w'$, both again swallowed by the same quad, and no octet. The corner quad is essential: forced into every cover of E, not because it is cheap but because m0 and m8 have nowhere else to live.",
+    text: "List m0's options carefully. Its legal pairs are {0, 2} = $x'y'w'$ across the left–right seam and {0, 8} = $y'z'w'$ across the top–bottom seam. Both pairs sit wholly inside the corner quad {0, 2, 8, 10}. So neither pair is prime — a pair contained in a quad is a wasted group, exactly as 3.1's overlapping quads swallowed their own pairs. No octet can reach m0 either. Each of the four one-literal candidates that contain m0 trips on a zero of E: $x'$ and $y'$ and $z'$ all include m1, which is 0, and $w'$ includes m4, which is 0. So m0 lies in exactly one prime implicant — the corner quad $y'w'$. Now run the same audit at m8. It finds the pairs {0, 8} = $y'z'w'$ and {8, 10} = $xy'w'$, both again swallowed by the same quad, and no octet. The corner quad is essential: forced into every cover of E. Not because it is cheap — because m0 and m8 have nowhere else to live.",
   },
   {
     kind: 'table',
-    caption: 'The essential-corners census for E: m0 and m8 each lie in exactly one prime implicant, so the corner quad is forced; m2 and m10 are already inside the octet z.',
+    caption: 'The essential-corners census for E. m0 and m8 each lie in exactly one prime implicant, so the corner quad is forced. m2 and m10 are already inside the octet z.',
     head: ['Cell', 'Its wrap pairs', 'Prime implicants containing it', 'Verdict'],
     rows: [
       ['m0 (0000)', "{0, 2} = $x'y'w'$; {0, 8} = $y'z'w'$", "only the corner quad $y'w'$", "decides — $y'w'$ essential"],
@@ -1072,17 +1087,17 @@ export const blocks32b: Block[] = [
   },
   {
     kind: 'para',
-    text: "Notice how differently the two groups of the final cover earn their places. The octet $z$ is chosen by price: several of its cells also lie in other quads, but no combination of those quads comes close to one literal for eight cells. The corner quad $y'w'$ is chosen by census: m0 and m8 force it, and no cheaper reading of those four cells exists. A minimal cover takes both, and the engine certifies the result on all sixteen rows: $E = z + y'w'$, three literals in two terms, against the canonical form's 10 terms × 4 = 40 literals. The naive corner pairing would have paid 6 literals where the quad pays 2 — and worse, it would have left the impression that pairing is sound policy at the corners.",
+    text: "Notice how differently the two groups of the final cover earn their places. The octet $z$ is chosen by price: several of its cells also lie in other quads, but no combination of those quads comes close to one literal for eight cells. The corner quad $y'w'$ is chosen by census: m0 and m8 force it, and no cheaper reading of those four cells exists. A minimal cover takes both. The engine certifies the result on all sixteen rows: $E = z + y'w'$ — three literals in two terms, against the canonical form's 10 terms × 4 = 40 literals. The naive corner pairing would have paid 6 literals where the quad pays 2. Worse, it would have left the impression that pairing is sound policy at the corners.",
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The corner reflex',
-    text: "Train the reflex now: the moment a four-variable map shows a 1 at any corner, sweep your eyes across all four corners before pairing anything. The corners {m0, m2, m8, m10} are one quad — $y'w'$, two literals — and on E-style questions the census makes that quad essential, so skipping it does not merely cost literals, it breaks minimality outright. GATE papers lean on this trap: a corner-placed 1 rewards candidates who learned the map as a torus and punishes those who learned it as a flat grid. The census table above is the proof you can reproduce under exam pressure: list the corner cell's pairs, watch them fall inside the quad, and conclude.",
+    text: "Train the reflex now. The moment a four-variable map shows a 1 at any corner, sweep your eyes across all four corners before pairing anything. The corners {m0, m2, m8, m10} are one quad — $y'w'$, two literals. On E-style questions the census makes that quad essential, so skipping it does not merely cost literals. It breaks minimality outright. GATE papers lean on this trap: a corner-placed 1 rewards candidates who learned the map as a torus, and punishes those who learned it as a flat grid. The census table above is the proof you can reproduce under exam pressure: list the corner cell's pairs, watch them fall inside the quad, and conclude.",
   },
   {
     kind: 'para',
-    text: "Both witnesses so far were sum-of-products readings of a function's 1s — the natural output of 2.3's minterm lists. But every map carries a second population: the 0s, which are precisely the 1s of the complement. Sometimes that population groups more cleanly than the 1s do, and the prize for reading it is a product-of-sums — the form that 2.3's $\\Pi$-lists promised and that OR–AND and NOR–NOR hardware, the subject of lesson 3.3, consumes directly. The next witness is engineered to make the 0s the cheaper population, and to walk the full chain from grouped zeros to a factored product of sums.",
+    text: "Both witnesses so far were sum-of-products readings of a function's 1s — the natural output of 2.3's minterm lists. But every map carries a second population: the 0s. The 0s are precisely the 1s of the **complement** — the function's upside-down twin. Sometimes that population groups more cleanly than the 1s do. The prize for reading it is a product-of-sums — the form that 2.3's $\\Pi$-lists promised, and that OR–AND and NOR–NOR hardware, the subject of lesson 3.3, consumes directly. The next witness is engineered to make the 0s the cheaper population, and to walk the full chain from grouped zeros to a factored product of sums.",
   },
 
   {
@@ -1091,11 +1106,11 @@ export const blocks32b: Block[] = [
   },
   {
     kind: 'para',
-    text: "Meet $H$, with ones at $\\Sigma(4,6,7,8,10,11,12,14,15)$ and therefore zeros at $\\Sigma(0,1,2,3,5,9,13)$. In the language of lesson 2.3 the two lists name the same function twice: $H = \\Sigma(4,6,7,8,10,11,12,14,15) = \\Pi(0,1,2,3,5,9,13)$, a minterm list and a maxterm list respectively. Nine ones and seven zeros — neither population wins by count, and that is exactly the point. The move is to treat the zeros as the 1s of $H'$: draw them on the same sixteen-cell map, group them by every rule you already own, read off the sum-of-products of $H'$, and complement the result with De Morgan. It is the same instinct as lesson 1.3's complement arithmetic: when the direct population is awkward, compute with its complement and convert at the end.",
+    text: "Meet $H$, with ones at $\\Sigma(4,6,7,8,10,11,12,14,15)$ and therefore zeros at $\\Sigma(0,1,2,3,5,9,13)$. In the language of lesson 2.3 the two lists name the same function twice: $H = \\Sigma(4,6,7,8,10,11,12,14,15) = \\Pi(0,1,2,3,5,9,13)$ — a minterm list and a **maxterm** list. Nine ones and seven zeros. Neither population wins by count, and that is exactly the point. The move: treat the zeros as the 1s of $H'$. Draw them on the same sixteen-cell map. Group them by every rule you already own. Read off the sum-of-products of $H'$. Then complement the result with **De Morgan**. It is the same instinct as lesson 1.3's complement arithmetic: when the direct population is awkward, compute with its complement and convert at the end.",
   },
   {
     kind: 'para',
-    text: "Lay the zeros out. The entire top row — cells {0, 1, 2, 3}, the row $xy = 00$ — is zero: $x = 0$ and $y = 0$ hold across it while $z$ and $w$ vary, so as a group of $H'$ it reads the product $x'y'$. And the second column, $zw = 01$ — cells {1, 5, 9, 13} — is zero from top to bottom: $z = 0$ and $w = 1$ hold across it, so it reads $z'w$. The two quads share only m1, and together they account for all seven zeros: $H' = x'y' + z'w$, engine-verified on all sixteen rows. No pairs, no leftovers — the zero population partitions into two clean rectangles, which is precisely the structure the ones lack.",
+    text: "Lay the zeros out, and hunt shapes. The entire top row — cells {0, 1, 2, 3}, the row $xy = 00$ — is zero. $x = 0$ and $y = 0$ hold across it while $z$ and $w$ vary. So as a group of $H'$ it reads the product $x'y'$. And the second column, $zw = 01$ — cells {1, 5, 9, 13} — is zero from top to bottom. $z = 0$ and $w = 1$ hold across it, so it reads $z'w$. The two quads share only m1. Together they account for all seven zeros: $H' = x'y' + z'w$, engine-verified on all sixteen rows. No pairs, no leftovers. The zero population partitions into two clean rectangles — precisely the structure the ones lack.",
   },
   {
     kind: 'figure',
@@ -1106,32 +1121,32 @@ export const blocks32b: Block[] = [
     kind: 'example',
     title: 'Illustration 2. From the zeros of H to a product of sums.',
     steps: [
-      "Take the zero list {0, 1, 2, 3, 5, 9, 13} and lay it on the sixteen-cell map exactly as you would lay a list of 1s — this is the map of the complement function $H'$.",
-      "So the top row {0, 1, 2, 3} is a quad with $x = 0$ and $y = 0$ constant: inside $H'$ it reads the product $x'y'$.",
-      "Now the column $zw = 01$ — cells {1, 5, 9, 13} — is a second quad with $z = 0$ and $w = 1$ constant: it reads $z'w$.",
-      "Check the cover: four cells plus four cells with exactly one shared cell m1 makes seven — the whole zero list — so $H' = x'y' + z'w$, and the engine confirms this equality on all sixteen rows.",
-      "Hence complement with De Morgan: $H = (x'y' + z'w)' = (x'y')' \\cdot (z'w)' = (x + y)(z + w')$, and the engine confirms the result equals the ones list $\\Sigma(4,6,7,8,10,11,12,14,15)$ on all sixteen rows.",
+      "Take the zero list {0, 1, 2, 3, 5, 9, 13} and lay it on the sixteen-cell map exactly as you would lay a list of 1s. This is the map of the complement function $H'$.",
+      "So the top row {0, 1, 2, 3} is a quad with $x = 0$ and $y = 0$ constant. Inside $H'$ it reads the product $x'y'$.",
+      "Now the column $zw = 01$ — cells {1, 5, 9, 13} — is a second quad with $z = 0$ and $w = 1$ constant. It reads $z'w$.",
+      "Check the cover: four cells plus four cells, with exactly one shared cell m1, makes seven — the whole zero list. So $H' = x'y' + z'w$, and the engine confirms this equality on all sixteen rows.",
+      "Hence complement with De Morgan: $H = (x'y' + z'w)' = (x'y')' \\cdot (z'w)' = (x + y)(z + w')$. The engine confirms the result equals the ones list $\\Sigma(4,6,7,8,10,11,12,14,15)$ on all sixteen rows.",
     ],
     answer: "$H = (x + y)(z + w')$ — two sum terms, four literals.",
   },
   {
     kind: 'derivation',
     title: 'The maxterm reading, once slowly',
-    statement: "Why does the zero-group {1, 5, 9, 13} become the sum term $(z + w')$ and not $(z' + w)$? Walk one group with full care — this is the step every hurried solver gets backwards.",
+    statement: "Why does the zero-group {1, 5, 9, 13} become the sum term $(z + w')$ and not $(z' + w)$? Walk one group slowly, with full care — this is the step every hurried solver gets backwards.",
     steps: [
       {
         label: 'Read the group as a product for H′',
         formula: "z′w",
-        explanation: "Inside the complement function H′, the group is an ordinary SOP quad: the bit held at 0 (z) contributes a complemented literal, the bit held at 1 (w) contributes a plain literal — the minterm-style rule from lesson 2.3.",
+        explanation: "Inside the complement function H′, the group is an ordinary SOP quad. The bit held at 0 (z) contributes a complemented literal. The bit held at 1 (w) contributes a plain literal — the minterm-style rule from lesson 2.3.",
       },
       {
         label: 'Complement the product',
         formula: "(z′w)′ = z + w′",
-        explanation: "De Morgan turns the AND into an OR and complements every literal: z′ becomes z, and w becomes w′. What was a product term of H′ is now a sum term of H.",
+        explanation: "De Morgan turns the AND into an OR and complements every literal. z′ becomes z, and w becomes w′. What was a product term of H′ is now a sum term of H.",
       },
       {
         label: 'Read the law off the result',
-        explanation: "In the final sum term, a variable held at 0 across the zero-group appears uncomplemented, and a variable held at 1 appears complemented — the exact mirror image of the minterm reading. That is the maxterm reading law.",
+        explanation: "In the final sum term, a variable held at 0 across the zero-group appears uncomplemented. A variable held at 1 appears complemented. It is the exact mirror image of the minterm reading. That is the maxterm reading law.",
       },
     ],
     result: "zero-group {1, 5, 9, 13} with $z = 0$, $w = 1$ → sum term $(z + w')$ — 0s read plain, 1s read complemented.",
@@ -1139,11 +1154,11 @@ export const blocks32b: Block[] = [
   {
     kind: 'equation',
     latex: "H = (x'y' + z'w)' = (x'y')' \\cdot (z'w)' = (x + y)(z + w')",
-    note: 'De Morgan applied to the grouped zeros: each product of H′ becomes one sum of H. The engine verifies the final equality against the ones list on all sixteen rows.',
+    note: 'De Morgan applied to the grouped zeros. Each product of H′ becomes one sum of H. The engine verifies the final equality against the ones list on all sixteen rows.',
   },
   {
     kind: 'para',
-    text: "Now the bill, which is where the product of sums earns its keep. The POS costs 2 sums × 2 literals = 4 literals. What would the 1s have cost? The engine brute-forced the minimum SOP of the ones: four overlapping quads, $yw' + yz + xw' + xz$, for 8 literals — twice the POS price — while the canonical SOP of the nine ones would run to 9 × 4 = 36. The craft rule that falls out: price both populations before committing, and group whichever is cheaper. And note carefully what 'cheaper' means — not the smaller population, since nine ones versus seven zeros is nearly a tie, but the one that assembles into fewer, bigger, cleaner rectangles.",
+    text: "Now the bill — this is where the product of sums earns its keep. The POS costs 2 sums × 2 literals = 4 literals. What would the 1s have cost? The engine brute-forced the minimum SOP of the ones: four overlapping quads, $yw' + yz + xw' + xz$, for 8 literals — twice the POS price. The canonical SOP of the nine ones would run to 9 × 4 = 36. So here is the craft rule: price both populations before committing, and group whichever is cheaper. Note carefully what **cheaper** means. Not the smaller population — nine ones versus seven zeros is nearly a tie. The winner is the one that assembles into fewer, bigger, cleaner rectangles.",
   },
   {
     kind: 'table',
@@ -1157,17 +1172,17 @@ export const blocks32b: Block[] = [
   },
   {
     kind: 'para',
-    text: "Why did the ones lose so badly? Look at the shapes rather than the counts. H's nine 1s admit no octet at all — every one-literal term trips on at least one zero — so the best they can do is four overlapping quads at eight literals, each quad borrowing cells from the others. The zeros, by contrast, partition into two disjoint quads that blanket all seven cells with room to spare. Same map, same rules, radically different economies. The population with the bigger, cleaner rectangles wins, and here that population is the zeros — a fact you cannot see from the Σ-list alone and can see at a glance from the figure.",
+    text: "Why did the ones lose so badly? Look at the shapes rather than the counts. H's nine 1s admit no octet at all — every one-literal term trips on at least one zero. So the best they can do is four overlapping quads at eight literals, each quad borrowing cells from the others. The zeros, by contrast, partition into two disjoint quads that blanket all seven cells with room to spare. Same map. Same rules. Radically different economies. The population with the bigger, cleaner rectangles wins. Here that population is the zeros — a fact you cannot see from the Σ-list alone, and can see at a glance from the figure.",
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The map is bilingual',
-    text: "Nothing about the map's geometry changes when you group zeros: octets are still octets, the corners are still a quad, wraparound still works. What changes is the reading rule at the very end — each zero-group becomes a sum term, with 0s read plain and 1s read complemented. In implementation terms the choice is real hardware: lesson 3.3 wires SOP covers as NAND–NAND networks and POS covers as NOR–NOR networks, exploiting the gate universality proved in lesson 2.4, and chapter 4's decoders, multiplexers and comparators will hand you functions that arrive naturally in either dress. Decide by price, not by habit.",
+    text: "Nothing about the map's geometry changes when you group zeros. Octets are still octets. The corners are still a quad. Wraparound still works. What changes is the reading rule at the very end: each zero-group becomes a sum term, with 0s read plain and 1s read complemented. The choice is real hardware. Lesson 3.3 wires SOP covers as NAND–NAND networks and POS covers as NOR–NOR networks, exploiting the gate universality proved in lesson 2.4. Chapter 4's decoders, multiplexers and comparators will hand you functions that arrive naturally in either dress. Decide by price, not by habit.",
   },
   {
     kind: 'para',
-    text: "Three of our four witnesses are now read: overlapping octets on the flagship, an essential corner quad on E, a zero-grouped POS on H. What remains is the question every engineer asks next — what happens at five variables, when sixteen cells are no longer enough? The answer keeps the map alive for one more dimension, at the price of a new discipline called layers, and then — honestly, and with a clear conscience — retires it.",
+    text: "Three of our four witnesses are now read: overlapping octets on the flagship, an essential corner quad on E, a zero-grouped POS on H. What remains is the question every engineer asks next. What happens at five variables, when sixteen cells are no longer enough? The answer keeps the map alive for one more dimension, at the price of a new discipline called layers. Then — honestly, and with a clear conscience — it retires the map.",
   },
 ]
 
@@ -1340,73 +1355,73 @@ export function dld32MaxtermSvg(): string {
 export const blocks32c: Block[] = [
   { kind: 'heading', text: 'Five and Six Variables: the Map Becomes Layers' },
 
-  { kind: 'para', text: "A fifth variable does not stretch the 4 × 4 grid into something five-dimensional on paper; it stacks. The five-variable map is two 16-cell maps — layer $A = 0$ and layer $A = 1$, with $A$ the weight-16 variable — each drawn exactly as this lesson has taught, rows $xy$ and columns $zw$ in Gray order. Within a layer, adjacency is the familiar four-neighbour kind. Across layers, the new rule is the mirror: the cell at a given $(x, y, z, w)$ position on layer $A = 0$ is adjacent to the same position on layer $A = 1$, because the two cells differ only in $A$. Each cell therefore has five neighbours — four in its own layer and one mirror — one per variable, exactly as the flip-one-variable principle demands." },
+  { kind: 'para', text: "A fifth variable does not stretch the 4 × 4 grid into something five-dimensional on paper; it stacks. The five-variable map is two 16-cell maps — layer $A = 0$ and layer $A = 1$, with $A$ the weight-16 variable — each drawn exactly as this lesson has taught, rows $xy$ and columns $zw$ in Gray order. Think of two see-through sheets lying on top of each other. Within a layer, adjacency is the familiar four-neighbour kind. Across layers, the new rule is the mirror: the cell at a given $(x, y, z, w)$ position on layer $A = 0$ is adjacent to the same position on layer $A = 1$, because the two cells differ only in $A$. Each cell therefore has five neighbours — four in its own layer and one mirror — one per variable, exactly as the flip-one-variable principle demands." },
 
-  { kind: 'para', text: "The merging rule follows immediately, and it is the whole skill of layered maps. If a group and its mirror copy — the same shape at the same position on both layers — are all 1s, the two copies merge into one group of double size with $A$ dropped from the term, exactly as two adjacent cells drop the one variable they disagree on. If a group lives on one layer only, its term must carry the layer literal: $A'$ for layer $A = 0$, $A$ for layer $A = 1$. And a cross-layer group that is not mirror-symmetric — a pair joining a cell on one layer to a different cell on the other — is legal only if the two cells differ in exactly one variable, which for cross-layer pairs means they must be mirror cells. Everything else is the craft you already own, applied twice." },
+  { kind: 'para', text: "The merging rule follows immediately, and it is the whole skill of layered maps. If a group and its mirror copy — the same shape at the same position on both layers — are all 1s, the two copies merge into one group of double size. $A$ drops from the term, exactly as two adjacent cells drop the one variable they disagree on. This is the **cross-layer merge**. If a group lives on one layer only, its term must carry the layer literal: $A'$ for layer $A = 0$, $A$ for layer $A = 1$. And a cross-layer group that is not mirror-symmetric — a pair joining a cell on one layer to a different cell on the other — is legal only if the two cells differ in exactly one variable. For cross-layer pairs, that means they must be **mirror cells**. Everything else is the craft you already own, applied twice." },
 
-  { kind: 'para', text: "The engine's five-variable witness is $K_2 = \\Sigma(0, 3, 4, 7, 8, 12, 16, 20, 24, 28)$ — ten 1s on 32 rows — and its layer census is pinned: layer $A = 0$ carries the ones $\\{0, 3, 4, 7, 8, 12\\}$, layer $A = 1$ carries $\\{16, 20, 24, 28\\}$. The drama is in what the two layers share and what they do not. The column $z = 0, w = 0$ — cells $\\{0, 4, 8, 12\\}$ within a layer — is all 1s on layer $A = 0$, and the very same column is all 1s on layer $A = 1$, numbered there $\\{16, 20, 24, 28\\}$: a mirror-symmetric quad, ripe for the merge. The pair $\\{3, 7\\}$, by contrast, lives on layer $A = 0$ alone — and its treatment is where this section's lesson lives." },
+  { kind: 'para', text: "The engine's five-variable witness is $K_2 = \\Sigma(0, 3, 4, 7, 8, 12, 16, 20, 24, 28)$ — ten 1s on 32 rows — and its layer census is pinned: layer $A = 0$ carries the ones $\\{0, 3, 4, 7, 8, 12\\}$, layer $A = 1$ carries $\\{16, 20, 24, 28\\}$. The drama is in what the two layers share, and what they do not. The column $z = 0, w = 0$ — cells $\\{0, 4, 8, 12\\}$ within a layer — is all 1s on layer $A = 0$. The very same column is all 1s on layer $A = 1$, numbered there $\\{16, 20, 24, 28\\}$. A mirror-symmetric quad, ripe for the merge. The pair $\\{3, 7\\}$, by contrast, lives on layer $A = 0$ alone — and its treatment is where this section's lesson lives." },
 
   { kind: 'example', title: "Illustration 3. K2's layers: merge the mirror quad, keep A′ on the layer-0 pair", steps: [
-    "Take $K_2 = \\Sigma(0, 3, 4, 7, 8, 12, 16, 20, 24, 28)$ — ten 1s on 32 rows — and split by the layer variable $A$ (weight 16): layer $A = 0$ carries $\\{0, 3, 4, 7, 8, 12\\}$, layer $A = 1$ carries $\\{16, 20, 24, 28\\}$.",
-    "So, draw the two 16-cell maps and hunt mirror pairs: on layer $A = 0$ the column $z = 0, w = 0$ — cells $\\{0, 4, 8, 12\\}$ — is all 1s, and the same column on layer $A = 1$ — cells $\\{16, 20, 24, 28\\}$ — is all 1s too.",
-    "Now, merge: same geometry on both layers means the eight cells form one group with $A$ dropped — the merged octet reads $z'w'$, two literals for eight cells.",
-    "Now, the leftovers on layer $A = 0$: cells 3 and 7 — binary 0011 and 0111, a vertical pair differing only in $y$ — reading $x'zw$ within the layer.",
-    "Check the layer literal: the pair exists only on layer $A = 0$, so its term must carry $A'$; the tempting cross-layer alternative — pairing $m_3$ with its mirror $m_{19}$ to drop $A$ — is forbidden, because $m_{19} = 10011$ is a 0 of $K_2$.",
+    "Take $K_2 = \\Sigma(0, 3, 4, 7, 8, 12, 16, 20, 24, 28)$ — ten 1s on 32 rows. Split it by the layer variable $A$ (weight 16): layer $A = 0$ carries $\\{0, 3, 4, 7, 8, 12\\}$, layer $A = 1$ carries $\\{16, 20, 24, 28\\}$.",
+    "So, draw the two 16-cell maps and hunt mirror pairs. On layer $A = 0$ the column $z = 0, w = 0$ — cells $\\{0, 4, 8, 12\\}$ — is all 1s. The same column on layer $A = 1$ — cells $\\{16, 20, 24, 28\\}$ — is all 1s too.",
+    "Now, merge: same geometry on both layers means the eight cells form one group with $A$ dropped. The merged octet reads $z'w'$ — two literals for eight cells.",
+    "Now, the leftovers on layer $A = 0$: cells 3 and 7 — binary 0011 and 0111, a vertical pair differing only in $y$. Within the layer they read $x'zw$.",
+    "Check the layer literal: the pair exists only on layer $A = 0$, so its term must carry $A'$. The tempting cross-layer alternative — pairing $m_3$ with its mirror $m_{19}$ to drop $A$ — is forbidden, because $m_{19} = 10011$ is a 0 of $K_2$.",
     "Hence $K_2 = z'w' + A'x'zw$ — engine-verified on all 32 rows — the merged mirror octet with $A$ dropped plus the layer-0 pair with $A'$ kept.",
   ], answer: "$K_2 = z'w' + A'x'zw$: the mirror quad on both layers merges into the octet $z'w'$ (A drops); the layer-0 pair $\\{3, 7\\}$ keeps $A'$ because its mirror partner $m_{19}$ is a 0." },
 
-  { kind: 'figure', caption: "The five-variable witness $K_2$ as two layers. The $z'w'$ column — cells $\\{0, 4, 8, 12\\}$ on layer $A = 0$ and $\\{16, 20, 24, 28\\}$ on layer $A = 1$ — is outlined on both and joined by the dashed mirror-merge connector: one octet, $A$ dropped. The violet pair $\\{3, 7\\}$ lives on layer $A = 0$ only and carries $A'$; the red-ringed $m_{19}$ — $m_3$'s mirror — is a 0, forbidding the cross-layer pair $\\{3, 19\\}$.", svg: dld32LayersSvg() },
+  { kind: 'figure', caption: "The five-variable witness $K_2$ as two layers. The $z'w'$ column — cells $\\{0, 4, 8, 12\\}$ on layer $A = 0$ and $\\{16, 20, 24, 28\\}$ on layer $A = 1$ — is outlined on both and joined by the dashed mirror-merge connector: one octet, $A$ dropped. The violet pair $\\{3, 7\\}$ lives on layer $A = 0$ only and carries $A'$. The red-ringed $m_{19}$ — $m_3$'s mirror — is a 0, so the cross-layer pair $\\{3, 19\\}$ is forbidden.", svg: dld32LayersSvg() },
 
-  { kind: 'equation', latex: "K_2 \\;=\\; \\Sigma(0, 3, 4, 7, 8, 12, 16, 20, 24, 28) \\;=\\; z'w' + A'x'zw", note: "Engine-verified on all 32 rows: the merged mirror octet drops the layer variable, the single-layer pair keeps it as $A'$." },
+  { kind: 'equation', latex: "K_2 \\;=\\; \\Sigma(0, 3, 4, 7, 8, 12, 16, 20, 24, 28) \\;=\\; z'w' + A'x'zw", note: "Engine-verified on all 32 rows. The merged mirror octet drops the layer variable. The single-layer pair keeps it as $A'$." },
 
-  { kind: 'table', caption: "The layer census of $K_2$: the $z'w'$ column lives on both layers and merges into an octet with $A$ dropped; the pair $\\{3, 7\\}$ lives on layer $A = 0$ alone and carries $A'$ — the mirror of $m_3$ is $m_{19}$, a 0, so no cross-layer pair exists.", head: ['layer', 'ones (global index)', 'within-layer cells', 'groups found'], rows: [
+  { kind: 'table', caption: "The layer census of $K_2$. The $z'w'$ column lives on both layers and merges into an octet with $A$ dropped. The pair $\\{3, 7\\}$ lives on layer $A = 0$ alone and carries $A'$ — the mirror of $m_3$ is $m_{19}$, a 0, so no cross-layer pair exists.", head: ['layer', 'ones (global index)', 'within-layer cells', 'groups found'], rows: [
     ['$A = 0$', '$\\{0, 3, 4, 7, 8, 12\\}$', '0, 3, 4, 7, 8, 12', "the $z'w'$ column quad + the pair $\\{3, 7\\}$"],
     ['$A = 1$', '$\\{16, 20, 24, 28\\}$', '0, 4, 8, 12', "the $z'w'$ column quad (the mirror copy)"],
   ] },
 
   { kind: 'terms', items: [
-    { term: 'Layer', def: 'One of the stacked 16-cell maps that build a five- or six-variable map: layer $A = 0$ and layer $A = 1$ for five variables, each drawn with rows $xy$ and columns $zw$ in Gray order.' },
-    { term: 'Mirror cells', def: 'The pair of cells occupying the same $(x, y, z, w)$ position, one on each layer; they differ only in $A$ and are adjacent.' },
-    { term: 'Cross-layer merge', def: 'Combining a group with its mirror copy into one group spanning both layers; the merge drops the layer variable $A$ from the term.' },
+    { term: 'Layer', def: 'One of the stacked 16-cell maps that build a five- or six-variable map — like two see-through sheets. Layer $A = 0$ and layer $A = 1$ for five variables, each drawn with rows $xy$ and columns $zw$ in Gray order.' },
+    { term: 'Mirror cells', def: 'The pair of cells occupying the same $(x, y, z, w)$ position, one on each layer. They differ only in $A$, so they are neighbours.' },
+    { term: 'Cross-layer merge', def: 'Combining a group with its mirror copy into one group spanning both layers. The merge drops the layer variable $A$ from the term.' },
   ] },
 
-  { kind: 'para', text: "A sixth variable stacks again: four layers, indexed by the two new variables in Gray order — 00, 01, 11, 10 — for $2^6 = 64$ cells in all. Every cell now has six neighbours, one per variable: the four in-layer ones, plus one mirror for each new variable — flipping $A$ reaches the layer one step away in the Gray sequence, flipping $B$ the other. And the layer adjacency itself is Gray, not linear: layers 00 and 11 differ in both new variables and are not adjacent, which is precisely the trap a tired eye falls into. The map remains legal at six variables — nothing in this lesson's rules breaks — but legality and usability have parted company." },
+  { kind: 'para', text: "A sixth variable stacks again: four layers, indexed by the two new variables in Gray order — 00, 01, 11, 10 — for $2^6 = 64$ cells in all. Every cell now has six neighbours, one per variable. Four are the in-layer ones. One mirror flips $A$: it reaches the layer one step away in the Gray sequence. One mirror flips $B$: it reaches the other. And the layer adjacency itself is Gray, not linear. Layers 00 and 11 differ in both new variables and are not adjacent — precisely the trap a tired eye falls into. The map remains legal at six variables — nothing in this lesson's rules breaks. But legality and usability have parted company." },
 
-  { kind: 'para', text: "Say it honestly, because the honesty is part of the method. On the sixteen-cell map a trained eye takes in groups at a glance; the torus geometry does the combinatorics silently. At sixty-four cells across four layers, the same eye must check six adjacencies per cell, remember which of four layers each candidate group spans, and respect the Gray pairing of the layers — bookkeeping, not vision. Five variables, two layers, one mirror per cell, is the practical ceiling for most designers; beyond that the map's pictorial advantage is gone. The heir is already scheduled: the tabulation method of seat 3.4 — Quine–McCluskey — performs the same combine-and-drop logic on indexed binary strings, mechanically, at any variable count, with the don't-care conditions that ride on the BCD and excess-3 codes of seat 1.6 handled in the same pass." },
+  { kind: 'para', text: "Say it honestly, because the honesty is part of the method. On the sixteen-cell map a trained eye takes in groups at a glance. The torus geometry does the combinatorics silently. At sixty-four cells across four layers, the same eye must check six adjacencies per cell. It must remember which of four layers each candidate group spans. It must respect the Gray pairing of the layers. That is bookkeeping, not vision. Five variables — two layers, one mirror per cell — is the practical ceiling for most designers. Beyond that, the map's pictorial advantage is gone. The heir is already scheduled. The **tabulation method** of seat 3.4 — **Quine–McCluskey** — performs the same combine-and-drop logic on indexed binary strings, mechanically, at any variable count. Even the don't-care conditions that ride on the BCD and excess-3 codes of seat 1.6 are handled in the same pass." },
 
-  { kind: 'callout', tone: 'insight', title: 'Two layers good, four layers a warning', text: "The mirror rule is the last gift the map's geometry gives for free. At five variables each cell has exactly one mirror, and the merge test is a single glance between two pictures drawn side by side. At six, each cell has two cross-layer neighbours and the four layers pair up in Gray fashion — 00 with 01 and 10, 11 with 01 and 10, never 00 with 11 — so the glance becomes a small search. Trust the layered construction for proofs and small witnesses; trust the tabulation method for working sizes." },
+  { kind: 'callout', tone: 'insight', title: 'Two layers good, four layers a warning', text: "The mirror rule is the last gift the map's geometry gives for free. At five variables each cell has exactly one mirror, and the merge test is a single glance between two pictures drawn side by side. At six, each cell has two cross-layer neighbours, and the four layers pair up in Gray fashion — 00 with 01 and 10, 11 with 01 and 10, never 00 with 11. The glance becomes a small search. Trust the layered construction for proofs and small witnesses. Trust the tabulation method for working sizes." },
 
   { kind: 'heading', text: 'The Craft Summary — and the Road to Seat 3.3' },
 
-  { kind: 'para', text: "The whole lesson compresses into a pocket procedure — the reading craft of seat 3.1 grown to sixteen cells and two populations. It is worth writing as a checklist, because on an examination the checklist is exactly what the clock lets you run. Five rules, in the order a working designer applies them:" },
+  { kind: 'para', text: "The whole lesson compresses into a pocket procedure — the reading craft of seat 3.1 grown to sixteen cells and two populations. It is worth writing as a checklist. On an examination, the checklist is exactly what the clock lets you run. Five rules, in the order a working designer applies them:" },
 
   { kind: 'list', items: [
-    "**Biggest groups first** — octets before quads before pairs, and never stop at a group that a bigger legal rectangle contains: a pair inside a quad is wasted work (both of $E$'s corner pairs, $\\{0, 2\\}$ and $\\{8, 10\\}$, sat inside the corner quad), and the engine's absorption probe is the algebraic echo of the same warning.",
-    "**Corners and edge-middles are quads** — $\\{m_0, m_2, m_8, m_{10}\\}$ reads $y'w'$ and $\\{1, 3, 9, 11\\}$ reads $y'w$; check both before writing down any term.",
-    "**Run the census** — a cell lying in exactly one prime implicant forces that group; in $E$ the corners were essential, in $F$ they were a matter of price, and only the census tells the two apart.",
-    "**Price both populations** — group the 1s for the SOP, the 0s for the POS via $H'$ and De Morgan, and ship the cheaper dress ($H$: the zeros won 8 to 4).",
-    "**Layers merge on the mirror line** — the same cells on both layers merge and drop the layer variable; a single-layer group keeps it ($K_2$: $z'w'$ merged, $A'x'zw$ kept).",
+    "**Biggest groups first** — octets before quads before pairs. Never stop at a group that a bigger legal rectangle contains: a pair inside a quad is wasted work. Both of $E$'s corner pairs, $\\{0, 2\\}$ and $\\{8, 10\\}$, sat inside the corner quad. The engine's absorption probe is the algebraic echo of the same warning.",
+    "**Corners and edge-middles are quads** — $\\{m_0, m_2, m_8, m_{10}\\}$ reads $y'w'$, and $\\{1, 3, 9, 11\\}$ reads $y'w$. Check both before writing down any term.",
+    "**Run the census** — a cell lying in exactly one prime implicant forces that group. In $E$ the corners were essential; in $F$ they were a matter of price. Only the census tells the two apart.",
+    "**Price both populations** — group the 1s for the SOP, the 0s for the POS via $H'$ and De Morgan. Then ship the cheaper dress ($H$: the zeros won 8 to 4).",
+    "**Layers merge on the mirror line** — the same cells on both layers merge and drop the layer variable. A single-layer group keeps it ($K_2$: $z'w'$ merged, $A'x'zw$ kept).",
   ] },
 
-  { kind: 'para', text: "One mechanical skill feeds every rule above: placing the $\\Sigma$-list on the grid without hesitation. The drill compresses to five lines of pseudocode, and the row bases deserve one last look on the way — 0, 4, 12 and 8 for the four rows in Gray order, with every row repeating the same translated column sequence 0, 1, 3, 2. Run the box on a dozen lists and the placement becomes automatic, well under a minute for sixteen cells." },
+  { kind: 'para', text: "One mechanical skill feeds every rule above: placing the $\\Sigma$-list on the grid without hesitation. The drill compresses to five lines of pseudocode. The row bases deserve one last look on the way — 0, 4, 12 and 8 for the four rows in Gray order, with every row repeating the same translated column sequence 0, 1, 3, 2. Run the box on a dozen lists. The placement becomes automatic — well under a minute for sixteen cells." },
 
   { kind: 'algorithm', title: 'Placing a Σ-list on the four-variable map', lines: [
-    { code: 'for each minterm m in the Σ-list:', note: 'the list names the function’s 1s; every entry is placed independently.' },
+    { code: 'for each minterm m in the Σ-list:', note: 'the list names the function’s 1s. Place each entry on its own, independently.' },
     { code: '  x ← m div 8;  y ← (m div 4) mod 2;  z ← (m div 2) mod 2;  w ← m mod 2', note: 'the pinned weights: x carries 8, y carries 4, z carries 2, w carries 1.' },
     { code: '  row ← position of the pair xy in the Gray order 00, 01, 11, 10', note: 'equivalently: find the row base — 0, 4, 12, 8 — that fits under m, subtract it, and match the remainder against 0, 1, 3, 2 for the column.' },
     { code: '  col ← position of the pair zw in the same Gray order', note: 'both axes share one Gray order; only the variable names differ.' },
     { code: '  write 1 at (row, col)', note: 'cells left unmarked take 0 — the placed map is the truth table of 2.3, folded.' },
   ], note: 'Integer division throughout. The wraparound neighbours come free: they are exactly the cells one flip away in the second line.' },
 
-  { kind: 'callout', tone: 'exam', title: 'The GATE workbench', text: "Minimization is the most-asked skill in the GATE Digital Logic section, and the four-variable map is its workbench. The recurring traps are exactly this lesson's content: the corner quad (usually disguised so that two corners sit in the octet and two do not), the product-of-sums sign law (the classic slip is complementing the constant-0 variables), and the pricing question — 'which form is cheaper?' — that rewards grouping both populations before answering. When a question asks for the minimum literal count, audit your reading before committing: look for a bigger rectangle that contains one of your groups, price the other population, and let the theorems of 2.2 have the last word — the option set usually contains the almost-minimal reading as bait." },
+  { kind: 'callout', tone: 'exam', title: 'The GATE workbench', text: "Minimization is the most-asked skill in the GATE Digital Logic section, and the four-variable map is its workbench. The recurring traps are exactly this lesson's content. The corner quad — usually disguised, so that two corners sit in the octet and two do not. The product-of-sums sign law — the classic slip is complementing the constant-0 variables. And the pricing question — 'which form is cheaper?' — that rewards grouping both populations before answering. When a question asks for the minimum literal count, audit your reading before committing. Look for a bigger rectangle that contains one of your groups. Price the other population. Let the theorems of 2.2 have the last word. The option set usually contains the almost-minimal reading as bait." },
 
-  { kind: 'para', text: "Where does the output of this craft go? Straight into hardware. The minimal SOP that leaves a map is a two-level AND-OR network waiting to happen, and seat 3.3 will re-wire it gate by gate — AND-OR becomes NAND-NAND with bubbles pushed through, OR-AND becomes NOR-NOR, by the universality proved in seat 2.4 — with no change to the logic and every literal saved here translating into pins not bought. The minimal POS takes the mirrored road. Beyond seat 3.3, chapter 4's combinational blocks — decoders, multiplexers, adders — are designed by exactly this loop: specify, minimize, implement. Minimization is the loop's middle step, and this chapter is the step's toolkit; the map is the toolkit's fastest instrument, right up to the honest edge where the tabulation method takes over." },
+  { kind: 'para', text: "Where does the output of this craft go? Straight into hardware. The minimal SOP that leaves a map is a two-level AND-OR network waiting to happen. Seat 3.3 will re-wire it gate by gate — AND-OR becomes NAND-NAND with bubbles pushed through, OR-AND becomes NOR-NOR, by the universality proved in seat 2.4. The logic does not change, and every literal saved here becomes a pin not bought. The minimal POS takes the mirrored road. Beyond seat 3.3, chapter 4's combinational blocks — decoders, multiplexers, adders — are designed by exactly this loop: specify, minimize, implement. Minimization is the loop's middle step, and this chapter is the step's toolkit. The map is the toolkit's fastest instrument — right up to the honest edge where the tabulation method takes over." },
 
   { kind: 'formula', name: 'Group-reading law (four variables)', latex: "2^{k}\\ \\text{cells} \\;\\Rightarrow\\; 4 - k\\ \\text{literals}", note: 'Pair → 3, quad → 2, octet → 1, the whole map → 0; every legal group is a wraparound rectangle whose sides are powers of two.' },
 
-  { kind: 'formula', name: 'Minimal POS from the zeros', latex: "H' = \\sum(\\text{0-groups}) \\;\\Rightarrow\\; H = \\prod(\\text{De Morgan of each group})", note: "On a 0-group, a constant-0 variable enters the sum uncomplemented and a constant-1 variable enters complemented; varying variables drop — the dual of the 1-group rule." },
+  { kind: 'formula', name: 'Minimal POS from the zeros', latex: "H' = \\sum(\\text{0-groups}) \\;\\Rightarrow\\; H = \\prod(\\text{De Morgan of each group})", note: "On a 0-group, a constant-0 variable enters the sum uncomplemented. A constant-1 variable enters complemented. Varying variables drop — the dual of the 1-group rule." },
 
-  { kind: 'formula', name: 'The mirror merge (five variables)', latex: "\\text{same cells on both layers} \\;\\Rightarrow\\; \\text{merge and drop } A", note: "A group living on one layer only carries the layer literal — $A'$ on layer $A = 0$; the cross-layer pair $\\{3, 19\\}$ fails for $K_2$ because $m_{19}$ is a 0." },
+  { kind: 'formula', name: 'The mirror merge (five variables)', latex: "\\text{same cells on both layers} \\;\\Rightarrow\\; \\text{merge and drop } A", note: "A group living on one layer only carries the layer literal — $A'$ on layer $A = 0$. The cross-layer pair $\\{3, 19\\}$ fails for $K_2$ because $m_{19}$ is a 0." },
 
   { kind: 'quiz', title: 'Check yourself', items: [
     {
@@ -1419,7 +1434,7 @@ export const blocks32c: Block[] = [
         '$y = 0$ and $w = 0$ in all four cells while $x$ and $z$ take all four combinations — the two wraparound edges close the ring',
       ],
       answer: 4,
-      explain: "The corners sit in rows $xy = 00$ and $xy = 10$ — both carry $y = 0$ — and in columns $zw = 00$ and $zw = 10$ — both carry $w = 0$ — while $x$ and $z$ run through every combination, so the group fixes $y'$ and $w'$ and reads $y'w'$. Option 0 is false: the corners occupy two rows, not one. Option 1 fails because $x = 0$ only in $m_0$ and $m_2$; $m_8$ and $m_{10}$ have $x = 1$. Option 2 is the classic misconception — $m_0$ touches $m_2$ only across the column wraparound and $m_0$ touches $m_8$ only across the row wraparound; remove wraparound and the corners are isolated. Option 3 fails because $z = 0$ only in $m_0$ and $m_8$; $m_2$ and $m_{10}$ have $z = 1$.",
+      explain: "The corners sit in rows $xy = 00$ and $xy = 10$ — both carry $y = 0$. They sit in columns $zw = 00$ and $zw = 10$ — both carry $w = 0$. Meanwhile $x$ and $z$ run through every combination. So the group fixes $y'$ and $w'$, and reads $y'w'$. Option 0 is false: the corners occupy two rows, not one. Option 1 fails because $x = 0$ only in $m_0$ and $m_2$; $m_8$ and $m_{10}$ have $x = 1$. Option 2 is the classic misconception. $m_0$ touches $m_2$ only across the column wraparound, and $m_0$ touches $m_8$ only across the row wraparound. Remove wraparound and the corners are isolated. Option 3 fails because $z = 0$ only in $m_0$ and $m_8$; $m_2$ and $m_{10}$ have $z = 1$.",
     },
     {
       q: "In the flagship reading of $F = \\Sigma(0, 2, 4, 5, 6, 7, 8, 10, 12, 13, 14, 15)$, the octet of the middle rows contributes the term $y$. The four leftover corners contribute:",
@@ -1431,7 +1446,7 @@ export const blocks32c: Block[] = [
         "$w'$ — the whole outer double column",
       ],
       answer: 2,
-      explain: "The corner cells $m_0$, $m_2$, $m_8$, $m_{10}$ all have $y = 0$ and $w = 0$, and a 1-group complements its constant-0 variables: $y'w'$, two literals for four cells. Option 0 flips the wrong bit — $y'w$ is the term of the edge-middle quad $\\{1, 3, 9, 11\\}$, which in $F$ is a set of zeros, not ones. Option 1 keeps $y$ uncomplemented, which would place the group inside the middle rows, not at the corners. Option 3 is backwards: $x$ and $z$ are exactly the variables that vary across the corners and therefore drop. Option 4 names the eight-cell outer double column — the wrong size entirely: once the octet takes the middle rows, exactly four 1s remain, and a four-cell group keeps two literals, not one.",
+      explain: "The corner cells $m_0$, $m_2$, $m_8$, $m_{10}$ all have $y = 0$ and $w = 0$. A 1-group complements its constant-0 variables: $y'w'$, two literals for four cells. Option 0 flips the wrong bit — $y'w$ is the term of the edge-middle quad $\\{1, 3, 9, 11\\}$, which in $F$ is a set of zeros, not ones. Option 1 keeps $y$ uncomplemented; that would place the group inside the middle rows, not at the corners. Option 3 is backwards: $x$ and $z$ are exactly the variables that vary across the corners, so they drop. Option 4 names the eight-cell outer double column — the wrong size entirely. Once the octet takes the middle rows, exactly four 1s remain. A four-cell group keeps two literals, not one.",
     },
     {
       q: 'To read a minimal product-of-sums from a Karnaugh map, the correct procedure is:',
@@ -1443,7 +1458,7 @@ export const blocks32c: Block[] = [
         'expand the function to canonical $\\Sigma m$ form first, then convert every minterm to a maxterm',
       ],
       answer: 1,
-      explain: "Grouping the 0s treats them as the ones of the complement; reading that map as a minimal SOP gives $H'$, and De Morgan converts each product into one sum — the minimal POS. That is exactly how $H = (x + y)(z + w')$ was read from the quads $\\{0,1,2,3\\}$ and $\\{1,5,9,13\\}$. Option 0 is broken twice: complementing each product of the 1s-SOP describes the complement function, not $H$, and term-by-term complementing is not how functions complement. Option 2 invents a restriction — quads and octets of 1s are preferred whenever the SOP side wins. Option 3 inverts the sign law: on a 0-group, a constant-0 variable enters the sum uncomplemented and a constant-1 variable complemented — the classic slip. Option 4 walks the wrong way: canonical expansion grows the expression, and minimization is precisely the walk back down.",
+      explain: "Grouping the 0s treats them as the ones of the complement. Reading that map as a minimal SOP gives $H'$. De Morgan converts each product into one sum — the minimal POS. That is exactly how $H = (x + y)(z + w')$ was read from the quads $\\{0,1,2,3\\}$ and $\\{1,5,9,13\\}$. Option 0 is broken twice: complementing each product of the 1s-SOP describes the complement function, not $H$, and term-by-term complementing is not how functions complement. Option 2 invents a restriction — quads and octets of 1s are preferred whenever the SOP side wins. Option 3 inverts the sign law: on a 0-group, a constant-0 variable enters the sum uncomplemented and a constant-1 variable complemented — the classic slip. Option 4 walks the wrong way: canonical expansion grows the expression, and minimization is precisely the walk back down.",
     },
     {
       q: 'On a five-variable map drawn as two 16-cell layers ($A = 0$ and $A = 1$), a candidate group occupies the same cells on both layers. The correct reading is:',
@@ -1455,7 +1470,7 @@ export const blocks32c: Block[] = [
         "the term must carry both $A$ and $A'$ as insurance",
       ],
       answer: 0,
-      explain: "Mirror-symmetric cells — the same $(x, y, z, w)$ cell on both layers — differ only in $A$ and are adjacent, so a group spanning both copies is one legal group with $A$ eliminated: $K_2$'s $z = 0, w = 0$ column exists on both layers and merges into the single octet term $z'w'$. Option 1 denies the mirror adjacency that defines the layered map. Option 2 double-counts: the merged group is one group, and reading it twice would duplicate a term. Option 3 drops the wrong variables — $z$ and $w$ are constant on that quad precisely so they can remain in the term; $A$ is the one that varies across the merge. Option 4 is nonsense twice over: a term carrying both $A$ and $A'$ is never minimal, and the merge is exactly the situation in which $A$ disappears.",
+      explain: "Mirror-symmetric cells — the same $(x, y, z, w)$ cell on both layers — differ only in $A$ and are adjacent. So a group spanning both copies is one legal group, with $A$ eliminated. $K_2$'s $z = 0, w = 0$ column exists on both layers and merges into the single octet term $z'w'$. Option 1 denies the mirror adjacency that defines the layered map. Option 2 double-counts: the merged group is one group, and reading it twice would duplicate a term. Option 3 drops the wrong variables — $z$ and $w$ are constant on that quad precisely so they can remain in the term; $A$ is the one that varies across the merge. Option 4 is nonsense twice over. A term carrying both $A$ and $A'$ is never minimal, and the merge is exactly the situation in which $A$ disappears.",
     },
     {
       q: 'For $H$ with ones $\\Sigma(4, 6, 7, 8, 10, 11, 12, 14, 15)$ and zeros $\\Sigma(0, 1, 2, 3, 5, 9, 13)$, the engine\'s brute-force minimal SOP of the ones costs 8 literals. The product-of-sums read from the 0s costs:',
@@ -1467,29 +1482,29 @@ export const blocks32c: Block[] = [
         '8 literals — the two dresses always tie',
       ],
       answer: 3,
-      explain: "The seven 0s form two quads — the top row $\\{0, 1, 2, 3\\}$ reading $(x + y)$ and the second column $\\{1, 5, 9, 13\\}$ reading $(z + w')$ — so $H = (x + y)(z + w')$ at $2 \\times 2 = 4$ literals, engine-verified on all 16 rows. Option 0 is impossible: a single sum term would have to cover all seven 0s as one group, and no legal group of seven cells exists. Option 1 misprices a pair — in four variables a pair keeps three literals, and in any case the zeros contain no pair that is not inside a quad. Option 2 invents a discount; literal counts do not subtract shared cells — the shared cell $m_1$ is simply covered twice, legally. Option 4 denies the entire point of two-population pricing: the dresses price independently, and here the zeros win 8 to 4.",
+      explain: "The seven 0s form two quads. The top row $\\{0, 1, 2, 3\\}$ reads $(x + y)$. The second column $\\{1, 5, 9, 13\\}$ reads $(z + w')$. So $H = (x + y)(z + w')$ at $2 \\times 2 = 4$ literals, engine-verified on all 16 rows. Option 0 is impossible: a single sum term would have to cover all seven 0s as one group, and no legal group of seven cells exists. Option 1 misprices a pair — in four variables a pair keeps three literals, and in any case the zeros contain no pair that is not inside a quad. Option 2 invents a discount; literal counts do not subtract shared cells — the shared cell $m_1$ is simply covered twice, legally. Option 4 denies the whole point of two-population pricing: the dresses price independently, and here the zeros win 8 to 4.",
     },
   ] },
 
   { kind: 'exercises', title: 'Exercises', sets: [
     { level: 'L1', questions: [
       {
-        q: 'On the four-variable map — rows $xy$ in Gray order 00, 01, 11, 10; columns $zw$ in Gray order 00, 01, 11, 10; cell value $8x + 4y + 2z + w$ — locate $m_5$, $m_{10}$ and $m_{13}$ by row and column, then list the four neighbours of each.',
+        q: 'On the four-variable map — rows $xy$ in Gray order 00, 01, 11, 10; columns $zw$ in Gray order 00, 01, 11, 10; cell value $8x + 4y + 2z + w$ — find where $m_5$, $m_{10}$ and $m_{13}$ live (row and column), then list the four neighbours of each.',
         solution: [
           'Take $m_5 = 0101$: $y = 1$ puts it in row $xy = 01$, and $z = 0$, $w = 1$ put it in column $zw = 01$ — second row, second column.',
-          'So, its neighbours are the four cells one flip away: $m_1$ above (row 00, same column), $m_{13}$ below (row 11, same column), $m_4$ left (column 00), $m_7$ right (column 11) — no wraparound needed.',
+          'So, its neighbours are the four cells one flip away: $m_1$ above (row 00, same column), $m_{13}$ below (row 11, same column), $m_4$ left (column 00), $m_7$ right (column 11). No wraparound needed.',
           'Now, $m_{10} = 1010$: row $xy = 10$ (bottom), column $zw = 10$ (rightmost) — a corner cell.',
-          'So, its neighbours wrap twice: $m_{14}$ above (row 11), $m_2$ below (row 00, wrapping past the bottom edge), $m_{11}$ left (column 11), $m_8$ right (column 00, wrapping past the right edge) — a corner collects two wraparound adjacencies.',
+          'So, its neighbours wrap twice: $m_{14}$ above (row 11), $m_2$ below (row 00, wrapping past the bottom edge), $m_{11}$ left (column 11), $m_8$ right (column 00, wrapping past the right edge). A corner collects two wraparound adjacencies.',
           'Check $m_{13} = 1101$: row $xy = 11$, column $zw = 01$ — neighbours $m_5$ above (row 01), $m_9$ below (row 10), $m_{12}$ left (column 00), $m_{15}$ right (column 11).',
-          'Hence every cell, corner or not, has exactly four neighbours — one per variable flipped — and the corners simply gather theirs across the map\'s glued edges.',
+          'Hence every cell, corner or not, has exactly four neighbours — one per variable flipped. The corners simply gather theirs across the map\'s glued edges.',
         ],
         answer: '$m_5$: row 01, column 01, neighbours $\\{m_1, m_{13}, m_4, m_7\\}$; $m_{10}$: row 10, column 10, neighbours $\\{m_{14}, m_2, m_{11}, m_8\\}$; $m_{13}$: row 11, column 01, neighbours $\\{m_5, m_9, m_{12}, m_{15}\\}$.',
       },
       {
-        q: 'State which four minterms make up the corner quad of the four-variable map, derive the quad\'s term from the constant variables, verify that $m_{10}$ lies in it, and price the alternative of reading the corners as two separate pairs.',
+        q: 'Name the four minterms that make up the corner quad of the four-variable map. Derive the quad\'s term from the constant variables. Verify that $m_{10}$ lies in it. Then price the alternative — reading the corners as two separate pairs.',
         solution: [
           'Take the four corner cells: $m_0$ (row 00, column 00), $m_2$ (row 00, column 10), $m_8$ (row 10, column 00), $m_{10}$ (row 10, column 10).',
-          "So, read the constants: every corner has $y = 0$ (rows 00 and 10 both carry $y = 0$) and $w = 0$ (columns 00 and 10 both carry $w = 0$), while $x$ and $z$ take all four combinations — exactly the two variables a quad eliminates.",
+          "So, read the constants: every corner has $y = 0$ (rows 00 and 10 both carry $y = 0$) and $w = 0$ (columns 00 and 10 both carry $w = 0$). Meanwhile $x$ and $z$ take all four combinations — exactly the two variables a quad eliminates.",
           'Now, write the term: a 1-group complements its constant-0 variables, so the quad reads $y\'w\'$ — two literals for four cells.',
           'Check $m_{10} = 1010$: $y = 0$ and $w = 0$, so $y\'w\' = 1 \\cdot 1 = 1$ — the bottom-right corner is covered.',
           'Now, price the naive route: pairing $m_0$ with $m_2$ (differing in $z$) reads $x\'y\'w\'$, and pairing $m_8$ with $m_{10}$ reads $xy\'w\'$ — three literals each, six in total for the same four cells.',
@@ -1500,10 +1515,10 @@ export const blocks32c: Block[] = [
     ] },
     { level: 'L2', questions: [
       {
-        q: 'Place $H = \\Sigma(4, 6, 7, 8, 10, 11, 12, 14, 15)$ on the four-variable map, find every quad of 1s, run the essentiality census, and read the minimal SOP of the ones; then say which population a designer should ship.',
+        q: 'Place $H = \\Sigma(4, 6, 7, 8, 10, 11, 12, 14, 15)$ on the four-variable map. Find every quad of 1s. Run the essentiality census. Read the minimal SOP of the ones. Then say which population a designer should ship.',
         solution: [
-          'Take the nine 1s and place them: rows $xy = 01$ and $xy = 11$ carry the pattern 1, 0, 1, 1 (cells $m_4$, $m_5$, $m_7$, $m_6$ and $m_{12}$, $m_{13}$, $m_{15}$, $m_{14}$), row $xy = 10$ carries 1, 0, 1, 1 ($m_8$, $m_9$, $m_{11}$, $m_{10}$), and the top row is all 0s.',
-          "So, scan for quads: $yw' = \\{4, 6, 12, 14\\}$ (middle rows × outer columns, wrapping), $yz = \\{6, 7, 14, 15\\}$ (middle rows × right columns), $xw' = \\{8, 10, 12, 14\\}$ (bottom two rows × outer columns, also wrapping), $xz = \\{10, 11, 14, 15\\}$ (the bottom-right block) — and no octet exists, since no two adjacent rows or wraparound-adjacent columns are full of 1s.",
+          'Take the nine 1s and place them: rows $xy = 01$ and $xy = 11$ carry the pattern 1, 0, 1, 1 (cells $m_4$, $m_5$, $m_7$, $m_6$ and $m_{12}$, $m_{13}$, $m_{15}$, $m_{14}$). Row $xy = 10$ carries 1, 0, 1, 1 ($m_8$, $m_9$, $m_{11}$, $m_{10}$). The top row is all 0s.',
+          "So, scan for quads: $yw' = \\{4, 6, 12, 14\\}$ (middle rows × outer columns, wrapping), $yz = \\{6, 7, 14, 15\\}$ (middle rows × right columns), $xw' = \\{8, 10, 12, 14\\}$ (bottom two rows × outer columns, also wrapping), $xz = \\{10, 11, 14, 15\\}$ (the bottom-right block). No octet exists: no two adjacent rows or wraparound-adjacent columns are full of 1s.",
           'Now, the census: $m_4$ sits in exactly one quad, $yw\'$; $m_7$ sits only in $yz$; $m_8$ only in $xw\'$; $m_{11}$ only in $xz$ — four census 1s, so all four quads are essential and the cover is forced.',
           'Check the union: $\\{4, 6, 12, 14\\} \\cup \\{6, 7, 14, 15\\} \\cup \\{8, 10, 12, 14\\} \\cup \\{10, 11, 14, 15\\} = \\{4, 6, 7, 8, 10, 11, 12, 14, 15\\}$ — exactly the nine 1s, with $m_{14}$ shared by all four quads.',
           "Hence the minimal SOP of the ones is $yw' + yz + xw' + xz$ — four terms, eight literals, the engine's brute-force minimum.",
@@ -1511,11 +1526,11 @@ export const blocks32c: Block[] = [
         ],
         answer: "$yw' + yz + xw' + xz$ — 8 literals, all four quads essential (census 1s $m_4$, $m_7$, $m_8$, $m_{11}$); the 0-population's POS $(x + y)(z + w')$ at 4 literals is the form to ship.",
         figures: [
-          { caption: "H's ones on the four-variable map with the census 1s $m_4$, $m_7$, $m_8$, $m_{11}$ ringed, and the four essential quads $yw'$, $yz$, $xw'$, $xz$ drawn one mini-map each — together tiling all nine 1s at 8 literals.", svg: dld32HOnesSvg() },
+          { caption: "H's ones on the four-variable map. The census 1s $m_4$, $m_7$, $m_8$, $m_{11}$ are ringed. The four essential quads $yw'$, $yz$, $xw'$, $xz$ are drawn one mini-map each — together tiling all nine 1s at 8 literals.", svg: dld32HOnesSvg() },
         ],
       },
       {
-        q: "For the same $H$, take the 0-quad $\\{1, 5, 9, 13\\}$: expand $m_1$, $m_5$, $m_9$ and $m_{13}$ into maxterms, combine them step by step into a single sum term, and confirm the result obeys the maxterm sign law.",
+        q: "For the same $H$, take the 0-quad $\\{1, 5, 9, 13\\}$. Expand $m_1$, $m_5$, $m_9$ and $m_{13}$ into maxterms. Combine them step by step into a single sum term. Confirm the result obeys the maxterm sign law.",
         solution: [
           'Take the four cells: $m_1 = 0001$, $m_5 = 0101$, $m_9 = 1001$, $m_{13} = 1101$ — the whole column $zw = 01$, so $z = 0$ and $w = 1$ throughout while $x$ and $y$ vary.',
           "So, write the maxterms (a variable is uncomplemented where its bit is 0): $M_1 = x + y + z + w'$, $M_5 = x + y' + z + w'$, $M_9 = x' + y + z + w'$, $M_{13} = x' + y' + z + w'$.",
@@ -1526,28 +1541,28 @@ export const blocks32c: Block[] = [
         ],
         answer: "$(M_1)(M_5)(M_9)(M_{13}) = (z + w')$; the sign law holds — $z = 0$ enters as $z$, $w = 1$ enters as $w'$ — and with $(x + y)$ from $\\{0, 1, 2, 3\\}$, $H = (x + y)(z + w')$.",
         figures: [
-          { caption: "The 0-quad $\\{1, 5, 9, 13\\}$ on H's zero-map with the four maxterms $M_1$, $M_5$, $M_9$, $M_{13}$ collapsing in two pair-steps to the single sum $(z + w')$, with the sign law boxed beside the chain.", svg: dld32MaxtermSvg() },
+          { caption: "The 0-quad $\\{1, 5, 9, 13\\}$ on H's zero-map. The four maxterms $M_1$, $M_5$, $M_9$, $M_{13}$ collapse in two pair-steps to the single sum $(z + w')$. The sign law is boxed beside the chain.", svg: dld32MaxtermSvg() },
         ],
       },
       {
-        q: "A classmate reads $E = \\Sigma(0, 2, 3, 6, 7, 8, 10, 11, 14, 15)$ as the $z$-octet plus the two pairs $\\{m_0, m_2\\}$ and $\\{m_8, m_{10}\\}$. Diagnose the error, prove the correct group is essential, and give E's minimal SOP.",
+        q: "A classmate reads $E = \\Sigma(0, 2, 3, 6, 7, 8, 10, 11, 14, 15)$ as the $z$-octet plus the two pairs $\\{m_0, m_2\\}$ and $\\{m_8, m_{10}\\}$. Find the mistake. Prove the correct group is essential. Then give E's minimal SOP.",
         solution: [
           "Take the classmate's leftovers: after the $z$-octet $\\{2, 3, 6, 7, 10, 11, 14, 15\\}$, the ones $m_0$ and $m_8$ remain, and they were paired as $\\{m_0, m_2\\} = x'y'w'$ and $\\{m_8, m_{10}\\} = xy'w'$ — six literals for four cells.",
-          'So, diagnose: the four cells $\\{0, 2, 8, 10\\}$ are the map\'s four corners, and the corners form one legal quad — the two pairs tile it exactly.',
-          "Now, prove the quad cannot grow: the outer-column octet (all the $w = 0$ cells) is blocked by the 0s at $m_4$ and $m_{12}$, and the outer-row octet is blocked by the 0s at $m_1$ and $m_9$ — so $y'w'$ is a prime implicant.",
-          'Now, the census: $m_0$\'s pairs $\\{0, 2\\}$ and $\\{0, 8\\}$ are both swallowed by the quad, so $m_0$ lies in exactly one prime implicant; the identical walk at $m_8$ gives the same verdict — the corner quad is essential, not merely available.',
+          'So, diagnose: the four cells $\\{0, 2, 8, 10\\}$ are the map\'s four corners. The corners form one legal quad — the two pairs tile it exactly.',
+          "Now, prove the quad cannot grow: the outer-column octet (all the $w = 0$ cells) is blocked by the 0s at $m_4$ and $m_{12}$. The outer-row octet is blocked by the 0s at $m_1$ and $m_9$. So $y'w'$ is a prime implicant.",
+          'Now, the census: $m_0$\'s pairs $\\{0, 2\\}$ and $\\{0, 8\\}$ are both swallowed by the quad, so $m_0$ lies in exactly one prime implicant. The identical walk at $m_8$ gives the same verdict — the corner quad is essential, not merely available.',
           'Check the price: the pairwise reading costs $3 + 3 = 6$ literals where the quad costs 2 — a saving of 4 literals for one stroke of the pen.',
           "Hence $E = z + y'w'$ at $1 + 2 = 3$ literals, engine-verified on all 16 rows — the octet plus the essential corners.",
         ],
         answer: "Error: two pairs instead of the corner quad. The quad $y'w'$ is prime (growth blocked by the 0s at $m_1$, $m_4$, $m_9$, $m_{12}$) and essential ($m_0$ and $m_8$ each lie in exactly one prime implicant); $E = z + y'w'$, 3 literals.",
         figures: [
-          { caption: "E on the four-variable map: the $z$ octet spans the two right columns, the essential corner quad $y'w'$ sits at the four corners, and the dashed flags mark $m_0$ and $m_8$ — the two 1s whose only prime implicant is the corner quad, which is what forces it into every cover.", svg: dld32EMapSvg() },
+          { caption: "E on the four-variable map. The $z$ octet spans the two right columns. The essential corner quad $y'w'$ sits at the four corners. The dashed flags mark $m_0$ and $m_8$ — the two 1s whose only prime implicant is the corner quad, which is what forces it into every cover.", svg: dld32EMapSvg() },
         ],
       },
     ] },
     { level: 'L3', questions: [
       {
-        q: 'The five-variable witness $K_2 = \\Sigma(0, 3, 4, 7, 8, 12, 16, 20, 24, 28)$ is drawn as two 16-cell layers. Split the ones by layer, show which group merges across the mirror and which must carry the layer literal, and assemble the engine-verified reading.',
+        q: 'The five-variable witness $K_2 = \\Sigma(0, 3, 4, 7, 8, 12, 16, 20, 24, 28)$ is drawn as two 16-cell layers. Split the ones by layer. Show which group merges across the mirror, and which must carry the layer literal. Then assemble the engine-verified reading.',
         solution: [
           'Take the split by the weight-16 variable $A$: layer $A = 0$ carries the ones $\\{0, 3, 4, 7, 8, 12\\}$, and layer $A = 1$ carries $\\{16, 20, 24, 28\\}$ — within layer $A = 1$ those are the cells 0, 4, 8, 12 of that layer\'s own map.',
           'So, hunt the mirror group: the column $z = 0$, $w = 0$ — cells $\\{0, 4, 8, 12\\}$ — is all 1s on layer $A = 0$, and the same column is all 1s on layer $A = 1$.',
@@ -1559,7 +1574,7 @@ export const blocks32c: Block[] = [
         answer: "Layer $A = 0$: $\\{0, 3, 4, 7, 8, 12\\}$; layer $A = 1$: $\\{16, 20, 24, 28\\}$; the mirror octet merges to $z'w'$ ($A$ drops) and the layer-0 pair stays $A'x'zw$ ($m_{19} = 0$ blocks the cross-layer merge); $K_2 = z'w' + A'x'zw$ on all 32 rows.",
       },
       {
-        q: 'A six-variable function must be minimized. Explain the four-layer map arrangement, count the neighbours of a single cell, and argue honestly why most engineers abandon the map at this scale — naming the method that takes over.',
+        q: 'A six-variable function must be minimized. Explain the four-layer map arrangement. Count the neighbours of a single cell. Then argue honestly why most engineers abandon the map at this scale — and name the method that takes over.',
         solution: [
           'Take the census of cells: six variables means $2^6 = 64$ cells, drawn as four 16-cell layers indexed by the two new variables in Gray order — 00, 01, 11, 10.',
           'So, count a cell\'s neighbours: the four in-layer ones (left, right, up, down with wraparound) plus one mirror neighbour for each new variable — flipping $A$ reaches the Gray-adjacent layer one way, flipping $B$ the other — six neighbours in all, one per variable.',
@@ -1573,6 +1588,17 @@ export const blocks32c: Block[] = [
     ] },
   ] },
 ]
+
+export const lesson32: Lesson = {
+  id: 'dld-four-variable-maps-beyond',
+  number: '3.2',
+  title: 'Four-Variable Maps and Beyond',
+  concepts: ['the four-variable map', 'Gray rows and columns', 'the four-corner quad', 'octet readings', 'product-of-sums simplification by grouping zeros', 'maxterm reading', 'five-variable maps as layers', 'six-variable maps', 'when the map stops being the right tool'],
+  objectives: ['lay out any four-variable function on the map and read its minimal SOP', 'read the 0-groups as a minimal POS via complementation', 'explain why all four corners form a legal quad', 'extend the layer idea to five and six variables honestly'],
+  prerequisites: ['dld-map-method-two-three-vars', 'dld-canonical-standard-forms'],
+  sources: ['cs-dld-mano-ch3', 'cs-dld-nptel-kmap-qm'],
+  blocks: [...blocks32a, ...blocks32b, ...blocks32c],
+}
 
 // ==================== seat 3.3 — part-dld33-a.ts ====================
 
@@ -1867,27 +1893,27 @@ export function dld33BubblePushSvg(): string {
 export const blocks33a: Block[] = [
   {
     kind: 'para',
-    text: "Seat 2.4 ended its gate census with a promise: NAND and NOR are universal, and each one, alone, can build every Boolean function there is. Seats 3.1 and 3.2 delivered the other half of the bargain — the map method that squeezes a truth table down to its minimal sum-of-products or product-of-sums form. This seat is where the two halves shake hands. An expression like $x'y' + yz' + xz$ is minimal *algebra*, but nobody etches algebra; what gets manufactured is gates, wires and pins. The question this lesson answers is therefore a strictly practical one: given the minimal form, how do I wire it from the gates that are actually cheapest to buy?",
+    text: "Seat 2.4 ended its gate census with a promise. NAND and NOR are universal. That big word means: each one, all by itself, can build every Boolean function there is. A **NAND** is an AND gate that says no at the end. A **NOR** is an OR gate that says no at the end. Seats 3.1 and 3.2 delivered the other half of the bargain. They gave you the **map method** — a picture game that squeezes a truth table down to its minimal sum-of-products or product-of-sums form. This seat is where the two halves shake hands. Look at a small formula like $x'y' + yz' + xz$. On paper it is minimal *algebra*. But nobody etches algebra. What gets manufactured is gates, wires and pins. So this lesson answers a strictly practical question: you hold the minimal form — how do you wire it from the gates that are actually cheapest to buy?",
   },
   {
     kind: 'para',
-    text: "The economics behind that question is real. A fabrication run, a parts room or a teaching laboratory stocks gate *types*, and every distinct type on a circuit's bill of materials is a separate line: a separate package to purchase, a separate test procedure to qualify, a separate page of documentation, and — in the era when this discipline was forged — a separate mask set on the production line. A circuit built from one gate type only, where every package on the board carries the same part number, is cheaper to stock, faster to test, simpler to lay out and easier to debug, because a single spare of one kind repairs anything. The two conversion laws at the heart of this seat exist precisely to cash in that economics: they are the bridge from the mathematician's minimal expression to the production engineer's one-part-number board.",
+    text: "The economics behind that question is real. Picture a parts room, like a toy shop with shelves. It stocks gate *types*, and every distinct type on a circuit's bill of materials is a separate line. One more package to purchase. One more test procedure to qualify. One more page of documentation. And — in the era when this discipline was forged — one more mask set on the production line. Now picture a circuit built from one gate type only. Every package on the board carries the same part number. That board is cheaper to stock. It is faster to test. It is simpler to lay out. And it is easier to debug, because a single spare of one kind repairs anything. The two conversion laws at the heart of this seat exist precisely to cash in that economics. They are the bridge from the mathematician's minimal expression to the production engineer's one-part-number board.",
   },
   {
     kind: 'callout',
     tone: 'historical',
     title: 'The 7400: the gate that filled the parts rooms',
-    text: "When Texas Instruments pushed the 54/74 transistor–transistor-logic families into the market in the mid-1960s, the simplest member of the series — one package holding four independent two-input NAND gates — became the workhorse of an entire generation of digital design, and by most industry accounts the best-selling logic integrated circuit ever made. Eight input pins, four output pins, power and ground: fourteen pins of pure NAND. Boards were laid out so that a single spare 7400 could repair nearly any fault, and 'standardise on NAND' became honest inventory policy in laboratories on every continent. The economics this seat explains is not a textbook abstraction — it is the reason that chip existed.",
+    text: "In the mid-1960s, Texas Instruments pushed the 54/74 transistor–transistor-logic families into the market. The simplest member of the series was one package holding four independent two-input NAND gates. It became the workhorse of an entire generation of digital design. By most industry accounts, it is the best-selling logic integrated circuit ever made. Count its pins: eight input pins, four output pins, power and ground — fourteen pins of pure NAND. Boards were laid out so that a single spare 7400 could repair nearly any fault. 'Standardise on NAND' became honest inventory policy in laboratories on every continent. The economics this seat explains is not a textbook abstraction. It is the reason that chip existed.",
   },
   {
     kind: 'para',
-    text: "One caution before the machinery starts, because it saves an hour of confused debugging later: converting to NAND-NAND does not change the function, and it does not change the minimal form — it changes the *drawing*. The expression $x'y' + yz' + xz$ stays exactly what it is; what changes is which physical gates realize it. Every conversion in this seat is an identity, engine-verified as equality on every row of the truth table, never a simplification. When we say the AND-OR circuit and the NAND-NAND circuit are the same circuit, we mean it literally: same truth table, same minterms, same everything. The map gave you the smallest expression; this seat gives you the cheapest wiring of that expression.",
+    text: "One caution before the machinery starts, because it saves an hour of confused debugging later. Converting to NAND-NAND does not change the function. It does not change the minimal form either. It changes the *drawing*. The expression $x'y' + yz' + xz$ stays exactly what it is. What changes is which physical gates realize it. Every conversion in this seat is an identity, engine-verified as equality on every row of the truth table. It is never a simplification. When we say the AND-OR circuit and the NAND-NAND circuit are the same circuit, we mean it literally: same truth table, same minterms, same everything. The map gave you the smallest expression. This seat gives you the cheapest wiring of that expression.",
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'De Morgan is a wiring diagram',
-    text: "Read $(ab)' = a' + b'$ backwards and it stops being an algebra exercise and becomes a drawing instruction. A NAND — an AND shape whose output is inverted — is equally an OR shape whose inputs are inverted; a NOR — an OR shape with an inverted output — is equally an AND shape with inverted inputs. Every conversion law in this lesson is De Morgan's pair of theorems from seat 2.2, applied to a schematic instead of to a formula. Master the two identities and this seat has no new mathematics in it at all — only craft.",
+    text: "Read $(ab)' = a' + b'$ backwards, and it stops being an algebra exercise. It becomes a drawing instruction. A NAND — an AND shape whose output is inverted — is equally an OR shape whose inputs are inverted. A NOR — an OR shape with an inverted output — is equally an AND shape with inverted inputs. Every conversion law in this lesson is De Morgan's pair of theorems from seat 2.2, applied to a schematic instead of to a formula. Master the two identities, and this seat has no new mathematics in it at all. Only craft.",
   },
   {
     kind: 'heading',
@@ -1895,13 +1921,13 @@ export const blocks33a: Block[] = [
   },
   {
     kind: 'para',
-    text: "Start with the shape every minimal SOP expression wears. A sum of products — $AB + CD$ in the abstract, or our flagship $x'y' + yz' + xz$ in the concrete — is realized by a **two-level implementation**: a first level of AND gates, one per product term, all feeding a single second-level OR gate that sums them. Textbooks call this the **AND-OR structure**, and seats 3.1 and 3.2 spent their entire length manufacturing expressions that fit it, because a minimal SOP is the natural output of grouping 1s on a map. The two-level law says this structure has a twin made of one gate type: replace every AND with a NAND and the OR with a NAND, and — provided the details are handled honestly — the output does not move.",
+    text: "Start with the shape every minimal SOP expression wears. Here is a kitchen picture first. Each little bowl of ingredients gets chopped on its own board. Then every bowl pours into one big mixing bowl. That is the whole circuit. A sum of products — $AB + CD$ in the abstract, or our flagship $x'y' + yz' + xz$ in the concrete — is realized by a **two-level implementation**. The name means: every input signal passes through at most two gates before reaching the output. A first level of AND gates, one per product term, all feeding a single second-level OR gate that sums them. Textbooks call this the **AND-OR structure**. Seats 3.1 and 3.2 spent their entire length manufacturing expressions that fit it, because a minimal SOP is the natural output of grouping 1s on a map. The two-level law says this structure has a twin made of one gate type. Replace every AND with a NAND and the OR with a NAND. Provided the details are handled honestly, the output does not move.",
   },
   {
     kind: 'callout',
     tone: 'definition',
     title: 'Two-level structures: AND-OR and OR-AND',
-    text: "A **two-level implementation** is a circuit in which every input signal passes through at most two gates before reaching the output. The **AND-OR structure** (a level of ANDs into an OR) realizes a sum of products; the **OR-AND structure** (a level of ORs into an AND) realizes a product of sums. Input bubbles — small inversion circles on incoming wires — may supply complemented literals without counting as a level. Two-level circuits are the fastest shape a Boolean function can wear, which is why the silicon industry built whole product families around them.",
+    text: "A **two-level implementation** is a circuit in which every input signal passes through at most two gates before reaching the output. The **AND-OR structure** (a level of ANDs into an OR) realizes a sum of products; the **OR-AND structure** (a level of ORs into an AND) realizes a product of sums. Input bubbles — small inversion circles on incoming wires — may supply complemented literals without counting as a level. Two-level circuits are the fastest shape a Boolean function can wear, which is why the silicon industry built whole product families around them. In five-year-old words: a signal may hop one gate, then a second gate, and then it is at the door — never a third hop. The AND gates do the chopping, and one gate stirs everything together at the end. The little circles on the wires flip a yes into a no, and they ride free — they do not count as a hop.",
   },
   {
     kind: 'derivation',
@@ -1911,17 +1937,17 @@ export const blocks33a: Block[] = [
       {
         label: 'Insert a double complement',
         formula: "F = AB + CD = \\big((AB + CD)'\\big)'",
-        explanation: "double negation is the identity — seat 2.2's involution law. We add two inversions on purpose, so that one of them can travel.",
+        explanation: "double negation is the identity — seat 2.2's involution law. We add two inversions on purpose. One of them is about to travel.",
       },
       {
         label: 'Push inward with De Morgan',
         formula: "(AB + CD)' = (AB)' \\cdot (CD)'",
-        explanation: "the complement of a sum is the product of the complements — the second of the two De Morgan laws from seat 2.2.",
+        explanation: "the complement of a sum is the product of the complements — the second De Morgan law from seat 2.2.",
       },
       {
         label: 'Recognize the NAND shape',
         formula: "F = \\big((AB)' \\cdot (CD)'\\big)'",
-        explanation: "a gate that complements the product of its inputs is a NAND; here its inputs are the two complemented products.",
+        explanation: "a gate that complements the product of its inputs is a NAND. Here its inputs are the two complemented products.",
       },
     ],
     result: "F = AB + CD = NAND(NAND(A, B), NAND(C, D)) — the OR of products is a NAND of NANDs: one gate type, two levels, same truth table.",
@@ -1935,28 +1961,28 @@ export const blocks33a: Block[] = [
   {
     kind: 'figure',
     caption:
-      'The two-level law drawn twice. Above: the AND-OR reading of F = AB + CD — two AND gates feeding an OR. Below: the NAND-NAND twin — the same inputs feeding two NANDs (AND shapes with output bubbles), whose outputs enter a NAND drawn in its alternate portrait (an OR shape with input bubbles). Each first-level output bubble meets an output-stage input bubble — the dashed arcs mark the pairs — and each pair cancels, so the eye reads AB + CD flowing in. Bottom: the two portraits of one NAND package, joined by (ab)′ = a′ + b′.',
+      'The two-level law drawn twice. Above: the AND-OR reading of F = AB + CD — two AND gates feeding an OR. Below: the NAND-NAND twin — the same inputs feeding two NANDs (AND shapes with output bubbles), whose outputs enter a NAND drawn in its alternate portrait (an OR shape with input bubbles). Each first-level output bubble meets an output-stage input bubble — the dashed arcs mark the pairs. Each pair cancels, so the eye reads AB + CD flowing in. Bottom: the two portraits of one NAND package, joined by (ab)′ = a′ + b′.',
     svg: dld33TwoLevelLawSvg(),
   },
   {
     kind: 'para',
-    text: "Read the lower panel of the figure slowly, because the bubbles are doing all the work and every later section reuses this reading. The two first-level gates are drawn as AND shapes each carrying one small output bubble — the **primary portrait** of a NAND — so they deliver $(AB)'$ and $(CD)'$ to the middle of the diagram. The output stage is deliberately drawn in its **alternate portrait**, an OR shape with a bubble on each input: arriving signals pass those bubbles and are re-inverted, so the gate computes $AB + CD$ — exactly the function we wanted. And because each input bubble sits face to face with a first-level output bubble, the inversions pair up and annihilate visually: bubble meets bubble, two complements cancel, and the circuit *reads* like the plain AND-OR it replaces.",
+    text: "Now read the lower panel of the figure slowly. The bubbles are doing all the work, and every later section reuses this reading. The two first-level gates are drawn as AND shapes, each carrying one small output bubble. That is the **primary portrait** of a NAND. So they deliver $(AB)'$ and $(CD)'$ to the middle of the diagram. The output stage is deliberately drawn in its **alternate portrait** — an OR shape with a bubble on each input. Arriving signals pass those bubbles and are re-inverted. So the gate computes $AB + CD$, exactly the function we wanted. And each input bubble sits face to face with a first-level output bubble. The inversions pair up and annihilate visually: bubble meets bubble, two complements cancel. The circuit *reads* like the plain AND-OR it replaces.",
   },
   {
     kind: 'example',
     title: 'Illustration 1. Convert the cyclic flagship to NAND-NAND',
     steps: [
-      "Take the cyclic flagship from seat 3.1 — cover A, $F = x'y' + yz' + xz$, engine-verified as $\\Sigma(0, 1, 2, 5, 6, 7)$ on all 8 rows. Its AND-OR realization is three two-input AND gates, one per product term, feeding one three-input OR.",
+      "Take the cyclic flagship from seat 3.1 — cover A, $F = x'y' + yz' + xz$, engine-verified as $\\Sigma(0, 1, 2, 5, 6, 7)$ on all 8 rows. Its AND-OR realization is easy to picture. Three two-input AND gates chop, one per product term, and they feed one three-input OR.",
       "So, convert each AND to a NAND — keep the AND shape, add the output bubble — and convert the OR to a three-input NAND. The engine re-tagged exactly this net for us: a NAND-NAND wired over the three products $x'y'$, $yz'$ and $xz$ simulates equal to the cyclic $F$ on all 8 rows.",
-      "Now, place the complemented literals. The first product needs $x'$ and $y'$, the second needs $z'$, while $x$, $y$ and $z$ also arrive uncomplemented in the other terms — each variable is used in both polarities. Every complemented literal becomes a bubble on its incoming wire: three input bubbles in all, one per prime in the expression.",
-      "Check the census: 3 input bubbles + 3 two-input NANDs + 1 three-input NAND output stage, and nothing else — every gate on the board is a NAND. The engine's census of the sibling net, cover P of seat 3.1's witness G, reads 2 NOT (input bubbles) + 3 two-input NAND + 1 three-input NAND, because $z$ is never complemented in $xy' + x'z + yz$.",
-      "Hence the cyclic flagship runs on one gate type: four NAND packages replace three ANDs and an OR, the input bubbles ride along unchanged, and the truth table does not move — both nets are engine-verified equal to $F$ on all 8 rows.",
+      "Now, place the complemented literals. The first product needs $x'$ and $y'$. The second needs $z'$. Yet $x$, $y$ and $z$ also arrive uncomplemented in the other terms — each variable is used in both polarities. Every complemented literal becomes a bubble on its incoming wire: three input bubbles in all, one per prime in the expression.",
+      "Check the census: 3 input bubbles + 3 two-input NANDs + 1 three-input NAND output stage, and nothing else — every gate on the board is a NAND. The engine's census of the sibling net, cover P of seat 3.1's witness G, reads 2 NOT (input bubbles) + 3 two-input NAND + 1 three-input NAND. Why two bubbles and not three? Because $z$ is never complemented in $xy' + x'z + yz$.",
+      "Hence the cyclic flagship runs on one gate type. Four NAND packages replace three ANDs and an OR. The input bubbles ride along unchanged, and the truth table does not move — both nets are engine-verified equal to $F$ on all 8 rows.",
     ],
     answer: 'F = x′y′ + yz′ + xz as 3 two-input NANDs + 1 three-input NAND, with input bubbles for x′, y′ and z′ — all-NAND, engine-verified on all 8 rows',
   },
   {
     kind: 'table',
-    caption: "Two engine-pinned NAND-NAND conversions — the input-bubble column simply counts the expression's prime literals",
+    caption: "Two engine-pinned NAND-NAND conversions — the input-bubble column simply counts the prime literals in each expression",
     head: ['Pinned net', 'Expression', 'Input bubbles', 'First level', 'Output stage', 'Engine verdict'],
     rows: [
       ['cyclic cover A (seat 3.1 flagship F)', 'x′y′ + yz′ + xz', '3 — for x′, y′, z′', '3 two-input NAND', '1 three-input NAND', 'equal to F on all 8 rows'],
@@ -1965,21 +1991,21 @@ export const blocks33a: Block[] = [
   },
   {
     kind: 'para',
-    text: "The census table quietly contains a discipline worth making explicit, because examinations test it: the input-bubble column is not a designer's whim, it is a *count of the primes* in the expression being wired. Cover A carries three complemented literals, so its net carries three input bubbles; cover P carries two, so its net carries two — the engine's census line, 2 NOT plus 3 two-input NAND plus 1 three-input NAND, is literally the prime count of $xy' + x'z + yz$ read off as hardware. Notice also that both witnesses use every variable in both polarities somewhere — $x$ and $x'$ both appear in cover P — which means each input pin drives two wires, one plain and one bubbled. When you audit a NAND-NAND drawing, count primes, count bubbles, and the two numbers must agree.",
+    text: "The census table quietly contains a discipline worth making explicit, because examinations test it. The input-bubble column is not a designer's whim. It is a *count of the primes* in the expression being wired. Cover A carries three complemented literals, so its net carries three input bubbles. Cover P carries two, so its net carries two. The engine's census line — 2 NOT plus 3 two-input NAND plus 1 three-input NAND — is literally the prime count of $xy' + x'z + yz$ read off as hardware. Notice also that both witnesses use every variable in both polarities somewhere. In cover P, $x$ and $x'$ both appear. That means each input pin drives two wires, one plain and one bubbled. So when you audit a NAND-NAND drawing, count primes and count bubbles. The two numbers must agree.",
   },
   {
     kind: 'para',
-    text: "Now price the conversion the way a production engineer would. The AND-OR realization of the flagship needs three AND packages and one OR package — two gate *types* — plus inverters or bubbles for the three complemented literals. The NAND-NAND twin needs NAND packages and nothing else: one gate type, one line on the purchase order, one test fixture. Input width does complicate the census a little — a three-input output stage is a different package from the two-input kind, and the 74-series families sold each width as its own part number — but every width is still the same *logic behaviour*: a stockroom that carries NAND packages of width two and width three has standardized on a single gate. The saving is not in the gate count, which is identical; it is in the type count, which drops to one.",
+    text: "Now price the conversion the way a production engineer would. The AND-OR realization of the flagship needs three AND packages and one OR package — two gate *types* — plus inverters or bubbles for the three complemented literals. The NAND-NAND twin needs NAND packages and nothing else. One gate type. One line on the purchase order. One test fixture. Input width does complicate the census a little. A three-input output stage is a different package from the two-input kind, and the 74-series families sold each width as its own part number. But every width is still the same *logic behaviour*: a stockroom that carries NAND packages of width two and width three has standardized on a single gate. So where is the saving? Not in the gate count, which is identical. It is in the type count, which drops to one.",
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: "GATE's favourite wiring question",
-    text: "'Realize the following function using only NAND gates' is a standard item in the Digital Logic section of the GATE paper and in every university syllabus our banked references cover. The expected chain is exactly this seat's ladder: minimize first (seat 3.1 or 3.2), then convert with the two-level law, then draw with bubbles paired. The marks disappear in the details — a forgotten input bubble on a complemented literal, an output stage left without its bubble, or a NOR drawn where the algebra demands a NAND. Practise the census check: primes in, bubbles on the diagram, one number.",
+    text: "'Realize the following function using only NAND gates' is a standard item in the Digital Logic section of the GATE paper and in every university syllabus our banked references cover. The expected chain is exactly this seat's ladder. Minimize first (seat 3.1 or 3.2). Then convert with the two-level law. Then draw with bubbles paired. The marks disappear in the details — a forgotten input bubble on a complemented literal, an output stage left without its bubble, or a NOR drawn where the algebra demands a NAND. So practise the census check: primes in, bubbles on the diagram, one number.",
   },
   {
     kind: 'para',
-    text: "A fine print before the section closes, because it is the doorway to everything in the last third of this lesson: the law as proved is strictly **two-level**. It converts a level of ANDs feeding one OR, and nothing else — the moment a first-level output feeds anything other than the second level, or a third level appears, the straight replacement breaks and the truth table moves. Real circuits are routinely multilevel: seat 3.2's five-variable witness needed a layered reading, and the arithmetic blocks of chapter 4 will be deeply multilevel. Converting those to one gate type takes a more general craft — pushing inversion bubbles through the diagram gate by gate — and this seat builds that craft after the dual law and the package forms are in place. First, though, the drawing discipline that makes all-NAND schematics readable at all: the alternate graphic symbol.",
+    text: "A fine print before the section closes, because it is the doorway to everything in the last third of this lesson. The law as proved is strictly **two-level**. It converts a level of ANDs feeding one OR, and nothing else. The moment a first-level output feeds anything other than the second level, or a third level appears, the straight replacement breaks and the truth table moves. Real circuits are routinely multilevel. Seat 3.2's five-variable witness needed a layered reading. The arithmetic blocks of chapter 4 will be deeply multilevel. Converting those to one gate type takes a more general craft — pushing inversion bubbles through the diagram gate by gate. This seat builds that craft after the dual law and the package forms are in place. First, though, comes the drawing discipline that makes all-NAND schematics readable at all: the alternate graphic symbol.",
   },
 ]
 
@@ -1997,7 +2023,7 @@ export const blocks33b: Block[] = [
   },
   {
     kind: 'para',
-    text: "A logic gate is defined by what it *does*, not by how it is drawn, and De Morgan's laws guarantee that every inverting gate can be drawn two honest ways. The engine pins the anchor identity for us: $(ab)' = a' + b'$, verified equal on all 4 input rows. Read as hardware, the identity says that a gate which inverts the product of its inputs — a NAND — computes exactly what a gate which ORs the complements of its inputs computes. So the *same physical NAND package* may legitimately be sketched as an AND shape with a bubble on its output, or as an OR shape with a bubble on each input. The first is called the **primary portrait**, the second the **alternate graphic symbol**, and neither is more true than the other: they are two drawings of one piece of silicon.",
+    text: "A logic gate is defined by what it *does*, not by how it is drawn. And De Morgan's laws guarantee that every inverting gate can be drawn two honest ways. The engine pins the anchor identity for us: $(ab)' = a' + b'$, verified equal on all 4 input rows. Read as hardware, the identity says something friendly. A gate that inverts the product of its inputs — a NAND — computes exactly what a gate that ORs the complements of its inputs computes. So the *same physical NAND package* may legitimately be sketched two ways: as an AND shape with a bubble on its output, or as an OR shape with a bubble on each input. The first is called the **primary portrait**. The second is the **alternate graphic symbol**. Neither is more true than the other: they are two drawings of one piece of silicon.",
   },
   {
     kind: 'table',
@@ -2012,13 +2038,13 @@ export const blocks33b: Block[] = [
   },
   {
     kind: 'para',
-    text: "The table is worth one slow pass because it is the *entire* justification for everything drawn in this section. On the first three rows at least one input is 0, so the product $ab$ is 0, its complement is 1, and at least one complemented input is 1 to feed the OR — both columns read 1. On the last row both inputs are 1: the product is 1 and its complement collapses to 0, while both complemented inputs are 0 and their OR is 0 — both columns read 0. Four rows, four agreements, one identity — and therefore one gate with two portraits. The dual identity $(a + b)' = a' \\cdot b'$, which the engine family verifies the same way, gives the NOR its own pair of portraits: an OR shape with an output bubble, or an AND shape with a bubble on each input.",
+    text: "The table is worth one slow pass, because it is the *entire* justification for everything drawn in this section. Look at the first three rows. At least one input is 0 there. So the product $ab$ is 0, and its complement is 1. And at least one complemented input is 1 to feed the OR. Both columns read 1. Now the last row: both inputs are 1. The product is 1, so its complement collapses to 0. Both complemented inputs are 0, and their OR is 0. Both columns read 0. Four rows, four agreements, one identity — and therefore one gate with two portraits. The dual identity $(a + b)' = a' \\cdot b'$, which the engine family verifies the same way, gives the NOR its own pair of portraits. It wears an OR shape with an output bubble, or an AND shape with a bubble on each input.",
   },
   {
     kind: 'callout',
     tone: 'definition',
     title: 'The alternate graphic symbol',
-    text: "Every inverting gate has two standard drawings. The NAND is drawn either as an AND shape with an output bubble (computing $(ab)'$) or as an OR shape with input bubbles (computing $a' + b'$). The NOR is drawn either as an OR shape with an output bubble (computing $(a + b)'$) or as an AND shape with input bubbles (computing $a' \\cdot b'$). Both portraits of a gate describe the same package; choosing between them is a drawing decision, not a design decision.",
+    text: "Every inverting gate has two standard drawings. The NAND is drawn either as an AND shape with an output bubble (computing $(ab)'$) or as an OR shape with input bubbles (computing $a' + b'$). The NOR is drawn either as an OR shape with an output bubble (computing $(a + b)'$) or as an AND shape with input bubbles (computing $a' \\cdot b'$). Both portraits of a gate describe the same package; choosing between them is a drawing decision, not a design decision. In five-year-old words: the same Lego brick can be photographed from two sides. Flip the inputs at the door, or flip the result at the exit — De Morgan says those are the very same flip, so both drawings are honest.",
   },
   {
     kind: 'figure',
@@ -2028,21 +2054,21 @@ export const blocks33b: Block[] = [
   },
   {
     kind: 'para',
-    text: "Read the panel's two rows with the census table beside you and the equivalence stops being mysterious. In each row the left portrait carries its inversion at one place — the output — while the right portrait distributes the same inversion across the inputs; De Morgan is literally the rule for moving an inversion from one side of a gate shape to the other. Notice what does *not* change: the number of bubbles. A NAND wears exactly one bubble in either portrait, a NOR exactly one, and it is the bubble *count* that tells you a gate inverts — the shapes merely tell you where the inversion is drawn. That invariance is what makes the next idea legal.",
+    text: "Read the panel's two rows with the census table beside you, and the equivalence stops being mysterious. In each row the left portrait carries its inversion at one place — the output. The right portrait spreads the same inversion across the inputs. De Morgan is literally the rule for moving an inversion from one side of a gate shape to the other. Now notice what does *not* change: the number of bubbles. A NAND wears exactly one bubble in either portrait. A NOR wears exactly one too. It is the bubble *count* that tells you a gate inverts — the shapes merely tell you where the inversion is drawn. That invariance is what makes the next idea legal.",
   },
   {
     kind: 'para',
-    text: "The next idea is the drawing discipline that keeps all-NAND schematics readable, and it has a name engineers use without thinking: **bubble-to-bubble** reading. The rule is that bubbles should pair — an output bubble on one gate feeds an input bubble on the next, the two inversions cancel, and the eye follows the *unbroken logical signal* underneath the physical complemented wires. A drawing with paired bubbles reads like the plain AND-OR (or OR-AND) circuit it replaced, which is the whole point: the hardware is all-NAND, the reading is algebra. A drawing with unpaired bubbles is not wrong — it computes something — but what it computes is silently different from what the un-bubbled diagram would suggest, and that silent difference is where implementations go wrong.",
+    text: "The next idea is the drawing discipline that keeps all-NAND schematics readable. Engineers use it without thinking, and it has a name: **bubble-to-bubble** reading. The rule is that bubbles should pair. An output bubble on one gate feeds an input bubble on the next. The two inversions cancel, and the eye follows the *unbroken logical signal* underneath the physical complemented wires. A drawing with paired bubbles reads like the plain AND-OR (or OR-AND) circuit it replaced. That is the whole point: the hardware is all-NAND, the reading is algebra. A drawing with unpaired bubbles is not wrong — it computes something. But what it computes is silently different from what the un-bubbled diagram would suggest. That silent difference is where implementations go wrong.",
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The unpaired-bubble audit',
-    text: "Before trusting any converted circuit, run two boundary checks. At the inputs: every complemented literal in the expression must appear as exactly one input bubble on its wire — the primes of $x'y' + yz' + xz$ demand three bubbles, no more, no less. At the output: the final gate's output bubble must either pair with nothing (the function itself is complemented) or be accounted for in the reading. An unpaired bubble at either boundary is not a style flaw; it is a different function wearing your circuit's clothes.",
+    text: "Before trusting any converted circuit, run two boundary checks. At the inputs: every complemented literal in the expression must appear as exactly one input bubble on its wire. The primes of $x'y' + yz' + xz$ demand three bubbles — no more, no less. At the output: the final gate's output bubble must either pair with nothing (the function itself is complemented) or be accounted for in the reading. An unpaired bubble at either boundary is not a style flaw. It is a different function wearing your circuit's clothes.",
   },
   {
     kind: 'para',
-    text: "Now walk the flagship net again with these glasses on — it takes thirty seconds and cements the whole discipline. The NAND-NAND conversion of Illustration 1 has three first-level NANDs feeding a three-input NAND output stage. Redraw *only the output stage* in its alternate portrait: an OR shape with a bubble on each of its three inputs. Each of those input bubbles now sits face to face with a first-level output bubble, three pairs form, all three cancel — and the diagram suddenly reads aloud: $x'y'$ flows in the first wire, $yz'$ in the second, $xz$ in the third, an OR shape sums them, and the output is $F$. The hardware never changed; the drawing now tells the truth about the *logic* while the parts list tells the truth about the *silicon*. That double honesty — logic readable, silicon uniform — is the entire culture of this seat.",
+    text: "Now walk the flagship net again with these glasses on. It takes thirty seconds, and it cements the whole discipline. The NAND-NAND conversion of Illustration 1 has three first-level NANDs feeding a three-input NAND output stage. Redraw *only the output stage* in its alternate portrait: an OR shape with a bubble on each of its three inputs. Each of those input bubbles now sits face to face with a first-level output bubble. Three pairs form, and all three cancel. The diagram suddenly reads aloud: $x'y'$ flows in the first wire, $yz'$ in the second, $xz$ in the third. An OR shape sums them, and the output is $F$. The hardware never changed. The drawing now tells the truth about the *logic*, while the parts list tells the truth about the *silicon*. That double honesty — logic readable, silicon uniform — is the entire culture of this seat.",
   },
   {
     kind: 'heading',
@@ -2050,7 +2076,7 @@ export const blocks33b: Block[] = [
   },
   {
     kind: 'para',
-    text: "Everything just built for sums of products has a mirror image for products of sums, and seat 3.2 manufactured plenty of those: when a map's 0s group more tightly than its 1s, the winner is a POS expression like $H = (x + y)(z + w')$, and the natural circuit shape is a level of OR gates feeding one AND — the **OR-AND structure**. The **two-level NOR law** converts it to a single gate type, and the proof is the dual of the NAND proof, run with the other De Morgan law. No new idea is involved — that is what duality means — but the law deserves its own derivation, because the exam desk and the lab bench both punish people who apply the NAND law to a POS expression by reflex.",
+    text: "Everything just built for sums of products has a mirror image for products of sums. Seat 3.2 manufactured plenty of those. When a map's 0s group more tightly than its 1s, the winner is a POS expression like $H = (x + y)(z + w')$. The natural circuit shape is a level of OR gates feeding one AND — the **OR-AND structure**. The **two-level NOR law** converts it to a single gate type. The proof is the dual of the NAND proof, run with the other De Morgan law. No new idea is involved — that is what duality means. But the law deserves its own derivation, because the exam desk and the lab bench both punish people who apply the NAND law to a POS expression by reflex.",
   },
   {
     kind: 'derivation',
@@ -2070,7 +2096,7 @@ export const blocks33b: Block[] = [
       {
         label: 'Recognize the NOR shape',
         formula: "F = \\big((A + B)' + (C + D)'\\big)'",
-        explanation: "a gate that complements the sum of its inputs is a NOR; here its inputs are the two complemented sums.",
+        explanation: "a gate that complements the sum of its inputs is a NOR. Here its inputs are the two complemented sums.",
       },
     ],
     result: "F = (A + B)(C + D) = NOR(NOR(A, B), NOR(C, D)) — the product of sums is a NOR of NORs: one gate type, two levels, same truth table.",
@@ -2083,29 +2109,29 @@ export const blocks33b: Block[] = [
   },
   {
     kind: 'para',
-    text: "Walk the engine's own witness once, gate by gate. Take $G = (x + y')(x' + z)$ and its OR-AND circuit: one OR gate sums $x$ with $y'$, a second sums $x'$ with $z$, and an AND gate multiplies the two sums — with input bubbles on the $y$ and $x$ wires to supply the complemented literals. The NOR-NOR conversion replaces each OR with a NOR and the AND with a NOR: the first-level gates now deliver $(x + y')'$ and $(x' + z)'$, and the output stage computes $\\big((x + y')' + (x' + z)'\\big)' = (x + y')(x' + z)$ — the original function, reassembled from complements. The census mirrors Illustration 1 exactly: 2 input bubbles (for $x'$ and $y'$, the expression's primes) + 2 two-input NORs + 1 output NOR, one gate type, and the engine has simulated this very net equal to $G$ on all 8 rows.",
+    text: "Walk the engine's own witness once, gate by gate. Take $G = (x + y')(x' + z)$ and its OR-AND circuit. One OR gate sums $x$ with $y'$. A second sums $x'$ with $z$. And an AND gate multiplies the two sums — with input bubbles on the $y$ and $x$ wires to supply the complemented literals. The NOR-NOR conversion replaces each OR with a NOR and the AND with a NOR. The first-level gates now deliver $(x + y')'$ and $(x' + z)'$. And the output stage computes $\\big((x + y')' + (x' + z)'\\big)' = (x + y')(x' + z)$ — the original function, reassembled from complements. The census mirrors Illustration 1 exactly: 2 input bubbles (for $x'$ and $y'$, the expression's primes) + 2 two-input NORs + 1 output NOR. One gate type. And the engine has simulated this very net equal to $G$ on all 8 rows.",
   },
   {
     kind: 'example',
     title: 'Illustration 2. Price a POS winner, then re-wire it as NOR-NOR',
     steps: [
-      "Take H from seat 3.2 — the POS winner, $H = (x + y)(z + w')$, engine-verified on all 16 rows with 1s at $\\Sigma(4, 6, 7, 8, 10, 11, 12, 14, 15)$. The engine priced it: 4 literals as a product of sums against 8 literals for the best sum-of-products of the 1s — the POS wins four literals to eight, which is why H is the natural NOR-NOR customer.",
+      "Take H from seat 3.2 — the POS winner, $H = (x + y)(z + w')$, engine-verified on all 16 rows with 1s at $\\Sigma(4, 6, 7, 8, 10, 11, 12, 14, 15)$. The engine priced it: 4 literals as a product of sums against 8 literals for the best sum-of-products of the 1s. The POS wins four literals to eight — that is why H is the natural NOR-NOR customer.",
       "So, draw the OR-AND circuit first: one OR gate sums $x$ and $y$; a second sums $z$ and $w'$, with $w$ arriving through an input bubble; one AND gate multiplies the sums. Census: 2 two-input OR + 1 two-input AND + 1 input bubble — two gate types plus a bubble.",
-      "Now, re-wire with the dual law: each sum's complement is a NOR — the first NOR takes $x$ and $y$, the second takes $z$ and $w'$ with the $w$ bubble kept where it is — and the output stage NORs the two complements: $\\big((x + y)' + (z + w')'\\big)' = (x + y)(z + w')$.",
-      "Check the census: 1 input bubble + 3 two-input NORs — one gate type, one part number. Drawn with the output NOR in its alternate portrait (an AND shape with input bubbles), its bubbles pair with the first-level output bubbles and the diagram reads like the OR-AND original.",
-      "Hence the mirror image of Illustration 1: 0-dominated maps and POS winners go NOR-NOR exactly as 1-dominated maps and SOP winners go NAND-NAND. The conversion law itself is engine-pinned on the sibling witness $G$ on all 8 rows; H's own truth table is pinned on all 16 rows from seat 3.2.",
+      "Now, re-wire with the dual law: each sum's complement is a NOR. The first NOR takes $x$ and $y$. The second takes $z$ and $w'$, with the $w$ bubble kept where it is. And the output stage NORs the two complements: $\\big((x + y)' + (z + w')'\\big)' = (x + y)(z + w')$.",
+      "Check the census: 1 input bubble + 3 two-input NORs — one gate type, one part number. Draw the output NOR in its alternate portrait (an AND shape with input bubbles). Its bubbles pair with the first-level output bubbles, and the diagram reads like the OR-AND original.",
+      "Hence the mirror image of Illustration 1: 0-dominated maps and POS winners go NOR-NOR, exactly as 1-dominated maps and SOP winners go NAND-NAND. The conversion law itself is engine-pinned on the sibling witness $G$ on all 8 rows. H's own truth table is pinned on all 16 rows from seat 3.2.",
     ],
     answer: "H = (x + y)(z + w′) as 3 two-input NORs + 1 input bubble (w′) — all-NOR, one gate type, 4 literals against the SOP's 8",
   },
   {
     kind: 'para',
-    text: "When should you reach for NOR-NOR rather than NAND-NAND? The honest answer is: read the map first, and the map has already voted. If the 1s grouped tightly, seat 3.1 handed you a minimal SOP and the NAND law applies; if the 0s grouped tightly — as they did for H, whose seven 0s formed two clean quads while its nine 1s sprawled — seat 3.2 handed you a minimal POS and the NOR law applies. Forcing an SOP out of a 0-dominated map and then converting to NAND pays twice: once in extra literals (H costs 8 as an SOP against 4 as a POS) and once in extra gates. The professional sequence is always minimize *in the polarity the map prefers*, then convert in the matching family.",
+    text: "When should you reach for NOR-NOR rather than NAND-NAND? The honest answer is: read the map first, and the map has already voted. If the 1s grouped tightly, seat 3.1 handed you a minimal SOP, and the NAND law applies. If the 0s grouped tightly, seat 3.2 handed you a minimal POS, and the NOR law applies. That is what happened for H: its seven 0s formed two clean quads while its nine 1s sprawled. Forcing an SOP out of a 0-dominated map and then converting to NAND pays twice. Once in extra literals (H costs 8 as an SOP against 4 as a POS). Once in extra gates. The professional sequence is always: minimize *in the polarity the map prefers*, then convert in the matching family.",
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'Duality is doing the work',
-    text: "Seat 2.2 stated the principle of duality: swap AND with OR and 0 with 1, and every theorem of Boolean algebra remains a theorem. This seat is watching that principle cash out in hardware. The NAND law and the NOR law are dual statements; the NAND's two portraits are dual to the NOR's two portraits; an SOP-friendly map is the dual of a POS-friendly one. When you cannot remember a conversion rule, derive its dual — you already know the rule in the other polarity.",
+    text: "Seat 2.2 stated the principle of duality: swap AND with OR and 0 with 1, and every theorem of Boolean algebra remains a theorem. This seat is watching that principle cash out in hardware. The NAND law and the NOR law are dual statements. The NAND's two portraits are dual to the NOR's two portraits. An SOP-friendly map is the dual of a POS-friendly one. So when you cannot remember a conversion rule, derive its dual — you already know the rule in the other polarity.",
   },
   {
     kind: 'heading',
@@ -2113,11 +2139,11 @@ export const blocks33b: Block[] = [
   },
   {
     kind: 'para',
-    text: "The two-level laws convert circuits you have already drawn; the semiconductor industry went one step further and *packaged* the conversion. An **AND-OR-INVERT** gate — AOI for short — is a single package whose internal wiring is exactly what its name says: a level of AND gates feeding an OR gate whose output is inverted. The canonical two-wide member computes $F = (xy + zw)'$, and the engine has census-ed this function exhaustively: it is 1 at $\\Sigma(0, 1, 2, 4, 5, 6, 8, 9, 10)$ and 0 at $\\{3, 7, 11, 12, 13, 14, 15\\}$ — nine 1s and seven 0s on the four-variable map. Why package such a thing? Because the complement of a sum of products is everywhere in practice: enable lines that are active-low, alarm signals that fire on failure, and the *zero-detect* logic inside comparators all want $(\\text{something})'$, and building it as AND-OR plus a separate inverter wastes a package every time.",
+    text: "The two-level laws convert circuits you have already drawn. The semiconductor industry went one step further and *packaged* the conversion. An **AND-OR-INVERT** gate — AOI for short — is a single package whose internal wiring is exactly what its name says: a level of AND gates feeding an OR gate whose output is inverted. The canonical two-wide member computes $F = (xy + zw)'$. The engine has census-ed this function exhaustively: it is 1 at $\\Sigma(0, 1, 2, 4, 5, 6, 8, 9, 10)$ and 0 at $\\{3, 7, 11, 12, 13, 14, 15\\}$ — nine 1s and seven 0s on the four-variable map. Why package such a thing? Because the complement of a sum of products is everywhere in practice. Enable lines that are active-low want it. Alarm signals that fire on failure want it. The *zero-detect* logic inside comparators wants $(\\text{something})'$. And building it as AND-OR plus a separate inverter wastes a package every time.",
   },
   {
     kind: 'para',
-    text: "Now the census, which hides a genuinely beautiful piece of map theory. Minimize the 1s of $(xy + zw)'$ and the engine's answer is the four-quad cover $x'z' + x'w' + y'z' + y'w'$ — eight literals, and not one quad removable: $m5$ is covered *only* by the quad $x'z' = \\Sigma(0, 1, 4, 5)$, $m6$ only by $x'w' = \\Sigma(0, 2, 4, 6)$, $m9$ only by $y'z' = \\Sigma(0, 1, 8, 9)$, and $m10$ only by $y'w' = \\Sigma(0, 2, 8, 10)$. All four quads are essential — seat 3.1's forced-term census in its purest form — and the corner cell $m0$ is legally covered by all four of them at once, the widest overlap in this chapter. A minimal SOP of this function is *expensive by mathematical necessity*: eight literals, four AND gates, one wide OR, and eight input bubbles for the complemented literals.",
+    text: "Now the census, which hides a genuinely beautiful piece of map theory. Minimize the 1s of $(xy + zw)'$ and the engine's answer is the four-quad cover $x'z' + x'w' + y'z' + y'w'$ — eight literals. And not one quad is removable. $m5$ is covered *only* by the quad $x'z' = \\Sigma(0, 1, 4, 5)$. $m6$ only by $x'w' = \\Sigma(0, 2, 4, 6)$. $m9$ only by $y'z' = \\Sigma(0, 1, 8, 9)$. And $m10$ only by $y'w' = \\Sigma(0, 2, 8, 10)$. All four quads are essential — seat 3.1's forced-term census in its purest form. The corner cell $m0$ is legally covered by all four of them at once, the widest overlap in this chapter. So a minimal SOP of this function is *expensive by mathematical necessity*: eight literals, four AND gates, one wide OR, and eight input bubbles for the complemented literals.",
   },
   {
     kind: 'table',
@@ -2132,7 +2158,7 @@ export const blocks33b: Block[] = [
   },
   {
     kind: 'para',
-    text: "Set the two readings side by side and the package earns its keep in one line of algebra. The SOP-of-1s reading costs eight literals; but apply De Morgan to the very same function and it factors: $(xy + zw)' = (x' + y')(z' + w')$ — a product of two sums, **four literals**, engine-verified equal on all 16 rows. The AOI package wires exactly this factorization: internally, each first-level gate is the NOR of a set of complemented literals — $(x' + y')'$ is $xy$ with the input bubbles absorbed into the gate — and the output stage NORs the two results, delivering $(xy + zw)'$ from four uncomplemented input pins. One 2-wide-2-input AOI package therefore replaces the four-AND wall, the wide OR, the final inverter, and all eight input bubbles of the honest SOP build, and it does so not by cleverness but by shipping the De Morgan factorization as silicon.",
+    text: "Set the two readings side by side, and the package earns its keep in one line of algebra. The SOP-of-1s reading costs eight literals. But apply De Morgan to the very same function, and it factors: $(xy + zw)' = (x' + y')(z' + w')$ — a product of two sums, **four literals**, engine-verified equal on all 16 rows. The AOI package wires exactly this factorization. Internally, each first-level gate is the NOR of a set of complemented literals — $(x' + y')'$ is $xy$ with the input bubbles absorbed into the gate — and the output stage NORs the two results. So the package delivers $(xy + zw)'$ from four uncomplemented input pins. One 2-wide-2-input AOI package therefore replaces the four-AND wall, the wide OR, the final inverter, and all eight input bubbles of the honest SOP build. It does so not by cleverness but by shipping the De Morgan factorization as silicon.",
   },
   {
     kind: 'formula',
@@ -2142,17 +2168,17 @@ export const blocks33b: Block[] = [
   },
   {
     kind: 'para',
-    text: "Every statement about the AOI has a dual, and industry sells that too: the **OR-AND-INVERT** gate — OAI — computes $\\big((x + y)(z + w)\\big)'$, a level of ORs into an AND whose output is inverted. By the first De Morgan law the OAI's own factorization is a sum of products, $x'y' + z'w'$, so the two package families are mirror images: AOI serves complements of SOPs and factors as a POS, OAI serves complements of POSs and factors as an SOP. Data sheets extend both families to wider inputs — three-wide, four-wide, mixed-width versions — and the reading never changes: whatever the widths, the package is a two-level structure plus one output inversion, priced at literal count of the *factored* form, never of the expanded one. When a question hands you a function and asks for the cheapest package realization, the professional reflex is: complement it, factor the complement, and see whether an AOI or OAI portrait matches.",
+    text: "Every statement about the AOI has a dual, and industry sells that too. The **OR-AND-INVERT** gate — OAI — computes $\\big((x + y)(z + w)\\big)'$: a level of ORs into an AND whose output is inverted. By the first De Morgan law, the OAI's own factorization is a sum of products, $x'y' + z'w'$. So the two package families are mirror images. AOI serves complements of SOPs and factors as a POS. OAI serves complements of POSs and factors as an SOP. Data sheets extend both families to wider inputs — three-wide, four-wide, mixed-width versions — and the reading never changes. Whatever the widths, the package is a two-level structure plus one output inversion, priced at the literal count of the *factored* form, never of the expanded one. When a question hands you a function and asks for the cheapest package realization, use the professional reflex. Complement it. Factor the complement. Then see whether an AOI or OAI portrait matches.",
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'Package questions are census questions',
-    text: "Examination papers in the GATE Digital Logic section love the AOI trap: they give you a function whose 1s minimize to an expensive-looking SOP and ask for the realization cost. The trap is to price the SOP. The engine's census of $(xy + zw)'$ is the model answer: the minimum SOP of the 1s genuinely costs 8 literals — four essential quads, no cheaper cover exists — while the De Morgan factorization costs 4. Both numbers are true simultaneously, and the marks go to the student who knows *which* number the silicon pays.",
+    text: "Examination papers in the GATE Digital Logic section love the AOI trap. They give you a function whose 1s minimize to an expensive-looking SOP, and they ask for the realization cost. The trap is to price the SOP. The engine's census of $(xy + zw)'$ is the model answer. The minimum SOP of the 1s genuinely costs 8 literals — four essential quads, and no cheaper cover exists. The De Morgan factorization costs 4. Both numbers are true simultaneously. The marks go to the student who knows *which* number the silicon pays.",
   },
   {
     kind: 'para',
-    text: "The AOI also closes a loop worth noticing before this seat turns to its final craft. The two-level laws convert what you have *drawn*; the AOI and OAI are what the conversion looks like when a vendor draws it for you — frozen, tested, and sold by the million. But both the laws and the packages share one restriction, inherited from their proofs: they are two-level statements about two-level circuits. The next and last skill of this seat removes that restriction entirely: a procedure, not a formula, that converts *any* circuit — multilevel, mixed, arbitrarily tangled — to one gate type, by walking inversion bubbles through the diagram one gate at a time.",
+    text: "The AOI also closes a loop worth noticing before this seat turns to its final craft. The two-level laws convert what you have *drawn*. The AOI and OAI are what the conversion looks like when a vendor draws it for you — frozen, tested, and sold by the million. But both the laws and the packages share one restriction, inherited from their proofs: they are two-level statements about two-level circuits. The next and last skill of this seat removes that restriction entirely. It is a procedure, not a formula. It converts *any* circuit — multilevel, mixed, arbitrarily tangled — to one gate type, by walking inversion bubbles through the diagram one gate at a time.",
   },
 ]
 
@@ -2327,15 +2353,15 @@ export const blocks33c: Block[] = [
   },
   {
     kind: 'para',
-    text: "The two-level laws have one structural precondition, inherited straight from their proofs: the circuit must actually have two levels, a plain row of first-level gates feeding one output gate. Real designs keep violating that precondition. Seat 3.2's five-variable witness was read in layers, the arithmetic blocks of chapter 4 will nest sum and carry logic three and four gates deep, and any expression that mixes a product of a sum with a bare product — like the one this section converts — is multilevel by birth. For these circuits there is no plug-in formula; there is a *craft*, and its name is **bubble pushing**: walking inversions through the diagram gate by gate until every gate wears the same shape. The function never changes during the walk — only the drawing does — and the engine verifies that promise on our pinned witness below, row by row.",
+    text: "The two-level laws have one structural precondition, inherited straight from their proofs. The circuit must actually have two levels — a plain row of first-level gates feeding one output gate. Real designs keep violating that precondition. Seat 3.2's five-variable witness was read in layers. The arithmetic blocks of chapter 4 will nest sum and carry logic three and four gates deep. And any expression that mixes a product of a sum with a bare product — like the one this section converts — is multilevel by birth. For these circuits there is no plug-in formula. There is a *craft*, and its name is **bubble pushing**: walking inversions through the diagram gate by gate until every gate wears the same shape. The function never changes during the walk — only the drawing does. And the engine verifies that promise on our pinned witness below, row by row.",
   },
   {
     kind: 'para',
-    text: "Here is the witness, chosen by the engine for this seat: $F = x(y + z') + y'z$. Drawn as it arrives, the circuit is a genuinely mixed bag: two NOT gates manufacture $y'$ and $z'$; an OR gate forms $y + z'$; one AND multiplies that sum by $x$; a second AND forms the product $y'z$; and a final OR sums the two products. Six gates, three gate types — NOT, AND and OR — and a bill of materials to match. A straight two-level conversion is impossible here, because the first AND's input is a *gate output*, not a literal: the levels are three deep, not two.",
+    text: "Here is the witness, chosen by the engine for this seat: $F = x(y + z') + y'z$. Drawn as it arrives, the circuit is a genuinely mixed bag. Two NOT gates manufacture $y'$ and $z'$. An OR gate forms $y + z'$. One AND multiplies that sum by $x$. A second AND forms the product $y'z$. And a final OR sums the two products. Count them: six gates, three gate types — NOT, AND and OR — and a bill of materials to match. A straight two-level conversion is impossible here. Why? Because the first AND's input is a *gate output*, not a literal. The levels are three deep, not two.",
   },
   {
     kind: 'para',
-    text: "The conversion begins with an observation of algebra, not of drawing, and it is the kind of look-twice move that separates engineers from button-pressers. The second product, $y'z$, is by De Morgan the complement of the sum already sitting on the board: $y'z = (y + z')'$. So both product terms hang from the *same* sum — call it $s = y + z'$ — and the whole function collapses to $F = x \\cdot s + s'$. One NOT, one AND and one OR of the original six gates have just dissolved into an identity, and what remains is a shape the NAND law already knows how to handle: a product, and the complement of a signal, both fated to meet inside NAND symbols.",
+    text: "The conversion begins with an observation of algebra, not of drawing. It is the kind of look-twice move that separates engineers from button-pressers. The second product, $y'z$, is by De Morgan the complement of the sum already sitting on the board: $y'z = (y + z')'$. So both product terms hang from the *same* sum — call it $s = y + z'$ — and the whole function collapses to $F = x \\cdot s + s'$. One NOT, one AND and one OR of the original six gates have just dissolved into an identity. What remains is a shape the NAND law already knows how to handle: a product, and the complement of a signal, both fated to meet inside NAND symbols.",
   },
   {
     kind: 'example',
@@ -2344,8 +2370,8 @@ export const blocks33c: Block[] = [
       "Take the pinned function $F = x(y + z') + y'z$ and the rewrite from the panel above: $s = y + z'$, so $F = x \\cdot s + s'$ with $s' = y'z$.",
       "So, wire the sum first: $g_1 = \\text{NAND}(y, y) = y'$ — a NAND with its two inputs tied together is an inverter, the classic spare-gate trick — and $g_2 = \\text{NAND}(g_1, z) = (y'z)' = y + z' = s$.",
       "Now, form the product branch: $g_3 = \\text{NAND}(x, g_2) = (x \\cdot s)'$, the complemented first product.",
-      "Check the output gate with De Morgan: $\\text{OUT} = \\text{NAND}(g_3, g_2) = (g_3 \\cdot g_2)' = g_3' + g_2' = x \\cdot g_2 + g_2'$ — the first summand is the product $x(y + z')$, and the second is $g_2' = y'z$, the second product delivered *free* as the complement of the sum gate. Every inversion in the net lives inside a NAND's own output bubble; no other bubble exists.",
-      "Hence $F$ is realized by exactly 4 NANDs and zero other gate types — the engine simulated this net equal to $F$ on all 8 rows — and the original six-gate, three-type circuit has become a one-type circuit with two gates to spare.",
+      "Check the output gate with De Morgan: $\\text{OUT} = \\text{NAND}(g_3, g_2) = (g_3 \\cdot g_2)' = g_3' + g_2' = x \\cdot g_2 + g_2'$. The first summand is the product $x(y + z')$. The second is $g_2' = y'z$, the second product delivered *free* as the complement of the sum gate. Every inversion in the net lives inside a NAND's own output bubble; no other bubble exists.",
+      "Hence $F$ is realized by exactly 4 NANDs and zero other gate types — the engine simulated this net equal to $F$ on all 8 rows. And the original six-gate, three-type circuit has become a one-type circuit with two gates to spare.",
     ],
     answer: 'F = x(y + z′) + y′z as g1 = NAND(y, y), g2 = NAND(g1, z), g3 = NAND(x, g2), OUT = NAND(g3, g2) — 4 NANDs, zero other types, engine-verified on all 8 rows',
   },
@@ -2371,13 +2397,13 @@ export const blocks33c: Block[] = [
   },
   {
     kind: 'para',
-    text: "Two honest remarks keep this craft in proportion. First, bubble pushing is not always a *shrink*: on some circuits the all-NAND form needs a gate or two more than the mixed original, because inversions that arrived free (as wire bubbles) sometimes must be materialized as tied-input NANDs, exactly as $g_1$ materialized $y'$. The economics that justifies the walk is the *type* count — one part number — not the gate count, and in the flagship witness we were lucky enough to win on both: 4 NANDs against 6 gates of 3 types. Second, the discipline of the algorithm's last line is where every mark is lost and every board is misbuilt: an unpaired bubble at an input quietly complements a literal, an unpaired bubble at the output quietly complements the function, and neither error shows up until the truth table is checked. The engine checked ours — all 8 rows — and that is the standard your own work should meet.",
+    text: "Two honest remarks keep this craft in proportion. First, bubble pushing is not always a *shrink*. On some circuits the all-NAND form needs a gate or two more than the mixed original. Why? Inversions that arrived free (as wire bubbles) sometimes must be materialized as tied-input NANDs, exactly as $g_1$ materialized $y'$. The economics that justifies the walk is the *type* count — one part number — not the gate count. In the flagship witness we were lucky enough to win on both: 4 NANDs against 6 gates of 3 types. Second, the discipline of the algorithm's last line is where every mark is lost and every board is misbuilt. An unpaired bubble at an input quietly complements a literal. An unpaired bubble at the output quietly complements the function. Neither error shows up until the truth table is checked. The engine checked ours — all 8 rows. That is the standard your own work should meet.",
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'Moving a bubble changes the gate it sits on',
-    text: "A bubble is not luggage you can slide along a wire for free. Pushing an inversion *through* a gate flips the gate's shape: through an AND it emerges from an OR (De Morgan), through an OR it emerges from an AND, through a NOT it vanishes entirely. Students who move bubbles while keeping shapes unchanged are silently redesigning the circuit at every step. Move a bubble, flip the shape — the two moves are one move.",
+    text: "A bubble is not luggage you can slide along a wire for free. Pushing an inversion *through* a gate flips the gate's shape. Through an AND it emerges from an OR (De Morgan). Through an OR it emerges from an AND. Through a NOT it vanishes entirely. Students who move bubbles while keeping shapes unchanged are silently redesigning the circuit at every step. So move a bubble, flip the shape — the two moves are one move.",
   },
   {
     kind: 'heading',
@@ -2385,17 +2411,17 @@ export const blocks33c: Block[] = [
   },
   {
     kind: 'para',
-    text: "Seat 2.4's universality census made a specific promise on its way to proving NAND universal: the exclusive-OR — the least NAND-like function imaginable, the one that outputs 1 exactly when its inputs *disagree* — is reachable with just four NAND gates. This chapter's engine re-verified that promise on all 4 rows, and the construction deserves a second look now that you can read it natively. The net: $n_1 = \\text{NAND}(x, y) = (xy)'$; then $n_2 = \\text{NAND}(x, n_1) = (x \\cdot (xy)')' = (xy')' = x' + y$, and dually $n_3 = \\text{NAND}(y, n_1) = x + y'$; finally $n_4 = \\text{NAND}(n_2, n_3) = \\big((x' + y)(x + y')\\big)' = (x'y' + xy)' = x \\oplus y$. Every intermediate signal is a complemented product or a sum of complements — the net is De Morgan all the way down, which is precisely why NANDs suffice.",
+    text: "Seat 2.4's universality census made a specific promise on its way to proving NAND universal. The exclusive-OR — the least NAND-like function imaginable, the one that outputs 1 exactly when its inputs *disagree* — is reachable with just four NAND gates. This chapter's engine re-verified that promise on all 4 rows. And now that you can read the language natively, the construction deserves a second look. The net: $n_1 = \\text{NAND}(x, y) = (xy)'$; then $n_2 = \\text{NAND}(x, n_1) = (x \\cdot (xy)')' = (xy')' = x' + y$, and dually $n_3 = \\text{NAND}(y, n_1) = x + y'$; finally $n_4 = \\text{NAND}(n_2, n_3) = \\big((x' + y)(x + y')\\big)' = (x'y' + xy)' = x \\oplus y$. Every intermediate signal is a complemented product or a sum of complements. The net is De Morgan all the way down — which is precisely why NANDs suffice.",
   },
   {
     kind: 'para',
-    text: "The callback matters for more than sentiment. Exclusive-OR is the load-bearing gate of digital arithmetic — the sum bit of a half adder is $x \\oplus y$, the parity generators of chapter 1's error-detection codes are trees of it, and the comparators of chapter 4 are built from its complement. A design shop that has standardized on NAND therefore loses nothing: four packages build the parity gate, the tied-input trick builds any inverter, and the two-level laws build every minimal SOP and POS the map method can produce. Universality, it turns out, is not a theoretical nicety — it is a purchasing policy.",
+    text: "The callback matters for more than sentiment. Exclusive-OR is the load-bearing gate of digital arithmetic. The sum bit of a half adder is $x \\oplus y$. The parity generators of chapter 1's error-detection codes are trees of it. The comparators of chapter 4 are built from its complement. So a design shop that has standardized on NAND loses nothing. Four packages build the parity gate. The tied-input trick builds any inverter. And the two-level laws build every minimal SOP and POS the map method can produce. Universality, it turns out, is not a theoretical nicety. It is a purchasing policy.",
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'One part number, whole subsystems',
-    text: "Tally what this seat has made reachable from NAND packages alone: every two-level SOP (the NAND law), every inverter (tied inputs), the exclusive-OR (four gates), and — by the NOR dual, if your family is NOR-based — every two-level POS. Between them and the multilevel push, the only circuits left over are those whose *speed* demands native AND-OR silicon, which is a different constraint with a different price tag. Logical reachability was settled in seat 2.4; this seat settled the practical question of what it costs.",
+    text: "Tally what this seat has made reachable from NAND packages alone: every two-level SOP (the NAND law), every inverter (tied inputs), the exclusive-OR (four gates), and — by the NOR dual, if your family is NOR-based — every two-level POS. Between them and the multilevel push, the only circuits left over are those whose *speed* demands native AND-OR silicon. That is a different constraint with a different price tag. Logical reachability was settled in seat 2.4. This seat settled the practical question of what it costs.",
   },
   {
     kind: 'heading',
@@ -2403,15 +2429,15 @@ export const blocks33c: Block[] = [
   },
   {
     kind: 'para',
-    text: "Stand back and the chapter's structure becomes a ladder with rungs in a fixed order. Rung one: *minimize* — seat 3.1 grouped the 1s of two- and three-variable maps, seat 3.2 extended the craft to four and five variables and to the zeros for products of sums. Rung two: *re-wire* — this seat converted the minimal forms to one gate type, priced the package families, and pushed bubbles through everything multilevel. The order is not negotiable, because each rung consumes the output of the one below: converting an *unminimized* expression merely builds a larger all-NAND circuit, and the history of the 7400 era is full of boards that paid for exactly that mistake. Minimize first, then re-wire — the algebra shrinks the problem before the silicon prices it.",
+    text: "Stand back, and the chapter's structure becomes a ladder with rungs in a fixed order. Rung one: *minimize*. Seat 3.1 grouped the 1s of two- and three-variable maps. Seat 3.2 extended the craft to four and five variables, and to the zeros for products of sums. Rung two: *re-wire*. This seat converted the minimal forms to one gate type, priced the package families, and pushed bubbles through everything multilevel. The order is not negotiable, because each rung consumes the output of the one below. Converting an *unminimized* expression merely builds a larger all-NAND circuit. The history of the 7400 era is full of boards that paid for exactly that mistake. Minimize first, then re-wire — the algebra shrinks the problem before the silicon prices it.",
   },
   {
     kind: 'para',
-    text: "The cost model that runs the whole ladder deserves one clean statement, because the GATE examination and the engineering desk share it. **Literals are input pins** — every literal in the expression is a wire that must arrive at a gate, complemented or plain. **Gates are packages** — every term is a gate, every level is a row of them. **Types are part numbers** — every distinct gate behaviour on the board is a line on the purchase order and a slot in the test fixture. The map method minimizes the first two counts; this seat's conversions collapse the third to one; and the AOI and OAI packages show the industry pre-packaging the whole ladder's answer for its favourite functions. When an exam question asks 'the minimum number of NAND gates required to realize…', it is walking you up this ladder and charging you for the view from each rung.",
+    text: "The cost model that runs the whole ladder deserves one clean statement, because the GATE examination and the engineering desk share it. **Literals are input pins** — every literal in the expression is a wire that must arrive at a gate, complemented or plain. **Gates are packages** — every term is a gate, and every level is a row of them. **Types are part numbers** — every distinct gate behaviour on the board is a line on the purchase order and a slot in the test fixture. The map method minimizes the first two counts. This seat's conversions collapse the third to one. And the AOI and OAI packages show the industry pre-packaging the whole ladder's answer for its favourite functions. When an exam question asks 'the minimum number of NAND gates required to realize…', it is walking you up this ladder and charging you for the view from each rung.",
   },
   {
     kind: 'para',
-    text: "One rung remains, and it is the next seat's. The map method — for all its power — is an eye method: it relies on a human seeing the biggest legal groups, and it scales badly past five variables. Seat 3.4 does two things about that. It introduces **don't-care conditions**, the input combinations that cannot occur (BCD and excess-3 codes from seat 1.6 are the canonical suppliers) and may therefore be spent as 1s or 0s, whichever shrinks the cover — the engine's own census shows a BCD detector dropping from 9 literals to 5 when its six never-occur rows are spent. And it builds the **tabulation method** of Quine and McCluskey, which rediscovers prime implicants and essential ones by systematic pairing instead of by sight, and therefore runs on a machine. The handshake between algebra and silicon that this seat completed becomes, in the next, a handshake between mathematics and automation.",
+    text: "One rung remains, and it is the next seat's. The map method — for all its power — is an eye method. It relies on a human seeing the biggest legal groups, and it scales badly past five variables. Seat 3.4 does two things about that. It introduces **don't-care conditions**: the input combinations that cannot occur (BCD and excess-3 codes from seat 1.6 are the canonical suppliers). Those rows may be spent as 1s or 0s, whichever shrinks the cover. The engine's own census shows a BCD detector dropping from 9 literals to 5 when its six never-occur rows are spent. And it builds the **tabulation method** of Quine and McCluskey, which rediscovers prime implicants and essential ones by systematic pairing instead of by sight — and therefore runs on a machine. The handshake between algebra and silicon that this seat completed becomes, in the next, a handshake between mathematics and automation.",
   },
   {
     kind: 'callout',
@@ -2422,9 +2448,9 @@ export const blocks33c: Block[] = [
   {
     kind: 'terms',
     items: [
-      { term: 'two-level implementation', def: 'a circuit in which every input signal passes through at most two gates before reaching the output; the fastest shape a Boolean function can wear.' },
-      { term: 'AND-OR structure', def: 'a level of AND gates feeding one OR gate; the natural circuit for a sum of products, convertible wholesale to NAND-NAND.' },
-      { term: 'OR-AND structure', def: 'a level of OR gates feeding one AND gate; the natural circuit for a product of sums, convertible wholesale to NOR-NOR.' },
+      { term: 'two-level implementation', def: 'a circuit where every input signal passes through at most two gates before reaching the output — the fastest shape a Boolean function can wear.' },
+      { term: 'AND-OR structure', def: 'a level of AND gates feeding one OR gate — the natural circuit for a sum of products, convertible wholesale to NAND-NAND.' },
+      { term: 'OR-AND structure', def: 'a level of OR gates feeding one AND gate — the natural circuit for a product of sums, convertible wholesale to NOR-NOR.' },
       { term: 'two-level NAND law', def: 'the identity F = AB + CD = ((AB)′·(CD)′)′: an AND-OR circuit and its NAND-NAND twin compute one function.' },
       { term: 'two-level NOR law', def: 'the dual identity F = (A + B)(C + D) = ((A + B)′ + (C + D)′)′: an OR-AND circuit and its NOR-NOR twin compute one function.' },
       { term: 'alternate graphic symbol', def: 'the second standard portrait of an inverting gate: a NAND may be drawn as an OR shape with input bubbles, a NOR as an AND shape with input bubbles — De Morgan as a drawing rule.' },
@@ -2616,6 +2642,17 @@ export const blocks33c: Block[] = [
   },
 ]
 
+export const lesson33: Lesson = {
+  id: 'dld-nand-nor-implementation',
+  number: '3.3',
+  title: 'NAND and NOR Implementation',
+  concepts: ['two-level AND-OR to NAND-NAND', 'De Morgan as a wiring diagram', 'the alternate graphic symbol', 'bubble-to-bubble reading', 'OR-AND to NOR-NOR', 'AND-OR-INVERT and OR-AND-INVERT forms', 'multilevel bubble pushing', 'why NAND and NOR rule the silicon'],
+  objectives: ['convert any two-level AND-OR circuit to NAND-NAND and OR-AND to NOR-NOR', 'draw and read the alternate gate symbols', 'push bubbles through a multilevel circuit to a one-gate-type realization', 'price implementations by gate count and literal count'],
+  prerequisites: ['dld-map-method-two-three-vars', 'dld-gate-census-ic-families'],
+  sources: ['cs-dld-mano-ch3', 'cs-dld-nptel-kmap-qm'],
+  blocks: [...blocks33a, ...blocks33b, ...blocks33c],
+}
+
 // ==================== seat 3.4 — part-dld34-a.ts ====================
 
 /* ------------------------------------------------------------------ */
@@ -2747,16 +2784,16 @@ ${right}
 /* ------------------------------------------------------------------ */
 
 export const blocks34a: Block[] = [
-  { kind: 'heading', text: 'Incompletely Specified Functions' },
+  { kind: 'heading', text: 'Missing Answers: Incompletely Specified Functions' },
 
   {
     kind: 'para',
-    text: "Every function minimized so far in this unit arrived fully specified: for each of the $2^n$ input combinations the specification demanded a definite answer, 0 or 1, and the map method of lessons 3.1 and 3.2 charged us honestly for every answer. Real specifications are rarely so generous. A decimal digit stored in four bits as BCD — lesson 1.6's code — occupies ten of the sixteen combinations; the other six, 1010 through 1111, never reach the circuit, because no working counter, keypad or register will ever emit them. If such a word arrives anyway, the system around us has already failed, and no output we choose there can make the failure worse. The specification is silent on those six rows, and this lesson is about spending that silence wisely — silence, it turns out, carries a price tag, and the price is paid in literals.",
+    text: "Play a tiny game first. A teacher asks a question at every seat in a room, and every seat must answer — 0 or 1. Every function minimized so far in this unit worked like that room: for each of the $2^n$ input combinations the specification demanded a definite answer, and the map method of lessons 3.1 and 3.2 charged us honestly for every answer. But real specifications are rarely so generous. A decimal digit stored in four bits as BCD — lesson 1.6's code — fills only ten of the sixteen seats. The other six, 1010 through 1111, never reach the circuit at all, because no working counter, keypad or register will ever emit them. If such a word arrives anyway, the system around us has already failed, and no output we choose there can make the failure worse. So the specification stays silent on those six rows. What may we do there? Almost anything — and this lesson is about **spending** that silence wisely. Silence, it turns out, carries a price tag. The price is paid in literals. (A literal is one written variable, plain or complemented.)",
   },
 
   {
     kind: 'para',
-    text: "A function with silent rows is an incompletely specified function, and each silent row is a don't-care condition. The bookkeeping extends the Σ-notation of lesson 2.3 with a third list: we write $F = \\Sigma(5,6,7,8,9) + d(10,11,12,13,14,15)$ to say that the answer must be 1 at the minterms of the Σ-list, must be 0 at every minterm in neither list, and is free at the minterms of the d-list. On the Karnaugh map a don't-care is written X, and that X is genuine purchasing power: it may be read as 1, letting a group grow across it, or as 0, letting the map ignore it — whichever is cheaper. This lesson first prices that freedom on a real BCD circuit, then builds the algorithm — the tabulation method of Quine and McCluskey — that turns map-reading into table-work a machine can perform at variable counts no human eye could survive.",
+    text: "Now some seats in the room get no question at all. The sheet just says: answer 0 or answer 1 — you choose, free. A function with such rows is called an **incompletely specified function**, and each free row is a **don't-care condition**. The bookkeeping extends the Σ-notation of lesson 2.3 with a third list: we write $F = \\Sigma(5,6,7,8,9) + d(10,11,12,13,14,15)$ to say three things. The answer must be 1 at the minterms of the Σ-list. It must be 0 at every minterm in neither list. And it is free at the minterms of the **d-list**. On the Karnaugh map a don't-care is written X. That X is genuine purchasing power: read it as 1 and a group may grow across it; read it as 0 and the map may ignore it — whichever is cheaper. This lesson first prices that freedom on a real BCD circuit. Then it builds the algorithm — the **tabulation method** of Quine and McCluskey — that turns map-reading into table-work a machine can perform at variable counts no human eye could survive.",
   },
 
   {
@@ -2764,39 +2801,39 @@ export const blocks34a: Block[] = [
     items: [
       {
         term: 'incompletely specified function',
-        def: "a function whose specification leaves at least one input combination without a required output; the designer may answer 0 or 1 there, and the choice is a design decision, not an error.",
+        def: "a function whose specification leaves at least one input combination without a required answer; the designer may write 0 or 1 there, and the pick is a design decision, not an error.",
       },
       {
         term: "don't-care condition",
-        def: "an input combination for which no output value is demanded; don't-cares are collected in the d-list and drawn as X on the map.",
+        def: "an input combination for which nobody demands an output value; don't-cares are collected in the d-list and drawn as X on the map.",
       },
       {
         term: 'd-list',
-        def: "the list $d(\\dots)$ appended to a Σ-list, naming the minterms where the answer is free; for a four-bit decimal code it is exactly that code's never-occur set.",
+        def: "the list $d(\\dots)$ written after a Σ-list, naming the minterms where the answer is free; for a four-bit decimal code it is exactly that code's never-occur set.",
       },
       {
         term: 'never-occur set',
-        def: 'the combinations an encoding or an interface cannot produce — for any four-bit code of the ten digits, exactly six of the sixteen words.',
+        def: 'the combinations an encoding or an interface cannot produce. For any four-bit code of the ten digits, exactly six of the sixteen words are like this.',
       },
       {
         term: 'spending',
-        def: "the designer's decision at each X: spent as 1 (taken inside some group) or as 0 (left outside every group); in the shipped circuit each X receives exactly one of the two values.",
+        def: "the designer's decision at each X: spent as 1 (taken inside some group) or as 0 (left outside every group). In the shipped circuit each X receives exactly one of the two values.",
       },
       {
         term: 'prime implicant',
-        def: 'a product of literals that covers only 1s and Xs and that no legal product of fewer literals contains — the maximal groups of lessons 3.1 and 3.2, now defined without geometry.',
+        def: 'a product of literals that covers only 1s and Xs, and that no legal product of fewer literals contains. These are the maximal groups of lessons 3.1 and 3.2, now defined without geometry.',
       },
       {
         term: 'essential prime implicant',
-        def: 'a prime implicant that is the only cover of some specified 1; in chart language, the only cross in some column.',
+        def: 'a prime implicant that is the only cover of some specified 1. In chart language: the only cross in some column.',
       },
       {
         term: 'prime implicant chart',
-        def: 'the stage-II table of the tabulation method: one row per prime implicant, one column per specified 1-minterm, a cross wherever the row covers the column.',
+        def: 'the stage-II table of the tabulation method. One row per prime implicant, one column per specified 1-minterm, and a cross wherever the row covers the column.',
       },
       {
         term: 'tabulation method',
-        def: 'the Quine–McCluskey algorithm: stage I generates every prime implicant by systematic combination of minterms, stage II selects a minimum cover from the chart.',
+        def: 'the Quine–McCluskey algorithm. Stage I generates every prime implicant by systematic combination of minterms. Stage II selects a minimum cover from the chart.',
       },
     ],
   },
@@ -2805,35 +2842,35 @@ export const blocks34a: Block[] = [
     kind: 'callout',
     tone: 'definition',
     title: "The don't-care contract",
-    text: "At a don't-care row you may answer 0 or 1, and the cheaper answer wins. At every specified row the answer is fixed: 1 where the Σ-list says so, 0 where neither list mentions the row. A cover is graded only on the specified rows — the engine behind this chapter verifies every shipped form on exactly those rows — and inside those rows the ordinary laws of chapter 2 and chapter 3 apply unchanged. The contract carries one clause the map must respect at all times: an X may enlarge a group, but no group may lean on an X — you may cover a don't-care, never require one.",
+    text: "At a don't-care row you may answer 0 or 1, and the cheaper answer wins. At every specified row the answer is fixed: 1 where the Σ-list says so, 0 where neither list mentions the row. A cover is graded only on the specified rows — the engine behind this chapter verifies every shipped form on exactly those rows — and inside those rows the ordinary laws of chapter 2 and chapter 3 apply unchanged. The contract carries one clause the map must respect at all times: an X may enlarge a group, but no group may lean on an X — you may cover a don't-care, never require one. In five-year-old words: a free row is a spare chair. You may pull it up to your table, and the group gets bigger. You may leave it where it is. But your answer may never sit on a spare chair alone — a group must hold at least one real, specified 1.",
   },
 
   {
     kind: 'formula',
     name: 'The d-list notation',
     latex: "F = \\Sigma(5,6,7,8,9) + d(10,11,12,13,14,15)",
-    note: "Read: answer 1 at the minterms 5 through 9; answer 0 at every minterm in neither list (here 0 through 4); answer as you please at 10 through 15. The d-list is the third column of the minterm bookkeeping of lesson 2.3.",
+    note: "How to read it: answer 1 at the minterms 5 through 9. Answer 0 at every minterm in neither list — here 0 through 4. Answer as you please at 10 through 15. The d-list is the third column of the minterm bookkeeping of lesson 2.3.",
   },
 
   {
     kind: 'list',
     items: [
-      "Unused code words. A four-bit code for the ten digits necessarily wastes six words — BCD never emits 10 through 15 — and each code wastes a different six; the census is tabulated later in this lesson.",
-      "Signals that cannot co-occur. When the wiring guarantees that one line is 0 whenever another is 1, the combinations claiming otherwise never occur, and the map may treat them as X.",
-      "Outputs nobody reads. In Computer Organization you will meet a control unit whose unused opcodes trigger no micro-operations: whatever a decoder emits there, no downstream block is listening — a don't-care on the output side of the spec.",
+      "Unused code words. A four-bit code for the ten digits must waste six words — BCD never emits 10 through 15 — and each code wastes a different six. The census is tabulated later in this lesson.",
+      "Signals that cannot co-occur. Suppose the wiring promises that one line is 0 whenever another is 1. Then the combinations claiming otherwise never occur, and the map may treat them as X.",
+      "Outputs nobody reads. In Computer Organization you will meet a control unit whose unused opcodes trigger no micro-operations. Whatever a decoder emits there, no downstream block is listening. That is a don't-care on the output side of the spec.",
     ],
   },
 
   {
     kind: 'para',
-    text: "The three sources share one shape: a promise, made outside the Boolean function, that certain inputs or certain outputs will never matter. That is why the d-list is a property of the system and not of the algebra — chapter 2's theorems never mention it, and an algebraist handed only the Σ-list could not even detect it. The designer reads the d-list out of the specification, carries it to the map or to the tabulation, and spends it. Our spending ground for the first half of this lesson is the most classical of the three sources: the six wasted words of BCD, which returned from chapter 1 exactly so that chapter 3 could cash them.",
+    text: "All three sources share one shape: a promise, made outside the Boolean function, that certain inputs or certain outputs will never matter. That is why the d-list is a property of the system and not of the algebra. Chapter 2's theorems never mention it. An algebraist handed only the Σ-list could not even detect it. The designer reads the d-list out of the specification, carries it to the map or to the tabulation, and spends it. Our spending ground for the first half of this lesson is the most classical of the three sources: the six wasted words of BCD, which returned from chapter 1 exactly so that chapter 3 could cash them.",
   },
 
-  { kind: 'heading', text: 'The BCD Flagship: Pricing the Freedom' },
+  { kind: 'heading', text: 'The BCD Flagship: What the Freedom Costs' },
 
   {
     kind: 'para',
-    text: "The flagship is a threshold detector. A BCD digit arrives on the inputs $B_3B_2B_1B_0$ — which we also call $x\\,y\\,z\\,w$ when the algebra wants to be compact, with $B_3 = x$ the most significant bit — and the circuit must raise its flag exactly when the digit exceeds 4. Digits 5 through 9 force $F = 1$; digits 0 through 4 force $F = 0$; the six unused words 10 through 15 are free. In the notation just introduced, the whole specification is $F = \\Sigma(5,6,7,8,9) + d(10,11,12,13,14,15)$. The table below walks the ten live digits — it is the specification and, simultaneously, the complete set of rows on which any answer we ship will be graded.",
+    text: "Meet the flagship. It is a threshold detector — a tiny flag-raiser. A BCD digit arrives on the inputs $B_3B_2B_1B_0$; we also call them $x\\,y\\,z\\,w$ when the algebra wants to be compact, with $B_3 = x$ the most significant bit. The circuit must raise its flag exactly when the digit exceeds 4. Digits 5 through 9 force $F = 1$. Digits 0 through 4 force $F = 0$. And the six unused words 10 through 15 are free. In the notation just introduced, the whole specification is $F = \\Sigma(5,6,7,8,9) + d(10,11,12,13,14,15)$. The table below walks the ten live digits. It is the specification — and, at the same time, the complete set of rows on which any answer we ship will be graded.",
   },
 
   {
@@ -2856,68 +2893,68 @@ export const blocks34a: Block[] = [
 
   {
     kind: 'para',
-    text: "Price the circuit first with the freedom refused. Declare the six unused words to be 0s and the function becomes the pure $F = \\Sigma(5,6,7,8,9)$ — sixteen specified rows, not an X in sight. The engine's minimum over all 16 rows is the three-pair sum below: the 1s at 5 and 7 share the pair $x'yw$, the 1s at 6 and 7 share $x'yz$, and the 1s at 8 and 9 share $xy'z'$ — three gate terms of three literals each, 9 literals in all. The geometry explains the stubbornness: with cells 10 through 15 fenced off as 0s, no group can grow past a pair, because every enlargement would step on a fencepost.",
+    text: "First price the circuit with the freedom refused. Say the six unused words must all be 0. Then the function becomes the pure $F = \\Sigma(5,6,7,8,9)$ — sixteen specified rows, not an X in sight. The engine's minimum over all 16 rows is the three-pair sum below. The 1s at 5 and 7 share the pair $x'yw$. The 1s at 6 and 7 share $x'yz$. The 1s at 8 and 9 share $xy'z'$. That is three gate terms of three literals each — 9 literals in all. Why so stubborn? Look at the geometry. Cells 10 through 15 are fenced off as 0s. No group can grow past a pair, because every enlargement would step on a fencepost.",
   },
 
   {
     kind: 'equation',
     latex: "F = x'yw + x'yz + xy'z'",
-    note: "The pure minimum of $\\Sigma(5,6,7,8,9)$, engine-verified on all 16 rows: three terms of three literals, 9 literals in all. The pairs cover {5, 7}, {6, 7} and {8, 9}.",
+    note: "The pure minimum of $\\Sigma(5,6,7,8,9)$, engine-verified on all 16 rows. Three terms of three literals — 9 literals in all. The pairs cover {5, 7}, {6, 7} and {8, 9}.",
   },
 
   {
     kind: 'para',
-    text: "Now spend the freedom. Mark cells 10 through 15 with X and reread the same map: the four Xs of row $B_3B_2 = 11$ lie directly beneath the row holding 5, 6 and 7, and the two Xs of row $B_3B_2 = 10$ sit beside the 1s 8 and 9. The pair {5, 7} can grow into the quad $B_2B_0 = \\{5,7,13,15\\}$; the pair {6, 7} can grow into the quad $B_2B_1 = \\{6,7,14,15\\}$; and the 1s 8 and 9 can join all six Xs in the octet of every cell with $B_3 = 1$ — the single-literal term $B_3$, covering {8, 9, 10, 11, 12, 13, 14, 15}. The engine's minimum with the d-list in hand is the three-term form below, verified on all ten digits 0 through 9.",
+    text: "Now spend the freedom. Mark cells 10 through 15 with X and reread the same map. The four Xs of row $B_3B_2 = 11$ lie directly beneath the row holding 5, 6 and 7. The two Xs of row $B_3B_2 = 10$ sit beside the 1s 8 and 9. So the pairs can grow. The pair {5, 7} grows into the quad $B_2B_0 = \\{5,7,13,15\\}$ — a quad is a group of four. The pair {6, 7} grows into the quad $B_2B_1 = \\{6,7,14,15\\}$. And the 1s 8 and 9 can join all six Xs in the octet of every cell with $B_3 = 1$ — an octet is a group of eight, and it is the single-literal term $B_3$, covering {8, 9, 10, 11, 12, 13, 14, 15}. The engine's minimum with the d-list in hand is the three-term form below, verified on all ten digits 0 through 9.",
   },
 
   {
     kind: 'equation',
     latex: "F = B_3 + B_2B_1 + B_2B_0",
-    note: "Engine-verified on all ten digits 0–9: three gate terms costing $1 + 2 + 2 = 5$ literals — one octet and two quads, none of which exists without the X cells.",
+    note: "Engine-verified on all ten digits 0–9: three gate terms costing $1 + 2 + 2 = 5$ literals. One octet and two quads — and none of them exists without the X cells.",
   },
 
   {
     kind: 'figure',
     caption:
-      "The BCD threshold detector priced twice, rows and columns in Gray order as in lesson 3.2. Left: the six unused words forced to 0 — the best cover is the three pairs x'yw, x'yz, xy'z' at 9 literals. Right: the same six cells marked X and spent as 1s — the octet B3 spans rows B3B2 = 11 and 10, the quads B2B1 and B2B0 double the pairs {6,7} and {5,7}, and the cover B3 + B2B1 + B2B0 costs 5 literals.",
+      "The BCD threshold detector priced twice, rows and columns in Gray order as in lesson 3.2. Left: the six unused words forced to 0 — the best cover is the three pairs x'yw, x'yz, xy'z' at 9 literals. Right: the same six cells marked X and spent as 1s — the octet B3 spans rows B3B2 = 11 and 10, the quads B2B1 and B2B0 double the pairs {6,7} and {5,7}, and the cover B3 + B2B1 + B2B0 costs only 5 literals.",
     svg: dld34BcdDcMapSvg(),
   },
 
   {
     kind: 'example',
-    title: "Illustration 1. Price a BCD threshold detector with and without its don't-care set",
+    title: "Illustration 1. Price a BCD detector twice: with and without its don't-care set",
     steps: [
-      "Take the specification $F = \\Sigma(5,6,7,8,9) + d(10,\\dots,15)$ on the inputs $B_3B_2B_1B_0$, and price it twice: once refusing every X, once spending them.",
-      "So, refuse the freedom first: cells 10–15 become 0s, the function is the pure $\\Sigma(5,6,7,8,9)$, and the engine's minimum over all 16 rows is $x'yw + x'yz + xy'z'$ — three pairs covering {5, 7}, {6, 7} and {8, 9} at $3 \\times 3 = 9$ literals.",
-      "Now, spend the freedom: mark 10–15 as X, grow {5, 7} into the quad $B_2B_0 = \\{5,7,13,15\\}$, grow {6, 7} into the quad $B_2B_1 = \\{6,7,14,15\\}$, and let the 1s 8 and 9 join all six Xs in the octet $B_3 = \\{8,\\dots,15\\}$.",
-      "Check the candidate $B_3 + B_2B_1 + B_2B_0$ against the specification: the engine evaluated it on all ten digits 0 through 9, and it agrees at every one — the answer is legal wherever an answer is owed.",
+      "Take the specification $F = \\Sigma(5,6,7,8,9) + d(10,\\dots,15)$ on the inputs $B_3B_2B_1B_0$. Price it twice: once refusing every X, once spending them.",
+      "So, refuse the freedom first: cells 10–15 become 0s, the function is the pure $\\Sigma(5,6,7,8,9)$, and the engine's minimum over all 16 rows is $x'yw + x'yz + xy'z'$ — three pairs covering {5, 7}, {6, 7} and {8, 9}, at $3 \\times 3 = 9$ literals.",
+      "Now, spend the freedom: mark 10–15 as X. Grow {5, 7} into the quad $B_2B_0 = \\{5,7,13,15\\}$, grow {6, 7} into the quad $B_2B_1 = \\{6,7,14,15\\}$, and let the 1s 8 and 9 join all six Xs in the octet $B_3 = \\{8,\\dots,15\\}$.",
+      "Check the candidate $B_3 + B_2B_1 + B_2B_0$ against the specification: the engine tried it on all ten digits 0 through 9, and it agrees at every one. The answer is legal wherever an answer is owed.",
       "Check the price: three gate terms at $1 + 2 + 2 = 5$ literals, against three gate terms at 9 literals when the freedom was refused.",
-      "Hence the six don't-cares bought 4 literals — and in hardware terms the literal $B_3$ needs no AND gate at all, while the two remaining ANDs slim from three inputs to two.",
+      "Hence the six don't-cares bought 4 literals. In hardware terms the literal $B_3$ needs no AND gate at all, and the two remaining ANDs slim from three inputs to two.",
     ],
     answer:
-      "With $d(10,\\dots,15)$: $F = B_3 + B_2B_1 + B_2B_0$, 5 literals, legal on all ten digits. Without: $F = x'yw + x'yz + xy'z'$, 9 literals. The freedom is worth exactly 4 literals here.",
+      "With $d(10,\\dots,15)$: $F = B_3 + B_2B_1 + B_2B_0$, 5 literals, legal on all ten digits. Without it: $F = x'yw + x'yz + xy'z'$, 9 literals. The freedom is worth exactly 4 literals here.",
   },
 
   {
     kind: 'para',
-    text: "The engine also audited what the chosen cover does at the six silent rows, and the census deserves a slow reading: $B_3 + B_2B_1 + B_2B_0$ answers 1 on every one of them — the row-by-row evaluation reads {10: 1, 11: 1, 12: 1, 13: 1, 14: 1, 15: 1}. All six don't-cares end the day spent as 1s — covered, never owed — and the per-term census names the spender: the octet $B_3 = \\{8, 9, 10, 11, 12, 13, 14, 15\\}$ reaches all six silent cells on its own, while the quads reach only three of them — $B_2B_0 = \\{5, 7, 13, 15\\}$ leans on 13 and 15, and $B_2B_1 = \\{6, 7, 14, 15\\}$ on 14 and 15. So $d(13)$, $d(14)$ and $d(15)$ are the X cells the quads genuinely spend, $d(12)$ rides with the octet, and $d(10)$, $d(11)$ are spent as 1s by the octet alone — unavoidable passengers of a single-literal term, which cannot swerve around two cells of its eight. Nothing is owed for any of this — those rows never occur in a BCD digit — which is exactly why the price fell from 9 literals to 5. A cover may of course refuse an X and answer 0 there; refusing all six simply returns us to the 9-literal pure form, so the freedom is worth precisely what the ledger says, and not one literal less.",
+    text: "The engine also audited what the chosen cover does at the six silent rows, and the census deserves a slow reading. $B_3 + B_2B_1 + B_2B_0$ answers 1 on every one of them — the row-by-row evaluation reads {10: 1, 11: 1, 12: 1, 13: 1, 14: 1, 15: 1}. All six don't-cares end the day spent as 1s — covered, never owed. The per-term census names the spender. The octet $B_3 = \\{8, 9, 10, 11, 12, 13, 14, 15\\}$ reaches all six silent cells on its own. The quads reach only three of them: $B_2B_0 = \\{5, 7, 13, 15\\}$ leans on 13 and 15, and $B_2B_1 = \\{6, 7, 14, 15\\}$ on 14 and 15. So $d(13)$, $d(14)$ and $d(15)$ are the X cells the quads genuinely spend, $d(12)$ rides with the octet, and $d(10)$, $d(11)$ are spent as 1s by the octet alone — unavoidable passengers of a single-literal term, which cannot swerve around two cells of its eight. Nothing is owed for any of this — those rows never occur in a BCD digit — and that is exactly why the price fell from 9 literals to 5. A cover may of course refuse an X and answer 0 there; refusing all six simply returns us to the 9-literal pure form. So the freedom is worth precisely what the ledger says, and not one literal less.",
   },
 
   {
     kind: 'callout',
     tone: 'insight',
     title: 'Freedom priced in literals',
-    text: "The flagship's ledger, line by line: the pair {8, 9} at three literals ($xy'z'$) grows into the octet $B_3$ at one literal — two literals deleted; the pair {5, 7} ($x'yw$) grows into the quad $B_2B_0$ — one literal deleted; the pair {6, 7} ($x'yz$) grows into the quad $B_2B_1$ — one literal deleted. Total: $9 - 4 = 5$ literals, with the term count unchanged at three. That is the entire economics of don't-cares: each X admitted as 1 lets some group double, and each doubling strikes one literal from one term. When an examination hands you a d-list, the first question to ask is always which Xs let the existing groups grow.",
+    text: "Read the flagship's ledger line by line. The pair {8, 9} at three literals ($xy'z'$) grows into the octet $B_3$ at one literal — two literals deleted. The pair {5, 7} ($x'yw$) grows into the quad $B_2B_0$ — one literal deleted. The pair {6, 7} ($x'yz$) grows into the quad $B_2B_1$ — one literal deleted. Total: $9 - 4 = 5$ literals, with the term count unchanged at three. That is the entire economics of don't-cares: each X admitted as 1 lets some group double, and each doubling strikes one literal from one term. When an examination hands you a d-list, ask one question first: which Xs let the existing groups grow?",
   },
 
   {
     kind: 'para',
-    text: "Lesson 3.3's two-level law carries the saving straight into hardware: an AND-OR network realizes as NAND-NAND with the same shape. The 5-literal cover wires as two 2-input ANDs and one direct wire for the lone literal $B_3$, meeting in a 3-input OR — and because the expression contains not one complemented variable, the AND-OR wiring needs no input inverters at all. In NAND dress the same cover costs two 2-input NANDs and one 3-input NAND, plus a single inverter on the $B_3$ branch — the De Morgan bubble that the two-level law charges for a bare literal feeding the output stage. The 9-literal pure form, by contrast, pays for the three inverters $x'$, $y'$ and $z'$, three 3-input ANDs and the output OR. A don't-care set spent well deletes gates as well as literals — the silences of the specification become silences on the circuit board.",
+    text: "Lesson 3.3's two-level law carries the saving straight into hardware: an AND-OR network realizes as NAND-NAND with the same shape. The 5-literal cover wires as two 2-input ANDs and one direct wire for the lone literal $B_3$, meeting in a 3-input OR. And because the expression contains not one complemented variable, the AND-OR wiring needs no input inverters at all. In NAND dress the same cover costs two 2-input NANDs and one 3-input NAND, plus a single inverter on the $B_3$ branch — the De Morgan bubble that the two-level law charges for a bare literal feeding the output stage. The 9-literal pure form, by contrast, pays for the three inverters $x'$, $y'$ and $z'$, three 3-input ANDs and the output OR. A don't-care set spent well deletes gates as well as literals — the silences of the specification become silences on the circuit board.",
   },
 
   {
     kind: 'para',
-    text: "One flagship is priced; two questions remain. First, exactly where does the freedom live — which six cells are X under BCD, and what changes when the system uses excess-3 or 2421 instead? Second, the map settled this four-variable case by eye, but the eye is a finite instrument: lesson 3.2 already needed two layered maps at five variables, and at six variables the wraparound geometry stops being readable at all. The answer to both questions is the same program. Fix the census of free cells, state the discipline that keeps X-honesty on the map, then hand the entire business over to the tabulation method — the algorithm of which the Karnaugh map is a picture.",
+    text: "One flagship is priced; two questions remain. First: exactly where does the freedom live? Which six cells are X under BCD — and what changes when the system uses excess-3 or 2421 instead? Second: the map settled this four-variable case by eye, but the eye is a finite instrument. Lesson 3.2 already needed two layered maps at five variables, and at six variables the wraparound geometry stops being readable at all. The answer to both questions is the same program. Fix the census of free cells. State the discipline that keeps X-honesty on the map. Then hand the whole business to the tabulation method — the algorithm of which the Karnaugh map is a picture.",
   },
 ]
 
@@ -3017,12 +3054,12 @@ export const blocks34b: Block[] = [
 
   {
     kind: 'para',
-    text: "The BCD flagship priced one particular silence, but the silence itself belongs to the code, not to the function. Lesson 1.6 introduced three four-bit codes for the ten decimal digits — BCD, excess-3 and 2421 — and each of them wastes exactly $16 - 10 = 6$ of the sixteen four-bit words; which six, however, was decided by the code long before the logic designer arrived. A threshold detector built for an excess-3 keypad works from a completely different d-list than the same detector built for BCD, even though the visible job — flag the digits above 4 — is identical. The designer therefore reads the specification twice: once for the function, and once for the code that delivers its inputs, because the second reading decides where the X cells sit on the map.",
+    text: "The BCD flagship priced one particular silence, but the silence itself belongs to the code, not to the function. Lesson 1.6 introduced three four-bit codes for the ten decimal digits — BCD, excess-3 and 2421. Each of them wastes exactly $16 - 10 = 6$ of the sixteen four-bit words. But which six? That was decided by the code, long before the logic designer arrived. Picture the code as a little printer that owns only ten stamps, one for each digit. The six words it never prints are the free cells. A threshold detector built for an excess-3 keypad works from a completely different d-list than the same detector built for BCD — even though the visible job, flag the digits above 4, is identical. So the designer reads the specification twice: once for the function, and once for the code that delivers its inputs. The second reading decides where the X cells sit on the map.",
   },
 
   {
     kind: 'para',
-    text: "The engine behind this chapter counted the never-occur set of each code, and the census deserves its own table. BCD encodes digit $d$ as the plain binary numeral for $d$, so its valid words run 0000 through 1001 and the six unused words $1010$ through $1111$ are exactly the minterms $m_{10}$ through $m_{15}$. Excess-3 shifts every digit up by three — digit $d$ rides as the binary numeral for $d + 3$ — so its valid words run 0011 through 1100, minterms 3 through 12, and the never-occur set splits into the three smallest words and the three largest: $\\{0, 1, 2, 13, 14, 15\\}$. The 2421 code, self-complementing and weighted $2$-$4$-$2$-$1$, validates $\\{0, 1, 2, 3, 4, 11, 12, 13, 14, 15\\}$ and discards the middle band $\\{5, 6, 7, 8, 9, 10\\}$ — for that code the freedom sits exactly where BCD's obligations sit.",
+    text: "The engine behind this chapter counted the never-occur set of each code, and the census deserves its own table. BCD encodes digit $d$ as the plain binary numeral for $d$. Its valid words run 0000 through 1001, so the six unused words $1010$ through $1111$ are exactly the minterms $m_{10}$ through $m_{15}$. Excess-3 shifts every digit up by three — digit $d$ rides as the binary numeral for $d + 3$. Its valid words run 0011 through 1100, minterms 3 through 12. Its **never-occur set** splits into the three smallest words and the three largest: $\\{0, 1, 2, 13, 14, 15\\}$. The 2421 code is self-complementing and weighted $2$-$4$-$2$-$1$. It validates $\\{0, 1, 2, 3, 4, 11, 12, 13, 14, 15\\}$ and discards the middle band $\\{5, 6, 7, 8, 9, 10\\}$ — for that code the freedom sits exactly where BCD's obligations sit.",
   },
 
   {
@@ -3038,43 +3075,43 @@ export const blocks34b: Block[] = [
 
   {
     kind: 'para',
-    text: "Read the table as three different freedom maps. Under BCD the six X cells crowd the map's two $B_3 = 1$ rows — every cell there except the working 1s at 8 and 9 — which is precisely why the flagship's octet $B_3$ was available for the taking. Under excess-3 the six X cells split into the three smallest and the three largest words, $\\{0, 1, 2\\}$ and $\\{13, 14, 15\\}$, so the freedom hugs the two ends of the minterm range while the middle stays pure obligation. Under 2421 the X cells are the middle band $\\{5, 6, 7, 8, 9, 10\\}$ — very nearly the mirror image of BCD's freedom — and any group that wants to grow must grow through the centre. Same ten digits, same sixteen words, three incompatible silences: the d-list is a fingerprint of the code.",
+    text: "Read the table as three different freedom maps. Under BCD the six X cells crowd the map's two $B_3 = 1$ rows — every cell there except the working 1s at 8 and 9. That is precisely why the flagship's octet $B_3$ was available for the taking. Under excess-3 the six X cells split into the three smallest and the three largest words, $\\{0, 1, 2\\}$ and $\\{13, 14, 15\\}$. The freedom hugs the two ends of the minterm range, and the middle stays pure obligation. Under 2421 the X cells are the middle band $\\{5, 6, 7, 8, 9, 10\\}$ — very nearly the mirror image of BCD's freedom — and any group that wants to grow must grow through the centre. Same ten digits, same sixteen words, three incompatible silences: the d-list is a fingerprint of the code.",
   },
 
   {
     kind: 'para',
-    text: "Now the discipline that keeps all this freedom honest on the map. An X cell may join any group — read as 1 — or join no group — read as 0 — and the choice is made group by group, purely on price. Two hard rules fence the freedom. First, a group may lean on X cells but must contain at least one specified 1: a rectangle of pure Xs — on the BCD map the four cells $\\{12, 13, 14, 15\\}$ form one — covers nothing that is owed, so it buys no term and no answer may depend on it. Second, and this is the rule the whole lesson leans on: an X must never force the function — you may cover a don't-care, never require one — for the Σ-list's obligations are the only obligations the circuit has.",
+    text: "Now the discipline that keeps all this freedom honest on the map. An X cell may join any group — read as 1 — or join no group — read as 0 — and the choice is made group by group, purely on price. Which reading wins? Whichever is cheaper. Two hard rules fence the freedom. First, a group may lean on X cells but must contain at least one specified 1. A rectangle of pure Xs covers nothing that is owed — on the BCD map the four cells $\\{12, 13, 14, 15\\}$ form one — so it buys no term, and no answer may depend on it. Second, and this is the rule the whole lesson leans on: an X must never force the function. You may cover a don't-care, never require one — the Σ-list's obligations are the only obligations the circuit has.",
   },
 
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The three classic X-cell errors',
-    text: "Error one: treating X as a mandatory 1 and reshaping groups to swallow every X cell — the map owes nothing at those cells, and contorted groups usually cost literals. Error two: the mirror mistake — treating X as a mandatory 0 and refusing every group that touches one; that forfeits the entire d-list, which is precisely the 9-literal mistake of the pure flagship. Error three: building a group entirely out of X cells and reading it as a term — the term covers no specified 1, so it is worthless, and the examination will charge you for writing it. The X is purchasing power, not obligation: spend it where it buys a literal, refuse it where it does not, and never let it into the answer on its own.",
+    text: "Three classic errors — learn them now, and never make them. Error one: treating X as a mandatory 1 and reshaping groups to swallow every X cell. The map owes nothing at those cells, and contorted groups usually cost literals. Error two: the mirror mistake — treating X as a mandatory 0 and refusing every group that touches one. That forfeits the entire d-list, which is precisely the 9-literal mistake of the pure flagship. Error three: building a group entirely out of X cells and reading it as a term. The term covers no specified 1, so it is worthless, and the examination will charge you for writing it. Remember what the X really is: purchasing power, not obligation. Spend it where it buys a literal. Refuse it where it does not. And never let it into the answer on its own.",
   },
 
   {
     kind: 'para',
-    text: "Spending is a design decision, and once the groups are chosen the decision is fixed: every X inside some group is answered 1 by the shipped circuit, every X outside every group is answered 0, and the specification is satisfied either way. The flagship spent all six — its octet $B_3$ could not avoid cells 10 and 11 — so the shipped detector answers 1 on all six unused words, and nobody is harmed because nobody ever asks. In other problems the cheaper reading leaves X cells outside every group, and the shipped circuit answers 0 there. What is never available is the third option — answering 'it depends' — for a physical gate outputs a definite voltage whether the word was supposed to occur or not.",
+    text: "Spending is a design decision, and once the groups are chosen the decision is fixed. Every X inside some group is answered 1 by the shipped circuit. Every X outside every group is answered 0. The specification is satisfied either way. The flagship spent all six — its octet $B_3$ could not avoid cells 10 and 11 — so the shipped detector answers 1 on all six unused words, and nobody is harmed, because nobody ever asks. In other problems the cheaper reading leaves X cells outside every group, and the shipped circuit answers 0 there. What is never available is the third option — answering 'it depends'. A physical gate outputs a definite voltage whether the word was supposed to occur or not.",
   },
 
   { kind: 'heading', text: 'The Tabulation Method' },
 
   {
     kind: 'para',
-    text: "The map method has a ceiling, and lesson 3.2 brushed against it: at five variables the map splits into two layers joined mostly by an act of faith, and at six variables — four layers deep — nobody honestly sees the groups any more. What the eye does badly, a procedure can do mindlessly, and minimization has such a procedure: the tabulation method, first formulated by Quine in 1952 and streamlined by McCluskey in 1956, and known ever since as Quine–McCluskey. Its premise is that everything the map shows by geometry can be recovered from the minterm list by arithmetic: two minterms are adjacent — combinable into one term with one literal deleted — exactly when their binary words differ in a single bit position. The map finds such pairs by looking; the algorithm finds them by comparing, and comparing is something a computer does without complaint at ten variables and beyond.",
+    text: "The map method has a ceiling, and lesson 3.2 brushed against it. At five variables the map splits into two layers joined mostly by an act of faith. At six variables — four layers deep — nobody honestly sees the groups any more. What the eye does badly, a procedure can do mindlessly, and minimization has such a procedure: the tabulation method, first formulated by Quine in 1952 and streamlined by McCluskey in 1956, known ever since as **Quine–McCluskey**. Its premise: everything the map shows by geometry can be recovered from the minterm list by arithmetic. Two minterms are adjacent — combinable into one term with one literal deleted — exactly when their binary words differ in a single bit position. The map finds such pairs by looking. The algorithm finds them by comparing. And comparing is something a computer does without complaint at ten variables and beyond.",
   },
 
   {
     kind: 'para',
-    text: "Stage I generates every prime implicant by exhaustive combination. List the minterms of the Σ-list — and, crucially, the minterms of the d-list with them, for don't-cares are free building material — as binary words, and sort the words into groups by their count of 1s. The sort does the map's work in advance: combining two words flips exactly one bit, which changes the 1-count by exactly one, so a word can only pair with words in the group above or the group below — never its own group, never one farther away. Compare across neighbouring groups; whenever two words differ in exactly one position, merge them into a combined term with a dash in that position, and tick both parents to record that they have been absorbed. Repeat the routine on the merged terms themselves — pairs combine into quads, quads into octets — until a round produces no mergers; the unticked survivors, at every level, are the prime implicants.",
+    text: "Stage I generates every prime implicant by exhaustive combination. List the minterms of the Σ-list — and, crucially, the minterms of the d-list with them, for don't-cares are free building material — as binary words. Sort the words into groups by their count of 1s. The sort does the map's work in advance: combining two words flips exactly one bit, which changes the 1-count by exactly one, so a word can only pair with words in the group above or the group below — never its own group, never one farther away. Compare across neighbouring groups. Whenever two words differ in exactly one position, merge them into a combined term with a dash in that position, and tick both parents to record that they have been absorbed. Repeat the routine on the merged terms themselves — pairs combine into quads, quads into octets — until a round produces no mergers. The unticked survivors, at every level, are the **prime implicants**.",
   },
 
   {
     kind: 'formula',
     name: 'The combining theorem (stage I in one line)',
     latex: "ab + ab' = a",
-    note: "Two product terms that agree everywhere except one literal collapse into the shorter term with that literal deleted — the algebra behind every merge; the dash in a tabulated word is the deleted literal.",
+    note: "Two product terms that agree everywhere except one literal collapse into the shorter term, with that literal deleted. That is the algebra behind every merge. The dash in a tabulated word is the deleted literal.",
   },
 
   {
@@ -3102,12 +3139,12 @@ export const blocks34b: Block[] = [
 
   {
     kind: 'para',
-    text: "Stage II reads the prime implicants against the obligations. Build a chart with one row per prime implicant and one column per minterm of the Σ-list — the d-list gets no columns, for a don't-care is material in stage I and nothing at all in stage II — and cross every cell where the row's term covers the column's minterm. A column holding exactly one cross names an essential prime implicant: no other term reaches that 1, so the term is forced into every answer. Take all the essentials, cross off the columns they cover, and close what remains with the cheapest available rows — fewest new terms first, then fewest literals. What the map asked you to see, the chart asks you to count; the two instruments agree, and the chart does not tire at ten variables.",
+    text: "Stage II reads the prime implicants against the obligations. Build a **prime implicant chart** with one row per prime implicant and one column per minterm of the Σ-list — the d-list gets no columns, for a don't-care is material in stage I and nothing at all in stage II. Cross every cell where the row's term covers the column's minterm. A column holding exactly one cross names an **essential prime implicant**: no other term reaches that 1, so the term is forced into every answer. Take all the essentials, cross off the columns they cover, and close what remains with the cheapest available rows — fewest new terms first, then fewest literals. What the map asked you to see, the chart asks you to count. The two instruments agree — and the chart does not tire at ten variables.",
   },
 
   {
     kind: 'para',
-    text: "To watch both stages turn, run the method on an old friend: the cyclic flagship $F = \\Sigma(0, 1, 2, 5, 6, 7)$ of lesson 3.1, three variables $x\\,y\\,z$, no don't-cares — the function whose map refused to offer a single essential group. Stage I groups the six minterms by 1-count as tabulated below: one word with no 1s, two with one, two with two, one with three. Every number that follows — groups, combines, chart, covers — is the engine's own output, transcribed line by line.",
+    text: "To watch both stages turn, run the method on an old friend: the cyclic flagship $F = \\Sigma(0, 1, 2, 5, 6, 7)$ of lesson 3.1 — three variables $x\\,y\\,z$, no don't-cares. We call it cyclic because its 1s sit in a ring, each 1 shared by two legal groups, so no group owns a cell alone — the map refused to offer a single essential group. Stage I groups the six minterms by 1-count as tabulated below: one word with no 1s, two with one, two with two, one with three. Every number that follows — groups, combines, chart, covers — is the engine's own output, transcribed line by line.",
   },
 
   {
@@ -3124,7 +3161,7 @@ export const blocks34b: Block[] = [
 
   {
     kind: 'para',
-    text: "Comparisons run only between neighbouring groups, and each of the six words finds its partners quickly. The word 000 differs in one position from 001 — the last bit — so $m_0$ and $m_1$ merge into $x'y'$ with the variable $z$ dashed away, and 000 also pairs with 010, giving $x'z'$. Group 1 pairs upward as well: 001 with 101 gives $y'z$, and 010 with 110 gives $yz'$. Group 2 then pairs with group 3: 101 with 111 gives $xz$, and 110 with 111 gives $xy$. Six comparisons succeed — the engine's complete list — and all six parent words are ticked.",
+    text: "Comparisons run only between neighbouring groups, and each of the six words finds its partners quickly. The word 000 differs in one position from 001 — the last bit — so $m_0$ and $m_1$ merge into $x'y'$, with the variable $z$ dashed away. The word 000 also pairs with 010, giving $x'z'$. Group 1 pairs upward as well: 001 with 101 gives $y'z$, and 010 with 110 gives $yz'$. Then group 2 pairs with group 3: 101 with 111 gives $xz$, and 110 with 111 gives $xy$. Six comparisons succeed — the engine's complete list — and all six parent words are ticked.",
   },
 
   {
@@ -3143,7 +3180,7 @@ export const blocks34b: Block[] = [
 
   {
     kind: 'para',
-    text: "Then the ladder stops, and it is worth seeing exactly why. A second-level merge would need two first-level terms whose dashes sit in the same position and whose remaining bits differ in exactly one place. Dash positions do repeat — $x'z'$ and $xz$ both dash $y$, for instance — but their remaining bits differ in both positions, zero against one twice over, and the same holds for every same-dash pair in the list. So the second round produces nothing, and the six pairs of round one, never absorbed by anything bigger, stand as the complete prime implicant set. The map said the same thing in 3.1's language — no quad exists inside this function, every group is a pair — and here is that fact arrived at without a single glance at geometry.",
+    text: "Then the ladder stops, and it is worth seeing exactly why. A second-level merge would need two first-level terms whose dashes sit in the same position and whose remaining bits differ in exactly one place. Dash positions do repeat — $x'z'$ and $xz$ both dash $y$, for instance. But their remaining bits differ in both positions, zero against one twice over. And the same holds for every same-dash pair in the list. So the second round produces nothing, and the six pairs of round one — never absorbed by anything bigger — stand as the complete prime implicant set. The map said the same thing in 3.1's language: no quad exists inside this function, every group is a pair. Here is that fact arrived at without a single glance at geometry.",
   },
 
   {
@@ -3155,7 +3192,7 @@ export const blocks34b: Block[] = [
 
   {
     kind: 'para',
-    text: "Stage II lays the six prime implicants against the six obligations. The chart below crosses each row where its term covers the column's minterm, and its structure is visible at a glance: the crosses march in a diagonal braid, and every column catches exactly two of them. A column with one cross would force an essential prime implicant; a column with two offers a choice; this chart offers nothing but choices. The engine's count per column reads $\\{0{:}\\,2,\\ 1{:}\\,2,\\ 2{:}\\,2,\\ 5{:}\\,2,\\ 6{:}\\,2,\\ 7{:}\\,2\\}$, and so no essential prime implicant exists. This is 3.1's cyclic map translated into table form: the same function, the same structural tie, discovered this time by counting instead of seeing.",
+    text: "Stage II lays the six prime implicants against the six obligations. The chart below crosses each row where its term covers the column's minterm, and its structure is visible at a glance: the crosses march in a diagonal braid, and every column catches exactly two of them. A column with one cross would force an essential prime implicant. A column with two offers a choice. This chart offers nothing but choices. The engine's count per column reads $\\{0{:}\\,2,\\ 1{:}\\,2,\\ 2{:}\\,2,\\ 5{:}\\,2,\\ 6{:}\\,2,\\ 7{:}\\,2\\}$, and so no essential prime implicant exists. This is 3.1's cyclic map translated into table form: the same function, the same structural tie — discovered this time by counting instead of seeing.",
   },
 
   {
@@ -3178,10 +3215,10 @@ export const blocks34b: Block[] = [
     steps: [
       "Take $F = \\Sigma(0, 1, 2, 5, 6, 7)$ — three variables, no don't-cares — and list the words grouped by 1-count: $\\{000\\}$, $\\{001, 010\\}$, $\\{101, 110\\}$, $\\{111\\}$.",
       "So, compare neighbouring groups: six merges succeed — $m_0 + m_1 \\to x'y'$, $m_0 + m_2 \\to x'z'$, $m_1 + m_5 \\to y'z$, $m_2 + m_6 \\to yz'$, $m_5 + m_7 \\to xz$, $m_6 + m_7 \\to xy$ — and every parent word is ticked.",
-      "Now, attempt the second level: same-dash pairs exist, but none of them differs in exactly one remaining bit, so no quad forms and all six pairs are prime implicants.",
+      "Now, attempt the second level: same-dash pairs exist, but none differs in exactly one remaining bit. So no quad forms, and all six pairs are prime implicants.",
       "Check the chart: six rows, six columns, and the column census $\\{0{:}\\,2, 1{:}\\,2, 2{:}\\,2, 5{:}\\,2, 6{:}\\,2, 7{:}\\,2\\}$ — no single-cross column, hence no essential prime implicant.",
       "Now, close the cover by choice: $\\{x'y', yz', xz\\}$ crosses every column — $m_0, m_1$ by $x'y'$, $m_2, m_6$ by $yz'$, $m_5, m_7$ by $xz$ — and the alternative $\\{x'z', y'z, xy\\}$ does the same in a different braid.",
-      "Hence both covers are minimum at $3 \\times 2 = 6$ literals, both engine-verified on all 8 rows, and the tie is genuine: the cyclic chart forces a choice, not a single answer.",
+      "Hence both covers are minimum at $3 \\times 2 = 6$ literals, both engine-verified on all 8 rows — and the tie is genuine: the cyclic chart forces a choice, not a single answer.",
     ],
     answer:
       "No essential PI exists; the two minimum covers are $x'y' + yz' + xz$ and $x'z' + y'z + xy$, at 6 literals either way.",
@@ -3189,14 +3226,14 @@ export const blocks34b: Block[] = [
 
   {
     kind: 'para',
-    text: "Both covers cost $3 \\times 2 = 6$ literals, and the chart also proves that nothing cheaper exists: each prime implicant crosses exactly two columns, six columns need crossing, so at least three rows are required, and three two-literal rows cost six literals — that is the floor. The choice between the two braids is a genuine tie, exactly as the map showed in 3.1, and the tabulation method does not break it for you: stage II can end in a set-cover decision where two options cost the same, and either may ship. What the algorithm adds is not a unique answer but a certificate — every prime implicant enumerated, every obligation counted, the tie itself explained. When a function is not cyclic, the same machinery forces an answer instead, and Run 2 below does exactly that.",
+    text: "Both covers cost $3 \\times 2 = 6$ literals, and the chart also proves that nothing cheaper exists. Each prime implicant crosses exactly two columns. Six columns need crossing. So at least three rows are required, and three two-literal rows cost six literals — that is the floor. The choice between the two braids is a genuine tie, exactly as the map showed in 3.1, and the tabulation method does not break it for you: stage II can end in a set-cover decision where two options cost the same, and either may ship. What the algorithm adds is not a unique answer but a certificate — every prime implicant enumerated, every obligation counted, the tie itself explained. When a function is not cyclic, the same machinery forces an answer instead, and Run 2 below does exactly that.",
   },
 
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The chart is the map, in table form',
-    text: "Pair the two readings of $\\Sigma(0, 1, 2, 5, 6, 7)$: on 3.1's map, six 1s each sitting in exactly two legal pairs; in this lesson's chart, six columns each carrying exactly two crosses. Cyclic map, cyclic chart — one structure in two costumes. The map wears geometry (adjacent rectangles, wraparound edges); the chart wears arithmetic (covers and crosses); and every property 3.1 read off the picture — no essentials, two tied covers, six literals either way — the table recovers by counting. That is the whole promise of tabulation: what the eye certifies on a small map, the loop certifies at any size.",
+    text: "Pair the two readings of $\\Sigma(0, 1, 2, 5, 6, 7)$. On 3.1's map: six 1s, each sitting in exactly two legal pairs. In this lesson's chart: six columns, each carrying exactly two crosses. Cyclic map, cyclic chart — one structure in two costumes. The map wears geometry: adjacent rectangles, wraparound edges. The chart wears arithmetic: covers and crosses. And every property 3.1 read off the picture — no essentials, two tied covers, six literals either way — the table recovers by counting. That is the whole promise of tabulation: what the eye certifies on a small map, the loop certifies at any size.",
   },
 ]
 
@@ -3389,12 +3426,12 @@ export const blocks34c: Block[] = [
 
   {
     kind: 'para',
-    text: "Run 1 was pure obligation — no X cells, the chart doing the map's honest work on an honest function. Run 2 adds one don't-care and scales to four variables, and it is built so that the single X cell decides the answer: $F = \\Sigma(0, 1, 2, 3, 4, 6, 8, 9, 10, 14) + d(11)$ on the inputs $x\\,y\\,z\\,w$. Ten specified 1s, one freedom, and — as the walk will show — an octet that exists only because that freedom is spent. Every table below is the engine's output, transcribed in the engine's own order; nothing is rearranged, nothing pruned.",
+    text: "Run 1 was pure obligation — no X cells, the chart doing the map's honest work on an honest function. Run 2 adds one don't-care and scales to four variables, and it is built so that the single X cell decides the answer: $F = \\Sigma(0, 1, 2, 3, 4, 6, 8, 9, 10, 14) + d(11)$ on the inputs $x\\,y\\,z\\,w$. Ten specified 1s, one freedom — and, as the walk will show, an octet that exists only because that freedom is spent. Every table below is the engine's output, transcribed in the engine's own order. Nothing is rearranged. Nothing is pruned.",
   },
 
   {
     kind: 'para',
-    text: "Stage I opens by listing the ten 1-minterms and the don't-care together — eleven words — sorted into 1-count groups. The groups run from zero ones up to three; no word with four 1s appears, because 1111 is neither a 1 nor a don't-care here. Notice which group swallows the dc: 1011 carries three 1s, so $m_{11}$ rides in the 3-ones group alongside $m_{14} = 1110$, indistinguishable from any obligation. That anonymity is the whole trick: to stage I, material is material.",
+    text: "Stage I opens by listing the ten 1-minterms and the don't-care together — eleven words — sorted into 1-count groups. The groups run from zero ones up to three. No word with four 1s appears, because 1111 is neither a 1 nor a don't-care here. Now notice which group swallows the dc. The word 1011 carries three 1s, so $m_{11}$ rides in the 3-ones group alongside $m_{14} = 1110$, indistinguishable from any obligation. That anonymity is the whole trick: to stage I, material is material.",
   },
 
   {
@@ -3411,7 +3448,7 @@ export const blocks34c: Block[] = [
 
   {
     kind: 'para',
-    text: "The first round of comparisons produces seventeen merges. The pattern is worth reading before the list: the all-zero word 0000 pairs with all four one-bit words — 0001, 0010, 0100, 1000 — each one-bit word then pairs upward with its own one-flip neighbours among the two-bit words, and the ladder climbs on. Every merged term ticks both its parents, and the dc word 1011 participates three times — with 0011, with 1001 and with 1010 — exactly as an obligation would. The engine's seventeen combines, in the engine's order:",
+    text: "The first round of comparisons produces seventeen merges, and the pattern is worth reading before the list. The all-zero word 0000 pairs with all four one-bit words — 0001, 0010, 0100, 1000. Each one-bit word then pairs upward with its own one-flip neighbours among the two-bit words, and the ladder climbs on. Every merged term ticks both its parents. And the dc word 1011 participates three times — with 0011, with 1001 and with 1010 — exactly as an obligation would. The engine's seventeen combines, in the engine's order:",
   },
 
   {
@@ -3441,7 +3478,7 @@ export const blocks34c: Block[] = [
 
   {
     kind: 'para',
-    text: "Round two merges the pairs into quads, and the dash rule now does real work: only terms dashing the same variable can merge, and the engine finds eight quads. The pairs $x'y'z'$ and $x'y'z$ — both dashing $w$ — fuse into $x'y'$ over $\\{0, 1, 2, 3\\}$; $x'y'w'$ and $x'yw'$ fuse into $x'w'$ over $\\{0, 2, 4, 6\\}$; and so on through the engine's list of eight. Round three then delivers the climax: the quads $x'y'$ and $xy'$ differ in exactly one literal, the $x$, so they fuse into the octet $y' = \\{0, 1, 2, 3, 8, 9, 10, 11\\}$ — a one-literal term, the biggest prize the method can hand out. Pause on what that octet contains: the eight cells with $y = 0$, and among them cell 11 — the don't-care.",
+    text: "Round two merges the pairs into quads, and the dash rule now does real work: only terms dashing the same variable can merge, and the engine finds eight quads. The pairs $x'y'z'$ and $x'y'z$ — both dashing $w$ — fuse into $x'y'$ over $\\{0, 1, 2, 3\\}$. The pairs $x'y'w'$ and $x'yw'$ fuse into $x'w'$ over $\\{0, 2, 4, 6\\}$. And so on through the engine's list of eight. Round three then delivers the climax. The quads $x'y'$ and $xy'$ differ in exactly one literal, the $x$, so they fuse into the octet $y' = \\{0, 1, 2, 3, 8, 9, 10, 11\\}$ — a one-literal term, the biggest prize the method can hand out. Pause on what that octet contains: the eight cells with $y = 0$, and among them cell 11 — the don't-care.",
   },
 
   {
@@ -3463,17 +3500,17 @@ export const blocks34c: Block[] = [
 
   {
     kind: 'para',
-    text: "Now tick everything that merged and read off the survivors. Of the twenty-six combined terms — seventeen pairs, eight quads, one octet — twenty-three were absorbed by something bigger, and the engine's prime implicant list holds exactly three names. $x'w'$ covers $\\{0, 2, 4, 6\\}$ and was never contained in a larger legal term; $zw'$ covers $\\{2, 6, 10, 14\\}$; and $y'$ — the dc-extended octet — covers $\\{0, 1, 2, 3, 8, 9, 10, 11\\}$. Every other term in the two tables above folds into one of these three: $x'z'w'$ and $x'yw'$ fold into $x'w'$; $yzw'$ and $xzw'$ fold into $zw'$; and the entire $y$-family — $y'z'$, $y'w'$, $y'w$, $y'z$, $xy'$ and the rest — folds into $y'$.",
+    text: "Now tick everything that merged and read off the survivors. Of the twenty-six combined terms — seventeen pairs, eight quads, one octet — twenty-three were absorbed by something bigger, and the engine's prime implicant list holds exactly three names. $x'w'$ covers $\\{0, 2, 4, 6\\}$ and was never contained in a larger legal term. $zw'$ covers $\\{2, 6, 10, 14\\}$. And $y'$ — the dc-extended octet — covers $\\{0, 1, 2, 3, 8, 9, 10, 11\\}$. Every other term in the two tables above folds into one of these three: $x'z'w'$ and $x'yw'$ fold into $x'w'$; $yzw'$ and $xzw'$ fold into $zw'$; and the entire $y$-family — $y'z'$, $y'w'$, $y'w$, $y'z$, $xy'$ and the rest — folds into $y'$.",
   },
 
   {
     kind: 'para',
-    text: "The three survivors deserve one more look, because two of them are ordinary and one is a purchase. $x'w'$ and $zw'$ cover nothing but specified 1s — they would stand prime even if the d-list were empty. $y'$ is different: its eight cells include the don't-care $m_{11}$, and the term is legal only because stage I spent that cell as a 1. Take the spending away — demand a 0 at 11, or simply refuse to let groups touch it — and the octet collapses: the pairs $\\{3, 11\\}$, $\\{9, 11\\}$ and $\\{10, 11\\}$ vanish from round one, the quads $y'w$, $y'z$ and $xy'$ vanish from round two, and the one-literal term is gone. One X cell bought an entire octet; that is the purchasing power of a don't-care inside an algorithm.",
+    text: "The three survivors deserve one more look, because two of them are ordinary and one is a purchase. $x'w'$ and $zw'$ cover nothing but specified 1s — they would stand prime even if the d-list were empty. $y'$ is different: its eight cells include the don't-care $m_{11}$, and the term is legal only because stage I spent that cell as a 1. Take the spending away — demand a 0 at 11, or simply refuse to let groups touch it — and the octet collapses. The pairs $\\{3, 11\\}$, $\\{9, 11\\}$ and $\\{10, 11\\}$ vanish from round one. The quads $y'w$, $y'z$ and $xy'$ vanish from round two. The one-literal term is gone. One X cell bought an entire octet. That is the purchasing power of a don't-care inside an algorithm.",
   },
 
   {
     kind: 'para',
-    text: "Stage II now separates the material from the obligation, and this is where the don't-care exits the story. The chart's rows are the three prime implicants; its columns are the ten specified 1s, $m_0$ through $m_{14}$ in the engine's order — the dc minterm gets no column, because no obligation attaches to it. Crossing covers gives each row its pattern: $x'w'$ crosses $m_0, m_2, m_4, m_6$; $zw'$ crosses $m_2, m_6, m_{10}, m_{14}$; $y'$ crosses $m_0, m_1, m_2, m_3, m_8, m_9, m_{10}$. Printed as strings, the engine's chart rows read “X.X.XX....”, “..X..X..XX” and “XXXX..XXX.” — ten columns each, dc excluded.",
+    text: "Stage II now separates the material from the obligation, and this is where the don't-care exits the story. The chart's rows are the three prime implicants. Its columns are the ten specified 1s, $m_0$ through $m_{14}$ in the engine's order — the dc minterm gets no column, because no obligation attaches to it. Crossing covers gives each row its pattern: $x'w'$ crosses $m_0, m_2, m_4, m_6$; $zw'$ crosses $m_2, m_6, m_{10}, m_{14}$; $y'$ crosses $m_0, m_1, m_2, m_3, m_8, m_9, m_{10}$. Printed as strings, the engine's chart rows read “X.X.XX....”, “..X..X..XX” and “XXXX..XXX.” — ten columns each, dc excluded.",
   },
 
   {
@@ -3496,7 +3533,7 @@ export const blocks34c: Block[] = [
 
   {
     kind: 'para',
-    text: "Now count the crosses column by column, the way the engine does. $m_1$, $m_3$, $m_8$ and $m_9$ each carry exactly one cross, and every one of them belongs to $y'$; $m_4$'s single cross belongs to $x'w'$; $m_{14}$'s single cross belongs to $zw'$. Six single-cross columns, and together they name all three prime implicants — every one of them essential. There is nothing left to choose: the essentials already cross the doubly-covered columns $m_0, m_2, m_6$ and $m_{10}$ as well, so the minimum cover is $x'w' + zw' + y'$, unique and forced, at $2 + 2 + 1 = 5$ literals. The engine verified the shipped answer on all sixteen rows: it equals $\\Sigma(0, 1, 2, 3, 4, 6, 8, 9, 10, 11, 14)$ — the ten obligations plus the spent dc, exactly as the census predicted.",
+    text: "Now count the crosses column by column, the way the engine does. $m_1$, $m_3$, $m_8$ and $m_9$ each carry exactly one cross, and every one of them belongs to $y'$. $m_4$'s single cross belongs to $x'w'$. $m_{14}$'s single cross belongs to $zw'$. Six single-cross columns, and together they name all three prime implicants — every one of them essential. There is nothing left to choose: the essentials already cross the doubly-covered columns $m_0, m_2, m_6$ and $m_{10}$ as well. So the minimum cover is $x'w' + zw' + y'$, unique and forced, at $2 + 2 + 1 = 5$ literals. The engine verified the shipped answer on all sixteen rows: it equals $\\Sigma(0, 1, 2, 3, 4, 6, 8, 9, 10, 11, 14)$ — the ten obligations plus the spent dc, exactly as the census predicted.",
   },
 
   {
@@ -3516,31 +3553,31 @@ export const blocks34c: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'One X cell, one octet',
-    text: "Set the two purchases side by side. The BCD flagship spent six X cells and bought four literals, 9 down to 5; Run 2 spent a single X cell and bought the octet $y'$ — refuse $d(11)$ and the one-literal term is gone, the pairs and quads that fed it illegal. In both cases the spending happens invisibly, inside stage I, where dc words sit shoulder to shoulder with obligations; the chart never mentions them again. That division of labour is the algorithm's answer to the map's X discipline: material in, obligation out.",
+    text: "Set the two purchases side by side. The BCD flagship spent six X cells and bought four literals — 9 down to 5. Run 2 spent a single X cell and bought the octet $y'$: refuse $d(11)$ and the one-literal term is gone, and the pairs and quads that fed it are illegal. In both cases the spending happens invisibly, inside stage I, where dc words sit shoulder to shoulder with obligations; the chart never mentions them again. That division of labour is the algorithm's answer to the map's X discipline: material in, obligation out.",
   },
 
   { kind: 'heading', text: 'Why Tabulation Scales — and the Unit Arc' },
 
   {
     kind: 'para',
-    text: "Compare the two instruments on the axis that matters: size. The map's power is perception, and perception saturates — comfortable at four variables, strained at five, where lesson 3.2 needed two layered maps and a rule for merging across them, and gone at six, where the groups live four layers deep and nobody honestly sees rectangles any more. The tabulation method's power is bookkeeping: sort words into groups, compare neighbours, tick the absorbed — and bookkeeping does not saturate, which is why computers run the combine loop at ten variables and beyond, where a Karnaugh map would be an unreadable wall of $2^{10} = 1{,}024$ cells. Nothing in stage I requires judgment: two words either differ in one bit or they do not. Stage II reduces what remains to a plain set-cover problem — cross columns, find the single-cross essentials, close the rest as cheaply as possible — and set-cover is exactly the kind of work machines are good at.",
+    text: "Compare the two instruments on the axis that matters: size. The map's power is perception, and perception saturates. It is comfortable at four variables. It is strained at five, where lesson 3.2 needed two layered maps and a rule for merging across them. And it is gone at six, where the groups live four layers deep and nobody honestly sees rectangles any more. The tabulation method's power is bookkeeping: sort words into groups, compare neighbours, tick the absorbed. Bookkeeping does not saturate. That is why computers run the combine loop at ten variables and beyond, where a Karnaugh map would be an unreadable wall of $2^{10} = 1{,}024$ cells. Can you picture that wall? Nobody can — and nobody needs to. Nothing in stage I requires judgment: two words either differ in one bit or they do not. Stage II reduces what remains to a plain set-cover problem — cross columns, find the single-cross essentials, close the rest as cheaply as possible — and set-cover is exactly the kind of work machines are good at.",
   },
 
   {
     kind: 'para',
-    text: "The honest costs, though, are real, and the method's own history acknowledges them. Stage I can explode: the number of prime implicants can grow exponentially with the variable count — the classic worst case — so enumerating all of them, which is precisely the method's guarantee of completeness, is sometimes the most expensive thing a minimizer can do. Industrial logic synthesis therefore runs the method's descendants rather than the plain algorithm: ESPRESSO-style tools generate and prune implicant covers heuristically, trading the guarantee of a true minimum for speed at hundreds of inputs. For the scales that examinations ask about — three and four variables, with at most a handful of don't-cares — the full method runs comfortably by hand, which is why GATE's Digital Logic papers keep returning to minimization with and without d-lists. The map and the table are not rivals; they are the same mathematics at two scales, and knowing when to switch instruments is itself part of the skill.",
+    text: "The honest costs, though, are real, and the method's own history acknowledges them. Stage I can explode: the number of prime implicants can grow exponentially with the variable count — the classic worst case. Enumerating all of them is precisely the method's guarantee of completeness, and sometimes it is the most expensive thing a minimizer can do. Industrial logic synthesis therefore runs the method's descendants rather than the plain algorithm: ESPRESSO-style tools generate and prune implicant covers heuristically, trading the guarantee of a true minimum for speed at hundreds of inputs. For the scales that examinations ask about — three and four variables, with at most a handful of don't-cares — the full method runs comfortably by hand, which is why GATE's Digital Logic papers keep returning to minimization with and without d-lists. The map and the table are not rivals. They are the same mathematics at two scales, and knowing when to switch instruments is itself part of the skill.",
   },
 
   {
     kind: 'callout',
     tone: 'exam',
     title: 'What GATE asks of this lesson',
-    text: "Three question shapes recur. Spending: given $F = \\Sigma(\\dots) + d(\\dots)$ on a four-variable map, find the minimum SOP — the d-list is there to be spent, and the answer usually contains a group that exists only because of an X, with the BCD flagship as the template. Charts: given a small prime implicant chart, identify the essentials by their single-cross columns and close the cover, exactly as Run 2 forced its answer. Census: which X cells did the chosen cover spend as 1s — answered by evaluating the shipped form at the dc rows, the same audit the engine ran on the BCD detector. What is never asked is anything that requires inventing a number: every answer is pinned by the specification.",
+    text: "Three question shapes recur. Spending: given $F = \\Sigma(\\dots) + d(\\dots)$ on a four-variable map, find the minimum SOP — the d-list is there to be spent, and the answer usually contains a group that exists only because of an X, with the BCD flagship as the template. Charts: given a small prime implicant chart, identify the essentials by their single-cross columns and close the cover, exactly as Run 2 forced its answer. Census: which X cells did the chosen cover spend as 1s? Answer by evaluating the shipped form at the dc rows — the same audit the engine ran on the BCD detector. What is never asked is anything that requires inventing a number: every answer is pinned by the specification.",
   },
 
   {
     kind: 'para',
-    text: "Step back and the unit reads as one arc. Chapter 2 built the algebra — the identities, De Morgan's theorems, the minterm bookkeeping behind every Σ-list — and lessons 3.1 and 3.2 turned that algebra into seeing: Gray-coded maps on which the biggest legal group is simply the biggest visible rectangle. Lesson 3.3 wired the minimal forms into two-level NAND and NOR networks, and this lesson added the two freedoms real design lives with: the don't-cares that specifications leave behind, and the algorithms that outlast the human eye. Simplification is now a solved problem at every scale this book will ask of you — by eye where the eye suffices, by table where it does not. Chapter 4 picks these minimal forms up and builds real circuits from them — adders, multiplexers, decoders and the combinational blocks of every processor, each leaning on the literal counts this unit fought to reduce.",
+    text: "Step back and the unit reads as one arc. Chapter 2 built the algebra — the identities, De Morgan's theorems, the minterm bookkeeping behind every Σ-list. Lessons 3.1 and 3.2 turned that algebra into seeing: Gray-coded maps on which the biggest legal group is simply the biggest visible rectangle. Lesson 3.3 wired the minimal forms into two-level NAND and NOR networks. And this lesson added the two freedoms real design lives with: the don't-cares that specifications leave behind, and the algorithms that outlast the human eye. Simplification is now a solved problem at every scale this book will ask of you — by eye where the eye suffices, by table where it does not. Chapter 4 picks these minimal forms up and builds real circuits from them: adders, multiplexers, decoders and the combinational blocks of every processor, each leaning on the literal counts this unit fought to reduce.",
   },
 
   {
@@ -3548,7 +3585,7 @@ export const blocks34c: Block[] = [
     title: 'Check yourself',
     items: [
       {
-        q: 'In the specification $F = \\Sigma(5, 6, 7, 8, 9) + d(10, 11, 12, 13, 14, 15)$, what does the d-list require of the circuit?',
+        q: 'In the specification $F = \\Sigma(5, 6, 7, 8, 9) + d(10, 11, 12, 13, 14, 15)$, what does the d-list ask the circuit to do?',
         options: [
           'The output must be 1 at the minterms 10 through 15.',
           'The output must be 0 at the minterms 10 through 15.',
@@ -3558,7 +3595,7 @@ export const blocks34c: Block[] = [
         ],
         answer: 3,
         explain:
-          "A d-list names minterms at which no output value is demanded: the circuit may answer 0 or 1, and a good minimization spends each X where it buys a literal — the BCD flagship's octet spends all six as 1s. Option 0 confuses the d-list with the Σ-list, which alone carries the obligation to answer 1. Option 1 describes the refuse-everything choice — legal, but it is a choice, not a requirement, and it cost the flagship four literals. Option 2 invents a memory the circuit does not have: a gate outputs a definite voltage at every row, frozen or not. Option 4 confuses the specification with the packaging — the four input pins exist regardless, and the wasted words are simply the six d-cells.",
+          "A d-list names minterms at which no output value is demanded. The circuit may answer 0 or 1 there, and a good minimization spends each X where it buys a literal — the BCD flagship's octet spends all six as 1s. Option 0 confuses the d-list with the Σ-list, which alone carries the obligation to answer 1. Option 1 describes the refuse-everything choice — legal, but it is a choice, not a requirement, and it cost the flagship four literals. Option 2 invents a memory the circuit does not have: a gate outputs a definite voltage at every row, frozen or not. Option 4 confuses the specification with the packaging — the four input pins exist regardless, and the wasted words are simply the six d-cells.",
       },
       {
         q: 'A decimal digit arrives in the 2421 code of lesson 1.6. Which input combinations are don\'t-cares for a circuit that reads it?',
@@ -3571,7 +3608,7 @@ export const blocks34c: Block[] = [
         ],
         answer: 1,
         explain:
-          'The engine census pins the 2421 valid set at $\\{0, 1, 2, 3, 4, 11, 12, 13, 14, 15\\}$, so its never-occur set — the d-list — is the complement, the middle band $\\{5, 6, 7, 8, 9, 10\\}$ (option 1). Option 0 imports BCD\'s d-list: every four-bit decimal code wastes six words, but which six is a fingerprint of the code. Option 2 is excess-3\'s list — digits 3 through 12 occupy the middle, leaving the extremes free. Option 3 lists the VALID words, answering the opposite question. Option 4 is impossible: ten digits cannot fill sixteen words.',
+          'The engine census pins the 2421 valid set at $\\{0, 1, 2, 3, 4, 11, 12, 13, 14, 15\\}$. So its never-occur set — the d-list — is the complement: the middle band $\\{5, 6, 7, 8, 9, 10\\}$ (option 1). Option 0 imports BCD\'s d-list: every four-bit decimal code wastes six words, but which six is a fingerprint of the code. Option 2 is excess-3\'s list — digits 3 through 12 occupy the middle, leaving the extremes free. Option 3 lists the VALID words, answering the opposite question. Option 4 is impossible: ten digits cannot fill sixteen words.',
       },
       {
         q: 'In stage I of the tabulation method, two terms from the combined list may be merged when —',
@@ -3584,7 +3621,7 @@ export const blocks34c: Block[] = [
         ],
         answer: 0,
         explain:
-          "The merge is the theorem $ab + ab' = a$: two words differing in exactly one position, dashes matching, drop that variable and gain a dash — 000 with 001 gives 00–, which is $m_0 + m_1 \\to x'y'$. Option 1 is the classic trap: minterm numbers differing by 1 can differ in several bits, and $m_1 = 001$ versus $m_2 = 010$ differs in two positions, so the two never merge. Option 2 is impossible — a one-bit flip always changes the 1-count by exactly one, so partners sit in adjacent groups, never the same one. Option 3 is far too weak: $x'y'z'$ and $x'yz$ share the literal $x'$ yet differ in two bits and never merge. Option 4 inverts the meaning of the tick — ticked terms have already been absorbed and are finished.",
+          "The merge is the theorem $ab + ab' = a$: two words differing in exactly one position, dashes matching, drop that variable and gain a dash — 000 with 001 gives 00–, which is $m_0 + m_1 \\to x'y'$. Option 1 is the classic trap: minterm numbers differing by 1 can differ in several bits. For example $m_1 = 001$ versus $m_2 = 010$ differs in two positions, so the two never merge. Option 2 is impossible — a one-bit flip always changes the 1-count by exactly one, so partners sit in adjacent groups, never the same one. Option 3 is far too weak: $x'y'z'$ and $x'yz$ share the literal $x'$, yet they differ in two bits and never merge. Option 4 inverts the meaning of the tick — ticked terms have already been absorbed and are finished.",
       },
       {
         q: "Run 2's chart has three rows — $x'w'$, $zw'$, $y'$ — and ten columns. A prime implicant is called essential when —",
@@ -3597,7 +3634,7 @@ export const blocks34c: Block[] = [
         ],
         answer: 2,
         explain:
-          "Essentiality is private ownership: a column whose single cross belongs to row $r$ forces $r$ into every cover, because no other term reaches that 1 — in Run 2, $m_4$'s lone cross forces $x'w'$, $m_{14}$'s forces $zw'$, and four lone crosses force $y'$. Option 0 confuses essential with big: $y'$ does cover the most columns here, but a large term whose columns are all doubly covered is never essential, while a small term with one private column always is. Option 1 confuses essential with cheap — $y'$ happens to be both, but literal count has nothing to do with compulsion. Option 3 defines prime, not essential: surviving stage I makes a term a candidate, and a private column makes it compulsory. Option 4 inverts the dc rule — don't-cares carry no obligation, so covering one proves nothing.",
+          "Essentiality is private ownership: a column whose single cross belongs to row $r$ forces $r$ into every cover, because no other term reaches that 1. In Run 2, $m_4$'s lone cross forces $x'w'$, $m_{14}$'s forces $zw'$, and four lone crosses force $y'$. Option 0 confuses essential with big: $y'$ does cover the most columns here, but a large term whose columns are all doubly covered is never essential, while a small term with one private column always is. Option 1 confuses essential with cheap — $y'$ happens to be both, but literal count has nothing to do with compulsion. Option 3 defines prime, not essential: surviving stage I makes a term a candidate, and a private column makes it compulsory. Option 4 inverts the dc rule — don't-cares carry no obligation, so covering one proves nothing.",
       },
       {
         q: 'Where do the don\'t-care minterms enter the tabulation method?',
@@ -3610,7 +3647,7 @@ export const blocks34c: Block[] = [
         ],
         answer: 4,
         explain:
-          "Stage I treats dc words exactly like 1s — Run 2's $m_{11}$ rode in the 3-ones group and merged three times, completing the octet $y'$ — while stage II's chart carries columns only for the specified 1s, because the cover is graded on obligations alone. Option 0 wastes the d-list entirely and would have forfeited $y'$. Option 1 gets stage I right but fabricates obligations: a dc column would falsely make covering 11 compulsory. Option 2 adds a different false obligation — the cover may cover a dc, as $y'$ covers 11, but is never required to. Option 3 keeps the useless half and discards the useful one: without dc material in stage I, the octet never forms.",
+          "Stage I treats dc words exactly like 1s: Run 2's $m_{11}$ rode in the 3-ones group and merged three times, completing the octet $y'$. Stage II's chart, though, carries columns only for the specified 1s — the cover is graded on obligations alone. Option 0 wastes the d-list entirely and would have forfeited $y'$. Option 1 gets stage I right but fabricates obligations: a dc column would falsely make covering 11 compulsory. Option 2 adds a different false obligation — the cover may cover a dc, as $y'$ covers 11, but is never required to. Option 3 keeps the useless half and discards the useful one: without dc material in stage I, the octet never forms.",
       },
     ],
   },
@@ -3623,10 +3660,10 @@ export const blocks34c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'Write the d-list that a decimal-digit circuit enjoys under each of the three four-bit codes of lesson 1.6 — BCD, excess-3 and 2421 — and state how many free cells each provides.',
+            q: 'Write the d-list a decimal-digit circuit enjoys under each of the three four-bit codes of lesson 1.6 — BCD, excess-3 and 2421. Then state how many free cells each provides.',
             solution: [
               "Take the engine's code census: BCD's valid words are $m_0$ through $m_9$, so its never-occur set is $\\{10, 11, 12, 13, 14, 15\\}$.",
-              'So, excess-3 shifts every digit up by three: its valid words run $m_3$ through $m_{12}$, leaving the two extreme triplets $\\{0, 1, 2\\}$ and $\\{13, 14, 15\\}$ never-occurring.',
+              'So, excess-3 shifts every digit up by three: its valid words run $m_3$ through $m_{12}$. The two extreme triplets $\\{0, 1, 2\\}$ and $\\{13, 14, 15\\}$ never occur.',
               'Now, 2421 validates $\\{0, 1, 2, 3, 4, 11, 12, 13, 14, 15\\}$, so its never-occur set is the middle band $\\{5, 6, 7, 8, 9, 10\\}$.',
               'Check the count: each code uses ten of the sixteen words, so each d-list holds $16 - 10 = 6$ cells — the same budget, three different maps.',
               'Hence the d-lists: BCD $d(10, \\dots, 15)$; excess-3 $d(0, 1, 2, 13, 14, 15)$; 2421 $d(5, \\dots, 10)$.',
@@ -3634,20 +3671,20 @@ export const blocks34c: Block[] = [
             answer: 'BCD d(10–15); excess-3 d(0, 1, 2, 13, 14, 15); 2421 d(5–10) — six free cells each',
           },
           {
-            q: 'Place $F = \\Sigma(5, 6, 7, 8, 9) + d(10, \\dots, 15)$ on the four-variable map, grow the cheapest groups, and audit which X cells your cover spends.',
+            q: 'Place $F = \\Sigma(5, 6, 7, 8, 9) + d(10, \\dots, 15)$ on the four-variable map. Grow the cheapest groups. Then audit which X cells your cover spends.',
             solution: [
               'Take the four-variable map with rows $B_3B_2$ and columns $B_1B_0$ in Gray order: place 1s at $m_5, m_6, m_7, m_8, m_9$, 0s at $m_0$ through $m_4$, and X at $m_{10}$ through $m_{15}$.',
               'So, grow from the pairs: $\\{5, 7\\}$ doubles into the quad $B_2B_0 = \\{5, 7, 13, 15\\}$; $\\{6, 7\\}$ doubles into $B_2B_1 = \\{6, 7, 14, 15\\}$; and $\\{8, 9\\}$ joins all six X cells in the octet $B_3 = \\{8, \\dots, 15\\}$.',
               'Now, read the cover: $F = B_3 + B_2B_1 + B_2B_0$, three terms costing $1 + 2 + 2 = 5$ literals, engine-verified on all ten digits 0 through 9.',
               'Check the spending: the row-by-row evaluation reads {10: 1, 11: 1, 12: 1, 13: 1, 14: 1, 15: 1} — the octet spends all six X cells as 1s, the quads lean on 13, 14 and 15, and cells 10, 11 and 12 ride with the octet alone.',
-              "Hence the audit: no X is spent as 0 in the cheapest cover; refusing all six returns the 9-literal pure form $x'yw + x'yz + xy'z'$.",
+              "Hence the audit: no X is spent as 0 in the cheapest cover. Refusing all six returns the 9-literal pure form $x'yw + x'yz + xy'z'$.",
             ],
             answer:
               'F = B3 + B2B1 + B2B0 at 5 literals; all six Xs spent as 1s (the octet alone reaches 10, 11, 12); refusing them costs 9 literals',
             figures: [
               {
                 caption:
-                  "The don't-care walk: 1s at 5–9, X at 10–15; the octet B3 (blue) sweeps the two B3 = 1 rows and all six X cells, the quads B2B1 and B2B0 (violet, green) double the pairs {6,7} and {5,7}; the ledger prices each purchase and the census — every X spent as 1.",
+                  "The don't-care walk: 1s at 5–9, X at 10–15. The octet B3 (blue) sweeps the two B3 = 1 rows and all six X cells; the quads B2B1 and B2B0 (violet, green) double the pairs {6,7} and {5,7}. The ledger prices each purchase, and the census confirms: every X spent as 1.",
                 svg: dld34DcWalkSvg(),
               },
             ],
@@ -3658,7 +3695,7 @@ export const blocks34c: Block[] = [
         level: 'L2',
         questions: [
           {
-            q: "Build the stage-II chart for the cyclic flagship $F = \\Sigma(0, 1, 2, 5, 6, 7)$ from its six pinned prime implicants, prove that no essential exists, and exhibit both minimum covers.",
+            q: "Build the stage-II chart for the cyclic flagship $F = \\Sigma(0, 1, 2, 5, 6, 7)$ from its six pinned prime implicants. Prove that no essential exists. Then exhibit both minimum covers.",
             solution: [
               "Take the six prime implicants with their engine covers: $x'y'$ over $\\{0, 1\\}$, $x'z'$ over $\\{0, 2\\}$, $y'z$ over $\\{1, 5\\}$, $yz'$ over $\\{2, 6\\}$, $xz$ over $\\{5, 7\\}$, $xy$ over $\\{6, 7\\}$.",
               'So, lay six columns — $m_0, m_1, m_2, m_5, m_6, m_7$ — and cross each row where it covers: the row patterns are “XX....”, “X.X...”, “.X.X..”, “..X.X.”, “...X.X” and “....XX”.',
@@ -3677,7 +3714,7 @@ export const blocks34c: Block[] = [
             ],
           },
           {
-            q: "Run 2 refuses its don't-care. List every stage-I combine of Run 2 that touches the dc cell $m_{11}$, and name the prime implicants that disappear when the designer refuses to spend $d(11)$ as a 1.",
+            q: "Run 2 refuses its don't-care. List every stage-I combine of Run 2 that touches the dc cell $m_{11}$. Then name the prime implicants that disappear when the designer refuses to spend $d(11)$ as a 1.",
             solution: [
               "Take the engine's combine tables and pick out every term whose cover set contains 11: the first-level pairs $\\{3, 11\\}$ ($y'zw$), $\\{9, 11\\}$ ($xy'w$) and $\\{10, 11\\}$ ($xy'z$).",
               "So, follow them upward: those pairs feed the second-level quads $y'w = \\{1, 3, 9, 11\\}$, $y'z = \\{2, 3, 10, 11\\}$ and $xy' = \\{8, 9, 10, 11\\}$, and the quads feed the octet $y' = \\{0, 1, 2, 3, 8, 9, 10, 11\\}$.",
@@ -3694,7 +3731,7 @@ export const blocks34c: Block[] = [
         level: 'L3',
         questions: [
           {
-            q: 'Run the complete tabulation method on $F = \\Sigma(0, 1, 2, 3, 4, 6, 8, 9, 10, 14) + d(11)$: the 1-count groups, the shape of the combine rounds, the surviving prime implicants, the essential census, and the final cover.',
+            q: 'Run the complete tabulation method on $F = \\Sigma(0, 1, 2, 3, 4, 6, 8, 9, 10, 14) + d(11)$. Give the 1-count groups, the shape of the combine rounds, the surviving prime implicants, the essential census, and the final cover.',
             solution: [
               'Take the eleven words — the ten 1s and the dc — and group by 1-count: 0 ones $\\{0000\\}$; 1 one $\\{0001, 0010, 0100, 1000\\}$; 2 ones $\\{0011, 0110, 1001, 1010\\}$; 3 ones $\\{1011, 1110\\}$.',
               'So, run the rounds: seventeen first-level pairs merge, eight second-level quads merge, and one octet — $x\'y\' + xy\' \\to y\'$ — closes stage I.',
@@ -3705,10 +3742,10 @@ export const blocks34c: Block[] = [
             answer: "prime implicants x'w', zw', y' — all three essential; the unique minimum is x'w' + zw' + y' (5 literals)",
           },
           {
-            q: 'A classmate argues: "The Karnaugh map is the professional tool for six-variable minimization — with practice, all the groups are visible." Refute the claim in two sentences, naming the instrument that replaces the map and what it does with don\'t-cares.',
+            q: 'A classmate argues: "The Karnaugh map is the professional tool for six-variable minimization — with practice, all the groups are visible." Refute the claim in two sentences. Name the instrument that replaces the map, and what it does with don\'t-cares.',
             solution: [
-              'Take the geometry: a six-variable map is four layered four-variable grids whose adjacencies run through a third dimension — lesson 3.2 already needed an act of faith at five variables with two layers, and no amount of practice makes 64 cells in four layers visible as rectangles.',
-              'So, hand the job to the tabulation method: stage I\'s sort-and-combine loop finds every prime implicant by comparing binary words — don\'t-cares included, as free merging material — and stage II\'s chart turns the choice into set-cover, running mechanically at ten variables and beyond where the map is decoration.',
+              'Take the geometry: a six-variable map is four layered four-variable grids whose adjacencies run through a third dimension. Lesson 3.2 already needed an act of faith at five variables with two layers, and no amount of practice makes 64 cells in four layers visible as rectangles.',
+              'So, hand the job to the tabulation method: stage I\'s sort-and-combine loop finds every prime implicant by comparing binary words — don\'t-cares included, as free merging material. Stage II\'s chart turns the choice into set-cover, running mechanically at ten variables and beyond, where the map is decoration.',
             ],
             answer:
               'maps die as instruments at about six variables; Quine–McCluskey replaces them — dc words enter stage I as material, never the chart as obligation — and scales to 10+ variables',
@@ -3718,6 +3755,17 @@ export const blocks34c: Block[] = [
     ],
   },
 ]
+
+export const lesson34: Lesson = {
+  id: 'dld-dont-cares-tabulation-method',
+  number: '3.4',
+  title: 'Don’t-Cares and the Tabulation Method',
+  concepts: ['don’t-care conditions', 'incompletely specified functions', 'the BCD/excess-3/2421 never-occur sets', 'spending don’t-cares as 1s or 0s', 'the tabulation (Quine-McCluskey) method', 'prime implicant chart', 'essential prime implicants', 'the cover choice', 'why tabulation scales'],
+  objectives: ['exploit don’t-care minterms honestly on the map', 'run the full tabulation method on a four-variable function', 'build and read a prime implicant chart', 'extract essential PIs and close the cover', 'explain when the map hands over to the algorithm'],
+  prerequisites: ['dld-four-variable-maps-beyond', 'dld-map-method-two-three-vars', 'dld-binary-codes-and-storage-registers'],
+  sources: ['cs-dld-mano-ch3', 'cs-dld-nptel-kmap-qm'],
+  blocks: [...blocks34a, ...blocks34b, ...blocks34c],
+}
 
 // ==================== seat 3.R — part-dld3R-a.ts ====================
 
@@ -3807,29 +3855,29 @@ export const blocks3Ra: Block[] = [
 
   {
     kind: 'para',
-    text: "Chapter 2 shipped a complete algebra — postulates, a theorem ladder, canonical forms, and the gate families that sell it as silicon — but its simplification craft still ran on pattern-spotting: absorption, the redundancy family, and consensus each fire only when a shape happens to be caught by the eye. Unit 3 turned that craft into an engineering discipline across four seats, and the whole unit compresses into one sentence: chapter 2 gave us the algebra, and chapter 3 taught us to see it (3.1 and 3.2), wire it (3.3), and spend its freedoms (3.4). The seeing came first — Karnaugh maps fold a truth table into Gray-coded geometry where merging minterms is a glance instead of a hunt. The wiring followed — De Morgan re-drew every minimal form as a one-gate-type network, NAND-NAND or NOR-NOR, gate for gate. The freedom came last — don't-care cells bought literals at a discount, and the tabulation method mechanized the whole search when the eye gave out.",
+    text: "Chapter 2 shipped a complete algebra — postulates, a theorem ladder, canonical forms, and the gate families that sell it as silicon. But its simplification craft still ran on pattern-spotting. Absorption, the redundancy family, and consensus each fire only when a shape happens to be caught by the eye. Unit 3 turned that craft into an engineering discipline across four seats. The whole unit compresses into one sentence: chapter 2 gave us the algebra, and chapter 3 taught us to see it (3.1 and 3.2), wire it (3.3), and spend its freedoms (3.4). The seeing came first. Karnaugh maps fold a truth table into Gray-coded geometry, where merging minterms is a glance instead of a hunt. The wiring followed. De Morgan re-drew every minimal form as a one-gate-type network — NAND-NAND or NOR-NOR, gate for gate. The freedom came last. Don't-care cells bought literals at a discount, and the tabulation method mechanized the whole search when the eye gave out.",
   },
 
   { kind: 'heading', text: 'The Unit Arc in One Walk' },
 
   {
     kind: 'para',
-    text: "Seat 3.1 opened with the map's confession of purpose: algebraic minimization is, in Mano's own diagnosis, awkward because it lacks specific rules, and the map is the specific rule — a pictorial truth table whose columns run in Gray order 00, 01, 11, 10 so that adjacent cells differ in exactly one literal. On three variables the wraparound became law: column yz = 00 is adjacent to column yz = 10 because both carry y = 0, and the pinned readings proved it — the quad $\\Sigma(0,2,4,6)$ reads $z'$ precisely because those two outer columns join. The group-size law set the exchange rate: a pair drops a minterm's three literals to two, a quad to one, an octet to zero — the constant 1. Then came the seat's honest centerpiece, the cyclic flagship $F = \\Sigma(0,1,2,5,6,7)$: six legal pairs, no quad anywhere, every 1 sitting in exactly two pairs, and therefore no essential prime implicant at all. Two tied covers — $x'y' + yz' + xz$ and $x'z' + y'z + xy$, six literals apiece — taught the lesson examinations love: the minimum need not be unique, and either cover ships.",
+    text: "Seat 3.1 opened with the map's confession of purpose. In Mano's own diagnosis, algebraic minimization is awkward because it lacks specific rules. The map is the specific rule: a pictorial truth table whose columns run in Gray order 00, 01, 11, 10, so that adjacent cells differ in exactly one literal. On three variables the wraparound became law. Column yz = 00 is adjacent to column yz = 10, because both carry y = 0 — and the pinned readings proved it: the quad $\\Sigma(0,2,4,6)$ reads $z'$ precisely because those two outer columns join. The group-size law set the exchange rate. A pair drops a minterm's three literals to two. A quad drops them to one. An octet drops them to zero — the constant 1. Then came the seat's honest centerpiece, the cyclic flagship $F = \\Sigma(0,1,2,5,6,7)$: six legal pairs, no quad anywhere, every 1 sitting in exactly two pairs, and therefore no essential prime implicant at all. Two tied covers — $x'y' + yz' + xz$ and $x'z' + y'z + xy$, six literals apiece — taught the lesson examinations love: the minimum need not be unique, and either cover ships.",
   },
 
   {
     kind: 'para',
-    text: "Seat 3.2 scaled the seeing to sixteen cells and taught three geometrical facts that examinations never stop testing. First, the corners: rows and columns both wrap, so all four corner cells $\\{m_0, m_2, m_8, m_{10}\\}$ form one legal quad reading $y'w'$ — the single most-missed group on any paper. Second, the zeros: when the 0s are the sparser population, group them instead, read the complement, and cross one De Morgan bar — the POS witness $H$ fell to two 0-groups, $H' = x'y' + z'w$, and rose as $H = (x + y)(z + w')$ at four literals against the engine's eight-literal SOP of the ones. Third, the layers: a fifth variable splits the map into twin 16-cell layers, mirror-symmetric cells merge and drop the layer variable, and the witness $K_2 = z'w' + A'x'zw$ showed both halves of that law in one function. Each of these flagships deserves its own recomputation below, which is exactly what the skills ladder is for.",
+    text: "Seat 3.2 scaled the seeing to sixteen cells and taught three geometrical facts that examinations never stop testing. First, the corners. Rows and columns both wrap. So all four corner cells $\\{m_0, m_2, m_8, m_{10}\\}$ form one legal quad reading $y'w'$ — the single most-missed group on any paper. Second, the zeros. When the 0s are the sparser population, group them instead, read the complement, and cross one De Morgan bar. The POS witness $H$ fell to two 0-groups, $H' = x'y' + z'w$, and rose as $H = (x + y)(z + w')$ at four literals against the engine's eight-literal SOP of the ones. Third, the layers. A fifth variable splits the map into twin 16-cell layers. Mirror-symmetric cells merge and drop the layer variable, and the witness $K_2 = z'w' + A'x'zw$ showed both halves of that law in one function. Each of these flagships deserves its own recomputation below. That is exactly what the skills ladder is for.",
   },
 
   {
     kind: 'para',
-    text: "Seat 3.3 was the handshake between algebra and economics: since 2.4's census proved NAND and NOR universal, and since a board stocked with one gate type is cheaper to build, test, and lay out, the minimal forms of 3.1 and 3.2 deserved re-wiring rather than re-deriving. The two-level laws did the work — AND-OR becomes NAND-NAND and OR-AND becomes NOR-NOR, gate for gate, with De Morgan riding every bubble. The alternate graphic symbol made the nets readable — an AND shape with an output bubble draws the same gate as an OR shape with input bubbles, because $(ab)' = a' + b'$ holds on all four rows. The special blocks got their own ledger: AND-OR-INVERT realizes $(xy + zw)'$ as the factored $(x' + y')(z' + w')$ — four literals where its own SOP face demands eight — and multilevel bubble pushing took $x(y + z') + y'z$ down to four NANDs with every bubble paired. Even the 4-NAND XOR from 2.4's census returned, re-verified by this run's engine, as the closing callback.",
+    text: "Seat 3.3 was the handshake between algebra and economics. Since 2.4's census proved NAND and NOR universal, and since a board stocked with one gate type is cheaper to build, test, and lay out, the minimal forms of 3.1 and 3.2 deserved re-wiring rather than re-deriving. The two-level laws did the work. AND-OR becomes NAND-NAND and OR-AND becomes NOR-NOR, gate for gate, with De Morgan riding every bubble. The alternate graphic symbol made the nets readable — an AND shape with an output bubble draws the same gate as an OR shape with input bubbles, because $(ab)' = a' + b'$ holds on all four rows. The special blocks got their own ledger. AND-OR-INVERT realizes $(xy + zw)'$ as the factored $(x' + y')(z' + w')$ — four literals where its own SOP face demands eight. And multilevel bubble pushing took $x(y + z') + y'z$ down to four NANDs with every bubble paired. Even the 4-NAND XOR from 2.4's census returned, re-verified by this run's engine, as the closing callback.",
   },
 
   {
     kind: 'para',
-    text: "Seat 3.4 delivered freedom and then, when freedom was not enough, the algorithm. Real specifications are incompletely specified — a BCD digit never takes the six combinations 1010 through 1111, so the designer may answer 0 or 1 there — and the seat priced that freedom on the greater-than-4 detector: nine literals without the don't-cares, five with them. The code census generalized the trick: BCD, excess-3, and 2421 each forbid six combinations, but each forbids different ones, so the freedom map is a property of the code, not of the function. Then the tabulation method — Quine's combine loop and McCluskey's chart — mechanized what the map does by eye: Run 1 reproduced the cyclic flagship's six-pair tie in pure bookkeeping, and Run 2 forced a unique answer, $x'w' + zw' + y'$, from three all-essential prime implicants. The unit's arc thus ends where it began: the same Σ-lists, now processed by an algorithm that scales past the eye's six-variable ceiling.",
+    text: "Seat 3.4 delivered freedom and then, when freedom was not enough, the algorithm. Real specifications are incompletely specified. A BCD digit never takes the six combinations 1010 through 1111, so the designer may answer 0 or 1 there. The seat priced that freedom on the greater-than-4 detector: nine literals without the don't-cares, five with them. The code census generalized the trick. BCD, excess-3, and 2421 each forbid six combinations — but each forbids different ones, so the freedom map is a property of the code, not of the function. Then came the tabulation method — Quine's combine loop and McCluskey's chart — mechanizing what the map does by eye. Run 1 reproduced the cyclic flagship's six-pair tie in pure bookkeeping. Run 2 forced a unique answer, $x'w' + zw' + y'$, from three all-essential prime implicants. The unit's arc thus ends where it began: the same Σ-lists, now processed by an algorithm that scales past the eye's six-variable ceiling.",
   },
 
   {
@@ -3847,19 +3895,19 @@ export const blocks3Ra: Block[] = [
 
   {
     kind: 'para',
-    text: "The review's method is a skills ladder with four rungs — seeing, seeing bigger, wiring, and freedom — and each rung is certified by recomputing its flagship cold, from the pinned facts alone, with no peeking back. A chain you can recompute cold is a chain you own; a chain you can only recognize is a chain the examination hall will take from you. Rung one owns the map method's deepest case: the minterm list, the placement, the pairs, the essentiality census, and the tie. The cyclic flagship $F = \\Sigma(0,1,2,5,6,7)$ carries all five moves in eight rows.",
+    text: "The review's method is a skills ladder with four rungs — seeing, seeing bigger, wiring, and freedom. Each rung is certified by recomputing its flagship cold, from the pinned facts alone, with no peeking back. A chain you can recompute cold is a chain you own. A chain you can only recognize is a chain the examination hall will take from you. Rung one owns the map method's deepest case: the minterm list, the placement, the pairs, the essentiality census, and the tie. The cyclic flagship $F = \\Sigma(0,1,2,5,6,7)$ carries all five moves in eight rows.",
   },
 
   {
     kind: 'para',
-    text: "Placement first, because every later skill sits on it. The three-variable map's columns carry $yz$ in Gray order — 00, 01, 11, 10 — so the column sequence reads $m_0, m_1, m_3, m_2$ within each row band, and the wraparound adjacency (column 00 to column 10, both with $y = 0$) is what makes the outer columns neighbors. Once the Σ-list fills the cells, the reading is pure exchange: a pair merges two minterms that differ in exactly one literal and drops that literal; a quad drops two; an octet drops all three and returns the constant 1. The biggest legal group is always the best trade, and legality is geometry — rectangles of $2^k$ cells in Gray space.",
+    text: "Placement first, because every later skill sits on it. The three-variable map's columns carry $yz$ in Gray order — 00, 01, 11, 10 — so the column sequence reads $m_0, m_1, m_3, m_2$ within each row band. The wraparound adjacency (column 00 to column 10, both with $y = 0$) is what makes the outer columns neighbors. Once the Σ-list fills the cells, the reading is pure exchange. A pair merges two minterms that differ in exactly one literal and drops that literal. A quad drops two. An octet drops all three and returns the constant 1. The biggest legal group is always the best trade. And legality is geometry — rectangles of $2^k$ cells in Gray space.",
   },
 
   {
     kind: 'callout',
     tone: 'insight',
     title: "The group-size law is the unit's exchange rate",
-    text: "Every minterm of three variables costs three literals; every legal group of $2^k$ cells costs $3 - k$. A pair $(k = 1)$ reads two literals, a quad $(k = 2)$ one, an octet $(k = 3)$ zero — the full map $\\Sigma(0,\\ldots,7)$ is the constant 1, engine-verified. On four variables the same law runs $4 - k$, which is why the corner quad $y'w'$ $(k = 2)$ costs two literals while any single minterm of it costs four, and why an octet like $y$ or $z$ costs one. When two readings tie, count literals — the map's arithmetic is the algebra's price tag.",
+    text: "Every minterm of three variables costs three literals; every legal group of $2^k$ cells costs $3 - k$. In five-year-old words: bigger rectangles make cheaper answers — a pair saves one literal, a quad saves two, an octet saves all three. A pair $(k = 1)$ reads two literals, a quad $(k = 2)$ one, an octet $(k = 3)$ zero — the full map $\\Sigma(0,\\ldots,7)$ is the constant 1, engine-verified. On four variables the same law runs $4 - k$, which is why the corner quad $y'w'$ $(k = 2)$ costs two literals while any single minterm of it costs four, and why an octet like $y$ or $z$ costs one. When two readings tie, count literals — the map's arithmetic is the algebra's price tag.",
   },
 
   {
@@ -3870,7 +3918,7 @@ export const blocks3Ra: Block[] = [
       {
         label: 'Place the list',
         formula: "\\text{fill cells } 0,1,2,5,6,7 \\text{ on Gray columns } 00\\;01\\;11\\;10",
-        explanation: "The Σ-list is the placement order: column $yz = 00$ holds $m_0$ and $m_4$, column 01 holds $m_1$ and $m_5$, column 11 holds $m_3$ and $m_7$, column 10 holds $m_2$ and $m_6$ — six cells fill, and the two empty cells ($m_3$, $m_4$) are what every would-be quad will trip over.",
+        explanation: "The Σ-list is the placement order: column $yz = 00$ holds $m_0$ and $m_4$, column 01 holds $m_1$ and $m_5$, column 11 holds $m_3$ and $m_7$, column 10 holds $m_2$ and $m_6$. Six cells fill, and the two empty cells ($m_3$, $m_4$) are what every would-be quad will trip over.",
       },
       {
         label: 'Hunt groups, biggest first',
@@ -3880,12 +3928,12 @@ export const blocks3Ra: Block[] = [
       {
         label: 'Take the essentiality census',
         formula: "\\text{pairs per minterm} = \\{0{:}2,\\;1{:}2,\\;2{:}2,\\;5{:}2,\\;6{:}2,\\;7{:}2\\}",
-        explanation: "A prime implicant is essential when it covers some 1 that no other prime implicant reaches — a minterm whose count here would be one. Every count is two, so the census returns no essential prime implicant, and the map is officially cyclic.",
+        explanation: "A prime implicant is essential when it covers some 1 that no other prime implicant reaches — a minterm whose count here would be one. Here every count is two. So the census returns no essential prime implicant, and the map is officially cyclic.",
       },
       {
         label: 'Price the tied covers',
         formula: "x'y' + yz' + xz \\;(6 \\text{ literals}) \\qquad x'z' + y'z + xy \\;(6 \\text{ literals})",
-        explanation: "Any cover needs at least three pairs — six minterms at two per pair — and both three-pair selections verify on all 8 rows, so both are minimal and neither is unique. Cover A pairs the corners one way; cover B pairs them the other; the engine prices both at six literals.",
+        explanation: "Any cover needs at least three pairs — six minterms at two per pair — and both three-pair selections verify on all 8 rows. So both are minimal and neither is unique. Cover A pairs the corners one way; cover B pairs them the other; the engine prices both at six literals.",
       },
     ],
     result: "$F = x'y' + yz' + xz$, or equally $F = x'z' + y'z + xy$ — two minimum covers at 6 literals, no essential prime implicant anywhere on the map.",
@@ -3925,7 +3973,7 @@ export const blocks3Ra: Block[] = [
     items: [
       {
         term: 'prime implicant',
-        def: "A legal group not contained in any bigger legal group — maximal, so it cannot be grown, and dropping any of its literals would break it. On the cyclic flagship the six pairs are all prime because no quad exists; in the tabulation method a term that nobody combines is prime by construction.",
+        def: "A legal group not contained in any bigger legal group — maximal, so it cannot be grown, and dropping any of its literals would break it. In five-year-old words: a prime implicant is a rectangle that has grown as big as it can — one more row or column in any direction and it stops being legal. On the cyclic flagship the six pairs are all prime because no quad exists; in the tabulation method a term that nobody combines is prime by construction.",
       },
       {
         term: 'essential prime implicant',
@@ -3937,7 +3985,7 @@ export const blocks3Ra: Block[] = [
       },
       {
         term: "don't-care condition",
-        def: "An input combination the specification never uses — the six forbidden cells of a BCD digit, for instance — where the output may be 0 or 1, whichever is cheaper. An X may join any group or none, but a group may never require the function to answer on a cell the code forbids: spend an X, never force one.",
+        def: "An input combination the specification never uses — the six forbidden cells of a BCD digit, for instance — where the output may be 0 or 1, whichever is cheaper. In five-year-old words: an X cell is a free sticker — you may place it in any group that helps you, but nobody can make you place it. An X may join any group or none, but a group may never require the function to answer on a cell the code forbids: spend an X, never force one.",
       },
       {
         term: 'two-level implementation',
@@ -3948,7 +3996,7 @@ export const blocks3Ra: Block[] = [
 
   {
     kind: 'para',
-    text: "Rung one, certified: the list becomes a picture, the picture becomes pairs, the census decides what is forced, and the tie — when it comes — is reported honestly rather than resolved by wishful grouping. Two of the review's skills live here, placement and group reading, and the self-test will demand both cold. Rung two stretches the same craft onto sixteen cells, where the geometry starts hiding its best groups in the corners.",
+    text: "Rung one, certified: the list becomes a picture, the picture becomes pairs, the census decides what is forced, and the tie — when it comes — is reported honestly rather than resolved by wishful grouping. Two of the review's skills live here: placement and group reading. The self-test will demand both cold. Rung two stretches the same craft onto sixteen cells, where the geometry starts hiding its best groups in the corners.",
   },
 ]
 
@@ -4114,27 +4162,27 @@ export const blocks3Rb: Block[] = [
 
   {
     kind: 'para',
-    text: "The four-variable map is the workhorse of real design, and its geometry doubles the trickery: rows carry $xy$ in Gray order 00, 01, 11, 10, columns carry $zw$ the same way, each cell is the minterm $8x + 4y + 2z + w$, and every cell has exactly four neighbors — left, right, up, down, all with wraparound. Both axes wrap at once, which is the rung's first fact: the four corners $\\{m_0, m_2, m_8, m_{10}\\}$ share $y = 0$ and $w = 0$ and form one legal quad reading $y'w'$. The engine pins that reading on this rung's witnesses, and the naive alternative — pairing the corners off as two edge pairs — is the most expensive habit on the examination floor. When a map looks corner-heavy, the answer is one quad, not two pairs.",
+    text: "The four-variable map is the workhorse of real design, and its geometry doubles the trickery. Rows carry $xy$ in Gray order 00, 01, 11, 10. Columns carry $zw$ the same way. Each cell is the minterm $8x + 4y + 2z + w$, and every cell has exactly four neighbors — left, right, up, down, all with wraparound. Both axes wrap at once, which is the rung's first fact: the four corners $\\{m_0, m_2, m_8, m_{10}\\}$ share $y = 0$ and $w = 0$ and form one legal quad reading $y'w'$. The engine pins that reading on this rung's witnesses. And the naive alternative — pairing the corners off as two edge pairs — is the most expensive habit on the examination floor. When a map looks corner-heavy, the answer is one quad, not two pairs.",
   },
 
   {
     kind: 'para',
-    text: "The corner drill itself is the pinned flagship $F = \\Sigma(0,2,4,5,6,7,8,10,12,13,14,15)$ — twelve minterms on a sixteen-cell map. The two middle rows fill completely: the octet $\\{4,5,6,7,12,13,14,15\\}$ reads $y$ in a single literal and swallows eight of the twelve. The corners $\\{0,2,8,10\\}$ supply the rest as the wraparound quad $y'w'$, and the reading $y + y'w'$ — engine-verified equal to the Σ-list on all 16 rows — costs three literals where the canonical spelling would spend twelve minterms of four literals each, 48 in all. The teaching point is the corners: without the wraparound law those four 1s look like two scattered pairs, and with it they are one quad.",
+    text: "The corner drill itself is the pinned flagship $F = \\Sigma(0,2,4,5,6,7,8,10,12,13,14,15)$ — twelve minterms on a sixteen-cell map. The two middle rows fill completely: the octet $\\{4,5,6,7,12,13,14,15\\}$ reads $y$ in a single literal and swallows eight of the twelve. The corners $\\{0,2,8,10\\}$ supply the rest as the wraparound quad $y'w'$. The reading $y + y'w'$ — engine-verified equal to the Σ-list on all 16 rows — costs three literals where the canonical spelling would spend twelve minterms of four literals each, 48 in all. The teaching point is the corners. Without the wraparound law, those four 1s look like two scattered pairs. With it, they are one quad.",
   },
 
   {
     kind: 'para',
-    text: "The second witness turns the corners from a convenience into a necessity. $E = \\Sigma(0,2,3,6,7,8,10,11,14,15)$ again reads an octet $z$ — the two middle columns — plus the same corner quad, so $E = z + y'w'$. But here the census turns dramatic: m0's only pairs are $\\{0,2\\} = x'y'w'$ and $\\{0,8\\} = y'z'w'$, and both are subsumed by the corner quad, so $m_0$ and $m_8$ each lie in exactly one prime implicant — $y'w'$ is essential, and no cover may omit it. The naive reading — pairing m0 with m2 and m8 with m10 separately — spends $x'y'w' + xy'w' = 6$ literals to do what the corner quad does in 2. The engine's essential census is the certificate, and the rung's rule follows: when a minterm has exactly one witness, its group is forced.",
+    text: "The second witness turns the corners from a convenience into a necessity. $E = \\Sigma(0,2,3,6,7,8,10,11,14,15)$ again reads an octet $z$ — the two middle columns — plus the same corner quad, so $E = z + y'w'$. But here the census turns dramatic. M0's only pairs are $\\{0,2\\} = x'y'w'$ and $\\{0,8\\} = y'z'w'$, and both are subsumed by the corner quad. So $m_0$ and $m_8$ each lie in exactly one prime implicant — $y'w'$ is essential, and no cover may omit it. The naive reading — pairing m0 with m2 and m8 with m10 separately — spends $x'y'w' + xy'w' = 6$ literals to do what the corner quad does in 2. The engine's essential census is the certificate, and the rung's rule follows: when a minterm has exactly one witness, its group is forced.",
   },
 
   {
     kind: 'para',
-    text: "The zeros came next, with the POS witness $H$: ones at $\\Sigma(4,6,7,8,10,11,12,14,15)$, zeros at $\\{0,1,2,3,5,9,13\\}$. Nine 1s against seven 0s — the sparser population wins — and the zeros group as the top row $x'y'$ and the column $z'w$, sharing m1 perfectly legally. Reading the complement gives $H' = x'y' + z'w$, and one De Morgan crossing turns it into $H = (x + y)(z + w')$, engine-verified against the ones-list on all 16 rows. The price comparison is the point: the POS costs two factors of two literals — four in all — while the engine's brute-force minimum SOP of the ones, $yw' + yz + xw' + xz$, spends four terms and eight literals. On this function the product of sums wins outright, and Illustration 2 below wires the winner.",
+    text: "The zeros came next, with the POS witness $H$: ones at $\\Sigma(4,6,7,8,10,11,12,14,15)$, zeros at $\\{0,1,2,3,5,9,13\\}$. Nine 1s against seven 0s — the sparser population wins. The zeros group as the top row $x'y'$ and the column $z'w$, sharing m1 perfectly legally. Reading the complement gives $H' = x'y' + z'w$, and one De Morgan crossing turns it into $H = (x + y)(z + w')$, engine-verified against the ones-list on all 16 rows. The price comparison is the point. The POS costs two factors of two literals — four in all. The engine's brute-force minimum SOP of the ones, $yw' + yz + xw' + xz$, spends four terms and eight literals. On this function the product of sums wins outright, and Illustration 2 below wires the winner.",
   },
 
   {
     kind: 'para',
-    text: "A fifth variable splits the craft into layers, and the layer law is two sentences. Same cell on both layers — merge the two quads into an octet and drop the layer variable; single layer only — keep the layer literal on the term. The witness $K_2 = \\Sigma(0,3,4,7,8,12,16,20,24,28)$ runs both rules at once: layer $A = 0$ carries ones at $\\{0,3,4,7,8,12\\}$ and layer $A = 1$ at $\\{16,20,24,28\\}$, and the $z = 0, w = 0$ quad exists on both layers, so it merges into the octet $z'w'$ with $A$ gone. But the pair $\\{3,7\\}$ lives only on layer $A = 0$, so it must carry $A'$ — a cross-layer pair $\\{3,19\\}$ would drop $A$, except that m19 is a 0, so the layer literal stays. The result, $K_2 = z'w' + A'x'zw$, is engine-verified on all 32 rows, and six variables simply stack four layers — past which, honestly, the eye is lost.",
+    text: "A fifth variable splits the craft into layers, and the layer law is two sentences. Same cell on both layers: merge the two quads into an octet and drop the layer variable. Single layer only: keep the layer literal on the term. The witness $K_2 = \\Sigma(0,3,4,7,8,12,16,20,24,28)$ runs both rules at once. Layer $A = 0$ carries ones at $\\{0,3,4,7,8,12\\}$ and layer $A = 1$ at $\\{16,20,24,28\\}$. The $z = 0, w = 0$ quad exists on both layers, so it merges into the octet $z'w'$ with $A$ gone. But the pair $\\{3,7\\}$ lives only on layer $A = 0$, so it must carry $A'$ — a cross-layer pair $\\{3,19\\}$ would drop $A$, except that m19 is a 0, so the layer literal stays. The result, $K_2 = z'w' + A'x'zw$, is engine-verified on all 32 rows. And six variables simply stack four layers — past which, honestly, the eye is lost.",
   },
 
   {
@@ -4145,19 +4193,19 @@ export const blocks3Rb: Block[] = [
 
   {
     kind: 'para',
-    text: "The panel is the unit's spine, and it reads bottom-up as a dependency chain: the wiring rung assumes a finished minimal form, the minimal form assumes a grouped map, and the chart assumes the prime-implicant concept. Each rung's flagship is recomputed somewhere in this review — the cyclic map and its tie in Illustration 1, H's twin reading in Illustration 2, the chart's forced cover in Illustration 3. Climb them in order, because the self-test at the end assumes all four without re-teaching any.",
+    text: "The panel is the unit's spine, and it reads bottom-up as a dependency chain: the wiring rung assumes a finished minimal form, the minimal form assumes a grouped map, and the chart assumes the prime-implicant concept. Each rung's flagship is recomputed somewhere in this review — the cyclic map and its tie in Illustration 1, H's twin reading in Illustration 2, the chart's forced cover in Illustration 3. Climb them in order. The self-test at the end assumes all four without re-teaching any.",
   },
 
   { kind: 'heading', text: 'Rung Three: The Wiring Laws' },
 
   {
     kind: 'para',
-    text: "Why re-wire at all? Because 2.4's census proved NAND and NOR universal, and because a board built from one gate type is cheaper to stock, simpler to test, and denser to lay out — the quad two-input NAND in a single TTL package was, by most accounts, the best-selling logic chip of its era, and the families still lead with it. The seat's question was therefore not whether to use NAND, but how to convert a minimal SOP into an all-NAND net without re-deriving anything. The answer is a pair of two-level laws, and both of them are De Morgan wearing copper.",
+    text: "Why re-wire at all? Because 2.4's census proved NAND and NOR universal. And because a board built from one gate type is cheaper to stock, simpler to test, and denser to lay out — the quad two-input NAND in a single TTL package was, by most accounts, the best-selling logic chip of its era, and the families still lead with it. The seat's question was therefore not whether to use NAND, but how to convert a minimal SOP into an all-NAND net without re-deriving anything. The answer is a pair of two-level laws, and both of them are De Morgan wearing copper.",
   },
 
   {
     kind: 'para',
-    text: "The first law converts AND-OR to NAND-NAND in one move: complement the whole sum-of-products, push one bar inward with De Morgan, and the OR of products becomes a NAND of NANDs — $F = AB + CD = \\big((AB)' \\cdot (CD)'\\big)'$, gate for gate. The pinned net realizes the cyclic cover A $= x'y' + yz' + xz$: three two-input NANDs, one per product, feed a three-input NAND at the output, and the two complemented literals cost two input inverters — the census 2 NOT + 3 two-input NAND + 1 three-input NAND, engine-simulated equal to $F$ on all 8 rows. The alternate graphic symbol keeps such nets readable: an AND shape with an output bubble and an OR shape with input bubbles draw the same physical gate, because $(ab)' = a' + b'$ holds on all four rows. The discipline is bubble-to-bubble — every bubble drawn on a wire must meet another — so the logic reads AND-OR while the silicon counts NANDs.",
+    text: "The first law converts AND-OR to NAND-NAND in one move. Complement the whole sum-of-products, push one bar inward with De Morgan, and the OR of products becomes a NAND of NANDs — $F = AB + CD = \\big((AB)' \\cdot (CD)'\\big)'$, gate for gate. The pinned net realizes the cyclic cover A $= x'y' + yz' + xz$: three two-input NANDs, one per product, feed a three-input NAND at the output, and the two complemented literals cost two input inverters. The census reads 2 NOT + 3 two-input NAND + 1 three-input NAND, engine-simulated equal to $F$ on all 8 rows. The alternate graphic symbol keeps such nets readable: an AND shape with an output bubble and an OR shape with input bubbles draw the same physical gate, because $(ab)' = a' + b'$ holds on all four rows. The discipline is bubble-to-bubble — every bubble drawn on a wire must meet another. So the logic reads AND-OR while the silicon counts NANDs.",
   },
 
   {
@@ -4169,7 +4217,7 @@ export const blocks3Rb: Block[] = [
 
   {
     kind: 'para',
-    text: "The dual law converts OR-AND to NOR-NOR the same way, and the engine's witness $(x + y')(x' + z)$ — two input NORs into one output NOR — verifies on all 8 rows. Which functions want it? Products of sums — and rung two just built one: $H = (x + y)(z + w')$ is the natural NOR-NOR customer, four literals of POS that re-wire into three NOR gates and a single inverter. That chain — zeros to groups to sums to NORs — is Illustration 2's job, and it is the review's longest single walk.",
+    text: "The dual law converts OR-AND to NOR-NOR the same way, and the engine's witness $(x + y')(x' + z)$ — two input NORs into one output NOR — verifies on all 8 rows. Which functions want it? Products of sums — and rung two just built one. $H = (x + y)(z + w')$ is the natural NOR-NOR customer: four literals of POS that re-wire into three NOR gates and a single inverter. That chain — zeros to groups to sums to NORs — is Illustration 2's job, and it is the review's longest single walk.",
   },
 
   {
@@ -4198,12 +4246,12 @@ export const blocks3Rb: Block[] = [
 
   {
     kind: 'para',
-    text: "The special blocks earned their own ledger. AND-OR-INVERT computes $(xy + zw)'$ in one package, and its two faces price wildly differently: minimized as a SOP, the output's ones — $\\Sigma(0,1,2,4,5,6,8,9,10)$, engine-pinned — demand four quads, $x'z' + x'w' + y'z' + y'w'$, every one essential (m5 sits only in $x'z'$, m6 only in $x'w'$, m9 only in $y'z'$, m10 only in $y'w'$), for 8 literals. Factored once by De Morgan, the same function is $(x' + y')(z' + w')$ — 4 literals, half the price. The AOI block is that factorization in silicon: one chip realizing what the SOP face spells out in eight literals. Its dual, OR-AND-INVERT, mirrors the trick for POS-shaped functions.",
+    text: "The special blocks earned their own ledger. AND-OR-INVERT computes $(xy + zw)'$ in one package, and its two faces price wildly differently. Minimized as a SOP, the output's ones — $\\Sigma(0,1,2,4,5,6,8,9,10)$, engine-pinned — demand four quads: $x'z' + x'w' + y'z' + y'w'$, every one essential (m5 sits only in $x'z'$, m6 only in $x'w'$, m9 only in $y'z'$, m10 only in $y'w'$), for 8 literals. Factored once by De Morgan, the same function is $(x' + y')(z' + w')$ — 4 literals, half the price. The AOI block is that factorization in silicon: one chip realizing what the SOP face spells out in eight literals. Its dual, OR-AND-INVERT, mirrors the trick for POS-shaped functions.",
   },
 
   {
     kind: 'para',
-    text: "Multilevel circuits yield to the same craft, pushed one gate at a time. The seat's witness $F = x(y + z') + y'z$ went all-NAND in four gates: $g_1 = \\mathrm{NAND}(y, y) = y'$ (a tied-input NAND is the inverter), $g_2 = \\mathrm{NAND}(g_1, z) = (y'z)' = y + z'$, $g_3 = \\mathrm{NAND}(x, g_2) = (x(y + z'))'$, and the output $\\mathrm{NAND}(g_3, g_2) = g_3' + g_2' = x(y + z') + y'z$ exactly — four NANDs, zero other gate types, engine-verified on all 8 rows. The procedure is the algorithm: complement a gate's output while moving the bubble inward, pair every bubble you create, insert double bubbles freely because they cancel, and never leave an unpaired bubble at an input or the output. And the rung closes where chapter 2's census left off: XOR itself — the parity gate — falls to four NANDs, the construction re-verified by this run's engine.",
+    text: "Multilevel circuits yield to the same craft, pushed one gate at a time. The seat's witness $F = x(y + z') + y'z$ went all-NAND in four gates: $g_1 = \\mathrm{NAND}(y, y) = y'$ (a tied-input NAND is the inverter), $g_2 = \\mathrm{NAND}(g_1, z) = (y'z)' = y + z'$, $g_3 = \\mathrm{NAND}(x, g_2) = (x(y + z'))'$, and the output $\\mathrm{NAND}(g_3, g_2) = g_3' + g_2' = x(y + z') + y'z$ exactly — four NANDs, zero other gate types, engine-verified on all 8 rows. The procedure is the algorithm. Complement a gate's output while moving the bubble inward. Pair every bubble you create. Insert double bubbles freely because they cancel. Never leave an unpaired bubble at an input or the output. And the rung closes where chapter 2's census left off: XOR itself — the parity gate — falls to four NANDs, the construction re-verified by this run's engine.",
   },
 
   {
@@ -4215,7 +4263,7 @@ export const blocks3Rb: Block[] = [
 
   {
     kind: 'para',
-    text: "Rung three, certified: given a minimal form, the wiring is mechanical — one bar of De Morgan per level, bubbles paired at every hop, one gate type on the board. What the rung never did was question the form itself: it assumed 3.1 and 3.2 had already minimized. Rung four breaks that assumption — freedom changes what minimal means, and the algorithm guarantees the search finds it.",
+    text: "Rung three, certified: given a minimal form, the wiring is mechanical — one bar of De Morgan per level, bubbles paired at every hop, one gate type on the board. What the rung never did was question the form itself. It assumed 3.1 and 3.2 had already minimized. Rung four breaks that assumption — freedom changes what minimal means, and the algorithm guarantees the search finds it.",
   },
 
 ]
@@ -4402,7 +4450,7 @@ export const blocks3Rc: Block[] = [
 
   {
     kind: 'para',
-    text: "Rung four breaks the assumption that every input combination promises an output. A decimal digit encoded as $B_3B_2B_1B_0$ uses only the ten cells 0–9; the six combinations 10–15 can never occur, so the specification is silent there — and silence is freedom, because the designer may answer 0 or 1 in each forbidden cell, whichever buys the cheaper circuit. Seat 1.6's code census — BCD, excess-3, 2421 — becomes, in this unit, a catalog of freedom maps: each code forbids exactly six combinations, and each forbids different ones, so the don't-cares are a property of the code, not of the function. The designer therefore reads the code before reading the function.",
+    text: "Rung four breaks the assumption that every input combination promises an output. A decimal digit encoded as $B_3B_2B_1B_0$ uses only the ten cells 0–9. The six combinations 10–15 can never occur, so the specification is silent there. And silence is freedom: the designer may answer 0 or 1 in each forbidden cell, whichever buys the cheaper circuit. Seat 1.6's code census — BCD, excess-3, 2421 — becomes, in this unit, a catalog of freedom maps. Each code forbids exactly six combinations, and each forbids different ones, so the don't-cares are a property of the code, not of the function. The designer therefore reads the code before reading the function.",
   },
 
   {
@@ -4429,12 +4477,12 @@ export const blocks3Rc: Block[] = [
 
   {
     kind: 'para',
-    text: "The discipline that keeps freedom honest is one sentence: an X may join any group or none, but a group may never require a cell the specification forbids — spend a don't-care, never force one. A cover that includes a dc cell is choosing that cell's answer; a design that needed a dc cell to reach a real 1 would be an error, because the forbidden input never arrives to deliver it. In the detector, the $B_3$ group spends cells 10–15 as 1s by choice — the function is merely allowed to answer 1 there — while the ten real digits remain the only obligations. The chart method below makes the same distinction structural: dc columns are drawn apart, because they are never cover obligations.",
+    text: "The discipline that keeps freedom honest is one sentence: an X may join any group or none, but a group may never require a cell the specification forbids — spend a don't-care, never force one. A cover that includes a dc cell is choosing that cell's answer. And a design that needed a dc cell to reach a real 1 would be an error, because the forbidden input never arrives to deliver it. In the detector, the $B_3$ group spends cells 10–15 as 1s by choice — the function is merely allowed to answer 1 there — while the ten real digits remain the only obligations. The chart method below makes the same distinction structural: dc columns are drawn apart, because they are never cover obligations.",
   },
 
   {
     kind: 'para',
-    text: "The tabulation method — Quine's combine loop of 1952 and McCluskey's chart of 1956 — is the map's algorithmic twin: stage one generates every prime implicant by systematic combination, stage two selects a minimum cover by chart bookkeeping. Run 1 proved the kinship on the unit's own flagship: $F = \\Sigma(0,1,2,5,6,7)$ sorts into 1-count groups — zero ones: 000; one one: 001, 010; two ones: 101, 110; three ones: 111 — and the combine loop produces exactly the map's six pairs, $x'y'$, $x'z'$, $y'z$, $yz'$, $xz$, $xy$, with no second-level combines, so all six are prime. The chart then reproduces the tie: every minterm column carries exactly two X's, no essential exists, and the engine's minimum covers are the same two three-pair selections the map found — $\\{x'y', yz', xz\\}$ and $\\{x'z', y'z, xy\\}$, six literals either way. The cyclic map and the cyclic chart are one object in two notations.",
+    text: "The tabulation method — Quine's combine loop of 1952 and McCluskey's chart of 1956 — is the map's algorithmic twin: stage one generates every prime implicant by systematic combination, stage two selects a minimum cover by chart bookkeeping. Run 1 proved the kinship on the unit's own flagship. $F = \\Sigma(0,1,2,5,6,7)$ sorts into 1-count groups — zero ones: 000; one one: 001, 010; two ones: 101, 110; three ones: 111 — and the combine loop produces exactly the map's six pairs, $x'y'$, $x'z'$, $y'z$, $yz'$, $xz$, $xy$, with no second-level combines, so all six are prime. The chart then reproduces the tie: every minterm column carries exactly two X's, no essential exists, and the engine's minimum covers are the same two three-pair selections the map found — $\\{x'y', yz', xz\\}$ and $\\{x'z', y'z, xy\\}$, six literals either way. The cyclic map and the cyclic chart are one object in two notations.",
   },
 
   {
@@ -4470,19 +4518,19 @@ export const blocks3Rc: Block[] = [
 
   {
     kind: 'para',
-    text: "Why bother, when the map already works? Because the combine loop is mechanical — sort, pair, tick — and the chart is a set-cover computation, so a computer runs the method past ten variables, where maps die at five or six. The honest costs: the prime-implicant set itself can grow exponentially in the worst case, which is why industrial synthesis tools extend the method with heuristic simplifiers rather than enumerating blindly. And the examination floor stays human: GATE's Digital Logic section asks the three- and four-variable cases by hand, which is exactly the scale this unit's witnesses live at.",
+    text: "Why bother, when the map already works? Because the combine loop is mechanical — sort, pair, tick — and the chart is a set-cover computation, so a computer runs the method past ten variables, where maps die at five or six. The honest costs: the prime-implicant set itself can grow exponentially in the worst case, which is why industrial synthesis tools extend the method with heuristic simplifiers rather than enumerating blindly. And the examination floor stays human. GATE's Digital Logic section asks the three- and four-variable cases by hand, which is exactly the scale this unit's witnesses live at.",
   },
 
   {
     kind: 'para',
-    text: "Rung four, certified: freedom is priced by the code, spent by the map or the chart, and never allowed to force an answer the specification forbids. The ladder now stands complete — placement, four-variable geometry, wiring, freedom — and each rung was recomputed cold from its pinned witness in this review. What remains is the review's second movement: connecting the seats to each other and to the neighbours outside this unit, which is what the cross-seat table and the self-test below are for.",
+    text: "Rung four, certified: freedom is priced by the code, spent by the map or the chart, and never allowed to force an answer the specification forbids. The ladder now stands complete — placement, four-variable geometry, wiring, freedom — and each rung was recomputed cold from its pinned witness in this review. What remains is the review's second movement: connecting the seats to each other and to the neighbours outside this unit. The cross-seat table and the self-test below are for exactly that.",
   },
 
   { kind: 'heading', text: 'The Cross-Seat Connections' },
 
   {
     kind: 'para',
-    text: "A unit is a pipeline, not a playlist, and the connections are where examinations live. Every seat of this unit consumes something an earlier seat produced and produces something a later seat consumes; the table below names each link and the law that carries it. Read a row as a directed edge: the *from* column is the supply, the *to* column is the customer, and the middle column is the wire between them. The self-test at the end spends exactly these seams, so a missed connection here is a dropped mark there.",
+    text: "A unit is a pipeline, not a playlist, and the connections are where examinations live. Every seat of this unit consumes something an earlier seat produced and produces something a later seat consumes. The table below names each link and the law that carries it. Read a row as a directed edge: the *from* column is the supply, the *to* column is the customer, and the middle column is the wire between them. The self-test at the end spends exactly these seams, so a missed connection here is a dropped mark there.",
   },
 
   {
@@ -4502,7 +4550,7 @@ export const blocks3Rc: Block[] = [
 
   {
     kind: 'para',
-    text: "Three of these edges point backward into chapter 2 and chapter 1, one points forward into chapter 4, and the rest are the unit's internal seams. The backward edges are the supplies — Σ-lists, De Morgan, universality, the codes — and they explain why this unit could move so fast: the gifts were already banked. The internal seams are the ladder itself: the prime implicant crossing from map to chart, and the POS winner crossing from reading to wiring, are the two moves a mixed examination question loves to join. The single forward edge hands every minimal form to chapter 4, and it deserves its own section.",
+    text: "Three of these edges point backward into chapter 2 and chapter 1, one points forward into chapter 4, and the rest are the unit's internal seams. The backward edges are the supplies — Σ-lists, De Morgan, universality, the codes — and they explain why this unit could move so fast: the gifts were already banked. The internal seams are the ladder itself: the prime implicant crossing from map to chart, and the POS winner crossing from reading to wiring, are the two moves a mixed examination question loves to join. The single forward edge hands every minimal form to chapter 4, and it deserves its own section. In five-year-old words: think of the four seats as four rooms in a corridor — each room hands its finished toy to the next, and chapter 4 is simply the door at the end.",
   },
 
   { kind: 'heading', text: 'The Bridge to Chapter 4: Where Simplification Sits' },
@@ -4530,7 +4578,7 @@ export const blocks3Rc: Block[] = [
 
   {
     kind: 'para',
-    text: "So the unit closes where it opened: chapter 2 gave the algebra, and chapter 3 taught us to see it, wire it, and spend its freedoms. The seeing is the map — Gray geometry, wraparound, the biggest legal group; the wiring is De Morgan — two-level laws, bubbles paired, one gate type; the freedom is the code — don't-cares spent, never forced, and the tabulation method when the eye gives out. The review's method has been to recompute each flagship cold and then connect it, because a chain you can recompute is a chain you own. The self-test below is the certificate: work it without scrolling back, and Unit 3 is yours.",
+    text: "So the unit closes where it opened: chapter 2 gave the algebra, and chapter 3 taught us to see it, wire it, and spend its freedoms. The seeing is the map — Gray geometry, wraparound, the biggest legal group. The wiring is De Morgan — two-level laws, bubbles paired, one gate type. The freedom is the code — don't-cares spent, never forced, and the tabulation method when the eye gives out. The review's method has been to recompute each flagship cold and then connect it, because a chain you can recompute is a chain you own. The self-test below is the certificate: work it without scrolling back, and Unit 3 is yours.",
   },
 
   {
@@ -4767,54 +4815,6 @@ export const blocks3Rc: Block[] = [
   },
 ]
 
-// ---------------------------------------------------------------------------
-// Lesson exports (orchestrator-written; the part files carry the blocks)
-// ---------------------------------------------------------------------------
-
-export const lesson31: Lesson = {
-  id: 'dld-map-method-two-three-vars',
-  number: '3.1',
-  title: 'The Map Method: Two and Three Variables',
-  concepts: ['the map as a pictorial truth table', 'Veitch and Karnaugh history', 'Gray-coded adjacency', 'two-variable map', 'three-variable map and wraparound', 'pair/quad/octet readings', 'prime implicants on the map', 'essential prime implicants', 'the cyclic map'],
-  objectives: ['translate any truth table or Sigma-list onto a two- or three-variable map', 'read legal groups and write the simplified product term', 'identify prime and essential prime implicants', 'recognize a cyclic map and break ties honestly'],
-  prerequisites: ['dld-canonical-standard-forms', 'dld-boolean-theorems-duality'],
-  sources: ['cs-dld-mano-ch3', 'cs-dld-nptel-kmap-qm'],
-  blocks: [...blocks31a, ...blocks31b, ...blocks31c],
-}
-
-export const lesson32: Lesson = {
-  id: 'dld-four-variable-maps-beyond',
-  number: '3.2',
-  title: 'Four-Variable Maps and Beyond',
-  concepts: ['the four-variable map', 'Gray rows and columns', 'the four-corner quad', 'octet readings', 'product-of-sums simplification by grouping zeros', 'maxterm reading', 'five-variable maps as layers', 'six-variable maps', 'when the map stops being the right tool'],
-  objectives: ['lay out any four-variable function on the map and read its minimal SOP', 'read the 0-groups as a minimal POS via complementation', 'explain why all four corners form a legal quad', 'extend the layer idea to five and six variables honestly'],
-  prerequisites: ['dld-map-method-two-three-vars', 'dld-canonical-standard-forms'],
-  sources: ['cs-dld-mano-ch3', 'cs-dld-nptel-kmap-qm'],
-  blocks: [...blocks32a, ...blocks32b, ...blocks32c],
-}
-
-export const lesson33: Lesson = {
-  id: 'dld-nand-nor-implementation',
-  number: '3.3',
-  title: 'NAND and NOR Implementation',
-  concepts: ['two-level AND-OR to NAND-NAND', 'De Morgan as a wiring diagram', 'the alternate graphic symbol', 'bubble-to-bubble reading', 'OR-AND to NOR-NOR', 'AND-OR-INVERT and OR-AND-INVERT forms', 'multilevel bubble pushing', 'why NAND and NOR rule the silicon'],
-  objectives: ['convert any two-level AND-OR circuit to NAND-NAND and OR-AND to NOR-NOR', 'draw and read the alternate gate symbols', 'push bubbles through a multilevel circuit to a one-gate-type realization', 'price implementations by gate count and literal count'],
-  prerequisites: ['dld-map-method-two-three-vars', 'dld-gate-census-ic-families'],
-  sources: ['cs-dld-mano-ch3', 'cs-dld-nptel-kmap-qm'],
-  blocks: [...blocks33a, ...blocks33b, ...blocks33c],
-}
-
-export const lesson34: Lesson = {
-  id: 'dld-dont-cares-tabulation-method',
-  number: '3.4',
-  title: 'Don’t-Cares and the Tabulation Method',
-  concepts: ['don’t-care conditions', 'incompletely specified functions', 'the BCD/excess-3/2421 never-occur sets', 'spending don’t-cares as 1s or 0s', 'the tabulation (Quine-McCluskey) method', 'prime implicant chart', 'essential prime implicants', 'the cover choice', 'why tabulation scales'],
-  objectives: ['exploit don’t-care minterms honestly on the map', 'run the full tabulation method on a four-variable function', 'build and read a prime implicant chart', 'extract essential PIs and close the cover', 'explain when the map hands over to the algorithm'],
-  prerequisites: ['dld-four-variable-maps-beyond', 'dld-map-method-two-three-vars', 'dld-binary-codes-and-storage-registers'],
-  sources: ['cs-dld-mano-ch3', 'cs-dld-nptel-kmap-qm'],
-  blocks: [...blocks34a, ...blocks34b, ...blocks34c],
-}
-
 export const lesson3R: Lesson = {
   id: 'dld-unit-3-completion-review',
   number: '3.R',
@@ -4831,7 +4831,7 @@ export const chapter3: Chapter = {
   slug: 'simplification',
   title: 'Simplification of Boolean Functions',
   summary:
-    'The map method (Karnaugh maps) from two variables to six, groupings and the prime-implicant reading, product-of-sums simplification, two-level NAND and NOR implementations, don’t-care conditions as honest engineering freedom, and the tabulation (Quine-McCluskey) method — the algorithm K-maps visualize.',
+    'This chapter taught the algebra to see itself. First the map: the Karnaugh method from two variables to six, its Gray geometry, groupings and the prime-implicant reading. Then the price tags: product-of-sums simplification, won from the zeros. Then the wiring: two-level NAND and NOR implementations, one gate type per board. Then the freedom: don\u2019t-care conditions spent, never forced. And when the eye gives out, the machine takes over — the tabulation (Quine-McCluskey) method, the algorithm K-maps visualize.',
   status: 'complete',
   lessons: [
     lesson31, lesson32, lesson33, lesson34, lesson3R,

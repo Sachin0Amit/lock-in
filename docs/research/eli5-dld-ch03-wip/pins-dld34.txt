@@ -1,0 +1,113 @@
+lesson_3.4
+{
+ "number": "3.4",
+ "title": "Don\u2019t-Cares and the Tabulation Method",
+ "id": "dld-dont-cares-tabulation-method",
+ "prereq": [
+  "dld-four-variable-maps-beyond",
+  "dld-map-method-two-three-vars",
+  "dld-binary-codes-and-storage-registers"
+ ],
+ "sources": [
+  "cs-dld-mano-ch3",
+  "cs-dld-nptel-kmap-qm"
+ ],
+ "concepts": [
+  "don\u2019t-care conditions",
+  "incompletely specified functions",
+  "the BCD/excess-3/2421 never-occur sets",
+  "spending don\u2019t-cares as 1s or 0s",
+  "the tabulation (Quine-McCluskey) method",
+  "prime implicant chart",
+  "essential prime implicants",
+  "the cover choice",
+  "why tabulation scales"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>terms>callout>formula>list>para>heading>para>table>para>equation>para>equation>figure>example>para>callout>para>para>heading>para>para>table>para>para>callout>para>heading>para>para>formula>algorithm>para>para>table>para>table>para>figure>para>table>example>para>callout>heading>para>para>table>para>table>para>table>para>para>para>figure>table>para>example>callout>heading>para>para>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 33,
+  "terms": 1,
+  "callout": 6,
+  "formula": 2,
+  "list": 1,
+  "table": 9,
+  "equation": 2,
+  "figure": 3,
+  "example": 3,
+  "algorithm": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "546abaeb36829355",
+  "ec9ed7da9e315a15",
+  "39c6b28e3b77e306"
+ ],
+ "quizKeys": [
+  3,
+  1,
+  0,
+  2,
+  4
+ ],
+ "exerciseAnswers": [
+  "BCD d(10\u201315); excess-3 d(0, 1, 2, 13, 14, 15); 2421 d(5\u201310) \u2014 six free cells each",
+  "F = B3 + B2B1 + B2B0 at 5 literals; all six Xs spent as 1s (the octet alone reaches 10, 11, 12); refusing them costs 9 literals",
+  "no essential PI (two crosses in every column); the tied covers are x'y' + yz' + xz and x'z' + y'z + xy at 6 literals each",
+  "combines touching m11: the pairs {3,11}, {9,11}, {10,11}, then the quads y'w, y'z, xy' and the octet y' \u2014 all illegal once d(11) is spent as 0; x'w' and zw' survive untouched",
+  "prime implicants x'w', zw', y' \u2014 all three essential; the unique minimum is x'w' + zw' + y' (5 literals)",
+  "maps die as instruments at about six variables; Quine\u2013McCluskey replaces them \u2014 dc words enter stage I as material, never the chart as obligation \u2014 and scales to 10+ variables"
+ ],
+ "termNames": [
+  "incompletely specified function",
+  "don't-care condition",
+  "d-list",
+  "never-occur set",
+  "spending",
+  "prime implicant",
+  "essential prime implicant",
+  "prime implicant chart",
+  "tabulation method"
+ ],
+ "tableShapes": [
+  [
+   4,
+   10
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   7,
+   6
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   17
+  ],
+  [
+   3,
+   9
+  ],
+  [
+   11,
+   3
+  ]
+ ],
+ "words": 9074
+}
