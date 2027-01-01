@@ -60,9 +60,9 @@ export const lessonFphys905: Lesson = {
     'chemisorption: the weld craft — chemical bonds, specific, practically irreversible, monolayer',
     'the enthalpy bands: ΔH(ads) of 20–40 kJ mol⁻¹ versus 80–240 kJ mol⁻¹ price the two crafts',
     'the adsorption isotherm: x/m plotted against pressure p at one fixed temperature',
-    'Freundlich isotherm $x/m = k\\,p^{1/n}$ with 1/n between 0 and 1 — no ceiling, fails at saturation',
-    'the log trick: $\\log(x/m) = \\log k + (1/n)\\,\\log p$ — a straight line of slope 0.5 for n = 2',
-    'Langmuir isotherm $x/m = Kp/(1+Kp)$ — ≈ linear at low p, saturation below 1 at high p',
+    'the Freundlich isotherm: x/m = k · p to the power 1/n, with 1/n between 0 and 1 — no ceiling, fails at saturation',
+    'the log trick: log(x/m) = log k + (1/n) · log p — a straight line of slope 0.5 for n = 2',
+    'the Langmuir isotherm: x/m = Kp/(1 + Kp) — ≈ linear at low p, saturation below 1 at high p',
     'why two crafts need two curves: monolayer ceilings, specificity and the pressure dial',
   ],
   objectives: [

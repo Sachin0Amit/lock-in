@@ -5,7 +5,7 @@ import type { Lesson } from '../../../src/data/library/types'
 //   9.2 owns *9b, 9.3 owns *9c, 9.4 owns *9d, 9.5 owns *9e, 9.6 owns *9f, 9.7 owns *9g, 9.8 owns
 //   *9h, 9.9 owns *9i), per the chapter contract in docs/research/fphys-ch09-wip/SPEC_CORE.md.
 
-export const f9J = { ink: '#1e3a8a', blue: '#2563eb', sky: '#0ea5e9', skyInk: '#0369a1', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', amberInk: '#b45309', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#dbeafe', panel2: '#e0f2fe', sep: '#93c5fd', faint: '#bfdbfe', ice: '#cffafe', white: '#ffffff', paper: '#fffdf5' }
+export const f9J = { ink: '#1e3a8a', blue: '#0ea5e9', sky: '#0ea5e9', skyInk: '#0369a1', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', amberInk: '#b45309', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#dbeafe', panel2: '#e0f2fe', sep: '#93c5fd', faint: '#bfdbfe', ice: '#cffafe', white: '#ffffff', paper: '#fffdf5' }
 export const g9J = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 export const fphys9J = (w: number, h: number, aria: string, inner: string | string[]): string =>

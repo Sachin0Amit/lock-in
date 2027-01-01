@@ -2852,6 +2852,30 @@ tsconfig.fphys-ch09.json
 !/scripts/e2e-thermo7.sh
 !/scripts/e2e-thermo7.page.js
 !/tsconfig.thermo-ch07.json
+# chemistry lane instruments (RUN 27)
+!/scripts/assemble_fphys9.py
+!/scripts/verify-book-fphys9.ts
+!/scripts/gen_fphys9_rasters.py
+!/scripts/gen_fphys9_e2e.py
+!/scripts/e2e-fphys9.sh
+!/scripts/e2e-fphys-91.page.js
+!/scripts/e2e-fphys-92.page.js
+!/scripts/e2e-fphys-93.page.js
+!/scripts/e2e-fphys-94.page.js
+!/scripts/e2e-fphys-95.page.js
+!/scripts/e2e-fphys-96.page.js
+!/scripts/e2e-fphys-97.page.js
+!/scripts/e2e-fphys-98.page.js
+!/scripts/e2e-fphys-99.page.js
+!/scripts/e2e-fphys-910.page.js
+!/scripts/wm-gate-fphys9.sh
+!/scripts/wm-gate-fphys9b.sh
+!/scripts/vlm-sweep-fphys9.sh
+!/scripts/vlm-judge-fphys9.py
+!/scripts/ship_fphys9_r27_ledgers.py
+!/scripts/repair_helpers_fphys9.py
+!/scripts/vlm-judge-fphys9.py
+!/tsconfig.fphys-ch09.json
 
 # EXAM-GAP RUN 64 (DBMS ch.7 'Query Processing and Optimization'): the chapter instruments
 !/scripts/assemble_dbms7.py

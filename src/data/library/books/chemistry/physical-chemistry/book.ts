@@ -7,6 +7,7 @@ import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
 import { chapter7 } from './ch-07'
 import { chapter8 } from './ch-08'
+import { chapter9 } from './ch-09'
 
 /**
  * Physical Chemistry — the second book of the Chemistry shelf (the folds: Electrochemistry, Chemical Kinetics and Advanced Chemical Thermodynamics folded in).
@@ -22,9 +23,12 @@ import { chapter8 } from './ch-08'
  * RUN 19 orchestrator-writes finish), ch.6 'Chemical Kinetics (the fold)' COMPLETE
  * (7 lessons, the RUN 20 ground+seat bank + the RUN 21 five-seat finish on the
  * orchestrator-writes ladder + the RUN 22 assembly close) , ch.7 'The Solid State'
- * COMPLETE (11 lessons, the RUN 23 eleven-seat bank + the RUN 24 assembly close) and
- * ch.8 'Solutions and Colligative Properties' COMPLETE (4 lessons, the RUN 25 four-seat
- * bank + the same-run assembly close — the planned pool folded out per the no-leak law).
+ * COMPLETE (11 lessons, the RUN 23 eleven-seat bank + the RUN 24 assembly close), ch.8
+ * 'Solutions and Colligative Properties' COMPLETE (4 lessons, the RUN 25 four-seat
+ * bank + the same-run assembly close — the planned pool folded out per the no-leak law)
+ * and ch.9 'The Gaseous and Surface Registers' COMPLETE (10 lessons, the RUN 26
+ * nine-seat degraded-gateway bank + the RUN 27 orchestrator-direct-write of 9.8 and
+ * same-run assembly close — the planned pool folded out per the no-leak law).
  * Lesson ids use the `pchem-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -44,27 +48,7 @@ const chapters: Chapter[] = [
   chapter6,
   chapter7,
   chapter8,
-  {
-    number: 9,
-    slug: 'gaseous-and-surface',
-    title: 'The Gaseous and Surface Registers',
-    summary:
-      'The real-gas story — van der Waals\u2019 corrections with the critical register (the physics shelf\u2019s heat book cross-referenced for the pure side); and surface chemistry — adsorption with the Freundlich-and-Langmuir crafts, colloids classified with the coagulation register, catalysis\u2019s heterogeneous surface told.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Real Gases Again',
-      'Adsorption Crafts',
-      'The Colloid Census',
-      'The Kinetic Theory and the Molecular Speeds',
-      'Physisorption against Chemisorption: The Isotherm Crafts',
-      'Emulsions, Surfactants and Micelles',
-      'Intermolecular Forces and the Liquid State',
-      'Vapour Pressure, Surface Tension and Viscosity of Liquids',
-      'Surfaces and Interfaces',
-      'Maxwell\'s Distribution of Speeds',
-    ],
-  },
+  chapter9,
   {
     number: 10,
     slug: 'spectroscopy-foundations',

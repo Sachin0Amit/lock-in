@@ -5,13 +5,15 @@ import type { Lesson } from '../../../src/data/library/types'
 //   9.2 owns *9b, 9.3 owns *9c, 9.4 owns *9d, 9.5 owns *9e, 9.6 owns *9f, 9.7 owns *9g, 9.8 owns
 //   *9h, 9.10 owns *9j), per the chapter contract in docs/research/fphys-ch09-wip/SPEC_CORE.md.
 
-export const f9I = { ink: '#1e3a8a', blue: '#2563eb', sky: '#0ea5e9', skyInk: '#0369a1', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#dbeafe', panel2: '#e0f2fe', sep: '#93c5fd', faint: '#bfdbfe', ice: '#cffafe', white: '#ffffff', paper: '#fffdf5' }
+export const f9I = { ink: '#1e3a8a', blue: '#0ea5e9', sky: '#0ea5e9', skyInk: '#0369a1', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#dbeafe', panel2: '#e0f2fe', sep: '#93c5fd', faint: '#bfdbfe', ice: '#cffafe', white: '#ffffff', paper: '#fffdf5' }
 export const g9I = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 export const fphys9I = (w: number, h: number, aria: string, inner: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}">${Array.isArray(inner) ? inner.join('') : inner}</svg>`
 export const t9i = (x: number, y: number, s: string, size = 13, color = f9I.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${g9I}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+export const t9ip = (x: number, y: number, s: string, size = 13, color = f9I.ink, anchor = 'middle', weight = '600'): string =>
+  `<text x="${x}" y="${y}" font-family="${g9I}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 export const l9i = (x1: number, y1: number, x2: number, y2: number, color = f9I.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 export const b9i = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -174,9 +176,9 @@ export const lessonFphys909: Lesson = {
       t9i(340, 44, 'promoters K₂O + Al₂O₃ sit in the slab and boost the sites around them', 11, f9I.skyInk),
       t9i(74, 92, 'act 1 · adsorb', 11, f9I.tealInk, 'start'),
       c9i(96, 122, 11, f9I.blue),
-      t9i(96, 127, 'N', 11, f9I.white),
+      t9ip(96, 127, 'N', 11, f9I.white, 'middle', '700'),
       c9i(122, 122, 11, f9I.blue),
-      t9i(122, 127, 'N', 11, f9I.white),
+      t9ip(122, 127, 'N', 11, f9I.white, 'middle', '700'),
       l9i(107, 122, 111, 122, f9I.ink, 2.5),
       t9i(109, 150, 'N≡N', 11, f9I.skyInk),
       a9i(109, 158, 128, 294, f9I.teal, 2, '6 4'),
@@ -199,7 +201,7 @@ export const lessonFphys909: Lesson = {
       t9i(418, 242, 'N–N loosens, N–H bonds form', 10.5, f9I.ink),
       a9i(418, 258, 418, 294, f9I.orange, 2, '6 4'),
       c9i(560, 150, 13, f9I.blue),
-      t9i(560, 155, 'N', 12, f9I.white),
+      t9ip(560, 155, 'N', 12, f9I.white, 'middle', '700'),
       c9i(544, 136, 7, f9I.white, f9I.blue, 1.5),
       t9i(544, 140, 'H', 10, f9I.ink),
       c9i(576, 136, 7, f9I.white, f9I.blue, 1.5),
@@ -254,13 +256,13 @@ export const lessonFphys909: Lesson = {
       b9i(350, 66, 300, 244, f9I.white, f9I.red, 8),
       t9i(500, 92, 'CO-poisoned Pt — the locked desk', 12, f9I.red, 'middle', '700'),
       c9i(398, 136, 11, f9I.ink),
-      t9i(398, 141, 'CO', 10.5, f9I.white, 'middle', '700'),
+      t9ip(398, 141, 'CO', 10.5, f9I.white, 'middle', '700'),
       c9i(466, 136, 11, f9I.ink),
-      t9i(466, 141, 'CO', 10.5, f9I.white, 'middle', '700'),
+      t9ip(466, 141, 'CO', 10.5, f9I.white, 'middle', '700'),
       c9i(534, 136, 11, f9I.ink),
-      t9i(534, 141, 'CO', 10.5, f9I.white, 'middle', '700'),
+      t9ip(534, 141, 'CO', 10.5, f9I.white, 'middle', '700'),
       c9i(602, 136, 11, f9I.ink),
-      t9i(602, 141, 'CO', 10.5, f9I.white, 'middle', '700'),
+      t9ip(602, 141, 'CO', 10.5, f9I.white, 'middle', '700'),
       c9i(398, 196, 10, f9I.panel, f9I.skyInk, 1.5),
       c9i(466, 196, 10, f9I.panel, f9I.skyInk, 1.5),
       c9i(534, 196, 10, f9I.panel, f9I.skyInk, 1.5),

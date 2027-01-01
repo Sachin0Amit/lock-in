@@ -15,6 +15,8 @@ export const fphys9A = (w: number, h: number, aria: string, inner: string | stri
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}">${Array.isArray(inner) ? inner.join('') : inner}</svg>`
 export const t9a = (x: number, y: number, s: string, size = 13, color = f9A.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${g9A}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+export const t9ap = (x: number, y: number, s: string, size = 13, color = f9A.ink, anchor = 'middle', weight = '600'): string =>
+  `<text x="${x}" y="${y}" font-family="${g9A}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 export const l9a = (x1: number, y1: number, x2: number, y2: number, color = f9A.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 export const b9a = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -215,8 +217,8 @@ export const lessonFphys901: Lesson = {
       b9a(120, 103, 40.8, 18, f9A.teal, f9A.teal, 4), t9a(112, 116, 'H₂', 13, f9A.ink, 'end', '700'), t9a(168.8, 116, '33.2 K', 12, f9A.ink, 'start', '700'),
       b9a(120, 141, 155, 18, f9A.mid, f9A.mid, 4), t9a(112, 154, 'N₂', 13, f9A.ink, 'end', '700'), t9a(283, 154, '126.0 K', 12, f9A.ink, 'start', '700'),
       b9a(120, 179, 189.8, 18, f9A.mid, f9A.mid, 4), t9a(112, 192, 'O₂', 13, f9A.ink, 'end', '700'), t9a(317.8, 192, '154.3 K', 12, f9A.ink, 'start', '700'),
-      b9a(120, 217, 374, 18, f9A.amber, f9A.amber, 4), t9a(112, 230, 'CO₂', 13, f9A.ink, 'end', '700'), t9a(486, 230, '304.1 K', 12, f9A.white, 'end', '700'),
-      b9a(120, 255, 498.8, 18, f9A.red, f9A.red, 4), t9a(112, 268, 'NH₃', 13, f9A.ink, 'end', '700'), t9a(610, 268, '405.5 K', 12, f9A.white, 'end', '700'),
+      b9a(120, 217, 374, 18, f9A.amber, f9A.amber, 4), t9a(112, 230, 'CO₂', 13, f9A.ink, 'end', '700'), t9ap(486, 230, '304.1 K', 12, f9A.white, 'end', '700'),
+      b9a(120, 255, 498.8, 18, f9A.red, f9A.red, 4), t9a(112, 268, 'NH₃', 13, f9A.ink, 'end', '700'), t9ap(610, 268, '405.5 K', 12, f9A.white, 'end', '700'),
       t9a(120, 322, '0 K', 11, f9A.ink, 'middle'), t9a(243, 322, '100 K', 11, f9A.ink, 'middle'), t9a(366, 322, '200 K', 11, f9A.ink, 'middle'), t9a(489, 322, '300 K', 11, f9A.ink, 'middle'), t9a(612, 322, '400 K', 11, f9A.ink, 'middle'),
       b9a(40, 346, 600, 60, f9A.panel, f9A.amber, 8),
       t9a(340, 370, 'every bar is a ceiling — cross its Tc and no pressure alone liquefies the gas', 12.5, f9A.ink, 'middle', '700'),

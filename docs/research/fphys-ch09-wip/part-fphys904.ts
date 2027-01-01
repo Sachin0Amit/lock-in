@@ -8,7 +8,7 @@ import type { Lesson } from '../../../src/data/library/types'
 // Engine truth: pin_check_fphys9.py — O₂ 483.5, N₂ 516.9, H₂ 1934 m s⁻¹ at 300 K;
 // ratios 1 : 1.128 : 1.224; H₂/O₂ = 4.00 = √(32/2); ×√2 = 1.4142; 600 K O₂ = 683.9 m s⁻¹.
 
-export const f9D = { ink: '#1e3a8a', mid: '#2563eb', violet: '#6d28d9', sky: '#0284c7', skyInk: '#075985', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#dbeafe', panel2: '#ede9fe', sep: '#93c5fd', faint: '#cffafe', ice: '#e0f2fe', white: '#ffffff', paper: '#fffdf5' }
+export const f9D = { ink: '#1e3a8a', mid: '#0284c7', violet: '#6d28d9', sky: '#0284c7', skyInk: '#075985', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#dbeafe', panel2: '#ede9fe', sep: '#93c5fd', faint: '#cffafe', ice: '#e0f2fe', white: '#ffffff', paper: '#fffdf5' }
 export const g9D = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 export const fphys9D = (w: number, h: number, aria: string, inner: string | string[]): string =>

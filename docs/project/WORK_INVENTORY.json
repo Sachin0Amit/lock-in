@@ -2,7 +2,11 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
+<<<<<<< HEAD
   "generated": "2027-01-01 06:18:25 (Asia/Kolkata)",
+=======
+  "generated": "2027-01-01 06:48:15 (Asia/Kolkata)",
+>>>>>>> afab1530 (chem: RUN 27 close — physical-chemistry ch.9 'The Gaseous and Surface Registers' COMPLETE 10 of 10: the RUN 26 riders paid in full (9.8 orchestrator-direct-written on its banked spec after four empty deaths — 6,222 words born-ELI5 on the pinned vp/γ/capillary/Poiseuille register; ten z-ai rasters through the NO-WATERMARK GATE 10/10; assemble_fphys9.py -> ch-09.ts 622,496 chars + book.ts swap, the planned pool folded out); pin_check_fphys9 92/92, verify-book-fphys9 182/182 (67,663 chapter words, ten keys distinct + bank-disjoint), scoped tsc 0, lint 0 chemistry errors, pack 1,226 written (+10) + check PASS, BUILD 0, routes 200 x10, e2e-fphys9 450 PASS / 0 FAIL (quiz 5/5 live x30 passes), amendment-16 audit 0 x10 after one at-source cycle (15 flags fixed: banned blue hexes swapped in five families, one re-seat, 14 no-halo re-voicings), VLM 30/30 CLEAN after one at-source cycle (9.5's three KaTeX chips re-voiced to plain Unicode); pointer -> RUN 28 (ch.10 'Spectroscopy Foundations' whole); ledgers + WORK_INVENTORY shipped)
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -97905,7 +97909,7 @@
         "description": "The branch’s full register: chemical thermodynamics with the laws’ chemistry dress, chemical and ionic equilibrium with the pH machinery, the folded electrochemistry and chemical-kinetics arcs at full depth, the solid state and solutions registers, gaseous and surface chemistry, and the spectroscopy-and-advanced-thermodynamics doorway to the research register.",
         "status": "in-progress",
         "chaptersPlanned": 12,
-        "chaptersWritten": 8,
+        "chaptersWritten": 9,
         "chapters": [
           {
             "number": 1,
@@ -100920,22 +100924,586 @@
             "slug": "gaseous-and-surface",
             "title": "The Gaseous and Surface Registers",
             "summary": "The real-gas story — van der Waals’ corrections with the critical register (the physics shelf’s heat book cross-referenced for the pure side); and surface chemistry — adsorption with the Freundlich-and-Langmuir crafts, colloids classified with the coagulation register, catalysis’s heterogeneous surface told.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Real Gases Again",
-              "Adsorption Crafts",
-              "The Colloid Census",
-              "The Kinetic Theory and the Molecular Speeds",
-              "Physisorption against Chemisorption: The Isotherm Crafts",
-              "Emulsions, Surfactants and Micelles",
-              "Intermolecular Forces and the Liquid State",
-              "Vapour Pressure, Surface Tension and Viscosity of Liquids",
-              "Surfaces and Interfaces",
-              "Maxwell's Distribution of Speeds"
+            "status": "complete",
+            "lessonsWritten": 10,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pchem-real-gases-again",
+                "number": "9.1",
+                "title": "Real Gases Again",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6836,
+                "readMins": 34,
+                "concepts": [
+                  "the compressibility factor Z = PV/(nRT): the gas’s honesty score — 1 ideal, below 1 attractions, above 1 repulsions",
+                  "the van der Waals equation (P + an²/V²)(V − nb) = nRT — the pull tax and the size tax on the ideal law",
+                  "the a/b register: chlorine’s a 6.343 tops the pulls, helium’s 0.0346 bottoms it; ethane’s b 0.06499 owns the most room",
+                  "the carbon dioxide walk at 300 K and 2.0 L: 12.745 − 0.915 = 11.83 bar against the ideal 12.47 bar, Z = 0.949",
+                  "the Boyle temperature of CO₂ at about 1,027 K — the far-off day the two fees balance",
+                  "critical constants from a and b: Pc = a/(27b²) = 73.8 bar, Tc = 8a/(27Rb) = 304.0 K, Vc = 3b = 0.1286 dm³",
+                  "the liquefaction law: above Tc no pressure alone works — helium 5.3 K lowest, ammonia 405.5 K highest"
+                ],
+                "objectives": [
+                  "Compute the compressibility factor Z = PV/(nRT) from a measured state and read its three verdicts — 1 ideal, below 1 attractions, above 1 repulsions — as the walk’s Z = 0.949 does.",
+                  "Write and read the van der Waals equation (P + an²/V²)(V − nb) = nRT, glossing a as the attraction fee in bar L² mol⁻² and b as the size fee in L mol⁻¹.",
+                  "Run the carbon dioxide walk at 300 K in 2.0 L: 12.745 bar of size-corrected push, 0.915 bar of pull tax, 11.83 bar real against 12.47 bar ideal.",
+                  "Derive the critical constants from a and b — Pc = a/(27b²), Tc = 8a/(27Rb), Vc = 3b — and check them against the quoted register of 73.9 bar and 304.1 K.",
+                  "Use the critical-temperature register (He 5.3 K lowest to NH₃ 405.5 K highest) and the Boyle temperature (CO₂ at about 1,027 K) to decide when cold, when squeeze, and when neither alone can liquefy a gas."
+                ],
+                "prerequisites": [
+                  "pchem-abnormal-register"
+                ],
+                "sources": [
+                  "ncert-class-11-states-of-matter",
+                  "openstax-chemistry-2e",
+                  "libretexts-vdw-a8"
+                ],
+                "blockCounts": {
+                  "para": 31,
+                  "image": 1,
+                  "heading": 5,
+                  "callout": 3,
+                  "terms": 1,
+                  "table": 1,
+                  "figure": 4,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 3
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L2": 3,
+                  "L4": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 7
+              },
+              {
+                "id": "pchem-adsorption-crafts",
+                "number": "9.2",
+                "title": "Adsorption Crafts",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6853,
+                "readMins": 34,
+                "concepts": [
+                  "adsorption: molecules held on a surface, not soaked into the bulk",
+                  "adsorbate and adsorbent: the grabbed and the grabber, named and glossed",
+                  "adsorption is exothermic: ΔH(ads) < 0 and the surface warms as it grabs",
+                  "ΔG = ΔH − TΔS: why low temperature lets ΔH win the spontaneity sum",
+                  "desorption by heating; sorption when both processes share the stage",
+                  "the two bands: physisorption 20–40 kJ mol⁻¹, chemisorption 80–240 kJ mol⁻¹",
+                  "fine powders adsorb more: more surface per gram, more sites open",
+                  "the applications tour: masks, vacuum pumps, desiccants, columns, beads, ore foam"
+                ],
+                "objectives": [
+                  "Name the census — adsorbate, adsorbent, adsorption, absorption, sorption, desorption — and place each word on the correct side of the surface.",
+                  "Read the surface-energy story: why unbalanced pulls at an edge make a grab inevitable, and why a fine powder out-grabs a lump of the same gram.",
+                  "Run ΔG = ΔH − TΔS on the pinned bands: ΔG(300 K) = −10 kJ mol⁻¹ for the −40/−100 walk and −96 kJ mol⁻¹ for the chemisorption walk at −150/−180.",
+                  "Compute desorption crossovers from ΔG = 0: 400 K for the band-top physisorption pair, 833 K for the mid-band chemisorption pair, 389 K for the gas-mask pair.",
+                  "Tour the applications census — gas masks, high-vacuum charcoal pumps, silica-gel desiccants, chromatography, ion exchangers, froth flotation — and match each craft to its adsorbent."
+                ],
+                "prerequisites": [
+                  "pchem-real-gases-again"
+                ],
+                "sources": [
+                  "ncert-class-12-surface-chemistry",
+                  "openstax-chemistry-2e",
+                  "libretexts-vdw-a8"
+                ],
+                "blockCounts": {
+                  "para": 20,
+                  "image": 1,
+                  "callout": 6,
+                  "heading": 5,
+                  "figure": 4,
+                  "terms": 1,
+                  "table": 2,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "definition": 3,
+                  "warn": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L2": 3,
+                  "L4": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 12
+              },
+              {
+                "id": "pchem-colloid-census",
+                "number": "9.3",
+                "title": "The Colloid Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7642,
+                "readMins": 38,
+                "concepts": [
+                  "colloids: the middle kingdom between true solutions and suspensions, 1–1000 nm",
+                  "dispersed phase and dispersion medium: the scattered and the scattered-through",
+                  "lyophilic versus lyophobic: reversible solvent-lovers against stabiliser-guarded sols",
+                  "the three builds: multimolecular, macromolecular, associated (micellar past the CMC)",
+                  "the charge register: As₂S₃ negative, starch negative, Fe(OH)₃ positive",
+                  "the three signatures: Tyndall scattering, Brownian zig-zag, electrophoresis drift",
+                  "coagulation and the Hardy-Schulze rule: Na⁺ < Ca²⁺ < Al³⁺ for a negative sol",
+                  "purification: dialysis, electrodialysis, ultrafiltration"
+                ],
+                "objectives": [
+                  "Place any particle on the size ladder — under 1 nm, inside 1–1000 nm, over 1000 nm — and predict what filter paper passes and what a membrane stops.",
+                  "Sort sols into the census: lyophilic against lyophobic, then multimolecular, macromolecular and associated, with the pinned example on every shelf.",
+                  "Recite the charge register cold — As₂S₃ negative, starch negative, Fe(OH)₃ positive — and read an electrophoresis drift backwards into a charge.",
+                  "Run the Hardy-Schulze rule both ways: rank coagulating power by valency, then flip it to rank coagulation values, for negative and positive sols alike.",
+                  "Choose the right purification tool — dialysis, electrodialysis, ultrafiltration — for a sol carrying stray electrolyte, and say why the colloid stays home."
+                ],
+                "prerequisites": [
+                  "pchem-adsorption-crafts"
+                ],
+                "sources": [
+                  "ncert-class-12-surface-chemistry",
+                  "openstax-chemistry-2e",
+                  "libretexts-vdw-a8"
+                ],
+                "blockCounts": {
+                  "para": 24,
+                  "image": 1,
+                  "callout": 6,
+                  "heading": 6,
+                  "figure": 4,
+                  "terms": 1,
+                  "table": 2,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "definition": 3,
+                  "warn": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L2": 3,
+                  "L4": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 20
+              },
+              {
+                "id": "pchem-kinetic-molecular-speeds",
+                "number": "9.4",
+                "title": "The Kinetic Theory and the Molecular Speeds",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6730,
+                "readMins": 34,
+                "concepts": [
+                  "the kinetic molecular theory: gases as swarms of tiny hard balls flying straight, elastic, force-free paths",
+                  "the speed spread: one gas owns many speeds, so no single number can speak for the crowd",
+                  "the three register speeds: most probable, average and root mean square — √(2RT/M), √(8RT/πM), √(3RT/M)",
+                  "the pinned ratio ladder u(mp) : u(av) : u(rms) = 1 : 1.128 : 1.224",
+                  "the 300 K register: O₂ 483.5 m s⁻¹, N₂ 516.9 m s⁻¹, H₂ 1934 m s⁻¹",
+                  "the mass law: at fixed T, u ∝ 1/√M — H₂ out-runs O₂ by exactly 4.00 = √(32/2)",
+                  "the temperature law: at fixed M, u ∝ √T — doubling kelvin multiplies speed by √2 = 1.4142",
+                  "kinetic energy per mole = 3/2 RT: temperature is the energy cash register"
+                ],
+                "objectives": [
+                  "Recite the kinetic theory postulates — tiny hard balls, straight elastic flight, no forces between crashes, a spread of speeds — and spot which one a claim breaks.",
+                  "Define the three register speeds in words and formulas, and rank them on the ladder 1 : 1.128 : 1.224 without hesitation.",
+                  "Compute u(rms) honestly for O₂, N₂ and H₂ at 300 K, converting molar masses to kg mol⁻¹ and landing on 483.5, 516.9 and 1934 m s⁻¹.",
+                  "Run the mass law and the temperature law as ratio moves: √(32/2) = 4.00 for H₂ over O₂, and ×√2 = 1.4142 when the kelvin temperature doubles.",
+                  "Tie temperature to energy through 3/2 RT per mole, and explain why a smell crosses a room in seconds even though its molecules fly at hundreds of metres per second."
+                ],
+                "prerequisites": [
+                  "pchem-real-gases-again"
+                ],
+                "sources": [
+                  "ncert-class-11-states-of-matter",
+                  "openstax-chemistry-2e",
+                  "libretexts-vdw-a8"
+                ],
+                "blockCounts": {
+                  "para": 22,
+                  "image": 1,
+                  "callout": 7,
+                  "heading": 6,
+                  "figure": 4,
+                  "table": 1,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "definition": 4,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L2": 3,
+                  "L4": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 11
+              },
+              {
+                "id": "pchem-isotherm-crafts",
+                "number": "9.5",
+                "title": "Physisorption against Chemisorption: The Isotherm Crafts",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6640,
+                "readMins": 33,
+                "concepts": [
+                  "physisorption: the velcro craft — weak van der Waals grip, non-specific, reversible, multilayer",
+                  "chemisorption: the weld craft — chemical bonds, specific, practically irreversible, monolayer",
+                  "the enthalpy bands: ΔH(ads) of 20–40 kJ mol⁻¹ versus 80–240 kJ mol⁻¹ price the two crafts",
+                  "the adsorption isotherm: x/m plotted against pressure p at one fixed temperature",
+                  "the Freundlich isotherm: x/m = k · p to the power 1/n, with 1/n between 0 and 1 — no ceiling, fails at saturation",
+                  "the log trick: log(x/m) = log k + (1/n) · log p — a straight line of slope 0.5 for n = 2",
+                  "the Langmuir isotherm: x/m = Kp/(1 + Kp) — ≈ linear at low p, saturation below 1 at high p",
+                  "why two crafts need two curves: monolayer ceilings, specificity and the pressure dial"
+                ],
+                "objectives": [
+                  "Sort any surface grip into the velcro craft or the weld craft using the pinned enthalpy bands 20–40 and 80–240 kJ mol⁻¹.",
+                  "Compute Freundlich reads for k 0.5 and n 2 — 1.000 at 4 kPa, 1.500 at 9 kPa, 2.000 at 16 kPa — and work the ratio rule alone.",
+                  "Convert the Freundlich rule into its log-log straight line, read the slope 1/n = 0.5 and the intercept log k, and state where the line fails.",
+                  "Compute Langmuir reads for K 0.5 kPa⁻¹ — 0.0476 at 0.1 kPa, 0.3333 at 1 kPa, 0.6667 at 4 kPa, 0.9091 at 20 kPa — and locate the ≈ linear zone.",
+                  "Match each craft to its curve: which one bends at saturation, which never does, and why the monolayer picture forces a ceiling."
+                ],
+                "prerequisites": [
+                  "pchem-adsorption-crafts"
+                ],
+                "sources": [
+                  "ncert-class-12-surface-chemistry",
+                  "openstax-chemistry-2e",
+                  "libretexts-vdw-a8"
+                ],
+                "blockCounts": {
+                  "para": 25,
+                  "image": 1,
+                  "callout": 4,
+                  "heading": 7,
+                  "figure": 4,
+                  "terms": 1,
+                  "table": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "definition": 3
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L2": 3,
+                  "L4": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 9
+              },
+              {
+                "id": "pchem-emulsions-surfactants-micelles",
+                "number": "9.6",
+                "title": "Emulsions, Surfactants and Micelles",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6283,
+                "readMins": 31,
+                "concepts": [
+                  "emulsions: liquid-in-liquid colloids — fine droplets of one liquid held inside another by an emulsifier coat",
+                  "the two families: oil in water (milk, vanishing cream, mayonnaise) against water in oil (butter, cold cream)",
+                  "why naked droplets split: coalescence at the skins, and why an emulsifier coat (protein, gum, soap) saves them",
+                  "the surfactant: a two-faced molecule — hydrophobic tail C₁₇H₃₅– and hydrophilic head –COO⁻Na⁺ on one body",
+                  "soap = sodium stearate C₁₇H₃₅COO⁻Na⁺, the classic two-faced emulsifier and associated colloid",
+                  "micelles above the CMC: tails packed in, heads facing out, grease riding the core",
+                  "cleansing = emulsification — grease smuggled out in micelle cores and swept away by the rinse",
+                  "demulsification: heating, freezing or centrifuging breaks the coats and splits the emulsion"
+                ],
+                "objectives": [
+                  "Sort any everyday emulsion into o/w or w/o by naming which liquid forms the droplets and which liquid is the sea.",
+                  "Draw the two faces of a soap molecule — the hydrophobic tail C₁₇H₃₅– and the hydrophilic head –COO⁻Na⁺ — and say which end dives into grease.",
+                  "Explain why a shaken oil-and-vinegar dressing splits while mayonnaise holds, using the emulsifier coat and coalescence.",
+                  "Describe a micelle above the CMC — tails in, heads out, grease in the core — and state what changes at the threshold.",
+                  "Walk the full cleansing sequence from greasy plate to rinse, and list three ways to demulsify an emulsion on purpose."
+                ],
+                "prerequisites": [
+                  "pchem-colloid-census"
+                ],
+                "sources": [
+                  "ncert-class-12-surface-chemistry",
+                  "openstax-chemistry-2e",
+                  "libretexts-vdw-a8"
+                ],
+                "blockCounts": {
+                  "para": 25,
+                  "image": 1,
+                  "callout": 5,
+                  "heading": 7,
+                  "figure": 4,
+                  "list": 1,
+                  "terms": 1,
+                  "table": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "definition": 3,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L2": 3,
+                  "L4": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 15
+              },
+              {
+                "id": "pchem-intermolecular-forces-liquid-state",
+                "number": "9.7",
+                "title": "Intermolecular Forces and the Liquid State",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6625,
+                "readMins": 33,
+                "concepts": [
+                  "the four-tug ladder: dispersion < dipole-dipole < hydrogen bond < ion-dipole, weakest to strongest",
+                  "dispersion (London) forces: universal, born of electron-cloud wobble, growing with size",
+                  "dipole-dipole: permanent δ⁺/δ⁻ ends aligning minus-to-plus like fridge magnets",
+                  "hydrogen bond: H riding on N/O/F reaching a lone pair — water’s O–H···O web",
+                  "ion-dipole: a full ionic charge grips a polar end — Na⁺·(H₂O)₆, the champion",
+                  "the boiling-point register: H₂O 373 K vs H₂S 213 K, HF 293 K vs HCl 188 K, NH₃ 240 K vs PH₃ 186 K",
+                  "the liquid state: forces hold + thermal energy slides — solids locked, liquids sliding-cohesive, gases free"
+                ],
+                "objectives": [
+                  "Rank the four intermolecular forces — dispersion, dipole-dipole, hydrogen bond, ion-dipole — and state what each one needs from its partners.",
+                  "Explain dispersion as the universal electron-cloud wobble, and predict its growth with molecular size through polarizability, using the chlorine-bromine-iodine climb.",
+                  "Draw and read water’s O–H···O web: two H hooks, two lone pairs, four neighbours, and a notation that separates the dash from the dots.",
+                  "Quote the boiling-point register — H₂O 373 K vs H₂S 213 K, HF 293 K vs HCl 188 K, NH₃ 240 K vs PH₃ 186 K — and attribute every anomaly to the N–O–F rule.",
+                  "Explain the liquid state as the truce — forces hold, thermal energy slides — against locked solids and free gases."
+                ],
+                "prerequisites": [
+                  "pchem-abnormal-register"
+                ],
+                "sources": [
+                  "ncert-class-11-states-of-matter",
+                  "openstax-chemistry-2e",
+                  "libretexts-vdw-a8"
+                ],
+                "blockCounts": {
+                  "para": 31,
+                  "image": 1,
+                  "heading": 9,
+                  "callout": 6,
+                  "terms": 1,
+                  "table": 1,
+                  "figure": 4,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 1,
+                  "definition": 3
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L2": 3,
+                  "L4": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 11
+              },
+              {
+                "id": "pchem-vapour-surface-viscosity",
+                "number": "9.8",
+                "title": "Vapour Pressure, Surface Tension and Viscosity of Liquids",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6222,
+                "readMins": 31,
+                "concepts": [
+                  "vapour pressure: the escape crowd’s steady push at dynamic equilibrium — water holds 2.33 × 10³ Pa at 20 °C",
+                  "dynamic equilibrium: escape and return running at the same rate, both crossings never stopping",
+                  "the boiling ceiling law: a pot boils when its vapour pressure reaches the pressure pressing on it",
+                  "surface tension γ: the surface’s stretched skin — water holds 7.28 × 10⁻² N m⁻¹ at 20 °C",
+                  "capillary rise h = 2γcosθ/(ρgr): halve the radius, double the climb — 29.7 mm at r 0.5 mm, 59.4 mm at r 0.25 mm",
+                  "viscosity η: the layers’ drag — Poiseuille flow rides r⁴, and 1 Pa·s = 10 poise",
+                  "heat turns all three dials: vapour pressure climbs, surface tension and viscosity fall"
+                ],
+                "objectives": [
+                  "Define vapour pressure through dynamic equilibrium and quote water’s 2.33 × 10³ Pa register at 20 °C.",
+                  "State the boiling ceiling law and explain why a mountaineer’s pot boils cooler while a pressure cooker’s boils hotter.",
+                  "Explain surface tension as the surface’s inward pull and quote water’s 7.28 × 10⁻² N m⁻¹ register at 20 °C.",
+                  "Compute capillary rise with h = 2γcosθ/(ρgr) and run the halve-the-radius-double-the-climb law through the 29.7 mm and 59.4 mm walks.",
+                  "Read viscosity as the layers’ drag, apply Poiseuille’s r⁴ law, convert with 1 Pa·s = 10 poise, and predict what heat does to all three properties."
+                ],
+                "prerequisites": [
+                  "pchem-intermolecular-forces-liquid-state"
+                ],
+                "sources": [
+                  "ncert-class-11-states-of-matter",
+                  "openstax-chemistry-2e",
+                  "libretexts-vdw-a8"
+                ],
+                "blockCounts": {
+                  "para": 25,
+                  "image": 1,
+                  "heading": 7,
+                  "callout": 6,
+                  "terms": 1,
+                  "table": 1,
+                  "figure": 4,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 1,
+                  "definition": 3
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L2": 3,
+                  "L4": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 12
+              },
+              {
+                "id": "pchem-surfaces-interfaces",
+                "number": "9.9",
+                "title": "Surfaces and Interfaces",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7137,
+                "readMins": 36,
+                "concepts": [
+                  "interface: the one-word boundary between two phases — and a surface is its gas-facing kind",
+                  "chemically hungry surfaces: boundary atoms with unbalanced attractions that grab whatever lands",
+                  "the adsorption theory four-act play: adsorb → the lattice weakens bonds → activated complex → products desorb, sites freed",
+                  "the industrial trio: Haber N₂ + 3H₂ ⇌ 2NH₃ on finely divided Fe, Contact SO₂ → SO₃ on V₂O₅, Ostwald NH₃ → NO on Pt",
+                  "promoters boost, poisons block: K₂O + Al₂O₃ behind iron; CO occupying Pt/Pd sites forever",
+                  "the catalyst’s promises: unchanged in mass and composition, works in small amounts, specific to its reaction",
+                  "zeolites and enzymes: shape-selective pores and lock-and-key pockets — nature’s surfaces"
+                ],
+                "objectives": [
+                  "Define interface and surface, and explain why boundary atoms are chemically hungry while bulk atoms are satisfied.",
+                  "Narrate the adsorption theory of heterogeneous catalysis as four acts — adsorb, weaken, complex, desorb — with sites freed at the close.",
+                  "Quote the industrial trio with equations and catalysts: Haber (finely divided Fe, promoted by K₂O + Al₂O₃), Contact (V₂O₅), Ostwald (Pt).",
+                  "Contrast promoters with poisons, and explain how CO locks Pt/Pd sites permanently even in tiny amounts.",
+                  "State the catalyst’s three promises — unchanged, small amounts, specificity — and extend them to zeolites and enzymes."
+                ],
+                "prerequisites": [
+                  "pchem-isotherm-crafts"
+                ],
+                "sources": [
+                  "ncert-class-12-surface-chemistry",
+                  "openstax-chemistry-2e",
+                  "libretexts-vdw-a8"
+                ],
+                "blockCounts": {
+                  "para": 32,
+                  "image": 1,
+                  "heading": 9,
+                  "callout": 6,
+                  "terms": 1,
+                  "table": 1,
+                  "figure": 4,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 2,
+                  "definition": 3
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L3": 3,
+                  "L4": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 17
+              },
+              {
+                "id": "pchem-maxwell-speeds",
+                "number": "9.10",
+                "title": "Maxwell’s Distribution of Speeds",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6695,
+                "readMins": 33,
+                "concepts": [
+                  "the Maxwell–Boltzmann distribution: a gas’s speed census — how the count of molecules spreads across speeds",
+                  "the bell shape: rises from zero, peaks at the most probable speed, and grows a long high-speed tail",
+                  "the three marks uₘₚ : uₐᵥ : uᵣₘₛ = 1 : 1.128 : 1.224 — rms leads, average follows, peak trails",
+                  "area under the bell = 1: the census is conserved — heating redistributes molecules, never loses them",
+                  "higher temperature: peak slides right, the bell broadens and flattens; heavier molecules: bell lower-left",
+                  "the tail’s door: evaporation’s escapers, reaction rates and diffusion all lean on the few fastest",
+                  "history: Maxwell derived the speed census in 1860; Boltzmann framed the energy law beneath it"
+                ],
+                "objectives": [
+                  "Sketch the Maxwell–Boltzmann bell from memory and label its rise from zero, its peak, its long tail and its conserved unit area.",
+                  "Place the three marks — most probable, average and rms speed — in the fixed order 1 : 1.128 : 1.224 and explain why each sits where it does.",
+                  "Predict how the bell moves and reshapes when the kelvin temperature rises (peak right, broader, flatter, area 1) or the molecules are made heavier (lower-left).",
+                  "Use the tail to explain evaporation’s escapers, the steep climb of reaction rates past the chemistry door, and diffusion.",
+                  "Tell the story of Maxwell’s 1860 derivation and Boltzmann’s energy law, and connect the bell to the speed formulas of lesson 9.4."
+                ],
+                "prerequisites": [
+                  "pchem-kinetic-molecular-speeds"
+                ],
+                "sources": [
+                  "ncert-class-11-states-of-matter",
+                  "openstax-chemistry-2e",
+                  "libretexts-vdw-a8"
+                ],
+                "blockCounts": {
+                  "para": 29,
+                  "image": 1,
+                  "heading": 9,
+                  "callout": 3,
+                  "terms": 1,
+                  "table": 1,
+                  "figure": 4,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 3
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L3": 3,
+                  "L4": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 15
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 67663
           },
           {
             "number": 10,
@@ -116061,13 +116629,21 @@
     ],
     "codebase": {
       "srcFilesTracked": 756,
+<<<<<<< HEAD
       "totalLines": 948596,
+=======
+      "totalLines": 948592,
+>>>>>>> afab1530 (chem: RUN 27 close — physical-chemistry ch.9 'The Gaseous and Surface Registers' COMPLETE 10 of 10: the RUN 26 riders paid in full (9.8 orchestrator-direct-written on its banked spec after four empty deaths — 6,222 words born-ELI5 on the pinned vp/γ/capillary/Poiseuille register; ten z-ai rasters through the NO-WATERMARK GATE 10/10; assemble_fphys9.py -> ch-09.ts 622,496 chars + book.ts swap, the planned pool folded out); pin_check_fphys9 92/92, verify-book-fphys9 182/182 (67,663 chapter words, ten keys distinct + bank-disjoint), scoped tsc 0, lint 0 chemistry errors, pack 1,226 written (+10) + check PASS, BUILD 0, routes 200 x10, e2e-fphys9 450 PASS / 0 FAIL (quiz 5/5 live x30 passes), amendment-16 audit 0 x10 after one at-source cycle (15 flags fixed: banned blue hexes swapped in five families, one re-seat, 14 no-halo re-voicings), VLM 30/30 CLEAN after one at-source cycle (9.5's three KaTeX chips re-voiced to plain Unicode); pointer -> RUN 28 (ch.10 'Spectroscopy Foundations' whole); ledgers + WORK_INVENTORY shipped)
       "byArea": {
         "src/app (routes, pages)": 3735,
         "other": 16747,
         "src/components/library (reader platform)": 9402,
         "src/components/ui (shadcn primitives)": 5444,
+<<<<<<< HEAD
         "src/data/library (content model + books)": 902385,
+=======
+        "src/data/library (content model + books)": 902381,
+>>>>>>> afab1530 (chem: RUN 27 close — physical-chemistry ch.9 'The Gaseous and Surface Registers' COMPLETE 10 of 10: the RUN 26 riders paid in full (9.8 orchestrator-direct-written on its banked spec after four empty deaths — 6,222 words born-ELI5 on the pinned vp/γ/capillary/Poiseuille register; ten z-ai rasters through the NO-WATERMARK GATE 10/10; assemble_fphys9.py -> ch-09.ts 622,496 chars + book.ts swap, the planned pool folded out); pin_check_fphys9 92/92, verify-book-fphys9 182/182 (67,663 chapter words, ten keys distinct + bank-disjoint), scoped tsc 0, lint 0 chemistry errors, pack 1,226 written (+10) + check PASS, BUILD 0, routes 200 x10, e2e-fphys9 450 PASS / 0 FAIL (quiz 5/5 live x30 passes), amendment-16 audit 0 x10 after one at-source cycle (15 flags fixed: banned blue hexes swapped in five families, one re-seat, 14 no-halo re-voicings), VLM 30/30 CLEAN after one at-source cycle (9.5's three KaTeX chips re-voiced to plain Unicode); pointer -> RUN 28 (ch.10 'Spectroscopy Foundations' whole); ledgers + WORK_INVENTORY shipped)
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -231797,6 +232373,7 @@
     "booksLive": 269,
     "chaptersWritten": 275,
     "chaptersInProgress": 1,
+<<<<<<< HEAD
     "lessonsWritten": 1219,
     "wordsAuthored": 9329309,
     "termsDefined": 10769,
@@ -231817,6 +232394,28 @@
       "quiz": 1219,
       "exercises": 1223,
       "formula": 3343,
+=======
+    "lessonsWritten": 1226,
+    "wordsAuthored": 9376152,
+    "termsDefined": 10877,
+    "quizItems": 6130,
+    "exerciseQuestions": 14269,
+    "blockTotals": {
+      "para": 28595,
+      "callout": 7503,
+      "heading": 8151,
+      "list": 1031,
+      "terms": 1547,
+      "image": 167,
+      "equation": 1349,
+      "figure": 4707,
+      "derivation": 1861,
+      "table": 2434,
+      "example": 4049,
+      "quiz": 1226,
+      "exercises": 1230,
+      "formula": 3330,
+>>>>>>> afab1530 (chem: RUN 27 close — physical-chemistry ch.9 'The Gaseous and Surface Registers' COMPLETE 10 of 10: the RUN 26 riders paid in full (9.8 orchestrator-direct-written on its banked spec after four empty deaths — 6,222 words born-ELI5 on the pinned vp/γ/capillary/Poiseuille register; ten z-ai rasters through the NO-WATERMARK GATE 10/10; assemble_fphys9.py -> ch-09.ts 622,496 chars + book.ts swap, the planned pool folded out); pin_check_fphys9 92/92, verify-book-fphys9 182/182 (67,663 chapter words, ten keys distinct + bank-disjoint), scoped tsc 0, lint 0 chemistry errors, pack 1,226 written (+10) + check PASS, BUILD 0, routes 200 x10, e2e-fphys9 450 PASS / 0 FAIL (quiz 5/5 live x30 passes), amendment-16 audit 0 x10 after one at-source cycle (15 flags fixed: banned blue hexes swapped in five families, one re-seat, 14 no-halo re-voicings), VLM 30/30 CLEAN after one at-source cycle (9.5's three KaTeX chips re-voiced to plain Unicode); pointer -> RUN 28 (ch.10 'Spectroscopy Foundations' whole); ledgers + WORK_INVENTORY shipped)
       "algorithm": 587,
       "definition": 3,
       "theorem": 1,

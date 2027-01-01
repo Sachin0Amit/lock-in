@@ -5,13 +5,15 @@ import type { Lesson } from '../../../src/data/library/types'
 //   9.2 owns *9b, 9.3 owns *9c, 9.4 owns *9d, 9.5 owns *9e, 9.6 owns *9f, and so on to 9.10), per
 //   the chapter contract in docs/research/fphys-ch09-wip/SPEC_CORE.md.
 
-export const f9G = { ink: '#1e3a8a', blue: '#2563eb', sky: '#0ea5e9', skyInk: '#0369a1', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#dbeafe', panel2: '#e0f2fe', sep: '#93c5fd', faint: '#bfdbfe', ice: '#cffafe', white: '#ffffff', paper: '#fffdf5' }
+export const f9G = { ink: '#1e3a8a', blue: '#0ea5e9', sky: '#0ea5e9', skyInk: '#0369a1', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#dbeafe', panel2: '#e0f2fe', sep: '#93c5fd', faint: '#bfdbfe', ice: '#cffafe', white: '#ffffff', paper: '#fffdf5' }
 export const g9G = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 export const fphys9G = (w: number, h: number, aria: string, inner: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}">${Array.isArray(inner) ? inner.join('') : inner}</svg>`
 export const t9g = (x: number, y: number, s: string, size = 13, color = f9G.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${g9G}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+export const t9gp = (x: number, y: number, s: string, size = 13, color = f9G.ink, anchor = 'middle', weight = '600'): string =>
+  `<text x="${x}" y="${y}" font-family="${g9G}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 export const l9g = (x1: number, y1: number, x2: number, y2: number, color = f9G.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 export const b9g = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -137,7 +139,7 @@ export const lessonFphys907: Lesson = {
       t9g(340, 26, 'the four-tug strength ladder — weakest at the bottom, strongest on top', 15, f9G.ink, 'middle', '700'),
       t9g(340, 46, 'each rung needs more than the rung below; every molecule owns rung 1', 11, f9G.skyInk),
       a9g(20, 392, 20, 84, f9G.red, 2.2),
-      t9g(20, 64, 'stronger', 10, f9G.red),
+      t9g(21, 52, 'stronger', 10, f9G.red),
       t9g(20, 408, 'weaker', 10, f9G.tealInk),
       b9g(40, 64, 600, 74, f9G.panel2, f9G.red),
       t9g(64, 97, '4 · ion-dipole — the champion', 13.5, f9G.ink, 'start', '700'),
@@ -168,7 +170,7 @@ export const lessonFphys907: Lesson = {
       t9g(340, 24, 'water\u2019s hydrogen-bond anatomy — the O–H···O web', 15, f9G.ink, 'middle', '700'),
       t9g(244, 58, 'neighbour water', 10.5, f9G.skyInk, 'end'),
       c9g(340, 54, 18, f9G.red),
-      t9g(340, 59, 'O', 13, f9G.white),
+      t9gp(340, 59, 'O', 13, f9G.white, 'middle', '700'),
       l9g(340, 72, 340, 79, f9G.blue, 2.5),
       c9g(340, 88, 9, f9G.white, f9G.blue, 1.5),
       t9g(340, 92, 'H', 10.5, f9G.ink),
@@ -178,7 +180,7 @@ export const lessonFphys907: Lesson = {
       t9g(300, 128, 'two lone pairs', 10.5, f9G.ink, 'end'),
       d9g(322, 150, f9G.ink, 2.5), d9g(330, 155, f9G.ink, 2.5), d9g(350, 155, f9G.ink, 2.5), d9g(358, 150, f9G.ink, 2.5),
       c9g(340, 190, 24, f9G.red),
-      t9g(340, 196, 'O', 14, f9G.white),
+      t9gp(340, 196, 'O', 14, f9G.white, 'middle', '700'),
       t9g(302, 172, 'δ⁻', 12, f9G.blue, 'end'),
       l9g(322, 208, 306, 218, f9G.blue, 2.5), l9g(358, 208, 374, 218, f9G.blue, 2.5),
       c9g(300, 222, 10, f9G.white, f9G.blue, 1.5),
@@ -190,16 +192,16 @@ export const lessonFphys907: Lesson = {
       l9g(388, 228, 434, 263, f9G.teal, 2, '4 4'),
       d9g(440, 262, f9G.ink, 2.5), d9g(446, 268, f9G.ink, 2.5),
       c9g(470, 290, 18, f9G.red),
-      t9g(470, 295, 'O', 13, f9G.white),
+      t9gp(470, 295, 'O', 13, f9G.white, 'middle', '700'),
       t9g(470, 326, 'neighbour water', 10.5, f9G.skyInk),
       l9g(291, 228, 243, 262, f9G.teal, 2, '4 4'),
       d9g(232, 270, f9G.ink, 2.5), d9g(238, 264, f9G.ink, 2.5),
       c9g(206, 292, 18, f9G.red),
-      t9g(206, 297, 'O', 13, f9G.white),
+      t9gp(206, 297, 'O', 13, f9G.white, 'middle', '700'),
       t9g(206, 326, 'neighbour water', 10.5, f9G.skyInk),
       t9g(104, 158, 'neighbour water', 10.5, f9G.skyInk),
       c9g(104, 190, 18, f9G.red),
-      t9g(104, 195, 'O', 13, f9G.white),
+      t9gp(104, 195, 'O', 13, f9G.white, 'middle', '700'),
       l9g(122, 190, 127, 190, f9G.blue, 2.5),
       c9g(136, 190, 9, f9G.white, f9G.blue, 1.5),
       t9g(136, 194, 'H', 10.5, f9G.ink),
