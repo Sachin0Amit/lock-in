@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2027-01-01 22:51:42 (Asia/Kolkata)",
+  "generated": "2027-01-02 01:37:23 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -98905,7 +98905,7 @@
         "description": "The branch’s full register: chemical thermodynamics with the laws’ chemistry dress, chemical and ionic equilibrium with the pH machinery, the folded electrochemistry and chemical-kinetics arcs at full depth, the solid state and solutions registers, gaseous and surface chemistry, and the spectroscopy-and-advanced-thermodynamics doorway to the research register.",
         "status": "in-progress",
         "chaptersPlanned": 12,
-        "chaptersWritten": 9,
+        "chaptersWritten": 10,
         "chapters": [
           {
             "number": 1,
@@ -102505,19 +102505,346 @@
             "number": 10,
             "slug": "spectroscopy-foundations",
             "title": "Spectroscopy Foundations",
-            "summary": "The light-matter ledger for the chemist: the electromagnetic register read by energy; Beer-Lambert’s law computed for the analytical book; rotational and vibrational tasters — the selection-rule idea told gently; and the electronic register previewed for the quantum-chemistry book’s doorway.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The EM Register Read",
-              "Beer-Lambert Computed",
-              "Rotational and Vibrational Tasters",
-              "The Electronic Preview",
-              "Characterisation of inorganic compounds by IR, Raman, NMR, EPR, Mossbauer, UV-vis, NQR, MS, electron spectroscopy and microscopic techniques",
-              "Basic Concepts Of Light And Color, Wavelength, Frequency, Wave Numbers,"
+            "summary": "The light-matter ledger for the chemist: the electromagnetic register read by energy (the sodium walk 589 nm priced end to end); Beer-Lambert’s law computed for the analytical book; rotational and vibrational tasters with the selection-rule idea told gently (HCl read from both ends); the electronic register previewed for the quantum-chemistry book’s doorway; the ten-family characterisation census; and the wave ledger closed on color itself.",
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pchem-em-register-read",
+                "number": "10.1",
+                "title": "The EM Register Read",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7209,
+                "readMins": 36,
+                "concepts": [
+                  "the electromagnetic wave: electric and magnetic fields riding each other through empty space at c = 2.998 × 10⁸ m s⁻¹, tied by c = λν",
+                  "the photon: light arrives in indivisible coins of energy E = hν = hc/λ, with h = 6.626 × 10⁻³⁴ J s — higher frequency, richer coin",
+                  "the sodium walk: λ 589 nm → ν 5.09 × 10¹⁴ Hz → E 3.37 × 10⁻¹⁹ J = 2.11 eV = 203 kJ mol⁻¹ → ν̄ 1.698 × 10⁴ cm⁻¹",
+                  "the region ladder: radio ~10⁶ Hz → microwave (1 cm = 11.9 J mol⁻¹) → IR (5000 nm = 23.9 kJ mol⁻¹) → visible 400–700 nm → UV (200 nm = 598 kJ mol⁻¹) → X-ray → gamma — wavelength up, energy down",
+                  "the wavenumber ν̄ = 1/λ in cm⁻¹ — spectroscopy’s favorite ruler, born in this lesson; larger ν̄ means a richer photon",
+                  "the observing census: wavelengths read from kilometers (10³ m) down to picometers (10⁻¹² m) — one spectrum, seven rooms",
+                  "the chapter map: every later seat reads one rung — 10.2 counts light through solutions, 10.3 tastes microwave + IR, 10.4 jumps electrons with UV-vis, 10.6 trades in color"
+                ],
+                "objectives": [
+                  "Name the three wave words — wavelength, frequency and speed — and run c = λν across them, as the sodium walk turns 589 nm into 5.09 × 10¹⁴ Hz.",
+                  "Price a photon two ways with E = hν and E = hc/λ using h = 6.626 × 10⁻³⁴ J s, and convert one sodium photon into 3.37 × 10⁻¹⁹ J, 2.11 eV and 203 kJ mol⁻¹.",
+                  "Recite the region ladder from radio (around 10⁶ Hz) to gamma (below 0.01 nm) with its probe energies — microwave 11.9 J mol⁻¹, IR 23.9 kJ mol⁻¹, UV 598 kJ mol⁻¹ — and seat any wavelength on its rung.",
+                  "Compute wavenumbers with ν̄ = 1/λ in cm⁻¹ and read them as an energy ruler — sodium’s 1.698 × 10⁴ cm⁻¹ against the UV probe’s 5.00 × 10⁴ cm⁻¹.",
+                  "Explain why the 200 nm photon burns (598 kJ mol⁻¹ crosses the roughly 400 kJ mol⁻¹ bond-breaking mark while sodium’s 203 never reaches it) and map the chapter: 10.2 counting, 10.3 tasters, 10.4 electronic jumps, 10.6 color."
+                ],
+                "prerequisites": [
+                  "fchem-bohr-spectrum"
+                ],
+                "sources": [
+                  "ncert-class-11-structure-of-atom",
+                  "openstax-chemistry-2e",
+                  "pavia-intro-spectroscopy"
+                ],
+                "blockCounts": {
+                  "para": 28,
+                  "image": 1,
+                  "heading": 6,
+                  "figure": 4,
+                  "callout": 3,
+                  "table": 1,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 3
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L2": 3,
+                  "L4": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 8
+              },
+              {
+                "id": "pchem-beer-lambert-computed",
+                "number": "10.2",
+                "title": "Beer-Lambert Computed",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6828,
+                "readMins": 34,
+                "concepts": [
+                  "transmittance T = P/P₀ — the fraction of the beam that gets through, and %T = T × 100, the meter’s clothes",
+                  "absorbance A = −log₁₀T = log₁₀(I₀/I) = 2 − log₁₀(%T) — the logarithm of the light the sample drank",
+                  "the Beer-Lambert law A = εbc with ε in L mol⁻¹ cm⁻¹, b in cm, c in mol L⁻¹ — and εbc working out dimensionless",
+                  "the calibration walk at ε 4,800 and b 1.00 cm: c 2.5 × 10⁻⁵ M → A 0.120 / 75.9 %T; 5.0 × 10⁻⁵ → 0.240 / 57.5; 2.5 × 10⁻⁴ → 1.20 / 6.3",
+                  "the law’s cruelty: absorbance doubles when c doubles, but %T does not halve — 75.9 falls to 57.5, not 38",
+                  "the converter: 25.0 %T ↔ A 0.602 through A = 2 − log₁₀(%T), and the back-walk that lands home again",
+                  "the calibration curve as the law made visible — slope = εb, unknowns read off the line, the A 0.2–0.8 working window, and the honest deviations at high c, under stray light, and away from λmax"
+                ],
+                "objectives": [
+                  "Compute transmittance T = P/P₀ and percent transmittance %T = T × 100 from the light that arrives at a sample and the light that leaves it.",
+                  "Convert either way between %T and absorbance using A = −log₁₀T and the one-line shortcut A = 2 − log₁₀(%T), landing 25.0 %T at A 0.602 and back again.",
+                  "Price the Beer-Lambert law A = εbc, glossing ε as the molar absorptivity in L mol⁻¹ cm⁻¹, b as the path length in cm and c as the concentration in mol L⁻¹, and show the product εbc is dimensionless.",
+                  "Run the calibration walk at ε 4,800 L mol⁻¹ cm⁻¹ and b 1.00 cm: c 2.5 × 10⁻⁵ M gives A 0.120 and 75.9 %T; 5.0 × 10⁻⁵ gives 0.240 and 57.5; 2.5 × 10⁻⁴ gives 1.20 and 6.3.",
+                  "Read unknown concentrations off the calibration curve whose slope is εb, keep readings inside the A 0.2–0.8 working window, and name the honest deviations — high concentration, stray light, and ε quoted at λmax."
+                ],
+                "prerequisites": [
+                  "pchem-em-register-read"
+                ],
+                "sources": [
+                  "libretexts-spectroscopy-modules",
+                  "openstax-chemistry-2e",
+                  "pavia-intro-spectroscopy"
+                ],
+                "blockCounts": {
+                  "para": 30,
+                  "image": 1,
+                  "heading": 7,
+                  "figure": 4,
+                  "callout": 4,
+                  "table": 1,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L2": 3,
+                  "L4": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 8
+              },
+              {
+                "id": "pchem-rotational-vibrational-tasters",
+                "number": "10.3",
+                "title": "Rotational and Vibrational Tasters",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7676,
+                "readMins": 38,
+                "concepts": [
+                  "the door-lock law: a molecule drinks a photon only when the drink changes its dipole — the selection rules name which jumps are allowed",
+                  "the rigid rotor: E_J = BJ(J+1) with B = h/(8π²cI) and I = μr² — microwave lines sit at 2B(J+1), equally spaced, and the spacing IS 2B",
+                  "the reduced-mass seesaw: μ = m₁m₂/(m₁+m₂) — the light partner rides far from the pivot, and swapping an isotope moves every line",
+                  "the hydrogen chloride rotational walk: μ 0.9801 amu → I 2.646 × 10⁻⁴⁷ kg m² → B 10.58 cm⁻¹ → lines 21.16 and 42.32 cm⁻¹, first line at λ ≈ 0.473 mm",
+                  "the quantum spring: ν̄ = (1/2πc)√(k/μ) with Δv = ±1 and a zero-point floor E₀ = ½hν — molecules never sit perfectly still",
+                  "the hydrogen chloride vibrational walk: ν̄ 2990 cm⁻¹ → ν 8.96 × 10¹³ Hz → k 516 N m⁻¹, and the deuterium shift down to 2144 cm⁻¹",
+                  "the homonuclear law and the band register: N₂ and O₂ stay silent, CO₂’s asymmetric stretch drinks at 2350 cm⁻¹, and O–H, C–H, C=O own fixed windows"
+                ],
+                "objectives": [
+                  "Apply the door-lock selection rules — ΔJ = ±1 for spins and Δv = ±1 for stretches — to decide which photons a molecule may drink, and explain why N₂ and O₂ stay silent while CO₂’s asymmetric stretch drinks at 2350 cm⁻¹.",
+                  "Run the reduced-mass seesaw μ = m₁m₂/(m₁+m₂) and the rotor recipe I = μr², B = h/(8π²cI) to land hydrogen chloride’s B = 10.58 cm⁻¹ against the quoted register’s 10.59.",
+                  "Read the microwave comb: lines at 2B(J+1) — 21.16 and 42.32 cm⁻¹ for HCl with spacing 21.16 cm⁻¹ and a first line at λ ≈ 0.473 mm — and place any line by counting equal gaps.",
+                  "Weigh isotopes with light: the DCl probe, μ 1.945 × heavier, drops the constant to 5.44 cm⁻¹ and drags the stretch 2990 → 2144 cm⁻¹ by the 1/√μ law.",
+                  "Run the vibrational walk ν̄ = (1/2πc)√(k/μ) from the 2990 cm⁻¹ band to ν = 8.96 × 10¹³ Hz and k = 516 N m⁻¹, then read the band register — O–H 3200–3600, C–H 2850–3000, C=O 1650–1750 cm⁻¹ — like a price list."
+                ],
+                "prerequisites": [
+                  "pchem-em-register-read"
+                ],
+                "sources": [
+                  "libretexts-spectroscopy-modules",
+                  "pavia-intro-spectroscopy",
+                  "openstax-chemistry-2e"
+                ],
+                "blockCounts": {
+                  "para": 33,
+                  "image": 1,
+                  "heading": 8,
+                  "figure": 4,
+                  "callout": 4,
+                  "terms": 1,
+                  "table": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L2": 3,
+                  "L4": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 8
+              },
+              {
+                "id": "pchem-electronic-preview",
+                "number": "10.4",
+                "title": "The Electronic Preview",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7059,
+                "readMins": 35,
+                "concepts": [
+                  "the orbital ladder: σ and π bonding floors, the n lone-pair shelf, empty π* and σ* floors above — the gap a photon crosses sets its price",
+                  "the transition census: σ→σ* far UV below ~150 nm, the widest gap; n→σ* ~150–250 nm; π→π* on ethene λmax 165 nm (725 kJ mol⁻¹); n→π* on the carbonyl ~285 nm (420 kJ mol⁻¹), the weakest and longest",
+                  "the chromophore: the absorption-owning unit — C=C runs π→π*, C=O runs n→π*; an auxochrome shifts the chromophore’s band",
+                  "the conjugation walk: ethene 165 nm → 1,3-butadiene 217 nm (551 kJ mol⁻¹) → β-carotene’s eleven C=C ~450 nm (~266 kJ mol⁻¹, visible light)",
+                  "the conjugation law: more conjugation = smaller gap = redder absorption — far-UV colorless becomes visibly colored; the carrot IS the spectrum",
+                  "UV-vis counting: Beer-Lambert A = εbc read at the λmax — 10.2’s law doing 10.4’s counting",
+                  "the doorway: orbitals from wave mechanics, symmetry selection rules and term symbols belong to the quantum-chemistry book (qchem-the-dual-register), taught there, never here"
+                ],
+                "objectives": [
+                  "Name the orbital ladder — σ and π bonding floors, the n lone-pair shelf, the empty π* and σ* floors above — and read a transition’s price straight off the gap it crosses.",
+                  "Recite the four-jump census with prices: σ→σ* in the far UV below ~150 nm (the widest gap), n→σ* near 150–250 nm, π→π* on ethene at λmax 165 nm (725 kJ mol⁻¹), and n→π* on a carbonyl at about 285 nm (420 kJ mol⁻¹).",
+                  "Walk the conjugation march — ethene 165 nm to butadiene 217 nm (551 kJ mol⁻¹) to β-carotene near 450 nm (~266 kJ mol⁻¹) — and state the law it proves: more conjugation, smaller gap, redder absorption.",
+                  "Spot chromophores (C=C running π→π*, C=O running n→π*) and auxochromes, and say what a lone-pair appendage does to a band without owning the absorption itself.",
+                  "Convert wavelength to photon energy with E = hc/λ and count chromophores in solution with Beer-Lambert A = εbc, always measured at the λmax."
+                ],
+                "prerequisites": [
+                  "pchem-rotational-vibrational-tasters"
+                ],
+                "sources": [
+                  "pavia-intro-spectroscopy",
+                  "openstax-chemistry-2e",
+                  "libretexts-spectroscopy-modules"
+                ],
+                "blockCounts": {
+                  "para": 25,
+                  "image": 1,
+                  "heading": 5,
+                  "callout": 3,
+                  "terms": 1,
+                  "table": 1,
+                  "figure": 4,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 3
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L2": 3,
+                  "L4": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 12
+              },
+              {
+                "id": "pchem-inorganic-characterisation-census",
+                "number": "10.5",
+                "title": "The Characterisation Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6191,
+                "readMins": 31,
+                "concepts": [
+                  "the census idea: one sample, ten instrument families, ten partial ledgers — characterisation is matching the question to the bench",
+                  "IR reads functional groups: O–H 3200–3600 cm⁻¹ and C=O 1650–1750 cm⁻¹",
+                  "Raman reads scattered light — Rayleigh unchanged, Stokes red-shifted, anti-Stokes blue-shifted — and mutual exclusion pairs it with IR in centrosymmetric CO₂",
+                  "NMR chemical shift δ in ppm with TMS at 0; EPR hears unpaired electrons at g 2.0023; Mössbauer names iron through the recoil-free ⁵⁷Fe gamma at 14.4 keV",
+                  "UV-vis reads d–d transitions and intense charge-transfer bands; NQR hears self-tuned quadrupole nuclei (I > ½), ³⁵Cl in chlorides, no magnet needed",
+                  "MS weighs m/z — molecular ion plus fragments — with isotope fingerprints: Cl 3 : 1, Br 1 : 1",
+                  "XPS core binding energies name surface oxidation states; SEM reads surfaces, TEM reads the lattice — and the decision table turns ten families into one workflow"
+                ],
+                "objectives": [
+                  "Recite the ten-family census — IR, Raman, NMR, EPR, Mössbauer, UV-vis, NQR, MS, electron spectroscopy, microscopy — and pair each family with its one-word read from the census wheel.",
+                  "Quote each family’s witness number cold: O–H 3200–3600 and C=O 1650–1750 cm⁻¹; TMS at δ 0; g 2.0023; 14.4 keV; ³⁵Cl; m/z; Cl 3 : 1 and Br 1 : 1.",
+                  "Walk the Raman panel: name the Rayleigh, Stokes and anti-Stokes lines, and apply mutual exclusion to centrosymmetric CO₂.",
+                  "Compute the chlorine isotope fingerprint exactly — 75.8 ÷ 24.2 = 3.13 ≈ 3 : 1 — and set it against bromine’s 1 : 1 pair.",
+                  "Use the decision table and the flowchart to route an unknown through the census as a workflow, choosing the right bench for each clue."
+                ],
+                "prerequisites": [
+                  "pchem-electronic-preview"
+                ],
+                "sources": [
+                  "csir-net-chemical-sciences",
+                  "pavia-intro-spectroscopy",
+                  "libretexts-spectroscopy-modules"
+                ],
+                "blockCounts": {
+                  "para": 28,
+                  "image": 1,
+                  "heading": 8,
+                  "figure": 4,
+                  "callout": 4,
+                  "table": 1,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L2": 3,
+                  "L4": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 10
+              },
+              {
+                "id": "pchem-light-waves-color",
+                "number": "10.6",
+                "title": "Light and Color: The Wave Ledger",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6574,
+                "readMins": 33,
+                "concepts": [
+                  "the wave triangle c = λν and its flipped ruler ν̄ = 1/λ in cm⁻¹ — one photon, two honest names",
+                  "the visible register 400–700 nm: violet 400–450, blue 450–500, green 500–570, yellow 570–590, orange 590–620, red 620–700",
+                  "the two-end walk: violet 400 nm → 7.49 × 10¹⁴ Hz and 298.9 kJ mol⁻¹; red 700 nm → 4.28 × 10¹⁴ Hz and 170.7 kJ mol⁻¹",
+                  "sodium’s 589 nm line = 5.09 × 10¹⁴ Hz = 1.698 × 10⁴ cm⁻¹ — the flame drinks it, the lamp pays it back",
+                  "the complement law: a thing’s color is the light it refuses — Cu²⁺(aq) drinks red 600–700 nm and banks pale blue",
+                  "chlorophyll drinks red and blue and banks green; the sodium lamp emits 589 nm; Rayleigh scatter ∝ 1/λ⁴ paints the sky",
+                  "the chapter close: every color you have ever seen is a Beer-Lambert subtraction riding an electronic transition"
+                ],
+                "objectives": [
+                  "Run the wave triangle both ways — c = λν for frequency and ν̄ = 1/λ for wavenumber in cm⁻¹ — converting sodium’s 589 nm to 5.09 × 10¹⁴ Hz and 1.698 × 10⁴ cm⁻¹, and the blue edge 450 nm to 6.662 × 10¹⁴ Hz and 2.222 × 10⁴ cm⁻¹.",
+                  "Recite the visible register — violet 400–450, blue 450–500, green 500–570, yellow 570–590, orange 590–620, red 620–700 nm — and place any wavelength, including 589 and 450, on its correct band.",
+                  "Walk the two ends: violet 400 nm carries 298.9 kJ mol⁻¹ at 7.49 × 10¹⁴ Hz and red 700 nm carries 170.7 kJ mol⁻¹ at 4.28 × 10¹⁴ Hz — the eye’s one-octave window is also an energy ledger spanning about twice.",
+                  "Apply the complement law in both directions: given Cu²⁺(aq) drinks 600–700 nm, predict the pale blue survivor; given chlorophyll drinks red and blue, predict the green survivor; given a seen color, name the band that was refused.",
+                  "Distinguish absorption from emission through sodium’s one line — the flame absorbs 589 nm, the lamp emits it — and close the chapter: every color is a Beer-Lambert subtraction plus an electronic transition, with Rayleigh scatter ∝ 1/λ⁴ as the honest sky-blue exception."
+                ],
+                "prerequisites": [
+                  "pchem-electronic-preview"
+                ],
+                "sources": [
+                  "ncert-class-11-structure-of-atom",
+                  "openstax-chemistry-2e",
+                  "libretexts-spectroscopy-modules"
+                ],
+                "blockCounts": {
+                  "para": 23,
+                  "image": 1,
+                  "heading": 6,
+                  "callout": 3,
+                  "table": 1,
+                  "figure": 4,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 3
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L2": 3,
+                  "L4": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 7
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 41537
           },
           {
             "number": 11,
@@ -117624,14 +117951,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 761,
-      "totalLines": 963544,
+      "srcFilesTracked": 762,
+      "totalLines": 966651,
       "byArea": {
         "src/app (routes, pages)": 4280,
         "other": 16764,
         "src/components/library (reader platform)": 9826,
         "src/components/ui (shadcn primitives)": 5450,
-        "src/data/library (content model + books)": 916341,
+        "src/data/library (content model + books)": 919448,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -235853,33 +236180,159 @@
           "del": 2
         }
       ]
+    },
+    {
+      "sha": "9abcb4644ab644672a00347d535ef18a2b3669be",
+      "short": "9abcb464",
+      "date": "2027-01-01 17:22",
+      "message": "phys: RUN 25 — mechanics ch.6 'Momentum and Collisions' CLOSED COMPLETE 6 of 6 (43,819 words; seats 601-606 harness-green 228 checks with two honest strictness additions; the ten-title pool honestly folded to the six-seat spine, both spellings retired; two gated rasters: carrom striker + reactor pool, no-watermark gate via vision strict sweep; verifier 118/118 ALL GREEN incl. the M1-M27 honest-model re-derivations and the g-cancellation law; scoped tsc 0 + eslint 0 errors + lib:pack v82 PASS; amendment-16 body-figure audit 0 issues after two at-source repair rounds 63->13->0 via the seat-method static harness; the box wall honestly named — next build OOM-killed five times, the live-page battery + VLM + five solution-figure findings ride RUN 26 as the debt rider; RUN_PROTOCOL v9.11 records the owner's 2027-01-01 whole-book-cadence directives; pointer -> RUN 26; the authoring jobs re-created 594118/594119 with the SANDBOX RESILIENCE LAW after three silent gateway fires — no token in any file)",
+      "filesChanged": 23,
+      "insertions": 11903,
+      "deletions": 6987,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PHYSICS_AUTHORING_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 6821,
+          "del": 6814
+        },
+        {
+          "path": "docs/project/RUN_PROTOCOL.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 590,
+          "del": 40
+        },
+        {
+          "path": "docs/research/pmech-ch06-wip/audit/pmech-centre-of-mass-momentum.json",
+          "add": 81,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch06-wip/audit/pmech-collision-taxonomy.json",
+          "add": 52,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch06-wip/audit/pmech-direct-impact-equations.json",
+          "add": 209,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch06-wip/audit/pmech-impulse-restatement.json",
+          "add": 55,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch06-wip/audit/pmech-neutron-atom-collision.json",
+          "add": 423,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch06-wip/audit/pmech-two-dimensional-collisions.json",
+          "add": 395,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch06-wip/part-mech601.ts",
+          "add": 3,
+          "del": 2
+        },
+        {
+          "path": "docs/research/pmech-ch06-wip/part-mech602.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/research/pmech-ch06-wip/part-mech604.ts",
+          "add": 20,
+          "del": 20
+        },
+        {
+          "path": "docs/research/pmech-ch06-wip/part-mech605.ts",
+          "add": 17,
+          "del": 17
+        },
+        {
+          "path": "docs/research/pmech-ch06-wip/part-mech606.ts",
+          "add": 55,
+          "del": 54
+        },
+        {
+          "path": "public/figures/mechanics/mech6-1-striker.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/mechanics/mech6-6-moderator.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/physics/mechanics/book.ts",
+          "add": 17,
+          "del": 33
+        },
+        {
+          "path": "src/data/library/books/physics/mechanics/ch-06.ts",
+          "add": 3118,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.mech-ch06-close.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 279,
+    "chaptersWritten": 280,
     "chaptersInProgress": 1,
-    "lessonsWritten": 1245,
-    "wordsAuthored": 9518602,
-    "termsDefined": 11012,
-    "quizItems": 6225,
-    "exerciseQuestions": 14515,
+    "lessonsWritten": 1251,
+    "wordsAuthored": 9560139,
+    "termsDefined": 11065,
+    "quizItems": 6255,
+    "exerciseQuestions": 14551,
     "blockTotals": {
-      "para": 29117,
-      "callout": 7659,
-      "heading": 8294,
+      "para": 29284,
+      "callout": 7680,
+      "heading": 8334,
       "list": 1050,
-      "terms": 1568,
-      "image": 169,
+      "terms": 1574,
+      "image": 175,
       "equation": 1380,
-      "figure": 4816,
+      "figure": 4840,
       "derivation": 1888,
-      "table": 2465,
+      "table": 2471,
       "example": 4096,
-      "quiz": 1245,
-      "exercises": 1249,
+      "quiz": 1251,
+      "exercises": 1255,
       "formula": 3400,
       "algorithm": 603,
       "definition": 3,

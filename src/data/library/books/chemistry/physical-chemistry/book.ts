@@ -8,6 +8,7 @@ import { chapter6 } from './ch-06'
 import { chapter7 } from './ch-07'
 import { chapter8 } from './ch-08'
 import { chapter9 } from './ch-09'
+import { chapter10 } from './ch-10'
 
 /**
  * Physical Chemistry — the second book of the Chemistry shelf (the folds: Electrochemistry, Chemical Kinetics and Advanced Chemical Thermodynamics folded in).
@@ -28,7 +29,10 @@ import { chapter9 } from './ch-09'
  * bank + the same-run assembly close — the planned pool folded out per the no-leak law)
  * and ch.9 'The Gaseous and Surface Registers' COMPLETE (10 lessons, the RUN 26
  * nine-seat degraded-gateway bank + the RUN 27 orchestrator-direct-write of 9.8 and
- * same-run assembly close — the planned pool folded out per the no-leak law).
+ * same-run assembly close — the planned pool folded out per the no-leak law)
+ * and ch.10 'Spectroscopy Foundations' COMPLETE (6 lessons, the RUN 28 six-seat
+ * degraded-gateway ladder + same-run assembly close — the planned pool folded out
+ * per the no-leak law).
  * Lesson ids use the `pchem-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -49,23 +53,7 @@ const chapters: Chapter[] = [
   chapter7,
   chapter8,
   chapter9,
-  {
-    number: 10,
-    slug: 'spectroscopy-foundations',
-    title: 'Spectroscopy Foundations',
-    summary:
-      'The light-matter ledger for the chemist: the electromagnetic register read by energy; Beer-Lambert\u2019s law computed for the analytical book; rotational and vibrational tasters — the selection-rule idea told gently; and the electronic register previewed for the quantum-chemistry book\u2019s doorway.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The EM Register Read',
-      'Beer-Lambert Computed',
-      'Rotational and Vibrational Tasters',
-      'The Electronic Preview',
-      'Characterisation of inorganic compounds by IR, Raman, NMR, EPR, Mossbauer, UV-vis, NQR, MS, electron spectroscopy and microscopic techniques',
-      'Basic Concepts Of Light And Color, Wavelength, Frequency, Wave Numbers,',
-    ],
-  },
+  chapter10,
   {
     number: 11,
     slug: 'photochemistry-taster',

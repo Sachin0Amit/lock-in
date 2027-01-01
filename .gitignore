@@ -2895,3 +2895,11 @@ tsconfig.fphys-ch09.json
 !/scripts/verify-md-ch05.ts
 !/scripts/e2e-md5.sh
 !/tsconfig.md-ch05.json
+# exception: chemistry RUN 28 ch.10 instruments (the eng-RUN-59 whitelist pattern)
+!/scripts/pin_check_fphys10.py
+!/scripts/fphys10_key_census.ts
+!/scripts/assemble_fphys10.py
+!/scripts/verify-book-fphys10.ts
+!/scripts/gen_fphys10_rasters.py
+!/scripts/wm-gate-fphys10.sh
+!/tsconfig.fphys-ch10.json
