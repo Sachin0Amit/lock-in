@@ -26,9 +26,12 @@ import {
   ExternalLink,
   ListTree,
   Minus,
+  Moon,
   Plus,
   RotateCcw,
+  Sun,
 } from 'lucide-react'
+import { useTheme } from 'next-themes'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
@@ -56,6 +59,7 @@ interface Props {
 
 export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Props) {
   const router = useRouter()
+  const { resolvedTheme, setTheme } = useTheme()
   const { book, chapter, lesson, words, readMins } = ref_
   const headings = lessonHeadings(lesson)
   /* the reading pane — the highlighter's whole world: selection palette,
@@ -142,11 +146,129 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
   const prereqsDone = prereqs.filter((p) => completedMap[p.lessonId])
   const prereqsTodo = prereqs.length - prereqsDone.length
 
+  const hasToc = headings.length >= 2
+
+  const sideNavBar = (
+    <nav
+      aria-label="Reader quick actions"
+      className="glass-bar flex shrink-0 flex-row items-center gap-0.5 rounded-full px-2 py-1 lg:w-11 lg:flex-col lg:gap-1 lg:px-1 lg:py-2"
+    >
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button asChild variant="ghost" size="icon" className="h-8 w-8 rounded-full">
+            <Link href={paths.book(book.id)} aria-label={`Back to ${book.title}`}>
+              <ArrowLeft className="h-4 w-4" aria-hidden />
+            </Link>
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent side="left">Back to {book.title}</TooltipContent>
+      </Tooltip>
+
+      <span className="mx-0.5 h-5 w-px bg-foreground/15 lg:mx-0 lg:my-0.5 lg:h-px lg:w-5" aria-hidden />
+
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-7 w-7 rounded-full"
+            onClick={() => stepFont(1)}
+            aria-label="Larger text"
+          >
+            <Plus className="h-3.5 w-3.5" aria-hidden />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent side="left">Larger text</TooltipContent>
+      </Tooltip>
+      <span className="select-none text-[9px] font-semibold tabular-nums text-muted-foreground">
+        {Math.round(fontScale * 100)}%
+      </span>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-7 w-7 rounded-full"
+            onClick={() => stepFont(-1)}
+            aria-label="Smaller text"
+          >
+            <Minus className="h-3.5 w-3.5" aria-hidden />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent side="left">Smaller text</TooltipContent>
+      </Tooltip>
+
+      <span className="mx-0.5 h-5 w-px bg-foreground/15 lg:mx-0 lg:my-0.5 lg:h-px lg:w-5" aria-hidden />
+
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8 rounded-full"
+            onClick={() => toggleBookmark(lesson.id)}
+            aria-label={bookmarked ? 'Remove bookmark' : 'Bookmark lesson'}
+          >
+            {bookmarked ? (
+              <BookmarkCheck className="h-4 w-4 text-primary" aria-hidden />
+            ) : (
+              <Bookmark className="h-4 w-4" aria-hidden />
+            )}
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent side="left">{bookmarked ? 'Remove bookmark (B)' : 'Bookmark (B)'}</TooltipContent>
+      </Tooltip>
+
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8 rounded-full"
+            onClick={handleToggleCompleted}
+            aria-label={completed ? 'Mark lesson incomplete' : 'Mark lesson complete'}
+          >
+            {completed ? (
+              <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden />
+            ) : (
+              <Circle className="h-4 w-4" aria-hidden />
+            )}
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent side="left">{completed ? 'Completed (C)' : 'Mark complete (C)'}</TooltipContent>
+      </Tooltip>
+
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8 rounded-full"
+            onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
+            aria-label="Toggle dark mode"
+          >
+            <Sun className="hidden h-3.5 w-3.5 dark:block" aria-hidden />
+            <Moon className="h-3.5 w-3.5 dark:hidden" aria-hidden />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent side="left">Toggle theme</TooltipContent>
+      </Tooltip>
+    </nav>
+  )
+
   return (
-    <div className="relative w-full pb-16 pt-6">
+    <div className="relative w-full pb-12 pt-2 sm:pt-3">
       <ReadingProgress />
-      <div className="mx-auto grid w-full max-w-page grid-cols-1 gap-10 px-4 sm:px-6 xl:grid-cols-[minmax(0,1fr)_230px]">
-        <article className="reading-sheet mx-auto w-full max-w-reading">
+
+      {/* Mobile always-visible compact action bar (no prose overlap) */}
+      <div className="sticky top-2 z-40 mb-2 flex justify-center px-2 lg:hidden">{sideNavBar}</div>
+
+      <div
+        className={`grid w-full grid-cols-1 gap-3 px-2 sm:px-3 ${
+          hasToc ? 'lg:grid-cols-[minmax(0,1fr)_272px]' : 'lg:grid-cols-[minmax(0,1fr)_44px]'
+        }`}
+      >
+        <article className="reading-sheet mx-auto min-h-[calc(100vh-1.5rem)] w-full max-w-[84rem] lg:px-14 xl:px-16">
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
@@ -464,9 +586,18 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
           </footer>
         </article>
 
-        {/* Scrollspy TOC */}
-        <aside className="order-first xl:order-last">
-          <OnThisPage headings={headings} />
+        {/* Permanent vertical action bar directly LEFT of the small chapter TOC box */}
+        <aside className="hidden lg:block">
+          <div className="sticky top-3 flex items-start justify-end gap-2">
+            {sideNavBar}
+            {hasToc && (
+              <OnThisPage
+                headings={headings}
+                label={`Ch. ${chapter.number} · ${lesson.number}`}
+                className="min-w-0 flex-1"
+              />
+            )}
+          </div>
         </aside>
       </div>
     </div>

@@ -174,7 +174,7 @@ export function FocusHub() {
           </Tabs>
         </div>
 
-        <aside className="order-1 space-y-4 lg:order-2 lg:sticky lg:top-20" aria-label="Pomodoro timer">
+        <aside className="order-1 space-y-4 lg:order-2 lg:sticky lg:top-6" aria-label="Pomodoro timer">
           <PomodoroTimer tasks={overview.tasks} />
 
           {/* the daily goal — the honest minutes-of-focus meter (0 = hidden) */}

@@ -271,9 +271,12 @@
 @layer base {
   html {
     accent-color: var(--primary);
-    scroll-padding-top: 5.25rem;
+    scroll-padding-top: 1.5rem;
     scrollbar-width: thin;
     scrollbar-color: color-mix(in oklab, var(--muted-foreground) 45%, transparent) transparent;
+  }
+  html[data-reading="true"] {
+    scroll-padding-top: 1.5rem;
   }
   * {
     @apply border-border outline-ring/50;
@@ -324,6 +327,7 @@
 
 @layer components {
   .glass-bar,
+  .glass-rail,
   .glass-dock,
   .glass-card,
   .glass-pill,
@@ -334,6 +338,7 @@
   }
   .glass-card,
   .glass-bar,
+  .glass-rail,
   .glass-dock,
   .glass-strong,
   .glass-subtle,
@@ -354,6 +359,7 @@
 /* ------------------------------------------------------------------ */
 
 .glass-bar,
+.glass-rail,
 .glass-dock {
   background: var(--lg-clear-bg);
   -webkit-backdrop-filter: blur(14px) saturate(185%) brightness(1.02);
@@ -361,7 +367,8 @@
   box-shadow: var(--lg-highlight), var(--lg-shadow-sm);
   transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.glass-dock {
+.glass-dock,
+.glass-rail {
   box-shadow: var(--lg-highlight), var(--lg-shadow);
 }
 html[data-scrolled="true"] .site-header-bar {
@@ -458,6 +465,9 @@ html[data-lg-optics="true"] .site-header-bar,
 html[data-lg-optics="true"] .glass-bar {
   backdrop-filter: blur(10px) url(#lg-lens-nav) saturate(210%) brightness(1.03);
 }
+html[data-lg-optics="true"] .glass-rail {
+  backdrop-filter: blur(10px) url(#lg-lens-rail) saturate(210%) brightness(1.03);
+}
 html[data-lg-optics="true"] .glass-dock {
   backdrop-filter: blur(10px) url(#lg-lens-dock) saturate(215%) brightness(1.04);
 }
@@ -485,6 +495,9 @@ html.dark[data-lg-optics="true"] .site-header-bar,
 html.dark[data-lg-optics="true"] .glass-bar {
   backdrop-filter: blur(10px) url(#lg-lens-nav) saturate(215%) brightness(1.14) contrast(1.08);
 }
+html.dark[data-lg-optics="true"] .glass-rail {
+  backdrop-filter: blur(10px) url(#lg-lens-rail) saturate(215%) brightness(1.14) contrast(1.08);
+}
 html.dark[data-lg-optics="true"] .glass-dock {
   backdrop-filter: blur(10px) url(#lg-lens-dock) saturate(225%) brightness(1.16) contrast(1.09);
 }
@@ -495,12 +508,18 @@ html.dark[data-lg-optics="true"] .lg-orb-lens {
 /* WWDC 2025 best practice: never stack SVG refraction inside refractive glass */
 html[data-lg-optics="true"] .glass-card .glass-pill,
 html[data-lg-optics="true"] .glass-card .glass-control,
+html[data-lg-optics="true"] .glass-rail .glass-pill,
+html[data-lg-optics="true"] .glass-rail .glass-control,
+html[data-lg-optics="true"] .glass-rail .lg-orb-lens,
 html[data-lg-optics="true"] .glass-dock .glass-control,
 html[data-lg-optics="true"] .glass-dock .lg-orb-lens,
 html[data-lg-optics="true"] .glass-strong .glass-pill,
 html[data-lg-optics="true"] .glass-strong .glass-control,
 html.dark[data-lg-optics="true"] .glass-card .glass-pill,
 html.dark[data-lg-optics="true"] .glass-card .glass-control,
+html.dark[data-lg-optics="true"] .glass-rail .glass-pill,
+html.dark[data-lg-optics="true"] .glass-rail .glass-control,
+html.dark[data-lg-optics="true"] .glass-rail .lg-orb-lens,
 html.dark[data-lg-optics="true"] .glass-dock .glass-control,
 html.dark[data-lg-optics="true"] .glass-dock .lg-orb-lens,
 html.dark[data-lg-optics="true"] .glass-strong .glass-pill,
@@ -511,6 +530,7 @@ html.dark[data-lg-optics="true"] .glass-strong .glass-control {
 /* Signature iOS 26 diagonal specular double-catchlight bevel */
 .glass-card::before,
 .glass-bar::before,
+.glass-rail::before,
 .glass-dock::before,
 .glass-strong::before,
 .glass-pill::before,
@@ -579,6 +599,33 @@ html.dark[data-lg-optics="true"] .glass-strong .glass-control {
       transparent 60%
     ),
     linear-gradient(180deg var(--in-oklab), oklch(1 0 0 / 0.14) 0%, transparent 46%);
+}
+.glass-rail::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 1;
+  background:
+    radial-gradient(
+      180px circle at var(--lg-x, 50%) var(--lg-y, 50%),
+      color-mix(in oklab, var(--lg-sheen-color) calc(var(--lg-active, 0) * 100%), transparent) 0%,
+      transparent 62%
+    ),
+    linear-gradient(90deg var(--in-oklab), oklch(1 0 0 / 0.34) 0%, transparent 56%),
+    linear-gradient(180deg var(--in-oklab), oklch(1 0 0 / 0.24) 0%, transparent 26%);
+}
+.dark .glass-rail::after {
+  background:
+    radial-gradient(
+      180px circle at var(--lg-x, 50%) var(--lg-y, 50%),
+      color-mix(in oklab, var(--lg-sheen-color) calc(var(--lg-active, 0) * 100%), transparent) 0%,
+      transparent 62%
+    ),
+    linear-gradient(90deg var(--in-oklab), oklch(1 0 0 / 0.13) 0%, transparent 56%),
+    linear-gradient(180deg var(--in-oklab), oklch(1 0 0 / 0.11) 0%, transparent 26%);
 }
 
 .glass-lift {

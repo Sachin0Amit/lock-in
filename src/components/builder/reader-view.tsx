@@ -27,14 +27,17 @@ import {
   ListTree,
   Loader2,
   Minus,
+  Moon,
   NotebookPen,
   PanelLeftClose,
   PanelLeftOpen,
   Plus,
   RefreshCw,
   Search,
+  Sun,
   Trash2,
 } from 'lucide-react'
+import { useTheme } from 'next-themes'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -62,6 +65,7 @@ import { api, jsonBody, type BookDetailView, type BookItemView, type LessonRespo
 import { BlockRenderer } from '@/components/library/blocks'
 import { RichText } from '@/components/library/math'
 import { useProgress } from '@/components/library/progress-store'
+import { ReadingProgress } from '@/components/library/reading-progress'
 import { useRecordInfo } from './record-info'
 import { useLedgerSync } from '@/components/revision/use-ledger-sync'
 
@@ -74,6 +78,7 @@ interface FlatItem {
 export function ReaderView() {
   const { bookId } = useParams<{ bookId: string }>()
   const router = useRouter()
+  const { resolvedTheme, setTheme } = useTheme()
   const searchParams = useSearchParams()
   const { toast } = useToast()
   const { syncLessonComplete } = useLedgerSync()
@@ -167,8 +172,7 @@ export function ReaderView() {
     }).catch(() => undefined)
   }, [book, currentId, completed])
 
-  /* scroll to top on topic change — plain scrollTo(0) keeps the article in
-   * its natural flow position below the sticky toolbar (no overlap) */
+  /* scroll to top on topic change */
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
   }, [currentId])
@@ -360,68 +364,78 @@ export function ReaderView() {
     </div>
   )
 
+  const sideNavBar = (
+    <nav
+      aria-label="Reader toolbar"
+      className="glass-bar flex shrink-0 flex-row items-center gap-0.5 rounded-full px-2 py-1 lg:w-11 lg:flex-col lg:gap-1 lg:px-1 lg:py-2"
+    >
+      <Button variant="ghost" size="icon" className="hidden h-8 w-8 rounded-full lg:inline-flex" onClick={() => setTocOpen((o) => !o)} aria-label={tocOpen ? 'Hide contents' : 'Show contents'}>
+        {tocOpen ? <PanelLeftClose className="h-4 w-4" aria-hidden /> : <PanelLeftOpen className="h-4 w-4" aria-hidden />}
+      </Button>
+      <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full lg:hidden" onClick={() => setMobileTocOpen(true)} aria-label="Open contents">
+        <ListTree className="h-4 w-4" aria-hidden />
+      </Button>
+      <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full" onClick={() => setSearchOpen(true)} aria-label="Search within this book">
+        <Search className="h-4 w-4" aria-hidden />
+      </Button>
+      <div className="relative">
+        <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full" onClick={() => setNotesOpen(true)} aria-label="Notes">
+          <NotebookPen className="h-4 w-4" aria-hidden />
+        </Button>
+        {currentNotes.length > 0 && (
+          <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[9px] font-semibold text-primary-foreground" aria-hidden>
+            {currentNotes.length}
+          </span>
+        )}
+      </div>
+      <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full" onClick={() => void toggleBookmark()} aria-label={bookmarks.has(currentId ?? '') ? 'Remove bookmark' : 'Bookmark this topic'}>
+        {bookmarks.has(currentId ?? '') ? (
+          <BookmarkCheck className="h-4 w-4 text-primary" aria-hidden />
+        ) : (
+          <Bookmark className="h-4 w-4" aria-hidden />
+        )}
+      </Button>
+      <span className="mx-0.5 h-5 w-px bg-foreground/15 lg:mx-0 lg:my-0.5 lg:h-px lg:w-5" aria-hidden />
+      <Button variant="ghost" size="icon" className="h-7 w-7 rounded-full" onClick={() => stepFont(1)} aria-label="Larger text">
+        <Plus className="h-3.5 w-3.5" aria-hidden />
+      </Button>
+      <span className="select-none text-[9px] font-semibold tabular-nums text-muted-foreground">{Math.round(fontScale * 100)}%</span>
+      <Button variant="ghost" size="icon" className="h-7 w-7 rounded-full" onClick={() => stepFont(-1)} aria-label="Smaller text">
+        <Minus className="h-3.5 w-3.5" aria-hidden />
+      </Button>
+      <span className="mx-0.5 h-5 w-px bg-foreground/15 lg:mx-0 lg:my-0.5 lg:h-px lg:w-5" aria-hidden />
+      <Button
+        variant="ghost"
+        size="icon"
+        className="h-8 w-8 rounded-full"
+        onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
+        aria-label="Toggle dark mode"
+      >
+        <Sun className="hidden h-3.5 w-3.5 dark:block" aria-hidden />
+        <Moon className="h-3.5 w-3.5 dark:hidden" aria-hidden />
+      </Button>
+    </nav>
+  )
+
   return (
-    <div className="w-full pb-16 pt-4">
+    <div className="w-full pb-12 pt-2 sm:pt-3">
+      <ReadingProgress />
       <div ref={topRef} className="sr-only" aria-live="polite">
         {current ? `Topic ${current.item.lessonNumber} ${current.item.lessonTitle}` : 'Loading'}
       </div>
 
-      {/* Desktop sidebar */}
-      <div className="mx-auto grid w-full max-w-page grid-cols-1 gap-6 px-3 sm:px-5 lg:grid-cols-[300px_minmax(0,1fr)]">
-        {/* desktop sidebar */}
-        {tocOpen && (
-          <aside className="glass-card sticky top-20 hidden h-[calc(100vh-6rem)] overflow-hidden rounded-[26px] lg:block">
-            {tocPanel}
-          </aside>
-        )}
+      {/* Mobile always-visible compact action bar (no prose overlap) */}
+      <div className="sticky top-2 z-40 mb-2 flex justify-center px-2 lg:hidden">{sideNavBar}</div>
 
+      {/* Reading layout with permanent vertical nav bar directly left of the right-side TOC */}
+      <div
+        className={`grid w-full grid-cols-1 gap-3 px-2 sm:px-3 ${
+          tocOpen ? 'lg:grid-cols-[minmax(0,1fr)_292px]' : 'lg:grid-cols-[minmax(0,1fr)_44px]'
+        }`}
+      >
         {/* main column */}
         <div className="min-w-0">
-          {/* toolbar */}
-          <div className="sticky top-16 z-30 pb-3">
-            <div className="glass-bar mx-auto flex h-12 w-full max-w-reading items-center gap-1.5 rounded-full px-3 sm:px-4">
-              <Button variant="ghost" size="icon" className="hidden rounded-full lg:inline-flex" onClick={() => setTocOpen((o) => !o)} aria-label={tocOpen ? 'Hide contents' : 'Show contents'}>
-                {tocOpen ? <PanelLeftClose className="h-4 w-4" aria-hidden /> : <PanelLeftOpen className="h-4 w-4" aria-hidden />}
-              </Button>
-              <Button variant="ghost" size="icon" className="rounded-full lg:hidden" onClick={() => setMobileTocOpen(true)} aria-label="Open contents">
-                <ListTree className="h-4 w-4" aria-hidden />
-              </Button>
-              <p className="min-w-0 flex-1 truncate text-xs font-medium text-muted-foreground">
-                {current ? `${current.chapterIndex + 1}. ${current.chapterTitle}` : book.title}
-              </p>
-              <Button variant="ghost" size="icon" className="rounded-full" onClick={() => setSearchOpen(true)} aria-label="Search within this book">
-                <Search className="h-4 w-4" aria-hidden />
-              </Button>
-              <div className="relative">
-                <Button variant="ghost" size="icon" className="rounded-full" onClick={() => setNotesOpen(true)} aria-label="Notes">
-                  <NotebookPen className="h-4 w-4" aria-hidden />
-                </Button>
-                {currentNotes.length > 0 && (
-                  <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[9px] font-semibold text-primary-foreground" aria-hidden>
-                    {currentNotes.length}
-                  </span>
-                )}
-              </div>
-              <Button variant="ghost" size="icon" className="rounded-full" onClick={() => void toggleBookmark()} aria-label={bookmarks.has(currentId ?? '') ? 'Remove bookmark' : 'Bookmark this topic'}>
-                {bookmarks.has(currentId ?? '') ? (
-                  <BookmarkCheck className="h-4 w-4 text-primary" aria-hidden />
-                ) : (
-                  <Bookmark className="h-4 w-4" aria-hidden />
-                )}
-              </Button>
-              <div className="glass-well ml-1 flex items-center gap-0.5 rounded-full p-0.5">
-                <Button variant="ghost" size="icon" className="h-7 w-7 rounded-full" onClick={() => stepFont(-1)} aria-label="Smaller text">
-                  <Minus className="h-3 w-3" />
-                </Button>
-                <span className="w-9 text-center text-[11px] tabular-nums text-muted-foreground">{Math.round(fontScale * 100)}%</span>
-                <Button variant="ghost" size="icon" className="h-7 w-7 rounded-full" onClick={() => stepFont(1)} aria-label="Larger text">
-                  <Plus className="h-3 w-3" />
-                </Button>
-              </div>
-            </div>
-          </div>
-
-          <article className="reading-sheet mx-auto w-full max-w-reading">
+          <article className="reading-sheet mx-auto min-h-[calc(100vh-1.5rem)] w-full max-w-[84rem] lg:px-14 xl:px-16">
             {/* breadcrumb */}
             <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
               <Link href="/my-books" className="hover:text-foreground hover:underline">My Custom Books</Link>
@@ -647,6 +661,18 @@ export function ReaderView() {
             ) : null}
           </article>
         </div>
+
+        {/* Permanent vertical action bar directly LEFT of the chapter/book TOC box */}
+        <aside className="hidden lg:block">
+          <div className="sticky top-3 flex items-start justify-end gap-2">
+            {sideNavBar}
+            {tocOpen && (
+              <div className="glass-card h-[calc(100vh-1.5rem)] min-w-0 flex-1 overflow-hidden rounded-[22px]">
+                {tocPanel}
+              </div>
+            )}
+          </div>
+        </aside>
       </div>
 
       {/* mobile TOC sheet */}

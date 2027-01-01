@@ -46,7 +46,13 @@ import { paths, type SearchHit } from '@/data/library/derive'
 import { useLessonStubs } from '@/lib/library-client'
 import { useProgress } from './progress-store'
 
-export function CommandPalette() {
+export function CommandPalette({
+  hideTrigger = false,
+  compact = false,
+}: {
+  hideTrigger?: boolean
+  compact?: boolean
+} = {}) {
   const router = useRouter()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
@@ -119,20 +125,30 @@ export function CommandPalette() {
 
   return (
     <>
-      {/* Touch / click entry point — iOS 26 clear lens pill (orb on mobile) */}
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-label="Open search (Ctrl K)"
-        className="glass-pill glass-interactive inline-flex h-11 w-11 items-center justify-center gap-2 text-sm text-muted-foreground transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:text-foreground active:scale-[0.97] sm:h-10 sm:w-full sm:justify-between sm:px-3"
-      >
-        <Search className="h-4 w-4 shrink-0 sm:hidden" aria-hidden />
-        <span className="hidden truncate sm:inline">Search</span>
-        <span className="hidden gap-1 text-[10px] leading-none sm:flex">
-          <kbd className="glass-thumb rounded-md px-1.5 py-1 font-sans font-semibold text-foreground/85">Ctrl</kbd>
-          <kbd className="glass-thumb rounded-md px-1.5 py-1 font-sans font-semibold text-foreground/85">K</kbd>
-        </span>
-      </button>
+      {!hideTrigger && (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="Open search (Ctrl K)"
+          title="Search (Ctrl+K)"
+          className={
+            compact
+              ? 'glass-control flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-foreground/80 hover:text-foreground sm:h-10 sm:w-10'
+              : 'glass-pill glass-interactive inline-flex h-11 w-11 items-center justify-center gap-2 text-sm text-muted-foreground transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:text-foreground active:scale-[0.97] sm:h-10 sm:w-full sm:justify-between sm:px-3'
+          }
+        >
+          <Search className={compact ? 'h-4 w-4 shrink-0' : 'h-4 w-4 shrink-0 sm:hidden'} aria-hidden />
+          {!compact && (
+            <>
+              <span className="hidden truncate sm:inline">Search</span>
+              <span className="hidden gap-1 text-[10px] leading-none sm:flex">
+                <kbd className="glass-thumb rounded-md px-1.5 py-1 font-sans font-semibold text-foreground/85">Ctrl</kbd>
+                <kbd className="glass-thumb rounded-md px-1.5 py-1 font-sans font-semibold text-foreground/85">K</kbd>
+              </span>
+            </>
+          )}
+        </button>
+      )}
 
       <Dialog open={open} onOpenChange={(o) => (o ? setOpen(true) : close())}>
         <DialogContent className="overflow-hidden p-0">

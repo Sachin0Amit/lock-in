@@ -3,9 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
-import { SiteFooter, SiteHeader } from "@/components/library/site-chrome";
+import { SiteShell } from "@/components/library/site-chrome";
 import { LiquidGlassRuntime } from "@/components/library/liquid-glass";
-import { LiquidDock } from "@/components/library/liquid-dock";
 import { TimerRuntime } from "@/components/focus/timer-runtime";
 import { FloatingPomodoro } from "@/components/focus/floating-pomodoro";
 import { getFirstBookId } from "@/lib/library-db";
@@ -64,12 +63,7 @@ export default async function RootLayout({
           disableTransitionOnChange
         >
           <LiquidGlassRuntime />
-          <div className="flex min-h-screen flex-col">
-            <SiteHeader />
-            <main className="flex-1">{children}</main>
-            <SiteFooter firstBookId={firstBookId} />
-          </div>
-          <LiquidDock />
+          <SiteShell firstBookId={firstBookId}>{children}</SiteShell>
           {/* the pomodoro runtime (the bell rings on every page) before the
            * floating icon that reads it — one runtime, one view, one bus */}
           <TimerRuntime />

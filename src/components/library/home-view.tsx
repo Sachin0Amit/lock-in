@@ -351,7 +351,7 @@ export function HomeView({ snapshot }: { snapshot: LibrarySnapshot }) {
       <YourDesk snapshot={snapshot} />
 
       {/* Shelves with live books */}
-      <section id="shelves" className="mt-14 space-y-10 scroll-mt-20">
+      <section id="shelves" className="mt-14 space-y-10 scroll-mt-6">
         {shelvesWithBooks.map((d, si) => {
           const Icon = DISCIPLINE_ICONS[d.id]
           const books = snapshot.books.filter((b) => b.discipline === d.id)

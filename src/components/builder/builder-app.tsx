@@ -853,7 +853,7 @@ export function BuilderApp() {
             </div>
 
             {/* ---------------- right: the request rail ---------------- */}
-            <aside className="lg:sticky lg:top-20 lg:self-start">
+            <aside className="lg:sticky lg:top-6 lg:self-start">
               <div className="space-y-4 rounded-lg border p-4">
                 <h2 className="flex items-center gap-1.5 text-sm font-semibold">
                   <BookOpenCheck className="h-4 w-4 text-primary" aria-hidden /> Your request
@@ -1031,7 +1031,7 @@ export function BuilderApp() {
           </div>
 
           {/* summary rail */}
-          <aside className="lg:sticky lg:top-20 lg:self-start">
+          <aside className="lg:sticky lg:top-6 lg:self-start">
             <div className="space-y-4 rounded-lg border p-4">
               <h2 className="flex items-center gap-1.5 text-sm font-semibold">
                 <BookOpenCheck className="h-4 w-4 text-primary" aria-hidden /> Summary

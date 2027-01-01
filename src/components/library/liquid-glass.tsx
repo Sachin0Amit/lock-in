@@ -20,7 +20,7 @@
 import { useEffect, useRef } from 'react'
 
 const GLASS_SELECTOR =
-  '.glass-card.glass-lift, .glass-bar, .glass-pill, .glass-control, .glass-dock, .glass-interactive, .btn-liquid-primary'
+  '.glass-card.glass-lift, .glass-bar, .glass-rail, .glass-pill, .glass-control, .glass-dock, .glass-interactive, .btn-liquid-primary'
 
 interface LensSpec {
   w: number
@@ -111,6 +111,7 @@ function buildInwardSquirclePng(spec: LensSpec): string {
 
 export function LiquidGlassRuntime() {
   const navImgRef = useRef<SVGFEImageElement | null>(null)
+  const railImgRef = useRef<SVGFEImageElement | null>(null)
   const dockImgRef = useRef<SVGFEImageElement | null>(null)
   const pillImgRef = useRef<SVGFEImageElement | null>(null)
   const orbImgRef = useRef<SVGFEImageElement | null>(null)
@@ -172,6 +173,14 @@ export function LiquidGlassRuntime() {
         power: 4,
         strength: 1.0,
       })
+      const okRail = bindMap(railImgRef.current, {
+        w: 56,
+        h: 260,
+        radiusPx: 28,
+        bezelPx: 14,
+        power: 4,
+        strength: 0.95,
+      })
       const okDock = bindMap(dockImgRef.current, {
         w: 360,
         h: 56,
@@ -205,7 +214,7 @@ export function LiquidGlassRuntime() {
         strength: 0.8,
       })
 
-      if (okNav && okDock && okPill && okOrb && okPanel) {
+      if (okNav && okRail && okDock && okPill && okOrb && okPanel) {
         root.dataset.lgOptics = 'true'
       }
     }
@@ -301,6 +310,12 @@ export function LiquidGlassRuntime() {
           <feImage ref={navImgRef} x="0%" y="0%" width="100%" height="100%" preserveAspectRatio="none" result="map" />
           <feDisplacementMap in="SourceGraphic" in2="map" scale="13.5" xChannelSelector="R" yChannelSelector="G" result="bent" />
           <feGaussianBlur in="bent" stdDeviation="0.28" />
+        </filter>
+
+        <filter id="lg-lens-rail" x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB">
+          <feImage ref={railImgRef} x="0%" y="0%" width="100%" height="100%" preserveAspectRatio="none" result="map" />
+          <feDisplacementMap in="SourceGraphic" in2="map" scale="11" xChannelSelector="R" yChannelSelector="G" result="bent" />
+          <feGaussianBlur in="bent" stdDeviation="0.25" />
         </filter>
 
         <filter id="lg-lens-dock" x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB">
