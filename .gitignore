@@ -2852,3 +2852,10 @@ tsconfig.fphys-ch09.json
 !/scripts/e2e-thermo7.sh
 !/scripts/e2e-thermo7.page.js
 !/tsconfig.thermo-ch07.json
+
+# EXAM-GAP RUN 64 (DBMS ch.7 'Query Processing and Optimization'): the chapter instruments
+!/scripts/assemble_dbms7.py
+!/scripts/verify-dbms-ch07.ts
+!/scripts/e2e-dbms7.sh
+!/scripts/e2e-dbms7.page.js
+!/tsconfig.dbms-ch07.json

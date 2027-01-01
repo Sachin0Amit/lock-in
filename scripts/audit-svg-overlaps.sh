@@ -48,6 +48,7 @@ for L in "${LESSONS[@]}"; do
     hin-*) BOOK_BASE="http://localhost:3000/book/hindi/lesson" ;;
     pol-*) BOOK_BASE="http://localhost:3000/book/political-science/lesson" ;;
     thermo-*) BOOK_BASE="http://localhost:3000/book/thermodynamics/lesson" ;;
+    db-*) BOOK_BASE="http://localhost:3000/book/database-management-systems/lesson" ;;
     therm-*) BOOK_BASE="http://localhost:3000/book/thermodynamics/lesson" ;;
     qchem-*) BOOK_BASE="http://localhost:3000/book/quantum-chemistry/lesson" ;;
     db-*) BOOK_BASE="${LESSON_DB_BASE:-http://localhost:3100}/book/database-management-systems/lesson" ;;

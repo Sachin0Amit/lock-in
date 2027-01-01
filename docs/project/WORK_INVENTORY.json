@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2027-01-01 03:58:55 (Asia/Kolkata)",
+  "generated": "2027-01-01 06:18:25 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -40951,7 +40951,7 @@
         "description": "The Silberschatz-Korth arc on the shelf. The database idea and its engine census; the relational model with the algebra PROVED; SQL from the basic structure through aggregation, subqueries, views and authorization with a query-writing craft census; E-R modeling and the reduction craft; normalization — the anomaly census, FD closure with Armstrong’s axioms, the normal-form ladder and the when-to-stop honesty; storage and indexing with B+ trees traced and the height arithmetic; query processing — join algorithms compared and the optimizer’s transformations; transactions — ACID priced, serializability, two-phase locking PROVED, isolation levels; recovery — the write-ahead log traced through a worked crash, two-phase commit named. Cross-references Set Theory and Mathematical Logic (the algebra’s mathematics); hands off to Big Data Engineering and Backend Engineering.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 6,
+        "chaptersWritten": 7,
         "chapters": [
           {
             "number": 1,
@@ -42889,16 +42889,214 @@
             "number": 7,
             "slug": "query-processing-and-optimization",
             "title": "Query Processing and Optimization",
-            "summary": "Making queries fast without lying: the operator census’ costs (the join algorithms compared — nested loop, block, hash), the evaluation pipeline, and the optimizer’s transformation rules with cost-based plan selection (the census of equivalences that keep semantics).",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Operator Cost Census",
-              "Join Algorithms Compared",
-              "The Optimizer’s Transformation Rules"
+            "summary": "The operator census priced in page reads (scans, access paths, external merge sort at 316 I/Os, the aggregation census, the materialization tax), the join algorithms compared on the archive join (nested loops, the pool law 87 and 83, indexed, sort-merge 399, hash 249), and the optimizer’s transformation rules with the four priced plans (245/207/8,959/2,229) and the estimate law.",
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "db-operator-cost-census",
+                "number": "7.1",
+                "title": "The Operator Cost Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6382,
+                "readMins": 32,
+                "concepts": [
+                  "query cost",
+                  "page reads",
+                  "linear scan",
+                  "binary search",
+                  "external merge sort",
+                  "materialization",
+                  "pipelining"
+                ],
+                "objectives": [
+                  "by the end you can price any archive operator in page reads and translate that into milliseconds",
+                  "by the end you can pick the right access path for a point, equality and range predicate, and say why",
+                  "by the end you can compute an external merge sort cost from the pool size and spot when a second merge pass appears",
+                  "by the end you can price aggregation three ways and prove which one wins on the archive",
+                  "by the end you can explain what a materialization tax is and how projection pushdown shrinks it"
+                ],
+                "prerequisites": [
+                  "db-ordered-vs-hashed",
+                  "db-relations-tuples-keys"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch9-10",
+                  "cs-db-gate-s9",
+                  "cs-db-ch07-ground"
+                ],
+                "blockCounts": {
+                  "para": 35,
+                  "figure": 4,
+                  "heading": 7,
+                  "callout": 4,
+                  "example": 2,
+                  "derivation": 1,
+                  "table": 1,
+                  "list": 1,
+                  "terms": 1,
+                  "equation": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 7
+              },
+              {
+                "id": "db-join-algorithms-compared",
+                "number": "7.2",
+                "title": "Join Algorithms Compared",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6333,
+                "readMins": 32,
+                "concepts": [
+                  "nested-loop join",
+                  "block nested loop",
+                  "indexed nested loop",
+                  "sort-merge join",
+                  "hash join",
+                  "join cost"
+                ],
+                "objectives": [
+                  "by the end you can price tuple-wise, page-wise and pool-aware nested-loop joins from the buffer size",
+                  "by the end you can derive the pool formula b outer + ceil(b outer / (M − 2)) × b inner and know why the smaller relation leads",
+                  "by the end you can price indexed, sort-merge and hash joins, and state the scale where each one wins",
+                  "by the end you can read a verdict table and pick the cheapest algorithm for a given join world",
+                  "by the end you can explain what recursive partitioning is and prove the archive never needs it"
+                ],
+                "prerequisites": [
+                  "db-operator-cost-census",
+                  "db-page-discipline"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch9-10",
+                  "cs-db-gate-s9",
+                  "cs-db-ch07-ground"
+                ],
+                "blockCounts": {
+                  "para": 29,
+                  "callout": 5,
+                  "heading": 7,
+                  "figure": 4,
+                  "derivation": 1,
+                  "example": 2,
+                  "table": 1,
+                  "list": 1,
+                  "terms": 1,
+                  "equation": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "theorem": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 7
+              },
+              {
+                "id": "db-optimizer-transform-rules",
+                "number": "7.3",
+                "title": "The Optimizer’s Transformation Rules",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8105,
+                "readMins": 41,
+                "concepts": [
+                  "query plan",
+                  "equivalence rules",
+                  "selection pushdown",
+                  "projection pushdown",
+                  "cost-based optimization",
+                  "selectivity estimate"
+                ],
+                "objectives": [
+                  "count the plans hiding behind a query: left-deep orders and full join trees for any small number of tables",
+                  "apply the six equivalence rules — especially selection pushdown and projection pushdown — without changing the answer",
+                  "price the four candidate plans of the chapter’s spine query and explain every difference between them",
+                  "decide when an index beats a scan, using selectivity, table size and clustering — not hope",
+                  "predict answer sizes with the estimate law and say honestly when that prediction is exact"
+                ],
+                "prerequisites": [
+                  "db-join-algorithms-compared",
+                  "db-operator-cost-census"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch9-10",
+                  "cs-db-gate-s9",
+                  "cs-db-ch07-ground"
+                ],
+                "blockCounts": {
+                  "para": 37,
+                  "heading": 8,
+                  "callout": 6,
+                  "figure": 4,
+                  "example": 2,
+                  "list": 1,
+                  "equation": 1,
+                  "derivation": 2,
+                  "table": 1,
+                  "formula": 5,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 2,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 7
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 20820
           },
           {
             "number": 8,
@@ -115863,13 +116061,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 756,
-      "totalLines": 948608,
+      "totalLines": 948596,
       "byArea": {
         "src/app (routes, pages)": 3735,
         "other": 16747,
         "src/components/library (reader platform)": 9402,
         "src/components/ui (shadcn primitives)": 5444,
-        "src/data/library (content model + books)": 902397,
+        "src/data/library (content model + books)": 902385,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -231524,34 +231722,101 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "bc7537d41b499f86272f4f1a970be5c1ad3f8dde",
+      "short": "bc7537d4",
+      "date": "2026-12-31 22:29",
+      "message": "phys: RUN 24 open — the ch.6 verify-first ground banked under the worst gateway of the campaign — step-0 clean then the MID-FIRE SANDBOX RECYCLE ridden (tree rolled back to 4ad99f0a eating wave 1's two landed seats; strays to /tmp; hard-sync to FETCH_HEAD d9c900b5 carrying the chemistry RUN 26 pushed bank + maths RUN 162 + exam-gap RUN 63); the honest trim/fold pass banked per the ch.4 precedent (the pool's 10 titles -> the 6-seat spine: 'A New Look at Momentum' -> 6.1, 'Centre of Mass of a Semicircular Disc' -> 6.2, 'Collision or Impact' -> 6.3, 'Oblique Collision of Two Discs' -> 6.5, fold evidence in SPEC_CORE.md); REFERENCE-SCAN-FIRST (NCERT keph105 §5.11 Collisions + keph106 System-of-Particles read on disk + OpenStax UP1 ch.9 fetched LIVE — the elastic final-velocity register + collision census; structure informed, numbers never copied; SOURCE_LOG source:pmech-ch06-ground); pin_check_mech6.py 57/57 ALL GREEN pre-prose (six Worlds: the 20 g striker J 0.2 N·s -> Δv 10 m/s; the airbag tenfold 3,000/30,000 N; the 2.0 N·s F-t triangle; x_cm 3.0/1.5 m; the lamina 4R/3π = 0.2546 m at R 0.60; v_cm 0.25 m/s p_total 2.0; the sticky pair 10 -> 2 J, 8 J lost; the 0.8 bounce gauge; the elastic solve 0.6667/4.6667 with p 20 and KE 44 checks; the equal-mass exchange; the e 0.5 rest-target walk 0.8/4.8 with 57.6 J lost; the billiard split 2.598/1.5 with y-cancel and KE 0.9 J; the 90° law; the wall bounce 24.79° at 0.9539u; the moderation roster f 1.000/0.8889/0.2840/0.01923 + the ~55-hit carbon staircase); keys probed FREE vs the fresh 1,216-lesson bank ([0,0,1,1,2]/[0,0,3,2,3]/[0,2,0,1,1]/[0,2,2,3,3]/[0,3,0,2,3]/[0,3,2,2,0]); SPEC_CORE.md carries the six seat briefs (helper families mech6A-F, born-ELI5, amendment-15/16 laws, the 6.1/6.6 raster-splice rule); wave 1 landed 6.1+6.3 tsc-strict then the recycle ate them, wave 2 all-empty — the staged-deferral law: book.ts untouched, chs 1-5 COMPLETE, the ground banks and RUN 25 finishes the chapter (wave + rasters + assemble_mech6 + verify-mech-ch06 + the full gate battery + close)",
+      "filesChanged": 8,
+      "insertions": 7151,
+      "deletions": 6652,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 6657,
+          "del": 6648
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PHYSICS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 103,
+          "del": 1
+        },
+        {
+          "path": "docs/research/pmech-ch06-wip/SPEC_CORE.md",
+          "add": 199,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch06-wip/pin_check_mech6.py",
+          "add": 137,
+          "del": 0
+        },
+        {
+          "path": "scripts/pmech6_key_census.ts",
+          "add": 38,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "be21f191c892bbffb518d54c4d8ba5a59fe1b3e8",
+      "short": "be21f191",
+      "date": "2026-12-31 22:29",
+      "message": "phys: RUN 24 push record — first-try sync d9c900b5..bc7537d4, ls-remote verified; the pointer at RUN 25 (finish ch.6 from the banked ground)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 274,
+    "chaptersWritten": 275,
     "chaptersInProgress": 1,
-    "lessonsWritten": 1216,
-    "wordsAuthored": 9308489,
-    "termsDefined": 10748,
-    "quizItems": 6080,
-    "exerciseQuestions": 14209,
+    "lessonsWritten": 1219,
+    "wordsAuthored": 9329309,
+    "termsDefined": 10769,
+    "quizItems": 6095,
+    "exerciseQuestions": 14254,
     "blockTotals": {
-      "para": 28331,
-      "callout": 7451,
-      "heading": 8081,
-      "list": 1030,
-      "terms": 1537,
+      "para": 28432,
+      "callout": 7466,
+      "heading": 8103,
+      "list": 1033,
+      "terms": 1540,
       "image": 157,
-      "equation": 1349,
-      "figure": 4667,
-      "derivation": 1861,
-      "table": 2422,
-      "example": 4049,
-      "quiz": 1216,
-      "exercises": 1220,
-      "formula": 3330,
+      "equation": 1352,
+      "figure": 4679,
+      "derivation": 1865,
+      "table": 2425,
+      "example": 4055,
+      "quiz": 1219,
+      "exercises": 1223,
+      "formula": 3343,
       "algorithm": 587,
       "definition": 3,
       "theorem": 1,

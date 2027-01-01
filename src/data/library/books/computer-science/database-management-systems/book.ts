@@ -5,6 +5,7 @@ import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
+import { chapter7 } from './ch-07'
 
 /**
  * Database Management Systems — the tenth book of the Computer Science
@@ -58,20 +59,7 @@ const chapters: Chapter[] = [
   chapter4,
   chapter5,
   chapter6,
-  {
-    number: 7,
-    slug: 'query-processing-and-optimization',
-    title: 'Query Processing and Optimization',
-    summary:
-      'Making queries fast without lying: the operator census\u2019 costs (the join algorithms compared — nested loop, block, hash), the evaluation pipeline, and the optimizer\u2019s transformation rules with cost-based plan selection (the census of equivalences that keep semantics).',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Operator Cost Census',
-      'Join Algorithms Compared',
-      'The Optimizer\u2019s Transformation Rules',
-    ],
-  },
+  chapter7,
   {
     number: 8,
     slug: 'transactions-and-concurrency-control',
