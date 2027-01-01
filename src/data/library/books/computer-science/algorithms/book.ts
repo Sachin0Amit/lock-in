@@ -8,14 +8,17 @@ import { chapter6 } from './ch-06'
 import { chapter7 } from './ch-07'
 import { chapter8 } from './ch-08'
 import { chapter9 } from './ch-09'
+import { chapter10 } from './ch-10'
 
 /**
  * Algorithms — the sixth book of the Computer Science shelf.
  *
- * STATUS: IN PROGRESS — 9 of 10 chapters complete (CS RUN 79, 2027-01-01:
+ * STATUS: COMPLETE — 10 of 10 chapters (the book closed COMPLETE by CS RUN 80,
+ *   2027-01-02: ch.10 'The Synthesis and the Doorstep' 3 lessons — 44 lessons
+ *   whole. Earlier: CS RUN 79, 2027-01-01:
  *   ch.9 'The Limits and the Frontier' CLOSED COMPLETE 7 of 7 by the
  *   7-seat opus swarm under the whole-book law; 3 planned lessons
- *   remain in ch.10 'The Synthesis and the Doorstep'. Earlier: CS RUN 76,
+ *   ch.9 'The Limits and the Frontier' 7 lessons). Earlier: CS RUN 76,
  *   2026-12-15: ch.1 'The Algorithm Idea' 6 lessons — the
  *   definition census, the correctness reasoning, the
  *   computational thinking, the modeling, the expression
@@ -39,7 +42,7 @@ import { chapter9 } from './ch-09'
  *   'Maximum Flow, Named' joined 6.1 and 6.2 (orchestrator
  *   direct-write on the banked specs after the wave died
  *   empty — 10 launches across RUNS 75-76).
- * 3 planned lessons remain. Lesson ids use the `alg-` prefix
+ * The book is COMPLETE. Lesson ids use the `alg-` prefix
  * (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Data Structures owns the
@@ -81,20 +84,7 @@ const chapters: Chapter[] = [
   chapter7,
   chapter8,
   chapter9,
-  {
-    number: 10,
-    slug: 'the-synthesis-and-the-doorstep',
-    title: 'The Synthesis and the Doorstep',
-    summary:
-      'The algorithm map — one page from divide-and-conquer to flow with the costs beside it, the catalog craft (Skiena\u2019s war stories as reading discipline: recognizing which family a problem belongs to), and the doorsteps: Theory of Computation takes the limits, Machine Learning takes the data-bearing cousins.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Algorithm Map with Costs',
-      'The Catalog Craft: Recognising the Family',
-      'The Doorsteps: Limits and Learning',
-    ],
-  },
+  chapter10,
 ]
 
 export const algorithms: Book = {
@@ -104,8 +94,8 @@ export const algorithms: Book = {
   discipline: 'computer-science',
   level: 'First algorithms course → reference-shelf doorstep',
   description:
-    'The four-pole algorithms home (CLRS theory, Skiena\u2019s catalog craft, Sedgewick\u2019s implementations, Grokking\u2019s on-ramp). What an algorithm owes plus induction/invariant correctness reasoning and modeling; analysis from the RAM model through Big-Oh to the growth-rate census; divide-and-conquer with recurrences solved three ways (substitution, tree, master) and binary search, Strassen, closest pair; the sorting census to the decision-tree lower bound with linear-time families and selection; searching — BST claims proved, red-black guarantees, augmented structures, randomized hashing; the graph block (BFS/DFS applications, MST with the cut property, Dijkstra derived, flow named); dynamic programming from overlapping subproblems to the canonical census and recognition craft; greedy with its exchange-argument proof duty plus randomized algorithms, Bloom filters and the birthday paradox; amortized analysis and KMP; approximation as NP-coping. Cross-references Data Structures (the engineering), Theory of Computation (the limits); hands off to Machine Learning\u2019s data-bearing cousins.',
-  status: 'in-progress',
+    'The four-pole algorithms home (CLRS theory, Skiena\u2019s catalog craft, Sedgewick\u2019s implementations, Grokking\u2019s on-ramp). What an algorithm owes plus induction/invariant correctness reasoning and modeling; analysis from the RAM model through Big-Oh to the growth-rate census; divide-and-conquer with recurrences solved three ways (substitution, tree, master) and binary search, Strassen, closest pair; the sorting census to the decision-tree lower bound with linear-time families and selection; searching — BST claims proved, red-black guarantees, augmented structures, randomized hashing; the graph block (BFS/DFS applications, MST with the cut property, Dijkstra derived, flow named); dynamic programming from overlapping subproblems to the canonical census and recognition craft; greedy with its exchange-argument proof duty plus randomized algorithms, Bloom filters and the birthday paradox; amortized analysis and KMP; approximation as NP-coping; and the synthesis — the algorithm map with costs, the catalog craft of recognising the family, and the two doorsteps (limits to Theory of Computation, the data-bearing cousins to Machine Learning). Cross-references Data Structures (the engineering), Theory of Computation (the limits); hands off to Machine Learning\u2019s data-bearing cousins.',
+  status: 'complete',
   accent: ['#c2410c', '#9a3412'],
   chapters,
 }

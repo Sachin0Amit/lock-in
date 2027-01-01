@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "noEmit": true },
+  "include": ["src/data/library/types.ts", "src/data/library/books/computer-science/algorithms/ch-10.ts", "src/data/library/books/computer-science/algorithms/book.ts"]
+}
