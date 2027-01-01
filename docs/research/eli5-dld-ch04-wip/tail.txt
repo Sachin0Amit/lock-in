@@ -1,0 +1,18 @@
+
+export const chapter4: Chapter = {
+  number: 4,
+  slug: 'combinational-design',
+  title: 'Combinational Design',
+  summary:
+    'Here the little reader meets the first circuits that genuinely compute. See the craft: a wish becomes a truth table, the maps shave it to its cheapest form, and gates wire the answer. Then watch it add (half and full adders, the borrow cascade), multiply and divide (the shift-and-add discipline and the Booth signed reading — COA prices the architectural view), translate between codes, and fold into NAND-only, NOR-only and exclusive-OR shapes — every step home-first, every number kept.',
+  status: 'complete',
+  lessons: [
+    lesson41,
+    lesson42,
+    lesson43,
+    lesson44,
+    lesson45,
+    lesson4R,
+  ],
+  plannedLessons: [],
+}

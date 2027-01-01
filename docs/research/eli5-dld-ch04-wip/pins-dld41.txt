@@ -1,0 +1,79 @@
+lesson_4.1
+{
+ "number": "4.1",
+ "title": "The Design Procedure as a Discipline",
+ "id": "dld-design-procedure-discipline",
+ "prereq": [
+  "dld-map-method-two-three-vars",
+  "dld-boolean-theorems-duality"
+ ],
+ "sources": [
+  "cs-dld-mano-ch4",
+  "cs-dld-nptel-comb"
+ ],
+ "concepts": [
+  "combinational circuits defined",
+  "the six-step design procedure",
+  "the interpretation danger",
+  "the five practical constraints",
+  "multi-output tables and independent covers",
+  "the selector as a first multiplexer",
+  "the analysis procedure",
+  "analysis catching redundancy",
+  "specification styles",
+  "verification as the seventh step"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>terms>heading>para>list>para>callout>para>callout>para>heading>para>table>para>example>figure>figure>para>heading>para>example>figure>figure>para>callout>heading>para>para>callout>heading>para>table>example>para>heading>para>para>heading>para>para>example>figure>figure>para>callout>heading>para>para>para>para>para>heading>para>para>para>heading>para>para>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 11,
+  "para": 31,
+  "terms": 1,
+  "list": 1,
+  "callout": 5,
+  "table": 2,
+  "example": 4,
+  "figure": 6,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "6b16c265aad133d6",
+  "8d96196420acc523",
+  "d8781ee62facfa30",
+  "65962ca81125692a",
+  "4f7cf5fc5f3491cc",
+  "b824ad0124c1f994"
+ ],
+ "quizKeys": [
+  0,
+  2,
+  4,
+  1,
+  3
+ ],
+ "exerciseAnswers": [
+  "Steps 1 and 4 \u2014 stating and tabulating.",
+  "$U = a'b'c' + abc$ (6 literals).",
+  "$E = A'B'C' + A'B'D' + ABC + ABD$ (12 literals).",
+  "$F = x'y$ \u2014 two elements redundant.",
+  "First-ranked constraints: (i) propagation time, (ii) gate/package count, (iii) interconnection count.",
+  "Proved for $G = a \\oplus b$ (implied factor); refuted as a universal claim \u2014 for $G = a'b'$ the same wrapper annihilates the function."
+ ],
+ "termNames": [
+  "Combinational circuit",
+  "Design procedure",
+  "Analysis procedure"
+ ],
+ "tableShapes": [
+  [
+   5,
+   8
+  ],
+  [
+   4,
+   8
+  ]
+ ],
+ "words": 7037
+}

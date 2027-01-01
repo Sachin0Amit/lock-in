@@ -1,0 +1,106 @@
+lesson_4.2
+{
+ "number": "4.2",
+ "title": "Adders and Subtractors",
+ "id": "dld-adders-subtractors",
+ "prereq": [
+  "dld-complements-and-signed-representation",
+  "dld-design-procedure-discipline"
+ ],
+ "sources": [
+  "cs-dld-mano-ch4",
+  "cs-dld-nptel-comb",
+  "cs-dld-stallings-ch11"
+ ],
+ "concepts": [
+  "the half adder",
+  "the full adder and its two carry forms",
+  "the two-half-adder construction",
+  "gate censuses XOR-form versus SOP-form",
+  "the ripple carry chain and its structural delay",
+  "half and full subtractors",
+  "the borrow cascade",
+  "subtraction as two-complement addition",
+  "the adder-subtractor"
+ ],
+ "objectivesCount": 4,
+ "blockKindSeq": "heading>para>para>callout>para>heading>para>table>para>equation>example>terms>callout>para>formula>callout>heading>para>table>para>equation>para>para>derivation>para>figure>example>para>table>para>heading>para>para>figure>example>table>para>derivation>para>callout>heading>para>table>para>para>table>para>equation>figure>example>callout>para>heading>para>example>para>algorithm>para>para>callout>para>terms>formula>formula>formula>formula>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 27,
+  "callout": 6,
+  "table": 6,
+  "equation": 3,
+  "example": 5,
+  "terms": 2,
+  "formula": 5,
+  "derivation": 2,
+  "figure": 3,
+  "algorithm": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "dd3cf7b0cc5693dd",
+  "e9fd0a5a147a08f5",
+  "004f461ebfaf158c"
+ ],
+ "quizKeys": [
+  2,
+  4,
+  0,
+  3,
+  1
+ ],
+ "exerciseAnswers": [
+  "$S = x \\oplus y$ and $C = xy$ \u2014 columns [0, 1, 1, 0] and [0, 0, 0, 1], each row the two-bit arithmetic of x + y.",
+  "Row 111: S = 1 and C = 1 by both routes \u2014 m\u2087 belongs to both \u03a3-lists, and the chain gives S\u2081 = 0, C\u2081 = 1, S = 1, C\u2082 = 0, C = 1.",
+  "Rows: bit0 (1, 1, 0) \u2192 S\u2080 = 0, c\u2081 = 1; bit1 (1, 1, 1) \u2192 S\u2081 = 1, c\u2082 = 1; bit2 (1, 0, 1) \u2192 S\u2082 = 0, c\u2083 = 1; bit3 (0, 0, 1) \u2192 S\u2083 = 1, c\u2084 = 0; sum 1010, carry-out 0; the top cell is the last to settle.",
+  "Rows: bit0 (0, 1, 0) \u2192 D\u2080 = 1, borrow 1; bit1 (1, 1, 1) \u2192 D\u2081 = 1, borrow 1; bit2 (1, 0, 1) \u2192 D\u2082 = 0, borrow 0; bit3 (0, 0, 0) \u2192 D\u2083 = 0, borrow 0; difference 0011, borrow-out 0 \u2014 and 6 + 13 = 16 + 3 confirms it.",
+  "1101 by both routes (invert-and-increment; 16 \u2212 3 = 13); 0111 + 1101 = 1 0100 \u2192 discard the 16 \u2192 0100 = 4 = 7 \u2212 3.",
+  "SOP form: 7 AND + 2 OR = 9 gates (S: 4\u00d73-input AND + 1\u00d74-input OR; C: 3\u00d73-input AND + 1\u00d73-input OR); XOR form: 2 XOR + 2 AND + 1 OR = 5 gates with S\u2081 shared.",
+  "M = 0: 0111 + 0011 = 1010 with carry-out 0; M = 1: complement to 1100 with c\u2080 = 1 \u2014 effectively 0111 + 1101 \u2014 and the answer is 0100 (mod 16), that is, 7 \u2212 3 = 4."
+ ],
+ "termNames": [
+  "half adder",
+  "sum bit",
+  "carry bit",
+  "two-output discipline",
+  "full adder",
+  "gate census",
+  "ripple carry adder",
+  "gate level",
+  "half subtractor",
+  "full subtractor",
+  "borrow",
+  "2's-complement subtraction",
+  "adder-subtractor"
+ ],
+ "tableShapes": [
+  [
+   4,
+   4
+  ],
+  [
+   5,
+   8
+  ],
+  [
+   4,
+   2
+  ],
+  [
+   5,
+   4
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   5,
+   8
+  ]
+ ],
+ "words": 9754
+}

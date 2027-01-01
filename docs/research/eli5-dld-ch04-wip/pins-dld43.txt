@@ -1,0 +1,96 @@
+lesson_4.3
+{
+ "number": "4.3",
+ "title": "Multiplication and Division: the Shift-and-Add Discipline",
+ "id": "dld-multiplication-division-shift-add",
+ "prereq": [
+  "dld-adders-subtractors",
+  "dld-complements-and-signed-representation"
+ ],
+ "sources": [
+  "cs-dld-mano-ch8",
+  "cs-dld-stallings-ch11",
+  "cs-dld-nptel-comb"
+ ],
+ "concepts": [
+  "multiply and divide as microoperation sequences",
+  "shift-and-add multiplication",
+  "the register machine view",
+  "the Booth pair rule",
+  "runs of ones and the string recoding",
+  "signed multiplication without correction",
+  "restoring division",
+  "the all-combinational array alternative"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>callout>para>callout>terms>heading>para>algorithm>para>figure>example>table>para>callout>para>para>heading>para>para>callout>table>figure>para>para>derivation>callout>para>equation>para>example>table>para>example>table>callout>para>para>heading>para>formula>algorithm>para>example>table>figure>callout>para>heading>para>para>para>heading>derivation>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 25,
+  "callout": 7,
+  "terms": 1,
+  "algorithm": 2,
+  "figure": 3,
+  "example": 4,
+  "table": 5,
+  "derivation": 2,
+  "equation": 1,
+  "formula": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "efc2e176627d8437",
+  "37ac2740efb03b73",
+  "04edb9b52c2db93a"
+ ],
+ "quizKeys": [
+  3,
+  1,
+  4,
+  2,
+  0
+ ],
+ "exerciseAnswers": [
+  "$1010 \\times 1001 = 01011010$ (90)",
+  "quotient $0011$ (3), remainder $0001$ (1); two restores \u2014 and $13 = 3 \\times 4 + 1$",
+  "$0111 = 1000 - 0001$ ($7 = 8 - 1$) and $01110 = 10000 - 00010$ ($14 = 16 - 2$); add at each run's top, subtract at its bottom",
+  "$[A:Q] = 00001111$ ($+15$); the operations in cycle order are sub, shift, add, shift",
+  "quotient $0011$ (3), remainder $0001$ (1) \u2014 $10 = 3 \\times 3 + 1$ with $r < d$",
+  "$(-3) \\times (-2) = +6$, final $[A:Q] = 00000110$ \u2014 no correction anywhere",
+  "register machine: $n = 4$ cycles and one adder; array: $16 = 4 \\times 4$ AND dots plus the carry-save tree, one propagation \u2014 time against silicon"
+ ],
+ "termNames": [
+  "microoperation",
+  "partial product",
+  "shift-and-add",
+  "accumulator (A)",
+  "arithmetic shift",
+  "the latch Q\u208b\u2081",
+  "restoring division",
+  "carry-save adder"
+ ],
+ "tableShapes": [
+  [
+   5,
+   4
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   6,
+   4
+  ],
+  [
+   6,
+   4
+  ],
+  [
+   4,
+   4
+  ]
+ ],
+ "words": 8139
+}

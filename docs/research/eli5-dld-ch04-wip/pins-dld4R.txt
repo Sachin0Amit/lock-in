@@ -1,0 +1,84 @@
+lesson_4.R
+{
+ "number": "4.R",
+ "title": "Unit 4 Completion Review",
+ "id": "dld-unit-4-completion-review",
+ "prereq": [
+  "dld-design-procedure-discipline",
+  "dld-adders-subtractors",
+  "dld-multiplication-division-shift-add",
+  "dld-code-converters-multilevel",
+  "dld-xor-equivalence-functions"
+ ],
+ "sources": [
+  "cs-dld-mano-ch4",
+  "cs-dld-mano-ch8",
+  "cs-dld-stallings-ch11",
+  "cs-dld-nptel-comb"
+ ],
+ "concepts": [
+  "the unit census",
+  "the concept map",
+  "the whole-unit self-test",
+  "spaced repetition for the two forgettables",
+  "the GATE lens on unit 4"
+ ],
+ "objectivesCount": 4,
+ "blockKindSeq": "heading>para>para>para>callout>para>heading>para>example>table>terms>para>para>callout>heading>para>para>figure>para>derivation>para>equation>callout>para>para>heading>para>figure>list>para>para>example>callout>heading>para>para>list>callout>heading>para>para>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 20,
+  "callout": 6,
+  "example": 2,
+  "table": 1,
+  "terms": 1,
+  "figure": 2,
+  "derivation": 1,
+  "equation": 1,
+  "list": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "5dfd2ea82bd49f22",
+  "58f4f887a0a3314c"
+ ],
+ "quizKeys": [
+  4,
+  0,
+  2,
+  3,
+  1
+ ],
+ "exerciseAnswers": [
+  "$M = ab + ac + bc$ \u2014 three agreement terms, the unique minimal cover.",
+  "8 of the 16 words \u2014 one odd word per first-bit pair.",
+  "State, count, assign, tabulate, simplify, draw \u2014 the simplify step belongs to chapter 3.",
+  "Two half adders plus one OR; the shared signal is $S_1 = x \\oplus y$; sum column $[0, 1, 1, 0, 1, 0, 0, 1]$.",
+  "Endpoints 0000 \u2192 0011 and 1001 \u2192 1100; the quartet $w = BD + BC + A$, $x = B'D + B'C + BC'D'$, $y = C'D' + CD$, $z = D'$.",
+  "16 AND gates \u2014 the 4 \u00d7 4 meetings \u2014 feeding a carry-save tree: one propagation instead of a cycle sequence.",
+  "$B_3 = G_3$, then $B_2 = B_3 \\oplus G_2$, $B_1 = B_2 \\oplus G_1$, $B_0 = B_1 \\oplus G_0$ \u2014 self-inverse XOR undoes the encoder link by link.",
+  "00 and 11 shift; 01 adds B at a run\u2019s opening top; 10 subtracts B at its closing bottom \u2014 run recoding, one correction per run.",
+  "$0111 + 0011 = 1010$, carry-out 0.",
+  "$(x \\oplus y)' = xy + x'y'$ \u2014 it detects agreement, the equality detector\u2019s per-bit cell."
+ ],
+ "termNames": [
+  "Design procedure",
+  "Majority voter",
+  "Half adder and full adder",
+  "Ripple carry",
+  "Shift-and-add",
+  "Booth recoding",
+  "Code converter",
+  "Don't-care",
+  "Multilevel circuit",
+  "Odd function"
+ ],
+ "tableShapes": [
+  [
+   4,
+   5
+  ]
+ ],
+ "words": 7376
+}
