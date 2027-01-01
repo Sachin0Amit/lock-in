@@ -7,11 +7,15 @@ import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
 import { chapter7 } from './ch-07'
 import { chapter8 } from './ch-08'
+import { chapter9 } from './ch-09'
 
 /**
  * Algorithms — the sixth book of the Computer Science shelf.
  *
- * STATUS: IN PROGRESS — 6 of 10 chapters complete (CS RUN 76,
+ * STATUS: IN PROGRESS — 9 of 10 chapters complete (CS RUN 79, 2027-01-01:
+ *   ch.9 'The Limits and the Frontier' CLOSED COMPLETE 7 of 7 by the
+ *   7-seat opus swarm under the whole-book law; 3 planned lessons
+ *   remain in ch.10 'The Synthesis and the Doorstep'. Earlier: CS RUN 76,
  *   2026-12-15: ch.1 'The Algorithm Idea' 6 lessons — the
  *   definition census, the correctness reasoning, the
  *   computational thinking, the modeling, the expression
@@ -35,7 +39,7 @@ import { chapter8 } from './ch-08'
  *   'Maximum Flow, Named' joined 6.1 and 6.2 (orchestrator
  *   direct-write on the banked specs after the wave died
  *   empty — 10 launches across RUNS 75-76).
- * 18 planned lessons remain. Lesson ids use the `alg-` prefix
+ * 3 planned lessons remain. Lesson ids use the `alg-` prefix
  * (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Data Structures owns the
@@ -76,24 +80,7 @@ const chapters: Chapter[] = [
   chapter6,
   chapter7,
   chapter8,
-  {
-    number: 9,
-    slug: 'the-limits-and-the-frontier',
-    title: 'The Limits and the Frontier',
-    summary:
-      'Amortized analysis (the aggregate/accounting/potential trio priced on dynamic tables), string matching done honestly (KMP and its automaton, Rabin-Karp as randomized), the number-theoretic toolkit (Euclid\u2019s gcd algorithm, the Sieve of Eratosthenes, trial-division factorization and primality, fast modular exponentiation, arbitrary-precision integer arithmetic — Number Theory cross-referenced), polynomial arithmetic and the FFT (evaluation, interpolation, the convolution made fast), number-theoretic and geometric families named, approximation algorithms as the NP-coping craft, and the doorstep to Theory of Computation\u2019s proof theory.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Amortized Analysis: the Three Methods',
-      'String Matching: KMP and Rabin-Karp',
-      'The Number-Theoretic Toolkit: Euclid, Sieve, Fast Exponentiation',
-      'Polynomial Arithmetic and the FFT',
-      'Geometric Algorithms: Convex Hull, Sweep Line, Cross Products',
-      'Approximation: Coping with NP',
-      'The Doorstep: the Proof Theory',
-    ],
-  },
+  chapter9,
   {
     number: 10,
     slug: 'the-synthesis-and-the-doorstep',
