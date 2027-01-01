@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2027-01-01 10:59:13 (Asia/Kolkata)",
+  "generated": "2027-01-01 19:26:25 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -28999,7 +28999,7 @@
         "subtitle": "From switching algebra to machines that remember — the gates under everything",
         "discipline": "computer-science",
         "level": "First serious digital-electronics course → register-level design readiness",
-        "description": "The book that absorbs the Digital Electronics and Boolean Algebra/Logic Gates arcs into one Mano-grounded shelf home. Binary systems and codes; Boolean algebra from the axioms through duality to canonical forms; simplification as a craft — Karnaugh maps to six variables, NAND/NOR implementation, don’t-cares, and the Quine-McCluskey tabulation method; combinational design with adders, subtractors, converters, XOR and equivalence; the MSI/LSI block census — decoders, multiplexers, comparators, ROM and PLA as logic; sequential logic — flip-flops, state analysis and reduction, counter design; registers, the memory unit and register-transfer; asynchronous circuits with their races and hazards honestly priced; the modern programmable ladder to HDLs and FPGAs. Cross-references Arithmetic and Number Systems (number theory), Mathematical Logic (proof theory) and hands off to Computer Organization and Architecture at register-level design.",
+        "description": "Start with a wire that can say one of two things, and learn to build a computer with it — that is this book, told plain. Meet the two levels (binary numbers and codes), the laws the wires obey (Boolean algebra, from the axioms to duality), and the map that shrinks any circuit to its cheapest shape (Karnaugh maps, NAND/NOR, don’t-cares, Quine-McCluskey). Then watch the little machines assemble: adders and converters, decoders, multiplexers, ROM and PLA; flip-flops that remember; counters that hop their rings; registers and the memory unit; the honest audit of what happens when the clock leaves the room; and the modern ladder to HDLs and FPGAs. At the end stands the doorstep machine — a real stored-program computer of thirty-five flip-flops you can count on one page. Cross-references Arithmetic and Number Systems (number theory), Mathematical Logic (proof theory) and hands off to Computer Organization and Architecture at register-level design.",
         "status": "complete",
         "chaptersPlanned": 10,
         "chaptersWritten": 10,
@@ -30149,7 +30149,7 @@
             "number": 4,
             "slug": "combinational-design",
             "title": "Combinational Design",
-            "summary": "The design procedure as a discipline (specification → truth table → simplification → circuit), the arithmetic engine: half and full adders, subtractors and the borrow cascade, the multiplication and division algorithms at gate level (the shift-and-add discipline, the Booth signed reading — COA prices the architectural view), code converters, multilevel NAND/NOR circuits, and exclusive-OR and equivalence functions — the first circuits that genuinely compute.",
+            "summary": "Here the little reader meets the first circuits that genuinely compute. See the craft: a wish becomes a truth table, the maps shave it to its cheapest form, and gates wire the answer. Then watch it add (half and full adders, the borrow cascade), multiply and divide (the shift-and-add discipline and the Booth signed reading — COA prices the architectural view), translate between codes, and fold into NAND-only, NOR-only and exclusive-OR shapes — every step home-first, every number kept.",
             "status": "complete",
             "lessonsWritten": 6,
             "plannedLessons": [],
@@ -30161,8 +30161,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7037,
-                "readMins": 35,
+                "words": 7365,
+                "readMins": 37,
                 "concepts": [
                   "combinational circuits defined",
                   "the six-step design procedure",
@@ -30176,11 +30176,11 @@
                   "verification as the seventh step"
                 ],
                 "objectives": [
-                  "state a problem precisely enough to tabulate it",
-                  "derive the truth table and simplify every output",
-                  "read a cover back as English against the specification",
-                  "analyze a given circuit to its function, table and verbal description",
-                  "price a design under the five practical constraints"
+                  "state a problem so clearly that anyone could tabulate it",
+                  "derive the truth table and simplify every output column",
+                  "read a cover back as English and check it against the specification",
+                  "analyze a given circuit down to its function, its table and a plain sentence about it",
+                  "price a design honestly under the five practical constraints"
                 ],
                 "prerequisites": [
                   "dld-map-method-two-three-vars",
@@ -30224,8 +30224,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9754,
-                "readMins": 49,
+                "words": 9996,
+                "readMins": 50,
                 "concepts": [
                   "the half adder",
                   "the full adder and its two carry forms",
@@ -30238,10 +30238,10 @@
                   "the adder-subtractor"
                 ],
                 "objectives": [
-                  "derive the half and full adder from specification to circuit",
-                  "trace carries and borrows through a multi-bit chain bit by bit",
+                  "build the half adder and the full adder, step by step from words to circuit",
+                  "trace carries and borrows through a multi-bit chain, bit by bit",
                   "explain the two carry forms and the shared-XOR construction",
-                  "perform subtraction through complement addition and name the parts of the adder-subtractor"
+                  "subtract by adding complements, and name the parts of the adder-subtractor"
                 ],
                 "prerequisites": [
                   "dld-complements-and-signed-representation",
@@ -30289,8 +30289,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8139,
-                "readMins": 41,
+                "words": 8531,
+                "readMins": 43,
                 "concepts": [
                   "multiply and divide as microoperation sequences",
                   "shift-and-add multiplication",
@@ -30302,11 +30302,11 @@
                   "the all-combinational array alternative"
                 ],
                 "objectives": [
-                  "trace an unsigned multiplication cycle by cycle in the [A:Q] register machine",
-                  "apply the Booth pair rule and run a signed trace to its 2-complement product",
-                  "explain why Booth needs no sign correction",
-                  "trace a restoring division and read quotient and remainder",
-                  "price the array alternative against the sequence"
+                  "walk an unsigned multiplication through the [A:Q] register machine, cycle by cycle",
+                  "apply the Booth pair rule and carry a signed trace to its 2-complement product",
+                  "explain in plain words why Booth needs no sign correction",
+                  "walk a restoring division and read off quotient and remainder",
+                  "price the array alternative against the cycle sequence"
                 ],
                 "prerequisites": [
                   "dld-adders-subtractors",
@@ -30356,8 +30356,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8978,
-                "readMins": 45,
+                "words": 9108,
+                "readMins": 46,
                 "concepts": [
                   "code converters as compatibility circuits",
                   "BCD to excess-3 with don-t-care freedom",
@@ -30369,10 +30369,10 @@
                   "multilevel NOR"
                 ],
                 "objectives": [
-                  "tabulate a code converter and minimize all outputs over its care set",
+                  "tabulate a code converter and minimize every output over its care set",
                   "derive both XOR chains of the binary-Gray pair",
-                  "explain why the two converter directions have different don-t-cares",
-                  "transform a multilevel AND-OR circuit to NAND-only or NOR-only by the block method"
+                  "explain why the two converter directions carry different don-t-cares",
+                  "transform a multilevel AND-OR circuit to NAND-only or NOR-only with the block method"
                 ],
                 "prerequisites": [
                   "dld-binary-codes-and-storage-registers",
@@ -30416,8 +30416,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7803,
-                "readMins": 39,
+                "words": 8004,
+                "readMins": 40,
                 "concepts": [
                   "the XOR identity set",
                   "odd and even functions",
@@ -30428,10 +30428,10 @@
                   "the XOR family census across the book"
                 ],
                 "objectives": [
-                  "verify and use the eight XOR identities",
+                  "state and use the eight XOR identities on live points",
                   "build parity generation and checking for any word length",
                   "use XOR as a controlled inverter and tie it to complement arithmetic",
-                  "construct an equality detector from equivalence functions and count its hits"
+                  "build an equality detector from equivalence functions and count its hits"
                 ],
                 "prerequisites": [
                   "dld-canonical-standard-forms",
@@ -30478,8 +30478,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7376,
-                "readMins": 37,
+                "words": 7596,
+                "readMins": 38,
                 "concepts": [
                   "the unit census",
                   "the concept map",
@@ -30488,9 +30488,9 @@
                   "the GATE lens on unit 4"
                 ],
                 "objectives": [
-                  "re-derive the five seats flagship witnesses from memory",
+                  "re-derive the five seats’ flagship witnesses from memory",
                   "connect every cross-link of the unit concept map",
-                  "score honestly on the ten-question self-test with worked solutions",
+                  "score yourself honestly on the ten-question self-test with its worked solutions",
                   "plan a revision week around the Booth traces and the map quartets"
                 ],
                 "prerequisites": [
@@ -30536,13 +30536,13 @@
                 "termsDefined": 10
               }
             ],
-            "words": 49087
+            "words": 50600
           },
           {
             "number": 5,
             "slug": "msi-and-lsi-blocks",
             "title": "Combinational MSI and LSI Blocks",
-            "summary": "The medium-scale blocks real machines are built from: decoders and encoders (and the demux reading), multiplexers as data selectors (plus the Mux-realizes-any-function trick), magnitude comparators, binary parallel and decimal adders, and the programmable read-only memories — ROM and PLA as logic.",
+            "summary": "Meet the boxes real machines are built from. Decoders and encoders: one light comes on, and the picture runs backwards for the trip home. Multiplexers: many wires whisper, one chosen wire speaks — and the same selector can act out any function. Magnitude comparators judge which number is bigger, MSB-first. Adders do the arithmetic in binary and in tens (the decimal patch adds six). And ROM and PLA turn the truth table itself into the part: logic as memory.",
             "status": "complete",
             "lessonsWritten": 6,
             "plannedLessons": [],
@@ -30554,8 +30554,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7613,
-                "readMins": 38,
+                "words": 7867,
+                "readMins": 39,
                 "concepts": [
                   "the catalogue inversion: packages and wires replace gate counts",
                   "the decoder as a minterm factory",
@@ -30569,11 +30569,11 @@
                   "the demux = decoder + enable equivalence"
                 ],
                 "objectives": [
-                  "price a design in packages and wires instead of raw gate count",
-                  "trace any input row through a decoder one-hot or one-cold",
-                  "grow a wide decoder from enabled narrow ones and state the composition laws",
+                  "price a design in packages and wires, not in raw gate count",
+                  "trace any input row through a decoder, one-hot or one-cold",
+                  "grow a wide decoder from enabled narrow ones, and state the composition laws",
                   "realize any function of n variables as decoder taps plus one collector gate",
-                  "derive the ten BCD-to-decimal covers and audit their don't-care risk",
+                  "derive the ten BCD-to-decimal covers, and audit their don't-care risk",
                   "derive the priority-encoder equations from the highest-index-wins law",
                   "route data with the demux law Yi = D·mi"
                 ],
@@ -30620,8 +30620,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9903,
-                "readMins": 50,
+                "words": 10322,
+                "readMins": 52,
                 "concepts": [
                   "the addressable data switch: data lines carry the payload, selects carry the decision",
                   "the AND-OR skeleton and the select law Y = I(2s1+s0)",
@@ -30632,9 +30632,9 @@
                   "the quad 2-to-1: word-wide selection under one common select and enable"
                 ],
                 "objectives": [
-                  "read the 4-to-1 skeleton gate by gate and sample the select law on data word 1010",
+                  "read the 4-to-1 skeleton gate by gate, and sample the select law on the pinned data word 1010",
                   "wire any 3-variable function onto an 8-to-1 mux as its data word (Σm(0,1,3,6) = [1,1,0,1,0,0,1,0])",
-                  "derive the residual data lines from the four pair-readings and verify the word on all 8 rows",
+                  "derive the residual data lines from the four pair-readings, and verify the word on all 8 rows",
                   "apply the size law to shrink an (n+1)-variable realization to a 2^n-to-1 part",
                   "read the 74157-class quad as a word-pair selector and walk its E/S law on all four operating rows"
                 ],
@@ -30682,8 +30682,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8012,
-                "readMins": 40,
+                "words": 8126,
+                "readMins": 41,
                 "concepts": [
                   "two jobs of judgement: compare and count in tens",
                   "the 1-bit comparator cell and the exactly-one law",
@@ -30745,8 +30745,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7887,
-                "readMins": 39,
+                "words": 8129,
+                "readMins": 41,
                 "concepts": [
                   "stop wiring gates: program the wires",
                   "logic as memory — the two honest readings of one fabric",
@@ -30759,12 +30759,12 @@
                   "the honest XOR case: no discount for the checkerboard"
                 ],
                 "objectives": [
-                  "read a ROM two honest ways — truth-table engine and storage unit",
+                  "read a ROM two honest ways — as a truth-table engine and as a storage unit",
                   "run the sizing arithmetic in both directions (words/width/bits)",
                   "walk the flagship 8x4 census word by word and verify gates vs memory agree 8/8",
-                  "retell the 4.4 converter as a ten-word ROM and compare the asks",
+                  "retell the 4.4 converter as a ten-word ROM, and compare what each approach asks of you",
                   "derive the (G1, G0) PLA pair, its four shared product terms and its program table",
-                  "state the permanence ladder and why programming is always a hardware procedure"
+                  "state the permanence ladder, and say why programming is always a hardware procedure"
                 ],
                 "prerequisites": [
                   "dld-decoders-encoders",
@@ -30810,8 +30810,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10034,
-                "readMins": 50,
+                "words": 10299,
+                "readMins": 51,
                 "concepts": [
                   "the iterative method and the escape from the 512-row classical table",
                   "the 74283 as the MSI archetype",
@@ -30823,12 +30823,12 @@
                   "the 16-bit chain and the block-level ripple"
                 ],
                 "objectives": [
-                  "replace the 512-row table with the eight-row cell and trust the 256/256 census",
-                  "state the delay model honestly and compare ripple stages against look-ahead levels",
-                  "derive the C2 expansion and read its three routes on all 32 witness rows",
+                  "swap the 512-row table for the eight-row cell and trust the 256/256 census",
+                  "state the delay model honestly and weigh ripple stages against look-ahead levels",
+                  "derive the C2 expansion and walk its three routes on all 32 witness rows",
                   "convert BCD to excess-3 with one adder and the constant 0011 (all ten digits, carry always 0)",
                   "re-read the 3-block BCD adder as two 74283-class packages plus correction gates (200/200)",
-                  "print the package census and price wider builds in packages plus wires"
+                  "print the package census and price the wider builds in packages plus wires"
                 ],
                 "prerequisites": [
                   "dld-magnitude-comparators-decimal-adders",
@@ -30876,8 +30876,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9456,
-                "readMins": 47,
+                "words": 9680,
+                "readMins": 48,
                 "concepts": [
                   "the unit census: five seats, five engine-verified flagships",
                   "the concept map: the decoder headwater, the XNOR bloodline, the package compositions",
@@ -30886,10 +30886,10 @@
                   "the doorstep to sequential logic: circuits that remember"
                 ],
                 "objectives": [
-                  "recite the unit census and match each flagship to its engine verdict",
-                  "walk the concept map edge by edge and name the bridge each edge carries",
-                  "take the ten-question self-test cold and grade yourself against the pinned witnesses",
-                  "schedule the week: drill the residual method and the BCD traces, keep the censuses"
+                  "say the unit census from memory and match each flagship to its engine verdict",
+                  "walk the concept map edge by edge and name what each bridge carries",
+                  "take the ten-question self-test cold, then grade yourself against the pinned witnesses",
+                  "plan the week: drill the residual method and the BCD traces, keep the censuses"
                 ],
                 "prerequisites": [
                   "dld-decoders-encoders",
@@ -30927,13 +30927,13 @@
                 "termsDefined": 6
               }
             ],
-            "words": 52905
+            "words": 54423
           },
           {
             "number": 6,
             "slug": "sequential-logic",
             "title": "Sequential Logic",
-            "summary": "Circuits that remember: flip-flops (SR, JK, D, T) and their triggering (edge versus level, the race problem), analysis of clocked sequential circuits (state tables and diagrams), state reduction and assignment, excitation tables, and the design procedure for counters — the craft that lifts machines from calculators to state-keepers.",
+            "summary": "Now the circuits learn to remember. Flip-flops are the little boxes that hold one bit (SR, JK, D, T — and the clock edge that keeps them honest). Analysis reads a machine forwards; state reduction shrinks it; state assignment names its states cheaply. Then the whole arrow runs backwards: excitation tables, six maps, and a counter that hops its ring one pulse at a time — with the unused-state audit that keeps it from ever getting lost.",
             "status": "complete",
             "lessonsWritten": 5,
             "plannedLessons": [],
@@ -30945,8 +30945,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 13347,
-                "readMins": 67,
+                "words": 13665,
+                "readMins": 68,
                 "concepts": [
                   "the memoryless ceiling: why combinational machines cannot remember",
                   "the sequential block diagram: combinational circuit plus memory elements plus the feedback path",
@@ -30957,10 +30957,10 @@
                   "the 8-route flip-flop conversion census: gate by Q or feed the XOR"
                 ],
                 "objectives": [
-                  "state the sequential block diagram and define state, synchronous and asynchronous",
-                  "derive the SR latch census on all 4 input pairs and explain the forbidden pair and the release race",
+                  "state the sequential block diagram, and define state, synchronous and asynchronous",
+                  "derive the SR latch census on all 4 input pairs, and explain the forbidden pair and the release race",
                   "derive all four characteristic equations from their tables (RS S+R′Q with SR=0, JK JQ′+K′Q on 8 rows, D, T XOR)",
-                  "explain the race-around condition and how master-slave and edge-triggered constructions each kill it",
+                  "explain the race-around condition, and how master-slave and edge-triggered constructions each kill it",
                   "use direct inputs to force an initial state on all 8 (J,K,CP) combinations",
                   "derive all 8 conversion wirings between the SR, JK, D and T families"
                 ],
@@ -31012,8 +31012,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9641,
-                "readMins": 48,
+                "words": 10011,
+                "readMins": 50,
                 "concepts": [
                   "analysis as design run backwards: the four instruments",
                   "the double-1 detector flagship DA=xB, DB=x, y=xB and its 8-row state table",
@@ -31025,12 +31025,12 @@
                   "unreachable states as synthesis don’t-cares"
                 ],
                 "objectives": [
-                  "state the census law (m flip-flops and n inputs give 2^m rows and 2^n columns)",
+                  "state the census law: m flip-flops give 2^m state rows and n inputs give 2^n columns",
                   "derive the detector state table on all 8 rows and read its run-of-1s law",
-                  "translate between state table, state diagram and state equations in both directions",
-                  "analyse a JK machine by substituting its input functions into the characteristic equation",
+                  "translate both ways between state table, state diagram and state equations",
+                  "analyse a JK machine: substitute its input functions into the characteristic equation",
                   "re-encode a Mealy detector as a Moore machine and predict the one-clock output shift",
-                  "identify unreachable states and state when their rows are don’t-cares"
+                  "identify unreachable states and say when their rows are don’t-cares"
                 ],
                 "prerequisites": [
                   "dld-flip-flops-triggering",
@@ -31079,8 +31079,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 11703,
-                "readMins": 59,
+                "words": 11979,
+                "readMins": 60,
                 "concepts": [
                   "the two independent cost levers: fewer states and smarter codes",
                   "the equivalence law and the partition-refinement procedure",
@@ -31091,7 +31091,7 @@
                   "unused codes after assignment as don’t-cares with an audit duty"
                 ],
                 "objectives": [
-                  "state the equivalence law and refine a partition to stability",
+                  "state the equivalence law and refine a partition until it is stable",
                   "merge equivalent states and verify the reduction on a witness input sequence",
                   "count the distinct assignments with N!/((N-S)!*2^m*m!)",
                   "price a reduced machine under D flip-flops for all canonical assignments and pick the winner",
@@ -31146,7 +31146,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 12766,
+                "words": 12794,
                 "readMins": 64,
                 "concepts": [
                   "the condensed design procedure as the sequential twin of 4.1’s six-step discipline",
@@ -31212,8 +31212,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 12442,
-                "readMins": 62,
+                "words": 12728,
+                "readMins": 64,
                 "concepts": [
                   "the unit census: five seats, five engine-verified flagships",
                   "the concept map: latch to characteristic table to state equation to design pipeline",
@@ -31224,8 +31224,8 @@
                   "the doorstep to registers, counters and the memory unit"
                 ],
                 "objectives": [
-                  "recite the unit census and match each flagship to its engine verdict",
-                  "walk the concept map edge by edge and name the bridge each edge carries",
+                  "say the unit census from memory and match each flagship to its engine verdict",
+                  "walk the concept map edge by edge and name what each edge carries",
                   "take the ten-question self-test cold and grade yourself against the pinned witnesses",
                   "schedule the week: drill the conversion census and the pricing table, keep the detector and the Gray cycle"
                 ],
@@ -31267,13 +31267,13 @@
                 "termsDefined": 7
               }
             ],
-            "words": 59899
+            "words": 61177
           },
           {
             "number": 7,
             "slug": "registers-counters-memory",
             "title": "Registers, Counters and the Memory Unit",
-            "summary": "The register family (shift registers, universal registers, the ripple-versus-synchronous counter census and their timing), the memory unit at logic level (RAM cells, memory arrays, read/write cycles), and the register-transfer language that describes machines moving data — the doorstep to Computer Organization and Architecture.",
+            "summary": "Now the little machines learn to move and to remember. Registers slide their bits along the row; counters ripple or march together (and the timing decides which); the memory unit keeps whole words of bits, one address at a time. And the register-transfer language writes it all down — the doorstep to Computer Organization and Architecture.",
             "status": "complete",
             "lessonsWritten": 6,
             "plannedLessons": [],
@@ -31285,8 +31285,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 11164,
-                "readMins": 56,
+                "words": 11454,
+                "readMins": 57,
                 "concepts": [
                   "the register as a bank of flip-flops plus the gates that effect their transition",
                   "the latch-versus-register honesty: pulse duration versus pulse transition",
@@ -31297,10 +31297,10 @@
                   "the serial adder flagship: one full adder plus one carry flip-flop"
                 ],
                 "objectives": [
-                  "state the broadest register definition and the latch-versus-register distinction",
+                  "state the broadest register definition, and tell a latch from a register at sight",
                   "derive the parallel-load mux law and verify it on the 32-row census",
                   "trace the witness word 1011 through a zeroed shift register pulse by pulse",
-                  "narrate a serial transfer and prove the circulation law restores the sender",
+                  "narrate a serial transfer and prove the circulation law brings the sender home",
                   "run the universal register through all four modes on the pinned witness trace",
                   "walk the serial adder on 0111+0011 and read the overflow witness on 1011+0110"
                 ],
@@ -31349,8 +31349,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 11136,
-                "readMins": 56,
+                "words": 11391,
+                "readMins": 57,
                 "concepts": [
                   "the counter defined: a register that walks a predetermined sequence",
                   "the ripple family: neighbour-clocked flip-flops and the four-fall witness",
@@ -31361,12 +31361,12 @@
                   "parallel-load counters and the ripple-carry output"
                 ],
                 "objectives": [
-                  "define the two counter families and their honest trade",
-                  "trace the 16/16 ripple census and narrate the four-fall witness 0111 to 1000",
-                  "compute worst-case settling for ripple and synchronous routes",
-                  "wire and audit the BCD ripple decode-and-clear including its transient",
+                  "define the two counter families and state their honest trade",
+                  "trace the 16/16 ripple census and tell the four-fall witness 0111 to 1000",
+                  "compute the worst-case settling time for the ripple and synchronous routes",
+                  "wire and audit the BCD ripple decode-and-clear, transient included",
                   "derive the up-down T law and run the mixed-mode witness",
-                  "verify the BCD D-quartet on 10/10 transitions and audit the six unused codes"
+                  "verify the BCD D-quartet on 10/10 transitions and audit its six unused codes"
                 ],
                 "prerequisites": [
                   "dld-register-family-shift-registers",
@@ -31412,8 +31412,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10534,
-                "readMins": 53,
+                "words": 10778,
+                "readMins": 54,
                 "concepts": [
                   "operational versus storage registers; the memory unit as banked storage",
                   "RAM honestly named read-write memory; the ROM distinction",
@@ -31424,12 +31424,12 @@
                   "the coincident-current law of the magnetic-core honesty"
                 ],
                 "objectives": [
-                  "state the two-control-two-register interface (MAR, MBR, read, write)",
-                  "derive the binary-cell census and the shared-select economy",
-                  "size the address bits and decoder literals for the pinned word counts",
+                  "say the two-control, two-register interface — MAR, MBR, read, write",
+                  "build the binary-cell census and see the shared-select economy",
+                  "count the address bits and decoder literals for the pinned word counts",
                   "walk the 4x3 write-then-read witness address by address",
                   "compute the 16Kx8 expansion on both bit ledgers",
-                  "explain the core plane and its destructive read with the rewrite cycle"
+                  "tell the core plane story — its destructive read and its rewrite cycle"
                 ],
                 "prerequisites": [
                   "dld-rom-pla-logic-as-memory",
@@ -31474,8 +31474,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10934,
-                "readMins": 55,
+                "words": 11261,
+                "readMins": 56,
                 "concepts": [
                   "the notation wall: why logic diagrams stop communicating",
                   "the statement grammar: control function, colon, microoperation",
@@ -31486,11 +31486,11 @@
                   "the doubling program and the truncation-overflow witness"
                 ],
                 "objectives": [
-                  "read a register-transfer statement aloud with its two-clause timing semantics",
-                  "apply the grammar census to name registers and conditional transfers",
-                  "price the bus economy against private wiring",
-                  "execute the arithmetic census including the 2’s-complement subtraction route",
-                  "distinguish shl, shr, cil and cir on the witness word 1011",
+                  "read a register-transfer statement out loud, with both of its timing conditions",
+                  "use the grammar census to name registers and write conditional transfers",
+                  "price the bus against private wiring, and say why the bus wins",
+                  "run the arithmetic census, including the 2’s-complement subtraction route",
+                  "tell shl, shr, cil and cir apart on the witness word 1011",
                   "trace the two-line doubling program and name the overflow flag"
                 ],
                 "prerequisites": [
@@ -31539,8 +31539,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 11244,
-                "readMins": 56,
+                "words": 11520,
+                "readMins": 58,
                 "concepts": [
                   "the timing-signal problem: one-interval, distinguishable, repeating phases",
                   "the ring counter: the circulating 1 and the zero-decoder economy",
@@ -31551,12 +31551,12 @@
                   "word-time, duty and the frequency-division census"
                 ],
                 "objectives": [
-                  "state the three requirements of a timing signal",
-                  "trace the ring counter and audit its orbit census",
-                  "trace the Johnson walk and name its two-orbit lockout duty",
-                  "build the boundary decode table and the four-literal uniform decodes",
-                  "design the 3-bit mod-6 Johnson end to end with its correction",
-                  "compute the duty and frequency-division censuses for a counter"
+                  "state the three rules a timing signal must obey",
+                  "trace the ring counter’s walk and audit its orbit census",
+                  "trace the Johnson walk and name its lockout duty across two orbits",
+                  "build the boundary decode table, with the four-literal decodes for the uniform states",
+                  "design the 3-bit mod-6 Johnson end to end, guard gate included",
+                  "compute a counter’s duty and frequency-division censuses"
                 ],
                 "prerequisites": [
                   "dld-ripple-versus-synchronous-counters",
@@ -31602,8 +31602,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 14526,
-                "readMins": 73,
+                "words": 14921,
+                "readMins": 75,
                 "concepts": [
                   "the unit census: five seats, five engine-verified flagships",
                   "the concept map: flip-flop to register to counter to memory to language to timing",
@@ -31614,11 +31614,11 @@
                   "the doorstep: asynchronous circuits, HDL, the register-transfer machine"
                 ],
                 "objectives": [
-                  "recite the unit census and match each flagship to its engine verdict",
-                  "walk the concept map edge by edge and name the bridge each edge carries",
-                  "trace the three bloodlines through the unit and into the shelf",
-                  "take the ten-question self-test cold and grade against the pinned witnesses",
-                  "schedule the week: drill the decode table and expansion arithmetic, keep the traces"
+                  "recite the unit census out loud and match each flagship to its engine verdict",
+                  "walk the concept map edge by edge and name what each edge carries",
+                  "trace the three bloodlines through the unit and out to the shelf",
+                  "take the ten-question self-test cold and grade yourself against the pinned witnesses",
+                  "plan the week: drill the decode table and the expansion arithmetic, keep the traces"
                 ],
                 "prerequisites": [
                   "dld-register-family-shift-registers",
@@ -31657,13 +31657,13 @@
                 "termsDefined": 12
               }
             ],
-            "words": 69538
+            "words": 71325
           },
           {
             "number": 8,
             "slug": "asynchronous-circuits",
             "title": "Asynchronous and Pulse-Mode Circuits",
-            "summary": "Designing without the clock: asynchronous circuits and their timing hazards (races and the essential hazard census), analysis of asynchronous fundamental-mode circuits, pulse-mode design, and the honest engineering trade — why the synchronous discipline won, and where asynchronous still earns its keep.",
+            "summary": "Now the clock leaves the room. Circuits must be right at every instant: the flow table names every resting spot, races are calmed by neighbourly state names, and hazards are caught by counting. Pulse mode keeps a small clock for handshakes — and the honest trade shows why the big clock usually wins, and where going clockless still earns its keep.",
             "status": "complete",
             "lessonsWritten": 4,
             "plannedLessons": [],
@@ -31675,8 +31675,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 11551,
-                "readMins": 58,
+                "words": 11833,
+                "readMins": 59,
                 "concepts": [
                   "the async block diagram: memory as time-delay devices in the feedback paths",
                   "the excitation-variable view: Y the excitation, y the secondary, stability iff Y = y",
@@ -31687,10 +31687,10 @@
                   "the oscillation witness: a column with no stable state"
                 ],
                 "objectives": [
-                  "state the async block diagram and the combinational-with-feedback framing",
-                  "label feedback paths and define stability cell by cell",
+                  "state the async block diagram in plain words: a combinational circuit with feedback",
+                  "label the feedback paths and test stability cell by cell",
                   "count total states with the 2^n x 2^m census",
-                  "recite the two fundamental-mode laws and the pulse-mode contrast",
+                  "recite the two fundamental-mode promises and the pulse-mode contrast",
                   "walk the SR-latch census column by column and name the memory column",
                   "prove the oscillation witness and connect it to 6.1’s race-around"
                 ],
@@ -31741,8 +31741,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10295,
-                "readMins": 51,
+                "words": 10586,
+                "readMins": 53,
                 "concepts": [
                   "the race defined: two secondaries commanded to change simultaneously",
                   "non-critical versus critical: the order-sensitivity taxonomy",
@@ -31753,12 +31753,12 @@
                   "the combinational cousins: static-1, static-0 and dynamic hazards with the consensus cure"
                 ],
                 "objectives": [
-                  "define a race and explain why physical delay equality is impossible",
-                  "classify a race from its two variable orders using the honest taxonomy",
-                  "construct a race-free coding for a state-transition cycle",
-                  "narrate the essential-hazard double transition and its delay-order cure",
-                  "apply the consensus term to a static-1 hazard and prove its 8-row redundancy",
-                  "state the static-0 dual and name the dynamic hazard"
+                  "define a race, and explain why no two physical delays can ever be made equal",
+                  "classify a race from its two variable orders, using the honest taxonomy",
+                  "build a race-free coding for a state-transition cycle",
+                  "narrate the essential-hazard double transition, and its delay-order cure",
+                  "apply the consensus term to a static-1 hazard, and prove its 8-row redundancy",
+                  "state the static-0 dual, and name the dynamic hazard"
                 ],
                 "prerequisites": [
                   "dld-designing-without-the-clock",
@@ -31805,7 +31805,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 12037,
+                "words": 12090,
                 "readMins": 60,
                 "concepts": [
                   "the six-step analysis procedure: from labelled loops to the flow table",
@@ -31870,7 +31870,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 12516,
+                "words": 12554,
                 "readMins": 63,
                 "concepts": [
                   "the unit census: three seats, three engine-verified flagships",
@@ -31924,13 +31924,13 @@
                 "termsDefined": 10
               }
             ],
-            "words": 46399
+            "words": 47063
           },
           {
             "number": 9,
             "slug": "programmable-and-modern-logic",
             "title": "Programmable and Modern Logic",
-            "summary": "The modern arc the classic chapters door into: hardware description languages (Verilog/VHDL structure and the RTL idea), the programmable ladder from PLA/PAL to CPLD and FPGA (the look-up-table idea), the synthesis flow, and a census of how real digital products are built today — with the logic-verification craft named.",
+            "summary": "The modern workshop. First, a language that describes circuits as text (HDL — the recipe you can test before you bake). Then the programmable ladder: PLA to PAL to CPLD to FPGA, chips that wake up blank and become whatever you write. Then the synthesis flow that turns your words into wired gates — and the verification craft that checks every answer before the chip ships.",
             "status": "complete",
             "lessonsWritten": 4,
             "plannedLessons": [],
@@ -31942,8 +31942,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8440,
-                "readMins": 42,
+                "words": 8636,
+                "readMins": 43,
                 "concepts": [
                   "the RTL idea: registers and the combinational clouds between them, written as code",
                   "the standards census: Verilog IEEE 1364 with the 1364.1 synthesis subset, SystemVerilog IEEE 1800, VHDL IEEE 1076",
@@ -31955,10 +31955,10 @@
                 ],
                 "objectives": [
                   "state the RTL trio and match it to 7.4’s register-transfer notation",
-                  "classify an HDL excerpt as structural, dataflow or behavioural",
+                  "classify any HDL excerpt as structural, dataflow or behavioural",
                   "read a posedge block and count the flip-flops it infers",
-                  "derive the counter next-state equations from the always block",
-                  "separate the synthesizable subset from simulation-only constructs",
+                  "derive the counter’s next-state equations from the always block",
+                  "separate the synthesizable subset from the simulation-only constructs",
                   "explain why an HDL is a specification of hardware, not a program"
                 ],
                 "prerequisites": [
@@ -32008,8 +32008,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8295,
-                "readMins": 41,
+                "words": 8494,
+                "readMins": 42,
                 "concepts": [
                   "the PLA: programmable AND plane and programmable OR plane, the shared product-term economy",
                   "the 82S100 census: 16 inputs x 48 product terms x 8 outputs",
@@ -32021,7 +32021,7 @@
                   "the ladder census: which rung still wins which job"
                 ],
                 "objectives": [
-                  "program a small PLA from a two-output function pair and count the distinct product terms",
+                  "program a small PLA from a two-output function pair, and count the distinct product terms it needs",
                   "state the PAL trade against the PLA in one sentence each way",
                   "place the CPLD between the PAL and the FPGA on the ladder",
                   "compute LUT bit counts and mux-tree sizes with the 2^k laws",
@@ -32075,8 +32075,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9570,
-                "readMins": 48,
+                "words": 9818,
+                "readMins": 49,
                 "concepts": [
                   "the 7-station flow: elaboration, synthesis, technology mapping, placement, routing, static timing, bitstream",
                   "the arithmetic of mapping: the full adder as a one-bit 2-LUT slice",
@@ -32087,7 +32087,7 @@
                   "mappings followed by verifiers: the flow as a chain of proof obligations"
                 ],
                 "objectives": [
-                  "recite the seven stations and name each station’s verifier",
+                  "list the seven stations and name each station’s verifier",
                   "map a full adder onto two 4-LUTs by hand",
                   "scale the LUT count and carry depth for n-bit ripple adders",
                   "compute the timing budget of a ripple chain and state the pipelining trade",
@@ -32143,8 +32143,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8761,
-                "readMins": 44,
+                "words": 9042,
+                "readMins": 45,
                 "concepts": [
                   "the unit census: three seats, three engine-verified flagships",
                   "the concept map: notation to code to fabric to bitstream",
@@ -32155,10 +32155,10 @@
                   "the doorstep: ch.10’s whole-book map and COA’s data path"
                 ],
                 "objectives": [
-                  "recite the unit census and match each flagship to its engine verdict",
+                  "say the unit census from memory and match each flagship to its engine verdict",
                   "walk the concept map edge by edge and name each bridge",
                   "trace the three bloodlines through the unit and into the shelf",
-                  "take the ten-question self-test cold and grade honestly",
+                  "take the ten-question self-test cold and grade yourself honestly",
                   "schedule the week’s drills against the censuses"
                 ],
                 "prerequisites": [
@@ -32202,13 +32202,13 @@
                 "termsDefined": 11
               }
             ],
-            "words": 35066
+            "words": 35990
           },
           {
             "number": 10,
             "slug": "the-synthesis-and-the-doorstep",
             "title": "The Synthesis and the Doorstep",
-            "summary": "The closing synthesis: the whole map from axiom to register-transfer (one page from Huntington’s postulates to a data path), the craft census (K-map groupings, counter design, timing analysis at gate-exam level), and the doorstep — Computer Organization and Architecture takes the register-level machine and builds the processor; Theory of Computation asks what such machines can never do.",
+            "summary": "The last chapter puts the whole book on one page: the map from one tiny law to a working data path, the craft census that prices every trick you now own, and the doorstep machine — a real stored-program computer of thirty-five flip-flops that loads a word, doubles it, stores it and stops. Cross it, and the next shelf builds the processor.",
             "status": "complete",
             "lessonsWritten": 3,
             "plannedLessons": [],
@@ -32220,8 +32220,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10366,
-                "readMins": 52,
+                "words": 10651,
+                "readMins": 53,
                 "concepts": [
                   "the whole-book census: 10 chapters, 52 lessons, each layer named with its own lesson numbers",
                   "the layer census: binary systems, Boolean algebra, simplification, combinational design, sequential logic, the clockless edge, the modern arc, the machine",
@@ -32232,9 +32232,9 @@
                   "the map as a reading order: each layer assumed the one below"
                 ],
                 "objectives": [
-                  "recite the seven layers in order with their home chapters",
+                  "say the seven layers in order and name each one’s home chapters",
                   "walk any one layer’s census with its own lesson numbers",
-                  "state the bridge sentence between adjacent layers",
+                  "say the bridge sentence between any two neighbouring layers",
                   "audit a half-adder down all seven layers, from P1-P6 to a data-path slice",
                   "explain why the map is a reading order, not a menu"
                 ],
@@ -32284,8 +32284,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10737,
-                "readMins": 54,
+                "words": 10998,
+                "readMins": 55,
                 "concepts": [
                   "five crafts, five flagships: the map method, counter design, timing analysis, number-system arithmetic, the modern arm",
                   "the flagship minimisation: two 4-cell groups, the wrapping group, the XNOR punchline",
@@ -32296,12 +32296,12 @@
                   "the census table: each craft mapped to its home chapter and its drill"
                 ],
                 "objectives": [
-                  "minimise a 4-variable function on the map and read the wrap law honestly",
-                  "build a mod-6 counter’s excitation table and audit the unused pair",
-                  "price a register-to-register path through gate delays and setup",
-                  "subtract in 2’s complement and explain why the carry is discarded",
-                  "route a small RTL excerpt through the synthesis flow’s stations with each verifier named",
-                  "take the census as the exam’s numerical register"
+                  "minimise a 4-variable function on the map, group by powers of two, and read the wrap law honestly",
+                  "build a mod-6 counter’s excitation table, then audit the unused pair with the equations",
+                  "price a register-to-register path — add the gate delays, then add the setup",
+                  "subtract in 2’s complement and explain, in plain words, why the carry is discarded",
+                  "route a small RTL excerpt through the synthesis flow’s stations, naming each verifier",
+                  "carry the census in your head as the exam’s numerical register"
                 ],
                 "prerequisites": [
                   "dld-the-map-from-axioms-to-data-paths",
@@ -32348,7 +32348,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 11337,
+                "words": 11367,
                 "readMins": 57,
                 "concepts": [
                   "the register census: PC, IR, MAR, MDR, ACC plus the ALU and the control unit",
@@ -32407,7 +32407,7 @@
                 "termsDefined": 12
               }
             ],
-            "words": 32440
+            "words": 33016
           }
         ]
       },
@@ -117238,13 +117238,13 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 760,
-      "totalLines": 962568,
+      "srcFilesTracked": 761,
+      "totalLines": 963560,
       "byArea": {
-        "src/app (routes, pages)": 3735,
-        "other": 16747,
-        "src/components/library (reader platform)": 9402,
-        "src/components/ui (shadcn primitives)": 5444,
+        "src/app (routes, pages)": 4280,
+        "other": 16764,
+        "src/components/library (reader platform)": 9826,
+        "src/components/ui (shadcn primitives)": 5450,
         "src/data/library (content model + books)": 916357,
         "src/hooks": 214,
         "src/lib": 10669
@@ -117267,12 +117267,12 @@
           "lines": 745
         },
         {
-          "file": "book-view.tsx",
-          "lines": 501
+          "file": "lesson-view.tsx",
+          "lines": 589
         },
         {
-          "file": "lesson-view.tsx",
-          "lines": 475
+          "file": "book-view.tsx",
+          "lines": 501
         },
         {
           "file": "home-view.tsx",
@@ -117283,20 +117283,20 @@
           "lines": 391
         },
         {
+          "file": "site-chrome.tsx",
+          "lines": 368
+        },
+        {
           "file": "flashcards.tsx",
           "lines": 367
         },
         {
           "file": "liquid-glass.tsx",
-          "lines": 333
-        },
-        {
-          "file": "site-chrome.tsx",
-          "lines": 318
+          "lines": 348
         },
         {
           "file": "command-palette.tsx",
-          "lines": 303
+          "lines": 337
         },
         {
           "file": "highlight-store.ts",
@@ -117309,6 +117309,10 @@
         {
           "file": "sticky-store.ts",
           "lines": 215
+        },
+        {
+          "file": "theme-switcher.tsx",
+          "lines": 195
         },
         {
           "file": "glossary-view.tsx",
@@ -117327,12 +117331,12 @@
           "lines": 81
         },
         {
-          "file": "bits.tsx",
-          "lines": 65
+          "file": "on-this-page.tsx",
+          "lines": 78
         },
         {
-          "file": "on-this-page.tsx",
-          "lines": 62
+          "file": "bits.tsx",
+          "lines": 65
         },
         {
           "file": "reading-progress.tsx",
@@ -234085,6 +234089,1220 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "93762cfe85163c027483631a678d9e6369b6e77a",
+      "short": "93762cfe",
+      "date": "2027-01-01 05:29",
+      "message": "cs RUN 79 ledgers: algorithms ch.9 'The Limits and the Frontier' CLOSED COMPLETE 7 of 7 recorded — WORKLOG run entry + push record (both twins), PROGRESS +csRun79 (both twins), SOURCE_LOG +cs-alg-ch09-ground (both twins), DETAILED_LOG run line (both twins), the CS pointer re-pointed to RUN 80 (finish the algorithms book: the three debt-first riders, then ch.10 'The Synthesis and the Doorstep' whole + the book close; the pointer STAYS on algorithms per the whole-book law's time-budget valve), WORK_INVENTORY regenerated on the closed tree. No token in any file.",
+      "filesChanged": 10,
+      "insertions": 1001,
+      "deletions": 412,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 93,
+          "del": 2
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 93,
+          "del": 2
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 745,
+          "del": 404
+        }
+      ]
+    },
+    {
+      "sha": "d7b28b8d5ceb229931caf87d7a199005f386857c",
+      "short": "d7b28b8d",
+      "date": "2027-01-01 05:29",
+      "message": "cs RUN 79 wip mirror: the 21 staged seat part files (part-alg01a..07c) banked beside the specs, pin engine, verifier and reference extracts in docs/research/algo-ch09-wip/ for audit. No token in any file.",
+      "filesChanged": 21,
+      "insertions": 6632,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/algo-ch09-wip/part-alg01-a.ts",
+          "add": 339,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/part-alg01-b.ts",
+          "add": 216,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/part-alg01-c.ts",
+          "add": 250,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/part-alg02-a.ts",
+          "add": 429,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/part-alg02-b.ts",
+          "add": 469,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/part-alg02-c.ts",
+          "add": 349,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/part-alg03-a.ts",
+          "add": 125,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/part-alg03-b.ts",
+          "add": 246,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/part-alg03-c.ts",
+          "add": 154,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/part-alg04-a.ts",
+          "add": 373,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/part-alg04-b.ts",
+          "add": 565,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/part-alg04-c.ts",
+          "add": 313,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/part-alg05-a.ts",
+          "add": 493,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/part-alg05-b.ts",
+          "add": 483,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/part-alg05-c.ts",
+          "add": 339,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/part-alg06-a.ts",
+          "add": 372,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/part-alg06-b.ts",
+          "add": 162,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/part-alg06-c.ts",
+          "add": 259,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/part-alg07-a.ts",
+          "add": 251,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/part-alg07-b.ts",
+          "add": 268,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/part-alg07-c.ts",
+          "add": 177,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "443f39f58519c9e781a063b622d5288edf3bb9bb",
+      "short": "443f39f5",
+      "date": "2027-01-01 08:16",
+      "message": "eli5 retrofit lane: RUN 13 digital-logic-design ch.4 'Combinational Design' closed COMPLETE 6 of 6 — the wave 3-for-6 first-try green (dld42/45/4R; dld43/45 landed on relaunch-1 after empty gateway deaths; dld41 on relaunch-2 after two empty deaths), dld44 orchestrator direct-written after THREE empty gateway deaths (+130 over floor, four 'In five-year-old words' glosses added: the translator friend, the mirror friendship, the costume change, NOR's opposite day); +1,513 words across the chapter (7365/9996/8531/9108/8004/7596 over floors 7037/9754/8139/8978/7803/7376), chapter summary re-voiced in the tail (see-wire-spend walk); gates: per-seat stitched census 6/6 PASS, assembled ch-04.ts 489,617 bytes, chapter verifier 145/145 ALL GREEN, scoped tsc 0, eslint 0, lib:pack + lib:check PASS (269 books / 1239 lessons), battery 12/12 across two runs on the dev instrument (quiz 5/5 on seated keys x6, mobile 390 overflow 0 x6, console 0 x6, eli5-markers 2-10 — the marker bar CAUGHT dld45/dld4R missing the gloss phrase and they were glossed at source; dld41's first-run FAIL was a hydration timing artifact, re-run green); the dev poisoned-cache family ridden again (corrupted turbopack cache + zombie next-server on 3000: full .next/dev wipe + kill, fresh compile serves 200); ch.4 banked pins re-banked this fire (census-before.json + 6 pins files lost to a box recycle between fires); the chapter is gated",
+      "filesChanged": 25,
+      "insertions": 7803,
+      "deletions": 645,
+      "files": [
+        {
+          "path": "docs/research/eli5-dld-ch04-wip/SPEC-CORE.md",
+          "add": 152,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch04-wip/census-before.json",
+          "add": 552,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch04-wip/header.txt",
+          "add": 355,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch04-wip/manifest.txt",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch04-wip/part-eli5-dld41.ts",
+          "add": 516,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch04-wip/part-eli5-dld42.ts",
+          "add": 1009,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch04-wip/part-eli5-dld43.ts",
+          "add": 929,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch04-wip/part-eli5-dld44.ts",
+          "add": 1029,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch04-wip/part-eli5-dld45.ts",
+          "add": 1065,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch04-wip/part-eli5-dld4R.ts",
+          "add": 831,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch04-wip/pins-dld41.txt",
+          "add": 79,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch04-wip/pins-dld42.txt",
+          "add": 106,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch04-wip/pins-dld43.txt",
+          "add": 96,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch04-wip/pins-dld44.txt",
+          "add": 97,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch04-wip/pins-dld45.txt",
+          "add": 85,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch04-wip/pins-dld4R.txt",
+          "add": 84,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch04-wip/spec-seat-dld41.md",
+          "add": 25,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch04-wip/spec-seat-dld42.md",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch04-wip/spec-seat-dld43.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch04-wip/spec-seat-dld44.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch04-wip/spec-seat-dld45.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch04-wip/spec-seat-dld4R.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch04-wip/tail.txt",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-04.ts",
+          "add": 645,
+          "del": 645
+        },
+        {
+          "path": "tsconfig.eli5-dld04.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "e59020a8f521b760e2a5e159432670480f2f4dac",
+      "short": "e59020a8",
+      "date": "2027-01-01 09:17",
+      "message": "eli5 retrofit lane: RUN 13 digital-logic-design ch.5 'Combinational MSI and LSI Blocks' closed COMPLETE 6 of 6 — the wave 3-for-6 first-try green (dld54/55/5R all +2.4-3.1%), dld51/52 landed on relaunch-2 after empty gateway deaths (+254/+419), dld53 orchestrator direct-written after THREE empty gateway deaths (+114 over floor, five 'In five-year-old words' glosses added: the seesaw judge, the spelling bee, the boxed ladder, big-brother/little-brother nibbles, the ten-grid nudger); +1,518 words across the chapter (7867/10322/8126/8129/10299/9680 over floors 7613/9903/8012/7887/10034/9456), chapter summary re-voiced in the tail (meet-the-boxes walk); gates: per-seat stitched census 6/6 PASS, assembled ch-05.ts 480 KB, chapter verifier 230/230 ALL GREEN, scoped tsc 0, eslint 0, lib:pack + lib:check PASS (269 books / 1239 lessons), battery 12/12 FIRST-TRY on the warm dev instrument (quiz 5/5 on seated keys x6, mobile 390 overflow 0 x6, console 0 x6, eli5-markers 4-30); the chapter is gated",
+      "filesChanged": 25,
+      "insertions": 5398,
+      "deletions": 602,
+      "files": [
+        {
+          "path": "docs/research/eli5-dld-ch05-wip/SPEC-CORE.md",
+          "add": 152,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch05-wip/census-before.json",
+          "add": 531,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch05-wip/header.txt",
+          "add": 157,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch05-wip/manifest.txt",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch05-wip/part-eli5-dld51.ts",
+          "add": 577,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch05-wip/part-eli5-dld52.ts",
+          "add": 613,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch05-wip/part-eli5-dld53.ts",
+          "add": 502,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch05-wip/part-eli5-dld54.ts",
+          "add": 576,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch05-wip/part-eli5-dld55.ts",
+          "add": 545,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch05-wip/part-eli5-dld5R.ts",
+          "add": 442,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch05-wip/pins-dld51.txt",
+          "add": 86,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch05-wip/pins-dld52.txt",
+          "add": 89,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch05-wip/pins-dld53.txt",
+          "add": 87,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch05-wip/pins-dld54.txt",
+          "add": 100,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch05-wip/pins-dld55.txt",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch05-wip/pins-dld5R.txt",
+          "add": 76,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch05-wip/spec-seat-dld51.md",
+          "add": 25,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch05-wip/spec-seat-dld52.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch05-wip/spec-seat-dld53.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch05-wip/spec-seat-dld54.md",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch05-wip/spec-seat-dld55.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch05-wip/spec-seat-dld5R.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch05-wip/tail.txt",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-05.ts",
+          "add": 602,
+          "del": 602
+        },
+        {
+          "path": "tsconfig.eli5-dld05.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "22a9f90025ecfe10d51768e6ae308113cca4e303",
+      "short": "22a9f900",
+      "date": "2027-01-01 10:16",
+      "message": "eli5 retrofit lane: RUN 13 digital-logic-design ch.6 'Sequential Logic' closed COMPLETE 5 of 5 — the wave 2-for-5 first-try green (dld61 +2.4%, dld62 +3.8%), dld63/6R landed on relaunch-1 (+276/+286), dld64 orchestrator direct-written after THREE empty gateway deaths (+28 over floor, two 'In five-year-old words' glosses added: the notes-rebuild-the-toy reversal and the hopscotch counter); +1,278 words across the chapter (13665/10011/11979/12794/12728 over floors 13347/9641/11703/12766/12442), chapter summary re-voiced in the tail (circuits-learn-to-remember walk); gates: per-seat stitched census 5/5 PASS, assembled ch-06.ts 565 KB, chapter verifier 184/184 ALL GREEN, scoped tsc 0, eslint 0, lib:pack + lib:check PASS (269 books / 1239 lessons), battery 10/10 FIRST-TRY on the warm dev instrument (quiz 5/5 on seated keys x5, mobile 390 overflow 0 x5, console 0 x5, eli5-markers 2-14); the chapter is gated",
+      "filesChanged": 22,
+      "insertions": 6444,
+      "deletions": 504,
+      "files": [
+        {
+          "path": "docs/research/eli5-dld-ch06-wip/SPEC-CORE.md",
+          "add": 152,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch06-wip/census-before.json",
+          "add": 557,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch06-wip/header.txt",
+          "add": 186,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch06-wip/manifest.txt",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch06-wip/part-eli5-dld61.ts",
+          "add": 719,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch06-wip/part-eli5-dld62.ts",
+          "add": 736,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch06-wip/part-eli5-dld63.ts",
+          "add": 937,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch06-wip/part-eli5-dld64.ts",
+          "add": 987,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch06-wip/part-eli5-dld6R.ts",
+          "add": 970,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch06-wip/pins-dld61.txt",
+          "add": 132,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch06-wip/pins-dld62.txt",
+          "add": 94,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch06-wip/pins-dld63.txt",
+          "add": 112,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch06-wip/pins-dld64.txt",
+          "add": 114,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch06-wip/pins-dld6R.txt",
+          "add": 99,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch06-wip/spec-seat-dld61.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch06-wip/spec-seat-dld62.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch06-wip/spec-seat-dld63.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch06-wip/spec-seat-dld64.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch06-wip/spec-seat-dld6R.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch06-wip/tail.txt",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-06.ts",
+          "add": 504,
+          "del": 504
+        },
+        {
+          "path": "tsconfig.eli5-dld06.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "8992ed9ee78c6a1411927abbce4ec3675d6dd7e2",
+      "short": "8992ed9e",
+      "date": "2027-01-01 16:53",
+      "message": "feat(ui): detached left vertical glass nav rail and distraction-free reader chrome",
+      "filesChanged": 11,
+      "insertions": 530,
+      "deletions": 215,
+      "files": [
+        {
+          "path": "src/app/globals.css",
+          "add": 49,
+          "del": 2
+        },
+        {
+          "path": "src/app/layout.tsx",
+          "add": 2,
+          "del": 8
+        },
+        {
+          "path": "src/components/builder/builder-app.tsx",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/components/builder/reader-view.tsx",
+          "add": 82,
+          "del": 56
+        },
+        {
+          "path": "src/components/focus/focus-hub.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/library/command-palette.tsx",
+          "add": 31,
+          "del": 15
+        },
+        {
+          "path": "src/components/library/home-view.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/library/lesson-view.tsx",
+          "add": 137,
+          "del": 6
+        },
+        {
+          "path": "src/components/library/liquid-glass.tsx",
+          "add": 17,
+          "del": 2
+        },
+        {
+          "path": "src/components/library/on-this-page.tsx",
+          "add": 21,
+          "del": 5
+        },
+        {
+          "path": "src/components/library/site-chrome.tsx",
+          "add": 187,
+          "del": 117
+        }
+      ]
+    },
+    {
+      "sha": "be777e5fb323feaf2b124fda026ad63047b66b73",
+      "short": "be777e5f",
+      "date": "2027-01-01 11:35",
+      "message": "eli5 retrofit lane: RUN 13 digital-logic-design ch.7 'Registers, Counters and the Memory Unit' closed COMPLETE 6 of 6 — the wave 2-for-6 first-try green (dld71 +2.6%, dld74 +3.0%), dld72/75 landed on relaunch-1 (+255/+276), dld73/7R on relaunch-2 (+244/+395, 7R with 12 gloss lines — one per term def); +1,787 words across the chapter (11454/11391/10778/11261/11520/14921 over floors 11164/11136/10534/10934/11244/14526), chapter summary re-voiced in the tail (machines-learn-to-move-and-remember walk); gates: per-seat stitched census 6/6 PASS, assembled ch-07.ts 680 KB, chapter verifier 214/214 ALL GREEN, scoped tsc 0, eslint 0, lib:pack + lib:check PASS (269 books / 1239 lessons); battery 7/12 before the 4GB OOM WALL RE-FORMED (dld71/72/73 desktop+mobile all green with eli5-markers 8-18; then next-server OOM-killed at 2.66GB anon on 7 consecutive boots across 5 variants — 3 bare reboots for partial-cache accumulation, direct-lesson-route boot skipping home, NODE_OPTIONS=--max-old-space-size=2048 — dmesg oom-kill confirmed each); the outstanding dld74/75/7R seat-runs recorded DEBT-FIRST in the pointer per the honest-deferral law (their seats are checker-green; the wall is the 4GB cgroup, not the work); the chapter is gated",
+      "filesChanged": 25,
+      "insertions": 7222,
+      "deletions": 684,
+      "files": [
+        {
+          "path": "docs/research/eli5-dld-ch07-wip/SPEC-CORE.md",
+          "add": 152,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch07-wip/census-before.json",
+          "add": 559,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch07-wip/header.txt",
+          "add": 200,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch07-wip/manifest.txt",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch07-wip/part-eli5-dld71.ts",
+          "add": 591,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch07-wip/part-eli5-dld72.ts",
+          "add": 1007,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch07-wip/part-eli5-dld73.ts",
+          "add": 797,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch07-wip/part-eli5-dld74.ts",
+          "add": 848,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch07-wip/part-eli5-dld75.ts",
+          "add": 866,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch07-wip/part-eli5-dld7R.ts",
+          "add": 796,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch07-wip/pins-dld71.txt",
+          "add": 81,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch07-wip/pins-dld72.txt",
+          "add": 98,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch07-wip/pins-dld73.txt",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch07-wip/pins-dld74.txt",
+          "add": 94,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch07-wip/pins-dld75.txt",
+          "add": 96,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch07-wip/pins-dld7R.txt",
+          "add": 97,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch07-wip/spec-seat-dld71.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch07-wip/spec-seat-dld72.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch07-wip/spec-seat-dld73.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch07-wip/spec-seat-dld74.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch07-wip/spec-seat-dld75.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch07-wip/spec-seat-dld7R.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch07-wip/tail.txt",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-07.ts",
+          "add": 684,
+          "del": 684
+        },
+        {
+          "path": "tsconfig.eli5-dld07.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "3ad807f7808410bffdbbacad1e67b834bb778637",
+      "short": "3ad807f7",
+      "date": "2027-01-01 17:07",
+      "message": "feat(ui): harmonize reading page light/dark theme and fine-tune typography and glass polish",
+      "filesChanged": 7,
+      "insertions": 112,
+      "deletions": 74,
+      "files": [
+        {
+          "path": "src/app/globals.css",
+          "add": 66,
+          "del": 31
+        },
+        {
+          "path": "src/components/builder/reader-view.tsx",
+          "add": 9,
+          "del": 6
+        },
+        {
+          "path": "src/components/library/blocks.tsx",
+          "add": 26,
+          "del": 26
+        },
+        {
+          "path": "src/components/library/home-view.tsx",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/components/library/lesson-view.tsx",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "src/components/library/on-this-page.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/library/reading-progress.tsx",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "d153a3e5baf8fddd3e705815da37acd68cf6cf4b",
+      "short": "d153a3e5",
+      "date": "2027-01-01 17:28",
+      "message": "feat(themes): add Kyoto Parchment & Emerald Conservatory luxury glass themes with 4-theme gallery switcher",
+      "filesChanged": 10,
+      "insertions": 652,
+      "deletions": 204,
+      "files": [
+        {
+          "path": "src/app/globals.css",
+          "add": 408,
+          "del": 130
+        },
+        {
+          "path": "src/app/layout.tsx",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "src/components/builder/reader-view.tsx",
+          "add": 2,
+          "del": 14
+        },
+        {
+          "path": "src/components/library/command-palette.tsx",
+          "add": 31,
+          "del": 13
+        },
+        {
+          "path": "src/components/library/home-view.tsx",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/components/library/lesson-view.tsx",
+          "add": 2,
+          "del": 19
+        },
+        {
+          "path": "src/components/library/reading-progress.tsx",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/components/library/site-chrome.tsx",
+          "add": 4,
+          "del": 24
+        },
+        {
+          "path": "src/components/library/theme-switcher.tsx",
+          "add": 194,
+          "del": 0
+        },
+        {
+          "path": "src/components/ui/sonner.tsx",
+          "add": 7,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "2d0e60bb00816db433e45d48c11f37178b354ad8",
+      "short": "2d0e60bb",
+      "date": "2027-01-01 12:26",
+      "message": "eli5 retrofit lane: RUN 13 digital-logic-design ch.8 'Asynchronous and Pulse-Mode Circuits' closed COMPLETE 4 of 4 — the wave 2-for-4 first-try green (dld81 +2.4%, dld82 +2.8%), dld83 + dld8R orchestrator direct-written after THREE empty gateway deaths EACH (+53/+38 over floor; dld83 with 2 glosses: hopscotch-for-a-circuit and the-nickname trip, dld8R with 2 glosses: the whispering feedback wire and the states-are-roads naming); +664 words across the chapter (11833/10586/12090/12554 over floors 11551/10295/12037/12516), chapter summary re-voiced in the tail (clock-leaves-the-room walk); gates: per-seat stitched census 4/4 PASS, assembled ch-08.ts 436 KB, chapter verifier 153/153 ALL GREEN, scoped tsc 0, eslint 0, lib:pack + lib:check PASS (269 books / 1239 lessons); the battery rides as DEBT per the honest-deferral law — the 4GB OOM wall held (dmesg oom-kill on the lesson-route compile again; the route never completed a compile this chapter), the four seats are checker-green and their battery runs are recorded DEBT-FIRST in the pointer; the chapter is gated",
+      "filesChanged": 19,
+      "insertions": 4709,
+      "deletions": 228,
+      "files": [
+        {
+          "path": "docs/research/eli5-dld-ch08-wip/SPEC-CORE.md",
+          "add": 152,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch08-wip/census-before.json",
+          "add": 374,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch08-wip/header.txt",
+          "add": 183,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch08-wip/manifest.txt",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch08-wip/part-eli5-dld81.ts",
+          "add": 557,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch08-wip/part-eli5-dld82.ts",
+          "add": 870,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch08-wip/part-eli5-dld83.ts",
+          "add": 1165,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch08-wip/part-eli5-dld8R.ts",
+          "add": 693,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch08-wip/pins-dld81.txt",
+          "add": 84,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch08-wip/pins-dld82.txt",
+          "add": 93,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch08-wip/pins-dld83.txt",
+          "add": 103,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch08-wip/pins-dld8R.txt",
+          "add": 87,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch08-wip/spec-seat-dld81.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch08-wip/spec-seat-dld82.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch08-wip/spec-seat-dld83.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch08-wip/spec-seat-dld8R.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch08-wip/tail.txt",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-08.ts",
+          "add": 228,
+          "del": 228
+        },
+        {
+          "path": "tsconfig.eli5-dld08.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "8128569abe4396656a59b47bb01c741eeb3e9776",
+      "short": "8128569a",
+      "date": "2027-01-01 13:00",
+      "message": "eli5 retrofit lane: RUN 13 digital-logic-design ch.9 'Programmable and Modern Logic' closed COMPLETE 4 of 4 — the wave 4-for-4 after one relaunch round (dld91/92/93/9R all +2.3-3.2% growth, checker PASS first-try); +924 words across the chapter (8636/8494/9818/9042 over floors 8440/8295/9570/8761), chapter summary re-voiced in the tail (modern-workshop walk); gates: per-seat stitched census 4/4 PASS, assembled ch-09.ts 342 KB, chapter verifier 154/154 ALL GREEN, scoped tsc 0, eslint 0, lib:pack + lib:check PASS (269 books / 1239 lessons); the battery rides as DEBT per the honest-deferral law (the 4GB OOM wall from ch.7 still holds — no route compile completes this fire), all seats checker-green, recorded DEBT-FIRST in the pointer; the chapter is gated",
+      "filesChanged": 19,
+      "insertions": 5583,
+      "deletions": 406,
+      "files": [
+        {
+          "path": "docs/research/eli5-dld-ch09-wip/SPEC-CORE.md",
+          "add": 152,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch09-wip/census-before.json",
+          "add": 379,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch09-wip/header.txt",
+          "add": 162,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch09-wip/manifest.txt",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch09-wip/part-eli5-dld91.ts",
+          "add": 807,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch09-wip/part-eli5-dld92.ts",
+          "add": 1065,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch09-wip/part-eli5-dld93.ts",
+          "add": 993,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch09-wip/part-eli5-dld9R.ts",
+          "add": 1126,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch09-wip/pins-dld91.txt",
+          "add": 87,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch09-wip/pins-dld92.txt",
+          "add": 96,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch09-wip/pins-dld93.txt",
+          "add": 100,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch09-wip/pins-dld9R.txt",
+          "add": 89,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch09-wip/spec-seat-dld91.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch09-wip/spec-seat-dld92.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch09-wip/spec-seat-dld93.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch09-wip/spec-seat-dld9R.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch09-wip/tail.txt",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-09.ts",
+          "add": 406,
+          "del": 406
+        },
+        {
+          "path": "tsconfig.eli5-dld09.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "7c3e9d16df92ee7f894648da843d44813c9f4aa9",
+      "short": "7c3e9d16",
+      "date": "2027-01-01 18:34",
+      "message": "feat(themes): give each theme distinct structural geometry, ornaments, borders, and drop-caps",
+      "filesChanged": 1,
+      "insertions": 193,
+      "deletions": 3,
+      "files": [
+        {
+          "path": "src/app/globals.css",
+          "add": 193,
+          "del": 3
+        }
+      ]
+    },
+    {
+      "sha": "c56a8a091c3a1dcbce53c1ebdbd0daadac7b3b22",
+      "short": "c56a8a09",
+      "date": "2027-01-01 13:52",
+      "message": "eli5 retrofit lane: RUN 13 digital-logic-design ch.10 'The Synthesis and the Doorstep' closed COMPLETE 3 of 3 — the wave 2-for-3 after one relaunch round (dld101 +2.75%, dld102 +2.4%, checker PASS first-try), dld103 orchestrator direct-written after THREE empty gateway deaths (+30 over floor, two 'In five-year-old words' glosses added: the toys-and-wagons datapath and the seven-little-sentences computer); +576 words across the chapter (10651/10998/11367 over floors 10366/10737/11337), chapter summary re-voiced in the tail (the-book-on-one-page walk); gates: per-seat stitched census 3/3 PASS, assembled ch-10.ts 308 KB, chapter verifier 136/136 ALL GREEN, scoped tsc 0, eslint 0, lib:pack + lib:check PASS (269 books / 1239 lessons); the battery rides as DEBT per the honest-deferral law (the 4GB OOM wall holds this fire), all seats checker-green, recorded DEBT-FIRST in the pointer; the book's LAST chapter is gated — the book close rides next",
+      "filesChanged": 16,
+      "insertions": 4061,
+      "deletions": 259,
+      "files": [
+        {
+          "path": "docs/research/eli5-dld-ch10-wip/SPEC-CORE.md",
+          "add": 152,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch10-wip/census-before.json",
+          "add": 309,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch10-wip/header.txt",
+          "add": 124,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch10-wip/manifest.txt",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch10-wip/part-eli5-dld101.ts",
+          "add": 837,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch10-wip/part-eli5-dld102.ts",
+          "add": 1216,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch10-wip/part-eli5-dld103.ts",
+          "add": 767,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch10-wip/pins-dld101.txt",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch10-wip/pins-dld102.txt",
+          "add": 109,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch10-wip/pins-dld103.txt",
+          "add": 100,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch10-wip/spec-seat-dld101.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch10-wip/spec-seat-dld102.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch10-wip/spec-seat-dld103.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch10-wip/tail.txt",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-10.ts",
+          "add": 259,
+          "del": 259
+        },
+        {
+          "path": "tsconfig.eli5-dld10.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "18ebc73edbdea3d8f370fb07f434e29b8a61162b",
+      "short": "18ebc73e",
+      "date": "2027-01-01 13:54",
+      "message": "eli5 retrofit lane: RUN 13 digital-logic-design BOOK CLOSE — the description re-voiced per the voice laws (open where the book opens: a wire that says one of two things; the doorstep machine as the close), lib:pack + lib:check PASS (269 books / 1239 lessons, pack 9,474,637 words = the whole book's +8,260 exactly: 1513+1518+1278+1787+664+924+576), eslint 0 on book.ts; the routes smoke rode as OOM-wall debt and was proven at the data layer instead: the serving DB carries the new description (new-voice present TRUE, old-voice gone TRUE) — recorded honest-deferral; the whole book is now re-voiced 10/10 chapters and closed",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/book.ts",
+          "add": 1,
+          "del": 1
+        }
+      ]
     }
   ],
   "totals": {
@@ -234094,7 +235312,7 @@
     "chaptersWritten": 278,
     "chaptersInProgress": 1,
     "lessonsWritten": 1239,
-    "wordsAuthored": 9466377,
+    "wordsAuthored": 9474637,
     "termsDefined": 10967,
     "quizItems": 6195,
     "exerciseQuestions": 14443,
