@@ -5,8 +5,8 @@
     "skipLibCheck": true
   },
   "include": [
-    "src/data/library/books/engineering/engineering-mechanics/ch-06.ts",
-    "src/data/library/books/engineering/engineering-mechanics/book.ts",
+    "docs/research/pmech-ch06-wip/part-mech60[1-6].ts",
+    "docs/research/pmech-ch06-wip/v-mech60[1-6].ts",
     "src/data/library/types.ts"
   ]
 }
