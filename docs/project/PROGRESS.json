@@ -6763,5 +6763,14 @@
    "pchem-surfaces-interfaces",
    "pchem-maxwell-speeds"
   ]
+ },
+ "engRun59": {
+  "date": "2027-01-01",
+  "chapter": "machine-design ch.5 shafts-keys-couplings CLOSED COMPLETE 3 of 3",
+  "seats": [
+   "md-shaft-design-equation",
+   "md-keys-splines-priced",
+   "md-couplings-flexibility"
+  ]
  }
 }

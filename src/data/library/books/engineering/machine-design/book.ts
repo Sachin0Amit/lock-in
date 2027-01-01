@@ -3,18 +3,20 @@ import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
+import { chapter5 } from './ch-05'
 
 /**
  * Machine Design — the fourth book of the Engineering shelf (Mechanical branch).
  *
- * STATUS: IN PROGRESS (ENG RUN 57, 2026-12-31) — ch.1 'The Design Discipline'
+ * STATUS: IN PROGRESS (ENG RUN 59, 2027-01-01) — ch.1 'The Design Discipline'
  * COMPLETE (3 of 3 — closed ENG RUN 54), ch.2 'Static Loading and the
  * Failure Theories' COMPLETE (3 of 3 — closed ENG RUN 55), ch.3 'Fatigue
- * and the S-N Diagram' COMPLETE (3 of 3 — closed ENG RUN 56) and ch.4
- * 'Joints: Bolted, Riveted and Welded' COMPLETE (4 of 4 — closed ENG RUN 57,
- * all four seats orchestrator direct-write on the banked specs, all BORN
- * ELI5);
- * chs 5-9 planned — 9 chapters /
+ * and the S-N Diagram' COMPLETE (3 of 3 — closed ENG RUN 56), ch.4 'Joints:
+ * Bolted, Riveted and Welded' COMPLETE (4 of 4 — closed ENG RUN 57, repaired
+ * at RUN 58) and ch.5 'Shafts, Keys and Couplings' COMPLETE (3 of 3 —
+ * closed ENG RUN 59, all three seats orchestrator direct-write on the banked
+ * specs, all BORN ELI5);
+ * chs 6-9 planned — 9 chapters /
  * 63 planned lessons, zero written. Lesson ids will use the `md-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -39,20 +41,7 @@ const chapters: Chapter[] = [
   chapter2,
   chapter3,
   chapter4,
-  {
-    number: 5,
-    slug: 'shafts-keys-couplings',
-    title: 'Shafts, Keys and Couplings',
-    summary:
-      'Shafts under combined bending and torsion — the design equation from the distortion-energy theory with shock and fatigue factors; stepped shafts, keyways and stress concentrations; keys (square, flat, splines) priced in shear and bearing; rigid and flexible couplings; and shaft deflection and critical-speed cross-reference to Theory of Machines\u2019 whirling arc.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Shaft Design Equation',
-      'Keys and Splines Priced',
-      'Couplings and Their Honest Flexibility',
-    ],
-  },
+  chapter5,
   {
     number: 6,
     slug: 'bearings',

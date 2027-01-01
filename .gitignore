@@ -2889,3 +2889,9 @@ tsconfig.fphys-ch09.json
 !/scripts/pin_check_md5.py
 !/scripts/probe_md5_keys.py
 !/docs/research/md-ch05-wip/
+
+# ENG RUN 59 lane instruments: the ch.5 assembler + verifier + e2e battery + scoped tsconfig (whitelisted run 59)
+!/scripts/assemble_md5.py
+!/scripts/verify-md-ch05.ts
+!/scripts/e2e-md5.sh
+!/tsconfig.md-ch05.json

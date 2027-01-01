@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2027-01-01 06:51:11 (Asia/Kolkata)",
+  "generated": "2027-01-01 09:00:42 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -29816,7 +29816,7 @@
             "number": 3,
             "slug": "simplification",
             "title": "Simplification of Boolean Functions",
-            "summary": "The map method (Karnaugh maps) from two variables to six, groupings and the prime-implicant reading, product-of-sums simplification, two-level NAND and NOR implementations, don’t-care conditions as honest engineering freedom, and the tabulation (Quine-McCluskey) method — the algorithm K-maps visualize.",
+            "summary": "This chapter taught the algebra to see itself. First the map: the Karnaugh method from two variables to six, its Gray geometry, groupings and the prime-implicant reading. Then the price tags: product-of-sums simplification, won from the zeros. Then the wiring: two-level NAND and NOR implementations, one gate type per board. Then the freedom: don’t-care conditions spent, never forced. And when the eye gives out, the machine takes over — the tabulation (Quine-McCluskey) method, the algorithm K-maps visualize.",
             "status": "complete",
             "lessonsWritten": 5,
             "plannedLessons": [],
@@ -29828,8 +29828,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7148,
-                "readMins": 36,
+                "words": 7495,
+                "readMins": 37,
                 "concepts": [
                   "the map as a pictorial truth table",
                   "Veitch and Karnaugh history",
@@ -29892,8 +29892,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9133,
-                "readMins": 46,
+                "words": 9362,
+                "readMins": 47,
                 "concepts": [
                   "the four-variable map",
                   "Gray rows and columns",
@@ -29957,8 +29957,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9233,
-                "readMins": 46,
+                "words": 9434,
+                "readMins": 47,
                 "concepts": [
                   "two-level AND-OR to NAND-NAND",
                   "De Morgan as a wiring diagram",
@@ -30020,8 +30020,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9074,
-                "readMins": 45,
+                "words": 9304,
+                "readMins": 47,
                 "concepts": [
                   "don’t-care conditions",
                   "incompletely specified functions",
@@ -30086,8 +30086,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9292,
-                "readMins": 46,
+                "words": 9384,
+                "readMins": 47,
                 "concepts": [
                   "the unit arc from Sigma-lists to silicon",
                   "cross-seat connections",
@@ -30143,7 +30143,7 @@
                 "termsDefined": 5
               }
             ],
-            "words": 43880
+            "words": 44979
           },
           {
             "number": 4,
@@ -56152,7 +56152,7 @@
         "description": "The design discipline itself: the design process, codes and standards, factor of safety and its honest choice; design for static loading with the failure theories (maximum principal stress, shear, distortion energy); stress concentration factors; then fatigue — the S-N diagram, endurance limit and its modifying factors, fluctuating stresses by Goodman and Gerber/Soderberg, cumulative damage named; and the element catalogue priced by GATE — bolted, riveted and welded joints; shafts under combined bending and torsion with keys and couplings; spur, helical, bevel and worm gearing as loaded members (the Lewis form factor and wear loads); sliding and rolling-contact bearings with the Petroff/Sommerfeld glimpse and bearing-life arithmetic; springs (tension/compression, torsion); brakes and clutches; and the design synthesis that closes the mechanical branch’s core. Cross-references Strength of Materials (the stress engines), Materials Science (material selection) and Theory of Machines (the kinematics behind every element).",
         "status": "planned",
         "chaptersPlanned": 9,
-        "chaptersWritten": 4,
+        "chaptersWritten": 5,
         "chapters": [
           {
             "number": 1,
@@ -57020,15 +57020,185 @@
             "slug": "shafts-keys-couplings",
             "title": "Shafts, Keys and Couplings",
             "summary": "Shafts under combined bending and torsion — the design equation from the distortion-energy theory with shock and fatigue factors; stepped shafts, keyways and stress concentrations; keys (square, flat, splines) priced in shear and bearing; rigid and flexible couplings; and shaft deflection and critical-speed cross-reference to Theory of Machines’ whirling arc.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Shaft Design Equation",
-              "Keys and Splines Priced",
-              "Couplings and Their Honest Flexibility"
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "md-shaft-design-equation",
+                "number": "5.1",
+                "title": "The Shaft Design Equation",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6015,
+                "readMins": 30,
+                "concepts": [
+                  "shaft design",
+                  "combined bending and torsion",
+                  "distortion energy",
+                  "DE-Goodman",
+                  "ASME elliptic",
+                  "shock and fatigue factors",
+                  "size factor iteration",
+                  "critical speed"
+                ],
+                "objectives": [],
+                "prerequisites": [
+                  "md-eccentric-weld-groups"
+                ],
+                "sources": [
+                  "eng-md-ch5-shigley-shafts",
+                  "eng-md-ch5-childs-shafts",
+                  "eng-md-ch5-khurmi-shafts",
+                  "eng-md-ch5-gate-lines"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 21,
+                  "callout": 3,
+                  "terms": 2,
+                  "figure": 6,
+                  "derivation": 1,
+                  "table": 1,
+                  "example": 2,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "md-keys-splines-priced",
+                "number": "5.2",
+                "title": "Keys and Splines Priced",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6018,
+                "readMins": 30,
+                "concepts": [
+                  "keys",
+                  "square key",
+                  "flat key",
+                  "keyway stress concentration",
+                  "shear and bearing pricing",
+                  "splines",
+                  "torque capacity",
+                  "axial slide"
+                ],
+                "objectives": [],
+                "prerequisites": [
+                  "md-shaft-design-equation"
+                ],
+                "sources": [
+                  "eng-md-ch5-shigley-shafts",
+                  "eng-md-ch5-childs-shafts",
+                  "eng-md-ch5-khurmi-shafts",
+                  "eng-md-ch5-gate-lines"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 20,
+                  "callout": 3,
+                  "terms": 1,
+                  "figure": 6,
+                  "derivation": 1,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 9
+              },
+              {
+                "id": "md-couplings-flexibility",
+                "number": "5.3",
+                "title": "Couplings and Their Honest Flexibility",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6005,
+                "readMins": 30,
+                "concepts": [
+                  "shaft couplings",
+                  "muff coupling",
+                  "flange coupling",
+                  "bolt circle share",
+                  "bushed-pin flexible coupling",
+                  "misalignment",
+                  "rubber bush wear",
+                  "critical speed"
+                ],
+                "objectives": [],
+                "prerequisites": [
+                  "md-keys-splines-priced"
+                ],
+                "sources": [
+                  "eng-md-ch5-shigley-shafts",
+                  "eng-md-ch5-childs-shafts",
+                  "eng-md-ch5-khurmi-shafts",
+                  "eng-md-ch5-gate-lines"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 18,
+                  "callout": 4,
+                  "terms": 1,
+                  "figure": 6,
+                  "derivation": 1,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 18038
           },
           {
             "number": 6,
@@ -116625,13 +116795,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 758,
-      "totalLines": 954231,
+      "totalLines": 954220,
       "byArea": {
         "src/app (routes, pages)": 3735,
         "other": 16747,
         "src/components/library (reader platform)": 9402,
         "src/components/ui (shadcn primitives)": 5444,
-        "src/data/library (content model + books)": 908020,
+        "src/data/library (content model + books)": 908009,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -116875,12 +117045,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -232927,33 +233459,318 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "8f8bffb232e16fa5b874dede214b6e984b407072",
+      "short": "8f8bffb2",
+      "date": "2027-01-01 01:21",
+      "message": "chem: RUN 27 rebase-repair — the FIRST-SHIPPED-STANDS replay of afab1530 onto the sibling line (b83a7fde: eli5 RUN 13 dld ch.2 + exam-gap RUN 64) union-resolved cleanly: the five shared ledgers re-unioned marker-free after the rebase had staged conflict markers inside them (WORKLOG/DETAILED_LOG/SOURCE_LOG theirs-base + the RUN 27 blocks re-appended, PROGRESS key-unioned at 364 keys, WORK_INVENTORY taken remote then regenerated), re-gated on the merged tree: verify-book-fphys9 182/182 ALL GREEN, lib:pack 1,229 written (+10 ours over the siblings' 1,219) + lib:check PASS, no lane content lost",
+      "filesChanged": 7,
+      "insertions": 666,
+      "deletions": 84,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 2,
+          "del": 1
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 0,
+          "del": 5
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 0,
+          "del": 4
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 0,
+          "del": 5
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 1,
+          "del": 3
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 605,
+          "del": 66
+        },
+        {
+          "path": "scripts/repair_r27_rebase.py",
+          "add": 58,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "240b851e1fb025bd8104c0b4e966cbc65cb0d633",
+      "short": "240b851e",
+      "date": "2027-01-01 01:22",
+      "message": "chem: RUN 27 push record — first-try sync attempt rejected non-fast-forward, the FIRST-SHIPPED-STANDS rebase ridden with the marker-repair commit 8f8bffb2; ls-remote verified refs/heads/main == 8f8bffb232e16fa5b874dede214b6e984b407072 == local HEAD — SYNCED; the pointer at RUN 28 (ch.10 Spectroscopy Foundations whole)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "7528f740c969e421b948e0075578401c96682b91",
+      "short": "7528f740",
+      "date": "2027-01-01 01:49",
+      "message": "eli5 retrofit lane: RUN 13 digital-logic-design ch.3 'Simplification of Boolean Functions' closed COMPLETE 5 of 5 — the wave 4-for-5 first-try green (dld31/32/33/34 all +2.2-4.9% growth, checker PASS first-try), dld3R orchestrator direct-written after two empty gateway deaths (+92 over floor, three 'In five-year-old words' glosses added: group-size law, prime-implicant and don't-care terms, cross-seat edges); +1,079 words across the chapter (7495/9362/9434/9304/9384 over floors 7148/9133/9233/9074/9292), chapter summary re-voiced in the tail (see-wire-spend walk); gates: per-seat stitched census 5/5 PASS, assembled ch-03.ts 445,879 bytes, scoped tsc 0, eslint 0, lib:pack + lib:check PASS (pack v5, 1219 lessons), battery 10/10 across two runs on the dev instrument (quiz 5/5 on seated keys x5, mobile 390 overflow 0 x5, console 0 x5, eli5-markers 2/2/4/2/8 — the two first-run FAILs were wrong operator-supplied test keys/slug, re-run green on the pin-correct data); the chapter is gated",
+      "filesChanged": 22,
+      "insertions": 6428,
+      "deletions": 390,
+      "files": [
+        {
+          "path": "docs/research/eli5-dld-ch03-wip/SPEC-CORE.md",
+          "add": 152,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch03-wip/census-before.json",
+          "add": 460,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch03-wip/header.txt",
+          "add": 194,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch03-wip/manifest.txt",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch03-wip/part-eli5-dld31.ts",
+          "add": 552,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch03-wip/part-eli5-dld32.ts",
+          "add": 855,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch03-wip/part-eli5-dld33.ts",
+          "add": 1053,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch03-wip/part-eli5-dld34.ts",
+          "add": 1114,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch03-wip/part-eli5-dld3R.ts",
+          "add": 1059,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch03-wip/pins-dld31.txt",
+          "add": 83,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch03-wip/pins-dld32.txt",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch03-wip/pins-dld33.txt",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch03-wip/pins-dld34.txt",
+          "add": 113,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch03-wip/pins-dld3R.txt",
+          "add": 82,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch03-wip/spec-seat-dld31.md",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch03-wip/spec-seat-dld32.md",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch03-wip/spec-seat-dld33.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch03-wip/spec-seat-dld34.md",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch03-wip/spec-seat-dld3R.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch03-wip/tail.txt",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-03.ts",
+          "add": 390,
+          "del": 390
+        },
+        {
+          "path": "tsconfig.eli5-dld03.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "72e88cc1500fc25c240a016cd4553d5e812b6c4f",
+      "short": "72e88cc1",
+      "date": "2027-01-01 01:50",
+      "message": "eli5 retrofit lane: RUN 13 fire-2 run-end — DLD ch.2 (b83a7fde) + ch.3 (7528f740) shipped at the amendment-20 chapter checkpoints, ledgers appended both copies, pointer -> done [1,2,3], ch.4-10 + book close DEBT-FIRST for the next fire (which finishes the book before opening any other)",
+      "filesChanged": 5,
+      "insertions": 47,
+      "deletions": 6,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ELI5_RETROFIT_POINTER.json",
+          "add": 9,
+          "del": 6
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 19,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "17ba77be7b0ad392c3722c16c3c9f206dc9d2995",
+      "short": "17ba77be",
+      "date": "2027-01-01 02:25",
+      "message": "ENG RUN 59 bank-first: machine-design ch.5 'Shafts, Keys and Couplings' verify-first ground banked pre-prose — reference-scan-first banked (SOURCE_LOG eng-md-ch5-shigley-shafts: the shafts chapter live in TWO editions, 8th ed ch.18 'Shafts and Axles' 18.1-18.8 + ch.16 couplings 16.1-16.12 via the LoC ECIP TOC, 10th ed ch.7 'Shafts and Shaft Components' 7-1..7-4 via the docsity outline + the Anbar Ch7 notes; eng-md-ch5-childs-shafts: Childs 7.1-7.4 the shaft-hub/coupling split; eng-md-ch5-khurmi-shafts: the Khurmi & Gupta pole via the MRCET DME UNIT IV + MD-I + GHRCEM Unit-IV lines), pin_check_md5.py 92/92 ALL GREEN pre-prose (M21 the shaft DE register with the kb iteration walk 36.909512 -> 37.002079 converged, ladder 40, n 2.508481; the four loci cross-validated against the corroborated university walk 1.62/1.86/1.87/1.55 as engine truth; M22 the key/spline register F = 2T/d = 10,000 EXACT, n 5.04/4.2 EXACT bearing governs, flat = 2/3 EXACT, spline 604.8 N.m; M23 the coupling register bolt share 833.333, pin M 25,000 EXACT, the BUSH GOVERNS n 1.0752), keys seated FREE vs the FRESH LIVE census (1,229 lessons / 877 distinct, dumped 2027-01-01T02:19:30Z): md501 [2,1,3,4,1] / md502 [4,2,0,0,3] / md503 [3,3,4,1,0], pairwise 5/5/5; MD_CH05_MASTER_PLAN + 3 born-ELI5 seat specs banked; instruments whitelisted. No token in any file.",
+      "filesChanged": 11,
+      "insertions": 725,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch05-wip/MD_CH05_MASTER_PLAN.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch05-wip/quiz_census.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch05-wip/seated_keys.json",
+          "add": 32,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch05-wip/spec-md501.md",
+          "add": 93,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch05-wip/spec-md502.md",
+          "add": 80,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch05-wip/spec-md503.md",
+          "add": 84,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_md5.py",
+          "add": 309,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe_md5_keys.py",
+          "add": 79,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 276,
+    "chaptersWritten": 277,
     "chaptersInProgress": 1,
-    "lessonsWritten": 1229,
-    "wordsAuthored": 9397934,
-    "termsDefined": 10898,
-    "quizItems": 6145,
-    "exerciseQuestions": 14314,
+    "lessonsWritten": 1232,
+    "wordsAuthored": 9417071,
+    "termsDefined": 10923,
+    "quizItems": 6160,
+    "exerciseQuestions": 14359,
     "blockTotals": {
-      "para": 28696,
-      "callout": 7518,
-      "heading": 8173,
-      "list": 1034,
-      "terms": 1550,
+      "para": 28755,
+      "callout": 7528,
+      "heading": 8194,
+      "list": 1035,
+      "terms": 1554,
       "image": 167,
       "equation": 1352,
-      "figure": 4719,
-      "derivation": 1865,
-      "table": 2437,
-      "example": 4055,
-      "quiz": 1229,
-      "exercises": 1233,
+      "figure": 4737,
+      "derivation": 1868,
+      "table": 2438,
+      "example": 4059,
+      "quiz": 1232,
+      "exercises": 1236,
       "formula": 3343,
       "algorithm": 587,
       "definition": 3,
