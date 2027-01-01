@@ -1,0 +1,109 @@
+lesson_10.2
+{
+ "number": "10.2",
+ "title": "The Craft Census",
+ "id": "dld-the-craft-census",
+ "prereq": [
+  "dld-the-map-from-axioms-to-data-paths",
+  "dld-counter-design-procedure",
+  "dld-synthesis-flow-verification"
+ ],
+ "sources": [
+  "cs-dld-mano-ch5",
+  "cs-dld-proglogic-census"
+ ],
+ "concepts": [
+  "five crafts, five flagships: the map method, counter design, timing analysis, number-system arithmetic, the modern arm",
+  "the flagship minimisation: two 4-cell groups, the wrapping group, the XNOR punchline",
+  "the mod-6 census: 6 states, 3 flip-flops, the unused pair",
+  "the 200-vs-70 ns law and the worked 6.8 ns witness",
+  "the complement flagship with the discarded carry",
+  "the 8-LUT 4-bit adder at depth 4",
+  "the census table: each craft mapped to its home chapter and its drill"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>callout>list>para>para>terms>heading>para>formula>para>figure>example>derivation>table>callout>terms>heading>para>para>figure>para>table>example>derivation>callout>terms>para>heading>para>para>callout>para>figure>formula>example>derivation>table>callout>terms>para>heading>para>formula>para>para>figure>example>derivation>callout>terms>para>heading>para>algorithm>para>table>para>example>callout>terms>para>heading>para>figure>para>para>callout>heading>quiz>heading>exercises",
+ "blockCounts": {
+  "heading": 9,
+  "para": 25,
+  "callout": 8,
+  "list": 1,
+  "terms": 6,
+  "formula": 3,
+  "figure": 5,
+  "example": 5,
+  "derivation": 4,
+  "table": 4,
+  "algorithm": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "6ce52771767145f1",
+  "aff36cbe38e0a15c",
+  "c8cd1405e177257d",
+  "e7d9d5518d22c8e2",
+  "1d764c4f35d0ee27"
+ ],
+ "quizKeys": [
+  0,
+  4,
+  1,
+  3,
+  0
+ ],
+ "exerciseAnswers": [
+  "Two quads \u2014 the wrapped corners $B\u2032D\u2032$ and the centre block $BD$, each eliminating A and C \u2014 collapsing to $F = B \\odot D$.",
+  "The two\u2019s complement of 0101 is 1011 (\u22125); of 1010 it is 0110 (+6, since 1010 names \u22126); each pair sums to (1)0000, leaving 0000 on the four-bit register.",
+  "\u22123 = 1101; $0111 + 1101 = (1)0100$; the discarded carry is worth 16; the answer is 0100 = 4.",
+  "As drawn: 6.8 ns, $T \\ge 6.8$ ns, $f \\le \\approx 147$ MHz; without the second AND: 4.4 ns, $f \\le \\approx 227$ MHz; the setup-less sum prints 6.0 ns and hides a failure of exactly 0.8 ns.",
+  "110 \u2192 111 \u2192 000 \u2192 001: the spare pair heals in two pulses through the equations alone \u2014 self-correcting, no forced reset needed.",
+  "(a) elaborate and lint \u2014 the linter reports the width mismatch; (b) timing closure \u2014 the static timing analyzer reports slack \u22120.8 ns (6.8 ns path against the 6.0 ns budget); (c) verification \u2014 the testbench reports the two failing rows.",
+  "(a) 4 slices \u00d7 2 LUTs (sum + carry, each an 8-row 3-input table) = 8 LUTs; (b) the carry chain stacks stage on stage \u2014 the ripple\u2019s structure priced at cell scale; (c) $f \\le \\approx 147$ MHz; (d) slack \u22120.8 ns \u2014 the path fails closure, so shrink the path or slow the clock."
+ ],
+ "termNames": [
+  "Craft census",
+  "Flagship",
+  "Numerical",
+  "Drill",
+  "Karnaugh map",
+  "Group",
+  "Wrap law",
+  "XNOR",
+  "Excitation table",
+  "Unused state",
+  "Self-correcting counter",
+  "Johnson counter",
+  "Critical path",
+  "Setup time",
+  "Maximum clock frequency",
+  "Ripple-versus-synchronous trade",
+  "Two's complement",
+  "One's complement",
+  "Discarded carry",
+  "Overflow",
+  "RTL",
+  "Synthesis report",
+  "Static timing analysis",
+  "LUT depth"
+ ],
+ "tableShapes": [
+  [
+   4,
+   16
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   3,
+   5
+  ]
+ ],
+ "words": 10737
+}

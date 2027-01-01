@@ -1,0 +1,100 @@
+lesson_10.3
+{
+ "number": "10.3",
+ "title": "The Doorstep: Register-Level Machines",
+ "id": "dld-the-doorstep-register-level-machines",
+ "prereq": [
+  "dld-the-map-from-axioms-to-data-paths",
+  "dld-register-transfer-language",
+  "dld-memory-unit-logic-level"
+ ],
+ "sources": [
+  "cs-dld-mano-ch5",
+  "cs-dld-proglogic-census"
+ ],
+ "concepts": [
+  "the register census: PC, IR, MAR, MDR, ACC plus the ALU and the control unit",
+  "the fetch cycle\u2019s four register transfers walked transfer by transfer",
+  "the seven-transfer add-from-memory census",
+  "the control unit as a state machine at machine scale",
+  "the encoding-width census and the hardwired-versus-microcoded trade",
+  "the machine on the flow: the same machine in an HDL, mapped to fabric",
+  "the doorstep census: COA, ToC, the C book, the OS book"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>para>callout>terms>para>heading>para>formula>para>para>table>figure>para>callout>para>heading>para>algorithm>para>figure>example>derivation>callout>para>heading>para>para>para>figure>terms>para>table>example>para>formula>derivation>callout>para>heading>para>para>figure>para>table>example>para>callout>para>heading>para>para>figure>para>table>example>para>formula>callout>terms>heading>para>table>para>list>para>para>callout>heading>quiz>heading>exercises",
+ "blockCounts": {
+  "heading": 9,
+  "para": 31,
+  "callout": 7,
+  "terms": 3,
+  "formula": 3,
+  "table": 5,
+  "figure": 5,
+  "algorithm": 1,
+  "example": 4,
+  "derivation": 2,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "63ea6f6224e85b44",
+  "98286e6a0d472eb6",
+  "d99e37ff06871a5e",
+  "2c76164c885fe1c4",
+  "7249d374eab4726e"
+ ],
+ "quizKeys": [
+  3,
+  1,
+  2,
+  4,
+  3
+ ],
+ "exerciseAnswers": [
+  "After T2: PC = 00011, AR = 01000, IR = 011 01000. At T3 the write verb M[AR] \u2190 AC stores AC into word 8; the STA path is T0-T3, four pulses.",
+  "The increment PC \u2190 PC + 1 \u2014 5 LUTs of counter craft outside the ALU; the extract AR \u2190 IR(4:0) bills 0 LUTs; the read and write share the one memory port as 2.2-duals.",
+  "AC = 0100 with E = 1 \u2014 the banked truncation witness executed; M[8] = 0000 0100, PC ends 00100, and the run still costs 17 pulses: the program is untouched by its data.",
+  "The stray word decodes to the spare opcode 000 \u2014 the trap: halt at T3, no verb runs. The stray state T6 herds home: one pulse to T0, then a normal fetch; both spares were decided at design time.",
+  "35 flip-flop cells; 13 four-input LUTs \u2014 adder 4 + carry chain, incrementer 5, decode 1, next-state 3 \u2014 and the shl bills 0 because a fixed shift is pure rewiring; the store is a block RAM or 256 LUT bits.",
+  "256 LUT bits \u2014 $32 \\times 8 = 256$ \u2014 which is 16 four-input LUTs at 16 stored bits each; the whole census grows to 29 LUTs (13 + 16) beside the 35 flip-flop cells: 5.4\u2019s logic-as-memory, storing the program itself."
+ ],
+ "termNames": [
+  "Register-level machine",
+  "Micro-operation",
+  "Instruction cycle",
+  "The doorstep",
+  "Transfer verb",
+  "Opcode",
+  "Operand",
+  "Program",
+  "Fabric census",
+  "Carry chain",
+  "Timing closure",
+  "Distributed ROM"
+ ],
+ "tableShapes": [
+  [
+   4,
+   8
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   8
+  ]
+ ],
+ "words": 11337
+}

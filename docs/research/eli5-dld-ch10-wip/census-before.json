@@ -1,0 +1,309 @@
+{
+ "chapter": {
+  "number": 10,
+  "slug": "the-synthesis-and-the-doorstep",
+  "title": "The Synthesis and the Doorstep",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_10.1": {
+  "number": "10.1",
+  "title": "The Map: from Axioms to Data Paths",
+  "id": "dld-the-map-from-axioms-to-data-paths",
+  "prereq": [
+   "dld-boolean-algebra-axioms",
+   "dld-register-transfer-language",
+   "dld-synthesis-flow-verification"
+  ],
+  "sources": [
+   "cs-dld-mano-ch5",
+   "cs-dld-proglogic-census"
+  ],
+  "concepts": [
+   "the whole-book census: 10 chapters, 52 lessons, each layer named with its own lesson numbers",
+   "the layer census: binary systems, Boolean algebra, simplification, combinational design, sequential logic, the clockless edge, the modern arc, the machine",
+   "the bridge sentences: what each layer added and what it left for the next",
+   "Huntington\u2019s postulates P1-P6 under the ALU\u2019s gates",
+   "the K-map under every minimisation the tools now do",
+   "the flip-flop under every register on the page",
+   "the map as a reading order: each layer assumed the one below"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>figure>para>callout>terms>para>heading>para>para>para>table>para>callout>para>heading>para>formula>derivation>para>algorithm>para>table>callout>para>heading>para>para>para>para>para>para>formula>callout>para>table>para>heading>para>para>para>formula>para>para>algorithm>para>para>heading>para>figure>terms>para>example>para>para>figure>para>example>para>table>heading>para>figure>para>para>callout>heading>para>figure>para>list>para>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 8,
+   "para": 41,
+   "figure": 5,
+   "callout": 6,
+   "terms": 2,
+   "table": 4,
+   "formula": 3,
+   "derivation": 1,
+   "algorithm": 2,
+   "example": 2,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "7cff180cddadfe5d",
+   "b6c946963045ab1f",
+   "8a96a7d0eaa3fbb7",
+   "3339136e8aa2790e",
+   "fa0afa8a0d31a5ff"
+  ],
+  "quizKeys": [
+   4,
+   2,
+   0,
+   4,
+   1
+  ],
+  "exerciseAnswers": [
+   "Seven layers over ten chapters and 52 lessons: ch.1 (8), ch.2 (5), ch.3 (5), ch.4 (6), ch.5 (6), ch.6 (5), ch.7 (6), ch.8 (4), ch.9 (4), ch.10 (3) \u2014 the assembly.",
+   "1011; 0110; and $0111 + 1101 = (1)0100$, the leading carry discarded by the method\u2019s rule, leaving 0100 = 4.",
+   "Two quads \u2014 m(0, 2, 8, 10) by the wrap law and m(5, 7, 13, 15) inside \u2014 each killing A and C, so $F = B'D' + BD = B \\odot D$.",
+   "Three flip-flops, since $\\lceil \\log_2 6 \\rceil = 3$; unused codes 110 and 111 become don\u2019t-cares; the Johnson stuck pair is 010 \u2194 101, cured by a forced reset.",
+   "Ripple takes roughly 200 ns against the synchronous bank\u2019s 70 ns; the witness totals $1.2 + 2.4 + 2.4 + 0.8 = 6.8$ ns \u2014 7.2\u2019s law, re-priced by 9.3.",
+   "The sentence stands on 9.1 \u2190 7.4 \u2190 7.1 \u2190 6.1 \u2190 4.2 and 2.4 \u2190 2.1 \u2190 1.1; taught first, every reference dangles \u2014 the proposal fails the audit, and the honest order is the map\u2019s.",
+   "Registers 7.1; bus 7.4; adder 4.2; steering 5.2; ACC 7.1 over 6.1; control unit 6.2 with 6.3\u2019s codes; transfers 7.4; description 9.1; mapping 9.2 and 9.3. Bridges: the axioms under the gates, the K-map under the minimisations, the flip-flop under the registers."
+  ],
+  "termNames": [
+   "Layer",
+   "Bridge sentence",
+   "Census",
+   "Reading order",
+   "Data path",
+   "Control unit",
+   "Accumulator"
+  ],
+  "tableShapes": [
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    9
+   ],
+   [
+    3,
+    10
+   ]
+  ]
+ },
+ "lesson_10.2": {
+  "number": "10.2",
+  "title": "The Craft Census",
+  "id": "dld-the-craft-census",
+  "prereq": [
+   "dld-the-map-from-axioms-to-data-paths",
+   "dld-counter-design-procedure",
+   "dld-synthesis-flow-verification"
+  ],
+  "sources": [
+   "cs-dld-mano-ch5",
+   "cs-dld-proglogic-census"
+  ],
+  "concepts": [
+   "five crafts, five flagships: the map method, counter design, timing analysis, number-system arithmetic, the modern arm",
+   "the flagship minimisation: two 4-cell groups, the wrapping group, the XNOR punchline",
+   "the mod-6 census: 6 states, 3 flip-flops, the unused pair",
+   "the 200-vs-70 ns law and the worked 6.8 ns witness",
+   "the complement flagship with the discarded carry",
+   "the 8-LUT 4-bit adder at depth 4",
+   "the census table: each craft mapped to its home chapter and its drill"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>callout>list>para>para>terms>heading>para>formula>para>figure>example>derivation>table>callout>terms>heading>para>para>figure>para>table>example>derivation>callout>terms>para>heading>para>para>callout>para>figure>formula>example>derivation>table>callout>terms>para>heading>para>formula>para>para>figure>example>derivation>callout>terms>para>heading>para>algorithm>para>table>para>example>callout>terms>para>heading>para>figure>para>para>callout>heading>quiz>heading>exercises",
+  "blockCounts": {
+   "heading": 9,
+   "para": 25,
+   "callout": 8,
+   "list": 1,
+   "terms": 6,
+   "formula": 3,
+   "figure": 5,
+   "example": 5,
+   "derivation": 4,
+   "table": 4,
+   "algorithm": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "6ce52771767145f1",
+   "aff36cbe38e0a15c",
+   "c8cd1405e177257d",
+   "e7d9d5518d22c8e2",
+   "1d764c4f35d0ee27"
+  ],
+  "quizKeys": [
+   0,
+   4,
+   1,
+   3,
+   0
+  ],
+  "exerciseAnswers": [
+   "Two quads \u2014 the wrapped corners $B\u2032D\u2032$ and the centre block $BD$, each eliminating A and C \u2014 collapsing to $F = B \\odot D$.",
+   "The two\u2019s complement of 0101 is 1011 (\u22125); of 1010 it is 0110 (+6, since 1010 names \u22126); each pair sums to (1)0000, leaving 0000 on the four-bit register.",
+   "\u22123 = 1101; $0111 + 1101 = (1)0100$; the discarded carry is worth 16; the answer is 0100 = 4.",
+   "As drawn: 6.8 ns, $T \\ge 6.8$ ns, $f \\le \\approx 147$ MHz; without the second AND: 4.4 ns, $f \\le \\approx 227$ MHz; the setup-less sum prints 6.0 ns and hides a failure of exactly 0.8 ns.",
+   "110 \u2192 111 \u2192 000 \u2192 001: the spare pair heals in two pulses through the equations alone \u2014 self-correcting, no forced reset needed.",
+   "(a) elaborate and lint \u2014 the linter reports the width mismatch; (b) timing closure \u2014 the static timing analyzer reports slack \u22120.8 ns (6.8 ns path against the 6.0 ns budget); (c) verification \u2014 the testbench reports the two failing rows.",
+   "(a) 4 slices \u00d7 2 LUTs (sum + carry, each an 8-row 3-input table) = 8 LUTs; (b) the carry chain stacks stage on stage \u2014 the ripple\u2019s structure priced at cell scale; (c) $f \\le \\approx 147$ MHz; (d) slack \u22120.8 ns \u2014 the path fails closure, so shrink the path or slow the clock."
+  ],
+  "termNames": [
+   "Craft census",
+   "Flagship",
+   "Numerical",
+   "Drill",
+   "Karnaugh map",
+   "Group",
+   "Wrap law",
+   "XNOR",
+   "Excitation table",
+   "Unused state",
+   "Self-correcting counter",
+   "Johnson counter",
+   "Critical path",
+   "Setup time",
+   "Maximum clock frequency",
+   "Ripple-versus-synchronous trade",
+   "Two's complement",
+   "One's complement",
+   "Discarded carry",
+   "Overflow",
+   "RTL",
+   "Synthesis report",
+   "Static timing analysis",
+   "LUT depth"
+  ],
+  "tableShapes": [
+   [
+    4,
+    16
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    3,
+    5
+   ]
+  ]
+ },
+ "lesson_10.3": {
+  "number": "10.3",
+  "title": "The Doorstep: Register-Level Machines",
+  "id": "dld-the-doorstep-register-level-machines",
+  "prereq": [
+   "dld-the-map-from-axioms-to-data-paths",
+   "dld-register-transfer-language",
+   "dld-memory-unit-logic-level"
+  ],
+  "sources": [
+   "cs-dld-mano-ch5",
+   "cs-dld-proglogic-census"
+  ],
+  "concepts": [
+   "the register census: PC, IR, MAR, MDR, ACC plus the ALU and the control unit",
+   "the fetch cycle\u2019s four register transfers walked transfer by transfer",
+   "the seven-transfer add-from-memory census",
+   "the control unit as a state machine at machine scale",
+   "the encoding-width census and the hardwired-versus-microcoded trade",
+   "the machine on the flow: the same machine in an HDL, mapped to fabric",
+   "the doorstep census: COA, ToC, the C book, the OS book"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>para>callout>terms>para>heading>para>formula>para>para>table>figure>para>callout>para>heading>para>algorithm>para>figure>example>derivation>callout>para>heading>para>para>para>figure>terms>para>table>example>para>formula>derivation>callout>para>heading>para>para>figure>para>table>example>para>callout>para>heading>para>para>figure>para>table>example>para>formula>callout>terms>heading>para>table>para>list>para>para>callout>heading>quiz>heading>exercises",
+  "blockCounts": {
+   "heading": 9,
+   "para": 31,
+   "callout": 7,
+   "terms": 3,
+   "formula": 3,
+   "table": 5,
+   "figure": 5,
+   "algorithm": 1,
+   "example": 4,
+   "derivation": 2,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "63ea6f6224e85b44",
+   "98286e6a0d472eb6",
+   "d99e37ff06871a5e",
+   "2c76164c885fe1c4",
+   "7249d374eab4726e"
+  ],
+  "quizKeys": [
+   3,
+   1,
+   2,
+   4,
+   3
+  ],
+  "exerciseAnswers": [
+   "After T2: PC = 00011, AR = 01000, IR = 011 01000. At T3 the write verb M[AR] \u2190 AC stores AC into word 8; the STA path is T0-T3, four pulses.",
+   "The increment PC \u2190 PC + 1 \u2014 5 LUTs of counter craft outside the ALU; the extract AR \u2190 IR(4:0) bills 0 LUTs; the read and write share the one memory port as 2.2-duals.",
+   "AC = 0100 with E = 1 \u2014 the banked truncation witness executed; M[8] = 0000 0100, PC ends 00100, and the run still costs 17 pulses: the program is untouched by its data.",
+   "The stray word decodes to the spare opcode 000 \u2014 the trap: halt at T3, no verb runs. The stray state T6 herds home: one pulse to T0, then a normal fetch; both spares were decided at design time.",
+   "35 flip-flop cells; 13 four-input LUTs \u2014 adder 4 + carry chain, incrementer 5, decode 1, next-state 3 \u2014 and the shl bills 0 because a fixed shift is pure rewiring; the store is a block RAM or 256 LUT bits.",
+   "256 LUT bits \u2014 $32 \\times 8 = 256$ \u2014 which is 16 four-input LUTs at 16 stored bits each; the whole census grows to 29 LUTs (13 + 16) beside the 35 flip-flop cells: 5.4\u2019s logic-as-memory, storing the program itself."
+  ],
+  "termNames": [
+   "Register-level machine",
+   "Micro-operation",
+   "Instruction cycle",
+   "The doorstep",
+   "Transfer verb",
+   "Opcode",
+   "Operand",
+   "Program",
+   "Fabric census",
+   "Carry chain",
+   "Timing closure",
+   "Distributed ROM"
+  ],
+  "tableShapes": [
+   [
+    4,
+    8
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    8
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "10.1": 10366,
+  "10.2": 10737,
+  "10.3": 11337
+ }
+}

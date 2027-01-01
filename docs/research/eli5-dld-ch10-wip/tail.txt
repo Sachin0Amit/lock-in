@@ -1,0 +1,15 @@
+
+export const chapter10: Chapter = {
+  number: 10,
+  slug: 'the-synthesis-and-the-doorstep',
+  title: 'The Synthesis and the Doorstep',
+  summary:
+    'The last chapter puts the whole book on one page: the map from one tiny law to a working data path, the craft census that prices every trick you now own, and the doorstep machine — a real stored-program computer of thirty-five flip-flops that loads a word, doubles it, stores it and stops. Cross it, and the next shelf builds the processor.',
+  status: 'complete',
+  lessons: [
+    lesson101,
+  lesson102,
+  lesson103,
+  ],
+  plannedLessons: [],
+}
