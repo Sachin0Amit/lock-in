@@ -1,0 +1,157 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Digital Logic Design - chapter 5 "Combinational MSI and LSI Blocks"
+ * (whole-chapter close 6-of-6: CS RUN 28, 2026-12-07 — 5.1 shipped RUN 26;
+ * 5.3, 5.4 shipped RUN 27; this run wired 5.2 and 5.5 from their banked
+ * part-a files plus the staged parts and authored 5.R whole, per the
+ * staged-sub-deliverable law and the pins engine ALL GREEN
+ * (scripts/pins_dld5.py -> pins-dld5.txt). Chapter 5 COMPLETE: 5.1, 5.2,
+ * 5.3, 5.4, 5.5, 5.R. Chapter 6 "Sequential Logic" is next per the CS
+ * pointer.
+ *
+ * PROVENANCE: ground = cs-dld-mano-ch5 (Mano, Digital Logic and Computer
+ * Design, ch.5 'Combinational Logic with MSI and LSI' — Drive cs-14, real
+ * book; extract docs/research/dld-ch05-wip/mano-ch5-ref.txt, PDF pp.
+ * 150-189 = book pp. 138-177) and cs-dld-nptel-comb (banked NPTEL lecture
+ * censuses) — both logged in docs/project/SOURCE_LOG.md. STUDY-NEVER-
+ * REPRODUCE absolute: every roster, figure, quiz item and exercise below
+ * is OUR OWN, engine-pinned in scripts/pins_dld5.py (the mux select law +
+ * residual method, the comparator ladder + 4-bit identity, the BCD
+ * correction rule + traces, the ROM 8x4 census + PLA pair + sizing trio,
+ * ripple/CLA equivalence, the banked quiz-key census) and closed per-lesson
+ * by the Z census (verify-cs-dld-ch05.ts).
+ */
+// ==================== seat 51 — part-dld51-a.ts ====================
+
+// ---------------------------------------------------------------------------
+// Seat 5.1 — part A (sections 1-2): the catalogue opening; the decoder defined.
+// CS RUN 25 orchestrator-solo (gateway-death precedent; sandbox-recycle rebuild).
+// ---------------------------------------------------------------------------
+
+
+export function dld51Decoder24Svg(): string {
+  const ink = '#1e293b'
+  const muted = '#64748b'
+  const accent = '#2563eb'
+  const accent2 = '#7c3aed'
+  const halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"'
+  let s = ''
+  s += `<svg viewBox="0 0 440 240" role="img" aria-label="A 2-to-4 line decoder: inputs x and y feed four AND gates producing outputs D0 to D3, exactly one high for any input">`
+  s += `<rect x="26" y="46" width="120" height="150" rx="8" fill="${accent}" fill-opacity="0.08" stroke="${accent}" stroke-width="1.6"></rect>`
+  s += `<text x="86" y="38" text-anchor="middle" font-size="13" fill="${ink}" ${halo}>2-to-4 decoder</text>`
+  // inputs
+  s += `<line x1="8" y1="86" x2="26" y2="86" stroke="${ink}" stroke-width="1.6"></line>`
+  s += `<text x="10" y="78" font-size="12" fill="${ink}" ${halo}>x</text>`
+  s += `<line x1="8" y1="156" x2="26" y2="156" stroke="${ink}" stroke-width="1.6"></line>`
+  s += `<text x="10" y="148" font-size="12" fill="${ink}" ${halo}>y</text>`
+  // four AND gates
+  const gates = [
+    { y: 60, label: 'D0', expr: 'x′y′', hot: false },
+    { y: 100, label: 'D1', expr: 'x′y', hot: false },
+    { y: 140, label: 'D2', expr: 'xy′', hot: true },
+    { y: 180, label: 'D3', expr: 'xy', hot: false },
+  ]
+  for (const g of gates) {
+    s += `<rect x="200" y="${g.y - 14}" width="120" height="28" rx="6" fill="${g.hot ? accent2 : accent}" fill-opacity="${g.hot ? 0.14 : 0.06}" stroke="${g.hot ? accent2 : accent}" stroke-width="1.3"></rect>`
+    s += `<text x="212" y="${g.y + 4}" font-size="12" fill="${g.hot ? accent2 : ink}" ${halo}>${g.label} = ${g.expr}</text>`
+    s += `<line x1="146" y1="${g.y}" x2="200" y2="${g.y}" stroke="${muted}" stroke-width="1.4"></line>`
+    s += `<line x1="320" y1="${g.y}" x2="352" y2="${g.y}" stroke="${muted}" stroke-width="1.4"></line>`
+    s += `<circle cx="352" cy="${g.y}" r="3" fill="${g.hot ? accent2 : muted}"></circle>`
+  }
+  s += `<text x="366" y="126" font-size="12" fill="${muted}" ${halo}>one-hot:</text>`
+  s += `<text x="366" y="144" font-size="12" fill="${muted}" ${halo}>D2 high</text>`
+  s += `<text x="366" y="162" font-size="12" fill="${muted}" ${halo}>on input 10</text>`
+  s += `</svg>`
+  return s
+}
+
+export function dld51Decoder38Svg(): string {
+  const ink = '#1e293b'
+  const muted = '#64748b'
+  const accent = '#2563eb'
+  const accent2 = '#7c3aed'
+  const halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"'
+  let s = ''
+  s += `<svg viewBox="0 0 460 560" role="img" aria-label="A 3-to-8 line decoder: inputs x, y, z feed eight AND gates, each output Di equal to minterm i; output D5 is highlighted for input 101">`
+  s += `<rect x="30" y="60" width="130" height="440" rx="8" fill="${accent}" fill-opacity="0.08" stroke="${accent}" stroke-width="1.6"></rect>`
+  s += `<text x="95" y="48" text-anchor="middle" font-size="13" fill="${ink}" ${halo}>3-to-8 decoder</text>`
+  s += `<text x="95" y="284" text-anchor="middle" font-size="12" fill="${muted}" ${halo}>Dᵢ = mᵢ(x, y, z)</text>`
+  // inputs
+  const ins: Array<[string, number]> = [['x', 110], ['y', 280], ['z', 450]]
+  for (const [name, y] of ins) {
+    s += `<line x1="10" y1="${y}" x2="30" y2="${y}" stroke="${ink}" stroke-width="1.6"></line>`
+    s += `<text x="12" y="${y - 8}" font-size="13" fill="${ink}" ${halo}>${name}</text>`
+    s += `<circle cx="30" cy="${y}" r="3" fill="${ink}"></circle>`
+  }
+  // eight outputs
+  const minterm = ['x′y′z′', 'x′y′z', 'x′yz′', 'x′yz', 'xy′z′', 'xy′z', 'xyz′', 'xyz']
+  for (let i = 0; i < 8; i++) {
+    const y = 86 + i * 52
+    const hot = i === 5
+    if (hot) {
+      s += `<rect x="160" y="${y - 16}" width="120" height="32" rx="6" fill="${accent2}" fill-opacity="0.14"></rect>`
+    }
+    s += `<circle cx="160" cy="${y}" r="3.2" fill="${hot ? accent2 : muted}"></circle>`
+    s += `<text x="172" y="${y + 5}" font-size="12" fill="${hot ? accent2 : ink}" ${halo}>D${i} = ${minterm[i]}</text>`
+    s += `<line x1="292" y1="${y}" x2="330" y2="${y}" stroke="${hot ? accent2 : muted}" stroke-width="1.3"></line>`
+    s += `<circle cx="330" cy="${y}" r="3" fill="${hot ? accent2 : muted}"></circle>`
+  }
+  s += `<text x="344" y="300" font-size="12" fill="${accent2}" ${halo}>input 101 →</text>`
+  s += `<text x="344" y="318" font-size="12" fill="${accent2}" ${halo}>D5 alone high</text>`
+  s += `<text x="344" y="336" font-size="11" fill="${muted}" ${halo}>(one-hot, 8/8 rows)</text>`
+  s += `</svg>`
+  return s
+}
+
+export function dld51ExpanderTreeSvg(): string {
+  const ink = '#1e293b'
+  const muted = '#64748b'
+  const accent = '#2563eb'
+  const accent2 = '#7c3aed'
+  const halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"'
+  let s = ''
+  s += `<svg viewBox="0 0 470 262" role="img" aria-label="A 3-to-8 decoder composed from two enabled 2-to-4 halves: the top bits x and its complement drive the two enable inputs in opposite polarity, the low bits y and z are shared, and the eight outputs D0 to D7 are one-hot on all eight rows">`
+  // upper half box
+  s += `<rect x="150" y="40" width="170" height="84" rx="8" fill="${accent}" fill-opacity="0.08" stroke="${accent}" stroke-width="1.6"></rect>`
+  s += `<text x="235" y="66" text-anchor="middle" font-size="12" fill="${ink}" ${halo}>2-to-4 · enable = x</text>`
+  s += `<text x="235" y="84" text-anchor="middle" font-size="11" fill="${muted}" ${halo}>decodes the upper half</text>`
+  // lower half box
+  s += `<rect x="150" y="150" width="170" height="84" rx="8" fill="${accent2}" fill-opacity="0.08" stroke="${accent2}" stroke-width="1.6"></rect>`
+  s += `<text x="235" y="176" text-anchor="middle" font-size="12" fill="${ink}" ${halo}>2-to-4 · enable = x′</text>`
+  s += `<text x="235" y="194" text-anchor="middle" font-size="11" fill="${muted}" ${halo}>decodes the lower half</text>`
+  // x rail + drop to the lower enable (bubble = active-low)
+  s += `<line x1="20" y1="56" x2="150" y2="56" stroke="${ink}" stroke-width="1.6"></line>`
+  s += `<circle cx="70" cy="56" r="3" fill="${ink}"></circle>`
+  s += `<line x1="70" y1="56" x2="70" y2="166" stroke="${ink}" stroke-width="1.6"></line>`
+  s += `<line x1="70" y1="166" x2="141" y2="166" stroke="${ink}" stroke-width="1.6"></line>`
+  s += `<circle cx="146" cy="166" r="4.5" fill="none" stroke="${ink}" stroke-width="1.4"></circle>`
+  s += `<text x="28" y="48" font-size="12.5" fill="${ink}" ${halo}>x</text>`
+  // y rail: vertical bus with stubs into both halves
+  s += `<line x1="95" y1="84" x2="95" y2="194" stroke="${muted}" stroke-width="1.4"></line>`
+  s += `<line x1="95" y1="84" x2="150" y2="84" stroke="${muted}" stroke-width="1.4"></line>`
+  s += `<line x1="95" y1="194" x2="150" y2="194" stroke="${muted}" stroke-width="1.4"></line>`
+  s += `<circle cx="95" cy="84" r="2.5" fill="${muted}"></circle>`
+  s += `<circle cx="95" cy="194" r="2.5" fill="${muted}"></circle>`
+  s += `<text x="86" y="98" font-size="12" fill="${ink}" text-anchor="end" ${halo}>y</text>`
+  // z rail
+  s += `<line x1="120" y1="110" x2="120" y2="220" stroke="${muted}" stroke-width="1.4"></line>`
+  s += `<line x1="120" y1="110" x2="150" y2="110" stroke="${muted}" stroke-width="1.4"></line>`
+  s += `<line x1="120" y1="220" x2="150" y2="220" stroke="${muted}" stroke-width="1.4"></line>`
+  s += `<circle cx="120" cy="110" r="2.5" fill="${muted}"></circle>`
+  s += `<circle cx="120" cy="220" r="2.5" fill="${muted}"></circle>`
+  s += `<text x="111" y="124" font-size="12" fill="${ink}" text-anchor="end" ${halo}>z</text>`
+  // outputs
+  for (let i = 0; i < 4; i++) {
+    const y = 58 + i * 14
+    s += `<line x1="320" y1="${y}" x2="336" y2="${y}" stroke="${accent}" stroke-width="1.3"></line>`
+    s += `<text x="340" y="${y + 4}" font-size="11.5" fill="${ink}" ${halo}>D${4 + i}</text>`
+    const y2 = 168 + i * 14
+    s += `<line x1="320" y1="${y2}" x2="336" y2="${y2}" stroke="${accent2}" stroke-width="1.3"></line>`
+    s += `<text x="340" y="${y2 + 4}" font-size="11.5" fill="${ink}" ${halo}>D${i}</text>`
+  }
+  s += `<text x="235" y="250" text-anchor="middle" font-size="11" fill="${muted}" ${halo}>composition preserves the one-hot law — 8/8 rows, Dᵢ = mᵢ(x, y, z)</text>`
+  s += `</svg>`
+  return s
+}
+

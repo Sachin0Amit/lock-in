@@ -1,0 +1,86 @@
+lesson_5.1
+{
+ "number": "5.1",
+ "title": "Decoders and Encoders",
+ "id": "dld-decoders-encoders",
+ "prereq": [
+  "dld-canonical-standard-forms",
+  "dld-map-method-two-three-vars",
+  "dld-xor-equivalence-functions"
+ ],
+ "sources": [
+  "cs-dld-mano-ch5",
+  "cs-dld-nptel-comb"
+ ],
+ "concepts": [
+  "the catalogue inversion: packages and wires replace gate counts",
+  "the decoder as a minterm factory",
+  "the one-hot and one-cold readings",
+  "the enable as the growth seam and the chip-select",
+  "decoders realize logic: the minterm-generator law",
+  "the full adder as two catalogue purchases",
+  "the BCD-to-decimal decoder and its don't-care covers",
+  "encoders and their two honest defects",
+  "the priority encoder and the valid bit",
+  "the demux = decoder + enable equivalence"
+ ],
+ "objectivesCount": 7,
+ "blockKindSeq": "heading>para>para>para>heading>para>para>table>figure>para>figure>example>callout>heading>para>table>para>example>para>para>callout>heading>para>para>figure>para>list>heading>para>para>figure>example>para>heading>para>para>example>para>heading>para>para>table>figure>example>callout>heading>para>para>para>table>heading>para>para>para>figure>heading>para>derivation>para>para>para>heading>para>para>figure>callout>heading>quiz>heading>exercises",
+ "blockCounts": {
+  "heading": 13,
+  "para": 33,
+  "table": 4,
+  "figure": 7,
+  "example": 5,
+  "callout": 4,
+  "list": 1,
+  "derivation": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "468095dd9d02fb6d",
+  "5ee4a006e1589fc8",
+  "ce3d7536bcc0d217",
+  "5d739dedb368e039",
+  "60b55209a4949ae2",
+  "a1824e5f97947a03",
+  "6b755cf4bae2ccf7"
+ ],
+ "quizKeys": [
+  1,
+  0,
+  3,
+  2,
+  4
+ ],
+ "exerciseAnswers": [
+  "64 outputs, exactly 1 high at any instant.",
+  "x=1, y=0, z=1 (101 = five).",
+  "Wired taps D0, D3, D5, D6; row 011 \u2192 D3 high \u2192 output 1. Correct.",
+  "x\u2081=1, x\u2080=0, V=1 \u2014 index 2 (D0 swallowed by priority).",
+  "Simple encoder: 111 (claims D7, which is LOW \u2014 a lie). Priority encoder: 110 with V = 1 (index 6, the highest).",
+  "5 packages (one 2-bit decode level + four enabled 4-to-16s); one-hot preserved.",
+  "Minimized: D9 fires (silent wrong digit). Unminimized: all silent (diagnosable)."
+ ],
+ "termNames": [],
+ "tableShapes": [
+  [
+   6,
+   4
+  ],
+  [
+   6,
+   4
+  ],
+  [
+   3,
+   10
+  ],
+  [
+   5,
+   10
+  ]
+ ],
+ "words": 7613
+}

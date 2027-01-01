@@ -1,0 +1,89 @@
+lesson_5.2
+{
+ "number": "5.2",
+ "title": "Multiplexers: the Data Selector",
+ "id": "dld-multiplexers-data-selector",
+ "prereq": [
+  "dld-decoders-encoders",
+  "dld-canonical-standard-forms",
+  "dld-map-method-two-three-vars"
+ ],
+ "sources": [
+  "cs-dld-mano-ch5",
+  "cs-dld-nptel-comb"
+ ],
+ "concepts": [
+  "the addressable data switch: data lines carry the payload, selects carry the decision",
+  "the AND-OR skeleton and the select law Y = I(2s1+s0)",
+  "the mux as a decoder with the OR gate pre-wired",
+  "the 8-to-1 realization: the truth-table column as the data word",
+  "the residual method and the {0, 1, z, z\u2032} alphabet",
+  "the size law: an (n+1)-variable function on a 2^n-to-1 mux",
+  "the quad 2-to-1: word-wide selection under one common select and enable"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>terms>para>para>heading>para>para>equation>figure>para>callout>heading>para>table>para>derivation>para>heading>para>para>derivation>para>list>heading>para>para>table>para>example>figure>para>callout>para>para>heading>para>para>derivation>equation>para>figure>terms>para>example>para>heading>para>callout>table>para>para>heading>para>para>figure>para>para>callout>terms>heading>para>callout>example>para>heading>para>heading>quiz>heading>exercises",
+ "blockCounts": {
+  "heading": 12,
+  "para": 34,
+  "terms": 3,
+  "equation": 2,
+  "figure": 4,
+  "callout": 5,
+  "table": 3,
+  "derivation": 3,
+  "list": 1,
+  "example": 3,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "0d19c30208eaea71",
+  "3ad79e4bb3bc24b4",
+  "37c53ec6de2b478c",
+  "91e2d4c367a664e8"
+ ],
+ "quizKeys": [
+  4,
+  1,
+  0,
+  2,
+  3
+ ],
+ "exerciseAnswers": [
+  "$Y = I_3 = 0$",
+  "$[1, 1, 0, 1, 0, 0, 1, 0]$",
+  "$[1, z, 0, z']$",
+  "$[z, z, z, z']$",
+  "silence on $E = 1$ (both $S$ rows); word A on $E = 0, S = 0$; word B on $E = 0, S = 1$",
+  "$[1, 0, 1, 0]$, and the shape says $k = y'$ outright"
+ ],
+ "termNames": [
+  "multiplexer (mux)",
+  "data line",
+  "select line",
+  "enabled (selected) path",
+  "residual",
+  "residual method",
+  "Shannon expansion",
+  "quad (quadruple) 2-to-1 multiplexer",
+  "word-wide selection",
+  "active-high disable (as wired here)",
+  "expansion seam"
+ ],
+ "tableShapes": [
+  [
+   4,
+   4
+  ],
+  [
+   6,
+   8
+  ],
+  [
+   4,
+   2
+  ]
+ ],
+ "words": 9903
+}

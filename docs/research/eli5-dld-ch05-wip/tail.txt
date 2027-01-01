@@ -1,0 +1,20 @@
+
+export const chapter5: Chapter = {
+  number: 5,
+  slug: 'msi-and-lsi-blocks',
+  title: 'Combinational MSI and LSI Blocks',
+  summary:
+    'Meet the boxes real machines are built from. Decoders and encoders: one light comes on, and the picture runs backwards for the trip home. Multiplexers: many wires whisper, one chosen wire speaks — and the same selector can act out any function. Magnitude comparators judge which number is bigger, MSB-first. Adders do the arithmetic in binary and in tens (the decimal patch adds six). And ROM and PLA turn the truth table itself into the part: logic as memory.',
+  status: 'complete',
+  lessons: [
+    lesson51,
+  lesson52,
+  lesson53,
+  lesson54,
+  lesson55,
+  lesson5R,
+  ],
+  plannedLessons: [
+
+  ],
+}

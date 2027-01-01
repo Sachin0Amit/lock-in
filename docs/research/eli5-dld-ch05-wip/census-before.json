@@ -1,0 +1,531 @@
+{
+ "chapter": {
+  "number": 5,
+  "slug": "msi-and-lsi-blocks",
+  "title": "Combinational MSI and LSI Blocks",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_5.1": {
+  "number": "5.1",
+  "title": "Decoders and Encoders",
+  "id": "dld-decoders-encoders",
+  "prereq": [
+   "dld-canonical-standard-forms",
+   "dld-map-method-two-three-vars",
+   "dld-xor-equivalence-functions"
+  ],
+  "sources": [
+   "cs-dld-mano-ch5",
+   "cs-dld-nptel-comb"
+  ],
+  "concepts": [
+   "the catalogue inversion: packages and wires replace gate counts",
+   "the decoder as a minterm factory",
+   "the one-hot and one-cold readings",
+   "the enable as the growth seam and the chip-select",
+   "decoders realize logic: the minterm-generator law",
+   "the full adder as two catalogue purchases",
+   "the BCD-to-decimal decoder and its don't-care covers",
+   "encoders and their two honest defects",
+   "the priority encoder and the valid bit",
+   "the demux = decoder + enable equivalence"
+  ],
+  "objectivesCount": 7,
+  "blockKindSeq": "heading>para>para>para>heading>para>para>table>figure>para>figure>example>callout>heading>para>table>para>example>para>para>callout>heading>para>para>figure>para>list>heading>para>para>figure>example>para>heading>para>para>example>para>heading>para>para>table>figure>example>callout>heading>para>para>para>table>heading>para>para>para>figure>heading>para>derivation>para>para>para>heading>para>para>figure>callout>heading>quiz>heading>exercises",
+  "blockCounts": {
+   "heading": 13,
+   "para": 33,
+   "table": 4,
+   "figure": 7,
+   "example": 5,
+   "callout": 4,
+   "list": 1,
+   "derivation": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "468095dd9d02fb6d",
+   "5ee4a006e1589fc8",
+   "ce3d7536bcc0d217",
+   "5d739dedb368e039",
+   "60b55209a4949ae2",
+   "a1824e5f97947a03",
+   "6b755cf4bae2ccf7"
+  ],
+  "quizKeys": [
+   1,
+   0,
+   3,
+   2,
+   4
+  ],
+  "exerciseAnswers": [
+   "64 outputs, exactly 1 high at any instant.",
+   "x=1, y=0, z=1 (101 = five).",
+   "Wired taps D0, D3, D5, D6; row 011 \u2192 D3 high \u2192 output 1. Correct.",
+   "x\u2081=1, x\u2080=0, V=1 \u2014 index 2 (D0 swallowed by priority).",
+   "Simple encoder: 111 (claims D7, which is LOW \u2014 a lie). Priority encoder: 110 with V = 1 (index 6, the highest).",
+   "5 packages (one 2-bit decode level + four enabled 4-to-16s); one-hot preserved.",
+   "Minimized: D9 fires (silent wrong digit). Unminimized: all silent (diagnosable)."
+  ],
+  "termNames": [],
+  "tableShapes": [
+   [
+    6,
+    4
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    3,
+    10
+   ],
+   [
+    5,
+    10
+   ]
+  ]
+ },
+ "lesson_5.2": {
+  "number": "5.2",
+  "title": "Multiplexers: the Data Selector",
+  "id": "dld-multiplexers-data-selector",
+  "prereq": [
+   "dld-decoders-encoders",
+   "dld-canonical-standard-forms",
+   "dld-map-method-two-three-vars"
+  ],
+  "sources": [
+   "cs-dld-mano-ch5",
+   "cs-dld-nptel-comb"
+  ],
+  "concepts": [
+   "the addressable data switch: data lines carry the payload, selects carry the decision",
+   "the AND-OR skeleton and the select law Y = I(2s1+s0)",
+   "the mux as a decoder with the OR gate pre-wired",
+   "the 8-to-1 realization: the truth-table column as the data word",
+   "the residual method and the {0, 1, z, z\u2032} alphabet",
+   "the size law: an (n+1)-variable function on a 2^n-to-1 mux",
+   "the quad 2-to-1: word-wide selection under one common select and enable"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>terms>para>para>heading>para>para>equation>figure>para>callout>heading>para>table>para>derivation>para>heading>para>para>derivation>para>list>heading>para>para>table>para>example>figure>para>callout>para>para>heading>para>para>derivation>equation>para>figure>terms>para>example>para>heading>para>callout>table>para>para>heading>para>para>figure>para>para>callout>terms>heading>para>callout>example>para>heading>para>heading>quiz>heading>exercises",
+  "blockCounts": {
+   "heading": 12,
+   "para": 34,
+   "terms": 3,
+   "equation": 2,
+   "figure": 4,
+   "callout": 5,
+   "table": 3,
+   "derivation": 3,
+   "list": 1,
+   "example": 3,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "0d19c30208eaea71",
+   "3ad79e4bb3bc24b4",
+   "37c53ec6de2b478c",
+   "91e2d4c367a664e8"
+  ],
+  "quizKeys": [
+   4,
+   1,
+   0,
+   2,
+   3
+  ],
+  "exerciseAnswers": [
+   "$Y = I_3 = 0$",
+   "$[1, 1, 0, 1, 0, 0, 1, 0]$",
+   "$[1, z, 0, z']$",
+   "$[z, z, z, z']$",
+   "silence on $E = 1$ (both $S$ rows); word A on $E = 0, S = 0$; word B on $E = 0, S = 1$",
+   "$[1, 0, 1, 0]$, and the shape says $k = y'$ outright"
+  ],
+  "termNames": [
+   "multiplexer (mux)",
+   "data line",
+   "select line",
+   "enabled (selected) path",
+   "residual",
+   "residual method",
+   "Shannon expansion",
+   "quad (quadruple) 2-to-1 multiplexer",
+   "word-wide selection",
+   "active-high disable (as wired here)",
+   "expansion seam"
+  ],
+  "tableShapes": [
+   [
+    4,
+    4
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    4,
+    2
+   ]
+  ]
+ },
+ "lesson_5.3": {
+  "number": "5.3",
+  "title": "Magnitude Comparators and Decimal Adders",
+  "id": "dld-magnitude-comparators-decimal-adders",
+  "prereq": [
+   "dld-decoders-encoders",
+   "dld-adders-subtractors",
+   "dld-design-procedure-discipline"
+  ],
+  "sources": [
+   "cs-dld-mano-ch5",
+   "cs-dld-nptel-comb"
+  ],
+  "concepts": [
+   "two jobs of judgement: compare and count in tens",
+   "the 1-bit comparator cell and the exactly-one law",
+   "the MSB-first algorithm and the equality bits",
+   "the 2-bit ladder and the 4-bit identity (256/256)",
+   "the 7485 and the cascade contract",
+   "the decimal adder: the 512-row table and the iterative escape",
+   "the BCD correction rule C = K + Z8Z4 + Z8Z2 on all 200 rows",
+   "the digit-serial ripple and the double carry"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>para>para>callout>para>heading>para>table>para>terms>heading>para>para>para>derivation>para>figure>para>para>callout>list>para>heading>para>example>equation>equation>para>para>para>callout>heading>para>para>derivation>para>table>para>terms>para>heading>para>para>table>para>para>callout>heading>para>derivation>figure>para>example>figure>para>para>callout>heading>para>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 8,
+   "para": 33,
+   "callout": 5,
+   "table": 3,
+   "terms": 2,
+   "derivation": 3,
+   "figure": 3,
+   "list": 1,
+   "example": 2,
+   "equation": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "1bf5a26093f4dc59",
+   "83b716a68cd09ba3",
+   "94f02eb891ff1cc5"
+  ],
+  "quizKeys": [
+   2,
+   0,
+   4,
+   1,
+   3
+  ],
+  "exerciseAnswers": [
+   "G = 1 (A > B)",
+   "C = 1; digit 7, carry 1",
+   "G = 1 (A > B)",
+   "82",
+   "",
+   "137",
+   ""
+  ],
+  "termNames": [
+   "magnitude comparator",
+   "1-bit comparator cell",
+   "equality bit",
+   "MSB-first comparison",
+   "all-ties certificate",
+   "cascade contract",
+   "termination convention",
+   "4-bit slice"
+  ],
+  "tableShapes": [
+   [
+    5,
+    4
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    6
+   ]
+  ]
+ },
+ "lesson_5.4": {
+  "number": "5.4",
+  "title": "ROM and PLA: Logic as Memory",
+  "id": "dld-rom-pla-logic-as-memory",
+  "prereq": [
+   "dld-decoders-encoders",
+   "dld-code-converters-multilevel",
+   "dld-canonical-standard-forms"
+  ],
+  "sources": [
+   "cs-dld-mano-ch5",
+   "cs-dld-nptel-comb"
+  ],
+  "concepts": [
+   "stop wiring gates: program the wires",
+   "logic as memory \u2014 the two honest readings of one fabric",
+   "ROM anatomy: decoder, word grid, OR plane",
+   "the sizing trio: words, width, bits",
+   "the flagship 8x4 ROM: binary to Gray + odd parity, the eight-word census",
+   "the converter ROM: BCD to excess-3 as ten words",
+   "the permanence ladder: mask, PROM, EPROM, electrically erasable",
+   "the PLA: shared product terms and the program-table ritual",
+   "the honest XOR case: no discount for the checkerboard"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>callout>para>terms>heading>para>figure>para>table>example>para>heading>para>example>table>terms>heading>para>para>para>derivation>callout>para>heading>para>para>table>para>para>callout>para>list>callout>para>heading>para>para>terms>table>para>callout>heading>para>para>terms>figure>para>example>table>para>figure>callout>para>callout>heading>para>list>para>para>heading>quiz>heading>exercises",
+  "blockCounts": {
+   "heading": 10,
+   "para": 27,
+   "callout": 7,
+   "terms": 4,
+   "figure": 3,
+   "table": 5,
+   "example": 3,
+   "derivation": 1,
+   "list": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "d161cfca197b3c18",
+   "2a00326303f38b57",
+   "c6b3d59299660b1d"
+  ],
+  "quizKeys": [
+   2,
+   4,
+   1,
+   3,
+   0
+  ],
+  "exerciseAnswers": [
+   "Row 10\u2212, tapped by G1; G1 = \u03a3m(2,3,4,5).",
+   "Mask-programmed < PROM < EPROM < electrically erasable; hardware procedure on every rung.",
+   "At 101: (G1, G0) = (1, 1), census word 1110 \u2713. At 011: (1, 0), census word 0100 \u2713.",
+   "0100 \u2192 0111; 1001 \u2192 1100; a PLA buys nothing here \u2014 the ten words share no product terms to pool.",
+   "ROM: 2\u00b3 = 8 decoded rows. PLA: 4 shared terms, rows 01\u2212 / 10\u2212 / \u221201 / \u221210, outputs T/T; agreement on 8/8 addresses.",
+   "P: 4 terms (each one isolated). P\u2032: 4 terms (the mirror checkerboard). T/C choice: a tie.",
+   "ROM: 32 cells, full decode, P is one more column. PLA: 4 shared terms for the pair; P adds 4 unshared terms \u2014 no discount."
+  ],
+  "termNames": [
+   "ROM (read-only memory)",
+   "Word",
+   "Address",
+   "Programmed link",
+   "Stored word",
+   "Word census",
+   "Programming",
+   "Mask programming",
+   "Fusible link",
+   "Electrically erasable ROM",
+   "Programmable AND plane",
+   "Sum term",
+   "Program table"
+  ],
+  "tableShapes": [
+   [
+    4,
+    3
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    3,
+    10
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    7,
+    4
+   ]
+  ]
+ },
+ "lesson_5.5": {
+  "number": "5.5",
+  "title": "Combinational Functions Available as ICs",
+  "id": "dld-combinational-ics",
+  "prereq": [
+   "dld-magnitude-comparators-decimal-adders",
+   "dld-rom-pla-logic-as-memory",
+   "dld-adders-subtractors"
+  ],
+  "sources": [
+   "cs-dld-mano-ch5",
+   "cs-dld-nptel-comb"
+  ],
+  "concepts": [
+   "the iterative method and the escape from the 512-row classical table",
+   "the 74283 as the MSI archetype",
+   "the stated delay model: the ripple\u2019s n stages vs the look-ahead\u2019s three flat levels",
+   "generate and propagate signals and the four carry expansions",
+   "the adder as a universal primitive: BCD-to-excess-3 by a wired constant",
+   "the three-block BCD adder as an IC composition and the 82S83",
+   "the package census: seven parts, book facts only",
+   "the 16-bit chain and the block-level ripple"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>para>para>terms>callout>heading>para>para>derivation>para>formula>table>para>para>figure>para>callout>para>para>list>heading>para>para>para>terms>derivation>equation>equation>equation>equation>formula>para>example>para>callout>figure>para>table>para>heading>para>para>example>figure>para>callout>heading>para>para>para>heading>para>para>table>para>callout>heading>para>para>para>figure>callout>para>para>heading>para>para>callout>para>heading>quiz>heading>exercises",
+  "blockCounts": {
+   "heading": 10,
+   "para": 36,
+   "terms": 2,
+   "callout": 7,
+   "derivation": 2,
+   "formula": 2,
+   "table": 3,
+   "figure": 4,
+   "list": 1,
+   "equation": 4,
+   "example": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "a66901effdee101d",
+   "6d61de63c96d076f",
+   "c0e68a3ca048fdb8",
+   "62f9b33f86dc4c35"
+  ],
+  "quizKeys": [
+   3,
+   2,
+   1,
+   4,
+   0
+  ],
+  "exerciseAnswers": [
+   "$C_2 = 1$ on $A = 10$, $B = 10$, $C_0 = 0$: $G_1$ fires alone",
+   "$1001 + 0011 = 1100$ with $C_4 = 0$: digit 9 converts to 1100",
+   "digit 0010, decimal carry 1 \u2014 the 200/200-pinned composition",
+   "four hand-offs \u2014 C\u2084, C\u2088, C\u2081\u2082, C\u2081\u2086 \u2014 the block-level ripple",
+   "16 stages vs a not-purchasable flat build vs 4 block hops \u2014 stated model only",
+   "buy the row; else program the PLA within 16 \u00d7 48 \u00d7 8; else build"
+  ],
+  "termNames": [
+   "MSI (medium-scale integration)",
+   "LSI (large-scale integration)",
+   "Package boundary",
+   "Catalogue part",
+   "generate bit",
+   "propagate bit",
+   "carry look-ahead",
+   "fan-in"
+  ],
+  "tableShapes": [
+   [
+    5,
+    8
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    3,
+    7
+   ]
+  ]
+ },
+ "lesson_5.R": {
+  "number": "5.R",
+  "title": "Unit 5 Completion Review",
+  "id": "dld-unit-5-completion-review",
+  "prereq": [
+   "dld-decoders-encoders",
+   "dld-multiplexers-data-selector",
+   "dld-magnitude-comparators-decimal-adders",
+   "dld-rom-pla-logic-as-memory",
+   "dld-combinational-ics"
+  ],
+  "sources": [
+   "cs-dld-mano-ch5",
+   "cs-dld-nptel-comb"
+  ],
+  "concepts": [
+   "the unit census: five seats, five engine-verified flagships",
+   "the concept map: the decoder headwater, the XNOR bloodline, the package compositions",
+   "the self-test ladder: L1 recall, L2 combine, L3 synthesize",
+   "the spaced-repetition schedule: two forgettables against two keepers",
+   "the doorstep to sequential logic: circuits that remember"
+  ],
+  "objectivesCount": 4,
+  "blockKindSeq": "heading>para>para>para>terms>heading>para>table>para>para>para>callout>example>para>list>figure>para>heading>para>figure>para>para>heading>para>para>callout>example>para>heading>para>para>para>heading>para>heading>quiz>heading>exercises",
+  "blockCounts": {
+   "heading": 8,
+   "para": 19,
+   "terms": 1,
+   "table": 1,
+   "callout": 2,
+   "example": 2,
+   "list": 1,
+   "figure": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "4fdc0c27b9129296",
+   "1da51bee72ce42da"
+  ],
+  "quizKeys": [
+   4,
+   2,
+   1,
+   3,
+   0
+  ],
+  "exerciseAnswers": [
+   "Inputs 101 spell index 5: $D_5$ high, one-hot word 00000100 (one-cold mirror 11111011); $D_i = m_i$ on 8/8 rows.",
+   "$x_1x_0 = 10$, $V = 1$ \u2014 index 2 wins, $D_0$ swallowed.",
+   "Data word $[1,1,0,1,0,0,1,0]$ on an 8-to-1 mux, selects $(x, y, z)$ at weights 4-2-1 \u2014 $Y = f$ on all 8 rows.",
+   "Residual word $[1, z, 0, z']$ on a 4-to-1 mux with selects $(x, y)$ \u2014 engine-verified on all 8 rows; 8 lines down to 4.",
+   "$G = 1$ \u2014 eleven beats seven, decided at position 3; exactly one of G/E/L fires on 256/256 pairs.",
+   "Stage 1: digit 2, carry 1; stage 2: digit 8 \u2014 result 82.",
+   "Word 6 = 1010, word 3 = 0100; census 000\u21920000 \u2026 111\u21921001 (8 words \u00d7 4 bits = 32 cells, 3 address lines).",
+   "Exactly 4 shared product terms \u2014 rows 10- ; 01- ; -01 ; -10, outputs T/T \u2014 inside one AND plane serving both $G_1$ and $G_0$.",
+   "$C_2 = G_1 + P_1G_0 + P_1P_0C_0$: generated at 1; or generated at 0 and propagated once; or carried in and propagated twice \u2014 faithful on 32/32 rows.",
+   "Seven parts (74283, 74138, 74148, 74157-class, 7485, 82S83, 82S100); cost = packages + external wires \u2014 internal gates are pre-paid inside the package."
+  ],
+  "termNames": [
+   "decoder",
+   "priority encoder",
+   "multiplexer",
+   "magnitude comparator",
+   "ROM and PLA",
+   "carry look-ahead adder"
+  ],
+  "tableShapes": [
+   [
+    4,
+    5
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "5.1": 7613,
+  "5.2": 9903,
+  "5.3": 8012,
+  "5.4": 7887,
+  "5.5": 10034,
+  "5.R": 9456
+ }
+}

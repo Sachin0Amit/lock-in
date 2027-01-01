@@ -1,0 +1,88 @@
+lesson_5.5
+{
+ "number": "5.5",
+ "title": "Combinational Functions Available as ICs",
+ "id": "dld-combinational-ics",
+ "prereq": [
+  "dld-magnitude-comparators-decimal-adders",
+  "dld-rom-pla-logic-as-memory",
+  "dld-adders-subtractors"
+ ],
+ "sources": [
+  "cs-dld-mano-ch5",
+  "cs-dld-nptel-comb"
+ ],
+ "concepts": [
+  "the iterative method and the escape from the 512-row classical table",
+  "the 74283 as the MSI archetype",
+  "the stated delay model: the ripple\u2019s n stages vs the look-ahead\u2019s three flat levels",
+  "generate and propagate signals and the four carry expansions",
+  "the adder as a universal primitive: BCD-to-excess-3 by a wired constant",
+  "the three-block BCD adder as an IC composition and the 82S83",
+  "the package census: seven parts, book facts only",
+  "the 16-bit chain and the block-level ripple"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>para>para>terms>callout>heading>para>para>derivation>para>formula>table>para>para>figure>para>callout>para>para>list>heading>para>para>para>terms>derivation>equation>equation>equation>equation>formula>para>example>para>callout>figure>para>table>para>heading>para>para>example>figure>para>callout>heading>para>para>para>heading>para>para>table>para>callout>heading>para>para>para>figure>callout>para>para>heading>para>para>callout>para>heading>quiz>heading>exercises",
+ "blockCounts": {
+  "heading": 10,
+  "para": 36,
+  "terms": 2,
+  "callout": 7,
+  "derivation": 2,
+  "formula": 2,
+  "table": 3,
+  "figure": 4,
+  "list": 1,
+  "equation": 4,
+  "example": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "a66901effdee101d",
+  "6d61de63c96d076f",
+  "c0e68a3ca048fdb8",
+  "62f9b33f86dc4c35"
+ ],
+ "quizKeys": [
+  3,
+  2,
+  1,
+  4,
+  0
+ ],
+ "exerciseAnswers": [
+  "$C_2 = 1$ on $A = 10$, $B = 10$, $C_0 = 0$: $G_1$ fires alone",
+  "$1001 + 0011 = 1100$ with $C_4 = 0$: digit 9 converts to 1100",
+  "digit 0010, decimal carry 1 \u2014 the 200/200-pinned composition",
+  "four hand-offs \u2014 C\u2084, C\u2088, C\u2081\u2082, C\u2081\u2086 \u2014 the block-level ripple",
+  "16 stages vs a not-purchasable flat build vs 4 block hops \u2014 stated model only",
+  "buy the row; else program the PLA within 16 \u00d7 48 \u00d7 8; else build"
+ ],
+ "termNames": [
+  "MSI (medium-scale integration)",
+  "LSI (large-scale integration)",
+  "Package boundary",
+  "Catalogue part",
+  "generate bit",
+  "propagate bit",
+  "carry look-ahead",
+  "fan-in"
+ ],
+ "tableShapes": [
+  [
+   5,
+   8
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   3,
+   7
+  ]
+ ],
+ "words": 10034
+}
