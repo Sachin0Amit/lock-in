@@ -1,0 +1,81 @@
+[
+ {
+  "svg": 0,
+  "cap": "The two-particle census: a 2 kilogram bead at x equals 1 metre and a 4 kilogram bead at x equals 4 metres balance at x cm equals 3.0 metres, one metre from the heavy bead and two metres from the light one",
+  "file": "",
+  "lesson": "",
+  "W": 760,
+  "H": 340,
+  "texts": 18,
+  "issues": []
+ },
+ {
+  "svg": 1,
+  "cap": "The binary roster: a 1 kilogram bead at zero and a 3 kilogram bead at 2 metres balance at 1.5 metres in empty space; below, the same pair waltzes, the heavy star on a 0.5 metre orbit and the light star on a 1.5 metre orbit",
+  "file": "",
+  "lesson": "",
+  "W": 760,
+  "H": 400,
+  "texts": 22,
+  "issues": [
+   {
+    "type": "TINY/BADGE",
+    "a": "3 kg \u00b7 0.5 m",
+    "aAt": [
+     375,
+     349,
+     54,
+     11
+    ],
+    "fs": 10,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   }
+  ]
+ },
+ {
+  "svg": 2,
+  "cap": "A semicircular lamina sliced into horizontal strips that shorten as they climb; the balance point sits at 0.424413 times the radius above the flat edge, and the ledger panel walks the five strip-census moves ending at 0.2546 metres for a 0.60 metre radius",
+  "file": "",
+  "lesson": "",
+  "W": 760,
+  "H": 430,
+  "texts": 21,
+  "issues": []
+ },
+ {
+  "svg": 3,
+  "cap": "The velocity census to one shared scale: a 3 kilogram bead runs at plus 4 metres per second, a 5 kilogram bead at minus 2, and the centre of mass crawls at plus 0.25 metres per second; momentum bars price the runs at plus 12, minus 10 and a packed total of plus 2.0 kilogram metres per second",
+  "file": "",
+  "lesson": "",
+  "W": 760,
+  "H": 360,
+  "texts": 16,
+  "issues": [
+   {
+    "type": "TEXT/RECT",
+    "a": "p2 = \u221210",
+    "g": "rect#2",
+    "aAt": [
+     472,
+     317,
+     39,
+     11
+    ],
+    "at": [
+     480,
+     327
+    ]
+   }
+  ]
+ },
+ {
+  "svg": 4,
+  "cap": "A burst walk in three snapshots one second apart: an 8 kilogram lump drifting at plus 0.25 metres per second splits into a 3 kilogram piece at plus 4 and a 5 kilogram piece at minus 2 metres per second, while the amber balance point keeps stepping 0.25 metres per second",
+  "file": "",
+  "lesson": "",
+  "W": 760,
+  "H": 360,
+  "texts": 13,
+  "issues": []
+ }
+]

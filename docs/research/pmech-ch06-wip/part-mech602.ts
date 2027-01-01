@@ -111,7 +111,7 @@ const mech6BF2 = (): string => {
   b.push(mech6BCircle(314, 330, 9, mech6BC.panel, mech6BC.ink, 2.5))
   b.push(mech6BTxt(314, 356, '1 kg · 1.5 m', 10, mech6BC.tealInk))
   b.push(mech6BCircle(402, 330, 9 * Math.sqrt(3), mech6BC.panel, mech6BC.ink, 2.5))
-  b.push(mech6BTxt(402, 358, '3 kg · 0.5 m', 10, mech6BC.tealInk))
+  b.push(mech6BTxt(402, 358, '3 kg · 0.5 m', 11, mech6BC.tealInk))
   b.push(mech6BTxt(562, 300, 'the heavy star hugs the', 10, mech6BC.mid, 'start', '500'))
   b.push(mech6BTxt(562, 318, 'empty balance point;', 10, mech6BC.mid, 'start', '500'))
   b.push(mech6BTxt(562, 336, 'the light star swings', 10, mech6BC.mid, 'start', '500'))
@@ -201,11 +201,11 @@ const mech6BF4 = (): string => {
   b.push(mech6BBox(460, 260, 280, 94, mech6BC.white, mech6BC.sep, 10))
   b.push(mech6BTxt(600, 282, 'the momentum bars (kg·m/s)', 10.5, mech6BC.tealInk))
   b.push(mech6BLine(560, 296, 560, 344, mech6BC.ink, 1.5))
-  b.push(mech6BTxt(472, 304, 'p1 = +12', 10, mech6BC.ink, 'start', '500'))
+  b.push(mech6BTxt(472, 304, 'p1 = +12', 11, mech6BC.ink, 'start', '500'))
   b.push(`<rect x="560" y="293" width="96" height="12" fill="${mech6BC.teal}"/>`)
-  b.push(mech6BTxt(472, 326, 'p2 = −10', 10, mech6BC.ink, 'start', '500'))
+  b.push(mech6BTxt(425, 326, 'p2 = −10', 11, mech6BC.ink, 'start', '500'))
   b.push(`<rect x="480" y="315" width="80" height="12" fill="${mech6BC.red}"/>`)
-  b.push(mech6BTxt(472, 348, 'P = +2.0', 10, mech6BC.ink, 'start', '700'))
+  b.push(mech6BTxt(472, 348, 'P = +2.0', 11, mech6BC.ink, 'start', '700'))
   b.push(`<rect x="560" y="337" width="16" height="12" fill="${mech6BC.green}"/>`)
   return mech6BSvg(760, 360, 'The velocity census to one shared scale: a 3 kilogram bead runs at plus 4 metres per second, a 5 kilogram bead at minus 2, and the centre of mass crawls at plus 0.25 metres per second; momentum bars price the runs at plus 12, minus 10 and a packed total of plus 2.0 kilogram metres per second', b)
 }
@@ -289,7 +289,7 @@ const mech6BSFB = (): string => {
     b.push(mech6BLine(px(i), 154, px(i), 166, mech6BC.ink, 1.6))
     b.push(mech6BTxt(px(i), 184, String(i), 10, mech6BC.ink, 'middle', '500'))
   }
-  b.push(mech6BTxt(556, 184, 'x (m)', 10, mech6BC.mid, 'start', '500'))
+  b.push(mech6BTxt(552, 184, 'x (m)', 10, mech6BC.mid, 'end', '500'))
   const beads: Array<[number, number, number, string]> = [
     [0, 1, 9, '1 kg'],
     [1, 2, 9 * Math.sqrt(2), '2 kg'],

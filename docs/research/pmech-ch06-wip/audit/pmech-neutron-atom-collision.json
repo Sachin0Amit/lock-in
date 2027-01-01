@@ -1,0 +1,423 @@
+[
+ {
+  "svg": 0,
+  "cap": "Four head-on elastic collisions drawn to scale: a neutron of speed u strikes hydrogen, deuterium, carbon-12 and lead-206 nuclei at rest; after-speeds are shown as honest fractions of u \u2014 hydrogen stops the neutron, deuterium rebounds it at u third, carbon at 11 u over 13, lead at 205 u over 207",
+  "file": "",
+  "lesson": "",
+  "W": 760,
+  "H": 484,
+  "texts": 45,
+  "issues": [
+   {
+    "type": "TEXT/TEXT",
+    "a": "M = 2m \u2014 heavy hydrogen",
+    "b": "u",
+    "aAt": [
+     44,
+     207,
+     120,
+     11
+    ],
+    "bAt": [
+     138,
+     203,
+     7,
+     12
+    ],
+    "ov": [
+     6.7,
+     8.2
+    ]
+   },
+   {
+    "type": "TEXT/TEXT",
+    "a": "M = 12m \u2014 the workhorse",
+    "b": "u",
+    "aAt": [
+     44,
+     307,
+     117,
+     11
+    ],
+    "bAt": [
+     138,
+     303,
+     7,
+     12
+    ],
+    "ov": [
+     6.7,
+     8.2
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "M = m \u2014 the twin",
+    "g": "circle#0",
+    "aAt": [
+     44,
+     107,
+     78,
+     11
+    ],
+    "at": [
+     91,
+     119
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "M = 2m \u2014 heavy hydrogen",
+    "g": "circle#6",
+    "aAt": [
+     44,
+     207,
+     120,
+     11
+    ],
+    "at": [
+     91,
+     219
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "M = 12m \u2014 the workhorse",
+    "g": "circle#13",
+    "aAt": [
+     44,
+     307,
+     117,
+     11
+    ],
+    "at": [
+     91,
+     319
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "M = 206m \u2014 the wall",
+    "g": "circle#20",
+    "aAt": [
+     44,
+     407,
+     94,
+     11
+    ],
+    "at": [
+     91,
+     419
+    ]
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "n",
+    "aAt": [
+     92,
+     119,
+     6,
+     10
+    ],
+    "fs": 9.5,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "M",
+    "aAt": [
+     251,
+     119,
+     8,
+     10
+    ],
+    "fs": 9.5,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "n",
+    "aAt": [
+     477,
+     119,
+     6,
+     10
+    ],
+    "fs": 9.5,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "M",
+    "aAt": [
+     636,
+     119,
+     8,
+     10
+    ],
+    "fs": 9.5,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "n",
+    "aAt": [
+     92,
+     219,
+     6,
+     10
+    ],
+    "fs": 9.5,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "M",
+    "aAt": [
+     251,
+     219,
+     8,
+     10
+    ],
+    "fs": 9.5,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "n",
+    "aAt": [
+     477,
+     219,
+     6,
+     10
+    ],
+    "fs": 9.5,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "M",
+    "aAt": [
+     636,
+     219,
+     8,
+     10
+    ],
+    "fs": 9.5,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "n",
+    "aAt": [
+     92,
+     319,
+     6,
+     10
+    ],
+    "fs": 9.5,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "M",
+    "aAt": [
+     251,
+     319,
+     8,
+     10
+    ],
+    "fs": 9.5,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "n",
+    "aAt": [
+     477,
+     319,
+     6,
+     10
+    ],
+    "fs": 9.5,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "M",
+    "aAt": [
+     636,
+     319,
+     8,
+     10
+    ],
+    "fs": 9.5,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "n",
+    "aAt": [
+     92,
+     419,
+     6,
+     10
+    ],
+    "fs": 9.5,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "M",
+    "aAt": [
+     251,
+     419,
+     8,
+     10
+    ],
+    "fs": 9.5,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "n",
+    "aAt": [
+     477,
+     419,
+     6,
+     10
+    ],
+    "fs": 9.5,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "M",
+    "aAt": [
+     636,
+     419,
+     8,
+     10
+    ],
+    "fs": 9.5,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   }
+  ]
+ },
+ {
+  "svg": 1,
+  "cap": "The transfer fraction f equals 4mM over m plus M squared, plotted against the mass ratio on a logarithmic axis: the curve peaks at one at M equals m for hydrogen, then falls through deuterium at 0.8889, carbon-12 at 0.2840 and lead-206 at 0.01923",
+  "file": "",
+  "lesson": "",
+  "W": 760,
+  "H": 400,
+  "texts": 20,
+  "issues": []
+ },
+ {
+  "svg": 2,
+  "cap": "The moderation staircase on a logarithmic energy ladder from 2 MeV down to the thermal 0.025 eV: carbon takes a staircase of 55 steps each keeping factor 0.71598, deuterium takes 9 steps each keeping one ninth, hydrogen drops straight down in one hit, and lead would need about 937 hits",
+  "file": "",
+  "lesson": "",
+  "W": 760,
+  "H": 480,
+  "texts": 27,
+  "issues": []
+ },
+ {
+  "svg": 3,
+  "cap": "The moderator materials census: bars show the per-hit energy share taken to scale \u2014 hydrogen 1.000, deuterium 0.8889, carbon 0.2840, lead 0.01923 \u2014 with rebound speeds and the verdicts: water and graphite moderate, lead loses",
+  "file": "",
+  "lesson": "",
+  "W": 760,
+  "H": 348,
+  "texts": 30,
+  "issues": [
+   {
+    "type": "TEXT/RECT",
+    "a": "keeps 0 \u2014 stops",
+    "g": "rect#2",
+    "aAt": [
+     612,
+     111,
+     74,
+     11
+    ],
+    "at": [
+     685,
+     115
+    ]
+   },
+   {
+    "type": "TEXT/RECT",
+    "a": "moderates",
+    "g": "rect#0",
+    "aAt": [
+     693,
+     99,
+     53,
+     11
+    ],
+    "at": [
+     730,
+     100
+    ]
+   },
+   {
+    "type": "TEXT/RECT",
+    "a": "moderates",
+    "g": "rect#3",
+    "aAt": [
+     693,
+     164,
+     53,
+     11
+    ],
+    "at": [
+     730,
+     165
+    ]
+   },
+   {
+    "type": "TEXT/RECT",
+    "a": "moderates",
+    "g": "rect#6",
+    "aAt": [
+     693,
+     229,
+     53,
+     11
+    ],
+    "at": [
+     730,
+     230
+    ]
+   },
+   {
+    "type": "TEXT/RECT",
+    "a": "loses",
+    "g": "rect#9",
+    "aAt": [
+     707,
+     294,
+     27,
+     11
+    ],
+    "at": [
+     730,
+     295
+    ]
+   }
+  ]
+ },
+ {
+  "svg": 4,
+  "cap": "The six-seat ladder of chapter six gathered: impulse, centre of mass, the collision taxonomy, the one-dimensional machine, two-dimensional bookkeeping and the neutron register, climbing from bottom left to top right, with the doorstep to chapter seven rotational dynamics at the top left",
+  "file": "",
+  "lesson": "",
+  "W": 760,
+  "H": 250,
+  "texts": 22,
+  "issues": []
+ }
+]

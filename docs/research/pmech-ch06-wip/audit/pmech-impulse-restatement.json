@@ -1,0 +1,55 @@
+[
+ {
+  "svg": 0,
+  "cap": "The momentum census: the 20 gram striker at 10 metres per second carries 0.2 kilogram metres per second, the 0.8 kilogram ball at 2.5 metres per second carries 2.0, and the 60 kilogram driver at 15 metres per second carries 900 \u2014 one formula, p equals m v, pricing three movers",
+  "file": "",
+  "lesson": "",
+  "W": 760,
+  "H": 310,
+  "texts": 16,
+  "issues": [
+   {
+    "type": "TINY/BADGE",
+    "a": "0.8 kg",
+    "aAt": [
+     331,
+     167,
+     28,
+     11
+    ],
+    "fs": 10,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   }
+  ]
+ },
+ {
+  "svg": 1,
+  "cap": "The restatement ladder in four moves: F equals m a becomes F equals m delta v over delta t, then F equals delta p over delta t, and multiplying by delta t gives J equals F delta t equals delta p \u2014 the striker closing at 25 newtons and 0.2 newton seconds",
+  "file": "",
+  "lesson": "",
+  "W": 760,
+  "H": 340,
+  "texts": 17,
+  "issues": []
+ },
+ {
+  "svg": 2,
+  "cap": "World 6A-2 drawn to proportion: the airbag stop is a low wide rectangle of 3000 newtons held for 0.30 seconds, and the hard wheel stop is a tall narrow rectangle of 30,000 newtons held for 0.03 seconds \u2014 equal areas of 900 newton seconds, a tenfold force ratio",
+  "file": "",
+  "lesson": "",
+  "W": 760,
+  "H": 390,
+  "texts": 13,
+  "issues": []
+ },
+ {
+  "svg": 3,
+  "cap": "World 6A-3 drawn to scale: force ramps from zero to an 80 newton peak across a 0.05 second base, so the shaded triangle area is half of 80 times 0.05, which is 2.0 newton seconds; the dashed line marks the 40 newton average force, and the 0.8 kilogram ball leaves at 2.5 metres per second",
+  "file": "",
+  "lesson": "",
+  "W": 760,
+  "H": 330,
+  "texts": 13,
+  "issues": []
+ }
+]

@@ -1,0 +1,395 @@
+[
+ {
+  "svg": 0,
+  "cap": "World 6E-2: a 0.2 kilogram disc arrives at 3 metres per second along the track, strikes an identical disc at rest, and the two leave at 30 degrees above and 60 degrees below the track at 2.598 and 1.5 metres per second, with a right angle between the outgoing paths",
+  "file": "",
+  "lesson": "",
+  "W": 760,
+  "H": 420,
+  "texts": 15,
+  "issues": [
+   {
+    "type": "TEXT/LINE",
+    "a": "B",
+    "g": "line#2",
+    "aAt": [
+     296,
+     204,
+     9,
+     14
+    ],
+    "at": [
+     300,
+     210
+    ]
+   },
+   {
+    "type": "TEXT/LINE",
+    "a": "B",
+    "g": "line#3",
+    "aAt": [
+     296,
+     204,
+     9,
+     14
+    ],
+    "at": [
+     300,
+     210
+    ]
+   },
+   {
+    "type": "TEXT/LINE",
+    "a": "A\u2032",
+    "g": "line#2",
+    "aAt": [
+     429,
+     126,
+     12,
+     14
+    ],
+    "at": [
+     429,
+     135
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "A\u2032",
+    "g": "circle#4",
+    "aAt": [
+     429,
+     126,
+     12,
+     14
+    ],
+    "at": [
+     439,
+     132
+    ]
+   },
+   {
+    "type": "TEXT/PATH",
+    "a": "B\u2032",
+    "g": "path#1",
+    "aAt": [
+     339,
+     282,
+     12,
+     14
+    ],
+    "at": [
+     344,
+     281
+    ]
+   },
+   {
+    "type": "TEXT/LINE",
+    "a": "B\u2032",
+    "g": "line#3",
+    "aAt": [
+     339,
+     282,
+     12,
+     14
+    ],
+    "at": [
+     341,
+     282
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "B\u2032",
+    "g": "circle#6",
+    "aAt": [
+     339,
+     282,
+     12,
+     14
+    ],
+    "at": [
+     349,
+     288
+    ]
+   },
+   {
+    "type": "TEXT/POLYLINE",
+    "a": "B\u2032",
+    "g": "polyline#13",
+    "aAt": [
+     339,
+     282,
+     12,
+     14
+    ],
+    "at": [
+     352,
+     290
+    ]
+   },
+   {
+    "type": "TEXT/POLYLINE",
+    "a": "60\u00b0",
+    "g": "polyline#13",
+    "aAt": [
+     388,
+     253,
+     15,
+     11
+    ],
+    "at": [
+     404,
+     259
+    ]
+   }
+  ]
+ },
+ {
+  "svg": 1,
+  "cap": "The momentum ledger of the billiard split drawn to scale: before the click one arrow of 0.6 kilogram metres per second along x, after the click two arrows whose dashed components show the y parts cancelling at 0.2599 each way and the x parts summing to 0.6, with the tip-to-tail chain closing on the incoming tip",
+  "file": "",
+  "lesson": "",
+  "W": 760,
+  "H": 360,
+  "texts": 13,
+  "issues": []
+ },
+ {
+  "svg": 2,
+  "cap": "The line of impact and the common tangent: on the left two touching discs with the dashed centre line and the dashed tangent line through the contact point, on the right the incoming 3 metres per second resolved into a 1.5 normal part along the centre line and a 2.598 tangential part along the tangent",
+  "file": "",
+  "lesson": "",
+  "W": 760,
+  "H": 380,
+  "texts": 16,
+  "issues": [
+   {
+    "type": "TEXT/TEXT",
+    "a": "u = 3 m/s",
+    "b": "30\u00b0",
+    "aAt": [
+     522,
+     189,
+     45,
+     11
+    ],
+    "bAt": [
+     528,
+     187,
+     15,
+     11
+    ],
+    "ov": [
+     15.1,
+     9.2
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "the common tangent (smooth)",
+    "g": "circle#1",
+    "aAt": [
+     100,
+     265,
+     144,
+     11
+    ],
+    "at": [
+     198,
+     275
+    ]
+   },
+   {
+    "type": "TEXT/LINE",
+    "a": "A",
+    "g": "line#2",
+    "aAt": [
+     173,
+     155,
+     9,
+     15
+    ],
+    "at": [
+     178,
+     162
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "A",
+    "g": "circle#3",
+    "aAt": [
+     173,
+     155,
+     9,
+     15
+    ],
+    "at": [
+     182,
+     162
+    ]
+   }
+  ]
+ },
+ {
+  "svg": 3,
+  "cap": "The exchange of the second act: the incoming 3 metres per second resolves into a 1.5 normal part and a 2.598 tangential part, the normal part changes hands to B while A keeps the tangential part, the two outgoing paths are perpendicular by construction, and energy bars show 0.675 joules and 0.225 joules stacking to 0.9 joules",
+  "file": "",
+  "lesson": "",
+  "W": 760,
+  "H": 380,
+  "texts": 20,
+  "issues": [
+   {
+    "type": "TEXT/TEXT",
+    "a": "A before: 3 m/s",
+    "b": "1",
+    "aAt": [
+     280,
+     181,
+     71,
+     11
+    ],
+    "bAt": [
+     327,
+     183,
+     7,
+     14
+    ],
+    "ov": [
+     6.7,
+     9.1
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "A before: 3 m/s",
+    "g": "circle#2",
+    "aAt": [
+     280,
+     181,
+     71,
+     11
+    ],
+    "at": [
+     338,
+     190
+    ]
+   },
+   {
+    "type": "TEXT/POLYLINE",
+    "a": "A before: 3 m/s",
+    "g": "polyline#14",
+    "aAt": [
+     280,
+     181,
+     71,
+     11
+    ],
+    "at": [
+     293,
+     181
+    ]
+   },
+   {
+    "type": "TEXT/RECT",
+    "a": "the energy book",
+    "g": "rect#2",
+    "aAt": [
+     571,
+     72,
+     89,
+     13
+    ],
+    "at": [
+     570,
+     78
+    ]
+   },
+   {
+    "type": "TEXT/RECT",
+    "a": "the energy book",
+    "g": "rect#4",
+    "aAt": [
+     571,
+     72,
+     89,
+     13
+    ],
+    "at": [
+     625,
+     78
+    ]
+   }
+  ]
+ },
+ {
+  "svg": 4,
+  "cap": "The wall bounce: a ray comes in at 30 degrees to a smooth wall with restitution 0.8, the tangential part 0.866 u passes untouched while the normal part 0.5 u bounces back softened to 0.4 u, and the ray leaves at 24.79 degrees to the wall at speed 0.9539 u",
+  "file": "",
+  "lesson": "",
+  "W": 760,
+  "H": 360,
+  "texts": 19,
+  "issues": [
+   {
+    "type": "TEXT/TEXT",
+    "a": "the tangent part 0.866\u00b7u slides through \u00b7 the normal part 0.5\u00b7u bounces back as 0.4\u00b7u",
+    "b": "0.5\u00b7u",
+    "aAt": [
+     201,
+     36,
+     358,
+     10
+    ],
+    "bAt": [
+     549,
+     36,
+     22,
+     10
+    ],
+    "ov": [
+     9.8,
+     10.3
+    ]
+   },
+   {
+    "type": "TEXT/TEXT",
+    "a": "the normal \u2014 the line of impact",
+    "b": "0.4\u00b7u",
+    "aAt": [
+     431,
+     169,
+     138,
+     11
+    ],
+    "bAt": [
+     557,
+     174,
+     22,
+     10
+    ],
+    "ov": [
+     12.2,
+     6.3
+    ]
+   },
+   {
+    "type": "TEXT/PATH",
+    "a": "0.866\u00b7u (unchanged)",
+    "g": "path#1",
+    "aAt": [
+     500,
+     267,
+     92,
+     10
+    ],
+    "at": [
+     593,
+     266
+    ]
+   }
+  ]
+ }
+]

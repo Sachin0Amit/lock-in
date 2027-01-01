@@ -146,3 +146,15 @@ STUDY-NEVER-REPRODUCE absolute: every register, construction, figure and exercis
 - `eng-md-ch5-khurmi-shafts` — Khurmi & Gupta, A Textbook of Machine Design (REAL BOOK, the Indian pole; S. Chand): the shafts-keys-couplings unit structure corroborated live 2027-01-01 via the MRCET Design-of-Machine-Elements notes UNIT IV line ('Designs of Keys, Shaft and Shaft Couplings: Design of solid and hollow shafts based on strength, rigidity — Keys, keyways and splines — Rigid ...'), the MRCET Machine Design-I notes line ('SHAFT COUPLINGS: Rigid couplings - Muff, Split muff and Flange couplings. Flexible couplings - Flange coupling (Modified)'), and the GHRCEM MD-I Unit-IV line ('Design of transmission shafts on the basis of strength, rigidity and critical speed, ASME code for Shaft design; Types of Keys, Design of keys and splines; Types of shaft coupling, design of flange coupling, flexible bush coupling'). Study-never-reproduce honored.
 - `eng-md-ch5-gate-lines` — the GATE ME machine-design line already in the registry (gate-2026-me-syllabus, book.ts research phase): 'shafts' named inside the design-of-machine-elements register — the chapter's exam pole, unchanged this run.
 - `eng-md-ch5-tom-whirling-xref` — the library's own theory-of-machines lesson `tom-critical-speed-whirling` (chapters 7-10 carry the whirling arc): the 5.1 deflection/critical-speed close cross-references OUR sibling lesson — an internal obligation, not an external source.
+
+## 2027-01-01 — physics RUN 25 consumption note (mechanics ch.6 close)
+
+The RUN 24 banked ground consumed whole this run: pin_check_mech6.py's 57 pins
+as the prose register; SPEC_CORE.md's six seat briefs (including the folded
+pool titles) as the authoring specs; keph105.txt §5.11 + keph106's
+centre-of-mass/momentum section families (on disk, read by every seat for
+STRUCTURE only — every number is the pinned Worlds, never the books' own
+examples) + OpenStax UP1 ch.9 (fetched live at RUN 24, CC BY, logged there).
+No new sources fetched this run. One SPEC_CORE erratum repaired at source
+truth by seat 6.6 itself: the lead-206 rebound parenthetical reads −205u/207
+= 0.990338u (the '0.9615u' in the brief was a typo against the engine).

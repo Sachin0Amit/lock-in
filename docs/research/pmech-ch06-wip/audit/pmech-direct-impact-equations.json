@@ -1,0 +1,209 @@
+[
+ {
+  "svg": 0,
+  "cap": "The direct impact stage: before the tap two pucks on one rail close their gap at the approach speed u1 minus u2, and after the tap the gap opens at the separation speed v2 prime minus v1 prime",
+  "file": "",
+  "lesson": "",
+  "W": 760,
+  "H": 300,
+  "texts": 15,
+  "issues": []
+ },
+ {
+  "svg": 1,
+  "cap": "The two equation machine for direct impact: momentum conservation in one box, the restitution census in a second box, and the solved pair of after-speed formulas in the solver panel below",
+  "file": "",
+  "lesson": "",
+  "W": 760,
+  "H": 364,
+  "texts": 14,
+  "issues": []
+ },
+ {
+  "svg": 2,
+  "cap": "World 6D-1: a 2 kilogram puck at 6 metres per second catches a 4 kilogram puck at 2 metres per second; after the elastic tap the speeds are 0.6667 and 4.6667 metres per second, with the momentum ledger reading 20 equals 20 and the energy ledger 44 equals 44 joules",
+  "file": "",
+  "lesson": "",
+  "W": 760,
+  "H": 380,
+  "texts": 28,
+  "issues": [
+   {
+    "type": "TINY/BADGE",
+    "a": "2 kg",
+    "aAt": [
+     120,
+     121,
+     20,
+     11
+    ],
+    "fs": 10,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "4 kg",
+    "aAt": [
+     290,
+     121,
+     20,
+     11
+    ],
+    "fs": 10,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "2 kg",
+    "aAt": [
+     120,
+     261,
+     20,
+     11
+    ],
+    "fs": 10,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "4 kg",
+    "aAt": [
+     290,
+     261,
+     20,
+     11
+    ],
+    "fs": 10,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   }
+  ]
+ },
+ {
+  "svg": 3,
+  "cap": "World 6D-2: two identical 3 kilogram pucks at 5 and 1 metres per second trade whole speeds in an elastic tap \u2014 after the collision the striker moves at 1 metre per second and the target at 5 metres per second",
+  "file": "",
+  "lesson": "",
+  "W": 760,
+  "H": 330,
+  "texts": 20,
+  "issues": [
+   {
+    "type": "TINY/BADGE",
+    "a": "3 kg",
+    "aAt": [
+     130,
+     117,
+     20,
+     11
+    ],
+    "fs": 10,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "3 kg",
+    "aAt": [
+     320,
+     117,
+     20,
+     11
+    ],
+    "fs": 10,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "3 kg",
+    "aAt": [
+     130,
+     257,
+     20,
+     11
+    ],
+    "fs": 10,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "3 kg",
+    "aAt": [
+     320,
+     257,
+     20,
+     11
+    ],
+    "fs": 10,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   }
+  ]
+ },
+ {
+  "svg": 4,
+  "cap": "World 6D-3: a 4 kilogram puck at 8 metres per second meets a 6 kilogram puck at rest with e equal to 0.5; the after speeds are 0.8 and 4.8 metres per second, the energy bars fall from 128 joules to 70.4 joules with a 57.6 joule wedge lost, and momentum holds at 32 equals 32 kilogram metres per second",
+  "file": "",
+  "lesson": "",
+  "W": 760,
+  "H": 390,
+  "texts": 23,
+  "issues": [
+   {
+    "type": "TINY/BADGE",
+    "a": "4 kg",
+    "aAt": [
+     110,
+     107,
+     20,
+     11
+    ],
+    "fs": 10,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "6 kg",
+    "aAt": [
+     290,
+     107,
+     20,
+     11
+    ],
+    "fs": 10,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "4 kg",
+    "aAt": [
+     110,
+     237,
+     20,
+     11
+    ],
+    "fs": 10,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "6 kg",
+    "aAt": [
+     290,
+     237,
+     20,
+     11
+    ],
+    "fs": 10,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   }
+  ]
+ },
+ {
+  "svg": 5,
+  "cap": "The e census across three worlds: World 6D-1 turns 4 metres per second of approach into 4 of separation, World 6D-2 does the same, and World 6D-3 turns 8 metres per second of approach into 4 of separation at e equal to 0.5",
+  "file": "",
+  "lesson": "",
+  "W": 760,
+  "H": 286,
+  "texts": 22,
+  "issues": []
+ }
+]

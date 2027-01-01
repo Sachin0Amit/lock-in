@@ -1,0 +1,52 @@
+[
+ {
+  "svg": 0,
+  "cap": "World 6C-1: before the meeting a 2 kilogram cart at 3 metres per second approaches a 2 kilogram cart at minus 1 metre per second; after the weld they ride as one 4 kilogram pair at 1 metre per second, momentum balanced at 4 kilogram metres per second on both sides, approach speed 4 metres per second collapsing to zero separation, and the energy ledger falling from 10 joules to 2 joules",
+  "file": "",
+  "lesson": "",
+  "W": 760,
+  "H": 330,
+  "texts": 23,
+  "issues": []
+ },
+ {
+  "svg": 1,
+  "cap": "The two accounts of the sticky pair: of the 10 joules total, a locked ride-along slice of 2 joules rides the centre-of-mass motion and cannot be taken, while the internal slice of 8 joules is the ceiling any meeting may lose, and the weld takes all of it",
+  "file": "",
+  "lesson": "",
+  "W": 760,
+  "H": 320,
+  "texts": 22,
+  "issues": []
+ },
+ {
+  "svg": 2,
+  "cap": "The bounce gauge: a ball dropped from 2.0 metres rebounds to 1.28 metres, both heights drawn to scale; the coefficient of restitution is the square root of 1.28 over 2.0, which is 0.8; heights and energy keep e squared, 0.64, speeds keep 0.8",
+  "file": "",
+  "lesson": "",
+  "W": 760,
+  "H": 360,
+  "texts": 18,
+  "issues": []
+ },
+ {
+  "svg": 3,
+  "cap": "The e-band map: the bounciness gauge from zero to one, with the sticky pair at e equals zero losing 10 joules to 2, the bounce gauge at 0.8 in the inelastic band, the elastic exchange holding 10 joules, and the dashed super-elastic territory beyond e equals one where 11 joules grows to 12; momentum balances under every band",
+  "file": "",
+  "lesson": "",
+  "W": 760,
+  "H": 332,
+  "texts": 20,
+  "issues": []
+ },
+ {
+  "svg": 4,
+  "cap": "The energy ledger with bars proportional to the pinned joules: the sticky pair falls from 10 joules to 2 joules, a five-to-one drop; the elastic exchange holds 10 joules equal to 10 joules; and the super-elastic spring pair rises from 11 joules to 12 joules, the only after-bar taller than its before-bar",
+  "file": "",
+  "lesson": "",
+  "W": 760,
+  "H": 340,
+  "texts": 21,
+  "issues": []
+ }
+]

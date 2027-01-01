@@ -4,22 +4,25 @@ import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
+import { chapter6 } from './ch-06'
 
 /**
  * Mechanics — the second book of the Physics shelf.
  *
- * STATUS: IN-PROGRESS (PHYSICS RUN 23, 2026-12-20 — ch.5 'Work and Energy
- * in Full' CLOSED COMPLETE 7 of 7 (~46k chapter words, seven gated seats,
- * two gated rasters, the honest-model law shipped everywhere — g = 10 in
- * the classroom worlds with the real 9.8 named on the honesty routes;
- * REAL constants in the solar register H5) by the RUN 22 seat swarm + the
- * RUN 23 close chain. ch.4 'Circular Motion and Non-Inertial Frames'
- * CLOSED COMPLETE 6 of 6 (~46k chapter words) by PHYSICS RUN 21
- * (2026-12-18); ch.3 'Newton's Laws in Full' CLOSED COMPLETE 7 of 7 (~47k
- * chapter words) by PHYSICS RUN 19 (2026-12-16); ch.2 'Kinematics in Two
- * Dimensions' CLOSED COMPLETE 6 of 6 (~44k chapter words, two gated
- * rasters) by PHYSICS RUN 16 (2026-12-13); ch.1 'Kinematics in One
- * Dimension' CLOSED COMPLETE 6 of 6 by PHYSICS RUN 15 (2026-12-12). Seven
+ * STATUS: IN-PROGRESS (PHYSICS RUN 25, 2027-01-01 — ch.6 'Momentum and
+ * Collisions' CLOSED COMPLETE 6 of 6 (~44k chapter words, six gated seats
+ * after the honest ten-title fold to the six-seat spine, two gated rasters,
+ * the honest-model law shipped everywhere — a momentum chapter: g never
+ * enters a walk, the drop-rebound gauge divides heights and g cancels,
+ * asserted not assumed) by the RUN 24 verify-first ground + the RUN 25 wave
+ * under the owner's whole-book cadence directive 2027-01-01. ch.5 'Work and
+ * Energy in Full' CLOSED COMPLETE 7 of 7 (~46k chapter words, two gated
+ * rasters) by PHYSICS RUN 23 (2026-12-20); ch.4 'Circular Motion and
+ * Non-Inertial Frames' CLOSED COMPLETE 6 of 6 by PHYSICS RUN 21
+ * (2026-12-18); ch.3 'Newton's Laws in Full' CLOSED COMPLETE 7 of 7 by
+ * PHYSICS RUN 19 (2026-12-16); ch.2 'Kinematics in Two Dimensions' CLOSED
+ * COMPLETE 6 of 6 by PHYSICS RUN 16 (2026-12-13); ch.1 'Kinematics in One
+ * Dimension' CLOSED COMPLETE 6 of 6 by PHYSICS RUN 15 (2026-12-12). Six
  * chapters planned remain.
  * POSITIONING (no-duplication contract): Mechanics owns the calculus-based classical register (the JEE units Kinematics, Laws of Motion, Work Power Energy, Rotational Motion, Gravitation; the GATE PH Classical Mechanics section incl. the Lagrangian/Hamiltonian formulations read this pass). The fluid-mechanics backlog line is FOLDED here (fluid statics + dynamics chapters) with the engineering shelf’s fluid-mechanics book cross-referenced for the thermo-fluids applied side; properties-of-matter owns the matter-side (viscosity and surface tension deep).
  *
@@ -39,27 +42,8 @@ const chapters: Chapter[] = [
 
   chapter5,
 
-  {
-    number: 6,
-    slug: 'momentum-and-collisions',
-    title: 'Momentum and Collisions',
-    summary:
-      'Impulse and the second law restated; conservation of momentum in one and two dimensions; elastic, inelastic and super-elastic collisions classified by the coefficient of restitution; centre of mass and its motion as the system\u2019s diplomat.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Impulse and Restatement',
-      'Collision Taxonomy',
-      'Two-Dimensional Collisions',
-      'Centre of Mass of a Semicircular Disc',
-      'Collision or Impact',
-      'Oblique Collision of Two Discs',
-      'Center of Mass and Linear Momentum',
-      'A New Look at Momentum',
-      'General Equation for Direct Impact',
-      'Collision of a Neutron with an Atom',
-    ],
-  },
+  chapter6,
+
   {
     number: 7,
     slug: 'rotational-dynamics',

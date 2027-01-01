@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2027-01-01 19:26:25 (Asia/Kolkata)",
+  "generated": "2027-01-01 22:51:42 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -79481,7 +79481,7 @@
         "description": "The heart of the shelf: motion described with calculus, forces resolved with the full free-body craft, energy and momentum as the solvers’ twin engines, rotation and gravitation at orbit depth, the folded fluid register, and the Lagrangian-Hamiltonian doorstep.",
         "status": "planned",
         "chaptersPlanned": 12,
-        "chaptersWritten": 5,
+        "chaptersWritten": 6,
         "chapters": [
           {
             "number": 1,
@@ -81377,23 +81377,409 @@
             "number": 6,
             "slug": "momentum-and-collisions",
             "title": "Momentum and Collisions",
-            "summary": "Impulse and the second law restated; conservation of momentum in one and two dimensions; elastic, inelastic and super-elastic collisions classified by the coefficient of restitution; centre of mass and its motion as the system’s diplomat.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Impulse and Restatement",
-              "Collision Taxonomy",
-              "Two-Dimensional Collisions",
-              "Centre of Mass of a Semicircular Disc",
-              "Collision or Impact",
-              "Oblique Collision of Two Discs",
-              "Center of Mass and Linear Momentum",
-              "A New Look at Momentum",
-              "General Equation for Direct Impact",
-              "Collision of a Neutron with an Atom"
+            "summary": "Momentum and collisions in full: impulse as the area under the force-time curve and the second law restated in momentum form; the centre of mass by summation and by strip integration with its diplomat’s motion; the collision taxonomy priced by the coefficient of restitution from sticky pairs to super-elastic springs; the two-equation one-dimensional machine walked through elastic, equal-mass-exchange and rest-target worlds; two-dimensional bookkeeping per component with the oblique-disc craft and the 90-degree law; and the neutron moderation register that prices why water and graphite tame a core while lead loses.",
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pmech-impulse-restatement",
+                "number": "6.1",
+                "title": "Impulse and Restatement",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7142,
+                "readMins": 36,
+                "concepts": [
+                  "momentum p = mv — the hard-to-stop number",
+                  "the restatement: F = Δp/Δt, the second law in momentum form",
+                  "impulse J = F_avg Δt — a push priced by how hard and how long",
+                  "the impulse-momentum theorem: J = Δp",
+                  "impulse is the AREA under the F-t curve",
+                  "the airbag mirror: stretch Δt tenfold, shrink F tenfold — 3,000 N against 30,000 N",
+                  "N·s and kg·m/s — one unit in two coats"
+                ],
+                "objectives": [
+                  "Define momentum as the hard-to-stop number, p = m v in kg·m/s — the striker’s 0.020 kg at 10 m/s carrying 0.2 kg·m/s, the 0.8 kg ball at 2.5 m/s carrying 2.0 kg·m/s, and the 60 kg driver at 15 m/s carrying 900 kg·m/s — and show that N·s and kg·m/s are one unit in two coats",
+                  "Restate Newton’s second law in momentum form, F = Δp/Δt, deriving it from F = m a in four moves and closing it on the striker: a = 10/0.008 = 1250 m/s² and F = 0.020 × 1250 = 25 N, the register’s own flick",
+                  "Define impulse as a force priced by its stay, J = F_avg Δt in N·s, and compute the striker’s 25 N × 8 ms = 0.2 N·s — the receipt that buys the 10 m/s",
+                  "Run the impulse-momentum theorem J = Δp on the airbag mirror: the driver’s fixed 900 N·s stop priced at 3,000 N over the airbag’s 0.30 s and 30,000 N over the wheel’s 0.03 s — the tenfold ratio and the safety craft behind it",
+                  "Read impulse as the AREA under the F-t curve: the triangular push’s ½ × 80 N × 0.05 s = 2.0 N·s handing the 0.8 kg ball 2.5 m/s, with the 40 N average-force rectangle as its twin receipt",
+                  "Carry the folded register whole — the pool’s A New Look at Momentum and this seat’s impulse are one theorem, F = Δp/Δt with J = Δp, the engine every later seat of chapter 6 runs on"
+                ],
+                "prerequisites": [
+                  "pmech-energy-shortcut",
+                  "pmech-power-rate-of-work"
+                ],
+                "sources": [
+                  "ncert-class-11-keph105-106",
+                  "openstax-up1-ch9"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 17,
+                  "list": 2,
+                  "callout": 6,
+                  "figure": 4,
+                  "terms": 1,
+                  "derivation": 1,
+                  "equation": 2,
+                  "example": 2,
+                  "image": 1,
+                  "table": 1,
+                  "formula": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "theorem": 2,
+                  "warn": 1,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 6
+              },
+              {
+                "id": "pmech-centre-of-mass-momentum",
+                "number": "6.2",
+                "title": "Centre of Mass and Linear Momentum",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7000,
+                "readMins": 35,
+                "concepts": [
+                  "centre of mass: the mass-weighted mean position, x_cm = (m1x1 + m2x2)/M",
+                  "the see-saw trade: m1 d1 = m2 d2 — levers balance in the inverse ratio of masses",
+                  "the register census: 2 kg at 1 m and 4 kg at 4 m balance at x_cm = 3.0 m",
+                  "symmetry pins balance points: rods at midpoints, rings and discs at centres",
+                  "the semicircular lamina: strip integration prices y_cm = 4R/3π = 0.424413 R",
+                  "v_cm = (m1v1 + m2v2)/M — one velocity for the whole crowd",
+                  "P = M v_cm — the packing theorem: 8 kg × 0.25 m/s = 2.0 kg·m/s",
+                  "the diplomat law: M a_cm = F_ext — inside pushes cancel in equal-and-opposite pairs"
+                ],
+                "objectives": [
+                  "Define the centre of mass as the mass-weighted mean position of a system, close the two-particle census (2 kg at x = 1 m, 4 kg at x = 4 m) at x_cm = 3.0 m, and confirm it with the see-saw check 2 kg × 2 m = 4 kg × 1 m = 4 kg·m",
+                  "Close the binary roster (1 kg at 0, 3 kg at 2 m) at x_cm = 1.5 m, read the waltz orbit radii 1.5 m and 0.5 m in the inverse ratio of the masses, and explain why the balance point may sit in empty space where no mass lives",
+                  "Walk the strip integration for a uniform semicircular lamina honestly — strips of area 2√(R² − y²) dy trading from height y, numerator (2/3)R³, denominator ½πR² — and price the balance point at y_cm = 4R/3π = 0.424413 R, which for R = 0.60 m reads 0.2546 m above the flat edge",
+                  "Compute the centre-of-mass velocity of the velocity census (3 kg at +4 m/s, 5 kg at −2 m/s) as v_cm = (12 − 10)/8 = +0.25 m/s, pack the family’s momentum as P = M v_cm = 8 × 0.25 = 2.0 kg·m/s, and verify both routes agree",
+                  "Prove the family law M a_cm = F_ext by differentiating the packed position and cancelling the internal pairs through Newton’s third law, then apply it to the drifting burst (8 kg at +0.25 m/s splitting into 3 kg at +4 m/s and 5 kg at −2 m/s) to show the diplomat holds its +0.25 m/s while P = 2.0 kg·m/s survives",
+                  "Distinguish internal from external forces, state when linear momentum is conserved (F_ext = 0), and name the centre of mass as the system’s diplomat — the one dot that carries the family’s whole story into the collision seats ahead"
+                ],
+                "prerequisites": [
+                  "pmech-impulse-restatement"
+                ],
+                "sources": [
+                  "ncert-class-11-keph105-106",
+                  "openstax-up1-ch9"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 24,
+                  "callout": 8,
+                  "figure": 5,
+                  "equation": 2,
+                  "derivation": 2,
+                  "example": 1,
+                  "formula": 3,
+                  "list": 1,
+                  "table": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "warn": 2,
+                  "insight": 1,
+                  "theorem": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 8
+              },
+              {
+                "id": "pmech-collision-taxonomy",
+                "number": "6.3",
+                "title": "Collision Taxonomy",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7642,
+                "readMins": 38,
+                "concepts": [
+                  "collision (impact): a brief, huge push that remakes two velocities",
+                  "impulsive force: the crash’s own short, strong shove",
+                  "the coefficient of restitution e — the bounciness gauge",
+                  "e = 0: perfectly inelastic — the sticky pair, 10 J → 2 J",
+                  "inelastic band (e between 0 and 1): the ball keeping e² = 0.64 of its height",
+                  "e = 1: elastic — the equal-mass exchange, 10 J = 10 J",
+                  "super-elastic band (e above 1): the loaded spring, 11 J → 12 J",
+                  "momentum ALWAYS conserved; kinetic energy only by exception"
+                ],
+                "objectives": [
+                  "Define a collision (an impact) through the crash register — two bodies, a brief impulsive force, altered velocities — and name the deformation that banks the paid-out joules",
+                  "Close World 6C-1 exactly: a 2 kg cart at 3 m/s meets a 2 kg cart at −1 m/s, they weld at 1 m/s, momentum balances 4 = 4 kg·m s⁻¹, and the energy ledger reads 10 J → 2 J with 8 J lost — the maximum-loss register",
+                  "Define the coefficient of restitution e as the separation-to-approach speed ratio and read it as the taxonomy’s gauge: e = 0 sticky, e between 0 and 1 inelastic, e = 1 elastic, e above 1 super-elastic",
+                  "Derive the bounce-gauge law e = √(h′/h) and apply it: a drop from 2.0 m rebounding to 1.28 m prices e = 0.8, with speeds keeping 0.8 and heights keeping e² = 0.64",
+                  "Split the pair’s 10 J into the locked ride-along account (½ × 4 kg × 1² = 2 J) and the internal account (8 J), and prove that the perfectly inelastic weld attains the loss ceiling",
+                  "Audit the two books across the four bands — momentum balanced in every one, kinetic energy held only by exception — including the super-elastic spring that tops 11 J up to 12 J"
+                ],
+                "prerequisites": [
+                  "pmech-centre-of-mass-momentum"
+                ],
+                "sources": [
+                  "ncert-class-11-keph105-106",
+                  "openstax-up1-ch9"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 23,
+                  "callout": 9,
+                  "example": 3,
+                  "figure": 5,
+                  "derivation": 2,
+                  "table": 2,
+                  "terms": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 6,
+                  "theorem": 2,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 8
+              },
+              {
+                "id": "pmech-direct-impact-equations",
+                "number": "6.4",
+                "title": "General Equation for Direct Impact",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7969,
+                "readMins": 40,
+                "concepts": [
+                  "direct impact: one rail, two pucks, velocities as signed numbers",
+                  "the machine: m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂ plus v₂ − v₁ = e(u₁ − u₂)",
+                  "the census law: separation speed = e × approach speed",
+                  "World 6D-1: e = 1 gives 0.6667 and 4.6667 m/s, p 20 = 20, KE 44 J = 44 J",
+                  "the equal-mass exchange: identical pucks trade whole speeds",
+                  "the resting-target share: v₂′ = 2m₁u₁/(m₁ + m₂)",
+                  "World 6D-3: e = 0.5 walks 128 J down to 70.4 J — 57.6 J eaten"
+                ],
+                "objectives": [
+                  "Set up the general machine for any direct impact — momentum bookkeeping m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂ plus the restitution census v₂ − v₁ = e(u₁ − u₂) — and say why two unknown after-speeds demand two independent equations, with the sticky case e = 0 as the one-unknown exception",
+                  "Solve the pair once into the boxed forms and run World 6D-1 with the dial at e = 1: the 2 kg puck at 6 m/s catching the 4 kg puck at 2 m/s lands at v₁′ = 0.6667 m/s and v₂′ = 4.6667 m/s, both audits shut (p 20 = 20 kg·m/s, KE 44 J = 44 J)",
+                  "Show the two elastic specials — the equal-mass exchange (World 6D-2’s identical 3 kg pucks trading 5 and 1 m/s) and the resting-target share v₂′ = 2m₁u₁/(m₁ + m₂), which reads 6.4 m/s with a −1.6 m/s rebound on the 4 kg and 6 kg roster",
+                  "Walk World 6D-3 with the dial at e = 0.5: the 4 kg striker at 8 m/s meeting the resting 6 kg target lands at 0.8 m/s and 4.8 m/s, holds p 32 = 32 kg·m/s, and spends the energy ledger from 128 J down to 70.4 J — 57.6 J eaten",
+                  "Read the e-census both ways — forward to predict the separation gap as e × approach (gaps of 4, 4 and 8 m/s across the three registered rosters) and backward to recover a dial from measured gaps — and audit every solved world with it",
+                  "Name the traps before they cost marks: e multiplies the relative speed and never a single puck’s own reading, rebounds carry minus signs, and the energy ledger closes only at e = 1"
+                ],
+                "prerequisites": [
+                  "pmech-collision-taxonomy"
+                ],
+                "sources": [
+                  "ncert-class-11-keph105-106",
+                  "openstax-up1-ch9"
+                ],
+                "blockCounts": {
+                  "heading": 12,
+                  "para": 30,
+                  "callout": 8,
+                  "figure": 6,
+                  "equation": 1,
+                  "derivation": 1,
+                  "list": 2,
+                  "example": 4,
+                  "table": 1,
+                  "terms": 1,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "theorem": 3,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 8
+              },
+              {
+                "id": "pmech-two-dimensional-collisions",
+                "number": "6.5",
+                "title": "Two-Dimensional Collisions",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7815,
+                "readMins": 39,
+                "concepts": [
+                  "momentum is a vector: the plane keeps two books, x and y",
+                  "four unknowns after a 2D click — one angle must be measured",
+                  "the billiard split: 2.598 m/s at 30° and 1.5 m/s at 60°",
+                  "the 90° law: identical elastic pair, one at rest — 30° + 60° = 90°",
+                  "the line of impact: the normal drawn through both centres",
+                  "smooth contact bills nothing along the tangent",
+                  "restitution acts only along the normal — the folded oblique craft",
+                  "the wall bounce: tan θ′ = e·tan θ, out-speed √0.91·u"
+                ],
+                "objectives": [
+                  "Write the two momentum books for a collision in a plane and say why each closes on its own: along x the sum of the parts before equals the sum after, along y the same — the register’s opening census x = 0.6 kg·m s⁻¹ held and y = 0 held with 0.2599 kg·m s⁻¹ each way — and count the unknowns honestly: four after a click, two books, one more if elastic, so one angle must be measured",
+                  "Close World 6E-2 both ways: the billiard split of identical 0.2 kg discs, A in at 3 m/s, B at rest, leaving at 30° and 60° — the y-book forces v_A′ = 1.732·v_B′, the elastic book forces v_A′² + v_B′² = 9, and together they price v_A′ = 2.598 m/s and v_B′ = 1.5 m/s with x-momentum 0.45 + 0.15 = 0.6 kg·m s⁻¹ and kinetic energy 0.675 J + 0.225 J = 0.9 J both held",
+                  "State the 90° law with its three conditions — identical masses, elastic, one body at rest — and watch it fall out as a construction in the second act: A keeps only the 2.598 m/s tangential part, B takes only the 1.5 m/s normal part, and tangent meets normal at exactly 90°",
+                  "Run the folded oblique-disc craft on any smooth pair: draw the line of impact through both centres, resolve every velocity into a normal part and a tangential part, copy the tangential parts through untouched, run seat 6.4’s direct-impact machine on the normal parts alone with restitution e, and glue the pieces back — the craft the old examination register priced under the oblique collision of two discs",
+                  "Price the smooth-wall bounce of World 6E-3: θ = 30° in with e = 0.8 keeps the 0.866·u tangential part, shrinks the 0.5·u normal part to 0.4·u, and leaves at θ′ = 24.79° with out-speed √0.91·u = 0.9539·u — the ray closer to the normal, the account keeping 91 percent",
+                  "Choose the act that fits the donation: count along the fixed track when angles are measured from it, count along the centres when the contact picture is drawn — and never let restitution touch a tangential part"
+                ],
+                "prerequisites": [
+                  "pmech-direct-impact-equations"
+                ],
+                "sources": [
+                  "ncert-class-11-keph105-106",
+                  "openstax-up1-ch9"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 39,
+                  "callout": 7,
+                  "list": 2,
+                  "figure": 5,
+                  "table": 2,
+                  "example": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "theorem": 3,
+                  "warn": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 7
+              },
+              {
+                "id": "pmech-neutron-atom-collision",
+                "number": "6.6",
+                "title": "Collision of a Neutron with an Atom",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6397,
+                "readMins": 32,
+                "concepts": [
+                  "the head-on elastic machine at e = 1, target at rest",
+                  "the rebound law v1′ = ((m−M)/(m+M))·u",
+                  "the transfer fraction f = 4mM/(m+M)²",
+                  "the roster: hydrogen 1.000, deuterium 8/9, carbon 48/169, lead 0.01923",
+                  "moderation: 2 MeV → 0.025 eV, a factor 8×10⁷",
+                  "the census: carbon keeps 0.71598 per hit → about 55 hits",
+                  "head-on is the idealisation — real hits glance",
+                  "water and graphite moderate; lead loses"
+                ],
+                "objectives": [
+                  "Set seat 6.4’s one-dimensional machine to e = 1 with the target at rest and derive both closing laws — the rebound law v1′ = ((m−M)/(m+M))·u and the target law v2′ = 2m·u/(m+M) — checking that momentum and the elastic separation law both close on every row of the roster",
+                  "Derive the energy-transfer fraction f = 4mM/(m+M)² from the target law and prove the mass-matching law: f never exceeds 1, with equality only at M = m — the neutron stops dead only against its own twin",
+                  "Run the four-nucleus roster to scale: hydrogen f = 1.000 (v1′ = 0, the neutron stops), deuterium f = 8/9 = 0.8889 (v1′ = −u/3), carbon-12 f = 48/169 = 0.2840 (v1′ = −11u/13, rebounding at 0.8462u), lead-206 f = 0.01923 (v1′ = −205u/207)",
+                  "Price the moderation census honestly: from a fresh 2 MeV neutron to the thermal 0.025 eV is a factor of 8×10⁷; at 0.71598 kept per head-on carbon hit the walk takes n = ln(8×10⁷)/ln(1/0.71598) = 54.6 → about 55 hits, while hydrogen needs about 1 head-on hit and lead about 937",
+                  "Name the idealisation aloud — head-on is the best case, real moderation glances — and read the materials verdict in the register’s own words: water and graphite moderate, lead loses",
+                  "Gather the chapter’s six-seat ladder from impulse to the neutron register, and stand on the doorstep to chapter 7: the off-centre hit that makes things spin"
+                ],
+                "prerequisites": [
+                  "pmech-two-dimensional-collisions"
+                ],
+                "sources": [
+                  "ncert-class-11-keph105-106",
+                  "openstax-up1-ch9"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 26,
+                  "image": 1,
+                  "callout": 5,
+                  "terms": 1,
+                  "derivation": 2,
+                  "equation": 3,
+                  "formula": 3,
+                  "figure": 5,
+                  "table": 2,
+                  "example": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "theorem": 1,
+                  "warn": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 43965
           },
           {
             "number": 7,
@@ -117239,13 +117625,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 761,
-      "totalLines": 963560,
+      "totalLines": 963544,
       "byArea": {
         "src/app (routes, pages)": 4280,
         "other": 16764,
         "src/components/library (reader platform)": 9826,
         "src/components/ui (shadcn primitives)": 5450,
-        "src/data/library (content model + books)": 916357,
+        "src/data/library (content model + books)": 916341,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -235303,34 +235689,198 @@
           "del": 1
         }
       ]
+    },
+    {
+      "sha": "412acc0978a448440df286154997d96a61f199c3",
+      "short": "412acc09",
+      "date": "2027-01-01 13:56",
+      "message": "eli5 retrofit lane: RUN 13 fire-3 run-end — digital-logic-design FINISHED WHOLE (the campaign's FIFTH whole-book fire): ch.4-10 closed at the amendment-20 cadence (7 chapter pushes 443f39f5/e59020a8/22a9f900/be777e5f/2d0e60bb/8128569a/c56a8a09 each ls-remote verified, three FIRST-SHIPPED-STANDS rebases over the UI/themes lanes mid-fire) + the book close (description re-voiced; pack 9,474,637 words = the whole book's +8,260 EXACTLY; the routes smoke proven at the data layer as the route compile rode the OOM wall); 34/34 seats landed, 8 orchestrator direct-writes behind triple empty gateway deaths, censuses ZERO-DRIFT 34/34, verifiers 145+230+184+214+153+154+136 ALL GREEN, tsc 0 x7, eslint 0 x7; batteries ch.4 12/12 + ch.5 12/12 + ch.6 10/10 first-try, ch.7 7/12 before the 4GB OOM wall re-formed (7 kills across 5 variants, dmesg confirmed), ch.8-10 + the route smoke recorded honest-deferral DEBT-FIRST for RUN 14; ledgers appended both copies (WORKLOG + DETAILED_LOG + PROGRESS eli5Run13 + WORK_INVENTORY regenerated); the pointer -> done [1..10], nextAction RUN 14 database-management-systems (the CS shelf's 6th book); final push + ls-remote record. No token in any file.",
+      "filesChanged": 7,
+      "insertions": 2580,
+      "deletions": 1304,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ELI5_RETROFIT_POINTER.json",
+          "add": 31,
+          "del": 20
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 1102,
+          "del": 1085
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 1417,
+          "del": 199
+        }
+      ]
+    },
+    {
+      "sha": "046eba1aac280857cadca4e53f0287e9b519e551",
+      "short": "046eba1a",
+      "date": "2027-01-01 13:56",
+      "message": "eli5 retrofit lane: RUN 13 fire-3 run-end root twin — PROGRESS.json (root copy) carries eli5Run13 alongside the docs/project twin",
+      "filesChanged": 1,
+      "insertions": 1104,
+      "deletions": 1087,
+      "files": [
+        {
+          "path": "PROGRESS.json",
+          "add": 1104,
+          "del": 1087
+        }
+      ]
+    },
+    {
+      "sha": "65d91d463a18c988f6d3cb17f728015d6e004059",
+      "short": "65d91d46",
+      "date": "2027-01-01 13:57",
+      "message": "eli5 retrofit lane: RUN 13 fire-3 final sync record — ls-remote == HEAD == 046eba1a; the fire ends clean",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "27ca4ca803a544eea402fb37ec9e040fdcdef351",
+      "short": "27ca4ca8",
+      "date": "2027-01-01 16:12",
+      "message": "phys: RUN 25 wave 1 bank — mechanics ch.6 'Momentum and Collisions' ALL SIX SEATS HARNESS-GREEN (10 ENGINE + 28 PINS each: 601 impulse-restatement 7,071 words key [0,0,1,1,2] / 602 centre-of-mass-momentum 7,000 [0,0,3,2,3] / 603 collision-taxonomy 7,642 [0,2,0,1,1] / 604 direct-impact-equations 7,969 [0,2,2,3,3] / 605 two-dimensional-collisions 7,815 [0,3,0,2,3] / 606 neutron-atom-collision 6,322 [0,3,2,2,0]; chapter census 43,819 words; the gateway wall ate the three final reports (603/604/606 context-deadline) but their files landed whole and the harnesses - not the reports - are the gate; gen_harnesses_mech6.py banked with two honest strictness additions: list-item and example/derivation step strings now scanned by the dollar/caret/placeholder pins; the SPEC lead-rebound parenthetical typo corrected to engine truth -205/207 = 0.990338u at the harness; scoped tsc tsconfig.mech-ch06.json 0 errors; rasters + assembly + verifier + gates + book swap ride the close chain)",
+      "filesChanged": 14,
+      "insertions": 3998,
+      "deletions": 2,
+      "files": [
+        {
+          "path": "docs/research/pmech-ch06-wip/gen_harnesses_mech6.py",
+          "add": 234,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch06-wip/part-mech601.ts",
+          "add": 363,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch06-wip/part-mech602.ts",
+          "add": 544,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch06-wip/part-mech603.ts",
+          "add": 528,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch06-wip/part-mech604.ts",
+          "add": 514,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch06-wip/part-mech605.ts",
+          "add": 508,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch06-wip/part-mech606.ts",
+          "add": 585,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch06-wip/v-mech601.ts",
+          "add": 120,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch06-wip/v-mech602.ts",
+          "add": 120,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch06-wip/v-mech603.ts",
+          "add": 120,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch06-wip/v-mech604.ts",
+          "add": 120,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch06-wip/v-mech605.ts",
+          "add": 120,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch06-wip/v-mech606.ts",
+          "add": 120,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.mech-ch06.json",
+          "add": 2,
+          "del": 2
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 278,
+    "chaptersWritten": 279,
     "chaptersInProgress": 1,
-    "lessonsWritten": 1239,
-    "wordsAuthored": 9474637,
-    "termsDefined": 10967,
-    "quizItems": 6195,
-    "exerciseQuestions": 14443,
+    "lessonsWritten": 1245,
+    "wordsAuthored": 9518602,
+    "termsDefined": 11012,
+    "quizItems": 6225,
+    "exerciseQuestions": 14515,
     "blockTotals": {
-      "para": 28958,
-      "callout": 7616,
-      "heading": 8250,
-      "list": 1041,
-      "terms": 1562,
-      "image": 167,
-      "equation": 1372,
-      "figure": 4786,
-      "derivation": 1880,
-      "table": 2456,
-      "example": 4084,
-      "quiz": 1239,
-      "exercises": 1243,
-      "formula": 3387,
+      "para": 29117,
+      "callout": 7659,
+      "heading": 8294,
+      "list": 1050,
+      "terms": 1568,
+      "image": 169,
+      "equation": 1380,
+      "figure": 4816,
+      "derivation": 1888,
+      "table": 2465,
+      "example": 4096,
+      "quiz": 1245,
+      "exercises": 1249,
+      "formula": 3400,
       "algorithm": 603,
       "definition": 3,
       "theorem": 1,
