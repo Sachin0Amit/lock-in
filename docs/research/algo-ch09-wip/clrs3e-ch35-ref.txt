@@ -1,0 +1,1013 @@
+Chapter 35
+
+Approximation Algorithms
+
+1107
+
+solution. Similarly, for a minimization problem, 0 < C   C , and the ratio C =C 
+gives the factor by which the cost of the approximate solution is larger than the
+cost of an optimal solution. Because we assume that all solutions have positive
+cost, these ratios are always well deﬁned. The approximation ratio of an approximation algorithm is never less than 1, since C =C   1 implies C  =C  1.
+Therefore, a 1-approximation algorithm1 produces an optimal solution, and an approximation algorithm with a large approximation ratio may return a solution that
+is much worse than optimal.
+For many problems, we have polynomial-time approximation algorithms with
+small constant approximation ratios, although for other problems, the best known
+polynomial-time approximation algorithms have approximation ratios that grow
+as functions of the input size n. An example of such a problem is the set-cover
+problem presented in Section 35.3.
+Some NP-complete problems allow polynomial-time approximation algorithms
+that can achieve increasingly better approximation ratios by using more and more
+computation time. That is, we can trade computation time for the quality of the
+approximation. An example is the subset-sum problem studied in Section 35.5.
+This situation is important enough to deserve a name of its own.
+An approximation scheme for an optimization problem is an approximation algorithm that takes as input not only an instance of the problem, but also a value
+ > 0 such that for any ﬁxed , the scheme is a .1 C /-approximation algorithm.
+We say that an approximation scheme is a polynomial-time approximation scheme
+if for any ﬁxed  > 0, the scheme runs in time polynomial in the size n of its input
+instance.
+The running time of a polynomial-time approximation scheme can increase very
+rapidly as  decreases. For example, the running time of a polynomial-time approximation scheme might be O.n2= /. Ideally, if  decreases by a constant factor,
+the running time to achieve the desired approximation should not increase by more
+than a constant factor (though not necessarily the same constant factor by which 
+decreased).
+We say that an approximation scheme is a fully polynomial-time approximation
+scheme if it is an approximation scheme and its running time is polynomial in
+both 1= and the size n of the input instance. For example, the scheme might have
+a running time of O..1=/2 n3 /. With such a scheme, any constant-factor decrease
+in  comes with a corresponding constant-factor increase in the running time.
+
+1 When the approximation ratio is independent of n, we use the terms “approximation ratio of ” and
+
+“-approximation algorithm,” indicating no dependence on n.
+
+1108
+
+Chapter 35 Approximation Algorithms
+
+Chapter outline
+The ﬁrst four sections of this chapter present some examples of polynomial-time
+approximation algorithms for NP-complete problems, and the ﬁfth section presents
+a fully polynomial-time approximation scheme. Section 35.1 begins with a study
+of the vertex-cover problem, an NP-complete minimization problem that has an
+approximation algorithm with an approximation ratio of 2. Section 35.2 presents
+an approximation algorithm with an approximation ratio of 2 for the case of the
+traveling-salesman problem in which the cost function satisﬁes the triangle inequality. It also shows that without the triangle inequality, for any constant   1,
+a -approximation algorithm cannot exist unless P D NP. In Section 35.3, we
+show how to use a greedy method as an effective approximation algorithm for the
+set-covering problem, obtaining a covering whose cost is at worst a logarithmic
+factor larger than the optimal cost. Section 35.4 presents two more approximation
+algorithms. First we study the optimization version of 3-CNF satisﬁability and
+give a simple randomized algorithm that produces a solution with an expected approximation ratio of 8=7. Then we examine a weighted variant of the vertex-cover
+problem and show how to use linear programming to develop a 2-approximation
+algorithm. Finally, Section 35.5 presents a fully polynomial-time approximation
+scheme for the subset-sum problem.
+
+35.1 The vertex-cover problem
+Section 34.5.2 deﬁned the vertex-cover problem and proved it NP-complete. Recall
+that a vertex cover of an undirected graph G D .V; E/ is a subset V 0  V such
+that if .u; / is an edge of G, then either u 2 V 0 or  2 V 0 (or both). The size of a
+vertex cover is the number of vertices in it.
+The vertex-cover problem is to ﬁnd a vertex cover of minimum size in a given
+undirected graph. We call such a vertex cover an optimal vertex cover. This problem is the optimization version of an NP-complete decision problem.
+Even though we don’t know how to ﬁnd an optimal vertex cover in a graph G
+in polynomial time, we can efﬁciently ﬁnd a vertex cover that is near-optimal.
+The following approximation algorithm takes as input an undirected graph G and
+returns a vertex cover whose size is guaranteed to be no more than twice the size
+of an optimal vertex cover.
+
+35.1 The vertex-cover problem
+
+b
+
+c
+
+d
+
+a
+
+e
+
+f
+
+1109
+
+g
+
+b
+
+c
+
+d
+
+a
+
+e
+
+f
+
+(a)
+
+(b)
+
+b
+
+c
+
+d
+
+a
+
+e
+
+f
+
+g
+
+b
+
+c
+
+d
+
+a
+
+e
+
+f
+
+(c)
+b
+
+c
+
+a
+
+e
+
+g
+
+(d)
+d
+
+f
+(e)
+
+g
+
+g
+
+b
+
+c
+
+a
+
+e
+
+d
+
+f
+
+g
+
+(f)
+
+Figure 35.1 The operation of A PPROX -V ERTEX -C OVER. (a) The input graph G, which has 7
+vertices and 8 edges. (b) The edge .b; c/, shown heavy, is the ﬁrst edge chosen by A PPROX -V ERTEX C OVER. Vertices b and c, shown lightly shaded, are added to the set C containing the vertex cover
+being created. Edges .a; b/, .c; e/, and .c; d /, shown dashed, are removed since they are now covered
+by some vertex in C . (c) Edge .e; f / is chosen; vertices e and f are added to C . (d) Edge .d; g/
+is chosen; vertices d and g are added to C . (e) The set C , which is the vertex cover produced by
+A PPROX -V ERTEX -C OVER, contains the six vertices b; c; d; e; f; g. (f) The optimal vertex cover for
+this problem contains only three vertices: b, d , and e.
+
+A PPROX -V ERTEX -C OVER .G/
+1 C D;
+2 E 0 D G:E
+3 while E 0 ¤ ;
+4
+let .u; / be an arbitrary edge of E 0
+5
+C D C [ fu; g
+6
+remove from E 0 every edge incident on either u or 
+7 return C
+Figure 35.1 illustrates how A PPROX -V ERTEX -C OVER operates on an example
+graph. The variable C contains the vertex cover being constructed. Line 1 initializes C to the empty set. Line 2 sets E 0 to be a copy of the edge set G:E of
+the graph. The loop of lines 3–6 repeatedly picks an edge .u; / from E 0 , adds its
+
+1110
+
+Chapter 35 Approximation Algorithms
+
+endpoints u and  to C , and deletes all edges in E 0 that are covered by either u
+or . Finally, line 7 returns the vertex cover C . The running time of this algorithm
+is O.V C E/, using adjacency lists to represent E 0 .
+Theorem 35.1
+A PPROX -V ERTEX -C OVER is a polynomial-time 2-approximation algorithm.
+Proof We have already shown that A PPROX -V ERTEX -C OVER runs in polynomial time.
+The set C of vertices that is returned by A PPROX -V ERTEX -C OVER is a vertex
+cover, since the algorithm loops until every edge in G:E has been covered by some
+vertex in C .
+To see that A PPROX -V ERTEX -C OVER returns a vertex cover that is at most twice
+the size of an optimal cover, let A denote the set of edges that line 4 of A PPROX V ERTEX -C OVER picked. In order to cover the edges in A, any vertex cover—in
+particular, an optimal cover C  —must include at least one endpoint of each edge
+in A. No two edges in A share an endpoint, since once an edge is picked in line 4,
+all other edges that are incident on its endpoints are deleted from E 0 in line 6. Thus,
+no two edges in A are covered by the same vertex from C  , and we have the lower
+bound
+jC  j  jAj
+
+(35.2)
+
+on the size of an optimal vertex cover. Each execution of line 4 picks an edge for
+which neither of its endpoints is already in C , yielding an upper bound (an exact
+upper bound, in fact) on the size of the vertex cover returned:
+jC j D 2 jAj :
+
+(35.3)
+
+Combining equations (35.2) and (35.3), we obtain
+jC j D 2 jAj
+ 2 jC  j ;
+thereby proving the theorem.
+Let us reﬂect on this proof. At ﬁrst, you might wonder how we can possibly
+prove that the size of the vertex cover returned by A PPROX -V ERTEX -C OVER is at
+most twice the size of an optimal vertex cover, when we do not even know the size
+of an optimal vertex cover. Instead of requiring that we know the exact size of an
+optimal vertex cover, we rely on a lower bound on the size. As Exercise 35.1-2 asks
+you to show, the set A of edges that line 4 of A PPROX -V ERTEX -C OVER selects is
+actually a maximal matching in the graph G. (A maximal matching is a matching
+that is not a proper subset of any other matching.) The size of a maximal matching
+
+35.2 The traveling-salesman problem
+
+1111
+
+is, as we argued in the proof of Theorem 35.1, a lower bound on the size of an
+optimal vertex cover. The algorithm returns a vertex cover whose size is at most
+twice the size of the maximal matching A. By relating the size of the solution
+returned to the lower bound, we obtain our approximation ratio. We will use this
+methodology in later sections as well.
+Exercises
+35.1-1
+Give an example of a graph for which A PPROX -V ERTEX -C OVER always yields a
+suboptimal solution.
+35.1-2
+Prove that the set of edges picked in line 4 of A PPROX -V ERTEX -C OVER forms a
+maximal matching in the graph G.
+35.1-3 ?
+Professor Bündchen proposes the following heuristic to solve the vertex-cover
+problem. Repeatedly select a vertex of highest degree, and remove all of its incident edges. Give an example to show that the professor’s heuristic does not have
+an approximation ratio of 2. (Hint: Try a bipartite graph with vertices of uniform
+degree on the left and vertices of varying degree on the right.)
+35.1-4
+Give an efﬁcient greedy algorithm that ﬁnds an optimal vertex cover for a tree in
+linear time.
+35.1-5
+From the proof of Theorem 34.12, we know that the vertex-cover problem and the
+NP-complete clique problem are complementary in the sense that an optimal vertex
+cover is the complement of a maximum-size clique in the complement graph. Does
+this relationship imply that there is a polynomial-time approximation algorithm
+with a constant approximation ratio for the clique problem? Justify your answer.
+
+35.2 The traveling-salesman problem
+In the traveling-salesman problem introduced in Section 34.5.4, we are given a
+complete undirected graph G D .V; E/ that has a nonnegative integer cost c.u; /
+associated with each edge .u; / 2 E, and we must ﬁnd a hamiltonian cycle (a
+tour) of G with minimum cost. As an extension of our notation, let c.A/ denote
+the total cost of the edges in the subset A  E:
+
+1112
+
+Chapter 35 Approximation Algorithms
+
+c.A/ D
+
+X
+
+c.u; / :
+
+.u;/2A
+
+In many practical situations, the least costly way to go from a place u to a place w
+is to go directly, with no intermediate steps. Put another way, cutting out an intermediate stop never increases the cost. We formalize this notion by saying that the
+cost function c satisﬁes the triangle inequality if, for all vertices u; ; w 2 V ,
+c.u; w/  c.u; / C c.; w/ :
+The triangle inequality seems as though it should naturally hold, and it is automatically satisﬁed in several applications. For example, if the vertices of the
+graph are points in the plane and the cost of traveling between two vertices is the
+ordinary euclidean distance between them, then the triangle inequality is satisﬁed.
+Furthermore, many cost functions other than euclidean distance satisfy the triangle
+inequality.
+As Exercise 35.2-2 shows, the traveling-salesman problem is NP-complete even
+if we require that the cost function satisfy the triangle inequality. Thus, we should
+not expect to ﬁnd a polynomial-time algorithm for solving this problem exactly.
+Instead, we look for good approximation algorithms.
+In Section 35.2.1, we examine a 2-approximation algorithm for the travelingsalesman problem with the triangle inequality. In Section 35.2.2, we show that
+without the triangle inequality, a polynomial-time approximation algorithm with a
+constant approximation ratio does not exist unless P D NP.
+35.2.1
+
+The traveling-salesman problem with the triangle inequality
+
+Applying the methodology of the previous section, we shall ﬁrst compute a structure—a minimum spanning tree—whose weight gives a lower bound on the length
+of an optimal traveling-salesman tour. We shall then use the minimum spanning
+tree to create a tour whose cost is no more than twice that of the minimum spanning
+tree’s weight, as long as the cost function satisﬁes the triangle inequality. The following algorithm implements this approach, calling the minimum-spanning-tree
+algorithm MST-P RIM from Section 23.2 as a subroutine. The parameter G is a
+complete undirected graph, and the cost function c satisﬁes the triangle inequality.
+A PPROX -TSP-T OUR .G; c/
+1 select a vertex r 2 G:V to be a “root” vertex
+2 compute a minimum spanning tree T for G from root r
+using MST-P RIM.G; c; r/
+3 let H be a list of vertices, ordered according to when they are ﬁrst visited
+in a preorder tree walk of T
+4 return the hamiltonian cycle H
+
+35.2 The traveling-salesman problem
+
+a
+
+d
+
+1113
+
+a
+
+d
+
+e
+b
+
+f
+
+a
+e
+
+g
+
+c
+
+b
+
+f
+
+e
+g
+
+c
+h
+
+f
+
+c
+
+g
+
+a
+
+(c)
+
+d
+
+e
+b
+
+f
+
+h
+(b)
+
+(a)
+
+d
+
+b
+c
+
+h
+
+a
+
+d
+
+e
+g
+
+b
+
+f
+
+g
+
+c
+h
+
+h
+(d)
+
+(e)
+
+Figure 35.2 The operation of A PPROX -TSP-T OUR. (a) A complete undirected graph. Vertices lie
+on intersections of integer grid lines. For example, f is one unit to the right and two units up from h.
+The cost function between two points is the ordinary euclidean distance. (b) A minimum spanning
+tree T of the complete graph, as computed by MST-P RIM. Vertex a is the root vertex. Only edges
+in the minimum spanning tree are shown. The vertices happen to be labeled in such a way that they
+are added to the main tree by MST-P RIM in alphabetical order. (c) A walk of T , starting at a. A
+full walk of the tree visits the vertices in the order a; b; c; b; h; b; a; d; e; f; e; g; e; d; a. A preorder
+walk of T lists a vertex just when it is ﬁrst encountered, as indicated by the dot next to each vertex,
+yielding the ordering a; b; c; h; d; e; f; g. (d) A tour obtained by visiting the vertices in the order
+given by the preorder walk, which is the tour H returned by A PPROX -TSP-T OUR. Its total cost
+is approximately 19:074. (e) An optimal tour H  for the original complete graph. Its total cost is
+approximately 14:715.
+
+Recall from Section 12.1 that a preorder tree walk recursively visits every vertex
+in the tree, listing a vertex when it is ﬁrst encountered, before visiting any of its
+children.
+Figure 35.2 illustrates the operation of A PPROX -TSP-T OUR. Part (a) of the ﬁgure shows a complete undirected graph, and part (b) shows the minimum spanning
+tree T grown from root vertex a by MST-P RIM. Part (c) shows how a preorder
+walk of T visits the vertices, and part (d) displays the corresponding tour, which is
+the tour returned by A PPROX -TSP-T OUR. Part (e) displays an optimal tour, which
+is about 23% shorter.
+
+1114
+
+Chapter 35 Approximation Algorithms
+
+By Exercise 23.2-2, even with a simple implementation of MST-P RIM, the running time of A PPROX -TSP-T OUR is ‚.V 2 /. We now show that if the cost function
+for an instance of the traveling-salesman problem satisﬁes the triangle inequality,
+then A PPROX -TSP-T OUR returns a tour whose cost is not more than twice the cost
+of an optimal tour.
+Theorem 35.2
+A PPROX -TSP-T OUR is a polynomial-time 2-approximation algorithm for the
+traveling-salesman problem with the triangle inequality.
+Proof We have already seen that A PPROX -TSP-T OUR runs in polynomial time.
+Let H  denote an optimal tour for the given set of vertices. We obtain a spanning
+tree by deleting any edge from a tour, and each edge cost is nonnegative. Therefore,
+the weight of the minimum spanning tree T computed in line 2 of A PPROX -TSPT OUR provides a lower bound on the cost of an optimal tour:
+c.T /  c.H  / :
+
+(35.4)
+
+A full walk of T lists the vertices when they are ﬁrst visited and also whenever
+they are returned to after a visit to a subtree. Let us call this full walk W . The full
+walk of our example gives the order
+a; b; c; b; h; b; a; d; e; f; e; g; e; d; a :
+Since the full walk traverses every edge of T exactly twice, we have (extending
+our deﬁnition of the cost c in the natural manner to handle multisets of edges)
+c.W / D 2c.T / :
+
+(35.5)
+
+Inequality (35.4) and equation (35.5) imply that
+c.W /  2c.H  / ;
+
+(35.6)
+
+and so the cost of W is within a factor of 2 of the cost of an optimal tour.
+Unfortunately, the full walk W is generally not a tour, since it visits some vertices more than once. By the triangle inequality, however, we can delete a visit to
+any vertex from W and the cost does not increase. (If we delete a vertex  from W
+between visits to u and w, the resulting ordering speciﬁes going directly from u
+to w.) By repeatedly applying this operation, we can remove from W all but the
+ﬁrst visit to each vertex. In our example, this leaves the ordering
+a; b; c; h; d; e; f; g :
+This ordering is the same as that obtained by a preorder walk of the tree T . Let H
+be the cycle corresponding to this preorder walk. It is a hamiltonian cycle, since ev-
+
+35.2 The traveling-salesman problem
+
+1115
+
+ery vertex is visited exactly once, and in fact it is the cycle computed by A PPROX TSP-T OUR. Since H is obtained by deleting vertices from the full walk W , we
+have
+c.H /  c.W / :
+
+(35.7)
+
+
+Combining inequalities (35.6) and (35.7) gives c.H /  2c.H /, which completes
+the proof.
+In spite of the nice approximation ratio provided by Theorem 35.2, A PPROX TSP-T OUR is usually not the best practical choice for this problem. There are other
+approximation algorithms that typically perform much better in practice. (See the
+references at the end of this chapter.)
+35.2.2
+
+The general traveling-salesman problem
+
+If we drop the assumption that the cost function c satisﬁes the triangle inequality,
+then we cannot ﬁnd good approximate tours in polynomial time unless P D NP.
+Theorem 35.3
+If P ¤ NP, then for any constant   1, there is no polynomial-time approximation
+algorithm with approximation ratio  for the general traveling-salesman problem.
+Proof The proof is by contradiction. Suppose to the contrary that for some number   1, there is a polynomial-time approximation algorithm A with approximation ratio . Without loss of generality, we assume that  is an integer, by
+rounding it up if necessary. We shall then show how to use A to solve instances
+of the hamiltonian-cycle problem (deﬁned in Section 34.2) in polynomial time.
+Since Theorem 34.13 tells us that the hamiltonian-cycle problem is NP-complete,
+Theorem 34.4 implies that if we can solve it in polynomial time, then P D NP.
+Let G D .V; E/ be an instance of the hamiltonian-cycle problem. We wish to
+determine efﬁciently whether G contains a hamiltonian cycle by making use of
+the hypothesized approximation algorithm A. We turn G into an instance of the
+traveling-salesman problem as follows. Let G 0 D .V; E 0 / be the complete graph
+on V ; that is,
+E 0 D f.u; / W u;  2 V and u ¤ g :
+Assign an integer cost to each edge in E 0 as follows:
+(
+1
+if .u; / 2 E ;
+c.u; / D
+ jV j C 1 otherwise :
+We can create representations of G 0 and c from a representation of G in time polynomial in jV j and jEj.
+
+1116
+
+Chapter 35 Approximation Algorithms
+
+Now, consider the traveling-salesman problem .G 0 ; c/. If the original graph G
+has a hamiltonian cycle H , then the cost function c assigns to each edge of H a
+cost of 1, and so .G 0 ; c/ contains a tour of cost jV j. On the other hand, if G does
+not contain a hamiltonian cycle, then any tour of G 0 must use some edge not in E.
+But any tour that uses an edge not in E has a cost of at least
+. jV j C 1/ C .jV j  1/ D  jV j C jV j
+>  jV j :
+Because edges not in G are so costly, there is a gap of at least  jV j between the cost
+of a tour that is a hamiltonian cycle in G (cost jV j) and the cost of any other tour
+(cost at least  jV j C jV j). Therefore, the cost of a tour that is not a hamiltonian
+cycle in G is at least a factor of  C 1 greater than the cost of a tour that is a
+hamiltonian cycle in G.
+Now, suppose that we apply the approximation algorithm A to the travelingsalesman problem .G 0 ; c/. Because A is guaranteed to return a tour of cost no
+more than  times the cost of an optimal tour, if G contains a hamiltonian cycle,
+then A must return it. If G has no hamiltonian cycle, then A returns a tour of cost
+more than  jV j. Therefore, we can use A to solve the hamiltonian-cycle problem
+in polynomial time.
+The proof of Theorem 35.3 serves as an example of a general technique for
+proving that we cannot approximate a problem very well. Suppose that given an
+NP-hard problem X , we can produce in polynomial time a minimization problem Y such that “yes” instances of X correspond to instances of Y with value at
+most k (for some k), but that “no” instances of X correspond to instances of Y
+with value greater than k. Then, we have shown that, unless P D NP, there is no
+polynomial-time -approximation algorithm for problem Y .
+Exercises
+35.2-1
+Suppose that a complete undirected graph G D .V; E/ with at least 3 vertices has
+a cost function c that satisﬁes the triangle inequality. Prove that c.u; /  0 for all
+u;  2 V .
+35.2-2
+Show how in polynomial time we can transform one instance of the travelingsalesman problem into another instance whose cost function satisﬁes the triangle
+inequality. The two instances must have the same set of optimal tours. Explain
+why such a polynomial-time transformation does not contradict Theorem 35.3, assuming that P ¤ NP.
+
+35.3 The set-covering problem
+
+1117
+
+35.2-3
+Consider the following closest-point heuristic for building an approximate traveling-salesman tour whose cost function satisﬁes the triangle inequality. Begin
+with a trivial cycle consisting of a single arbitrarily chosen vertex. At each step,
+identify the vertex u that is not on the cycle but whose distance to any vertex on the
+cycle is minimum. Suppose that the vertex on the cycle that is nearest u is vertex .
+Extend the cycle to include u by inserting u just after . Repeat until all vertices
+are on the cycle. Prove that this heuristic returns a tour whose total cost is not more
+than twice the cost of an optimal tour.
+35.2-4
+In the bottleneck traveling-salesman problem, we wish to ﬁnd the hamiltonian cycle that minimizes the cost of the most costly edge in the cycle. Assuming that the
+cost function satisﬁes the triangle inequality, show that there exists a polynomialtime approximation algorithm with approximation ratio 3 for this problem. (Hint:
+Show recursively that we can visit all the nodes in a bottleneck spanning tree, as
+discussed in Problem 23-3, exactly once by taking a full walk of the tree and skipping nodes, but without skipping more than two consecutive intermediate nodes.
+Show that the costliest edge in a bottleneck spanning tree has a cost that is at most
+the cost of the costliest edge in a bottleneck hamiltonian cycle.)
+35.2-5
+Suppose that the vertices for an instance of the traveling-salesman problem are
+points in the plane and that the cost c.u; / is the euclidean distance between
+points u and . Show that an optimal tour never crosses itself.
+
+35.3 The set-covering problem
+The set-covering problem is an optimization problem that models many problems
+that require resources to be allocated. Its corresponding decision problem generalizes the NP-complete vertex-cover problem and is therefore also NP-hard. The approximation algorithm developed to handle the vertex-cover problem doesn’t apply
+here, however, and so we need to try other approaches. We shall examine a simple
+greedy heuristic with a logarithmic approximation ratio. That is, as the size of the
+instance gets larger, the size of the approximate solution may grow, relative to the
+size of an optimal solution. Because the logarithm function grows rather slowly,
+however, this approximation algorithm may nonetheless give useful results.
+
+1118
+
+Chapter 35 Approximation Algorithms
+
+S1
+
+S2
+S6
+S3
+
+S4
+
+S5
+
+Figure 35.3 An instance .X; F / of the set-covering problem, where X consists of the 12 black
+points and F D fS1 ; S2 ; S3 ; S4 ; S5 ; S6 g. A minimum-size set cover is C D fS3 ; S4 ; S5 g, with
+size 3. The greedy algorithm produces a cover of size 4 by selecting either the sets S1 , S4 , S5 ,
+and S3 or the sets S1 , S4 , S5 , and S6 , in order.
+
+An instance .X; F / of the set-covering problem consists of a ﬁnite set X and
+a family F of subsets of X , such that every element of X belongs to at least one
+subset in F :
+[
+S:
+XD
+S2F
+
+We say that a subset S 2 F covers its elements. The problem is to ﬁnd a minimumsize subset C  F whose members cover all of X :
+[
+S:
+(35.8)
+XD
+S2C
+
+We say that any C satisfying equation (35.8) covers X . Figure 35.3 illustrates the
+set-covering problem. The size of C is the number of sets it contains, rather than
+the number of individual elements in these sets, since every subset C that covers X
+must contain all jX j individual elements. In Figure 35.3, the minimum set cover
+has size 3.
+The set-covering problem abstracts many commonly arising combinatorial problems. As a simple example, suppose that X represents a set of skills that are needed
+to solve a problem and that we have a given set of people available to work on the
+problem. We wish to form a committee, containing as few people as possible,
+such that for every requisite skill in X , at least one member of the committee has
+that skill. In the decision version of the set-covering problem, we ask whether a
+covering exists with size at most k, where k is an additional parameter speciﬁed
+in the problem instance. The decision version of the problem is NP-complete, as
+Exercise 35.3-2 asks you to show.
+
+35.3 The set-covering problem
+
+1119
+
+A greedy approximation algorithm
+The greedy method works by picking, at each stage, the set S that covers the greatest number of remaining elements that are uncovered.
+G REEDY-S ET-C OVER .X; F /
+1 U DX
+2 C D;
+3 while U ¤ ;
+4
+select an S 2 F that maximizes jS \ U j
+5
+U D U S
+6
+C D C [ fSg
+7 return C
+In the example of Figure 35.3, G REEDY-S ET-C OVER adds to C , in order, the sets
+S1 , S4 , and S5 , followed by either S3 or S6 .
+The algorithm works as follows. The set U contains, at each stage, the set of
+remaining uncovered elements. The set C contains the cover being constructed.
+Line 4 is the greedy decision-making step, choosing a subset S that covers as many
+uncovered elements as possible (breaking ties arbitrarily). After S is selected,
+line 5 removes its elements from U , and line 6 places S into C . When the algorithm
+terminates, the set C contains a subfamily of F that covers X .
+We can easily implement G REEDY-S ET-C OVER to run in time polynomial in jX j
+and jF j. Since the number of iterations of the loop on lines 3–6 is bounded from
+above by min.jX j ; jF j/, and we can implement the loop body to run in time
+O.jX j jF j/, a simple implementation runs in time O.jX j jF j min.jX j ; jF j//. Exercise 35.3-3 asks for a linear-time algorithm.
+Analysis
+We now show that the greedy algorithm returns a set cover that is not too much
+larger than an optimal set cover. For convenience, in this chapter we denote the d th
+Pd
+harmonic number Hd D i D1 1=i (see Section A.1) by H.d /. As a boundary
+condition, we deﬁne H.0/ D 0.
+Theorem 35.4
+G REEDY-S ET-C OVER is a polynomial-time .n/-approximation algorithm, where
+.n/ D H.max fjSj W S 2 F g/ :
+Proof
+time.
+
+We have already shown that G REEDY-S ET-C OVER runs in polynomial
+
+1120
+
+Chapter 35 Approximation Algorithms
+
+To show that G REEDY-S ET-C OVER is a .n/-approximation algorithm, we assign a cost of 1 to each set selected by the algorithm, distribute this cost over
+the elements covered for the ﬁrst time, and then use these costs to derive the desired relationship between the size of an optimal set cover C  and the size of the
+set cover C returned by the algorithm. Let Si denote the ith subset selected by
+G REEDY-S ET-C OVER; the algorithm incurs a cost of 1 when it adds Si to C . We
+spread this cost of selecting Si evenly among the elements covered for the ﬁrst time
+by Si . Let cx denote the cost allocated to element x, for each x 2 X . Each element
+is assigned a cost only once, when it is covered for the ﬁrst time. If x is covered
+for the ﬁrst time by Si , then
+1
+:
+cx D
+jSi  .S1 [ S2 [    [ Si 1 /j
+Each step of the algorithm assigns 1 unit of cost, and so
+X
+cx :
+(35.9)
+jC j D
+x2X
+
+Each element x 2 X is in at least one set in the optimal cover C  , and so we have
+X
+X X
+cx 
+cx :
+(35.10)
+S2C  x2S
+
+x2X
+
+Combining equation (35.9) and inequality (35.10), we have that
+X X
+cx :
+jC j 
+
+(35.11)
+
+S2C  x2S
+
+The remainder of the proof rests on the following key inequality, which we shall
+prove shortly. For any set S belonging to the family F ,
+X
+cx  H.jSj/ :
+(35.12)
+x2S
+
+From inequalities (35.11) and (35.12), it follows that
+X
+H.jSj/
+jC j 
+S2C 
+
+
+ jC j  H.max fjSj W S 2 F g/ ;
+thus proving the theorem.
+All that remains is to prove inequality (35.12). Consider any set S 2 F and any
+i D 1; 2; : : : ; jC j, and let
+ui D jS  .S1 [ S2 [    [ Si /j
+be the number of elements in S that remain uncovered after the algorithm has
+selected sets S1 ; S2 ; : : : ; Si . We deﬁne u0 D jSj to be the number of elements
+
+35.3 The set-covering problem
+
+1121
+
+of S, which are all initially uncovered. Let k be the least index such that uk D 0,
+so that every element in S is covered by at least one of the sets S1 ; S2 ; : : : ; Sk and
+some element in S is uncovered by S1 [ S2 [    [ Sk1 . Then, ui 1  ui , and
+ui 1  ui elements of S are covered for the ﬁrst time by Si , for i D 1; 2; : : : ; k.
+Thus,
+X
+
+cx D
+
+k
+X
+
+.ui 1  ui / 
+
+i D1
+
+x2S
+
+1
+jSi  .S1 [ S2 [    [ Si 1 /j
+
+:
+
+Observe that
+jSi  .S1 [ S2 [    [ Si 1 /j  jS  .S1 [ S2 [    [ Si 1 /j
+D ui 1 ;
+because the greedy choice of Si guarantees that S cannot cover more new elements than Si does (otherwise, the algorithm would have chosen S instead of Si ).
+Consequently, we obtain
+X
+
+cx 
+
+k
+X
+
+.ui 1  ui / 
+
+i D1
+
+x2S
+
+1
+ui 1
+
+:
+
+We now bound this quantity as follows:
+X
+
+cx
+
+
+
+k
+X
+
+.ui 1  ui / 
+
+i D1
+
+x2S
+
+D
+
+ui 1
+k
+X
+X
+i D1 j Dui C1
+
+1
+ui 1
+
+1
+ui 1
+
+ui 1
+k
+X
+X 1
+
+j
+i D1 j Du C1
+i
+
+ui 1
+ui
+k
+X
+X 1 X
+1
+
+D
+j j D1 j
+i D1
+j D1
+
+D
+
+k
+X
+
+(because j  ui 1 )
+!
+
+.H.ui 1 /  H.ui //
+
+i D1
+
+D
+D
+D
+D
+
+H.u0 /  H.uk /
+H.u0 /  H.0/
+H.u0 /
+H.jSj/ ;
+
+(because the sum telescopes)
+(because H.0/ D 0)
+
+which completes the proof of inequality (35.12).
+
+1122
+
+Chapter 35 Approximation Algorithms
+
+Corollary 35.5
+G REEDY-S ET-C OVER is a polynomial-time .ln jX j C 1/-approximation algorithm.
+Proof
+
+Use inequality (A.14) and Theorem 35.4.
+
+In some applications, max fjSj W S 2 F g is a small constant, and so the solution
+returned by G REEDY-S ET-C OVER is at most a small constant times larger than
+optimal. One such application occurs when this heuristic ﬁnds an approximate
+vertex cover for a graph whose vertices have degree at most 3. In this case, the
+solution found by G REEDY-S ET-C OVER is not more than H.3/ D 11=6 times as
+large as an optimal solution, a performance guarantee that is slightly better than
+that of A PPROX -V ERTEX -C OVER.
+Exercises
+35.3-1
+Consider each of the following words as a set of letters: farid; dash; drain;
+heard; lost; nose; shun; slate; snare; threadg. Show which set cover
+G REEDY-S ET-C OVER produces when we break ties in favor of the word that appears ﬁrst in the dictionary.
+35.3-2
+Show that the decision version of the set-covering problem is NP-complete by
+reducing it from the vertex-cover problem.
+35.3-3
+Show
+P how to implement G REEDY-S ET-C OVER in such a way that it runs in time
+O
+S2F jSj .
+35.3-4
+Show that the following weaker form of Theorem 35.4 is trivially true:
+jC j  jC  j max fjSj W S 2 F g :
+35.3-5
+G REEDY-S ET-C OVER can return a number of different solutions, depending on
+how we break ties in line 4. Give a procedure BAD -S ET-C OVER -I NSTANCE .n/
+that returns an n-element instance of the set-covering problem for which, depending on how we break ties in line 4, G REEDY-S ET-C OVER can return a number of
+different solutions that is exponential in n.
+
+35.4 Randomization and linear programming
+
+1123
+
+35.4 Randomization and linear programming
+In this section, we study two useful techniques for designing approximation algorithms: randomization and linear programming. We shall give a simple randomized
+algorithm for an optimization version of 3-CNF satisﬁability, and then we shall use
+linear programming to help design an approximation algorithm for a weighted version of the vertex-cover problem. This section only scratches the surface of these
+two powerful techniques. The chapter notes give references for further study of
+these areas.
+A randomized approximation algorithm for MAX-3-CNF satisﬁability
+Just as some randomized algorithms compute exact solutions, some randomized
+algorithms compute approximate solutions. We say that a randomized algorithm
+for a problem has an approximation ratio of .n/ if, for any input of size n, the
+expected cost C of the solution produced by the randomized algorithm is within a
+factor of .n/ of the cost C  of an optimal solution:
+
+
+C C
+ .n/ :
+(35.13)
+;
+max
+C C
+We call a randomized algorithm that achieves an approximation ratio of .n/ a
+randomized .n/-approximation algorithm. In other words, a randomized approximation algorithm is like a deterministic approximation algorithm, except that
+the approximation ratio is for an expected cost.
+A particular instance of 3-CNF satisﬁability, as deﬁned in Section 34.4, may or
+may not be satisﬁable. In order to be satisﬁable, there must exist an assignment of
+the variables so that every clause evaluates to 1. If an instance is not satisﬁable, we
+may want to compute how “close” to satisﬁable it is, that is, we may wish to ﬁnd an
+assignment of the variables that satisﬁes as many clauses as possible. We call the
+resulting maximization problem MAX-3-CNF satisﬁability. The input to MAX-3CNF satisﬁability is the same as for 3-CNF satisﬁability, and the goal is to return
+an assignment of the variables that maximizes the number of clauses evaluating
+to 1. We now show that randomly setting each variable to 1 with probability 1=2
+and to 0 with probability 1=2 yields a randomized 8=7-approximation algorithm.
+According to the deﬁnition of 3-CNF satisﬁability from Section 34.4, we require
+each clause to consist of exactly three distinct literals. We further assume that
+no clause contains both a variable and its negation. (Exercise 35.4-1 asks you to
+remove this last assumption.)
+
+1124
+
+Chapter 35 Approximation Algorithms
+
+Theorem 35.6
+Given an instance of MAX-3-CNF satisﬁability with n variables x1 ; x2 ; : : : ; xn
+and m clauses, the randomized algorithm that independently sets each variable to 1 with probability 1=2 and to 0 with probability 1=2 is a randomized
+8=7-approximation algorithm.
+Proof Suppose that we have independently set each variable to 1 with probability 1=2 and to 0 with probability 1=2. For i D 1; 2; : : : ; m, we deﬁne the indicator
+random variable
+Yi D I fclause i is satisﬁedg ;
+so that Yi D 1 as long as we have set at least one of the literals in the ith clause
+to 1. Since no literal appears more than once in the same clause, and since we have
+assumed that no variable and its negation appear in the same clause, the settings of
+the three literals in each clause are independent. A clause is not satisﬁed only if all
+three of its literals are set to 0, and so Pr fclause i is not satisﬁedg D .1=2/3 D 1=8.
+Thus, we have Pr fclause i is satisﬁedg D 1  1=8 D 7=8, and by Lemma 5.1,
+we have E ŒYi  D 7=8. Let Y be the number of satisﬁed clauses overall, so that
+Y D Y1 C Y2 C    C Ym . Then, we have
+" m #
+X
+Yi
+E ŒY  D E
+i D1
+
+D
+
+m
+X
+
+E ŒYi 
+
+(by linearity of expectation)
+
+i D1
+
+D
+
+m
+X
+
+7=8
+
+i D1
+
+D 7m=8 :
+Clearly, m is an upper bound on the number of satisﬁed clauses, and hence the
+approximation ratio is at most m=.7m=8/ D 8=7.
+Approximating weighted vertex cover using linear programming
+In the minimum-weight vertex-cover problem, we are given an undirected graph
+G D .V; E/ in which each vertex  2 V has an associated positive weight w./.
+0
+0
+For
+P any vertex cover V  V , we deﬁne the weight of the vertex cover w.V / D
+2V 0 w./. The goal is to ﬁnd a vertex cover of minimum weight.
+We cannot apply the algorithm used for unweighted vertex cover, nor can we use
+a random solution; both methods may return solutions that are far from optimal.
+We shall, however, compute a lower bound on the weight of the minimum-weight
+
+

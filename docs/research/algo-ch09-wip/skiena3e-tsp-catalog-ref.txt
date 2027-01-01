@@ -1,0 +1,229 @@
+596
+
+CHAPTER 19. GRAPH PROBLEMS: NP-HARD
+
+Empirical results in the literature are sometimes contradictory. However, we
+recommend choosing from among the following heuristics:
+• Minimum spanning trees – Start by ﬁnding the minimum spanning tree
+of the sites, and then do a depth-ﬁrst search of the resulting tree. In
+the course of DFS, we walk over each of the n − 1 edges exactly twice:
+once going down to discover a new vertex, and once going up when we
+backtrack. Now deﬁne a tour by ordering the vertices based on when they
+were discovered. The resulting tour is at most twice the length of the
+optimal TSP tour, if the graph obeys the triangle inequality. In practice,
+it is usually better, typically 15% to 20% over optimal. The running time
+of computing the minimum spanning tree for points in the plane is only
+O(n lg n) (see Section 18.3 (page 549)).
+• Incremental insertion methods – A diﬀerent class of heuristics starts from
+a single vertex, and then inserts new points into this partial tour one at a
+time until the tour is complete. The version of this heuristic that seems
+to work best is furthest point insertion: of all remaining points, insert the
+point v into a partial tour T such that
+|T |
+
+max min(d(v, vi ) + d(v, vi+1 ))
+v∈V i=1
+
+The “min” ensures that we insert the vertex in the position that adds the
+smallest amount of distance to the tour, while the “max” ensures that
+we pick the worst such vertex ﬁrst. This seems to work well because it
+“roughs out” a partial tour ﬁrst before ﬁlling in details. Such tours are
+typically only 5% to 10% longer than optimal.
+• K-optimal tours – More powerful are the Kernighan–Lin or k-opt heuristics. The method applies local reﬁnements to an initially arbitrary tour
+in the hopes of improving it. In particular, we delete a subset of k edges
+from the tour so that the k remaining subchains can be rewired to form a
+new, hopefully improved, tour. A tour is k-optimal when no subset of k
+edges can be deleted and rewired to reduce the cost. Two-opting a tour is
+a fast and eﬀective way to improve any other heuristic. Experiments suggest that 3-optimal tours are usually within a few percent of optimal cost.
+For k > 3, the computation time increases considerably faster than the
+solution quality. Simulated annealing provides an alternate mechanism to
+employ edge ﬂips to improve heuristic tours.
+Implementations: Concorde is a program for the symmetric traveling salesman problem and related network optimization problems, written in ANSI C.
+This record-setting program by Applegate, Bixby, Chvatal, and Cook [ABCC07]
+has obtained the optimal solutions to at least 106 of TSPLIB’s 110 instances;
+the largest of which has 85,900 cities. Concorde is available for academic research use from http://www.math.uwaterloo.ca/tsp. It is the clear choice
+
+19.4. TRAVELING SALESMAN PROBLEM
+
+597
+
+among available TSP codes. Their website features very interesting material on
+the history and applications of TSP.
+Lodi and Punnen [LP07] put together an excellent survey of available software for solving TSP. Current links to all programs mentioned are maintained
+at http://or.deis.unibo.it/research_pages/tspsoft.html.
+TSPLIB [Rei91] provides the standard collection of hard instances of TSPs
+that arise in practice. The best-supported version of TSPLIB is available from
+https://www.iwr.uni-heidelberg.de/groups/comopt/software/TSPLIB95/.
+Notes: The book by Applegate et al. [ABCC07] documents the techniques they
+used in their record-setting TSP solvers, as well as the theory and history behind the
+problem. Cook also wrote a popular book on TSP [Coo11]. Gutin and Punnen [GP07]
+now oﬀer the best reference on all aspects and variations of the traveling salesman
+problem, displacing an older but beloved book by Lawler et al. [LLKS85].
+Experimental results on heuristic methods for solving large TSPs include [Ben92a,
+Rei94, WCL+ 14]. Typically, it is possible to get within a few percent of optimal with
+such methods.
+The Christoﬁdes heuristic [Chr76] is an improvement over the minimum spanning
+tree heuristic and guarantees a tour whose cost is at most 3/2 times optimal on Euclidean graphs. It runs in O(n3 ), where the bottleneck is the time it takes to ﬁnd a
+minimum-weight perfect matching (see Section 18.6 (page 562)). An exciting recent
+result yields a constant-factor approximation for the more general case of asymmetric
+TSP [STV17]. The minimum spanning tree heuristic is due to [RSL77].
+Polynomial-time approximation schemes for Euclidean TSP have been developed
+by Arora [Aro98] and Mitchell [Mit99], which oﬀer 1 +  factor approximations in
+polynomial time for any  > 0. They are of great theoretical interest, although any
+practical consequences remain to be determined.
+The history of progress on optimal TSP solutions is inspiring. In 1954, Dantzig,
+Fulkerson, and Johnson solved a symmetric TSP instance of 42 US cities [DFJ54]. In
+1980, Padberg and Hong solved an instance on 318 vertices [PH80]. Applegate et al.
+[ABCC07] have solved problems that are almost 300 times larger than this. Some
+of this increase is due to improved hardware, but most is due to better algorithms.
+The rate of growth demonstrates that exact solutions to NP-complete problems can
+be obtained for surprisingly large instances if the stakes are high enough.
+For sets of n points in convex position in the plane, the minimum TSP tour is
+described by its convex hull (see Section 20.2 (page 626)), which can be computed in
+O(n lg n) time. Other easy special cases of TSP are known.
+Related problems: Hamiltonian cycle (see page 598), minimum spanning tree
+(see page 549), convex hull (see page 626).
+
+CHAPTER 19. GRAPH PROBLEMS: NP-HARD
+
+598
+
+Input
+
+19.5
+
+Output
+
+Hamiltonian Cycle
+
+Input description: A graph G = (V, E).
+Problem description: Find a tour of the vertices using only edges from G,
+such that each vertex is visited exactly once.
+Discussion: Hamiltonian cycle or path in a graph G is a special case of the
+traveling salesman problem on a graph G —where each edge in G has distance
+1 in G and non-edge vertex pairs are separated by a greater distance. Such a
+weighted graph has a TSP tour of cost n in G iﬀ G is Hamiltonian.
+Hamiltonian cycles are fundamental structures in graph theory, and a useful
+way to model a diverse set of phenomena. Sections 17.4–17.6 detail algorithms
+for generating combinatorial objects like permutations, subsets, and partitions.
+Minimum change orders (aka Gray codes) are the most eﬃcient way of constructing such objects, and can naturally be thought of as deﬁning a Hamiltonian cycle
+on the appropriate graph.
+Closely related is the problem of ﬁnding the longest path or cycle in a graph.
+In precedence-constrained scheduling problems, where directed edge (x, y) implies job x must be completed before job y, the longest path deﬁnes the critical
+path that determines the shortest possible time to complete all the jobs. In
+signal analysis of circuits, the length of the longest path/cycle deﬁnes the time
+it takes the circuit to settle into a stable state after a perturbation.
+The problems of ﬁnding longest cycles and paths are both NP-complete,
+even on very restrictive classes of unweighted graphs. There are several possible
+lines of attack, however:
+• Is there a serious penalty for visiting vertices more than once? – Reformulating the Hamiltonian cycle problem as minimizing the total number
+of vertices visited on a complete tour turns it into an optimization problem, instead of an existential one. This allows possibilities for heuristics
+
+19.5. HAMILTONIAN CYCLE
+
+599
+
+and approximation algorithms. Finding a spanning tree of the graph and
+doing a depth-ﬁrst search, as discussed in Section 19.4 (page 594), yields a
+tour with at most 2n vertices. Using repeated random trials or simulated
+annealing might bring the size of this down considerably.
+• Am I seeking the longest path in a directed acyclic graph (DAG)? – The
+problem of ﬁnding the longest path in a DAG can be solved in linear time
+using dynamic programming. Conveniently, the algorithm for ﬁnding the
+shortest path in a DAG presented in Section 18.4 (page 554) does the job
+if we replace min with max. DAGs are the most interesting case of the
+longest-path problem for which eﬃcient algorithms exist.
+• Is my graph dense? – Suﬃciently dense graphs always contain Hamiltonian
+cycles. Further, the cycles implied by such suﬃciency conditions can be
+eﬃciently constructed. In particular, any graph where all vertices have
+degree at least n/2 must be Hamiltonian. Stronger suﬃcient conditions
+also hold, as discussed in the Notes section.
+• Are you visiting all the vertices or all the edges? – Verify that you really
+have a vertex-tour problem and not an edge-tour problem. With a little
+cleverness, it is sometimes possible to reformulate a Hamiltonian cycle
+problem in terms of Eulerian cycles, which instead visits every edge in
+a graph. Perhaps the most famous such instance is the problem of constructing de Bruijn sequences, discussed in Section 18.7 (page 565). The
+win here is that fast algorithms exist for ﬁnding Eulerian cycles and many
+related variants, while the Hamiltonian cycle problem is NP-complete.
+If you really must know whether your graph is Hamiltonian, backtracking
+with pruning is your only possible solution. First check whether your graph
+is biconnected (see Section 18.8 (page 568)). If not, the graph has an articulation vertex whose deletion will disconnect the graph, and hence cannot be
+Hamiltonian.
+Implementations: The reduction described above (weight 1 for an edge and
+2 for a non-edge) turns Hamiltonian cycle into a symmetric TSP problem that
+obeys the triangle inequality. I therefore refer the reader to the TSP solvers
+discussed in Section 19.4 (page 594). Foremost among them is Concorde, a
+program for the symmetric traveling salesman problem and related network
+optimization problems, written in ANSI C. Concorde is available for academic
+research use from http://www.math.uwaterloo.ca/tsp/concorde. It is the
+clear choice among available TSP codes.
+An eﬀective program for solving Hamiltonian cycle problems resulted from
+the masters thesis of Vandegriend [Van98]. Both the code and the thesis are
+available from https://webdocs.cs.ualberta.ca/~joe/Theses/vandegriend.
+html.
+Lodi and Punnen [LP07] put together an excellent survey of available TSP
+software, including the special case of Hamiltonian cycle. Links to the programs
+
+600
+
+CHAPTER 19. GRAPH PROBLEMS: NP-HARD
+
+are maintained at http://or.deis.unibo.it/research_pages/tspsoft.html.
+Nijenhuis and Wilf [NW78] provide an eﬃcient routine to enumerate all Hamiltonian cycles of a graph by backtracking. See Section 22.1.9 (page 716).
+The football program of the Stanford GraphBase (see Section 22.1.7 (page
+715)) uses a stratiﬁed greedy algorithm to solve the asymmetric longest-path
+problem. The goal is to derive a chain of football scores to establish the superiority of one football team over another. After all, if Virginia beat Illinois by 30
+points, and Illinois beat Stony Brook by 14 points, then by transitivity Virginia
+would beat Stony Brook by 44 points if they played, right? We seek the longest
+simple path in a graph, where the weight of edge (x, y) denotes the number of
+points by which x beat y.
+Notes: Hamiltonian cycles ﬁrst arose in Euler’s study of the knight’s tour problem,
+although they were popularized by Hamilton’s “Around the World” game in 1839.
+See [ABCC07, Coo11, GP07, LLKS85] for comprehensive references on the traveling
+salesman problem, including discussions on Hamiltonian cycle.
+Finding long paths in graphs is very diﬃcult. Although fast algorithms exist to
+ﬁnd paths of length Θ(log n) in Hamiltonian graphs [KMR97], it is hard to ﬁnd even
+a polynomial-factor approximation [BHK04]. Most good texts in graph theory review
+suﬃciency conditions for graphs to be Hamiltonian. My favorite is West [Wes00].
+Techniques for solving optimization problems in the laboratory using biological
+processes have attracted considerable attention. In the original application of these
+“biocomputing” techniques, Adleman [Adl94] solved a seven-vertex instance of the
+directed Hamiltonian path problem. Unfortunately, this approach requires an exponential number of molecules, and Avogadro’s number implies that such experiments
+are inconceivable for graphs beyond n ≈ 70.
+
+Related problems: Eulerian cycle (see page 565), traveling salesman (see page
+594).
+
+19.6. GRAPH PARTITION
+
+Input
+
+19.6
+
+601
+
+Output
+
+Graph Partition
+
+Input description: A (weighted) graph G = (V, E) and integers k and m.
+Problem description: Partition the vertices into m roughly equal-sized subsets such that the total cost of edges spanning the subsets is at most k.
+Discussion: Graph partitioning arises in many divide-and-conquer algorithms,
+which gain their eﬃciency by breaking problems into equal-sized pieces whose
+respective solutions can be combined into a single whole. Minimizing the edges
+cut in this partition usually simpliﬁes the task of merging.
+Graph partition also arises when clustering vertices into logical components.
+If edges link “similar” pairs of objects, the clusters remaining after partition
+should reﬂect coherent groupings. Large graphs are often partitioned into
+reasonable-sized pieces to improve data locality, or make less cluttered drawings.
+Finally, graph partition is a critical step in many parallel algorithms. Consider the ﬁnite element method, which is used to compute the physical properties
+(such as stress and heat transfer) of geometric models. Parallelizing such calculations requires partitioning the models into equal-sized pieces whose interface
+is small. This is a graph-partitioning problem, since the topology of geometric
+models are usually represented by graphs.
+Several diﬀerent ﬂavors of graph partitioning arise, depending on the desired
+objective function:
+• Minimum cut set – The smallest set of edges to cut so as to disconnect
+a graph can be eﬃciently found using network ﬂow or randomized algorithms. See Section 18.8 (page 568) for more on connectivity algorithms.
+This smallest cutset might split oﬀ only a single vertex, leaving the resulting partition very unbalanced in size.
+
+
