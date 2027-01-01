@@ -158,3 +158,15 @@ STEP-0: sandbox recycled mid-wave since the 13:35 fire; local behind origin/main
 
 | 2027-01-01 | RUN 13 fire 3 sync | eli5 | run-end push 412acc09 + root-PROGRESS twin 046eba1a — ls-remote == HEAD == 046eba1a; fire ends clean, pointer -> RUN 14 database-management-systems |
 | 2027-01-01 | physics RUN 25 | mechanics ch.6 'Momentum and Collisions' CLOSED COMPLETE 6 of 6 (43,819 words; six seats harness-green 228 checks; verifier 118/118; two gated rasters; body-figure overlap audit 0 after two repair rounds; jobs re-created with sandbox-resilience law after three silent fires; live-page battery + 5 solution-figure findings ride RUN 26 as debt) | ch.7 'Rotational Dynamics' next under the whole-book cadence |
+
+## RUN 65 (2027-01-02, job 555249) — exam-gap lane, modern-physics ch.5 whole — detailed record
+
+- STEP 0: ls-remote 9abcb464 vs local c21510be → LOCAL_BEHIND; 1,410 strays tar'd (/tmp/stray-backup-20270102/strays.tgz); reset --hard 9abcb464; STATE on the fresh tree re-derived the unit from the pointer (the payload's RUN-3 shape stale per history[64]); collision checks: PHYSICS_AUTHORING_POINTER (mechanics ch.6 — NEGATIVE), FIGURES_LANE_POINTER (algebra 5.3 — no conflict).
+- VERIFY-FIRST: pin_check_mod5.py 131/131 GREEN pre-prose; four keys probed FREE vs the live bank (regex, OOM-safe; bank >= 700).
+- Swarm: wave 1 A/C/D launched (opus tier per v9.11 model directive); A whole (77/0, 7,743w); B empty; wave 2 B(part-only)/C/D; C whole (80/0, 8,516w); B/D empty TWICE — orchestrator direct-wrote part-mod5B (6,313w) and part-mod5D (6,407w) on the staged engines (v-mod5B 68/0, v-mod5D 40/0) and their staged strict harnesses (check_mod5B/5D) — both CLEAN after: 21 curly-escapes fixed (B), 15 terminals re-led Hence (D), 24 harness-law paras inserted (D), the quiz key reorder to [1,3,2,0,0] (D), 9 caret sites moved to Unicode superscripts (B 3 / D 6), one 0.91 Å table row alignment (B), one garbled sentence repaired (D).
+- ASSEMBLE: scripts/assemble_mod5.py → ch-05.ts 276,813 chars; book.ts swap + STATUS refresh; idempotency fix; two number-typed y-args in the 5.2 F4 builder fixed AT SOURCE (part-mod5B) and re-assembled.
+- GATES: verify-mod-ch05.ts 42/42 ALL GREEN; scoped tsc ch-05.ts 0 errors; lib:pack PASS (pack v1, 269 books / 1,249 written (+4 EXACTLY) / 9,547,581 words) after killing the dev server to free the cgroup; lib:check PASS.
+- BOX WALL: `next dev` died silent twice during the lesson-route compile (the RUN 25 wall); the live battery rides RUN 66 as the debt rider (routes-200, per-lesson E2E quiz 5/5 + KaTeX + overflow 390/1280 + dark, live audit-svg-overlaps, VLM sweep). Static figure hygiene green via harnesses + verifier.
+- RESEARCH DUTY: EAPCET rider rolled (4th) — official portals 408 / DNS-blocked; URL banked; no non-official substitution; four source keys registered with provenance; state-cets row untouched (add-only).
+- SHIP: ledgers WORKLOG + DETAILED_LOG + PROGRESS(+examGapRun65) + SOURCE_LOG + pointer(-> RUN 66) + WORK_INVENTORY regenerated + .gitignore whitelist; commit + push (PAT single-use URL; sha below, no token anywhere).
+- Push record: see the run-end commit message line.

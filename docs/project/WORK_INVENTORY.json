@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2027-01-02 01:37:23 (Asia/Kolkata)",
+  "generated": "2027-01-02 02:26:02 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -83081,7 +83081,7 @@
         "description": "The survey book of the modern register: the classical crisis from blackbody radiation, the photon and photoelectric craft, atomic models and hydrogen’s spectra, X-rays, matter waves and the uncertainty discipline, the nucleus at first pass, and the semiconductor device register. Cross-references quantum-mechanics (the duality register), atomic-physics and nuclear-physics — this book hands off to each honestly.",
         "status": "in-progress",
         "chaptersPlanned": 8,
-        "chaptersWritten": 4,
+        "chaptersWritten": 5,
         "chapters": [
           {
             "number": 1,
@@ -84358,16 +84358,287 @@
             "slug": "matter-waves-and-uncertainty",
             "title": "Matter Waves and Uncertainty",
             "summary": "de Broglie’s hypothesis and the wavelength arithmetic; Davisson-Germer as the electron-diffraction vindication; the Heisenberg pair of uncertainty relations read honestly — not as measurement noise but as nature’s grammar; and the thought-experiments priced.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Davisson-Germer",
-              "The Uncertainty Pair",
-              "Thought Experiments",
-              "Butterfly Hunting with Heisenberg\b"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "mod-de-broglie-matter-waves",
+                "number": "5.1",
+                "title": "de Broglie's Matter Waves",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7743,
+                "readMins": 39,
+                "concepts": [
+                  "the de Broglie relation λ = h/p",
+                  "matter waves",
+                  "the electron law λ = 12.27/√V (Å)",
+                  "the mass ladder λ ∝ 1/√m",
+                  "thermal de Broglie wavelengths",
+                  "the Bohr wave count nλ = 2πr",
+                  "phase velocity versus group velocity",
+                  "the photon contrast kick ledger"
+                ],
+                "objectives": [
+                  "state the flip — if light waves carry momentum p = h/λ, a particle of momentum p carries λ = h/p — and price it at the pinned energies (2 eV → 8.672141 Å)",
+                  "run the electron wavelength law λ(Å) = 12.27/√V with the engine constant 12.264260: read 100 V → 1.226426 Å, 500 V → 0.548473 Å, and find V = 150.412 V for λ = 1.000 Å",
+                  "climb the mass ladder with λ ∝ 1/√m: proton at 100 V → 2.862114 pm via √(mp/me) = 42.850352, and place the thermal trio — neutron 1.778856 Å, electron 76.2765 Å, helium atom 0.892977 Å at 300 K",
+                  "explain why the everyday world hides its waves, with the pinned ledger: dust 6.62607015 × 10⁻²⁵ m, bullet 1.104345 × 10⁻³⁴ m, tennis ball 3.808086 × 10⁻³⁴ m, car 6.62607015 × 10⁻³⁸ m",
+                  "re-derive Bohr's quantization from the wave count nλ = 2πr and check the identity λ₁ = 3.324918 Å = 2πa₀ on the n = 1 orbit",
+                  "separate the two wave speeds — phase u = c²/v = 4.108236e10 m/s (u/c = 137.03599 = 1/α, no information) versus group velocity = particle speed — and read the internal clock f = 1.235589e20 Hz"
+                ],
+                "prerequisites": [
+                  "mod-photons-have-momentum",
+                  "mod-bohrs-rescue"
+                ],
+                "sources": [
+                  "codata-2018",
+                  "de-broglie-1926-nobel",
+                  "openstax-up3-matter-waves",
+                  "jee-main-2026-syllabus"
+                ],
+                "blockCounts": {
+                  "para": 32,
+                  "heading": 7,
+                  "callout": 5,
+                  "figure": 4,
+                  "equation": 2,
+                  "example": 2,
+                  "table": 1,
+                  "list": 1,
+                  "derivation": 1,
+                  "formula": 5,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 7
+              },
+              {
+                "id": "mod-davisson-germer",
+                "number": "5.2",
+                "title": "Davisson-Germer: The Electron Diffracts",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6313,
+                "readMins": 32,
+                "concepts": [
+                  "the Davisson-Germer experiment as the electron-diffraction vindication",
+                  "the Bragg read versus the de Broglie prediction",
+                  "the detector-angle identity 180° − 2φ = 50°",
+                  "the voltage scan and the 45.408 V onset",
+                  "the no-second-order arithmetic at 54 V",
+                  "the electron microscope as the craft that followed"
+                ],
+                "objectives": [
+                  "recompute the de Broglie prediction at any accelerating voltage with the 12.264260/√V law",
+                  "run the Bragg read 2d·sinφ and compare it with the prediction honestly",
+                  "explain why 44 V shows no peak while 54 V spikes at 50°",
+                  "find the onset voltage where first-order Bragg becomes possible",
+                  "price the electron microscope advantage against the optical limit"
+                ],
+                "prerequisites": [
+                  "mod-de-broglie-matter-waves",
+                  "mod-photons-have-momentum"
+                ],
+                "sources": [
+                  "codata-2018",
+                  "davisson-germer-1927",
+                  "openstax-up3-matter-waves",
+                  "neet-2026-syllabus"
+                ],
+                "blockCounts": {
+                  "para": 44,
+                  "heading": 6,
+                  "callout": 5,
+                  "figure": 4,
+                  "derivation": 1,
+                  "table": 1,
+                  "example": 2,
+                  "list": 1,
+                  "formula": 3,
+                  "equation": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              },
+              {
+                "id": "mod-uncertainty-pair",
+                "number": "5.3",
+                "title": "The Uncertainty Pair",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8516,
+                "readMins": 43,
+                "concepts": [
+                  "uncertainty principle Δx·Δp ≥ ħ/2",
+                  "the exam form h/4π",
+                  "confinement energy KE_min = (ħ/2)²/(2mΔx²)",
+                  "electrons cannot live in nuclei (95.250 MeV)",
+                  "hydrogen ground state priced by the floor (13.605693 eV)",
+                  "natural linewidth Δf = 1/(4πτ)",
+                  "the classical limit: ħ is tiny"
+                ],
+                "objectives": [
+                  "you can state the uncertainty pair in both forms and quote the floor ħ/2 = h/4π = 5.2728591×10⁻³⁵ J·s",
+                  "you can price the confinement of any particle in a box: Δp_min = ħ/(2Δx) and KE_min = (ħ/2)²/(2mΔx²)",
+                  "you can run the atom-box and nucleus-box registers (0.952496 eV, 51.875 keV, 95.250 MeV) and explain why electrons cannot live in nuclei",
+                  "you can derive the hydrogen ground-state kinetic energy 13.605693 eV from Δx = a₀ and say what the exact landing means",
+                  "you can compute a natural linewidth from a lifetime: ΔE = ħ/(2τ) and Δf = 1/(4πτ)",
+                  "you can show why the macroscopic world reads classical, using the dust grain wobble 5.2728591×10⁻²⁰ m/s"
+                ],
+                "prerequisites": [
+                  "mod-de-broglie-matter-waves",
+                  "mod-davisson-germer"
+                ],
+                "sources": [
+                  "codata-2018",
+                  "heisenberg-1927",
+                  "openstax-up3-matter-waves"
+                ],
+                "blockCounts": {
+                  "para": 35,
+                  "heading": 8,
+                  "callout": 5,
+                  "equation": 2,
+                  "figure": 4,
+                  "derivation": 1,
+                  "table": 1,
+                  "example": 3,
+                  "list": 1,
+                  "terms": 1,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 7
+              },
+              {
+                "id": "mod-thought-experiments",
+                "number": "5.4",
+                "title": "Thought Experiments Priced",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6407,
+                "readMins": 32,
+                "concepts": [
+                  "the gamma-ray microscope and its exact ceiling",
+                  "the trade invariance: sharper sight buys a harder kick",
+                  "the which-path ledger priced in momentum ratios",
+                  "complementarity read as arithmetic, not poetry",
+                  "the build-up register from Jönsson to Tonomura",
+                  "the chapter carry-out: three formulas that answer the exam"
+                ],
+                "objectives": [
+                  "compute the microscope resolution d = λ/(2 sin α) and the kick Δpₓ = (h/λ) sin α",
+                  "show the product d·Δpₓ = h/2 exactly, at every wavelength and aperture",
+                  "price the which-path trade with the 0.2453 percent and 122.656× kick ratios",
+                  "state what Jönsson 1961 and Tonomura 1989 each demonstrated",
+                  "carry out the chapter: λ = h/p, the uncertainty pair, and the microscope ceiling"
+                ],
+                "prerequisites": [
+                  "mod-uncertainty-pair",
+                  "mod-compton-kinematics"
+                ],
+                "sources": [
+                  "codata-2018",
+                  "heisenberg-1927",
+                  "openstax-up3-matter-waves",
+                  "jee-main-2026-syllabus"
+                ],
+                "blockCounts": {
+                  "para": 46,
+                  "heading": 6,
+                  "figure": 4,
+                  "callout": 4,
+                  "derivation": 1,
+                  "example": 2,
+                  "table": 1,
+                  "list": 1,
+                  "formula": 3,
+                  "equation": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 28979
           },
           {
             "number": 6,
@@ -117951,14 +118222,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 762,
-      "totalLines": 966651,
+      "srcFilesTracked": 764,
+      "totalLines": 971069,
       "byArea": {
         "src/app (routes, pages)": 4280,
         "other": 16764,
         "src/components/library (reader platform)": 9826,
         "src/components/ui (shadcn primitives)": 5450,
-        "src/data/library (content model + books)": 919448,
+        "src/data/library (content model + books)": 923866,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -236306,34 +236577,403 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "9fe77965c38faff35965d743001dbc0aff5c5339",
+      "short": "9fe77965",
+      "date": "2027-01-01 19:39",
+      "message": "cs RUN 80 bank-first: algorithms ch.10 'The Synthesis and the Doorstep' verify-first ground banked pre-prose — pin_check_alg10.py 47/47 ALL GREEN (the map census recomputed from the book's own registers: mergesort 17/49/129, decision-tree floors 16/29, LCS 72 + knapsack 55 cells, Huffman 2720 identity, Dijkstra 9 relaxations / 15 touches, amortized 3/31, pi 8, h(26)=26, Euclid 3, 10-vs-99, hull 4/10, FFT 102.4x; the catalog craft's 12 recognition witnesses: greedy-EF 4, the 51/57 split, 32 subsets, cover 4 vs 3, Bloom 0.017637, 10 probes, 479001600, 9 steps, 2 crossings, 2 of 4 sets, ratio 1.5; the doorstep census 1024/1048576/584.5y + 30 checks + 1971/1972 + 44 lessons over 10 chapters); keys seated FREE vs the live bank: [0,2,1,4,4]/[0,2,4,2,3]/[0,3,0,1,4] pairwise Hamming>=3; 3 born-ELI5 seat specs banked. No token in any file.",
+      "filesChanged": 5,
+      "insertions": 526,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/algo-ch09-wip/pin_check_alg10.py",
+          "add": 176,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/spec-alg11.md",
+          "add": 67,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/spec-alg12.md",
+          "add": 68,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/spec-alg13.md",
+          "add": 60,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_specs_alg10.py",
+          "add": 155,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "45db4f8ab2e1ce7d67e55c91249b78474f2fea42",
+      "short": "45db4f8a",
+      "date": "2027-01-01 20:07",
+      "message": "chem: RUN 28 — spectroscopy ch.10 'Spectroscopy Foundations' CLOSED COMPLETE 6 of 6 (36,570+ words; six seats banked through the degraded-gateway ladder — 1 opus wave-1 seat 10.5, then the sanctioned fast-tier dead-agent retries landed 10.2/10.3/10.4/10.6 and 10.1 on retry-2, every part compile-clean; pin_check_fphys10.py 103/103 ALL GREEN pre-prose with one cm-to-mm slip caught; keys seated FREE vs the 1,245-key live bank; six rasters 6/6 NO-WATERMARK GATE clean after one at-source re-generation; assembler ch-10.ts 369,226 chars 60 consts disjoint + book.ts swap; verifier 123/123 ALL GREEN after one at-source tone-census repair; scoped tsc 0; lint 0 chemistry errors; pack v83 +6 EXACT + check PASS; the live-page battery + amendment-16 audit + VLM ride RUN 29 DEBT-FIRST on the 4GB OOM precedent; pointer -> RUN 29, ledgers shipped; no token in any file)",
+      "filesChanged": 28,
+      "insertions": 5374,
+      "deletions": 54,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 485,
+          "del": 32
+        },
+        {
+          "path": "docs/research/fphys-ch10-wip/SPEC_CORE.md",
+          "add": 51,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch10-wip/part-fphys1001.ts",
+          "add": 317,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch10-wip/part-fphys1002.ts",
+          "add": 308,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch10-wip/part-fphys1003.ts",
+          "add": 345,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch10-wip/part-fphys1004.ts",
+          "add": 341,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch10-wip/part-fphys1005.ts",
+          "add": 311,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch10-wip/part-fphys1006.ts",
+          "add": 326,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch10-wip/pin_check_fphys10.py",
+          "add": 202,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-10-1-prism.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-10-2-tubes.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-10-3-spring.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-10-4-glow.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-10-5-lab.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-10-6-copper.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_fphys10.py",
+          "add": 196,
+          "del": 0
+        },
+        {
+          "path": "scripts/fphys10_key_census.ts",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fphys10_rasters.py",
+          "add": 59,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-book-fphys10.ts",
+          "add": 315,
+          "del": 0
+        },
+        {
+          "path": "scripts/wm-gate-fphys10.sh",
+          "add": 25,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/physical-chemistry/book.ts",
+          "add": 6,
+          "del": 18
+        },
+        {
+          "path": "src/data/library/books/chemistry/physical-chemistry/ch-10.ts",
+          "add": 2019,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.fphys-ch10.json",
+          "add": 5,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "c1265fe7e921d36104a8f902a8ed2e0744208a1d",
+      "short": "c1265fe7",
+      "date": "2027-01-01 20:08",
+      "message": "chem: RUN 28 push record — ls-remote == HEAD == 45db4f8a after one FIRST-SHIPPED-STANDS rebase over the cs lane's RUN 80 bank-first; the fire ends clean; no token in any file",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "3317c1ae384bd6b8a6dd2a44336682cf37b032f6",
+      "short": "3317c1ae",
+      "date": "2027-01-01 20:54",
+      "message": "exam-gap RUN 65 run-end: physics/modern-physics ch.5 'Matter Waves and Uncertainty' CLOSED COMPLETE 4 of 4 (28,979 words) — the ALL-SUBJECTS rotation slot 9 under the v9.11 whole-book cadence — 5.1 'de Broglie's Matter Waves' 7,743w key [2,4,1,3,3] (lambda register 12.264260/sqrt(V) with the 12.27 rounding named; the Bohr wave count lambda_1 = 3.324918 A = 2pi a0 to 1e-8; u = c^2/v = 4.108236e10, u/c = 137.03599); 5.2 'Davisson-Germer: The Electron Diffracts' 6,313w key [2,1,2,4,0] (predicted 1.668954 vs Bragg 1.649480 A, honest 1.16 pct; the 44 V empty curve; onset 45.408 V; the 47.050-vs-50 model gap NAMED; EM relativistic 3.70144 pm); 5.3 'The Uncertainty Pair' 8,516w key [4,4,0,2,3] (atom box 0.952496 eV; nucleon 51.875 keV; the electron impossibility 95.250 MeV; hydrogen 13.605693 eV = Ry EXACTLY; linewidth 7.957747e6 Hz; slit product = h); 5.4 'Thought Experiments Priced' 6,407w key [1,3,2,0,0] (microscope product h/2 EXACTLY at every dial; the trade invariance; kick ratios 0.2453 pct vs 122.656x; Jönsson 1961, Tonomura 1989); pin_check_mod5 131/131 GREEN pre-prose; engines 77/68/80/40; verifier verify-mod-ch05 42/42 ALL GREEN incl. the 22-key whole-book census + LIVE freshness + palette-only 15 hexes; scoped tsc 0; pack v1 1,249 written = +4 EXACTLY + lib:check PASS; seats A/C whole, B/D empty-twice -> the orchestrator direct-write on their staged engines (run-56..64 ladder); the box wall ate next dev twice -> the live battery rides RUN 66 as the debt rider (RUN 25 precedent); the EAPCET official-PDF rider rolled 4th (portals 408/DNS-blocked, URL banked, no non-official substitution); ledgers WORKLOG + DETAILED_LOG + PROGRESS examGapRun65 + SOURCE_LOG + WORK_INVENTORY regenerated + pointer -> RUN 66 (SAME book per the v9.11 cadence: modern-physics ch.6 'The Nucleus at First Pass' WHOLE, the debt riders paid first); no token in any file",
+      "filesChanged": 31,
+      "insertions": 14691,
+      "deletions": 7213,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 9,
+          "del": 4
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 6835,
+          "del": 6821
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 316,
+          "del": 372
+        },
+        {
+          "path": "docs/research/mod-ch05-wip/COMMON_SPEC.md",
+          "add": 169,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch05-wip/GROUND.md",
+          "add": 143,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch05-wip/check_mod5A.ts",
+          "add": 134,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch05-wip/check_mod5B.ts",
+          "add": 167,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch05-wip/check_mod5C.ts",
+          "add": 216,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch05-wip/check_mod5D.ts",
+          "add": 215,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch05-wip/part-mod5A.ts",
+          "add": 761,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch05-wip/part-mod5B.ts",
+          "add": 395,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch05-wip/part-mod5C.ts",
+          "add": 825,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch05-wip/part-mod5D.ts",
+          "add": 365,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch05-wip/pin_check_mod5.py",
+          "add": 288,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch05-wip/quiz_census.json",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch05-wip/spec-mod5A.md",
+          "add": 73,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch05-wip/spec-mod5B.md",
+          "add": 68,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch05-wip/spec-mod5C.md",
+          "add": 71,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch05-wip/spec-mod5D.md",
+          "add": 71,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch05-wip/v-mod5A.ts",
+          "add": 196,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch05-wip/v-mod5B.ts",
+          "add": 173,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch05-wip/v-mod5C.ts",
+          "add": 205,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch05-wip/v-mod5D.ts",
+          "add": 142,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_mod5.py",
+          "add": 180,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-mod-ch05.ts",
+          "add": 214,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/physics/modern-physics/book.ts",
+          "add": 13,
+          "del": 16
+        },
+        {
+          "path": "src/data/library/books/physics/modern-physics/ch-05.ts",
+          "add": 2400,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 280,
+    "chaptersWritten": 281,
     "chaptersInProgress": 1,
-    "lessonsWritten": 1251,
-    "wordsAuthored": 9560139,
-    "termsDefined": 11065,
-    "quizItems": 6255,
-    "exerciseQuestions": 14551,
+    "lessonsWritten": 1255,
+    "wordsAuthored": 9589118,
+    "termsDefined": 11091,
+    "quizItems": 6275,
+    "exerciseQuestions": 14611,
     "blockTotals": {
-      "para": 29284,
-      "callout": 7680,
-      "heading": 8334,
-      "list": 1050,
-      "terms": 1574,
+      "para": 29441,
+      "callout": 7699,
+      "heading": 8361,
+      "list": 1054,
+      "terms": 1578,
       "image": 175,
-      "equation": 1380,
-      "figure": 4840,
-      "derivation": 1888,
-      "table": 2471,
-      "example": 4096,
-      "quiz": 1251,
-      "exercises": 1255,
-      "formula": 3400,
+      "equation": 1386,
+      "figure": 4856,
+      "derivation": 1892,
+      "table": 2475,
+      "example": 4105,
+      "quiz": 1255,
+      "exercises": 1259,
+      "formula": 3416,
       "algorithm": 603,
       "definition": 3,
       "theorem": 1,

@@ -159,6 +159,15 @@ No new sources fetched this run. One SPEC_CORE erratum repaired at source
 truth by seat 6.6 itself: the lead-206 rebound parenthetical reads −205u/207
 = 0.990338u (the '0.9615u' in the brief was a typo against the engine).
 
+## 2027-01-02 — exam-gap RUN 65 (modern-physics ch.5) sources
+
+- `mod-ch05-ground` — the run's own pinned census: docs/research/mod-ch05-wip/pin_check_mod5.py 131/131 GREEN + GROUND.md (all values engine-computed from CODATA-2018 constants; no external numbers absorbed without pinning).
+- `codata-2018` (banked) — the constants register, re-asserted through the engine.
+- `jee-main-2026-syllabus` / `neet-2026-syllabus` (banked, live-fetched at their original runs) — the Dual Nature / Atoms and Nuclei exam register the chapter serves.
+- `openstax-up3-matter-waves` (REGISTERED this run) — OpenStax University Physics 3e vol. 3 ch.6-7, the chapter's real-book reference; absorbed from the arc banked at run 52 (`openstax-up3-compton`), the live re-fetch of ch.6-7 deferred honestly to the next window.
+- `de-broglie-1926-nobel`, `davisson-germer-1927`, `heisenberg-1927` (REGISTERED this run) — the historical primaries named in prose (the 1924 thesis / 1929 Nobel lecture; the 1927 Physical Review report; the 1927 Zeitschrift für Physik paper); canonical citations recorded, live PDF re-fetch deferred to the next window.
+- **the AP/TS EAPCET official-PDF rider: ROLLED honestly (4th)** — attempted this window per the pointer's remainingResearch: `https://cets.apsche.ap.gov.in/EAPCET/PDF/APEAPCET2026_Syllabus_Engineering.pdf` (the official APSCHE portal, URL banked for the next fire) returned 408 through the fetch proxy and curl exit 6 (DNS) from the run box; `https://eapcet.tgche.ac.in/TGEAPCET/Syllabus.aspx` 408. No non-official content was substituted. The row `state-cets` stands unmodified (add-only law held).
+
 ## 2027-01-02 — CHEMISTRY RUN 28 — physical-chemistry ch.10 'Spectroscopy Foundations' — reference-scan-first ground (banked pre-prose)
 - `ncert-class-11-structure-of-atom` — the NCERT class-11 chemistry unit-2 register (kech102, ncert.nic.in/textbook/pdf/kech102.pdf; search-verified live 2027-01-02): the EM-spectrum frequency register (radio around 10⁶ Hz, infrared around 10¹³ Hz) and the wave-number vocabulary — the 10.1/10.6 furniture register. Study-never-reproduce honored.
 - `openstax-chemistry-2e` — OpenStax Chemistry 2e §6.1 'Electromagnetic Energy' (openstax.org, REAL BOOK, free; fetched LIVE 2027-01-02): c 2.998 × 10⁸ m/s, h 6.626 × 10⁻³⁴ J s, E = hν, E = hc/λ, the sodium streetlight 589 nm, X-rays 0.01–10 nm, the km-to-pm observed range, blackbody λmax shift — statement anchors only, no book exercises reproduced.

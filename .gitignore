@@ -2895,6 +2895,19 @@ tsconfig.fphys-ch09.json
 !/scripts/verify-md-ch05.ts
 !/scripts/e2e-md5.sh
 !/tsconfig.md-ch05.json
+# EXAM-GAP RUN 65 (modern-physics ch.5 'Matter Waves and Uncertainty'): the chapter instruments
+!/scripts/assemble_mod5.py
+!/scripts/verify-mod-ch05.ts
+!/docs/research/mod-ch05-wip/
+!/docs/research/mod-ch05-wip/pin_check_mod5.py
+!/docs/research/mod-ch05-wip/GROUND.md
+!/docs/research/mod-ch05-wip/COMMON_SPEC.md
+!/docs/research/mod-ch05-wip/spec-mod5A.md
+!/docs/research/mod-ch05-wip/spec-mod5B.md
+!/docs/research/mod-ch05-wip/spec-mod5C.md
+!/docs/research/mod-ch05-wip/spec-mod5D.md
+!/docs/research/mod-ch05-wip/quiz_census.json
+
 # exception: chemistry RUN 28 ch.10 instruments (the eng-RUN-59 whitelist pattern)
 !/scripts/pin_check_fphys10.py
 !/scripts/fphys10_key_census.ts
