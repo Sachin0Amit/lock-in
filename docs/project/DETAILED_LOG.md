@@ -170,3 +170,5 @@ STEP-0: sandbox recycled mid-wave since the 13:35 fire; local behind origin/main
 - RESEARCH DUTY: EAPCET rider rolled (4th) — official portals 408 / DNS-blocked; URL banked; no non-official substitution; four source keys registered with provenance; state-cets row untouched (add-only).
 - SHIP: ledgers WORKLOG + DETAILED_LOG + PROGRESS(+examGapRun65) + SOURCE_LOG + pointer(-> RUN 66) + WORK_INVENTORY regenerated + .gitignore whitelist; commit + push (PAT single-use URL; sha below, no token anywhere).
 - Push record: see the run-end commit message line.
+
+- PUSH RECORD: the first push was rejected non-fast-forward (the chem RUN 28 + cs RUN 80 bank rode in mid-fire); anonymous fetch, FIRST-SHIPPED-STANDS rebase (three never-fork unions: .gitignore blocks + SOURCE_LOG entries + WORK_INVENTORY resolved to theirs then regenerated on the merged tree), re-gated on the merged line (verify-mod-ch05 42/42, scoped tsc 0), amended, retried ONCE — **ls-remote == HEAD == 0ce81a6b** (c1265fe7..0ce81a6b). No token in any file.
