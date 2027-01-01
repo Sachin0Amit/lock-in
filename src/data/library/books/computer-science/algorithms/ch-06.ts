@@ -117,22 +117,22 @@ function alg61DisciplineMapSvg(): string {
   s += '<text x="30" y="62" font-size="12" fill="#64748b">marches outward: level k before level k + 1</text>'
   s += '<text x="545" y="62" font-size="12" fill="#64748b">dives deep: retreat only when the front is closed</text>'
   // BFS side: source + three level bands
-  s += '<circle cx="243" cy="150" r="17" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>'
-  s += '<text x="243" y="155" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">src</text>'
+  s += '<circle cx="243" cy="190" r="17" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>'
+  s += '<text x="243" y="195" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">src</text>'
   const ring = (r: number, label: string) =>
-    '<circle cx="243" cy="150" r="' + r + '" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>' +
-    '<text x="243" y="' + (150 - r - 6) + '" text-anchor="middle" font-size="11" fill="#64748b">' + label + '</text>'
-  s += ring(62, 'level 1')
-  s += ring(112, 'level 2')
-  s += ring(158, 'level 3')
+    '<circle cx="243" cy="190" r="' + r + '" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>' +
+    '<text x="243" y="' + (190 - r - 6) + '" text-anchor="middle" font-size="11" fill="#64748b">' + label + '</text>'
+  s += ring(44, 'level 1')
+  s += ring(74, 'level 2')
+  s += ring(104, 'level 3')
   const lvlNode = (x: number, y: number, n: string) =>
     '<circle cx="' + x + '" cy="' + y + '" r="13" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>' +
-    '<text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">' + n + '</text>'
-  s += lvlNode(181, 150, 'a')
-  s += lvlNode(305, 150, 'b')
-  s += lvlNode(196, 208, 'c')
-  s += lvlNode(290, 208, 'd')
-  s += lvlNode(243, 262, 'e')
+    '<text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">' + n + '</text>'
+  s += lvlNode(199, 190, 'a')
+  s += lvlNode(287, 190, 'b')
+  s += lvlNode(196, 247, 'c')
+  s += lvlNode(290, 247, 'd')
+  s += lvlNode(243, 294, 'e')
   s += '<text x="30" y="322" font-size="11.5" fill="#059669" font-weight="700">queue: discover a, b, then c, d, then e — 1 / 2 / 2 / 1 per level</text>'
   // DFS side: a dive path with stack snapshots
   const dnode = (x: number, y: number, n: string, badge: string) =>
@@ -159,28 +159,15 @@ function alg61ServiceMeshBfsSvg(): string {
   s += '<rect x="8" y="8" width="984" height="360" rx="12" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>'
   // level bands
   const band = (x: number, w: number, label: string) =>
-    '<rect x="' + x + '" y="30" width="' + w + '" height="316" rx="10" fill="#e2e8f0" opacity="0.45" stroke="#94a3b8" stroke-width="1"/>' +
+    '<rect x="' + x + '" y="30" width="' + w + '" height="300" rx="10" fill="#e2e8f0" opacity="0.45" stroke="#94a3b8" stroke-width="1"/>' +
     '<text x="' + (x + 12) + '" y="52" font-size="12" font-weight="800" fill="#334155">' + label + '</text>'
   s += band(24, 210, 'level 0 — web')
   s += band(246, 210, 'level 1 — 2 vertices')
   s += band(468, 250, 'level 2 — 3 vertices')
   s += band(730, 246, 'level 3 — 2 vertices')
-  const node = (x: number, y: number, n: string, d: string) =>
-    '<circle cx="' + x + '" cy="' + y + '" r="21" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>' +
-    '<text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">' + n + '</text>' +
-    '<text x="' + x + '" y="' + (y + 40) + '" text-anchor="middle" font-size="10.5" fill="#64748b">dist ' + d + '</text>'
-  // positions
-  s += node(129, 180, 'web', '0')
-  s += node(330, 130, 'api', '1')
-  s += node(330, 250, 'cdn', '1')
-  s += node(545, 110, 'auth', '2')
-  s += node(545, 190, 'cache', '2')
-  s += node(545, 270, 'db', '2')
-  s += node(820, 140, 'mail', '3')
-  s += node(820, 250, 'worker', '3')
   const edge = (x1: number, y1: number, x2: number, y2: number, dash: string, col: string) =>
     '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="1.8"' + (dash ? ' stroke-dasharray="6 4"' : '') + '/>'
-  // tree edges (solid)
+  // tree edges (solid) — drawn beneath the vertices
   s += edge(150, 172, 309, 134, '', '#334155')
   s += edge(150, 192, 309, 244, '', '#334155')
   s += edge(351, 122, 524, 112, '', '#334155')
@@ -192,9 +179,22 @@ function alg61ServiceMeshBfsSvg(): string {
   // cross edges (dashed, same level)
   s += edge(566, 192, 566, 264, 'd', '#94a3b8') // cache-db
   s += edge(820, 161, 820, 229, 'd', '#94a3b8') // mail-worker
-  s += '<text x="468" y="336" font-size="11.5" fill="#64748b">dashed = same-level cross edges: cache-db (level 2), mail-worker (level 3)</text>'
-  // triangle outline
+  // triangle outline — beneath the vertices
   s += '<polygon points="330,130 545,190 545,270" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="2 3"/>'
+  const node = (x: number, y: number, n: string, d: string) =>
+    '<circle cx="' + x + '" cy="' + y + '" r="21" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>' +
+    '<text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">' + n + '</text>' +
+    '<text x="' + x + '" y="' + (y + 40) + '" text-anchor="middle" font-size="10.5" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">dist ' + d + '</text>'
+  // positions
+  s += node(129, 180, 'web', '0')
+  s += node(330, 130, 'api', '1')
+  s += node(330, 250, 'cdn', '1')
+  s += node(545, 110, 'auth', '2')
+  s += node(545, 190, 'cache', '2')
+  s += node(545, 270, 'db', '2')
+  s += node(820, 140, 'mail', '3')
+  s += node(820, 250, 'worker', '3')
+  s += '<text x="468" y="326" font-size="11.5" fill="#64748b">dashed = same-level cross edges: cache-db (level 2), mail-worker (level 3)</text>'
   s += '<text x="430" y="356" font-size="11.5" fill="#dc2626" font-weight="700">the triangle api-cache-db: one odd cycle — the mesh is NOT bipartite</text>'
   s += '</svg>'
   return s
@@ -333,8 +333,8 @@ function alg61BuildDagSvg(): string {
   s += '<rect x="8" y="8" width="984" height="352" rx="12" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>'
   const node = (x: number, y: number, n: string, df: string) =>
     '<circle cx="' + x + '" cy="' + y + '" r="26" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>' +
-    '<text x="' + x + '" y="' + (y + 1) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">' + n + '</text>' +
-    '<text x="' + x + '" y="' + (y + 16) + '" text-anchor="middle" font-size="10" fill="#64748b">' + df + '</text>'
+    '<text x="' + x + '" y="' + (y + 1) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">' + n + '</text>' +
+    '<text x="' + x + '" y="' + (y + 16) + '" text-anchor="middle" font-size="10.5" fill="#64748b">' + df + '</text>'
   const arrow = (x1: number, y1: number, x2: number, y2: number, dash: string, col: string) => {
     const dx = x2 - x1, dy = y2 - y1, L = Math.sqrt(dx * dx + dy * dy)
     const ux = dx / L, uy = dy / L
@@ -358,11 +358,11 @@ function alg61BuildDagSvg(): string {
   s += node(P.test[0], P.test[1], 'test', 'd 8 f 9')
   s += node(P.types[0], P.types[1], 'types', 'd 12 f 13')
   s += arrow(195, 156, 195, 234, '', '#059669') // bundle->deploy
-  s += arrow(496, 244, 352, 308, '', '#059669') // docs->test
-  s += arrow(720, 118, 582, 128, '', '#059669') // fmt->types
+  s += arrow(453, 255, 352, 308, '', '#059669') // docs->test
+  s += arrow(672, 112, 582, 128, '', '#059669') // fmt->types
   s += arrow(427, 133, 179, 152, 'd', '#94a3b8') // codegen->bundle
   s += arrow(705, 292, 500, 260, 'd', '#94a3b8') // lint->docs
-  s += arrow(710, 258, 578, 168, 'd', '#94a3b8') // lint->types
+  s += arrow(680, 233, 578, 168, 'd', '#94a3b8') // lint->types
   s += arrow(327, 350, 172, 312, 'd', '#94a3b8') // test->bundle
   s += arrow(543, 172, 420, 128, 'd', '#94a3b8') // types->codegen
   s += arrow(548, 164, 322, 338, 'd', '#94a3b8') // types->test
@@ -380,11 +380,11 @@ function alg61IntervalChartSvg(): string {
   const x0 = 250, x1 = 900, t0 = 1, t1 = 16
   const X = (t: number) => x0 + ((t - t0) / (t1 - t0)) * (x1 - x0)
   let s = '<svg viewBox="0 0 1000 400" role="img" aria-label="The interval chart for D1: one horizontal bar per vertex spanning its discovery-to-finish window on the tick axis 1 to 16. A bar nested fully inside another is that vertex\'s DFS descendant — deploy, test and types read as the nested children. Reading the bar ends right to left produces the topological order lint, fmt, types, docs, test, codegen, bundle, deploy." font-family="ui-sans-serif, system-ui, sans-serif">'
-  s += '<rect x="8" y="8" width="984" height="356" rx="12" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>'
+  s += '<rect x="8" y="8" width="984" height="384" rx="12" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>'
   s += '<line x1="' + x0 + '" y1="42" x2="' + x1 + '" y2="42" stroke="#334155" stroke-width="1.4"/>'
   for (let t = 1; t <= 16; t++) {
     s += '<line x1="' + X(t) + '" y1="38" x2="' + X(t) + '" y2="46" stroke="#64748b" stroke-width="1"/>'
-    s += '<text x="' + X(t) + '" y="36" text-anchor="middle" font-size="10" fill="#64748b">' + t + '</text>'
+    s += '<text x="' + X(t) + '" y="33" text-anchor="middle" font-size="10" fill="#64748b">' + t + '</text>'
   }
   rows.forEach(([n, d, f], i) => {
     const y = 66 + i * 36
@@ -393,11 +393,16 @@ function alg61IntervalChartSvg(): string {
     const fill = inside ? '#7c3aed' : '#e2e8f0'
     s += '<text x="' + (x0 - 14) + '" y="' + (y + 14) + '" text-anchor="end" font-size="12" font-weight="700" fill="#1e293b">' + n + '</text>'
     s += '<rect x="' + X(d) + '" y="' + y + '" width="' + w + '" height="20" rx="4" fill="' + fill + '" stroke="' + (inside ? '#7c3aed' : '#334155') + '" stroke-width="1.3"/>'
-    s += '<text x="' + (X(d) + 6) + '" y="' + (y + 14) + '" font-size="10" fill="#1e293b">d ' + d + '</text>'
-    s += '<text x="' + (X(f) - 6) + '" y="' + (y + 14) + '" text-anchor="end" font-size="10" fill="' + (inside ? '#ffffff' : '#1e293b') + '">f ' + f + '</text>'
+    if (w < 70) {
+      s += '<text x="' + (X(d) - 6) + '" y="' + (y + 14) + '" text-anchor="end" font-size="10" fill="#1e293b">d ' + d + '</text>'
+      s += '<text x="' + (X(f) + 6) + '" y="' + (y + 14) + '" font-size="10" fill="#1e293b">f ' + f + '</text>'
+    } else {
+      s += '<text x="' + (X(d) + 6) + '" y="' + (y + 14) + '" font-size="10" fill="#1e293b">d ' + d + '</text>'
+      s += '<text x="' + (X(f) - 6) + '" y="' + (y + 14) + '" text-anchor="end" font-size="10" fill="' + (inside ? '#ffffff' : '#1e293b') + '">f ' + f + '</text>'
+    }
   })
   s += '<text x="30" y="352" font-size="11.5" fill="#64748b">violet = a bar nested inside another (the descendant reads straight off the nesting)</text>'
-  s += '<text x="30" y="330" font-size="12" fill="#059669" font-weight="700">reading the finish times right to left: lint 16, fmt 14, types 13, docs 10, test 9, codegen 6, bundle 4, deploy 3</text>'
+  s += '<text x="30" y="376" font-size="12" fill="#059669" font-weight="700">reading the finish times right to left: lint 16, fmt 14, types 13, docs 10, test 9, codegen 6, bundle 4, deploy 3</text>'
   s += '</svg>'
   return s
 }
@@ -412,8 +417,8 @@ function alg61TopoLadderSvg(): string {
   order.forEach((n, i) => {
     const x = xs + i * gap, y = 90
     s += '<rect x="' + (x - 38) + '" y="' + (y - 24) + '" width="76" height="48" rx="9" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>'
-    s += '<text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">' + n + '</text>'
-    s += '<text x="' + x + '" y="' + (y + 44) + '" text-anchor="middle" font-size="10.5" fill="#64748b">f ' + fins[i] + '</text>'
+    s += '<text x="' + x + '" y="' + (y + 1) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">' + n + '</text>'
+    s += '<text x="' + x + '" y="' + (y + 17) + '" text-anchor="middle" font-size="10.5" fill="#64748b">f ' + fins[i] + '</text>'
   })
   const pos: Record<string, number> = {}
   order.forEach((n, i) => (pos[n] = xs + i * gap))
@@ -441,46 +446,47 @@ function alg61EdgeClassDeckSvg(): string {
   s += '<rect x="254" y="8" width="236" height="150" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>'
   s += '<rect x="500" y="8" width="236" height="150" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>'
   s += '<rect x="746" y="8" width="246" height="150" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>'
-  const title = (x: number, t: string, sub: string) =>
+  const title = (x: number, t: string, sub: string, subFs = 10.5) =>
     '<text x="' + x + '" y="34" font-size="13" font-weight="800" fill="#1e293b">' + t + '</text>' +
-    '<text x="' + x + '" y="52" font-size="10.5" fill="#64748b">' + sub + '</text>'
+    '<text x="' + x + '" y="52" font-size="' + subFs + '" fill="#64748b">' + sub + '</text>'
   s += title(20, 'TREE', 'to a WHITE vertex — becomes structure')
   s += title(266, 'FORWARD', 'to a BLACK descendant (D3: a to c)')
-  s += title(512, 'CROSS', 'to BLACK, finished EARLIER (D1: lint to docs)')
+  s += title(512, 'CROSS', 'to BLACK, finished EARLIER (D1: lint to docs)', 9.5)
   s += title(758, 'BACK', 'to a GRAY ancestor — the cycle witness')
-  const dn = (x: number, y: number, n: string, fill: string, badge: string) =>
-    '<circle cx="' + x + '" cy="' + y + '" r="14" fill="' + fill + '" stroke="#334155" stroke-width="1.5"/>' +
-    '<text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">' + n + '</text>' +
-    '<text x="' + x + '" y="' + (y + 32) + '" text-anchor="middle" font-size="9.5" fill="#64748b">' + badge + '</text>'
-  // TREE panel: a -> b
-  s += dn(80, 110, 'a', '#e2e8f0', 'd 1')
-  s += dn(180, 110, 'b', '#ffffff', 'd 2')
+  // all edge geometry first, beneath the vertices
   s += '<line x1="96" y1="110" x2="162" y2="110" stroke="#059669" stroke-width="2"/>'
   s += '<polygon points="168,110 158,105 158,115" fill="#059669"/>'
-  // FORWARD panel: D3 a->b->c + a->c
-  s += dn(320, 110, 'a', '#e2e8f0', 'd 1 f 6')
-  s += dn(408, 90, 'b', '#ffffff', 'd 2 f 5')
-  s += dn(452, 130, 'c', '#ffffff', 'd 3 f 4')
   s += '<line x1="336" y1="102" x2="392" y2="92" stroke="#059669" stroke-width="1.8"/>'
   s += '<line x1="422" y1="100" x2="444" y2="118" stroke="#059669" stroke-width="1.8"/>'
   s += '<line x1="337" y1="117" x2="434" y2="133" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="5 3"/>'
-  s += '<text x="354" y="146" font-size="9.5" fill="#7c3aed" font-weight="700">a to c: forward</text>'
-  // CROSS panel
-  s += dn(580, 100, 'docs', '#e2e8f0', 'd 7 f 10')
-  s += dn(700, 100, 'test', '#ffffff', 'd 8 f 9')
-  s += dn(580, 58, 'lint', '#e2e8f0', 'd 15 f 16')
   s += '<line x1="594" y1="100" x2="684" y2="100" stroke="#059669" stroke-width="1.8"/>'
-  s += '<path d="M 592 72 C 610 72, 630 84, 700 92" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="5 3"/>'
-  s += '<text x="612" y="140" font-size="9.5" fill="#7c3aed" font-weight="700">lint to docs: f 10 &lt; f 16</text>'
-  // BACK panel: D2
-  s += dn(830, 100, 'c1', '#94a3b8', 'GRAY d 1')
-  s += dn(930, 100, 'c2', '#94a3b8', 'GRAY d 2')
-  s += dn(930, 148, 'c3', '#94a3b8', 'GRAY d 3')
+  s += '<path d="M 627 76 C 612 78, 600 82, 593 90" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="5 3"/>'
   s += '<line x1="844" y1="100" x2="912" y2="100" stroke="#059669" stroke-width="1.8"/>'
   s += '<line x1="930" y1="114" x2="930" y2="134" stroke="#059669" stroke-width="1.8"/>'
   s += '<path d="M 914 152 C 860 168, 820 140, 826 116" fill="none" stroke="#dc2626" stroke-width="2"/>'
   s += '<polygon points="826,110 820,124 834,122" fill="#dc2626"/>'
-  s += '<text x="810" y="176" font-size="9.5" fill="#dc2626" font-weight="700">c3 to c1: the ancestor is GRAY — cycle</text>'
+  const dn = (x: number, y: number, n: string, fill: string, badge: string) =>
+    '<circle cx="' + x + '" cy="' + y + '" r="14" fill="' + fill + '" stroke="#334155" stroke-width="1.5"/>' +
+    '<text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">' + n + '</text>' +
+    '<text x="' + x + '" y="' + (y + 32) + '" text-anchor="middle" font-size="9.5" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">' + badge + '</text>'
+  // TREE panel: a -> b
+  s += dn(80, 110, 'a', '#e2e8f0', 'd 1')
+  s += dn(180, 110, 'b', '#ffffff', 'd 2')
+  // FORWARD panel: D3 a->b->c + a->c
+  s += dn(320, 110, 'a', '#e2e8f0', 'd 1 f 6')
+  s += dn(408, 90, 'b', '#ffffff', 'd 2 f 5')
+  s += dn(452, 120, 'c', '#ffffff', 'd 3 f 4')
+  // CROSS panel
+  s += dn(580, 100, 'docs', '#e2e8f0', 'd 7 f 10')
+  s += dn(700, 100, 'test', '#ffffff', 'd 8 f 9')
+  s += dn(640, 70, 'lint', '#e2e8f0', 'd 15 f 16')
+  // BACK panel: D2
+  s += dn(830, 100, 'c1', '#94a3b8', 'GRAY d 1')
+  s += dn(930, 100, 'c2', '#94a3b8', 'GRAY d 2')
+  s += dn(930, 160, 'c3', '#94a3b8', 'GRAY d 3')
+  s += '<text x="354" y="172" font-size="9.5" fill="#7c3aed" font-weight="700">a to c: forward</text>'
+  s += '<text x="612" y="152" font-size="9.5" fill="#7c3aed" font-weight="700">lint to docs: f 10 &lt; f 16</text>'
+  s += '<text x="780" y="196" font-size="9.5" fill="#dc2626" font-weight="700">c3 to c1: the ancestor is GRAY — cycle</text>'
   s += '<text x="30" y="220" font-size="12" fill="#1e293b" font-weight="700">the colour law: WHITE = undiscovered, GRAY = on the stack, BLACK = finished</text>'
   s += '<text x="30" y="246" font-size="11.5" fill="#64748b">directed DFS classifies by colour and finish time; undirected DFS finds only TREE and BACK</text>'
   s += '<text x="30" y="270" font-size="11.5" fill="#64748b">D1 has 3 tree, 6 cross, 0 back, 0 forward — the DAG certificate</text>'
@@ -676,10 +682,10 @@ export const blocks61b: Block[] = [
 /* Solution figure — the BFS queue replay: queue snapshot per level. */
 function alg61QueueReplaySvg(): string {
   let s = '<svg viewBox="0 0 1000 320" role="img" aria-label="The BFS queue replay from web on the service mesh: four snapshot rows, one per serve wave. Row one: serving web enqueues api, cdn. Row two: serving api enqueues auth, cache, db; serving cdn enqueues nothing. Row three: serving auth enqueues mail; serving db enqueues worker. Row four: serving mail and worker enqueues nothing and the queue empties. The level ledger reads 1, 2, 3, 2." font-family="ui-sans-serif, system-ui, sans-serif">'
-  s += '<rect x="8" y="8" width="984" height="272" rx="12" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>'
+  s += '<rect x="8" y="8" width="984" height="262" rx="12" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>'
   const row = (y: number, serve: string, enq: string, level: string) => {
     let r = '<text x="30" y="' + (y + 22) + '" font-size="12.5" font-weight="800" fill="#1e293b">' + serve + '</text>'
-    r += '<text x="230" y="' + (y + 22) + '" font-size="12" fill="#2563eb" font-weight="700">enqueues: ' + enq + '</text>'
+    r += '<text x="300" y="' + (y + 22) + '" font-size="12" fill="#2563eb" font-weight="700">enqueues: ' + enq + '</text>'
     r += '<text x="620" y="' + (y + 22) + '" font-size="12" fill="#64748b">' + level + '</text>'
     return r
   }

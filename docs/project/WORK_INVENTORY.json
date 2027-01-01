@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2027-01-02 02:26:02 (Asia/Kolkata)",
+  "generated": "2027-01-02 02:30:28 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -35342,10 +35342,10 @@
         "subtitle": "Correct, fast and honest — the design discipline from first recurrence to flow",
         "discipline": "computer-science",
         "level": "First algorithms course → reference-shelf doorstep",
-        "description": "The four-pole algorithms home (CLRS theory, Skiena’s catalog craft, Sedgewick’s implementations, Grokking’s on-ramp). What an algorithm owes plus induction/invariant correctness reasoning and modeling; analysis from the RAM model through Big-Oh to the growth-rate census; divide-and-conquer with recurrences solved three ways (substitution, tree, master) and binary search, Strassen, closest pair; the sorting census to the decision-tree lower bound with linear-time families and selection; searching — BST claims proved, red-black guarantees, augmented structures, randomized hashing; the graph block (BFS/DFS applications, MST with the cut property, Dijkstra derived, flow named); dynamic programming from overlapping subproblems to the canonical census and recognition craft; greedy with its exchange-argument proof duty plus randomized algorithms, Bloom filters and the birthday paradox; amortized analysis and KMP; approximation as NP-coping. Cross-references Data Structures (the engineering), Theory of Computation (the limits); hands off to Machine Learning’s data-bearing cousins.",
-        "status": "in-progress",
+        "description": "The four-pole algorithms home (CLRS theory, Skiena’s catalog craft, Sedgewick’s implementations, Grokking’s on-ramp). What an algorithm owes plus induction/invariant correctness reasoning and modeling; analysis from the RAM model through Big-Oh to the growth-rate census; divide-and-conquer with recurrences solved three ways (substitution, tree, master) and binary search, Strassen, closest pair; the sorting census to the decision-tree lower bound with linear-time families and selection; searching — BST claims proved, red-black guarantees, augmented structures, randomized hashing; the graph block (BFS/DFS applications, MST with the cut property, Dijkstra derived, flow named); dynamic programming from overlapping subproblems to the canonical census and recognition craft; greedy with its exchange-argument proof duty plus randomized algorithms, Bloom filters and the birthday paradox; amortized analysis and KMP; approximation as NP-coping; and the synthesis — the algorithm map with costs, the catalog craft of recognising the family, and the two doorsteps (limits to Theory of Computation, the data-bearing cousins to Machine Learning). Cross-references Data Structures (the engineering), Theory of Computation (the limits); hands off to Machine Learning’s data-bearing cousins.",
+        "status": "complete",
         "chaptersPlanned": 10,
-        "chaptersWritten": 9,
+        "chaptersWritten": 10,
         "chapters": [
           {
             "number": 1,
@@ -37942,16 +37942,204 @@
             "number": 10,
             "slug": "the-synthesis-and-the-doorstep",
             "title": "The Synthesis and the Doorstep",
-            "summary": "The algorithm map — one page from divide-and-conquer to flow with the costs beside it, the catalog craft (Skiena’s war stories as reading discipline: recognizing which family a problem belongs to), and the doorsteps: Theory of Computation takes the limits, Machine Learning takes the data-bearing cousins.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Algorithm Map with Costs",
-              "The Catalog Craft: Recognising the Family",
-              "The Doorsteps: Limits and Learning"
+            "summary": "The book folded into one page: the algorithm map with costs (eleven family rows, one representative register and one honest cost cell each, from the mergesort recurrence 17/49/129 through the FFT race 102.4x), the catalog craft of recognising the family (the shape-family-technique-cost flowchart and twelve brute-forced witness problems), and the two doorsteps — the limits handed to Theory of Computation (the exponential census, the 30-check verification witness, Cook-Levin 1971 and Karp 1972) and the data-bearing cousins named for Machine Learning — with the book’s own closing census: 44 lessons over 10 chapters, the four poles kept whole.",
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "alg-the-algorithm-map-with-costs",
+                "number": "10.1",
+                "title": "The Algorithm Map with Costs",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 5846,
+                "readMins": 29,
+                "concepts": [
+                  "the algorithm map",
+                  "family census",
+                  "cost shape",
+                  "decision-tree floor",
+                  "mergesort recurrence",
+                  "the one-page synthesis"
+                ],
+                "objectives": [
+                  "read the one-page map: eleven families, one representative register each, one honest cost cell each",
+                  "recompute the mergesort comparison census 17/49/129 from the (n-1) + T(a) + T(b) recurrence",
+                  "read the decision-tree floors 16 and 29 against the sorting census and say what a floor promises",
+                  "count the DP cell census (72 + 55) and the graph-pole touch census (9 relaxations, 15 touches)",
+                  "place every ch.2-9 register on the map and price it with its cost shape",
+                  "use the map as a synthesis tool: given a new algorithm, locate its row and its cost"
+                ],
+                "prerequisites": [
+                  "alg-the-doorstep-the-proof-theory",
+                  "alg-amortized-analysis-the-three-methods"
+                ],
+                "sources": [
+                  "cs-alg-ch10-ground"
+                ],
+                "blockCounts": {
+                  "para": 28,
+                  "heading": 11,
+                  "callout": 7,
+                  "terms": 1,
+                  "figure": 12,
+                  "derivation": 3,
+                  "example": 1,
+                  "table": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "formula": 6,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "definition": 1,
+                  "theorem": 1,
+                  "warn": 2,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 4
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 6
+              },
+              {
+                "id": "alg-the-catalog-craft-recognising-the-family",
+                "number": "10.2",
+                "title": "The Catalog Craft: Recognising the Family",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7702,
+                "readMins": 39,
+                "concepts": [
+                  "the catalog craft",
+                  "recognition archetype",
+                  "family recognition",
+                  "witness problem",
+                  "the recognition flowchart",
+                  "reading discipline"
+                ],
+                "objectives": [
+                  "run the recognition flowchart: shape, family, technique, cost",
+                  "match an interval roster to the earliest-finish greedy family and check 4 = the optimum",
+                  "split the bag family honestly: the 0/1 DP optimum 51 versus the fractional greedy 57",
+                  "recognise the matching-to-cover, convolution, Bloom-membership and doubling-table archetypes",
+                  "price the twelve witness problems into their families with brute-forced verdicts",
+                  "explain why naming the family is half the proof (Skiena's reading discipline, our witnesses)"
+                ],
+                "prerequisites": [
+                  "alg-the-algorithm-map-with-costs",
+                  "alg-recognising-dp-in-the-wild"
+                ],
+                "sources": [
+                  "cs-alg-ch10-ground"
+                ],
+                "blockCounts": {
+                  "para": 27,
+                  "heading": 12,
+                  "callout": 14,
+                  "list": 1,
+                  "figure": 7,
+                  "terms": 1,
+                  "derivation": 4,
+                  "example": 6,
+                  "equation": 2,
+                  "table": 1,
+                  "quiz": 1,
+                  "formula": 8,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "historical": 1,
+                  "insight": 6,
+                  "warn": 2,
+                  "theorem": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 4
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 6
+              },
+              {
+                "id": "alg-the-doorsteps-limits-and-learning",
+                "number": "10.3",
+                "title": "The Doorsteps: Limits and Learning",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 5961,
+                "readMins": 30,
+                "concepts": [
+                  "the limits doorstep",
+                  "the learning doorstep",
+                  "exponential census",
+                  "verification witness",
+                  "hand-off map",
+                  "the four poles"
+                ],
+                "objectives": [
+                  "read the exponential census honestly: 1024, 1,048,576 and 584.5 years at one op/ns",
+                  "run the 30-check verification witness and state what checking-fast means",
+                  "place Cook-Levin 1971 and Karp 1972 on the history plaque and say what each proved",
+                  "trace the hand-off map: Theory of Computation takes the limits, Machine Learning the data-bearing cousins",
+                  "recite the book's closing census: 44 lessons over 10 chapters and the four poles kept whole",
+                  "leave with the map in hand: price every new problem before you trust it"
+                ],
+                "prerequisites": [
+                  "alg-the-catalog-craft-recognising-the-family",
+                  "alg-the-doorstep-the-proof-theory"
+                ],
+                "sources": [
+                  "cs-alg-ch10-ground"
+                ],
+                "blockCounts": {
+                  "para": 26,
+                  "heading": 7,
+                  "figure": 6,
+                  "terms": 2,
+                  "equation": 2,
+                  "derivation": 1,
+                  "callout": 9,
+                  "example": 1,
+                  "table": 2,
+                  "list": 1,
+                  "quiz": 1,
+                  "formula": 6,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 2,
+                  "theorem": 1,
+                  "warn": 2,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 4
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 12
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 19509
           }
         ]
       },
@@ -118222,14 +118410,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 764,
-      "totalLines": 971069,
+      "srcFilesTracked": 765,
+      "totalLines": 973388,
       "byArea": {
         "src/app (routes, pages)": 4280,
         "other": 16764,
         "src/components/library (reader platform)": 9826,
         "src/components/ui (shadcn primitives)": 5450,
-        "src/data/library (content model + books)": 923866,
+        "src/data/library (content model + books)": 926185,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -236782,13 +236970,13 @@
       ]
     },
     {
-      "sha": "3317c1ae384bd6b8a6dd2a44336682cf37b032f6",
-      "short": "3317c1ae",
+      "sha": "0ce81a6b5d1ddbf867a49f6ae1e00e97920c6bba",
+      "short": "0ce81a6b",
       "date": "2027-01-01 20:54",
       "message": "exam-gap RUN 65 run-end: physics/modern-physics ch.5 'Matter Waves and Uncertainty' CLOSED COMPLETE 4 of 4 (28,979 words) — the ALL-SUBJECTS rotation slot 9 under the v9.11 whole-book cadence — 5.1 'de Broglie's Matter Waves' 7,743w key [2,4,1,3,3] (lambda register 12.264260/sqrt(V) with the 12.27 rounding named; the Bohr wave count lambda_1 = 3.324918 A = 2pi a0 to 1e-8; u = c^2/v = 4.108236e10, u/c = 137.03599); 5.2 'Davisson-Germer: The Electron Diffracts' 6,313w key [2,1,2,4,0] (predicted 1.668954 vs Bragg 1.649480 A, honest 1.16 pct; the 44 V empty curve; onset 45.408 V; the 47.050-vs-50 model gap NAMED; EM relativistic 3.70144 pm); 5.3 'The Uncertainty Pair' 8,516w key [4,4,0,2,3] (atom box 0.952496 eV; nucleon 51.875 keV; the electron impossibility 95.250 MeV; hydrogen 13.605693 eV = Ry EXACTLY; linewidth 7.957747e6 Hz; slit product = h); 5.4 'Thought Experiments Priced' 6,407w key [1,3,2,0,0] (microscope product h/2 EXACTLY at every dial; the trade invariance; kick ratios 0.2453 pct vs 122.656x; Jönsson 1961, Tonomura 1989); pin_check_mod5 131/131 GREEN pre-prose; engines 77/68/80/40; verifier verify-mod-ch05 42/42 ALL GREEN incl. the 22-key whole-book census + LIVE freshness + palette-only 15 hexes; scoped tsc 0; pack v1 1,249 written = +4 EXACTLY + lib:check PASS; seats A/C whole, B/D empty-twice -> the orchestrator direct-write on their staged engines (run-56..64 ladder); the box wall ate next dev twice -> the live battery rides RUN 66 as the debt rider (RUN 25 precedent); the EAPCET official-PDF rider rolled 4th (portals 408/DNS-blocked, URL banked, no non-official substitution); ledgers WORKLOG + DETAILED_LOG + PROGRESS examGapRun65 + SOURCE_LOG + WORK_INVENTORY regenerated + pointer -> RUN 66 (SAME book per the v9.11 cadence: modern-physics ch.6 'The Nucleus at First Pass' WHOLE, the debt riders paid first); no token in any file",
       "filesChanged": 31,
-      "insertions": 14691,
-      "deletions": 7213,
+      "insertions": 15048,
+      "deletions": 6874,
       "files": [
         {
           "path": ".gitignore",
@@ -236822,8 +237010,8 @@
         },
         {
           "path": "docs/project/WORK_INVENTORY.json",
-          "add": 316,
-          "del": 372
+          "add": 673,
+          "del": 33
         },
         {
           "path": "docs/research/mod-ch05-wip/COMMON_SPEC.md",
@@ -236946,34 +237134,86 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "a2ee4303a3aa8f239ab30d93e67be49042998ac9",
+      "short": "a2ee4303",
+      "date": "2027-01-01 20:56",
+      "message": "exam-gap RUN 65 push record — c1265fe7..0ce81a6b synced (the chem RUN 28 / cs RUN 80 mid-fire collision ridden by the FIRST-SHIPPED-STANDS rebase; three never-fork unions; re-gated on the merged line 42/42; ls-remote == HEAD == 0ce81a6b; no token)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "ad9098c8582c5663ee25f6a5caf0c576ee5ef014",
+      "short": "ad9098c8",
+      "date": "2027-01-01 20:56",
+      "message": "cs RUN 80: algorithms ch.10 'The Synthesis and the Doorstep' CLOSED COMPLETE 3 of 3 — THE BOOK CLOSES COMPLETE (10 of 10 chapters, 44 lessons) — the 3-seat opus wave under the whole-book law (10.3 first-try 5,606w; 10.2 on relaunch 7,421w; 10.1 on its THIRD launch after two empty gateway deaths ~5.5k words); assemble_alg10.py -> ch-10.ts 253,936 bytes, book.ts ch.10 seated + status -> complete; pin_check_alg10.py 47/47 pre-prose (the map census recomputed from the book's own registers + 5 census slips caught); verify-cs-alg-ch10.ts 71/71 ALL GREEN (keys [0,2,1,4,4]/[0,2,4,2,3]/[0,3,0,1,4] exact + FREE vs the live bank, exercises 4/4/4 x3, figure floors, caret law 0 after the amendment-15 pass, word floors); scoped tsc 0 (tsconfig.alg-ch10.json), scoped eslint 0, lib:pack 1,248 written + lib:check PASS. No token in any file.",
+      "filesChanged": 5,
+      "insertions": 2677,
+      "deletions": 19,
+      "files": [
+        {
+          "path": "docs/research/algo-ch09-wip/verify-cs-alg-ch10.ts",
+          "add": 186,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_alg10.py",
+          "add": 155,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/book.ts",
+          "add": 9,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/ch-10.ts",
+          "add": 2322,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.alg-ch10.json",
+          "add": 5,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 281,
+    "chaptersWritten": 282,
     "chaptersInProgress": 1,
-    "lessonsWritten": 1255,
-    "wordsAuthored": 9589118,
-    "termsDefined": 11091,
-    "quizItems": 6275,
-    "exerciseQuestions": 14611,
+    "lessonsWritten": 1258,
+    "wordsAuthored": 9608627,
+    "termsDefined": 11115,
+    "quizItems": 6290,
+    "exerciseQuestions": 14647,
     "blockTotals": {
-      "para": 29441,
-      "callout": 7699,
-      "heading": 8361,
-      "list": 1054,
-      "terms": 1578,
+      "para": 29522,
+      "callout": 7729,
+      "heading": 8391,
+      "list": 1057,
+      "terms": 1582,
       "image": 175,
-      "equation": 1386,
-      "figure": 4856,
-      "derivation": 1892,
-      "table": 2475,
-      "example": 4105,
-      "quiz": 1255,
-      "exercises": 1259,
-      "formula": 3416,
+      "equation": 1390,
+      "figure": 4881,
+      "derivation": 1900,
+      "table": 2479,
+      "example": 4113,
+      "quiz": 1258,
+      "exercises": 1262,
+      "formula": 3436,
       "algorithm": 603,
       "definition": 3,
       "theorem": 1,

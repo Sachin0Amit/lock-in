@@ -561,7 +561,7 @@
  },
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2027-01-01 (eli5 retrofit RUN 13 fire 3 — digital-logic-design FINISHED WHOLE, +8,260 words, 8 pushes ls-remote verified; the pointer -> RUN 14 database-management-systems)",
+ "updated": "2027-01-02",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {
@@ -6901,5 +6901,53 @@
    "mod-thought-experiments"
   ],
   "updated": "2027-01-02T06:10:00+08:00"
+ },
+ "csRun80": {
+  "date": "2027-01-02",
+  "fire": "2027-01-02 01:05 IST (the scheduled Sat fire #1, trace cron-agent-loop-202701020335, Job 593405)",
+  "chapter": "algorithms ch.10 'The Synthesis and the Doorstep' + THE BOOK CLOSE",
+  "status": "CLOSED COMPLETE 3 of 3 under the 2027-01-01 WHOLE-BOOK LAW — THE ALGORITHMS BOOK IS COMPLETE: 10 of 10 chapters, 44 lessons",
+  "lessons": [
+   {
+    "id": "alg-the-algorithm-map-with-costs",
+    "title": "The Algorithm Map with Costs",
+    "key": [
+     0,
+     2,
+     1,
+     4,
+     4
+    ]
+   },
+   {
+    "id": "alg-the-catalog-craft-recognising-the-family",
+    "title": "The Catalog Craft: Recognising the Family",
+    "key": [
+     0,
+     2,
+     4,
+     2,
+     3
+    ]
+   },
+   {
+    "id": "alg-the-doorsteps-limits-and-learning",
+    "title": "The Doorsteps: Limits and Learning",
+    "key": [
+     0,
+     3,
+     0,
+     1,
+     4
+    ]
+   }
+  ],
+  "gates": "pin_check_alg10.py 47/47 ALL GREEN pre-prose (the engine caught 5 census slips); verify-cs-alg-ch10.ts 71/71 ALL GREEN (keys exact + FREE vs the live bank, exercises 4/4/4 x3, figure floors, caret law 0 after the amendment-15 pass, book census 10 chapters / 44 lessons / status complete); scoped tsc 0 (tsconfig.alg-ch10.json); scoped eslint 0; lib:pack 1,248 written + lib:check PASS",
+  "swarm": "the 3-seat opus wave: 10.3 first-try, 10.2 on relaunch, 10.1 on its THIRD launch after two empty gateway deaths — 3-for-3 shipped on the maximum model",
+  "bookClose": "book.ts status -> complete; the description's tail re-voiced to name the synthesis (the algorithm map with costs, the catalog craft, the two doorsteps); the STATUS comment reads COMPLETE — 10 of 10",
+  "riders": "rider AB partial PAY: the ch.6 rider's 85-flag block (6.1's discipline map concentric-ring artifact + badge sizes + label proximities) FIXED AT SOURCE by the rider agent + the orchestrator's c3-nudge, and 6.1 re-audited to 0 via scripts/audit-svg-overlaps-expanded.sh on the live dev server (solutions expanded, 0 issues across all svgs); the REMAINDER (6.2's 9 flags, 6.3/6.4, the ch.7 audit, the ch.8 e2e battery + VLM sweeps) DEFERRED a 4th time — the dev server died mid-compile twice on the re-audit navigations (the OOM-wall class) and the two rider agents died empty/deadline; all of it rides RUN 81 DEBT-FIRST",
+  "step0": "the sandbox was RECYCLED between fires: the tree rolled back to the pre-RUN-79 snapshot (f20a498a + the stale residue); the residue banked losslessly in the step0 stash, anonymous HTTPS fetch, ff-merge to 9abcb464 (carrying RUN 79's pushes + phys RUN 25 + eli5 RUN 13 fire-3 + chem RUN 28 + exam-gap RUN 65)",
+  "pushes": "bank 9fe77965 (pre-prose ground) + the book close 2ac2d2e8 REBASED per FIRST-SHIPPED-STANDS over the exam-gap RUN 65 + chem RUN 28 landing (the ledgers were already unioned upstream by the sibling's sync) + the wip-mirror/ledger commit; ls-remote verified",
+  "deferrals": "the ch.6/ch.7/ch.8 audit remainder rides RUN 81 first; then the NEXT BOOK: computer-organization-architecture ch.1 whole (the registry order)"
  }
 }
