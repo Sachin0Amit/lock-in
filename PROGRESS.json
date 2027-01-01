@@ -554,7 +554,7 @@
  },
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2026-12-31 (exam-gap lane RUN 61 — hindi ch.6 CLOSED COMPLETE 4/4, the ALL-SUBJECTS rotation slot 5 languages; the pointer -> RUN 62 slot 6 humanities)",
+ "updated": "2027-01-01",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {
@@ -6739,5 +6739,96 @@
   "instruments": "assemble_dbms7.py, verify-dbms-ch07.ts, e2e-dbms7.sh, e2e-dbms7.page.js, tsconfig.dbms-ch07.json, pin_check_db7.py + the wip bank (GROUND/COMMON_SPEC/spec-db7A-C/v-db7A-C/part-db7A-C) — whitelisted in .gitignore",
   "next": "pointer -> RUN 65 slot 9 physics (modern-physics' next chapter per its book.ts; the PHYSICS lane holds mechanics ch.6 per its pointer — the collision check at STATE time)",
   "noToken": "no token in any file; the PAT lived only inside the single-use HTTPS push/ls-remote URLs"
+ },
+ "csRun79": {
+  "date": "2027-01-01",
+  "fire": "2027-01-01 09:50 IST (the owner-triggered MANUAL fire per the manual-run law, trace cron-agent-loop-202701010435-era lane, Job 555199 payload; executed as a fully authorized extra fire)",
+  "chapter": "algorithms ch.9 'The Limits and the Frontier'",
+  "status": "CLOSED COMPLETE 7 of 7 under the 2027-01-01 WHOLE-BOOK LAW (one complete book per fire, chapter after chapter, PAT push after every chapter close); the book stands 9 of 10 chapters complete, 3 planned lessons remain in ch.10",
+  "lessons": [
+   {
+    "id": "alg-amortized-analysis-the-three-methods",
+    "title": "Amortized Analysis: the Three Methods",
+    "key": [
+     0,
+     1,
+     4,
+     4,
+     3
+    ]
+   },
+   {
+    "id": "alg-string-matching-kmp-and-rabin-karp",
+    "title": "String Matching: KMP and Rabin-Karp",
+    "key": [
+     0,
+     2,
+     1,
+     4,
+     2
+    ]
+   },
+   {
+    "id": "alg-the-number-theoretic-toolkit-euclid-sieve-fast-exponentiation",
+    "title": "The Number-Theoretic Toolkit: Euclid, Sieve, Fast Exponentiation",
+    "key": [
+     0,
+     2,
+     2,
+     1,
+     4
+    ]
+   },
+   {
+    "id": "alg-polynomial-arithmetic-and-the-fft",
+    "title": "Polynomial Arithmetic and the FFT",
+    "key": [
+     0,
+     2,
+     4,
+     3,
+     0
+    ]
+   },
+   {
+    "id": "alg-geometric-algorithms-convex-hull-sweep-line-cross-products",
+    "title": "Geometric Algorithms: Convex Hull, Sweep Line, Cross Products",
+    "key": [
+     0,
+     3,
+     0,
+     4,
+     1
+    ]
+   },
+   {
+    "id": "alg-approximation-coping-with-np",
+    "title": "Approximation: Coping with NP",
+    "key": [
+     0,
+     3,
+     1,
+     0,
+     4
+    ]
+   },
+   {
+    "id": "alg-the-doorstep-the-proof-theory",
+    "title": "The Doorstep: the Proof Theory",
+    "key": [
+     0,
+     3,
+     4,
+     2,
+     2
+    ]
+   }
+  ],
+  "gates": "pin_check_alg9.py 102/102 ALL GREEN pre-prose (the engine caught 18 hand-constant slips); verify-cs-alg-ch09.ts 151/151 ALL GREEN (keys exact + FREE vs the 882-key live bank, explains >= 60, exercises 4/4/4 x7, figure floors 6+2, caret law 0 after the amendment-15 source fixer, palette, bare latex, word floors 4,865-8,627); scoped tsc 0 (tsconfig.alg-ch09.json); scoped eslint 0; lib:pack 1,239 written (+7 exactly) + lib:check PASS",
+  "swarm": "the 7-seat opus wave (maximum-model law): 4 first-try (9.1/9.3/9.5/9.6) + 3 on relaunch after empty gateway deaths (9.2/9.4/9.7) — 7-for-7 shipped, 10 launches, 3 empty",
+  "pushes": "bank dac2acb0 (pre-prose ground) + chapter close 93d658ea, both PAT pushes with ls-remote verified",
+  "step0": "anonymous HTTPS fetch (SSH absent); local main f20a498a -> 6836f49c (802 commits); the stale mixed worktree (214 modified + 2309 untracked) banked losslessly in the step0 stash and verified 100% already-upstream — zero loss",
+  "riders": "the three debt-first riders (ch.6 expanded SVG audit + VLM, ch.7 audit + VLM, ch.8 e2e battery + VLM) remain DEFERRED — the swarm + gates consumed the window; they ride RUN 80 first per the pointer",
+  "deferrals": "ch.10 'The Synthesis and the Doorstep' (3 lessons) + the book close ride RUN 80 (the time-budget valve tripped mid-book; the pointer STAYS on algorithms per the whole-book law)"
  }
 }
