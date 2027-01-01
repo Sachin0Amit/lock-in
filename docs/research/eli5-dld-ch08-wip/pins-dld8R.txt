@@ -1,0 +1,87 @@
+lesson_8.R
+{
+ "number": "8.R",
+ "title": "Unit 8 Completion Review",
+ "id": "dld-unit-8-completion-review",
+ "prereq": [
+  "dld-designing-without-the-clock",
+  "dld-races-essential-hazards",
+  "dld-analysis-fundamental-mode"
+ ],
+ "sources": [
+  "cs-dld-mano-ch6",
+  "cs-dld-async-census"
+ ],
+ "concepts": [
+  "the unit census: three seats, three engine-verified flagships",
+  "the concept map: clocked flip-flop to the async view to the race problem to the analysis discipline to the honest verdict",
+  "the three bloodlines: instability, coding, census",
+  "the honest trades recap: clocked versus clockless, fundamental versus pulse, coding versus delay control",
+  "the self-test ladder: L1 recall, L2 combine, L3 synthesize",
+  "the spaced-repetition schedule: forgettables against keepers",
+  "the doorstep: programmable logic, handshakes and arbiters"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>figure>para>equation>formula>para>para>table>para>callout>heading>para>para>figure>para>terms>heading>para>figure>para>para>para>callout>terms>heading>para>para>para>para>table>list>heading>para>table>para>para>para>para>para>para>para>para>para>para>callout>heading>para>para>para>heading>para>para>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 7,
+  "para": 33,
+  "figure": 3,
+  "equation": 1,
+  "formula": 1,
+  "table": 3,
+  "callout": 4,
+  "terms": 2,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "0f9652fa40bd719d",
+  "afb07f2458d68bfe",
+  "f35cbe5dd38f7b4e"
+ ],
+ "quizKeys": [
+  4,
+  3,
+  2,
+  1,
+  0
+ ],
+ "exerciseAnswers": [
+  "Law 1 \u2014 one input at a time; law 2 \u2014 change only when stable; pulse mode \u2014 pulse inputs, never two together, change only on a pulse, stable between pulses; the shared spine is single-event discipline.",
+  "Forgettables: the race taxonomy and the essential-hazard cause, re-derived weekly. Keepers: the stability census and the six-step procedure, kept warm by use. The week: day 1 reread 8.1 + 8.2, day 3 the self-test cold, day 5 the L3 designs, day 7 the map from memory.",
+  "8 total states; stable cells: (0, 0) at both y (the memory column), (1, 0) and (1, 1) at y = 1, (0, 1) at y = 0 \u2014 five stable cells of eight, every column owned, no oscillation.",
+  "Census $[1, 0, 1]$ \u2014 a static-1 hazard; the consensus term $yz$ is redundant on all 8 rows and holds the wire at 1 through the gap.",
+  "a = 00, b = 01, d = 11, c = 10 \u2014 all four cycle edges at Hamming distance 1; the a = 00, b = 11 coding puts the (a, b) move at distance 2 and races.",
+  "The x = 0 column owns a stable cell; the x = 1 column owns none \u2014 $y^+ = \\lnot y$ on both rows, a closed two-cell cycle oscillating at the gate-delay period.",
+  "Day 1 the witnesses reread with the what-races question in hand; day 3 rungs Q2 and Q3 taken cold; day 5 the two cures re-derived and matched; day 7 the map drawn with each witness on its own edge \u2014 repeated weekly."
+ ],
+ "termNames": [
+  "Fundamental mode",
+  "Total state",
+  "Race",
+  "Essential hazard",
+  "Static-1 hazard",
+  "Consensus term",
+  "Bloodline",
+  "Correctness-by-construction",
+  "The two-law contract",
+  "The verifier pattern"
+ ],
+ "tableShapes": [
+  [
+   4,
+   11
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   4,
+   10
+  ]
+ ],
+ "words": 12516
+}

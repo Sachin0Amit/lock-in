@@ -1,0 +1,16 @@
+
+export const chapter8: Chapter = {
+  number: 8,
+  slug: 'asynchronous-circuits',
+  title: 'Asynchronous and Pulse-Mode Circuits',
+  summary:
+    'Now the clock leaves the room. Circuits must be right at every instant: the flow table names every resting spot, races are calmed by neighbourly state names, and hazards are caught by counting. Pulse mode keeps a small clock for handshakes — and the honest trade shows why the big clock usually wins, and where going clockless still earns its keep.',
+  status: 'complete',
+  lessons: [
+    lesson81,
+  lesson82,
+  lesson83,
+  lesson8R,
+  ],
+  plannedLessons: [],
+}

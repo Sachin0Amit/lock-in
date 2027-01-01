@@ -1,0 +1,183 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Digital Logic Design - chapter 8 "Asynchronous and Pulse-Mode Circuits"
+ * (whole-chapter 4-of-4: CS RUN 31, 2026-12-08 — opened at lesson 1 and
+ * closed in one run by the single-part swarm: twelve part files landed in
+ * two waves, all green on first launch). The pins engine ALL GREEN first
+ * (scripts/pins_dld8.py -> pins-dld8.txt): the SR-latch fundamental-mode
+ * census (Y = S + R'y, the (0,0) double-stable memory column), the gated-D
+ * census (Y = DE + yE'), the oscillation witness (Y = xy' with x=1, no
+ * stable state), the 16-total-state census, the non-critical race witness
+ * (both orders reach 11) and the critical witness (00 -> 10 vs 00 -> 01,
+ * different stable states), the race-free coding a=00,b=01,d=11,c=10
+ * versus the racing a-b at distance 2, the essential-hazard witness
+ * (0 -> 1 -> 0 from one input change) with the 3-vs-1 delay-order cure,
+ * the static-1 census [1,0,1] with the consensus cure yz redundant on all
+ * 8 rows, the static-0 dual, the six-step analysis procedure, the
+ * Y = S + Ey flagship census and the five-leg walk. Chapter 8 COMPLETE:
+ * 8.1, 8.2, 8.3, 8.R = 44 lessons in the book. Chapter 9 "Programmable
+ * and Modern Logic" is next per the CS pointer.
+ *
+ * PROVENANCE: ground = cs-dld-mano-ch6 (Mano, Digital Logic and Computer
+ * Design, §6.1's asynchronous passages — the delay-as-memory block
+ * diagram, the combinational-with-feedback framing, the instability
+ * warning; the banked extract docs/research/dld-ch06-wip/mano-ch6-ref.txt)
+ * and cs-dld-async-census (the canonical university Unit-IV arc on
+ * asynchronous sequential circuits — fundamental mode, pulse mode, races,
+ * race-free assignment, essential hazards, static/dynamic hazards; web
+ * census, URLs logged in SOURCE_LOG.md). STUDY-NEVER-REPRODUCE absolute:
+ * every roster, figure, quiz item and exercise below is OUR OWN,
+ * engine-pinned in scripts/pins_dld8.py and closed per-lesson by the Z
+ * census (verify-cs-dld-ch08.ts).
+ */
+// ==================== seat 81 — part-dld81-a.ts ====================
+
+// ==================== seat 81 — part-dld81-a.ts ====================
+// ---------------------------------------------------------------------------
+// Seat 8.1 'Designing Without the Clock' — part A (lesson sections 1-3): the
+// opening (every machine so far wore a clock; the async question; Mano's
+// combinational-with-feedback framing; the instability warning); the
+// excitation-variable view (Y and y, the loop law, stability Y = y, the
+// total-state census 2^n x 2^m with the 16-cell example); fundamental mode
+// (the two assumptions, why both are needed, pulse mode as the contrast
+// family). CS RUN 31 swarm. Carries the two part-A SVG builders:
+//   dld81AsyncBlockSvg — the async block panel (combinational circuit + the
+//     delay boxes in the feedback loops, inputs, secondaries y/Y labelled);
+//   dld81SrlatchFlowSvg — the SR-latch flow table (4x2, stable cells
+//     circled, the (0,0) memory column highlighted).
+// Parts b/c import nothing from here; they only CALL these builders.
+// ---------------------------------------------------------------------------
+
+export function dld81AsyncBlockSvg(): string {
+  const ink = '#1e293b'
+  const muted = '#64748b'
+  const accent = '#2563eb'
+  const accent2 = '#7c3aed'
+  const success = '#059669'
+  const halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"'
+  const tipR = (x: number, y: number, c: string): string =>
+    `<polygon points="${x},${y} ${x - 10},${y - 4.5} ${x - 10},${y + 4.5}" fill="${c}"></polygon>`
+  let s = ''
+  s += `<svg viewBox="0 0 780 460" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="Block diagram of an asynchronous sequential circuit. Input variables x1, x2 through xn enter a combinational circuit from the left as levels; output variables z1 through zm leave on the right; and two feedback loops leave the logic as excitation variables Y1 and Y2, pass through delay boxes labelled delta t, and return as secondary variables y1 and y2 into the logic's inputs. The delay boxes are the memory — in practice the gates' own propagation delays — and a loop rests only when its excitation equals its secondary, Y equals y.">`
+  s += `<text x="390" y="26" text-anchor="middle" font-size="13" font-weight="600" fill="${ink}" ${halo}>The asynchronous sequential circuit — a combinational circuit with feedback</text>`
+  // the combinational block
+  s += `<rect x="270" y="110" width="240" height="200" rx="10" fill="${accent}" fill-opacity="0.06" stroke="${accent}" stroke-width="1.8"></rect>`
+  s += `<text x="390" y="200" text-anchor="middle" font-size="13" font-weight="600" fill="${ink}" ${halo}>combinational circuit</text>`
+  s += `<text x="390" y="222" text-anchor="middle" font-size="10.5" font-style="italic" fill="${muted}" ${halo}>gates only — no flip-flops inside</text>`
+  // input variables (levels from the world)
+  s += `<text x="95" y="122" font-size="10.5" font-style="italic" fill="${muted}" ${halo}>input variables</text>`
+  s += `<line x1="95" y1="144" x2="260" y2="144" stroke="${ink}" stroke-width="1.8"></line>` + tipR(270, 144, ink)
+  s += `<text x="88" y="148" text-anchor="end" font-size="12" font-weight="600" fill="${ink}" ${halo}>x<tspan dy="3" font-size="9">1</tspan></text>`
+  s += `<line x1="95" y1="172" x2="260" y2="172" stroke="${ink}" stroke-width="1.8"></line>` + tipR(270, 172, ink)
+  s += `<text x="88" y="176" text-anchor="end" font-size="12" font-weight="600" fill="${ink}" ${halo}>x<tspan dy="3" font-size="9">2</tspan></text>`
+  s += `<circle cx="90" cy="192" r="1.7" fill="${muted}"></circle>`
+  s += `<circle cx="90" cy="202" r="1.7" fill="${muted}"></circle>`
+  s += `<circle cx="90" cy="212" r="1.7" fill="${muted}"></circle>`
+  s += `<line x1="95" y1="232" x2="260" y2="232" stroke="${ink}" stroke-width="1.8"></line>` + tipR(270, 232, ink)
+  s += `<text x="88" y="236" text-anchor="end" font-size="12" font-weight="600" fill="${ink}" ${halo}>x<tspan dy="3" font-size="9">n</tspan></text>`
+  // output variables
+  s += `<text x="700" y="122" text-anchor="end" font-size="10.5" font-style="italic" fill="${muted}" ${halo}>output variables</text>`
+  s += `<line x1="510" y1="144" x2="676" y2="144" stroke="${ink}" stroke-width="1.8"></line>` + tipR(686, 144, ink)
+  s += `<text x="695" y="148" font-size="12" font-weight="600" fill="${ink}" ${halo}>z<tspan dy="3" font-size="9">1</tspan></text>`
+  s += `<circle cx="700" cy="166" r="1.7" fill="${muted}"></circle>`
+  s += `<circle cx="700" cy="176" r="1.7" fill="${muted}"></circle>`
+  s += `<circle cx="700" cy="186" r="1.7" fill="${muted}"></circle>`
+  s += `<line x1="510" y1="210" x2="676" y2="210" stroke="${ink}" stroke-width="1.8"></line>` + tipR(686, 210, ink)
+  s += `<text x="695" y="214" font-size="12" font-weight="600" fill="${ink}" ${halo}>z<tspan dy="3" font-size="9">m</tspan></text>`
+  // excitations leave, pass through the delay boxes, return as secondaries
+  s += `<text x="600" y="230" text-anchor="middle" font-size="10" font-style="italic" fill="${accent2}" ${halo}>excitations — computed now</text>`
+  s += `<line x1="510" y1="258" x2="557" y2="258" stroke="${accent2}" stroke-width="1.8"></line>`
+  s += `<text x="533" y="250" text-anchor="middle" font-size="12" font-weight="600" fill="${accent2}" ${halo}>Y<tspan dy="3" font-size="9">1</tspan></text>`
+  s += `<rect x="565" y="244" width="64" height="28" rx="4" fill="${accent2}" fill-opacity="0.10" stroke="${accent2}" stroke-width="1.5"></rect>`
+  s += `<text x="597" y="263" text-anchor="middle" font-size="12" font-weight="600" fill="${accent2}" ${halo}>Δt</text>`
+  s += `<line x1="510" y1="292" x2="557" y2="292" stroke="${accent2}" stroke-width="1.8"></line>`
+  s += `<text x="533" y="304" text-anchor="middle" font-size="12" font-weight="600" fill="${accent2}" ${halo}>Y<tspan dy="3" font-size="9">2</tspan></text>`
+  s += `<rect x="565" y="278" width="64" height="28" rx="4" fill="${accent2}" fill-opacity="0.10" stroke="${accent2}" stroke-width="1.5"></rect>`
+  s += `<text x="597" y="297" text-anchor="middle" font-size="12" font-weight="600" fill="${accent2}" ${halo}>Δt</text>`
+  // loop 1: Y1 out, through Δt, around and home as y1 (white gap where loop 2 crosses)
+  s += `<path d="M 629 258 H 712 V 288" fill="none" stroke="${accent2}" stroke-width="1.8"></path>`
+  s += `<path d="M 712 296 V 352 H 200 V 258 H 262" fill="none" stroke="${accent2}" stroke-width="1.8"></path>` + tipR(270, 258, accent2)
+  // loop 2: Y2 out, through Δt, around and home as y2 (white gap where loop 1 crosses)
+  s += `<path d="M 629 292 H 740 V 400 H 160 V 292 H 196" fill="none" stroke="${accent2}" stroke-width="1.8"></path>`
+  s += `<path d="M 204 292 H 262" fill="none" stroke="${accent2}" stroke-width="1.8"></path>` + tipR(270, 292, accent2)
+  s += `<text x="233" y="250" text-anchor="middle" font-size="12" font-weight="600" fill="${accent2}" ${halo}>y<tspan dy="3" font-size="9">1</tspan></text>`
+  s += `<text x="233" y="284" text-anchor="middle" font-size="12" font-weight="600" fill="${accent2}" ${halo}>y<tspan dy="3" font-size="9">2</tspan></text>`
+  s += `<text x="390" y="376" text-anchor="middle" font-size="10" font-style="italic" fill="${accent2}" ${halo}>secondaries — what the loops hold after Δt</text>`
+  // the two honesty notes
+  s += `<text x="390" y="428" text-anchor="middle" font-size="11" fill="${ink}" ${halo}>the Δt boxes are the memory — in practice, the gates' own propagation delays</text>`
+  s += `<text x="390" y="446" text-anchor="middle" font-size="11" font-style="italic" fill="${success}" ${halo}>a loop rests only when its excitation equals its secondary: Y = y</text>`
+  s += `</svg>`
+  return s
+}
+
+export function dld81SrlatchFlowSvg(): string {
+  const ink = '#1e293b'
+  const muted = '#64748b'
+  const accent = '#2563eb'
+  const success = '#059669'
+  const warn = '#d97706'
+  const halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"'
+  // a resting cell: the entry circled because Y = y
+  const stable = (cx: number, row: number, d: string): string => {
+    const cy = row === 0 ? 111 : 157
+    const by = row === 0 ? 116 : 162
+    return (
+      `<ellipse cx="${cx}" cy="${cy}" rx="13" ry="11" fill="none" stroke="${success}" stroke-width="1.8"></ellipse>` +
+      `<text x="${cx}" y="${by}" text-anchor="middle" font-size="15" font-weight="700" fill="${ink}" ${halo}>${d}</text>`
+    )
+  }
+  // a moving cell: the entry Y ≠ y, with a small arrow to the row it moves to
+  const moveDown = (ax: number): string =>
+    `<line x1="${ax}" y1="100" x2="${ax}" y2="110" stroke="${warn}" stroke-width="1.8"></line>` +
+    `<polygon points="${ax},120 ${ax - 4},110 ${ax + 4},110" fill="${warn}"></polygon>`
+  const moveUp = (ax: number): string =>
+    `<line x1="${ax}" y1="168" x2="${ax}" y2="158" stroke="${warn}" stroke-width="1.8"></line>` +
+    `<polygon points="${ax},148 ${ax - 4},158 ${ax + 4},158" fill="${warn}"></polygon>`
+  let s = ''
+  s += `<svg viewBox="0 0 700 296" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="Flow table for the SR latch with excitation Y = S + R prime y. Columns are the four input pairs S R in Gray order — 0 0, 0 1, 1 1, 1 0; rows are the secondary y = 0 and y = 1. Circled cells are stable: the amber-tinted 0 0 column is the memory column with both rows stable; 0 1 rests at y = 0, clear; 1 1 settles at y = 1; 1 0 settles at y = 1, set. Arrowed cells are unstable and move to the row their arrow names. Four input pairs times two secondaries give 8 total states, 5 stable and 3 in motion.">`
+  s += `<text x="350" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="${ink}" ${halo}>SR-latch flow table — the excitation Y = S + R′y, stable cells circled</text>`
+  s += `<text x="350" y="44" text-anchor="middle" font-size="10" font-style="italic" fill="${muted}" ${halo}>each column header is the input pair (S, R) — adjacent columns differ in exactly one input</text>`
+  // the memory column tint, then the grid, then the tint outline
+  s += `<rect x="170" y="56" width="96" height="124" fill="${warn}" fill-opacity="0.12"></rect>`
+  s += `<rect x="100" y="56" width="454" height="124" fill="none" stroke="${ink}" stroke-width="1.6"></rect>`
+  s += `<line x1="100" y1="88" x2="554" y2="88" stroke="${ink}" stroke-width="1.2"></line>`
+  s += `<line x1="100" y1="134" x2="554" y2="134" stroke="${ink}" stroke-width="1.2"></line>`
+  s += `<line x1="170" y1="56" x2="170" y2="180" stroke="${ink}" stroke-width="1.2"></line>`
+  s += `<line x1="266" y1="56" x2="266" y2="180" stroke="${ink}" stroke-width="1.2"></line>`
+  s += `<line x1="362" y1="56" x2="362" y2="180" stroke="${ink}" stroke-width="1.2"></line>`
+  s += `<line x1="458" y1="56" x2="458" y2="180" stroke="${ink}" stroke-width="1.2"></line>`
+  s += `<rect x="170" y="56" width="96" height="124" fill="none" stroke="${warn}" stroke-width="1.4" stroke-dasharray="4 3"></rect>`
+  // corner, headers, row labels
+  s += `<text x="135" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="${ink}" ${halo}>y \\ SR</text>`
+  s += `<text x="218" y="78" text-anchor="middle" font-size="12.5" font-weight="700" fill="${ink}" ${halo}>0 0</text>`
+  s += `<text x="314" y="78" text-anchor="middle" font-size="12.5" font-weight="700" fill="${ink}" ${halo}>0 1</text>`
+  s += `<text x="410" y="78" text-anchor="middle" font-size="12.5" font-weight="700" fill="${ink}" ${halo}>1 1</text>`
+  s += `<text x="506" y="78" text-anchor="middle" font-size="12.5" font-weight="700" fill="${ink}" ${halo}>1 0</text>`
+  s += `<text x="92" y="115" text-anchor="end" font-size="12.5" font-weight="700" fill="${ink}" ${halo}>y = 0</text>`
+  s += `<text x="92" y="161" text-anchor="end" font-size="12.5" font-weight="700" fill="${ink}" ${halo}>y = 1</text>`
+  // the eight cells: circled where Y = y, arrowed where the loop is moving
+  s += stable(218, 0, '0')
+  s += stable(218, 1, '1')
+  s += stable(314, 0, '0')
+  s += `<text x="306" y="162" text-anchor="middle" font-size="15" font-weight="700" fill="${warn}" ${halo}>0</text>` + moveUp(326)
+  s += `<text x="402" y="116" text-anchor="middle" font-size="15" font-weight="700" fill="${warn}" ${halo}>1</text>` + moveDown(422)
+  s += stable(410, 1, '1')
+  s += `<text x="498" y="116" text-anchor="middle" font-size="15" font-weight="700" fill="${warn}" ${halo}>1</text>` + moveDown(518)
+  s += stable(506, 1, '1')
+  // per-column verdicts
+  s += `<text x="218" y="202" text-anchor="middle" font-size="10.5" font-weight="700" fill="${warn}" ${halo}>memory column</text>`
+  s += `<text x="218" y="216" text-anchor="middle" font-size="9.5" fill="${muted}" ${halo}>both rows stable</text>`
+  s += `<text x="314" y="202" text-anchor="middle" font-size="10.5" font-weight="700" fill="${accent}" ${halo}>clear</text>`
+  s += `<text x="314" y="216" text-anchor="middle" font-size="9.5" fill="${muted}" ${halo}>settles at y = 0</text>`
+  s += `<text x="410" y="202" text-anchor="middle" font-size="10.5" font-weight="700" fill="${muted}" ${halo}>single-output ideal</text>`
+  s += `<text x="410" y="216" text-anchor="middle" font-size="9.5" fill="${muted}" ${halo}>settles at y = 1</text>`
+  s += `<text x="506" y="202" text-anchor="middle" font-size="10.5" font-weight="700" fill="${success}" ${halo}>set</text>`
+  s += `<text x="506" y="216" text-anchor="middle" font-size="9.5" fill="${muted}" ${halo}>settles at y = 1</text>`
+  // reading legend and the census line
+  s += `<text x="350" y="242" text-anchor="middle" font-size="10" font-style="italic" fill="${muted}" ${halo}>circled entry: Y = y — the cell rests · arrowed entry: the loop moves to the row the arrow names</text>`
+  s += `<text x="350" y="264" text-anchor="middle" font-size="10.5" font-weight="600" fill="${ink}" ${halo}>4 input pairs × 2 secondaries = 8 total states — 5 stable, 3 in motion</text>`
+  s += `</svg>`
+  return s
+}
+

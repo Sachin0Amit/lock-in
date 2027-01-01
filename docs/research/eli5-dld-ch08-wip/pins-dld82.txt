@@ -1,0 +1,93 @@
+lesson_8.2
+{
+ "number": "8.2",
+ "title": "Races and the Essential Hazards",
+ "id": "dld-races-essential-hazards",
+ "prereq": [
+  "dld-designing-without-the-clock",
+  "dld-state-reduction-assignment",
+  "dld-flip-flops-triggering"
+ ],
+ "sources": [
+  "cs-dld-mano-ch6",
+  "cs-dld-async-census"
+ ],
+ "concepts": [
+  "the race defined: two secondaries commanded to change simultaneously",
+  "non-critical versus critical: the order-sensitivity taxonomy",
+  "the two witnesses: both orders to 11 versus the diversion to different basins",
+  "the race-free assignment: adjacency at Hamming distance 1",
+  "the essential hazard: unequal delays along two paths from one input",
+  "the essential-hazard cure: make the affected path the longest",
+  "the combinational cousins: static-1, static-0 and dynamic hazards with the consensus cure"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>para>para>list>callout>terms>heading>para>para>example>figure>para>para>callout>table>callout>para>figure>heading>para>terms>para>table>formula>para>para>para>heading>para>terms>para>figure>example>para>callout>para>figure>heading>para>para>table>para>example>derivation>para>callout>terms>formula>heading>para>callout>para>heading>para>list>quiz>exercises",
+ "blockCounts": {
+  "heading": 7,
+  "para": 25,
+  "list": 2,
+  "callout": 6,
+  "terms": 4,
+  "example": 3,
+  "figure": 4,
+  "table": 3,
+  "formula": 2,
+  "derivation": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "341aa7b4bfdb09ee",
+  "d252bd0fdd7bc27a",
+  "8d8926ed4574986e",
+  "1330108d825afa59"
+ ],
+ "quizKeys": [
+  1,
+  4,
+  0,
+  3,
+  2
+ ],
+ "exerciseAnswers": [
+  "The census is $[1, 0, 1]$ \u2014 a static-1 hazard on the constant-1 witness.",
+  "The cover $xy + x'z + yz$ equals $xy + x'z$ on all 8 rows, and with $y = z = 1$ the $yz$ term holds the wire at 1 through the gap.",
+  "The census is $[0, 1, 0]$; the cure is the consensus factor $(y + z)$ multiplied into the product.",
+  "(a) non-critical race; (b) essential hazard, delay-order cure; (c) static-1 hazard, consensus term; (d) static-0 hazard, consensus factor.",
+  "The identity $xy + x'z = xy + x'z + yz$ makes the term redundant on all 8 rows; its value is transient \u2014 it bridges the gap.",
+  "The edge-triggered sampler never looks between edges, so the settled glitch is invisible; the level-sensitive machine would capture it, so the cloud itself must be cured."
+ ],
+ "termNames": [
+  "Race",
+  "Non-critical race",
+  "Critical race",
+  "Race-free assignment",
+  "Race-free state assignment",
+  "Adjacency requirement",
+  "Hamming distance",
+  "Essential hazard",
+  "Delay order",
+  "Static-1 hazard",
+  "Static-1 hazard",
+  "Static-0 hazard",
+  "Dynamic hazard",
+  "Consensus term",
+  "Consensus factor"
+ ],
+ "tableShapes": [
+  [
+   5,
+   2
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   8,
+   8
+  ]
+ ],
+ "words": 10295
+}

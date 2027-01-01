@@ -1,0 +1,84 @@
+lesson_8.1
+{
+ "number": "8.1",
+ "title": "Designing Without the Clock",
+ "id": "dld-designing-without-the-clock",
+ "prereq": [
+  "dld-flip-flops-triggering",
+  "dld-binary-codes-and-storage-registers",
+  "dld-boolean-algebra-axioms"
+ ],
+ "sources": [
+  "cs-dld-mano-ch6",
+  "cs-dld-async-census"
+ ],
+ "concepts": [
+  "the async block diagram: memory as time-delay devices in the feedback paths",
+  "the excitation-variable view: Y the excitation, y the secondary, stability iff Y = y",
+  "the total-state census: 2^n inputs x 2^m secondaries",
+  "the fundamental-mode contract: one input change at a time, only on a stable circuit",
+  "the SR latch as a fundamental-mode circuit: the memory column",
+  "the gated D latch at async level: Y = DE + yE\u2032",
+  "the oscillation witness: a column with no stable state"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>figure>para>callout>heading>para>equation>para>formula>para>equation>terms>heading>para>callout>para>table>para>figure>example>heading>para>equation>para>para>table>para>para>example>callout>heading>para>derivation>formula>para>figure>para>callout>para>terms>para>figure>heading>para>para>derivation>para>para>example>callout>para>heading>para>para>para>list>para>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 7,
+  "para": 28,
+  "figure": 4,
+  "callout": 6,
+  "equation": 3,
+  "formula": 2,
+  "terms": 2,
+  "table": 2,
+  "example": 3,
+  "derivation": 2,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "702dfb3523ac43b5",
+  "898ebda53d110f74",
+  "a22aa07eac575fa2",
+  "1d4aaa7ae5d2b3ee"
+ ],
+ "quizKeys": [
+  3,
+  0,
+  1,
+  4,
+  2
+ ],
+ "exerciseAnswers": [
+  "The $(0,0)$ column holds two stable states ($y = 0$ and $y = 1$ \u2014 the memory column); $(1,0)$ settles $y = 1$; $(0,1)$ settles $y = 0$; $(1,1)$ settles $y = 1$ in the single-output idealization \u2014 8 total states, 5 stable cells.",
+  "8 total states; stable cells: $(0,0)$ and $(1,0)$ hold on both rows (4 cells), $(0,1)$ settles $y = 0$, $(1,1)$ settles $y = 1$ \u2014 6 stable cells of 8, no oscillation column.",
+  "The button is a level input \u2014 fundamental mode applies (one change at a time, changes only from stability); the source is a pulse-mode input \u2014 never two pulses at once, state changes only on a pulse, stable between pulses.",
+  "16 total states, 8 stable cells: column 00 at rows 00 and 10; column 01 at rows 01 and 11; columns 10 and 11 each at rows 10 and 11 \u2014 two stable cells per column, so there is no oscillation anywhere in the machine.",
+  "No row of the $x = 1$ column satisfies $Y = y$; the loop cycles $(1,0) \\to (1,1) \\to (1,0)$, one flip per gate-delay period \u2014 the race-around condition with the clock deleted, curable only by bounding the feedback window, as 6.1\u2019s three cures each do.",
+  "Both promises are broken \u2014 simultaneous changes from an unsettled cell void the flow table; physics answers with races (order-dependent destinations: $00 \\to 10$ versus $00 \\to 01$) and essential hazards (one change read twice: $0 \\to 1 \\to 0$). The repairs: the fundamental-mode contract, race-free assignments, delay ordering \u2014 or the pulse-mode promise: never two pulses at once, stable between pulses."
+ ],
+ "termNames": [
+  "Excitation variable",
+  "Secondary variable",
+  "Total state",
+  "Fundamental mode",
+  "Pulse mode",
+  "memory column",
+  "single-output idealization",
+  "transparent regime",
+  "level-sensitive"
+ ],
+ "tableShapes": [
+  [
+   3,
+   4
+  ],
+  [
+   5,
+   3
+  ]
+ ],
+ "words": 11551
+}
