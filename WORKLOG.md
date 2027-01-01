@@ -16,6 +16,11 @@
 
 **PUSHES:** the rider bank pushed at the rider close; the pointer updated mid-run (RUN 81 continues into computer-organization-architecture ch.1 in THIS fire; the 05:05 sibling fire must NOT double-author it). No token in any file.
 
+
+**THE TIME-BUDGET VALVE — RUN 81 ENDS CLEAN (the honest deferral):** after the rider bank push (a8412653, first-try rejected non-fast-forward by phys RUN 26 landing mid-fire — the FIRST-SHIPPED-STANDS merge ridden, PROGRESS.json union-resolved at the dict level, retry pushed clean and ls-remote verified) and the COA ground bank push (721875d0, first-try, ls-remote == HEAD), ~35 minutes remained to the 05:05 sibling fire. The 4-seat COA ch.1 authoring wave cannot close + assemble + gate + push inside that window, so per the whole-book law's valve clause NO LESSON WAS STARTED — the ground (pin engine 28/28 + SPEC 4 seats + the Stallings extract) is banked, and the pointer STAYS on computer-organization-architecture ch.1 so the next fire RESUMES and FINISHES it first (the wave seats directly from docs/research/coa-ch01-wip/SPEC.md). Deferrals carried: the e2e-alg8.sh live battery (NO-SERVER on the OOM wall) + the VLM dark-theme sweep — both ride the next fire with the ch.1 close.
+
+CS RUN 81 push record — three pushes: the rider bank a8412653 (push attempt 1 rejected non-fast-forward by phys RUN 26; FIRST-SHIPPED-STANDS union-merge; attempt 2 synced), the COA ground bank 721875d0 (first-try), the run-end ledger commit below. ls-remote == local HEAD at each record. No token anywhere.
+
 ## 2026-12-31 — ELI5 RETROFIT RUN 12 — OPERATING-SYSTEMS FINISHED WHOLE: ch.1-10 CLOSED AT THE AMENDMENT-20 CADENCE + THE BOOK CLOSE (the campaign's fourth whole book; 10 of 10 chapters, 47 lessons)
 
 ## CS RUN 80 — 2027-01-02 01:05 IST (the scheduled Sat fire #1, trace cron-agent-loop-202701020335, Job 593405) — THE ALGORITHMS BOOK CLOSED COMPLETE

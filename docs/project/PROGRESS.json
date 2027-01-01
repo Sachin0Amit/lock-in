@@ -6900,7 +6900,8 @@
     "date": "2027-01-02",
     "fire": "scheduled Sat #2 03:05 IST (trace cron-agent-loop-202701020535)",
     "work": "DEBT-FIRST RIDERS PAID: ch.6 14->0, ch.7 26->0, ch.8 71->0 at-source SVG fixes (fixture-audit infra born: svg_fixture_extract.mjs + audit_svg_fixtures.sh after the box OOM-killed both dev and prod lesson-route compiles); scoped tsc 0 + eslint 0; e2e-alg8.sh born (battery aborted NO-SERVER, honest); VLM light sample 6.2/7.2/8.2 = 1 graze fixed + 0 + 0; Stallings COA 11e ch.1 + CS:APP banked for the next book",
-    "next": "computer-organization-architecture ch.1 whole in this same run"
+    "next": "RUN ENDED CLEAN at the time-valve: COA ch.1 ground BANKED (pin_check_coa1.py 28/28 + SPEC 4 seats + Stallings extract pushed at 721875d0); the next fire seats the 4-lesson wave from docs/research/coa-ch01-wip/SPEC.md and closes ch.1",
+    "pushes": "a8412653 (rider bank, after the FIRST-SHIPPED-STANDS union-merge over phys RUN 26) + 721875d0 (COA ground bank)"
   },
   "physicsRun26": {
     "run": "PHYSICS RUN 26 (2027-01-02, the 02:35 IST fire, job 594118, trace cron-agent-loop-202701020505)",
