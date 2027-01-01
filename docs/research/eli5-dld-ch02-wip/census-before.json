@@ -1,0 +1,437 @@
+{
+ "chapter": {
+  "number": 2,
+  "slug": "boolean-algebra-and-logic-gates",
+  "title": "Boolean Algebra and Logic Gates",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_2.1": {
+  "number": "2.1",
+  "title": "The Axioms of Boolean Algebra",
+  "id": "dld-boolean-algebra-axioms",
+  "prereq": [
+   "dld-digital-electronics-analog-digital-circuits"
+  ],
+  "sources": [
+   "cs-dld-mano-ch2",
+   "cs-dld-nptel-ds"
+  ],
+  "concepts": [
+   "algebraic structure",
+   "Huntington postulates",
+   "two-valued Boolean algebra",
+   "operator tables",
+   "duality preview",
+   "operator precedence",
+   "the double-exponential function census"
+  ],
+  "objectivesCount": 3,
+  "blockKindSeq": "heading>para>para>callout>para>figure>terms>para>heading>para>equation>para>equation>para>equation>para>equation>callout>para>equation>para>terms>callout>heading>para>figure>table>para>derivation>example>para>callout>para>heading>para>para>callout>para>terms>example>heading>para>figure>para>para>callout>heading>para>para>para>callout>callout>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 23,
+   "callout": 8,
+   "figure": 3,
+   "terms": 3,
+   "equation": 5,
+   "table": 1,
+   "derivation": 1,
+   "example": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "f90f91a9eb6c936b",
+   "d6c95be9190a7074",
+   "02561fb99c28cf11"
+  ],
+  "quizKeys": [
+   1,
+   3,
+   4,
+   2,
+   0
+  ],
+  "exerciseAnswers": [
+   "P5 verified on both rows: at x = 0, 0 + 1 = 1 and 0 \u00b7 1 = 0; at x = 1, 1 + 0 = 1 and 1 \u00b7 0 = 0.",
+   "n = 3: $2^{2^3} = 2^8 = 256$; n = 4: $2^{2^4} = 2^{16} = 65{,}536$.",
+   "E = 1 on rows 001, 010, 011, 100, 101 \u2014 \u03a3(1, 2, 3, 4, 5); E = 0 on rows 000, 110, 111.",
+   "They differ at (x, y, z) = (0, 0, 0) and (0, 1, 0) \u2014 x' + yz = 1 vs (x' + y)z = 0 on both \u2014 and agree on the other six rows.",
+   "P1\u2013P3 hold on B by ten direct lookups (4 + 4 + 2); P4 adds both distributive laws, P5 the complement operator, P6 the two-element floor.",
+   "16 functions = 2\u2074 columns; flipping XOR's [0, 1, 1, 0] gives [1, 0, 0, 1] = XNOR's column (x'y' + xy), not the x' column [1, 1, 0, 0]."
+  ],
+  "termNames": [
+   "algebraic structure",
+   "set",
+   "operator",
+   "closure (P1)",
+   "identity element (P2)",
+   "inverse",
+   "distributive law (P4)",
+   "postulate (axiom)",
+   "P1 \u2014 closure",
+   "P2 \u2014 identity",
+   "P3 \u2014 commutativity",
+   "P4 \u2014 distributivity",
+   "P5 \u2014 complement",
+   "P6 \u2014 two elements",
+   "duality",
+   "Derived theorem",
+   "No-inverses property"
+  ],
+  "tableShapes": [
+   [
+    5,
+    4
+   ]
+  ]
+ },
+ "lesson_2.2": {
+  "number": "2.2",
+  "title": "Theorems and the Duality Craft",
+  "id": "dld-boolean-theorems-duality",
+  "prereq": [
+   "dld-boolean-algebra-axioms"
+  ],
+  "sources": [
+   "cs-dld-mano-ch2",
+   "cs-dld-nptel-ds"
+  ],
+  "concepts": [
+   "the theorem ladder T1-T6",
+   "duality principle",
+   "perfect induction",
+   "algebraic simplification",
+   "consensus theorem",
+   "complement of a function",
+   "De Morgan generalized",
+   "literal minimization"
+  ],
+  "objectivesCount": 4,
+  "blockKindSeq": "heading>para>para>callout>terms>table>para>figure>para>callout>para>heading>para>list>para>table>callout>para>figure>para>callout>equation>para>derivation>para>formula>formula>formula>formula>heading>para>para>para>callout>para>derivation>para>heading>para>terms>para>para>callout>para>callout>heading>para>para>para>example>para>para>equation>equation>callout>heading>para>figure>example>para>heading>para>para>para>callout>quiz>exercises",
+  "blockCounts": {
+   "heading": 7,
+   "para": 30,
+   "callout": 9,
+   "terms": 2,
+   "table": 2,
+   "figure": 3,
+   "list": 1,
+   "equation": 3,
+   "derivation": 2,
+   "formula": 4,
+   "example": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "939bb4d387642917",
+   "d37c9e8e3bf07475",
+   "78f213c4f5405a5d"
+  ],
+  "quizKeys": [
+   0,
+   1,
+   3,
+   4,
+   2
+  ],
+  "exerciseAnswers": [
+   "$x + x$ and $x \\cdot x$ trace $x$'s column [0, 0, 1, 1]; $x + 1$ is [1, 1, 1, 1]; $x \\cdot 0$ is [0, 0, 0, 0] \u2014 T1 and T2 hold on all four rows.",
+   "$x + yx' = (x + y)(x + x') = (x + y) \\cdot 1 = x + y$ \u2014 the dual of $x(y + x') = xy$ is the true identity $x + yx' = x + y$.",
+   "$x'z + xy'$ \u2014 8 literals collapsed to 4; ones at rows $\\{1, 3, 4, 5\\}$ on both forms.",
+   "$G' = (x' + y')(x + z')$; at $(0, 0, 1)$: $G = 1$ and $(1 + 1)(0 + 0) = 0$ \u2713.",
+   "$x'y + xy' + xy = x'y + x = (x + x')(x + y) = x + y$ \u2014 6 literals collapsed to 2.",
+   "Duality preserves identities, not functions \u2014 witness: $D(0, 0, 1) = 0$ while $G(0, 0, 1) = 1$."
+  ],
+  "termNames": [
+   "idempotence (T1)",
+   "involution (T3)",
+   "De Morgan's theorems (T5)",
+   "absorption (T6)",
+   "dual (of an expression)",
+   "The twin pair",
+   "The three-variable collapse",
+   "Consensus (SOP form)",
+   "Consensus (POS form)",
+   "The distributive collapse"
+  ],
+  "tableShapes": [
+   [
+    5,
+    6
+   ],
+   [
+    4,
+    4
+   ]
+  ]
+ },
+ "lesson_2.3": {
+  "number": "2.3",
+  "title": "Canonical and Standard Forms",
+  "id": "dld-canonical-standard-forms",
+  "prereq": [
+   "dld-boolean-theorems-duality"
+  ],
+  "sources": [
+   "cs-dld-mano-ch2",
+   "cs-dld-nptel-ds"
+  ],
+  "concepts": [
+   "minterm",
+   "maxterm",
+   "the m_i = M_i\u2019 bridge",
+   "canonical SOP \u03a3",
+   "canonical POS \u03a0",
+   "conversion between canonical forms",
+   "standard (reduced) forms",
+   "the expansion law",
+   "two-level implementation preview",
+   "gate-input cost"
+  ],
+  "objectivesCount": 4,
+  "blockKindSeq": "heading>para>heading>para>callout>para>callout>para>para>example>figure>terms>table>heading>para>para>para>para>callout>example>table>para>heading>para>equation>para>derivation>para>callout>para>para>heading>para>terms>para>equation>para>figure>para>callout>para>para>para>example>callout>heading>para>para>figure>para>callout>para>heading>para>table>para>para>example>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 7,
+   "para": 30,
+   "callout": 8,
+   "example": 4,
+   "figure": 3,
+   "terms": 2,
+   "table": 3,
+   "equation": 2,
+   "derivation": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "55ffeee28863e639",
+   "a164c4ab679ed700",
+   "33e04d825bbc987a"
+  ],
+  "quizKeys": [
+   2,
+   4,
+   0,
+   1,
+   3
+  ],
+  "exerciseAnswers": [
+   "$m_2 = x'yz'$ and $M_2 = x + y' + z$, complementary on rows 010, 000 and 111 \u2014 $m_2 = M_2'$.",
+   "$J = \\Sigma(0, 1, 4, 7) = x'y'z' + x'y'z + xy'z' + xyz$ and $J = \\Pi(2, 3, 5, 6)$, each verified at a witness row.",
+   "$F' = \\Sigma(0, 2, 4, 6, 7) = \\Pi(1, 3, 5)$, verified at rows 011 and 000 in both dresses.",
+   "$H = \\Sigma(3, 5, 7) = x'yz + xy'z + xyz$; standard 4 literals / 3 gate terms vs canonical 9 literals / 3 AND + 1 OR.",
+   "Standard: 4 literals, 2 AND + 1 OR, 6 gate inputs (+1 inverter), two-level AND-into-OR. Canonical: 12 literals, 4 AND + 1 OR, 16 gate inputs (+3 shared inverters), uniform two-level.",
+   "\u03a3 reading: 4 AND + 1 OR, two levels, 16 gate inputs (+ up to 3 shared inverters). \u03a0 reading: 4 OR + 1 AND \u2014 the mirrored two-level shape at the same price."
+  ],
+  "termNames": [
+   "Literal",
+   "Minterm",
+   "Maxterm",
+   "Canonical sum of products",
+   "Canonical product of sums",
+   "Standard (reduced) form",
+   "Expansion law",
+   "Dual vs complement"
+  ],
+  "tableShapes": [
+   [
+    6,
+    8
+   ],
+   [
+    5,
+    8
+   ],
+   [
+    5,
+    2
+   ]
+  ]
+ },
+ "lesson_2.4": {
+  "number": "2.4",
+  "title": "The Gate Census and the IC Families",
+  "id": "dld-gate-census-ic-families",
+  "prereq": [
+   "dld-canonical-standard-forms"
+  ],
+  "sources": [
+   "cs-dld-mano-ch2",
+   "cs-dld-nptel-ds"
+  ],
+  "concepts": [
+   "the 16 two-variable functions census",
+   "the gate family AND/OR/NOT/buffer/NAND/NOR/XOR/XNOR",
+   "NAND universality",
+   "NOR universality",
+   "the 4-NAND XOR",
+   "XOR identities and parity",
+   "positive vs negative logic",
+   "TTL/ECL/CMOS IC families",
+   "series designations"
+  ],
+  "objectivesCount": 4,
+  "blockKindSeq": "heading>para>heading>para>figure>para>table>para>callout>para>terms>example>para>heading>para>figure>para>callout>table>para>callout>heading>para>callout>para>equation>para>equation>para>derivation>figure>para>table>example>para>table>para>example>callout>terms>heading>para>table>para>para>terms>heading>para>callout>table>derivation>para>callout>para>heading>para>para>table>para>callout>terms>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 7,
+   "para": 26,
+   "figure": 3,
+   "table": 7,
+   "callout": 9,
+   "terms": 4,
+   "example": 3,
+   "equation": 2,
+   "derivation": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "e45b16199b028bf7",
+   "0057d59b0dcc9792",
+   "0bc41cf6e9295ccc"
+  ],
+  "quizKeys": [
+   2,
+   1,
+   4,
+   0,
+   3
+  ],
+  "exerciseAnswers": [
+   "$0 \u2295 1 \u2295 1 \u2295 0 \u2295 1 = 1$ \u2014 three ones, an odd count.",
+   "$out = a \u2295 b$: the four-NAND chain produces [0, 1, 1, 0] over rows 00, 01, 10, 11 \u2014 the XOR column exactly.",
+   "Mixed symbols: 4 gates (1 inverter + 2 AND + 1 OR); pure NAND: 8 (1 + 2 + 2 + 3).",
+   "Gaps: TTL 3.3 V, ECL 0.8 V, CMOS = VDD (3\u201315 V) \u2014 CMOS widest, TTL middle, ECL narrowest; ECL sells margin to buy speed.",
+   "Positive logic reads it as OR, [0, 1, 1, 1]; negative logic reads the same device as AND, [0, 0, 0, 1] \u2014 the mirror pairing."
+  ],
+  "termNames": [
+   "Census",
+   "Null function",
+   "Identity",
+   "Transfer",
+   "Complement",
+   "Inhibition",
+   "Implication",
+   "Binary-operator function",
+   "Universal gate",
+   "Tied-input inversion",
+   "Gate-count census",
+   "Controlled inverter",
+   "Parity function",
+   "Difference detector",
+   "TTL",
+   "ECL",
+   "CMOS"
+  ],
+  "tableShapes": [
+   [
+    7,
+    16
+   ],
+   [
+    4,
+    8
+   ],
+   [
+    5,
+    3
+   ],
+   [
+    7,
+    4
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    5,
+    3
+   ]
+  ]
+ },
+ "lesson_2.R": {
+  "number": "2.R",
+  "title": "Unit 2 Completion Review",
+  "id": "dld-unit-2-completion-review",
+  "prereq": [
+   "dld-boolean-algebra-axioms",
+   "dld-boolean-theorems-duality",
+   "dld-canonical-standard-forms",
+   "dld-gate-census-ic-families"
+  ],
+  "sources": [
+   "cs-dld-mano-ch2",
+   "cs-dld-nptel-ds"
+  ],
+  "concepts": [
+   "the unit arc",
+   "cross-seat connections",
+   "review drills on the pinned witnesses",
+   "whole-unit self-test",
+   "the bridge to minimization"
+  ],
+  "objectivesCount": 3,
+  "blockKindSeq": "heading>para>heading>para>para>para>figure>para>heading>para>para>para>para>derivation>para>callout>example>callout>terms>para>heading>para>para>equation>para>equation>para>callout>example>para>heading>para>para>para>table>para>heading>callout>para>para>para>para>figure>heading>para>list>para>heading>para>example>para>example>para>callout>quiz>exercises",
+  "blockCounts": {
+   "heading": 8,
+   "para": 29,
+   "figure": 2,
+   "derivation": 1,
+   "callout": 5,
+   "example": 4,
+   "terms": 1,
+   "equation": 2,
+   "table": 1,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "c346324a274430dc",
+   "fc0a54dc61cb4b3a"
+  ],
+  "quizKeys": [
+   0,
+   2,
+   1,
+   4,
+   3
+  ],
+  "exerciseAnswers": [
+   "$G = \\Sigma(1,3,6,7) = \\Pi(0,2,4,5)$.",
+   "$F' = \\Sigma(0,2,4,6,7) = \\Pi(1,3,5)$; at row 3, $m_3 = 1$ and $M_3 = 0$.",
+   "Minimal at 4 literals; $\\Sigma(1,3,6,7) = \\Pi(0,2,4,5)$; $G' = (x'+y')(x+z')$; 8 NANDs; standard 2 AND + 1 OR vs canonical 12 literals, 4 AND + 1 OR.",
+   "$K = \\Sigma(1,2,5,6) = \\Pi(0,3,4,7) = y \\oplus z$, column [0, 1, 1, 0, 0, 1, 1, 0]; $K' = (y+z')(y'+z)$, the XNOR.",
+   "The dual reads 0 at row 001 where $G$ reads 1, so it is not a POS of $G$; the true form is $G = \\Pi(0,2,4,5)$.",
+   "TTL H = 3.5 V, L = 0.2 V at $V_{cc}$ = 5 V; ECL H = -0.8 V, L = -1.6 V; CMOS H = $V_{DD}$, L = 0 V, with $V_{DD}$ free in 3\u201315 V because the levels are the rails themselves."
+  ],
+  "termNames": [
+   "postulate",
+   "duality",
+   "minterm",
+   "maxterm",
+   "universal gate"
+  ],
+  "tableShapes": [
+   [
+    4,
+    3
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "2.1": 7697,
+  "2.2": 8434,
+  "2.3": 8121,
+  "2.4": 8026,
+  "2.R": 8583
+ }
+}

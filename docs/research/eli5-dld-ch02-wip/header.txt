@@ -1,0 +1,140 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Digital Logic Design - chapter 2 "Boolean Algebra and Logic Gates"
+ * (FULL close: RUN 19 staged 2.1 + 2.2; RUN 20, 2026-12-03, shipped the
+ * remainder under the whole-chapter cadence - seats 2.3 'Canonical and
+ * Standard Forms' (V-DLD23, key [2,4,0,1,3]), 2.4 'The Gate Census and the
+ * IC Families' (V-DLD24, key [2,1,4,0,3]) and 2.R 'Unit 2 Completion
+ * Review' (V-DLD2R, key [0,2,1,4,3]); the seat 2.3-c part was written
+ * orchestrator-solo after four agent deaths, 2.4-b/c and 2.R-a/b/c by the
+ * RUN 20 micro-chunk swarm, one agent per part).
+ *
+ * PROVENANCE: ground = the RUN 19 reference scans banked under citation
+ * keys `cs-dld-mano-ch2` (Mano, Digital Logic and Computer Design, ch.2 -
+ * Drive cs-14, real book) and `cs-dld-nptel-ds` (NPTEL Digital Systems
+ * 106108099, Modules 2-3, internet) - both logged in
+ * docs/project/SOURCE_LOG.md. STUDY-NEVER-REPRODUCE absolute: every
+ * roster, figure, quiz item and exercise below is OUR OWN, engine-pinned
+ * in scripts/pins_dld2.py + scripts/verify-wip-cs20.ts (brute-force +
+ * exhaustive truth-table verification) and closed by the Z census
+ * (scripts/verify-cs-book2-ch02.ts).
+ */
+
+// ==================== SEAT 2.1 ====================
+
+// ----- part-dld21-a.ts -----
+/* ------------------------------------------------------------------ */
+/* SVG builders — self-contained, house palette, no cross-file imports */
+/* ------------------------------------------------------------------ */
+
+export function dld21StructureSvg(): string {
+  const F = 'ui-sans-serif, system-ui, sans-serif'
+  const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3"`
+  const lbl = (x: number, y: number, s: string) =>
+    `<text x="${x}" y="${y}" font-size="13" font-weight="600" fill="#1e293b" ${halo}>${s}</text>`
+  const sub = (x: number, y: number, s: string) =>
+    `<text x="${x}" y="${y}" font-size="12" fill="#64748b" ${halo}>${s}</text>`
+  const mid = (x: number, y: number, s: string, fill: string, bold = false) =>
+    `<text x="${x}" y="${y}" font-size="${bold ? 13 : 12}" font-weight="${bold ? 600 : 400}" fill="${fill}" text-anchor="middle" ${halo}>${s}</text>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-label="Anatomy of an algebraic structure: a set, operators on the set, and rules converge into the structure; ordinary arithmetic on the integers and the two-element switching algebra are two instances of the same blueprint." font-family="${F}">
+  <defs>
+    <marker id="dld21s-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker>
+  </defs>
+  <rect x="24" y="28" width="232" height="60" rx="8" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.5"/>
+  ${lbl(36, 50, 'SET — the objects')}
+  ${sub(36, 72, 'B = {0, 1} here; ℤ, ℝ elsewhere')}
+  <rect x="24" y="118" width="232" height="60" rx="8" fill="#7c3aed" fill-opacity="0.12" stroke="#7c3aed" stroke-width="1.5"/>
+  ${lbl(36, 140, 'OPERATORS')}
+  ${sub(36, 162, "+ · ' combine members of B")}
+  <rect x="24" y="208" width="232" height="60" rx="8" fill="#059669" fill-opacity="0.12" stroke="#059669" stroke-width="1.5"/>
+  ${lbl(36, 230, 'RULES — the postulates')}
+  ${sub(36, 252, 'what must always hold')}
+  <rect x="372" y="110" width="244" height="120" rx="10" fill="#1e293b" fill-opacity="0.10" stroke="#1e293b" stroke-width="2"/>
+  ${mid(494, 140, 'ALGEBRAIC STRUCTURE', '#1e293b', true)}
+  ${mid(494, 162, 'set + operators + rules', '#64748b')}
+  ${mid(494, 184, 'theorems follow from rules alone', '#64748b')}
+  ${mid(494, 206, 'Boolean algebra is one instance', '#2563eb')}
+  <line x1="256" y1="58" x2="366" y2="140" stroke="#64748b" stroke-width="1.5" marker-end="url(#dld21s-arr)"/>
+  <line x1="256" y1="148" x2="366" y2="170" stroke="#64748b" stroke-width="1.5" marker-end="url(#dld21s-arr)"/>
+  <line x1="256" y1="238" x2="366" y2="200" stroke="#64748b" stroke-width="1.5" marker-end="url(#dld21s-arr)"/>
+  <line x1="430" y1="230" x2="200" y2="288" stroke="#64748b" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#dld21s-arr)"/>
+  <line x1="530" y1="230" x2="462" y2="288" stroke="#64748b" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#dld21s-arr)"/>
+  <rect x="24" y="292" width="288" height="72" rx="8" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="1"/>
+  ${lbl(36, 314, 'Ordinary arithmetic')}
+  ${sub(36, 334, 'set ℤ — operators + and ×')}
+  ${sub(36, 352, 'rules: x + y = y + x, x × 1 = x, …')}
+  <rect x="328" y="292" width="288" height="72" rx="8" fill="#7c3aed" fill-opacity="0.10" stroke="#7c3aed" stroke-width="1"/>
+  ${lbl(340, 314, 'Switching algebra — this chapter')}
+  ${sub(340, 334, "set B = {0, 1} — operators + · '")}
+  ${sub(340, 352, "rules: Huntington's postulates P1–P6")}
+</svg>`
+}
+
+export function dld21TablesSvg(): string {
+  const F = 'ui-sans-serif, system-ui, sans-serif'
+  const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3"`
+  const cap = (x: number, s: string) =>
+    `<text x="${x}" y="34" font-size="13" font-weight="600" fill="#1e293b">${s}</text>`
+  const head = (x: number, s: string) =>
+    `<text x="${x}" y="62" font-size="12" font-weight="600" fill="#1e293b" text-anchor="middle" ${halo}>${s}</text>`
+  const val = (x: number, y: number, s: string) =>
+    `<text x="${x}" y="${y}" font-size="12" fill="#1e293b" text-anchor="middle" ${halo}>${s}</text>`
+  const note = (x: number, y: number, s: string, fill: string) =>
+    `<text x="${x}" y="${y}" font-size="12" fill="${fill}" ${halo}>${s}</text>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 268" role="img" aria-label="The three operator tables of the two-element Boolean algebra: AND outputs 0, 0, 0, 1 down the rows; OR outputs 0, 1, 1, 1; NOT maps 0 to 1 and 1 to 0." font-family="${F}">
+  ${cap(24, 'AND — x · y')}
+  <rect x="24" y="44" width="144" height="28" fill="#2563eb" fill-opacity="0.14"/>
+  <rect x="104" y="72" width="64" height="112" fill="#2563eb" fill-opacity="0.10"/>
+  <rect x="24" y="44" width="144" height="140" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="64" y1="44" x2="64" y2="184" stroke="#64748b" stroke-width="1"/>
+  <line x1="104" y1="44" x2="104" y2="184" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="24" y1="72" x2="168" y2="72" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="24" y1="100" x2="168" y2="100" stroke="#64748b" stroke-width="1"/>
+  <line x1="24" y1="128" x2="168" y2="128" stroke="#64748b" stroke-width="1"/>
+  <line x1="24" y1="156" x2="168" y2="156" stroke="#64748b" stroke-width="1"/>
+  ${head(44, 'x')}
+  ${head(84, 'y')}
+  ${head(136, 'x · y')}
+  ${val(44, 91, '0')}${val(84, 91, '0')}${val(136, 91, '0')}
+  ${val(44, 119, '0')}${val(84, 119, '1')}${val(136, 119, '0')}
+  ${val(44, 147, '1')}${val(84, 147, '0')}${val(136, 147, '0')}
+  ${val(44, 175, '1')}${val(84, 175, '1')}${val(136, 175, '1')}
+  ${cap(232, 'OR — x + y')}
+  <rect x="232" y="44" width="144" height="28" fill="#7c3aed" fill-opacity="0.14"/>
+  <rect x="312" y="72" width="64" height="112" fill="#7c3aed" fill-opacity="0.10"/>
+  <rect x="232" y="44" width="144" height="140" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="272" y1="44" x2="272" y2="184" stroke="#64748b" stroke-width="1"/>
+  <line x1="312" y1="44" x2="312" y2="184" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="232" y1="72" x2="376" y2="72" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="232" y1="100" x2="376" y2="100" stroke="#64748b" stroke-width="1"/>
+  <line x1="232" y1="128" x2="376" y2="128" stroke="#64748b" stroke-width="1"/>
+  <line x1="232" y1="156" x2="376" y2="156" stroke="#64748b" stroke-width="1"/>
+  ${head(252, 'x')}
+  ${head(292, 'y')}
+  ${head(344, 'x + y')}
+  ${val(252, 91, '0')}${val(292, 91, '0')}${val(344, 91, '0')}
+  ${val(252, 119, '0')}${val(292, 119, '1')}${val(344, 119, '1')}
+  ${val(252, 147, '1')}${val(292, 147, '0')}${val(344, 147, '1')}
+  ${val(252, 175, '1')}${val(292, 175, '1')}${val(344, 175, '1')}
+  ${cap(440, "NOT — x' (unary)")}
+  <rect x="440" y="44" width="104" height="28" fill="#059669" fill-opacity="0.14"/>
+  <rect x="480" y="72" width="64" height="56" fill="#059669" fill-opacity="0.10"/>
+  <rect x="440" y="44" width="104" height="84" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="480" y1="44" x2="480" y2="128" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="440" y1="72" x2="544" y2="72" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="440" y1="100" x2="544" y2="100" stroke="#64748b" stroke-width="1"/>
+  ${head(460, 'x')}
+  ${head(512, "x'")}
+  ${val(460, 91, '0')}${val(512, 91, '1')}
+  ${val(460, 119, '1')}${val(512, 119, '0')}
+  <rect x="24" y="208" width="592" height="44" rx="8" fill="#1e293b" fill-opacity="0.10"/>
+  ${note(36, 226, 'AND is 1 only on row 1 · 1; OR is 0 only on row 0 + 0; NOT flips 0 → 1, 1 → 0.', '#1e293b')}
+  ${note(36, 244, 'Rows read (x, y) = 00, 01, 10, 11 — pinned columns: AND 0001, OR 0111, NOT 1, 0.', '#64748b')}
+</svg>`
+}
+
+/* ------------------------------------------------------------------ */
+/* Lesson 2.1 — part a: sections 1–3 (opening, postulates, B = {0,1})  */
+/* ------------------------------------------------------------------ */
+

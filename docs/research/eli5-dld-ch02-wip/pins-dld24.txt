@@ -1,0 +1,108 @@
+lesson_2.4
+{
+ "number": "2.4",
+ "title": "The Gate Census and the IC Families",
+ "id": "dld-gate-census-ic-families",
+ "prereq": [
+  "dld-canonical-standard-forms"
+ ],
+ "sources": [
+  "cs-dld-mano-ch2",
+  "cs-dld-nptel-ds"
+ ],
+ "concepts": [
+  "the 16 two-variable functions census",
+  "the gate family AND/OR/NOT/buffer/NAND/NOR/XOR/XNOR",
+  "NAND universality",
+  "NOR universality",
+  "the 4-NAND XOR",
+  "XOR identities and parity",
+  "positive vs negative logic",
+  "TTL/ECL/CMOS IC families",
+  "series designations"
+ ],
+ "objectivesCount": 4,
+ "blockKindSeq": "heading>para>heading>para>figure>para>table>para>callout>para>terms>example>para>heading>para>figure>para>callout>table>para>callout>heading>para>callout>para>equation>para>equation>para>derivation>figure>para>table>example>para>table>para>example>callout>terms>heading>para>table>para>para>terms>heading>para>callout>table>derivation>para>callout>para>heading>para>para>table>para>callout>terms>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 7,
+  "para": 26,
+  "figure": 3,
+  "table": 7,
+  "callout": 9,
+  "terms": 4,
+  "example": 3,
+  "equation": 2,
+  "derivation": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "e45b16199b028bf7",
+  "0057d59b0dcc9792",
+  "0bc41cf6e9295ccc"
+ ],
+ "quizKeys": [
+  2,
+  1,
+  4,
+  0,
+  3
+ ],
+ "exerciseAnswers": [
+  "$0 \u2295 1 \u2295 1 \u2295 0 \u2295 1 = 1$ \u2014 three ones, an odd count.",
+  "$out = a \u2295 b$: the four-NAND chain produces [0, 1, 1, 0] over rows 00, 01, 10, 11 \u2014 the XOR column exactly.",
+  "Mixed symbols: 4 gates (1 inverter + 2 AND + 1 OR); pure NAND: 8 (1 + 2 + 2 + 3).",
+  "Gaps: TTL 3.3 V, ECL 0.8 V, CMOS = VDD (3\u201315 V) \u2014 CMOS widest, TTL middle, ECL narrowest; ECL sells margin to buy speed.",
+  "Positive logic reads it as OR, [0, 1, 1, 1]; negative logic reads the same device as AND, [0, 0, 0, 1] \u2014 the mirror pairing."
+ ],
+ "termNames": [
+  "Census",
+  "Null function",
+  "Identity",
+  "Transfer",
+  "Complement",
+  "Inhibition",
+  "Implication",
+  "Binary-operator function",
+  "Universal gate",
+  "Tied-input inversion",
+  "Gate-count census",
+  "Controlled inverter",
+  "Parity function",
+  "Difference detector",
+  "TTL",
+  "ECL",
+  "CMOS"
+ ],
+ "tableShapes": [
+  [
+   7,
+   16
+  ],
+  [
+   4,
+   8
+  ],
+  [
+   5,
+   3
+  ],
+  [
+   7,
+   4
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   5,
+   4
+  ],
+  [
+   5,
+   3
+  ]
+ ],
+ "words": 8026
+}

@@ -1,0 +1,72 @@
+lesson_2.R
+{
+ "number": "2.R",
+ "title": "Unit 2 Completion Review",
+ "id": "dld-unit-2-completion-review",
+ "prereq": [
+  "dld-boolean-algebra-axioms",
+  "dld-boolean-theorems-duality",
+  "dld-canonical-standard-forms",
+  "dld-gate-census-ic-families"
+ ],
+ "sources": [
+  "cs-dld-mano-ch2",
+  "cs-dld-nptel-ds"
+ ],
+ "concepts": [
+  "the unit arc",
+  "cross-seat connections",
+  "review drills on the pinned witnesses",
+  "whole-unit self-test",
+  "the bridge to minimization"
+ ],
+ "objectivesCount": 3,
+ "blockKindSeq": "heading>para>heading>para>para>para>figure>para>heading>para>para>para>para>derivation>para>callout>example>callout>terms>para>heading>para>para>equation>para>equation>para>callout>example>para>heading>para>para>para>table>para>heading>callout>para>para>para>para>figure>heading>para>list>para>heading>para>example>para>example>para>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 8,
+  "para": 29,
+  "figure": 2,
+  "derivation": 1,
+  "callout": 5,
+  "example": 4,
+  "terms": 1,
+  "equation": 2,
+  "table": 1,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "c346324a274430dc",
+  "fc0a54dc61cb4b3a"
+ ],
+ "quizKeys": [
+  0,
+  2,
+  1,
+  4,
+  3
+ ],
+ "exerciseAnswers": [
+  "$G = \\Sigma(1,3,6,7) = \\Pi(0,2,4,5)$.",
+  "$F' = \\Sigma(0,2,4,6,7) = \\Pi(1,3,5)$; at row 3, $m_3 = 1$ and $M_3 = 0$.",
+  "Minimal at 4 literals; $\\Sigma(1,3,6,7) = \\Pi(0,2,4,5)$; $G' = (x'+y')(x+z')$; 8 NANDs; standard 2 AND + 1 OR vs canonical 12 literals, 4 AND + 1 OR.",
+  "$K = \\Sigma(1,2,5,6) = \\Pi(0,3,4,7) = y \\oplus z$, column [0, 1, 1, 0, 0, 1, 1, 0]; $K' = (y+z')(y'+z)$, the XNOR.",
+  "The dual reads 0 at row 001 where $G$ reads 1, so it is not a POS of $G$; the true form is $G = \\Pi(0,2,4,5)$.",
+  "TTL H = 3.5 V, L = 0.2 V at $V_{cc}$ = 5 V; ECL H = -0.8 V, L = -1.6 V; CMOS H = $V_{DD}$, L = 0 V, with $V_{DD}$ free in 3\u201315 V because the levels are the rails themselves."
+ ],
+ "termNames": [
+  "postulate",
+  "duality",
+  "minterm",
+  "maxterm",
+  "universal gate"
+ ],
+ "tableShapes": [
+  [
+   4,
+   3
+  ]
+ ],
+ "words": 8583
+}
