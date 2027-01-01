@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2027-01-02 02:30:28 (Asia/Kolkata)",
+  "generated": "2027-01-02 04:01:16 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -79669,7 +79669,7 @@
         "description": "The heart of the shelf: motion described with calculus, forces resolved with the full free-body craft, energy and momentum as the solvers’ twin engines, rotation and gravitation at orbit depth, the folded fluid register, and the Lagrangian-Hamiltonian doorstep.",
         "status": "planned",
         "chaptersPlanned": 12,
-        "chaptersWritten": 6,
+        "chaptersWritten": 7,
         "chapters": [
           {
             "number": 1,
@@ -81973,36 +81973,435 @@
             "number": 7,
             "slug": "rotational-dynamics",
             "title": "Rotational Dynamics",
-            "summary": "Torque and moment of inertia with the parallel and perpendicular axis theorems; the rolling register with slipping and rolling friction honestly told; angular momentum conserved — the ice-skater ledger — and the gyroscope named.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Constraints on a Rod Having Combined Translational and Rotational Motion",
-              "Torque and Inertia",
-              "The Axis Theorems",
-              "Rolling Craft",
-              "Angular Momentum",
-              "Rigid-Body Equilibrium and the Torque Balance",
-              "Rolling without Slipping: Rings, Cylinders and Spheres",
-              "Finding Instantaneous Axis of Rotation in Different Situations",
-              "Rolling as Pure Rotation About Point of Contact",
-              "Calculation of Torque",
-              "Dynamics of Combination of Translation and Rotation",
-              "Conditions for Equilibrium",
-              "Couple",
-              "The Eigenvalues of the Inertia Tensor and the Principal Axis Transformation",
-              "Finite Rotations",
-              "The Eigenvalue Equation and the Principal Axis Transformation",
-              "MI of a Square Lamina About Its Diagonal",
-              "MI of a Triangular Lamina About Its Base",
-              "Toppling and Shifting of Normal Reaction",
-              "Radius of Gyration",
-              "The Heavy Symmetrical Top with One Point Fixed",
-              "Infinitesimal Rotations",
-              "Representing Normal Reaction in Different Situations"
+            "summary": "The rotation machine assembled: torque and its moment arm with the couple priced axis-free; the two axis theorems working lamina moments of inertia and the radius of gyration; the rolling register with the shape race and the honest friction directions; angular momentum conserved — the skater ledger and the bullet-door walk; the rigid-body torque balance with the ladder, the plank, and the toppling verdicts; combined translation and rotation priced by the effective-inertia law; and the chapter register gathering the five honest surprises, with the university horizon named.",
+            "status": "complete",
+            "lessonsWritten": 7,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pmech-torque-inertia",
+                "number": "7.1",
+                "title": "Torque and Inertia",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6160,
+                "readMins": 31,
+                "concepts": [
+                  "torque",
+                  "moment arm",
+                  "couple",
+                  "counterclockwise positive",
+                  "torque balance",
+                  "rotational inertia",
+                  "τ = Iα"
+                ],
+                "objectives": [
+                  "Compute torque as τ = rF sin θ and read the spanner world: 15 N at 0.30 m gives 4.50 N·m square-on, and the same push at 60° gives 3.8971 N·m through the moment arm d = 0.2598 m.",
+                  "Show that a couple of two 10 N forces 0.24 m apart delivers 2.40 N·m about ANY axis, using the walk 10 × 0.34 − 10 × 0.10 = 2.4.",
+                  "Use the torque balance to find an unseen force: 20 N at 0.45 m is held level by 15 N at 0.60 m.",
+                  "Name rotational inertia I and drive the bridge τ = Iα: with I = 0.90 kg·m² under τ = 4.5 N·m the spin-up is α = 5 rad s⁻², reaching ω = 20 rad s⁻¹ after 4 s from rest.",
+                  "Quote the standard-body formulas — rod ML²/12 about its centre, ML²/3 about its end, disc MR²/2, ring MR², solid sphere 2MR²/5, hollow sphere 2MR²/3 — and keep the counterclockwise-positive sign craft."
+                ],
+                "prerequisites": [
+                  "pmech-neutron-atom-collision"
+                ],
+                "sources": [
+                  "ncert-class-11-keph106",
+                  "openstax-up1-ch10-11"
+                ],
+                "blockCounts": {
+                  "para": 34,
+                  "heading": 7,
+                  "figure": 5,
+                  "list": 1,
+                  "callout": 3,
+                  "table": 3,
+                  "terms": 1,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 6
+              },
+              {
+                "id": "pmech-axis-theorems",
+                "number": "7.2",
+                "title": "The Axis Theorems",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6747,
+                "readMins": 34,
+                "concepts": [
+                  "moment of inertia",
+                  "perpendicular-axis theorem",
+                  "parallel-axis theorem",
+                  "radius of gyration",
+                  "square lamina census",
+                  "triangular lamina",
+                  "standard-body table"
+                ],
+                "objectives": [
+                  "Define rotational inertia as I = Σmr² and explain the tilt test: a ring fights twice as hard as the same-mass same-radius disc because every gram of the ring sits at the rim and distance is squared.",
+                  "State and apply the perpendicular-axis theorem I_z = I_x + I_y for flat laminae, landing the square’s z-axis value Ma²/6 = 0.0533333 kg·m² and, by the symmetry walk, the side and diagonal values Ma²/12 = 0.0266667 kg·m².",
+                  "State and apply the parallel-axis theorem I = I_cm + Md², walking the square to its edge (Ma²/3 = 0.1066667 kg·m²) and the rod to its end (I_end = ML²/3 = 0.24 kg·m² with the 0.18 gap honoured exactly).",
+                  "Compute a triangular lamina’s base value I_base = Mh²/6 = 0.018 kg·m² two ways — by slices and by the parallel-axis walk from the centre-of-mass line Mh²/18.",
+                  "Convert any inertia to its radius of gyration k = √(I/M): the square’s z axis carries k = a/√6 = 0.1632993 m and the rod’s end carries k_end = L/√3 = 0.6928203 m — then quote the standard-body table cold."
+                ],
+                "prerequisites": [
+                  "pmech-torque-inertia"
+                ],
+                "sources": [
+                  "ncert-class-11-keph106",
+                  "openstax-up1-ch10-11"
+                ],
+                "blockCounts": {
+                  "para": 27,
+                  "heading": 9,
+                  "callout": 7,
+                  "figure": 4,
+                  "terms": 1,
+                  "example": 4,
+                  "table": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "theorem": 2,
+                  "warn": 1,
+                  "exam": 1,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 6
+              },
+              {
+                "id": "pmech-rolling-craft",
+                "number": "7.3",
+                "title": "Rolling Craft",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8489,
+                "readMins": 42,
+                "concepts": [
+                  "rolling without slipping",
+                  "the no-slip bridge v = ωR",
+                  "shape factor k²/R²",
+                  "the rolling energy law",
+                  "the shape race",
+                  "instantaneous axis at the contact point",
+                  "forward friction"
+                ],
+                "objectives": [
+                  "Split rolling into translation plus rotation and drive the no-slip bridge v = ωR: a wheel of R = 0.20 m rolling at v = 2 m/s spins at ω = 10 rad s⁻¹.",
+                  "Ledger the kinetic energy of the World 7C-1 cylinder: 6 J of going plus 3 J of spinning equals 9 J, with rot/trans = ½ for a solid cylinder.",
+                  "Derive and use the rolling energy law KE = ½Mv²(1 + k²/R²) and the race result v = √(2gh/(1 + k²/R²)): down h = 1.00 m the sphere finishes at 3.7417 m/s, the solid cylinder at 3.6148, the hollow sphere at 3.4293, the ring at 3.1305 — mass and radius cancel.",
+                  "Check the race law against the incline walk: solid cylinder down 30° with h = 1.00 m gives a = 3.2667 m s⁻², t = 1.10657 s, v = 3.6148 m/s — the same number by a second road.",
+                  "Read the speed ladder of the instantaneous axis at the contact point (0, v, 2v) and explain the forward-friction surprise of the pulled cylinder: F = 6 N, M = 2 kg, R = 0.10 m gives a = 2 m s⁻² and friction f = 2.0 N pointing FORWARD."
+                ],
+                "prerequisites": [
+                  "pmech-axis-theorems"
+                ],
+                "sources": [
+                  "ncert-class-11-keph106",
+                  "openstax-up1-ch10-11"
+                ],
+                "blockCounts": {
+                  "para": 38,
+                  "heading": 9,
+                  "figure": 5,
+                  "callout": 2,
+                  "example": 5,
+                  "derivation": 1,
+                  "table": 1,
+                  "list": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 6
+              },
+              {
+                "id": "pmech-angular-momentum",
+                "number": "7.4",
+                "title": "Angular Momentum",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7047,
+                "readMins": 35,
+                "concepts": [
+                  "angular momentum",
+                  "L = Iω",
+                  "conservation of angular momentum",
+                  "the skater spin",
+                  "point-mass circle",
+                  "τ = dL/dt",
+                  "Kepler equal sweeps"
+                ],
+                "objectives": [
+                  "Name angular momentum L as the spin’s savings account: L = Iω for a spinning body, L = mvr for a point mass, in kg·m² s⁻¹.",
+                  "Walk the skater ledger: with I dropping 2.0 → 0.80 kg·m² while ω₁ = 3.0 rad s⁻¹, the value L = 6.0 kg·m² s⁻¹ is conserved and ω₂ = 7.5 rad s⁻¹; KE climbs 9 → 22.5 J, a ratio of 2.5 paid by the arms-in work.",
+                  "State the conservation theorem — no external torque means L holds — and use it on the bullet-door world: L = 6.0 flows into I = 2.52 kg·m², so ω = 2.38095 rad s⁻¹.",
+                  "Drive the update rule τ = dL/dt: a steady 0.8 N·m acting for 3 s on I = 1.6 kg·m² banks ΔL = 2.4 and Δω = 1.5 rad s⁻¹.",
+                  "Read Kepler’s equal-area law as angular-momentum conservation seen from the Sun, and name the gyroscope gently as the doorway to the university register."
+                ],
+                "prerequisites": [
+                  "pmech-rolling-craft"
+                ],
+                "sources": [
+                  "ncert-class-11-keph106",
+                  "openstax-up1-ch10-11"
+                ],
+                "blockCounts": {
+                  "para": 27,
+                  "heading": 6,
+                  "figure": 4,
+                  "callout": 4,
+                  "example": 3,
+                  "table": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "theorem": 1,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 6
+              },
+              {
+                "id": "pmech-rigid-equilibrium",
+                "number": "7.5",
+                "title": "Rigid-Body Equilibrium and the Torque Balance",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6727,
+                "readMins": 34,
+                "concepts": [
+                  "mechanical equilibrium",
+                  "the torque balance",
+                  "principle of moments",
+                  "normal reaction",
+                  "free-body diagram",
+                  "toppling vs sliding",
+                  "centre of gravity"
+                ],
+                "objectives": [
+                  "You will name the two equilibrium conditions — the sums of forces and of torques both vanish — and gloss each in five-year-old words.",
+                  "You will use the principle of moments to balance a seesaw: 30 kg at 1.2 m against 45 kg at 0.8 m, both sides turning with 360 N·m of moment.",
+                  "You will draw normal reactions in different situations and watch them shift under load: the plank that hands 160 N to A and 120 N to B while both books close at 280 N.",
+                  "You will walk the full ladder register: moments about the base give the wall push H = 294.449 N, the floor lifts with N = 720 N, and needed friction 294.449 N sits under the 360 N ceiling — the ladder holds.",
+                  "You will decide slide versus tip for a pushed crate, where 13.0667 N beats 20.58 N and the box tips first."
+                ],
+                "prerequisites": [
+                  "pmech-torque-inertia"
+                ],
+                "sources": [
+                  "ncert-class-11-keph106",
+                  "openstax-up1-ch10-11"
+                ],
+                "blockCounts": {
+                  "para": 25,
+                  "heading": 7,
+                  "equation": 1,
+                  "callout": 2,
+                  "figure": 4,
+                  "terms": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 7
+              },
+              {
+                "id": "pmech-combined-trans-rot",
+                "number": "7.6",
+                "title": "Combined Translation and Rotation",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6149,
+                "readMins": 31,
+                "concepts": [
+                  "combined motion",
+                  "effective inertia",
+                  "the yoyo drop",
+                  "the spool trick",
+                  "constraint walk",
+                  "one machine, two books"
+                ],
+                "objectives": [
+                  "Price a falling yoyo at a = g/(1 + I/MR²) = 6.5333 m s⁻² with T = 0.65333 N, both books closing.",
+                  "Walk the spool pulled from its axle top: α = 11.25 rad s⁻², a = 2.25 m s⁻², friction 2.25 N backward.",
+                  "Price one speed from another on a constrained rod: v_B = v_A/tan 30° = 2√3 = 3.4641 m/s.",
+                  "Use the contact-point shortcut: moments about the contact point fold translation and rotation into one book.",
+                  "Name the honest surprises: friction can point forward, backward, or flip with the pull angle.",
+                  "Carry the effective-inertia law M_eff = M + I/d² across the yoyo, the spool, and the pulled roller."
+                ],
+                "prerequisites": [
+                  "pmech-rolling-craft"
+                ],
+                "sources": [
+                  "ncert-class-11-keph106",
+                  "openstax-up1-ch10-11"
+                ],
+                "blockCounts": {
+                  "terms": 1,
+                  "heading": 7,
+                  "para": 32,
+                  "callout": 3,
+                  "figure": 4,
+                  "table": 2,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 3
+              },
+              {
+                "id": "pmech-rotation-register",
+                "number": "7.7",
+                "title": "The Rotation Register",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6371,
+                "readMins": 32,
+                "concepts": [
+                  "the rotation register — one census of the whole chapter",
+                  "τ = rF sin θ and τ = Iα — the torque-inertia engine of seat 7.1",
+                  "I_z = Ma²/6, I_base = Mh²/6, k = a/√6 — the axis theorems of seat 7.2",
+                  "v = ωR and KE = ½Mv²(1 + k²/R²) — the shape-factor race of seat 7.3",
+                  "L = Iω conserved — the skater ledger of seat 7.4",
+                  "ΣF = 0 and Στ = 0 — the two-book balance of seat 7.5",
+                  "a = g/(1 + I/MR²) — the yoyo-and-spool law of seat 7.6",
+                  "the horizon register — eigenvalues, finite rotations, the heavy top"
+                ],
+                "objectives": [
+                  "Walk the chapter census in one table: restate all six spine seats’ key results exactly — 7.1’s τ = rF sin θ with the spanner’s 4.50 N·m and the grindstone’s α = 5 rad s⁻², 7.2’s I_z = Ma²/6 = 0.0533333 kg·m² with k = a/√6 = 0.1632993 m, 7.3’s race 3.7417 > 3.6148 > 3.4293 > 3.1305 m/s, 7.4’s conserved L = 6.0 with ω₂ = 7.5 rad s⁻¹, 7.5’s ladder H = 170√3 = 294.449 N holding against its 360 N ceiling, and 7.6’s yoyo a = 6.5333 m s⁻² with the spool’s friction −2.25 N backward",
+                  "Re-walk the shape-factor law on fresh ground: v = √(2gh/(1 + k²/R²)) carries no mass and no radius — World 7G-1’s solid sphere rolls down h = 0.80 m at √(10gh/7) = 3.3466 m/s, the ladder of seat 7.5 re-checks in one line (H = 170√3 holds), and the same law at h = 1.25 m gives 4.1833 m/s with the race order unchanged",
+                  "Carry the five honest surprises as a pocket checklist — friction points FORWARD on the centre-pulled cylinder (2.0 N), BACKWARD on the spool (−2.25 N), mass and radius cancel in the race, the skater heats up without a touch (KE 9 J → 22.5 J), and the normal reactions SHIFT to meet every load",
+                  "Run the exam-craft register — the four moves every rotation problem runs: draw the free-body, pick the smart axis, keep the F-book ΣF = Ma and the τ-book Στ = Iα honest, and check the handshake v = ωR before shipping the answer",
+                  "Name the horizon register honestly and leave it uncomputed — the inertia tensor’s eigenvalues and the principal-axis transformation, finite rotations that refuse to commute against infinitesimal ones that do, and the heavy symmetrical top with one point fixed and its slow precession"
+                ],
+                "prerequisites": [
+                  "pmech-angular-momentum"
+                ],
+                "sources": [
+                  "ncert-class-11-keph106",
+                  "openstax-up1-ch10-11"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 21,
+                  "callout": 3,
+                  "figure": 4,
+                  "table": 1,
+                  "list": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "theorem": 1,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 47690
           },
           {
             "number": 8,
@@ -118410,14 +118809,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 765,
-      "totalLines": 973388,
+      "srcFilesTracked": 766,
+      "totalLines": 976209,
       "byArea": {
         "src/app (routes, pages)": 4280,
         "other": 16764,
         "src/components/library (reader platform)": 9826,
         "src/components/ui (shadcn primitives)": 5450,
-        "src/data/library (content model + books)": 926185,
+        "src/data/library (content model + books)": 929006,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -237186,33 +237585,291 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "ae7503145a502b2fa3b8cacd45a0857ddd1c3052",
+      "short": "ae750314",
+      "date": "2027-01-01 21:00",
+      "message": "cs RUN 80 ledgers + rider partial pay: THE ALGORITHMS BOOK CLOSED COMPLETE (10 of 10 chapters, 44 lessons) recorded — WORKLOG run entry + push record (both twins), PROGRESS +csRun80 (both twins), SOURCE_LOG +cs-alg-ch10-ground (both twins), DETAILED_LOG run line (both twins), the CS pointer re-pointed to RUN 81 (the ch.6/7/8 audit remainder DEBT-FIRST, then computer-organization-architecture ch.1 whole — the next registry-order book), WORK_INVENTORY regenerated on the closed tree; the rider's ch-06 at-source SVG fix shipped (6.1's 85-flag legacy block: the discipline-map rings re-centered, level nodes re-positioned, paint-order strokes, the c3 graze nudged — 6.1 re-audited 0) + the 9 ch.10 wip-mirror part files. No token in any file.",
+      "filesChanged": 20,
+      "insertions": 3817,
+      "deletions": 1201,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 1137,
+          "del": 1089
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 50,
+          "del": 2
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 281,
+          "del": 41
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/part-alg11-a.ts",
+          "add": 249,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/part-alg11-b.ts",
+          "add": 363,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/part-alg11-c.ts",
+          "add": 194,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/part-alg12-a.ts",
+          "add": 278,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/part-alg12-b.ts",
+          "add": 201,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/part-alg12-c.ts",
+          "add": 235,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/part-alg13-a.ts",
+          "add": 235,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/part-alg13-b.ts",
+          "add": 254,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch09-wip/part-alg13-c.ts",
+          "add": 199,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/ch-06.ts",
+          "add": 72,
+          "del": 66
+        }
+      ]
+    },
+    {
+      "sha": "d2530bdcc4ce574a3347370a656d2f840b2d005d",
+      "short": "d2530bdc",
+      "date": "2027-01-01 21:40",
+      "message": "phys: RUN 26 debt rider PAID IN FULL + the ch.7 ground banked — the five exercise-solution-figure overlap findings fixed at source (6.3 'one world three futures' bar row re-scaled honest-proportion 5px/J with labels re-homed — the '10 J' TEXT/CIRCLE flag dead; 6.5 L4 'uₙ = 1.5' re-homed end-anchored clear of the B-labels, L6 'uₙ = 2.598' dropped clear of '30° below', the wall '7.071' moved clear of the 30.96° arc — all four mirrors applied identically to part files + ch-06.ts), six harnesses re-run ALL GREEN 168 checks, scoped tsc 0 on the touched parts, lib:pack v84 + lib:check PASS (269 books / 1,258 written); THE LIVE BATTERY on the prod-standalone server (the OOM wall did NOT hold this fire: next build clean, e2e-pf10-server.sh route UP): routes 200 x6, the amendment-16 auditor 0 issues on BOTH fixed lessons (audit-63 + audit-65), per-lesson E2E PASS on 6.1 + 6.6 (quiz 5/5 on the shipped keys, rasters decoded, KaTeX clean, overflow clean 390+1280, console 0, toggle-click dark), VLM light+dark PASS with the strict watermark sweep PASS — run26-battery.json banked; THE MECHANICS CH.7 GROUND per the RUN 24 pattern: pin_check_pmech7.py 75/75 ALL GREEN (the seven Worlds 7A-7G brute-forced, the honest friction surprises pinned: pulled-cylinder friction FORWARD 2.0 N, spool friction BACKWARD 2.25 N, the ladder H = 170sqrt3 = 294.449 N, tips-before-slides 13.0667 < 20.58), keys probed FREE vs the live 1,258-key bank (seven seats, spread >= 3, pairwise distinct), SPEC_CORE banked (the 23-title pool honestly folded to the 7-seat spine, 16 fold titles with evidence, helper families mech7A-G, the amendment-16 OVERLAP LAW added to the seat contract), gen_harnesses_pmech7.py emits v-mech701..707 (ENGINE green, P01 expected-red until the seats land); the wave rides next — no token in any file",
+      "filesChanged": 13,
+      "insertions": 1640,
+      "deletions": 18,
+      "files": [
+        {
+          "path": "docs/research/pmech-ch06-wip/audit/run26-battery.json",
+          "add": 325,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch06-wip/part-mech603.ts",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "docs/research/pmech-ch06-wip/part-mech605.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/pmech-ch07-wip/SPEC_CORE.md",
+          "add": 268,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch07-wip/gen_harnesses_pmech7.py",
+          "add": 252,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch07-wip/v-mech701.ts",
+          "add": 110,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch07-wip/v-mech702.ts",
+          "add": 113,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch07-wip/v-mech703.ts",
+          "add": 116,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch07-wip/v-mech704.ts",
+          "add": 112,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch07-wip/v-mech705.ts",
+          "add": 112,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch07-wip/v-mech706.ts",
+          "add": 110,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch07-wip/v-mech707.ts",
+          "add": 104,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/physics/mechanics/ch-06.ts",
+          "add": 9,
+          "del": 9
+        }
+      ]
+    },
+    {
+      "sha": "3c1d8a763b080d0d9d0e29696327d0330a3a8e6b",
+      "short": "3c1d8a76",
+      "date": "2027-01-01 22:29",
+      "message": "phys: RUN 26 — mechanics ch.7 'Rotational Dynamics' CLOSED COMPLETE 7 of 7 (the v9.11 whole-book law: the chapter is the book's next unit and the wave rode whole) — seven seats harness-green: 7.1 torque-inertia 6,160w key [0,0,1,1,3] / 7.2 axis-theorems 6,747w [0,1,0,0,3] / 7.3 rolling-craft 8,518w [0,2,1,0,0] / 7.4 angular-momentum 7,069w [0,2,3,2,2] / 7.5 rigid-equilibrium 6,727w [0,3,1,1,3] / 7.6 combined-trans-rot ~6,200w [0,3,2,3,3] ORCHESTRATOR DIRECT-WRITE per the v9.1 ladder (the seat died empty twice: wave-1 opus empty, fast-tier retry empty) / 7.7 rotation-register 6,371w [1,0,0,2,0] — the 23-title pool honestly folded to the 7-seat spine (16 fold titles retired from book.ts with evidence in SPEC_CORE); pin engine pin_check_pmech7.py 75/75 pre-prose (the honest friction surprises: pulled-cylinder friction FORWARD, spool friction BACKWARD, ladder H = 170sqrt3 = 294.449 N, tips-before-slides 13.0667 < 20.58); keys probed FREE vs the live 1,258-key bank (spread >= 3, pairwise distinct); assembler ch-07.ts 375,036 chars 89 consts disjoint + book.ts ch.7 planned -> complete (import chapter7, 16 planned titles retired); seats 7.3/7.4/7.6 photograph references honestly REMOVED pre-assembly (the raster splice did not fit the window — no promise without a photograph ships; the raster pair rides a later rider); gates: seven harnesses ALL GREEN (60 ENGINE + 168 PINS), scoped tsc tsconfig.pmech-ch07.json 0, eslint 0, lib:pack v85 +7 EXACTLY (1,265 written / 9,656,317 words) + lib:check PASS; the chapter live battery (routes/E2E/VLM/audit) rides RUN 27 DEBT-FIRST on the honest-deferral law; no token in any file",
+      "filesChanged": 12,
+      "insertions": 5648,
+      "deletions": 36,
+      "files": [
+        {
+          "path": "docs/research/pmech-ch07-wip/gen_harnesses_pmech7.py",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/pmech-ch07-wip/part-mech701.ts",
+          "add": 456,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch07-wip/part-mech702.ts",
+          "add": 450,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch07-wip/part-mech703.ts",
+          "add": 497,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch07-wip/part-mech704.ts",
+          "add": 466,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch07-wip/part-mech705.ts",
+          "add": 291,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch07-wip/part-mech706.ts",
+          "add": 269,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch07-wip/part-mech707.ts",
+          "add": 351,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch07-wip/v-mech703.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/physics/mechanics/book.ts",
+          "add": 3,
+          "del": 34
+        },
+        {
+          "path": "src/data/library/books/physics/mechanics/ch-07.ts",
+          "add": 2851,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.pmech-ch07.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 282,
+    "chaptersWritten": 283,
     "chaptersInProgress": 1,
-    "lessonsWritten": 1258,
-    "wordsAuthored": 9608627,
-    "termsDefined": 11115,
-    "quizItems": 6290,
-    "exerciseQuestions": 14647,
+    "lessonsWritten": 1265,
+    "wordsAuthored": 9656317,
+    "termsDefined": 11149,
+    "quizItems": 6325,
+    "exerciseQuestions": 14731,
     "blockTotals": {
-      "para": 29522,
-      "callout": 7729,
-      "heading": 8391,
-      "list": 1057,
-      "terms": 1582,
+      "para": 29726,
+      "callout": 7753,
+      "heading": 8444,
+      "list": 1064,
+      "terms": 1588,
       "image": 175,
-      "equation": 1390,
-      "figure": 4881,
-      "derivation": 1900,
-      "table": 2479,
-      "example": 4113,
-      "quiz": 1258,
-      "exercises": 1262,
+      "equation": 1391,
+      "figure": 4911,
+      "derivation": 1901,
+      "table": 2490,
+      "example": 4126,
+      "quiz": 1265,
+      "exercises": 1269,
       "formula": 3436,
       "algorithm": 603,
       "definition": 3,
