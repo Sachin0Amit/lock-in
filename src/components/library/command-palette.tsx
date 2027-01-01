@@ -19,11 +19,10 @@ import {
   BookOpenCheck,
   BookPlus,
   BrainCircuit,
+  Check,
   Library,
-  Moon,
   Search,
   Shuffle,
-  Sun,
 } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import {
@@ -45,6 +44,7 @@ import {
 import { paths, type SearchHit } from '@/data/library/derive'
 import { useLessonStubs } from '@/lib/library-client'
 import { useProgress } from './progress-store'
+import { SITE_THEMES } from './theme-switcher'
 
 export function CommandPalette({
   hideTrigger = false,
@@ -215,17 +215,35 @@ export function CommandPalette({
                         {completed && Object.keys(completed).length > 0 ? 'Explore' : 'Start'}
                       </CommandShortcut>
                     </CommandItem>
-                    <CommandItem
-                      value="action-theme"
-                      onSelect={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
-                    >
-                      {resolvedTheme === 'dark' ? (
-                        <Sun className="h-4 w-4" aria-hidden />
-                      ) : (
-                        <Moon className="h-4 w-4" aria-hidden />
-                      )}
-                      Toggle {resolvedTheme === 'dark' ? 'light' : 'dark'} mode
-                    </CommandItem>
+                  </CommandGroup>
+                  <CommandSeparator />
+                  <CommandGroup heading="Themes">
+                    {SITE_THEMES.map((t) => {
+                      const active = resolvedTheme === t.id
+                      return (
+                        <CommandItem
+                          key={t.id}
+                          value={`theme-${t.id}-${t.name}`}
+                          onSelect={() => {
+                            setTheme(t.id)
+                            close()
+                          }}
+                        >
+                          <span
+                            aria-hidden
+                            className="h-3.5 w-3.5 shrink-0 rounded-full border border-white/50 shadow-sm"
+                            style={{ background: t.swatch }}
+                          />
+                          <span className="min-w-0 truncate">
+                            {t.name}
+                            <span className="ml-1.5 text-xs text-muted-foreground">{t.subtitle}</span>
+                          </span>
+                          <CommandShortcut>
+                            {active ? <Check className="inline h-3.5 w-3.5 text-primary" aria-hidden /> : t.modeLabel}
+                          </CommandShortcut>
+                        </CommandItem>
+                      )
+                    })}
                   </CommandGroup>
                 </>
               )}

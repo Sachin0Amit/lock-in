@@ -23,14 +23,10 @@ import {
   BrainCircuit,
   Library,
   LogOut,
-  Moon,
   PlayCircle,
-  Sun,
   Target,
   Timer,
 } from 'lucide-react'
-import { useTheme } from 'next-themes'
-import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -44,6 +40,7 @@ import { useLessonStubs } from '@/lib/library-client'
 import { cn } from '@/lib/utils'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { CommandPalette } from './command-palette'
+import { ThemeSwitcher } from './theme-switcher'
 import { useProgress } from './progress-store'
 import { useAuth } from '@/components/builder/auth-store'
 import { useRevisionBadge } from '@/components/revision/revision-store'
@@ -64,24 +61,7 @@ function isNavItemActive(href: string, pathname: string): boolean {
 }
 
 function ThemeToggle() {
-  const { resolvedTheme, setTheme } = useTheme()
-  return (
-    <Tooltip delayDuration={250}>
-      <TooltipTrigger asChild>
-        <Button
-          variant="outline"
-          size="icon"
-          className="glass-control h-9 w-9 shrink-0 rounded-full border-0 sm:h-10 sm:w-10"
-          aria-label="Toggle dark mode"
-          onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
-        >
-          <Sun className="hidden h-4 w-4 dark:block" aria-hidden />
-          <Moon className="h-4 w-4 dark:hidden" aria-hidden />
-        </Button>
-      </TooltipTrigger>
-      <TooltipContent side="right">Toggle theme</TooltipContent>
-    </Tooltip>
-  )
+  return <ThemeSwitcher side="right" align="end" />
 }
 
 function AccountChip() {
@@ -200,7 +180,7 @@ export function SiteHeader() {
           <Link
             href={paths.home()}
             aria-label="LockIn Library home"
-            className="pointer-events-auto flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[oklch(0.65_0.19_242)] via-[oklch(0.56_0.22_256)] to-[oklch(0.47_0.21_268)] text-white shadow-[inset_0_1px_0_0_oklch(1_0_0/0.65),0_8px_18px_-4px_oklch(0.54_0.22_256/0.55)] transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-[1.06] active:scale-[0.94] sm:h-11 sm:w-11"
+            className="brand-orb pointer-events-auto flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-[1.06] active:scale-[0.94] sm:h-11 sm:w-11"
           >
             <Library className="h-4 w-4 sm:h-[18px] sm:w-[18px]" aria-hidden />
           </Link>
@@ -299,7 +279,7 @@ export function SiteFooter({ firstBookId = 'foundation-mathematics' }: { firstBo
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-[minmax(0,1fr)_auto]">
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[oklch(0.65_0.19_242)] via-[oklch(0.56_0.22_256)] to-[oklch(0.47_0.21_268)] text-white shadow-[inset_0_1px_0_0_oklch(1_0_0/0.55),0_4px_12px_-4px_oklch(0.54_0.22_256/0.5)]">
+              <span className="brand-orb flex h-8 w-8 items-center justify-center rounded-xl text-white">
                 <Library className="h-3.5 w-3.5" aria-hidden />
               </span>
               <span className="font-reading text-base font-bold tracking-tight">

@@ -58,6 +58,7 @@ export default async function RootLayout({
       >
         <ThemeProvider
           attribute="class"
+          themes={["light", "parchment", "dark", "emerald"]}
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange

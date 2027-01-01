@@ -26,12 +26,9 @@ import {
   ExternalLink,
   ListTree,
   Minus,
-  Moon,
   Plus,
   RotateCcw,
-  Sun,
 } from 'lucide-react'
-import { useTheme } from 'next-themes'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
@@ -42,6 +39,7 @@ import { RichText } from './math'
 import { OnThisPage } from './on-this-page'
 import { useProgress } from './progress-store'
 import { ReadingProgress } from './reading-progress'
+import { ThemeSwitcher } from './theme-switcher'
 import { HighlighterLayer, HighlightsPanel } from './highlight-layer'
 import { StickyLayer, StickyPanel } from './sticky-layer'
 import { useLedgerSync } from '@/components/revision/use-ledger-sync'
@@ -59,7 +57,6 @@ interface Props {
 
 export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Props) {
   const router = useRouter()
-  const { resolvedTheme, setTheme } = useTheme()
   const { book, chapter, lesson, words, readMins } = ref_
   const headings = lessonHeadings(lesson)
   /* the reading pane — the highlighter's whole world: selection palette,
@@ -238,21 +235,7 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
         <TooltipContent side="left">{completed ? 'Completed (C)' : 'Mark complete (C)'}</TooltipContent>
       </Tooltip>
 
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-8 w-8 rounded-full"
-            onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
-            aria-label="Toggle dark mode"
-          >
-            <Sun className="hidden h-3.5 w-3.5 dark:block" aria-hidden />
-            <Moon className="h-3.5 w-3.5 dark:hidden" aria-hidden />
-          </Button>
-        </TooltipTrigger>
-        <TooltipContent side="left">Toggle theme</TooltipContent>
-      </Tooltip>
+      <ThemeSwitcher side="left" align="end" variant="ghost" />
     </nav>
   )
 

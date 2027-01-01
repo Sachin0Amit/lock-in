@@ -89,7 +89,7 @@ function ShelfVisual({ snapshot }: { snapshot: LibrarySnapshot }) {
         ))}
       </div>
       {/* the shelf itself */}
-      <div className="relative mt-3.5 h-2.5 rounded-full bg-gradient-to-r from-[oklch(0.62_0.16_244/0.55)] via-[oklch(0.56_0.22_256/0.92)] to-[oklch(0.62_0.14_210/0.55)] shadow-[inset_0_1px_0_oklch(1_0_0/0.55),0_6px_16px_-3px_oklch(0.54_0.22_256/0.45)]" />
+      <div className="shelf-glow-bar relative mt-3.5 h-2.5 rounded-full" />
       <p className="glass-pill relative mx-auto mt-3.5 w-fit px-3 py-1 text-center text-[11px] leading-4 text-muted-foreground">
         One shelf is live — {planned.length} more being written, one chapter at a time.
       </p>
@@ -123,7 +123,7 @@ function Hero({ snapshot }: { snapshot: LibrarySnapshot }) {
           <h1 className="font-reading text-4xl font-bold leading-[1.06] tracking-[-0.025em] sm:text-5xl lg:text-[3.35rem]">
             Every subject,
             <br />
-            <span className="bg-gradient-to-r from-[oklch(0.46_0.22_258)] via-[oklch(0.54_0.21_246)] to-[oklch(0.46_0.16_210)] bg-clip-text text-transparent dark:from-[oklch(0.84_0.14_235)] dark:via-[oklch(0.75_0.175_248)] dark:to-[oklch(0.78_0.13_202)]">
+            <span className="hero-accent-text bg-clip-text text-transparent">
               from absolute zero to mastery.
             </span>
           </h1>

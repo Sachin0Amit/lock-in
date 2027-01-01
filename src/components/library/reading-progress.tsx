@@ -17,7 +17,7 @@ export function ReadingProgress() {
     <motion.div
       aria-hidden
       style={{ scaleX }}
-      className="fixed left-0 right-0 top-0 z-50 h-[2.5px] origin-left bg-gradient-to-r from-[oklch(0.56_0.22_256)] via-[oklch(0.68_0.16_215)] to-[oklch(0.76_0.14_195)] shadow-[0_0_12px_oklch(0.6_0.2_235/0.6)]"
+      className="reading-progress-bar fixed left-0 right-0 top-0 z-50 h-[2.5px] origin-left"
     />
   )
 }

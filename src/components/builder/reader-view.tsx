@@ -27,17 +27,14 @@ import {
   ListTree,
   Loader2,
   Minus,
-  Moon,
   NotebookPen,
   PanelLeftClose,
   PanelLeftOpen,
   Plus,
   RefreshCw,
   Search,
-  Sun,
   Trash2,
 } from 'lucide-react'
-import { useTheme } from 'next-themes'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -66,6 +63,7 @@ import { BlockRenderer } from '@/components/library/blocks'
 import { RichText } from '@/components/library/math'
 import { useProgress } from '@/components/library/progress-store'
 import { ReadingProgress } from '@/components/library/reading-progress'
+import { ThemeSwitcher } from '@/components/library/theme-switcher'
 import { useRecordInfo } from './record-info'
 import { useLedgerSync } from '@/components/revision/use-ledger-sync'
 
@@ -78,7 +76,6 @@ interface FlatItem {
 export function ReaderView() {
   const { bookId } = useParams<{ bookId: string }>()
   const router = useRouter()
-  const { resolvedTheme, setTheme } = useTheme()
   const searchParams = useSearchParams()
   const { toast } = useToast()
   const { syncLessonComplete } = useLedgerSync()
@@ -404,16 +401,7 @@ export function ReaderView() {
         <Minus className="h-3.5 w-3.5" aria-hidden />
       </Button>
       <span className="mx-0.5 h-5 w-px bg-foreground/15 lg:mx-0 lg:my-0.5 lg:h-px lg:w-5" aria-hidden />
-      <Button
-        variant="ghost"
-        size="icon"
-        className="h-8 w-8 rounded-full"
-        onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
-        aria-label="Toggle dark mode"
-      >
-        <Sun className="hidden h-3.5 w-3.5 dark:block" aria-hidden />
-        <Moon className="h-3.5 w-3.5 dark:hidden" aria-hidden />
-      </Button>
+      <ThemeSwitcher side="left" align="end" variant="ghost" />
     </nav>
   )
 
