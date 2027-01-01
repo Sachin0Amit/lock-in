@@ -1,0 +1,94 @@
+lesson_6.2
+{
+ "number": "6.2",
+ "title": "Analysis of Clocked Sequential Circuits",
+ "id": "dld-analysis-sequential-circuits",
+ "prereq": [
+  "dld-flip-flops-triggering",
+  "dld-canonical-standard-forms",
+  "dld-map-method-two-three-vars"
+ ],
+ "sources": [
+  "cs-dld-mano-ch6",
+  "cs-dld-nptel-seq"
+ ],
+ "concepts": [
+  "analysis as design run backwards: the four instruments",
+  "the double-1 detector flagship DA=xB, DB=x, y=xB and its 8-row state table",
+  "the state diagram with input/output edge labels and the Mealy reading",
+  "state equations as minterm censuses over (A,B,x)",
+  "the XOR machine JA=KA=x, JB=KB=A: A(t+1) = x XOR A",
+  "the two-letter flip-flop input function convention",
+  "Mealy versus Moore: the 3-state re-encode and the one-clock shift",
+  "unreachable states as synthesis don\u2019t-cares"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>terms>callout>heading>para>figure>para>example>table>para>callout>heading>para>figure>para>callout>para>para>heading>para>para>derivation>para>equation>equation>equation>callout>formula>para>callout>heading>para>para>formula>example>table>para>para>figure>para>callout>heading>para>para>para>figure>para>list>para>heading>para>terms>formula>para>example>table>para>figure>para>figure>table>callout>heading>para>algorithm>figure>para>para>callout>heading>para>para>para>para>para>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 9,
+  "para": 35,
+  "terms": 2,
+  "callout": 9,
+  "figure": 7,
+  "example": 3,
+  "table": 4,
+  "derivation": 1,
+  "equation": 3,
+  "formula": 3,
+  "list": 1,
+  "algorithm": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "efd552daa634fe43",
+  "93e5ffaa0db1440d",
+  "532b57fcfdf51a29",
+  "cc468e05838f2dd0",
+  "eb347cb095cf3982",
+  "299274283d3fb379",
+  "4d25349e501a4bdc"
+ ],
+ "quizKeys": [
+  1,
+  3,
+  0,
+  2,
+  4
+ ],
+ "exerciseAnswers": [
+  "Present states during the pulses: $00, 00, 01, 11, 00, 01, 11$; outputs $0,0,1,0,0,1,1$; after pulse 7 the state is $11$ \u2014 the full state list $00, 00, 01, 11, 00, 01, 11, 11$ including reset.",
+  "$y = 0,1,1,1$; the states walk $00 \\to 01 \\to 11 \\to 11 \\to 11$.",
+  "Moore outputs $0,0,0,1,0,0,1$ \u2014 the Mealy pattern $0,0,1,0,0,1,1$ arriving one clock later.",
+  "$A(t+1) = xB$, $B(t+1) = x$, $y = xB$ \u2014 one vertical pair (twice) and one full column.",
+  "From 10 the wired machine goes to $00$ (when $x = 0$) or $01$ (when $x = 1$), both with $y = 0$; the rows are don\u2019t-cares for synthesis as long as the reset to 00 is guaranteed.",
+  "Under $x = 1$: the closed cycle $00 \\to 10 \\to 01 \\to 11 \\to 00$; under $x = 0$: self-loops on $00$ and $01$, with $10$ and $11$ exchanging."
+ ],
+ "termNames": [
+  "State table",
+  "State diagram",
+  "State equation",
+  "Flip-flop input function",
+  "Mealy machine",
+  "Moore machine"
+ ],
+ "tableShapes": [
+  [
+   4,
+   8
+  ],
+  [
+   3,
+   8
+  ],
+  [
+   5,
+   3
+  ],
+  [
+   3,
+   5
+  ]
+ ],
+ "words": 9641
+}

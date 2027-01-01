@@ -1,0 +1,99 @@
+lesson_6.R
+{
+ "number": "6.R",
+ "title": "Unit 6 Completion Review",
+ "id": "dld-unit-6-completion-review",
+ "prereq": [
+  "dld-flip-flops-triggering",
+  "dld-analysis-sequential-circuits",
+  "dld-state-reduction-assignment",
+  "dld-counter-design-procedure"
+ ],
+ "sources": [
+  "cs-dld-mano-ch6",
+  "cs-dld-nptel-seq"
+ ],
+ "concepts": [
+  "the unit census: five seats, five engine-verified flagships",
+  "the concept map: latch to characteristic table to state equation to design pipeline",
+  "the XOR bloodline from 4.5 through the checkerboard to the reflected-Gray cycle",
+  "the don\u2032t-care craft across 3.4, unused codes and unused states",
+  "the self-test ladder: L1 recall, L2 combine, L3 synthesize",
+  "the spaced-repetition schedule: two forgettables against two keepers",
+  "the doorstep to registers, counters and the memory unit"
+ ],
+ "objectivesCount": 4,
+ "blockKindSeq": "heading>para>para>heading>para>figure>para>para>formula>para>para>para>para>para>derivation>formula>para>table>para>para>table>example>heading>para>figure>para>callout>para>para>para>para>callout>terms>heading>para>para>callout>table>para>formula>example>example>table>example>example>para>figure>para>example>example>example>example>para>example>example>para>heading>para>para>para>callout>table>para>heading>para>para>para>callout>list>callout>heading>para>table>para>figure>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 7,
+  "para": 36,
+  "figure": 4,
+  "formula": 3,
+  "derivation": 1,
+  "table": 6,
+  "example": 11,
+  "callout": 6,
+  "terms": 1,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "a8d16fcc3662187c",
+  "d2d1e5e7a85be6fd",
+  "123706fb713b902e",
+  "54c0e6b21cf7747a"
+ ],
+ "quizKeys": [
+  4,
+  2,
+  0,
+  1,
+  3
+ ],
+ "exerciseAnswers": [
+  "$Q(t+1) = 1$ on the row $(J,K,Q) = (1,1,0)$ \u2014 the flip-flop toggles.",
+  "SR\u2192T: $S = TQ'$, $R = TQ$; SR\u2192JK: $S = JQ'$, $R = KQ$.",
+  "3, 140, 420, 840 for the four cases in order.",
+  "The $p_3 = 11$, $p_5 = 10$ swap wins at 10 literals \u2014 the coding IS logic.",
+  "States 00 00 01 11 00 01 11 11; outputs $0,0,1,0,0,1,1$; $y$ fires on the second and later pulses of every run of 1s.",
+  "The six JK equations above \u2014 10 literals, zero external inverters, self-correcting from both unused states in one pulse; the D route matches the behavior at 13.",
+  "Drill the census and the pricing table on days 1, 3 and 7; cold-test the detector and the cycle once on day 7; demote any keeper that fails the cold test."
+ ],
+ "termNames": [
+  "Characteristic equation",
+  "State equation",
+  "Excitation table",
+  "Equivalence (reduction)",
+  "Assignment orbit",
+  "Lockout",
+  "Mod-N counter"
+ ],
+ "tableShapes": [
+  [
+   6,
+   3
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   3,
+   10
+  ],
+  [
+   5,
+   4
+  ],
+  [
+   5,
+   4
+  ],
+  [
+   2,
+   10
+  ]
+ ],
+ "words": 12442
+}

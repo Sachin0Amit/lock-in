@@ -1,0 +1,186 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Digital Logic Design - chapter 6 "Sequential Logic" (whole-chapter
+ * 5-of-5: CS RUN 29, 2026-12-07 — opened at lesson 1 and closed in one run
+ * by the single-part swarm: fifteen part files landed in waves 1-3 plus a
+ * four-part re-authoring wave after a sandbox incident lost seat 6.1 and
+ * 6.2b; the orchestrator authored part-dld62-a itself after repeated
+ * gateway timeouts on that seat. The pins engine ALL GREEN first
+ * (scripts/pins_dld6.py -> pins-dld6.txt): the latch fixed-point laws,
+ * the characteristic censuses, the 8-route conversion census, the
+ * race-around witness, the double-1 detector (DA=xB, DB=x, y=xB), the
+ * XOR machine (JA=KA=x, JB=KB=A), the 6-to-4 reduction that saves a
+ * flip-flop, the 3/140/420/840 orbit census, the 15/10/13 pricing table,
+ * the 16/16 T law, the reflected-Gray 6-state JK counter (J2=Q1Q0,
+ * K2=Q1'Q0', J1=Q0, K1=Q1Q0', J0=Q2', K0=Q2Q1) with one-pulse
+ * self-correction 010->001 and 101->111, and its D-route trio. Chapter 6
+ * COMPLETE: 6.1, 6.2, 6.3, 6.4, 6.R = 35 lessons in the book. Chapter 7
+ * "Registers, Counters and the Memory Unit" is next per the CS pointer.
+ *
+ * PROVENANCE: ground = cs-dld-mano-ch6 (Mano, Digital Logic and Computer
+ * Design, ch.6 'Synchronous Sequential Logic' — Drive cs-14, real book;
+ * extract docs/research/dld-ch06-wip/mano-ch6-ref.txt, PDF pp.192-241 =
+ * book pp.178-227, 4,913 lines) and cs-dld-nptel-seq (NPTEL 'Digital
+ * Circuits and Systems', Prof. S. Srinivasan, IIT Madras, course
+ * 117106086, lectures L23-L34 + L41-L43 sequential census — internet,
+ * logged in SOURCE_LOG.md) — both logged in docs/project/SOURCE_LOG.md.
+ * STUDY-NEVER-REPRODUCE absolute: every roster, figure, quiz item and
+ * exercise below is OUR OWN, engine-pinned in scripts/pins_dld6.py and
+ * closed per-lesson by the Z census (verify-cs-dld-ch06.ts).
+ */
+// ==================== seat 61 — part-dld61-a.ts ====================
+
+// ---------------------------------------------------------------------------
+// Seat 6.1 — part A (sections 1-2): the memoryless ceiling; the SR latch
+// defined. CS RUN 29 swarm. Carries the two part-A SVG builders
+// (dld61SRLatchSvg, dld61TriptychSvg — the triptych itself is PLACED by
+// part B, section 4; part A only defines the builder).
+// ---------------------------------------------------------------------------
+
+export function dld61SRLatchSvg(): string {
+  const ink = '#1e293b'
+  const muted = '#64748b'
+  const accent = '#2563eb'
+  const accent2 = '#7c3aed'
+  const success = '#059669'
+  const danger = '#dc2626'
+  const grid = '#94a3b8'
+  const halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"'
+  let s = ''
+  s += `<svg viewBox="0 0 660 292" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="The cross-coupled NOR SR latch with its four-row census. The set input S and the feedback from Q enter the top NOR gate, which drives the complement output Q-prime; the reset input R and the feedback from Q-prime enter the bottom gate, which drives Q. The two violet feedback wires cross in the middle without touching. The census strip lists set, clear, hold and invalid.">`
+  // panel titles
+  s += `<text x="170" y="46" text-anchor="middle" font-size="12.5" font-weight="600" fill="${ink}" ${halo}>the cross-coupled cell</text>`
+  s += `<text x="506" y="46" text-anchor="middle" font-size="12.5" font-weight="600" fill="${ink}" ${halo}>all four input pairs</text>`
+  // the two NOR gates (OR shape + inverting bubble)
+  s += `<path d="M 120 58 Q 162 58 196 85 Q 162 112 120 112 Q 133 85 120 58 Z" fill="${accent}" fill-opacity="0.08" stroke="${accent}" stroke-width="1.8"></path>`
+  s += `<circle cx="201.5" cy="85" r="5.5" fill="${accent}" fill-opacity="0.08" stroke="${accent}" stroke-width="1.6"></circle>`
+  s += `<text x="156" y="89" text-anchor="middle" font-size="12" fill="${ink}" ${halo}>NOR</text>`
+  s += `<path d="M 120 196 Q 162 196 196 223 Q 162 250 120 250 Q 133 223 120 196 Z" fill="${accent}" fill-opacity="0.08" stroke="${accent}" stroke-width="1.8"></path>`
+  s += `<circle cx="201.5" cy="223" r="5.5" fill="${accent}" fill-opacity="0.08" stroke="${accent}" stroke-width="1.6"></circle>`
+  s += `<text x="156" y="227" text-anchor="middle" font-size="12" fill="${ink}" ${halo}>NOR</text>`
+  // external inputs
+  s += `<line x1="18" y1="73" x2="128" y2="73" stroke="${ink}" stroke-width="1.6"></line>`
+  s += `<text x="13" y="78" text-anchor="middle" font-size="13" fill="${ink}" ${halo}>S</text>`
+  s += `<line x1="18" y1="235" x2="128" y2="235" stroke="${ink}" stroke-width="1.6"></line>`
+  s += `<text x="13" y="240" text-anchor="middle" font-size="13" fill="${ink}" ${halo}>R</text>`
+  // outputs with feedback branch dots
+  s += `<line x1="207" y1="85" x2="312" y2="85" stroke="${ink}" stroke-width="1.6"></line>`
+  s += `<text x="318" y="89" text-anchor="middle" font-size="13" fill="${ink}" ${halo}>Q′</text>`
+  s += `<circle cx="246" cy="85" r="3" fill="${ink}"></circle>`
+  s += `<line x1="207" y1="223" x2="312" y2="223" stroke="${ink}" stroke-width="1.6"></line>`
+  s += `<text x="318" y="227" text-anchor="middle" font-size="13" fill="${ink}" ${halo}>Q</text>`
+  s += `<circle cx="266" cy="223" r="3" fill="${ink}"></circle>`
+  // the cross-coupled feedback (violet): Q′ loops to the bottom gate, Q loops to the top gate
+  s += `<path d="M 246 85 V 148 H 94 V 211 H 128" fill="none" stroke="${accent2}" stroke-width="1.6"></path>`
+  s += `<path d="M 266 223 V 160 H 108 V 97 H 128" fill="none" stroke="${accent2}" stroke-width="1.6"></path>`
+  s += `<text x="140" y="138" font-size="10" font-style="italic" fill="${muted}" ${halo}>the feedback cross</text>`
+  // ---- the census strip ----
+  s += `<rect x="368" y="136" width="276" height="24" fill="${success}" fill-opacity="0.08"></rect>`
+  s += `<rect x="368" y="160" width="276" height="24" fill="${danger}" fill-opacity="0.08"></rect>`
+  s += `<rect x="368" y="64" width="276" height="120" fill="none" stroke="${ink}" stroke-width="1.2"></rect>`
+  s += `<line x1="368" y1="88" x2="644" y2="88" stroke="${grid}" stroke-width="0.8"></line>`
+  s += `<line x1="368" y1="112" x2="644" y2="112" stroke="${grid}" stroke-width="0.8"></line>`
+  s += `<line x1="368" y1="136" x2="644" y2="136" stroke="${grid}" stroke-width="0.8"></line>`
+  s += `<line x1="368" y1="160" x2="644" y2="160" stroke="${grid}" stroke-width="0.8"></line>`
+  s += `<line x1="400" y1="64" x2="400" y2="184" stroke="${grid}" stroke-width="0.8"></line>`
+  s += `<line x1="432" y1="64" x2="432" y2="184" stroke="${grid}" stroke-width="0.8"></line>`
+  s += `<line x1="476" y1="64" x2="476" y2="184" stroke="${grid}" stroke-width="0.8"></line>`
+  s += `<line x1="524" y1="64" x2="524" y2="184" stroke="${grid}" stroke-width="0.8"></line>`
+  // headers
+  s += `<text x="384" y="80" text-anchor="middle" font-size="12" fill="${ink}" ${halo}>S</text>`
+  s += `<text x="416" y="80" text-anchor="middle" font-size="12" fill="${ink}" ${halo}>R</text>`
+  s += `<text x="454" y="80" text-anchor="middle" font-size="12" fill="${ink}" ${halo}>Q</text>`
+  s += `<text x="500" y="80" text-anchor="middle" font-size="12" fill="${ink}" ${halo}>Q′</text>`
+  s += `<text x="584" y="80" text-anchor="middle" font-size="11.5" fill="${ink}" ${halo}>what the latch does</text>`
+  // row 1: set
+  s += `<text x="384" y="104" text-anchor="middle" font-size="12" fill="${ink}" ${halo}>1</text>`
+  s += `<text x="416" y="104" text-anchor="middle" font-size="12" fill="${ink}" ${halo}>0</text>`
+  s += `<text x="454" y="104" text-anchor="middle" font-size="12" fill="${ink}" ${halo}>1</text>`
+  s += `<text x="500" y="104" text-anchor="middle" font-size="12" fill="${ink}" ${halo}>0</text>`
+  s += `<text x="584" y="104" text-anchor="middle" font-size="11.5" fill="${ink}" ${halo}>set — Q goes to 1</text>`
+  // row 2: clear
+  s += `<text x="384" y="128" text-anchor="middle" font-size="12" fill="${ink}" ${halo}>0</text>`
+  s += `<text x="416" y="128" text-anchor="middle" font-size="12" fill="${ink}" ${halo}>1</text>`
+  s += `<text x="454" y="128" text-anchor="middle" font-size="12" fill="${ink}" ${halo}>0</text>`
+  s += `<text x="500" y="128" text-anchor="middle" font-size="12" fill="${ink}" ${halo}>1</text>`
+  s += `<text x="584" y="128" text-anchor="middle" font-size="11.5" fill="${ink}" ${halo}>clear — Q goes to 0</text>`
+  // row 3: hold
+  s += `<text x="384" y="152" text-anchor="middle" font-size="12" fill="${ink}" ${halo}>0</text>`
+  s += `<text x="416" y="152" text-anchor="middle" font-size="12" fill="${ink}" ${halo}>0</text>`
+  s += `<text x="454" y="152" text-anchor="middle" font-size="12" fill="${success}" ${halo}>Q<tspan dy="3" font-size="9">0</tspan></text>`
+  s += `<text x="500" y="152" text-anchor="middle" font-size="12" fill="${success}" ${halo}>Q′<tspan dy="3" font-size="9">0</tspan></text>`
+  s += `<text x="584" y="152" text-anchor="middle" font-size="11.5" fill="${success}" ${halo}>hold — the bit stays</text>`
+  // row 4: invalid
+  s += `<text x="384" y="176" text-anchor="middle" font-size="12" fill="${ink}" ${halo}>1</text>`
+  s += `<text x="416" y="176" text-anchor="middle" font-size="12" fill="${ink}" ${halo}>1</text>`
+  s += `<text x="454" y="176" text-anchor="middle" font-size="12" fill="${danger}" ${halo}>0</text>`
+  s += `<text x="500" y="176" text-anchor="middle" font-size="12" fill="${danger}" ${halo}>0</text>`
+  s += `<text x="584" y="176" text-anchor="middle" font-size="11.5" fill="${danger}" ${halo}>invalid — Q = Q′ = 0</text>`
+  // strip notes
+  s += `<text x="506" y="206" text-anchor="middle" font-size="11" font-style="italic" fill="${success}" ${halo}>the hold row is where the memory lives</text>`
+  s += `<text x="506" y="224" text-anchor="middle" font-size="11" font-style="italic" fill="${danger}" ${halo}>the invalid row is forbidden — see the release race</text>`
+  // legend
+  s += `<text x="330" y="274" text-anchor="middle" font-size="10.5" fill="${muted}" ${halo}>dot = connection · plain crossing = no connection</text>`
+  s += `</svg>`
+  return s
+}
+
+export function dld61TriptychSvg(): string {
+  const ink = '#1e293b'
+  const muted = '#64748b'
+  const accent = '#2563eb'
+  const accent2 = '#7c3aed'
+  const success = '#059669'
+  const danger = '#dc2626'
+  const warn = '#d97706'
+  const halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"'
+  let s = ''
+  s += `<svg viewBox="0 0 702 576" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="Three stacked timing panels. Panel 1, level-triggered with J and K equal to 1: while CP stays high, Q toggles every propagation delay, racing 1, 0, 1, 0, 1. Panel 2, master-slave: master Y flips at the positive edge and slave Q copies at the negative edge; the timeline of CP, master Y, slave Q reads 000, 110, 110, 011, 011. Panel 3, edge-triggered: Q samples D once at the rising edge and ignores D’s mid-pulse change.">`
+  // ---------- panel 1: the race-around ----------
+  s += `<text x="20" y="30" font-size="12.5" font-weight="600" fill="${ink}" ${halo}>1 · Level-triggered — the race-around (J = K = 1)</text>`
+  s += `<rect x="150" y="36" width="380" height="108" fill="${danger}" fill-opacity="0.06"></rect>`
+  s += `<text x="340" y="46" text-anchor="middle" font-size="10" fill="${danger}" ${halo}>the racing window — CP high</text>`
+  s += `<path d="M 104 74 H 150 V 50 H 530 V 74 H 648" fill="none" stroke="${ink}" stroke-width="1.6"></path>`
+  s += `<path d="M 104 132 H 208 V 108 H 266 V 132 H 324 V 108 H 382 V 132 H 440 V 108 H 498 V 132 H 648" fill="none" stroke="${danger}" stroke-width="1.6"></path>`
+  s += `<text x="94" y="66" text-anchor="end" font-size="12" fill="${ink}" ${halo}>CP</text>`
+  s += `<text x="94" y="124" text-anchor="end" font-size="12" fill="${ink}" ${halo}>Q</text>`
+  const deltas: [number, string][] = [[208, 'Δ'], [266, '2Δ'], [324, '3Δ'], [382, '4Δ'], [440, '5Δ'], [498, '6Δ']]
+  for (const [x, t] of deltas) {
+    s += `<text x="${x}" y="90" text-anchor="middle" font-size="9.5" fill="${muted}" ${halo}>${t}</text>`
+  }
+  s += `<text x="104" y="158" font-size="11" fill="${ink}" ${halo}>after Δ, 2Δ, …, 5Δ the witness reads Q = 1, 0, 1, 0, 1 — and it is still racing</text>`
+  s += `<text x="104" y="172" font-size="11" font-style="italic" fill="${muted}" ${halo}>the final value depends on how long CP stayed high</text>`
+  s += `<line x1="20" y1="184" x2="660" y2="184" stroke="${muted}" stroke-width="1" stroke-dasharray="4 4"></line>`
+  // ---------- panel 2: master-slave ----------
+  s += `<text x="20" y="202" font-size="12.5" font-weight="600" fill="${ink}" ${halo}>2 · Master-slave — sample on the rise, copy on the fall</text>`
+  s += `<line x1="150" y1="212" x2="150" y2="344" stroke="${muted}" stroke-width="1" stroke-dasharray="3 4"></line>`
+  s += `<line x1="330" y1="212" x2="330" y2="344" stroke="${muted}" stroke-width="1" stroke-dasharray="3 4"></line>`
+  s += `<path d="M 104 244 H 150 V 220 H 330 V 244 H 648" fill="none" stroke="${ink}" stroke-width="1.6"></path>`
+  s += `<path d="M 104 290 H 150 V 266 H 648" fill="none" stroke="${accent2}" stroke-width="1.6"></path>`
+  s += `<path d="M 104 336 H 330 V 312 H 648" fill="none" stroke="${success}" stroke-width="1.6"></path>`
+  s += `<text x="94" y="236" text-anchor="end" font-size="12" fill="${ink}" ${halo}>CP</text>`
+  s += `<text x="94" y="282" text-anchor="end" font-size="12" fill="${ink}" ${halo}>master Y</text>`
+  s += `<text x="94" y="328" text-anchor="end" font-size="12" fill="${ink}" ${halo}>slave Q</text>`
+  s += `<text x="160" y="260" font-size="10.5" fill="${accent2}" ${halo}>master samples</text>`
+  s += `<text x="340" y="306" font-size="10.5" fill="${success}" ${halo}>slave copies</text>`
+  s += `<text x="104" y="358" font-size="11" fill="${ink}" ${halo}>(CP, master Y, slave Q) = 000 → 110 → 110 → 011 → 011 — one transition per pulse</text>`
+  s += `<text x="104" y="372" font-size="11" font-style="italic" fill="${muted}" ${halo}>the master samples at the positive edge; the slave copies at the negative edge</text>`
+  s += `<line x1="20" y1="384" x2="660" y2="384" stroke="${muted}" stroke-width="1" stroke-dasharray="4 4"></line>`
+  // ---------- panel 3: edge-triggered ----------
+  s += `<text x="20" y="402" font-size="12.5" font-weight="600" fill="${ink}" ${halo}>3 · Edge-triggered — the edge is the whole event</text>`
+  s += `<line x1="150" y1="412" x2="150" y2="542" stroke="${muted}" stroke-width="1" stroke-dasharray="3 4"></line>`
+  s += `<line x1="230" y1="462" x2="230" y2="542" stroke="${warn}" stroke-width="1" stroke-dasharray="3 4"></line>`
+  s += `<path d="M 104 446 H 150 V 422 H 300 V 446 H 648" fill="none" stroke="${ink}" stroke-width="1.6"></path>`
+  s += `<path d="M 104 468 H 230 V 492 H 648" fill="none" stroke="${accent2}" stroke-width="1.6"></path>`
+  s += `<path d="M 104 538 H 150 V 514 H 648" fill="none" stroke="${success}" stroke-width="1.6"></path>`
+  s += `<text x="94" y="438" text-anchor="end" font-size="12" fill="${ink}" ${halo}>CP</text>`
+  s += `<text x="94" y="484" text-anchor="end" font-size="12" fill="${ink}" ${halo}>D input</text>`
+  s += `<text x="94" y="530" text-anchor="end" font-size="12" fill="${ink}" ${halo}>Q</text>`
+  s += `<text x="160" y="507" font-size="10" fill="${accent}" ${halo}>the sample</text>`
+  s += `<text x="238" y="507" font-size="10" fill="${warn}" ${halo}>mid-pulse change — ignored</text>`
+  s += `<text x="104" y="560" font-size="11" fill="${ink}" ${halo}>the transition is the whole event: Q samples D once, at the edge — mid-pulse input changes are locked out</text>`
+  s += `</svg>`
+  return s
+}
+

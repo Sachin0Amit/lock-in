@@ -1,0 +1,17 @@
+
+export const chapter6: Chapter = {
+  number: 6,
+  slug: 'sequential-logic',
+  title: 'Sequential Logic',
+  summary:
+    'Now the circuits learn to remember. Flip-flops are the little boxes that hold one bit (SR, JK, D, T — and the clock edge that keeps them honest). Analysis reads a machine forwards; state reduction shrinks it; state assignment names its states cheaply. Then the whole arrow runs backwards: excitation tables, six maps, and a counter that hops its ring one pulse at a time — with the unused-state audit that keeps it from ever getting lost.',
+  status: 'complete',
+  lessons: [
+    lesson61,
+  lesson62,
+  lesson63,
+  lesson64,
+  lesson6R,
+  ],
+  plannedLessons: [],
+}

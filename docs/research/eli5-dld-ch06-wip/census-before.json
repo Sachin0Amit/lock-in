@@ -1,0 +1,557 @@
+{
+ "chapter": {
+  "number": 6,
+  "slug": "sequential-logic",
+  "title": "Sequential Logic",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_6.1": {
+  "number": "6.1",
+  "title": "Flip-Flops and Their Triggering",
+  "id": "dld-flip-flops-triggering",
+  "prereq": [
+   "dld-gate-census-ic-families",
+   "dld-nand-nor-implementation",
+   "dld-rom-pla-logic-as-memory"
+  ],
+  "sources": [
+   "cs-dld-mano-ch6",
+   "cs-dld-nptel-seq"
+  ],
+  "concepts": [
+   "the memoryless ceiling: why combinational machines cannot remember",
+   "the sequential block diagram: combinational circuit plus memory elements plus the feedback path",
+   "the SR latch from cross-coupled NOR and NAND gates and its forbidden pair",
+   "the clocked family census: RS, D, JK and T characteristic tables and equations",
+   "the race-around condition and its three cures: pulse-width discipline, master-slave, edge triggering",
+   "direct asynchronous preset and clear: the master-reset ritual",
+   "the 8-route flip-flop conversion census: gate by Q or feed the XOR"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>para>para>callout>terms>para>heading>para>figure>para>derivation>table>para>example>callout>para>table>para>terms>heading>para>para>para>callout>para>heading>para>callout>para>table>derivation>equation>para>para>para>table>para>derivation>table>para>table>figure>para>formula>callout>heading>para>table>para>callout>list>para>para>figure>derivation>para>para>figure>para>callout>para>terms>heading>para>para>table>figure>para>para>terms>callout>heading>para>algorithm>callout>table>para>example>figure>para>table>para>para>para>para>para>callout>formula>formula>heading>para>para>callout>heading>quiz>heading>exercises",
+  "blockCounts": {
+   "heading": 10,
+   "para": 44,
+   "callout": 11,
+   "terms": 4,
+   "figure": 6,
+   "derivation": 4,
+   "table": 10,
+   "example": 2,
+   "equation": 1,
+   "formula": 3,
+   "list": 1,
+   "algorithm": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "c713c6a6634bfb50",
+   "df3a2333806d906b",
+   "36076932e5ff32d1",
+   "ac120fe762c4f4f7",
+   "9817ed2f0d22e9b8",
+   "8a399b39c1f53929"
+  ],
+  "quizKeys": [
+   2,
+   0,
+   3,
+   1,
+   4
+  ],
+  "exerciseAnswers": [
+   "(a) Q = 0 on all 8 combinations; (b) Q = 0 \u2014 a hold from the reset state; (c) the slave drives Q and the master re-arms it, so a one-stage clear leaks a stale bit for up to a full pulse.",
+   "(a) 1, 0, 1, 0, 1; (b) 0; (c) the final value depends only on how long CP stayed high \u2014 cured by pulse-width discipline, master-slave, or edge-triggering.",
+   "$S = D$, $R = D'$ \u2014 the SR box with one inverter pre-wired, which is exactly what a D flip-flop is.",
+   "(a) $J = K = T$ \u2014 one wire, no gates; (b) $T = JQ' + KQ$ \u2014 two ANDs and an OR; the JK's X-cells pay the first bill, the T's forced table sets the second.",
+   "(a) $D = T \\oplus Q$ \u2014 one XOR gate; (b) $D = JQ' + K'Q$ \u2014 an AND-OR network with two inverters; D forgives nothing that reads Q.",
+   "All four rows deliver $Q(t+1) = T \\oplus Q$; $S \\cdot R = 0$ identically; the cost is two AND gates and zero inverters."
+  ],
+  "termNames": [
+   "Sequential circuit",
+   "State",
+   "Memory element",
+   "Flip-flop",
+   "Clock (CP)",
+   "Feedback path",
+   "Set",
+   "Clear (reset)",
+   "Hold",
+   "Cross-coupled",
+   "Active-low input",
+   "Forbidden pair",
+   "Characteristic table",
+   "Characteristic equation",
+   "JK refinement",
+   "Race-around condition",
+   "Master-slave flip-flop",
+   "Setup and hold time",
+   "Dynamic indicator",
+   "Direct inputs",
+   "Override",
+   "Master reset"
+  ],
+  "tableShapes": [
+   [
+    5,
+    4
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    5,
+    8
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    6,
+    1
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    3,
+    8
+   ]
+  ]
+ },
+ "lesson_6.2": {
+  "number": "6.2",
+  "title": "Analysis of Clocked Sequential Circuits",
+  "id": "dld-analysis-sequential-circuits",
+  "prereq": [
+   "dld-flip-flops-triggering",
+   "dld-canonical-standard-forms",
+   "dld-map-method-two-three-vars"
+  ],
+  "sources": [
+   "cs-dld-mano-ch6",
+   "cs-dld-nptel-seq"
+  ],
+  "concepts": [
+   "analysis as design run backwards: the four instruments",
+   "the double-1 detector flagship DA=xB, DB=x, y=xB and its 8-row state table",
+   "the state diagram with input/output edge labels and the Mealy reading",
+   "state equations as minterm censuses over (A,B,x)",
+   "the XOR machine JA=KA=x, JB=KB=A: A(t+1) = x XOR A",
+   "the two-letter flip-flop input function convention",
+   "Mealy versus Moore: the 3-state re-encode and the one-clock shift",
+   "unreachable states as synthesis don\u2019t-cares"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>terms>callout>heading>para>figure>para>example>table>para>callout>heading>para>figure>para>callout>para>para>heading>para>para>derivation>para>equation>equation>equation>callout>formula>para>callout>heading>para>para>formula>example>table>para>para>figure>para>callout>heading>para>para>para>figure>para>list>para>heading>para>terms>formula>para>example>table>para>figure>para>figure>table>callout>heading>para>algorithm>figure>para>para>callout>heading>para>para>para>para>para>callout>quiz>exercises",
+  "blockCounts": {
+   "heading": 9,
+   "para": 35,
+   "terms": 2,
+   "callout": 9,
+   "figure": 7,
+   "example": 3,
+   "table": 4,
+   "derivation": 1,
+   "equation": 3,
+   "formula": 3,
+   "list": 1,
+   "algorithm": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "efd552daa634fe43",
+   "93e5ffaa0db1440d",
+   "532b57fcfdf51a29",
+   "cc468e05838f2dd0",
+   "eb347cb095cf3982",
+   "299274283d3fb379",
+   "4d25349e501a4bdc"
+  ],
+  "quizKeys": [
+   1,
+   3,
+   0,
+   2,
+   4
+  ],
+  "exerciseAnswers": [
+   "Present states during the pulses: $00, 00, 01, 11, 00, 01, 11$; outputs $0,0,1,0,0,1,1$; after pulse 7 the state is $11$ \u2014 the full state list $00, 00, 01, 11, 00, 01, 11, 11$ including reset.",
+   "$y = 0,1,1,1$; the states walk $00 \\to 01 \\to 11 \\to 11 \\to 11$.",
+   "Moore outputs $0,0,0,1,0,0,1$ \u2014 the Mealy pattern $0,0,1,0,0,1,1$ arriving one clock later.",
+   "$A(t+1) = xB$, $B(t+1) = x$, $y = xB$ \u2014 one vertical pair (twice) and one full column.",
+   "From 10 the wired machine goes to $00$ (when $x = 0$) or $01$ (when $x = 1$), both with $y = 0$; the rows are don\u2019t-cares for synthesis as long as the reset to 00 is guaranteed.",
+   "Under $x = 1$: the closed cycle $00 \\to 10 \\to 01 \\to 11 \\to 00$; under $x = 0$: self-loops on $00$ and $01$, with $10$ and $11$ exchanging."
+  ],
+  "termNames": [
+   "State table",
+   "State diagram",
+   "State equation",
+   "Flip-flop input function",
+   "Mealy machine",
+   "Moore machine"
+  ],
+  "tableShapes": [
+   [
+    4,
+    8
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    5,
+    3
+   ],
+   [
+    3,
+    5
+   ]
+  ]
+ },
+ "lesson_6.3": {
+  "number": "6.3",
+  "title": "State Reduction and Assignment",
+  "id": "dld-state-reduction-assignment",
+  "prereq": [
+   "dld-analysis-sequential-circuits",
+   "dld-map-method-two-three-vars",
+   "dld-dont-cares-tabulation-method"
+  ],
+  "sources": [
+   "cs-dld-mano-ch6",
+   "cs-dld-nptel-seq"
+  ],
+  "concepts": [
+   "the two independent cost levers: fewer states and smarter codes",
+   "the equivalence law and the partition-refinement procedure",
+   "the 6-to-4 reduction flagship that actually removes a flip-flop",
+   "the excitation tables of the RS, JK, D and T families (the designer\u2019s reverse gear)",
+   "the assignment-orbit census: 3, 140, 420, 840 distinct assignments",
+   "the 15/10/13 pricing table: the coding IS logic",
+   "unused codes after assignment as don\u2019t-cares with an audit duty"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>callout>terms>heading>para>equation>para>algorithm>para>callout>heading>para>table>para>example>figure>table>para>table>figure>para>callout>formula>heading>para>table>para>para>callout>para>heading>para>para>callout>para>derivation>table>para>para>para>para>callout>heading>para>para>derivation>formula>table>figure>para>callout>heading>para>table>para>para>example>para>table>para>figure>para>callout>para>para>terms>heading>para>para>para>para>terms>callout>algorithm>para>heading>para>para>para>example>figure>callout>para>heading>para>para>para>list>callout>para>heading>quiz>heading>exercises",
+  "blockCounts": {
+   "heading": 12,
+   "para": 44,
+   "callout": 11,
+   "terms": 3,
+   "equation": 1,
+   "algorithm": 2,
+   "table": 8,
+   "example": 3,
+   "figure": 5,
+   "formula": 2,
+   "derivation": 2,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "f889ebb2196d4f82",
+   "5e9c9661c1fd3002",
+   "6cfd99149d82ce89",
+   "db5e3b8dca225bf9",
+   "5d7ed2ae84fcb430"
+  ],
+  "quizKeys": [
+   3,
+   2,
+   4,
+   0,
+   1
+  ],
+  "exerciseAnswers": [
+   "Bit A (0\u21921): RS 1/0, JK 1/X, D 1, T 1. Bit B (1\u21921): RS X/0, JK X/0, D 1, T 0. Friendliest family: JK.",
+   "16\u21924, 9\u21924, 6\u21923, 5\u21923, 4\u21922 flip-flops; a flip-flop is saved exactly when the reduced count crosses a power of two downward.",
+   "Stable at 4 classes {p0}, {p1,p2}, {p3,p4}, {p5}; two merges (p2\u2192p1, p4\u2192p3); 3 flip-flops \u2192 2.",
+   "Original outputs 0,0,0,1,0,0,0,0; reduced outputs 0,0,0,1,0,0,0,0 \u2014 identical (state names differ at pulses 3, 6, 7 only).",
+   "D_A = B + Ax (3), D_B = A\u2032 (1), z = ABx + AB\u2032x\u2032 (6) \u2014 total 10 literals, the pinned winner.",
+   "Unused: 110 and 111 \u2014 don't-cares for synthesis; shipped fate: self-correction (spares walk home, as 010 \u2192 001 in 6.4) or lockout (spares close on each other, as the 010 \u2192 101 \u2192 010 trap) \u2014 audit before shipping.",
+   "Reduce first: it deletes a map variable (3 FFs \u2192 2), shrinks the assignment race 420 \u2192 3, and lets the winning two-variable structure exist; code only after the merge."
+  ],
+  "termNames": [
+   "State reduction",
+   "State assignment",
+   "Equivalent states",
+   "External behaviour",
+   "Excitation table",
+   "State assignment",
+   "Distinct assignments",
+   "Literal cost",
+   "Self-correction",
+   "Lockout"
+  ],
+  "tableShapes": [
+   [
+    5,
+    6
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    7,
+    4
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    6,
+    3
+   ]
+  ]
+ },
+ "lesson_6.4": {
+  "number": "6.4",
+  "title": "The Counter Design Procedure",
+  "id": "dld-counter-design-procedure",
+  "prereq": [
+   "dld-state-reduction-assignment",
+   "dld-design-procedure-discipline",
+   "dld-dont-cares-tabulation-method"
+  ],
+  "sources": [
+   "cs-dld-mano-ch6",
+   "cs-dld-nptel-seq"
+  ],
+  "concepts": [
+   "the condensed design procedure as the sequential twin of 4.1\u2019s six-step discipline",
+   "the 4-bit binary counter canon and the T law TAk = product of all lower bits (16/16)",
+   "the reflected-Gray 6-state counter flagship with JK flip-flops",
+   "the six winning equations J2=Q1Q0, K2=Q1\u2032Q0\u2032, J1=Q0, K1=Q1Q0\u2032, J0=Q2\u2032, K0=Q2Q1 (10 literals, zero inverters)",
+   "self-correction and lockout: the one-pulse witnesses 010->001 and 101->111",
+   "the D-route trio and the honest 13-vs-10 comparison",
+   "the mod-N flip-flop census m = ceil(log2 N)"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>list>callout>para>callout>terms>heading>para>derivation>formula>para>para>callout>heading>para>figure>para>para>callout>table>para>figure>para>table>derivation>table>derivation>para>para>table>para>formula>para>para>example>para>heading>para>para>figure>example>para>table>callout>para>para>figure>callout>terms>para>algorithm>para>heading>para>formula>para>derivation>para>para>formula>derivation>para>table>callout>para>callout>para>heading>para>formula>table>para>callout>para>figure>para>para>terms>heading>para>table>para>figure>para>figure>para>callout>para>heading>quiz>heading>exercises",
+  "blockCounts": {
+   "heading": 9,
+   "para": 41,
+   "list": 1,
+   "callout": 10,
+   "terms": 3,
+   "derivation": 5,
+   "formula": 5,
+   "figure": 7,
+   "table": 8,
+   "example": 2,
+   "algorithm": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "ec0230942d18778a",
+   "09edb1b5a16f20ef",
+   "7560563fcdde76f7",
+   "a64c073256a359b1",
+   "0ffab48ecbc20485",
+   "7a6b877ebe775d40",
+   "d876bdf075dde745"
+  ],
+  "quizKeys": [
+   0,
+   4,
+   2,
+   3,
+   1
+  ],
+  "exerciseAnswers": [
+   "mod-5: 3 flip-flops, 3 unused \u00b7 mod-6: 3, 2 unused (010, 101) \u00b7 mod-9: 4, 7 unused \u00b7 mod-16: 4, 0 unused \u2014 only mod-16 owes no audit.",
+   "$T_{A_0} = 1$, $T_{A_1} = A_0$, $T_{A_2} = A_1A_0$, $T_{A_3} = A_2A_1A_0$; the 3-input AND fires at $0111 \\to 1000$ and $1111 \\to 0000$ \u2014 twice per lap.",
+   "Four 2-input ANDs + two direct wires = 10 literals, zero external inverters \u2014 one quad AND package holds the whole excitation logic.",
+   "13 literals ($6 + 1 + 6$) against the JK route's 10 \u2014 a three-literal don't-care dividend; same cycle 6 of 6, same one-pulse self-correction.",
+   "010 \u2192 001 and 101 \u2192 111; all 8 codes step into the cycle within one pulse \u2014 self-starting and self-correcting.",
+   "The trap demands $J_2 = K_1 = J_0 = 1$ from 010 and $K_2 = J_1 = K_0 = 1$ from 101 \u2014 all X-cells, so a legal cover exists that closes $010 \\to 101 \\to 010$ forever: lockout, invisible to any cycle-only bench test.",
+   "PC increment = the T law widened ($T_{P_k} = P_{k-1} \\cdots P_0$, one AND per column); a jump adds a parallel-load path that overrides the count \u2014 chapter 7\u2019s register with mode control."
+  ],
+  "termNames": [
+   "Count sequence",
+   "Excitation table",
+   "Mod-N counter",
+   "Unused state",
+   "Lockout",
+   "Self-starting",
+   "Self-correcting",
+   "Master reset",
+   "BCD (decade) counter",
+   "Synchronous counter",
+   "Ripple (asynchronous) counter"
+  ],
+  "tableShapes": [
+   [
+    4,
+    4
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    5,
+    5
+   ],
+   [
+    3,
+    7
+   ]
+  ]
+ },
+ "lesson_6.R": {
+  "number": "6.R",
+  "title": "Unit 6 Completion Review",
+  "id": "dld-unit-6-completion-review",
+  "prereq": [
+   "dld-flip-flops-triggering",
+   "dld-analysis-sequential-circuits",
+   "dld-state-reduction-assignment",
+   "dld-counter-design-procedure"
+  ],
+  "sources": [
+   "cs-dld-mano-ch6",
+   "cs-dld-nptel-seq"
+  ],
+  "concepts": [
+   "the unit census: five seats, five engine-verified flagships",
+   "the concept map: latch to characteristic table to state equation to design pipeline",
+   "the XOR bloodline from 4.5 through the checkerboard to the reflected-Gray cycle",
+   "the don\u2032t-care craft across 3.4, unused codes and unused states",
+   "the self-test ladder: L1 recall, L2 combine, L3 synthesize",
+   "the spaced-repetition schedule: two forgettables against two keepers",
+   "the doorstep to registers, counters and the memory unit"
+  ],
+  "objectivesCount": 4,
+  "blockKindSeq": "heading>para>para>heading>para>figure>para>para>formula>para>para>para>para>para>derivation>formula>para>table>para>para>table>example>heading>para>figure>para>callout>para>para>para>para>callout>terms>heading>para>para>callout>table>para>formula>example>example>table>example>example>para>figure>para>example>example>example>example>para>example>example>para>heading>para>para>para>callout>table>para>heading>para>para>para>callout>list>callout>heading>para>table>para>figure>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 7,
+   "para": 36,
+   "figure": 4,
+   "formula": 3,
+   "derivation": 1,
+   "table": 6,
+   "example": 11,
+   "callout": 6,
+   "terms": 1,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "a8d16fcc3662187c",
+   "d2d1e5e7a85be6fd",
+   "123706fb713b902e",
+   "54c0e6b21cf7747a"
+  ],
+  "quizKeys": [
+   4,
+   2,
+   0,
+   1,
+   3
+  ],
+  "exerciseAnswers": [
+   "$Q(t+1) = 1$ on the row $(J,K,Q) = (1,1,0)$ \u2014 the flip-flop toggles.",
+   "SR\u2192T: $S = TQ'$, $R = TQ$; SR\u2192JK: $S = JQ'$, $R = KQ$.",
+   "3, 140, 420, 840 for the four cases in order.",
+   "The $p_3 = 11$, $p_5 = 10$ swap wins at 10 literals \u2014 the coding IS logic.",
+   "States 00 00 01 11 00 01 11 11; outputs $0,0,1,0,0,1,1$; $y$ fires on the second and later pulses of every run of 1s.",
+   "The six JK equations above \u2014 10 literals, zero external inverters, self-correcting from both unused states in one pulse; the D route matches the behavior at 13.",
+   "Drill the census and the pricing table on days 1, 3 and 7; cold-test the detector and the cycle once on day 7; demote any keeper that fails the cold test."
+  ],
+  "termNames": [
+   "Characteristic equation",
+   "State equation",
+   "Excitation table",
+   "Equivalence (reduction)",
+   "Assignment orbit",
+   "Lockout",
+   "Mod-N counter"
+  ],
+  "tableShapes": [
+   [
+    6,
+    3
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    10
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    2,
+    10
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "6.1": 13347,
+  "6.2": 9641,
+  "6.3": 11703,
+  "6.4": 12766,
+  "6.R": 12442
+ }
+}

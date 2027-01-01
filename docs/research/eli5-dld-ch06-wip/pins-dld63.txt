@@ -1,0 +1,112 @@
+lesson_6.3
+{
+ "number": "6.3",
+ "title": "State Reduction and Assignment",
+ "id": "dld-state-reduction-assignment",
+ "prereq": [
+  "dld-analysis-sequential-circuits",
+  "dld-map-method-two-three-vars",
+  "dld-dont-cares-tabulation-method"
+ ],
+ "sources": [
+  "cs-dld-mano-ch6",
+  "cs-dld-nptel-seq"
+ ],
+ "concepts": [
+  "the two independent cost levers: fewer states and smarter codes",
+  "the equivalence law and the partition-refinement procedure",
+  "the 6-to-4 reduction flagship that actually removes a flip-flop",
+  "the excitation tables of the RS, JK, D and T families (the designer\u2019s reverse gear)",
+  "the assignment-orbit census: 3, 140, 420, 840 distinct assignments",
+  "the 15/10/13 pricing table: the coding IS logic",
+  "unused codes after assignment as don\u2019t-cares with an audit duty"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>callout>terms>heading>para>equation>para>algorithm>para>callout>heading>para>table>para>example>figure>table>para>table>figure>para>callout>formula>heading>para>table>para>para>callout>para>heading>para>para>callout>para>derivation>table>para>para>para>para>callout>heading>para>para>derivation>formula>table>figure>para>callout>heading>para>table>para>para>example>para>table>para>figure>para>callout>para>para>terms>heading>para>para>para>para>terms>callout>algorithm>para>heading>para>para>para>example>figure>callout>para>heading>para>para>para>list>callout>para>heading>quiz>heading>exercises",
+ "blockCounts": {
+  "heading": 12,
+  "para": 44,
+  "callout": 11,
+  "terms": 3,
+  "equation": 1,
+  "algorithm": 2,
+  "table": 8,
+  "example": 3,
+  "figure": 5,
+  "formula": 2,
+  "derivation": 2,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "f889ebb2196d4f82",
+  "5e9c9661c1fd3002",
+  "6cfd99149d82ce89",
+  "db5e3b8dca225bf9",
+  "5d7ed2ae84fcb430"
+ ],
+ "quizKeys": [
+  3,
+  2,
+  4,
+  0,
+  1
+ ],
+ "exerciseAnswers": [
+  "Bit A (0\u21921): RS 1/0, JK 1/X, D 1, T 1. Bit B (1\u21921): RS X/0, JK X/0, D 1, T 0. Friendliest family: JK.",
+  "16\u21924, 9\u21924, 6\u21923, 5\u21923, 4\u21922 flip-flops; a flip-flop is saved exactly when the reduced count crosses a power of two downward.",
+  "Stable at 4 classes {p0}, {p1,p2}, {p3,p4}, {p5}; two merges (p2\u2192p1, p4\u2192p3); 3 flip-flops \u2192 2.",
+  "Original outputs 0,0,0,1,0,0,0,0; reduced outputs 0,0,0,1,0,0,0,0 \u2014 identical (state names differ at pulses 3, 6, 7 only).",
+  "D_A = B + Ax (3), D_B = A\u2032 (1), z = ABx + AB\u2032x\u2032 (6) \u2014 total 10 literals, the pinned winner.",
+  "Unused: 110 and 111 \u2014 don't-cares for synthesis; shipped fate: self-correction (spares walk home, as 010 \u2192 001 in 6.4) or lockout (spares close on each other, as the 010 \u2192 101 \u2192 010 trap) \u2014 audit before shipping.",
+  "Reduce first: it deletes a map variable (3 FFs \u2192 2), shrinks the assignment race 420 \u2192 3, and lets the winning two-variable structure exist; code only after the merge."
+ ],
+ "termNames": [
+  "State reduction",
+  "State assignment",
+  "Equivalent states",
+  "External behaviour",
+  "Excitation table",
+  "State assignment",
+  "Distinct assignments",
+  "Literal cost",
+  "Self-correction",
+  "Lockout"
+ ],
+ "tableShapes": [
+  [
+   5,
+   6
+  ],
+  [
+   5,
+   4
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   6,
+   8
+  ],
+  [
+   7,
+   4
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   5,
+   4
+  ],
+  [
+   6,
+   3
+  ]
+ ],
+ "words": 11703
+}

@@ -1,0 +1,114 @@
+lesson_6.4
+{
+ "number": "6.4",
+ "title": "The Counter Design Procedure",
+ "id": "dld-counter-design-procedure",
+ "prereq": [
+  "dld-state-reduction-assignment",
+  "dld-design-procedure-discipline",
+  "dld-dont-cares-tabulation-method"
+ ],
+ "sources": [
+  "cs-dld-mano-ch6",
+  "cs-dld-nptel-seq"
+ ],
+ "concepts": [
+  "the condensed design procedure as the sequential twin of 4.1\u2019s six-step discipline",
+  "the 4-bit binary counter canon and the T law TAk = product of all lower bits (16/16)",
+  "the reflected-Gray 6-state counter flagship with JK flip-flops",
+  "the six winning equations J2=Q1Q0, K2=Q1\u2032Q0\u2032, J1=Q0, K1=Q1Q0\u2032, J0=Q2\u2032, K0=Q2Q1 (10 literals, zero inverters)",
+  "self-correction and lockout: the one-pulse witnesses 010->001 and 101->111",
+  "the D-route trio and the honest 13-vs-10 comparison",
+  "the mod-N flip-flop census m = ceil(log2 N)"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>list>callout>para>callout>terms>heading>para>derivation>formula>para>para>callout>heading>para>figure>para>para>callout>table>para>figure>para>table>derivation>table>derivation>para>para>table>para>formula>para>para>example>para>heading>para>para>figure>example>para>table>callout>para>para>figure>callout>terms>para>algorithm>para>heading>para>formula>para>derivation>para>para>formula>derivation>para>table>callout>para>callout>para>heading>para>formula>table>para>callout>para>figure>para>para>terms>heading>para>table>para>figure>para>figure>para>callout>para>heading>quiz>heading>exercises",
+ "blockCounts": {
+  "heading": 9,
+  "para": 41,
+  "list": 1,
+  "callout": 10,
+  "terms": 3,
+  "derivation": 5,
+  "formula": 5,
+  "figure": 7,
+  "table": 8,
+  "example": 2,
+  "algorithm": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "ec0230942d18778a",
+  "09edb1b5a16f20ef",
+  "7560563fcdde76f7",
+  "a64c073256a359b1",
+  "0ffab48ecbc20485",
+  "7a6b877ebe775d40",
+  "d876bdf075dde745"
+ ],
+ "quizKeys": [
+  0,
+  4,
+  2,
+  3,
+  1
+ ],
+ "exerciseAnswers": [
+  "mod-5: 3 flip-flops, 3 unused \u00b7 mod-6: 3, 2 unused (010, 101) \u00b7 mod-9: 4, 7 unused \u00b7 mod-16: 4, 0 unused \u2014 only mod-16 owes no audit.",
+  "$T_{A_0} = 1$, $T_{A_1} = A_0$, $T_{A_2} = A_1A_0$, $T_{A_3} = A_2A_1A_0$; the 3-input AND fires at $0111 \\to 1000$ and $1111 \\to 0000$ \u2014 twice per lap.",
+  "Four 2-input ANDs + two direct wires = 10 literals, zero external inverters \u2014 one quad AND package holds the whole excitation logic.",
+  "13 literals ($6 + 1 + 6$) against the JK route's 10 \u2014 a three-literal don't-care dividend; same cycle 6 of 6, same one-pulse self-correction.",
+  "010 \u2192 001 and 101 \u2192 111; all 8 codes step into the cycle within one pulse \u2014 self-starting and self-correcting.",
+  "The trap demands $J_2 = K_1 = J_0 = 1$ from 010 and $K_2 = J_1 = K_0 = 1$ from 101 \u2014 all X-cells, so a legal cover exists that closes $010 \\to 101 \\to 010$ forever: lockout, invisible to any cycle-only bench test.",
+  "PC increment = the T law widened ($T_{P_k} = P_{k-1} \\cdots P_0$, one AND per column); a jump adds a parallel-load path that overrides the count \u2014 chapter 7\u2019s register with mode control."
+ ],
+ "termNames": [
+  "Count sequence",
+  "Excitation table",
+  "Mod-N counter",
+  "Unused state",
+  "Lockout",
+  "Self-starting",
+  "Self-correcting",
+  "Master reset",
+  "BCD (decade) counter",
+  "Synchronous counter",
+  "Ripple (asynchronous) counter"
+ ],
+ "tableShapes": [
+  [
+   4,
+   4
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   5,
+   4
+  ],
+  [
+   3,
+   8
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   5,
+   5
+  ],
+  [
+   3,
+   7
+  ]
+ ],
+ "words": 12766
+}
