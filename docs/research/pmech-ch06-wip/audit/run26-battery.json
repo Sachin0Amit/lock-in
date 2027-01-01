@@ -1,0 +1,325 @@
+{
+  "run": "26-battery",
+  "lane": "physics/mechanics ch.6 (pmech)",
+  "date": "2026-12-14",
+  "server": "prod-standalone http://localhost:3000 (already running; not rebuilt, not restarted)",
+  "scope": "A: amendment-16 SVG overlap audit on the 2 label-fixed lessons (6.3 + 6.5); B: interactive E2E on the 2 raster seats (6.1 + 6.6) at 1280+390, light+dark; C: VLM light+dark full-page sweep on 6.1 + 6.6",
+  "audit63": {
+    "issues": 0,
+    "verdict": "PASS",
+    "tool": "scripts/audit-svg-overlaps.page.js (amendment-16 detector: TEXT/TEXT, TEXT/PATH, TEXT/LINE, TEXT/CIRCLE, TEXT/RECT, CLIP, SMUDGE/SELF-HALO, TINY/BADGE, TINY/PILL) evaluated document-level via agent-browser inside the live prod-standalone lesson page",
+    "figures": [
+      {
+        "svg": 0,
+        "caption": "World 6C-1: before the meeting a 2 kilogram cart at 3 metres per second approaches a 2 kilogram cart at minus ",
+        "viewBox": [
+          760,
+          330
+        ],
+        "texts": 23,
+        "issues": 0
+      },
+      {
+        "svg": 1,
+        "caption": "The two accounts of the sticky pair: of the 10 joules total, a locked ride-along slice of 2 joules rides the c",
+        "viewBox": [
+          760,
+          320
+        ],
+        "texts": 22,
+        "issues": 0
+      },
+      {
+        "svg": 2,
+        "caption": "The bounce gauge: a ball dropped from 2.0 metres rebounds to 1.28 metres, both heights drawn to scale; the coe",
+        "viewBox": [
+          760,
+          360
+        ],
+        "texts": 18,
+        "issues": 0
+      },
+      {
+        "svg": 3,
+        "caption": "The e-band map: the bounciness gauge from zero to one, with the sticky pair at e equals zero losing 10 joules ",
+        "viewBox": [
+          760,
+          332
+        ],
+        "texts": 20,
+        "issues": 0
+      },
+      {
+        "svg": 4,
+        "caption": "The energy ledger with bars proportional to the pinned joules: the sticky pair falls from 10 joules to 2 joule",
+        "viewBox": [
+          760,
+          340
+        ],
+        "texts": 21,
+        "issues": 0
+      }
+    ],
+    "rawJson": "/tmp/audit-63.json"
+  },
+  "audit65": {
+    "issues": 0,
+    "verdict": "PASS",
+    "tool": "scripts/audit-svg-overlaps.page.js (amendment-16 detector: TEXT/TEXT, TEXT/PATH, TEXT/LINE, TEXT/CIRCLE, TEXT/RECT, CLIP, SMUDGE/SELF-HALO, TINY/BADGE, TINY/PILL) evaluated document-level via agent-browser inside the live prod-standalone lesson page",
+    "figures": [
+      {
+        "svg": 0,
+        "caption": "World 6E-2: a 0.2 kilogram disc arrives at 3 metres per second along the track, strikes an identical disc at r",
+        "viewBox": [
+          760,
+          420
+        ],
+        "texts": 15,
+        "issues": 0
+      },
+      {
+        "svg": 1,
+        "caption": "The momentum ledger of the billiard split drawn to scale: before the click one arrow of 0.6 kilogram metres pe",
+        "viewBox": [
+          760,
+          360
+        ],
+        "texts": 13,
+        "issues": 0
+      },
+      {
+        "svg": 2,
+        "caption": "The line of impact and the common tangent: on the left two touching discs with the dashed centre line and the ",
+        "viewBox": [
+          760,
+          380
+        ],
+        "texts": 16,
+        "issues": 0
+      },
+      {
+        "svg": 3,
+        "caption": "The exchange of the second act: the incoming 3 metres per second resolves into a 1.5 normal part and a 2.598 t",
+        "viewBox": [
+          760,
+          380
+        ],
+        "texts": 20,
+        "issues": 0
+      },
+      {
+        "svg": 4,
+        "caption": "The wall bounce: a ray comes in at 30 degrees to a smooth wall with restitution 0.8, the tangential part 0.866",
+        "viewBox": [
+          760,
+          360
+        ],
+        "texts": 19,
+        "issues": 0
+      }
+    ],
+    "rawJson": "/tmp/audit-65.json"
+  },
+  "e2e": {
+    "pmech6-1": {
+      "slug": "pmech-impulse-restatement",
+      "quizKey": [
+        0,
+        0,
+        1,
+        1,
+        2
+      ],
+      "desktop1280-light": {
+        "lessonBody": true,
+        "quizSectionFound": true,
+        "quizGroups": 5,
+        "quizClicked5": true,
+        "scoredLive": "You scored 5/5",
+        "showSolutionToggles": 12,
+        "solPillsAfterExpand": 14,
+        "katex": 12,
+        "katexErrors": 0,
+        "figureSvgs": 4,
+        "bodySvgs": 19,
+        "rawLaTeXinSvg": 0,
+        "rasterImgInFigure": 1,
+        "rastersLoaded": "1/1",
+        "overflow1280": "PASS (scroll 1280 vs client 1280)",
+        "consoleErrors": 0,
+        "uncaughtErrors": 0
+      },
+      "mobile390-light": {
+        "lessonBody": true,
+        "quizSectionFound": true,
+        "quizGroups": 5,
+        "quizClicked5": true,
+        "scoredLive": "You scored 5/5",
+        "showSolutionToggles": 12,
+        "solPillsAfterExpand": 14,
+        "katex": 12,
+        "katexErrors": 0,
+        "figureSvgs": 4,
+        "bodySvgs": 19,
+        "rawLaTeXinSvg": 0,
+        "rasterImgInFigure": 1,
+        "rastersLoaded": "1/1",
+        "overflow390": "PASS (scroll 390 vs client 390)",
+        "consoleErrors": 0,
+        "uncaughtErrors": 0
+      },
+      "desktop1280-dark-via-toggle": {
+        "lessonBody": true,
+        "quizSectionFound": true,
+        "quizGroups": 5,
+        "quizClicked5": true,
+        "scoredLive": "You scored 5/5",
+        "showSolutionToggles": 12,
+        "solPillsAfterExpand": 14,
+        "katex": 12,
+        "katexErrors": 0,
+        "figureSvgs": 4,
+        "bodySvgs": 19,
+        "rawLaTeXinSvg": 0,
+        "rasterImgInFigure": 1,
+        "rastersLoaded": "1/1",
+        "overflow1280": "PASS (scroll 1280 vs client 1280)",
+        "consoleErrors": 0,
+        "uncaughtErrors": 0,
+        "darkReachedByClickingToggle": true,
+        "figuresVisibleInDark": true
+      },
+      "pass": true,
+      "notes": "ALL checks PASS in all three passes. Raster census: the shipped 6.1 lesson carries exactly ONE carrom-striker raster (mech6-1-striker.webp) inside a figure, decoded naturalWidth=895 — the brief's '3 carrom-striker rasters' does not match the shipped data (src/data/library/books/physics/mechanics/ch-06.ts has a single kind:'image' for 6.1, mirrored in docs/research/pmech-ch06-wip/part-mech601.ts); the >=2 rasters expectation holds only across 6.1+6.6 combined (1+1=2). Dark mode reached by genuinely CLICKING the theme toggle (Radix dropdown → Obsidian), html.dark verified."
+    },
+    "pmech6-6": {
+      "slug": "pmech-neutron-atom-collision",
+      "quizKey": [
+        0,
+        3,
+        2,
+        2,
+        0
+      ],
+      "desktop1280-light": {
+        "lessonBody": true,
+        "quizSectionFound": true,
+        "quizGroups": 5,
+        "quizClicked5": true,
+        "scoredLive": "You scored 5/5",
+        "showSolutionToggles": 12,
+        "solPillsAfterExpand": 13,
+        "katex": 37,
+        "katexErrors": 0,
+        "figureSvgs": 5,
+        "bodySvgs": 21,
+        "rawLaTeXinSvg": 0,
+        "rasterImgInFigure": 1,
+        "rastersLoaded": "1/1",
+        "overflow1280": "PASS (scroll 1280 vs client 1280)",
+        "consoleErrors": 0,
+        "uncaughtErrors": 0
+      },
+      "mobile390-light": {
+        "lessonBody": true,
+        "quizSectionFound": true,
+        "quizGroups": 5,
+        "quizClicked5": true,
+        "scoredLive": "You scored 5/5",
+        "showSolutionToggles": 12,
+        "solPillsAfterExpand": 13,
+        "katex": 37,
+        "katexErrors": 0,
+        "figureSvgs": 5,
+        "bodySvgs": 21,
+        "rawLaTeXinSvg": 0,
+        "rasterImgInFigure": 1,
+        "rastersLoaded": "1/1",
+        "overflow390": "PASS (scroll 390 vs client 390)",
+        "consoleErrors": 0,
+        "uncaughtErrors": 0
+      },
+      "desktop1280-dark-via-toggle": {
+        "lessonBody": true,
+        "quizSectionFound": true,
+        "quizGroups": 5,
+        "quizClicked5": true,
+        "scoredLive": "You scored 5/5",
+        "showSolutionToggles": 12,
+        "solPillsAfterExpand": 13,
+        "katex": 37,
+        "katexErrors": 0,
+        "figureSvgs": 5,
+        "bodySvgs": 21,
+        "rawLaTeXinSvg": 0,
+        "rasterImgInFigure": 1,
+        "rastersLoaded": "1/1",
+        "overflow1280": "PASS (scroll 1280 vs client 1280)",
+        "consoleErrors": 0,
+        "uncaughtErrors": 0,
+        "darkReachedByClickingToggle": true,
+        "figuresVisibleInDark": true
+      },
+      "pass": true,
+      "notes": "ALL checks PASS in all three passes. Reactor-pool raster (mech6-6-moderator.webp) present inside a figure and decoded. Dark mode reached by clicking the theme toggle; html.dark verified."
+    },
+    "scripts": [
+      "scripts/e2e-pmech6-1.page.js",
+      "scripts/e2e-pmech6-6.page.js",
+      "scripts/e2e-pmech-ch6.sh"
+    ],
+    "log": "/tmp/e2e-pmech-ch6-output.log",
+    "consoleCapture": "agent-browser errors+console buffers cleared BEFORE navigation, read after each pass (errors --json → data.errors, console --json → data.messages[type=error]); 0 errors on every pass"
+  },
+  "vlm": [
+    {
+      "shot": "61-light",
+      "file": "/tmp/pmech6-vlm/61-light.png (1280x16691)",
+      "verdict": "PASS",
+      "notes": "VLM: 'image 1: PASS' — page renders end to end, figures/raster clean, no watermark, no clipped/overlapping text, quiz legible. Verified light by pixel luminance (top mean 235.7)."
+    },
+    {
+      "shot": "61-dark",
+      "file": "/tmp/pmech6-vlm/61-dark.png (1280x16679)",
+      "verdict": "PASS",
+      "notes": "VLM: 'image 2: PASS'. Dark reached by clicking the theme toggle → Obsidian. Luminance top mean 22.1 confirms dark."
+    },
+    {
+      "shot": "66-light",
+      "file": "/tmp/pmech6-vlm/66-light.png (1280x18392)",
+      "verdict": "PASS",
+      "notes": "VLM: 'image 1: PASS'. Luminance top mean 230.5 confirms light (the flash model's side-note guessing both were dark was a misread; pixels prove light)."
+    },
+    {
+      "shot": "66-dark",
+      "file": "/tmp/pmech6-vlm/66-dark.png (1280x18379)",
+      "verdict": "PASS",
+      "notes": "VLM: 'image 2: PASS'. Luminance top mean 21.5 confirms dark."
+    },
+    {
+      "shot": "raw-rasters",
+      "file": "public/figures/mechanics/mech6-1-striker.webp + mech6-6-moderator.webp",
+      "verdict": "PASS",
+      "notes": "Supplemental strict watermark audit on the raw raster files themselves: 'image 1: PASS / image 2: PASS / OVERALL: PASS' — no watermark, no logo, no baked-in credit text, no overlay marks."
+    },
+    {
+      "sweepVerdict": "PASS",
+      "perLesson": {
+        "61": "OVERALL: PASS",
+        "66": "OVERALL: PASS"
+      },
+      "verdictFiles": [
+        "/tmp/pmech6-vlm/verdicts/61.txt",
+        "/tmp/pmech6-vlm/verdicts/66.txt"
+      ],
+      "method": "scripts/vlm_sweep_pmech6.sh — full-page stitched screenshots (lessons are ~16.7k/18.4k px tall, over Chromium's 16384px capture limit, so captured as aligned 6000px segments at scale 1 and PIL-stitched), z-ai vision (glm-5.3-flash) strict prompt per lesson: figures/rasters render cleanly, no watermarks anywhere, no text clipped or overlapping, quiz/numbers legible, both themes"
+    }
+  ],
+  "bottomLine": {
+    "audit63Issues": 0,
+    "audit65Issues": 0,
+    "e2e6_1": "PASS",
+    "e2e6_6": "PASS",
+    "vlm": "PASS"
+  }
+}

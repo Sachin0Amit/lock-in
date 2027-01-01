@@ -1,11 +1,4 @@
 {
-  "svgUpgrade1": {
-    "run": "svgUpgrade1",
-    "date": "2027-01-01",
-    "job": "593369",
-    "lane": "svg-upgrade",
-    "chapter": "foundation-mathematics ch-01 - 16/16 SVG figures audited (DOM 0) + premium-upgraded + VLM PASS light+dark; pushed"
-  },
   "engRun36": {
     "run": "engRun36",
     "date": "2026-12-23",
@@ -6700,6 +6693,16 @@
       "eng-md-ch4-repair-run58"
     ]
   },
+  "chemistryRun26": {
+    "date": "2026-12-31",
+    "fire": "job 593297, the 23:35 IST fire (2027-01-01 02:05 +08:00), trace cron-agent-loop-202701010205",
+    "unit": "physical-chemistry ch.9 'The Gaseous and Surface Registers' STAGED 9 of 10 — the RUN 25 debt-first riders PAID IN FULL first (build 0 at the 2560 cap + routes 200 on the four ch.8 lessons + book route + 4 rasters; e2e-fphys8.sh 204/204 ALL PASS quiz-5/5-live on the shipped keys; amendment-16 DOM audit 0 issues across all 24 SVGs after ONE at-source cycle (8.2's two-graph caption split/re-seated + T re-seated, 8.3's 'pure solvent' label re-seated — fixed in the wip parts, re-assembled, re-packed v74, re-built); VLM light+dark sweep CLEAN with the one light-81 header flag DISPROVEN by the geometry probe (headerBottom 58 vs title top 224, the RUN-50 viewport-fold precedent) + rasters 4/4 CLEAN under the NO-WATERMARK GATE)",
+    "staged": "ch.9 wip banked at docs/research/fphys-ch09-wip/ — pin_check_fphys9.py 92/92 ALL GREEN before any prose (vdw A8 register, CO2 walk 11.83 vs 12.47 bar Z 0.949, Boyle 1,027 K, critical Pc 73.8/Tc 304.0/Vc 0.1286 vs register 73.9/304.1, Maxwell ratios 1:1.128:1.224, O2/N2/H2 483.5/516.9/1934 walks, capillary 29.7/59.4 mm, Freundlich/Langmuir walks, surface-chemistry census); SPEC_CORE.md + 10 self-contained born-ELI5 seat specs; keys probed FREE vs the LIVE 1,212-key bank (fphys9_key_census.ts, pairwise spread >= 4): 9.1 [0,1,4,4,2] / 9.2 [0,2,0,3,4] / 9.3 [0,2,1,0,4] / 9.4 [0,2,1,4,1] / 9.5 [0,2,3,2,4] / 9.6 [0,2,4,1,1] / 9.7 [0,3,2,4,4] / 9.8 [0,4,0,1,2] / 9.9 [0,4,1,2,0] / 9.10 [0,4,1,3,3]",
+    "swarm": "the degraded-gateway pattern struck HARD (the eng RUN 57 class): wave 1 (10 seats, one message) ALL TEN EMPTY; wave 2 (4 seats fast tier) landed 9.1 + 9.2; solo relaunches landed 9.5 (attempt 3), 9.3 + 9.7, 9.6 + 9.9, 9.4 + 9.10; 9.8 died EMPTY FOUR TIMES (no staged bytes, the run-56/61 empty-twice ladder ridden past it) — 9 of 10 seats banked and tsc-strict-clean: 9.1 6,836 words / 9.2 6,853 / 9.3 7,642 / 9.4 6,730 / 9.5 6,640 / 9.6 6,283 / 9.7 6,625 / 9.9 7,100 / 9.10 6,695 (all >= 6,000 floor, born-ELI5, amendment-15 caret-free, amendment-16 >= 9.5 SVG text, 4 body figures + raster slot + 2 solution figures + census 3/3 exercises + quiz LAST on the seated keys)",
+    "references": "REFERENCE-SCAN-FIRST banked: LibreTexts A8 van der Waals constants table fetched LIVE (real book, a/b for 10 gases); NCERT class-11 unit-5 register corroborated (critical constants CO2 304.1 K/73.9 bar, NH3 405.5, Maxwell ratios, surface tension 7.28e-2 N/m + vapour pressure 2.33e3 Pa at 20 C); NCERT class-12 unit-5 surface-chemistry register corroborated (physisorption 20-40, chemisorption 80-240 kJ/mol, Freundlich, Hardy-Schulze, colloid classes) — SOURCE_LOG source:fphys-ch09-ground; the disk's keph203 proven mislabeled (NCERT PHYSICS ch.10, not chemistry States of Matter) and was NOT used",
+    "deferred": "DEBT-FIRST to RUN 27 (the honest staged-deferral per the whole-chapter law): (1) seat 9.8 'Vapour Pressure, Surface Tension and Viscosity of Liquids' DIRECT-WRITE on its banked spec (four empty deaths, the orchestrator-direct-write law); (2) assemble_fphys9.py -> ch-09.ts (10 lessons) + book.ts swap; (3) the full gate chain: verify-book-fphys9.ts, scoped tsc, pack, BUILD, routes, e2e-fphys9.sh, amendment-16 audit, VLM sweep; (4) the 10 seat rasters (z-ai -> PIL webp -> vision strict, the NO-WATERMARK GATE) — the raster slots carry honest paths already; (5) ledgers + close",
+    "noToken": true
+  },
   "examGapRun63": {
     "run": "examGapRun63",
     "date": "2027-01-01",
@@ -6709,21 +6712,14 @@
     "gates": "verify-thermo-ch07.ts 134/134 ALL GREEN (engines re-run + shipped==parts x3 + the Z census: word floors >= 6200, keys pinned whole-book 22 distinct, 15-exercise census 2/3/3/3/2/2 steps-array, >= 5 body + >= 3 solution figures per lesson, prereq chains resolving to WRITTEN lessons, book integration 7 complete / 8-11 planned, global id uniqueness 1,215, vivid palette + KaTeX hygiene); scoped tsc 0 in the touched files (one REAL caught and fixed at source: seat A's F3 duplicate 8th arg); scoped eslint clean; lib:pack 1,215 written (+3 EXACTLY) + lib:check PASS; verify_topic_coverage 874/874; verify_toc_as_lessons 4023/4023; BUILD 0 (NODE_OPTIONS=--max-old-space-size=3600 after one silent OOM kill); audit-svg-overlaps 0 issues; routes 200 x3 on the PROD standalone; mobile 390px x3 after the Illustration-4 long-inline-math clause split (the mobile-overflow gate caught 415px at source and it was fixed there); e2e 144 PASS / 9 FAIL all one class (the sandbox-wide 'You scored' absence — reproduced on the pre-existing ch.5 lesson, recorded debt per the honest-deferral law; the click-integrity 9/9 and the static key chain 134/134 hold).",
     "research": "the gate row extended add-only at the 2027-01 quarterly re-verify window (the availability line re-verified from the official organiser PDF + its written owner recorded); the AP/TS EAPCET 2026 PDF re-attempted (timeout x2, fetch blocked) — rides honestly to the next window; SOURCE_LOG thermo-ch07-ground banked."
   },
-  "mathsRun162": {
-    "run": "mathsRun162",
+  "physicsRun24": {
     "date": "2027-01-01",
-    "job": "555200",
-    "fire": "02:05 IST scheduled (trace cron-agent-loop-202701010435)",
-    "chapter": "coordinate-geometry ch.6 'The Ellipse' OPENED — the whole-book law (owner 2027-01-01) governs: ONE COMPLETE BOOK per fire, chapter after chapter, PAT push after every chapter close; the honest-wall clause tripped this fire",
-    "step0": "pull-first honored: anonymous fetch carried the tree 779 commits forward (f20a498a -> e4d355e0), case (i) local-behind — 119 dirty tracked strays backed up to /tmp/strays-backup, 2077 colliding untracked strays cleared (2066 identical, 11 different backed up), reset --hard to origin/main per the reconciliation; the stale liquid-glass trio retired per FIRST-SHIPPED-STANDS (the remote line already ships a more advanced optics engine)",
-    "work": [
-      "DEBT-FIRST riders (a): the 5.2 svg0/svg1 + 5.3 svg9 residual SVG flags FIXED AT SOURCE in ch-05.ts — fig1: axes 170->148 (CLIP/path#0), parabola ymax clamp 158 with canvas 400->420 (CLIP/path#4), P(1/2) label raised beside its dot, the SP(2) plate -> halo 'SP(2) = 15' ON the focal segment; fig2: full re-coordinate (scale 11->10, origin 290->280, axes 180/170->148/132, parabola ymax 130), SP1/SP2 plates -> halos ON their segments (kills the TEXT/PATH + TEXT/CIRCLE + CLIP/path#0/1/4 flags); 5.3 svg9: the y-axis 135->120 clears the '3m³ − 6m' label (TEXT/PATH tip graze). LIVE re-audit to 0 DEFERRED — the dev-server instrument died 40 boots straight (turbopack cache corruption + boot-OOM; .next/dev cleared, boot-retry script 8 rounds) — logged as honest debt",
-      "VERIFY-FIRST: scripts/pin_check_cg6.py written and driven to 67/67 GREEN — the full ch.6 number bank (anatomy, focal-sum witness, eccentricity law, parametric t=1/2 -> (3,12/5), focal-chord t1t2 = -1/9 with endpoint (77/17, -108/85), bisected chord 18x+25y=61 with numeric endpoints, position census, radical axis -36x+50y+61=0 verified through two numeric E1∩E3 intersections, tangent never-inside, normal 100x-45y=192 + perpendicularity, reflection angles 43.152° both sides, director circle 34, conjugate slopes/ends/sums, auxiliary circle ratios, area 15π)",
-      "SWARM: two 4-seat waves (opus, whole-lesson specs with the pinned bank) died EMPTY 8x — the gateway wall; the ladder law's final rung taken: ORCHESTRATOR DIRECT-WRITE, scoped honestly to the ~35-minute valve: lesson 6.1 'The Standard Ellipse and Its Anatomy' COMPLETE (staged part-cg601-helpers.ts + part-cg601-body.ts, 5 anatomy/sum/eccentricity figures + 2 solution figures, 5×5 quiz keys [0,1,3,1,1], 10 exercises L1-L4); 6.2-6.4 recorded DEBT-FIRST (specs banked in the RUN 162 record)",
-      "ASSEMBLY: scripts/assemble_cg6.py built ch-06.ts (673 lines) and swapped book.ts ch.6 planned -> in-progress (1 lesson, 3 planned titles remain); scoped tsc 0 errors on ch-06.ts + book.ts; scoped eslint 0",
-      "GATES: lib:pack PASS 1213 written (+1 — lesson 6.1), verify PASS; scoped tsc + eslint green; e2e/VLM/SVG-audit DEFERRED on the dev-server wall (honest-deferral law)"
-    ],
-    "push": "run-end push per the whole-book law (see WORKLOG for the sha record)"
+    "fire": "job 593296, the 02:35 IST fire (2027-01-01 05:05 +08:00), trace cron-agent-loop-202701010505",
+    "unit": "MECHANICS ch.6 'Momentum and Collisions' — the RUN 24 open: the VERIFY-FIRST GROUND banked, the authoring wave degraded-empty (honest staged deferral; the chapter NOT assembled, book.ts untouched, chs 1-5 COMPLETE)",
+    "ground": "REFERENCE-SCAN-FIRST banked: NCERT keph105 §5.11 'Collisions' + keph106 System-of-Particles register (on disk, READ) + OpenStax UP1 ch.9 fetched LIVE (the elastic final-velocity register + the collision-type census; structure informed, numbers never copied) — SOURCE_LOG source:pmech-ch06-ground; the HONEST TRIM/FOLD PASS banked per the ch.4 precedent: the pool's 10 titles trimmed to the non-duplicative 6-seat spine (folds: 'A New Look at Momentum' -> 6.1, 'Centre of Mass of a Semicircular Disc' -> 6.2, 'Collision or Impact' -> 6.3, 'Oblique Collision of Two Discs' -> 6.5, with the fold evidence in SPEC_CORE.md); pin_check_mech6.py 57/57 ALL GREEN before any prose (the six Worlds: 6A the striker J = 0.2 N·s -> Δv 10 m/s + the airbag tenfold 3,000/30,000 N; 6B x_cm 3.0/1.5 m + the lamina 4R/3π = 0.2546 m at R 0.60 + v_cm 0.25 m/s; 6C the sticky pair 10 -> 2 J + e = 0.8 bounce; 6D the elastic solve 0.6667/4.6667 + the e 0.5 rest-target walk 0.8/4.8 with 57.6 J lost; 6E the billiard split 2.598/1.5 m/s + the wall bounce 24.79° at factor 0.9539; 6F the moderation roster f = 1.000/0.8889/0.2840/0.01923 + the ~55-hit carbon staircase); keys probed FREE vs the fresh 1,216-lesson bank (scripts/pmech6_key_census.ts): 6.1 [0,0,1,1,2] / 6.2 [0,0,3,2,3] / 6.3 [0,2,0,1,1] / 6.4 [0,2,2,3,3] / 6.5 [0,3,0,2,3] / 6.6 [0,3,2,2,0]; SPEC_CORE.md banked (the no-fold seat contract, helper families mech6A-F, born-ELI5 laws, the six seat briefs with pinned registers)",
+    "wave": "THE DEGRADED GATEWAY AT ITS WORST: wave 1 (6 seats, one message) landed 6.1 + 6.3 (tsc-strict clean) — then the MID-FIRE SANDBOX RECYCLE struck (the CS RUN 46 class): the local tree rolled back to pre-fire 4ad99f0a eating BOTH landed seats and the wip dir; the recycle was ridden (strays backed to /tmp/strays-recycle-20270101, hard-sync to FETCH_HEAD — the remote carried the chemistry lane's pushed bank + the maths RUN 162 + exam-gap RUN 63 line, synced to d9c900b5); the ground re-derived from context (engine re-written, 57/57 again; keys RE-PROBED vs the fresh 1,216 bank); wave 2 (6 seats fast tier) returned ALL SIX EMPTY — the orchestrator-direct-write law reached but the 35-minute bank-first deadline arrived first: 0 prose seats banked, the GROUND bank instead",
+    "deferred": "DEBT-FIRST to RUN 25 (in order): (1) the authoring wave on the banked specs (6 seats, SPEC_CORE.md carries every brief; fast tier first, solo relaunches, direct-write behind every seat — the RUN 23 recipe); (2) rasters for 6.1 (carrom-strike scene) + 6.6 (reactor-hall scene) through the NO-WATERMARK GATE, spliced at the photograph anchors BEFORE assembly (the ch.5 splice pattern); (3) assemble_mech6.py (cloned from assemble_mech5.py, byte-pass-through, six families mech6A-F) -> ch-06.ts + book.ts swap (the trimmed 6-title pool retired whole, the fold titles' strings leave plannedLessons); (4) verify-mech-ch06.ts (the ch.5 pattern: ENGINES + PASS-THROUGH + Z census + honest-model re-derivation + the fold-title retirement asserts); (5) the full gate battery (tsconfig.pmech-ch06.json, lint, key census vs the live bank, pack/check, routes, e2e-pmech-ch6.sh with the FORCE-LOAD fix, SVG audit 0, VLM light/dark); (6) close ch.6 whole, ledgers, pointer -> ch.7 'Rotational Dynamics'",
+    "noToken": true
   },
   "examGapRun64": {
     "run": "examGapRun64",
@@ -6743,35 +6739,6 @@
     "instruments": "assemble_dbms7.py, verify-dbms-ch07.ts, e2e-dbms7.sh, e2e-dbms7.page.js, tsconfig.dbms-ch07.json, pin_check_db7.py + the wip bank (GROUND/COMMON_SPEC/spec-db7A-C/v-db7A-C/part-db7A-C) — whitelisted in .gitignore",
     "next": "pointer -> RUN 65 slot 9 physics (modern-physics' next chapter per its book.ts; the PHYSICS lane holds mechanics ch.6 per its pointer — the collision check at STATE time)",
     "noToken": "no token in any file; the PAT lived only inside the single-use HTTPS push/ls-remote URLs"
-  },
-  "chemistryRun27": {
-    "run": "chemistryRun27",
-    "date": "2027-01-01",
-    "job": "593297",
-    "fire": "05:35 IST scheduled (trace cron-agent-loop-202701010805)",
-    "chapter": "physical-chemistry ch.9 'The Gaseous and Surface Registers' CLOSED COMPLETE 10 of 10 — the RUN 26 riders paid in full: 9.8 orchestrator-direct-written (6,222 words), 10 rasters through the no-watermark gate, assemble_fphys9.py -> ch-09.ts + book.ts swap, verify 182/182, tsc 0, pack 1,226 (+10), BUILD 0, routes 200 x10, e2e 450 PASS / 0 FAIL, audit 0 x10, VLM 30/30",
-    "gates": "pin_check_fphys9 92/92; verify-book-fphys9 182/182; scoped tsc 0; eslint 0 chemistry errors; lib:pack 1,226 + check PASS; BUILD 0; routes 200 x10; e2e-fphys9 450/0; audit-svg-overlaps 0 x10; VLM 30/30 light+dark+raster",
-    "lessonIds": [
-      "pchem-real-gases-again",
-      "pchem-adsorption-crafts",
-      "pchem-colloid-census",
-      "pchem-kinetic-molecular-speeds",
-      "pchem-isotherm-crafts",
-      "pchem-emulsions-surfactants-micelles",
-      "pchem-intermolecular-forces-liquid-state",
-      "pchem-vapour-surface-viscosity",
-      "pchem-surfaces-interfaces",
-      "pchem-maxwell-speeds"
-    ]
-  },
-  "engRun59": {
-    "date": "2027-01-01",
-    "chapter": "machine-design ch.5 shafts-keys-couplings CLOSED COMPLETE 3 of 3",
-    "seats": [
-      "md-shaft-design-equation",
-      "md-keys-splines-priced",
-      "md-couplings-flexibility"
-    ]
   },
   "csRun79": {
     "date": "2027-01-01",
@@ -6881,27 +6848,6 @@
       "18ebc73e"
     ]
   },
-  "physicsRun25": {
-    "run": "physicsRun25",
-    "lane": "physics",
-    "date": "2027-01-01",
-    "fire": "20:35 IST (job 594118, run manually in the orchestrator session after three silent gateway fires)",
-    "summary": "MECHANICS ch.6 'Momentum and Collisions' CLOSED COMPLETE 6 of 6 (43,819 chapter words; six seats 7,071/7,000/7,642/7,969/7,815/6,322 on the banked-free keys; the ten-title pool honestly folded to the six-seat spine) — harnesses 6x (10 ENGINE + 28 PINS) ALL GREEN with two honest strictness additions; two gated rasters (carrom striker + reactor pool, no-watermark gate via vision strict sweep); verifier 118/118 ALL GREEN; scoped tsc 0; eslint 0 errors; lib:pack v82 + check PASS; amendment-16 shipped-figure audit 0 issues on all body figures after two repair rounds (63 -> 0); the gateway diagnosis: both authoring jobs re-created with the SANDBOX RESILIENCE LAW after three silent fires. DEBT RIDER for RUN 26: the live-page battery (routes E2E, quiz 5/5 click, KaTeX, overflow, dark, VLM light+dark) — the box killed `next build` five times (OOM) and hung `next dev`; plus five exercise-solution-figure overlap findings from the superset scan."
-  },
-  "examGapRun65": {
-    "run": "examGapRun65",
-    "lane": "exam-gap",
-    "date": "2027-01-02",
-    "fire": "03:20 IST window (job 555249, the trace 1a2279ae...202701020320)",
-    "summary": "MODERN-PHYSICS ch.5 'Matter Waves and Uncertainty' CLOSED COMPLETE 4 of 4 (28,979 chapter words; seats A 7,743 / B 6,313 / C 8,516 / D 6,407 on the banked-free keys [2,4,1,3,3] / [2,1,2,4,0] / [4,4,0,2,3] / [1,3,2,0,0]; pin_check_mod5 131/131 pre-prose; engines 77/68/80/40 all green; verify-mod-ch05 42/42; pack v1 1,249 written = +4 EXACTLY; scoped tsc 0; the ALL-SUBJECTS rotation slot 9 under the v9.11 book cadence; seats B/D died empty twice and the orchestrator direct-wrote them on their staged engines per the run-56..64 ladder; the live-page battery rides RUN 66 as the debt rider per the RUN 25 precedent; the AP/TS EAPCET official-PDF rider rolled honestly (official portals 408/DNS-blocked from the box); the pointer -> RUN 66 modern-physics ch.6 'The Nucleus at First Pass' WHOLE)",
-    "lastCompleted": [
-      "mod-de-broglie-matter-waves",
-      "mod-davisson-germer",
-      "mod-uncertainty-pair",
-      "mod-thought-experiments"
-    ],
-    "updated": "2027-01-02T06:10:00+08:00"
-  },
   "csRun80": {
     "date": "2027-01-02",
     "fire": "2027-01-02 01:05 IST (the scheduled Sat fire #1, trace cron-agent-loop-202701020335, Job 593405)",
@@ -6955,5 +6901,15 @@
     "fire": "scheduled Sat #2 03:05 IST (trace cron-agent-loop-202701020535)",
     "work": "DEBT-FIRST RIDERS PAID: ch.6 14->0, ch.7 26->0, ch.8 71->0 at-source SVG fixes (fixture-audit infra born: svg_fixture_extract.mjs + audit_svg_fixtures.sh after the box OOM-killed both dev and prod lesson-route compiles); scoped tsc 0 + eslint 0; e2e-alg8.sh born (battery aborted NO-SERVER, honest); VLM light sample 6.2/7.2/8.2 = 1 graze fixed + 0 + 0; Stallings COA 11e ch.1 + CS:APP banked for the next book",
     "next": "computer-organization-architecture ch.1 whole in this same run"
+  },
+  "physicsRun26": {
+    "run": "PHYSICS RUN 26 (2027-01-02, the 02:35 IST fire, job 594118, trace cron-agent-loop-202701020505)",
+    "riders": "the RUN 25 debt rider PAID IN FULL: the five exercise-solution-figure overlap findings fixed at source (6.3 bar-row honest rescale killing the '10 J' TEXT/CIRCLE; 6.5's two L4 uₙ TEXT/TEXT flags, its L6 flag, and the wall '7.071' TEXT/PATH), mirrors applied to parts + ch-06.ts, six harnesses re-green, and THE LIVE BATTERY on a clean prod-standalone build (routes 200 x6, amendment-16 auditor 0/0 on both fixed lessons, E2E PASS 6.1+6.6 with rasters decoded and dark mode, VLM light+dark PASS + watermark sweep PASS)",
+    "unit": "MECHANICS ch.7 'Rotational Dynamics' CLOSED COMPLETE 7 of 7 (~47,700 chapter words) — the 23-title pool honestly folded to the 7-seat spine (16 fold titles retired with evidence), the RUN 24 ground pattern (pin engine 75/75, keys FREE vs the live 1,258-key bank, SPEC_CORE with the amendment-16 OVERLAP LAW, harnesses banked and PUSHED bank-first d2530bdc before the swarm)",
+    "seats": "7.1 torque-inertia 6,160w [0,0,1,1,3] / 7.2 axis-theorems 6,747w [0,1,0,0,3] / 7.3 rolling-craft 8,518w [0,2,1,0,0] / 7.4 angular-momentum 7,069w [0,2,3,2,2] / 7.5 rigid-equilibrium 6,727w [0,3,1,1,3] / 7.6 combined-trans-rot ~6,200w [0,3,2,3,3] ORCHESTRATOR DIRECT-WRITE (second empty death, the v9.1 ladder's final rung) / 7.7 rotation-register 6,371w [1,0,0,2,0]",
+    "wave": "wave-1 opus: 7.1/7.5/7.7 first-try ALL GREEN; 7.2/7.3/7.4/7.6 died empty — fast-tier dead-agent retries landed 7.2/7.3/7.4 (703 honestly fixed its own harness's E13 literal); 7.6 direct-written by the orchestrator with the capstone ledger re-derived (60.75 J half-and-half, friction's work zero)",
+    "gates": "seven harnesses ALL GREEN (60 ENGINE + 168 PINS); scoped tsc 0; eslint 0; lib:pack v85 +7 EXACTLY (1,265 written / 9,656,317 words) + lib:check PASS; assembler ch-07.ts 375,036 chars 89 consts disjoint; book.ts ch.7 planned -> complete; photograph references honestly removed pre-assembly (no promise without a photograph)",
+    "pushes": "ground ae750314..d2530bdc + close d2530bdc..3c1d8a76, ls-remote == HEAD verified; no token in any file",
+    "next": "RUN 27: the ch.7 live battery + the 7.3/7.4 raster pair DEBT-FIRST, then ch.8 'Gravitation and Orbits' whole — the 7-of-12 book is the finish line"
   }
 }
