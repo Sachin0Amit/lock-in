@@ -1,0 +1,85 @@
+lesson_4.3
+{
+ "number": "4.3",
+ "title": "The Design-Issues Census",
+ "id": "db-design-issues-census",
+ "prereq": [
+  "db-er-model-cardinality",
+  "db-reducing-er-to-relations"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch7",
+  "cs-db-gate-s9"
+ ],
+ "concepts": [
+  "entity vs attribute decision",
+  "binary vs ternary relationships",
+  "aggregation",
+  "weak vs strong choice",
+  "the null price",
+  "design gate"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>heading>para>figure>callout>heading>para>derivation>figure>para>heading>para>figure>para>heading>para>heading>para>figure>callout>heading>para>figure>algorithm>example>para>para>callout>para>heading>callout>table>para>heading>para>para>list>example>para>para>para>para>callout>terms>formula>formula>formula>formula>quiz>exercises",
+ "blockCounts": {
+  "para": 19,
+  "heading": 8,
+  "figure": 5,
+  "callout": 5,
+  "derivation": 1,
+  "algorithm": 1,
+  "example": 2,
+  "table": 1,
+  "list": 1,
+  "terms": 1,
+  "formula": 4,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "7957b6605d4dac85",
+  "fdfc463cbcf3952a",
+  "f4563eb285ca6f90",
+  "a79658f9af04ff14",
+  "5f535d03e9447d8b"
+ ],
+ "quizKeys": [
+  0,
+  1,
+  1,
+  2,
+  4
+ ],
+ "exerciseAnswers": [
+  "own facts, limits, or life? YES \u2192 entity/own table; NO \u2192 attribute",
+  "an admitted-but-never-witnessed combination; the club counts 4",
+  "seat_number YES, hall_name NO, hours_since_release NO (derived), genre NO",
+  "it loses the hall and hour \u2014 the judgment generalises over venues it never judged",
+  "world-minted \u2192 strong; design-only \u2192 weak \u2014 COMPANION weak, CARD strong",
+  "screening_eval(mid, fid, hid, hour), PK the 4-part union \u2014 1 + 3 = 4 columns",
+  "save 1 table/3 columns, buy 4 phantoms \u2014 refused",
+  "when the third leg is determined by the others \u2014 the census reads 8 = 8, zero phantoms",
+  "keep the nullable city \u2014 the join tax exceeds one null\u2019s price; decompose only when nulls dominate",
+  "stay weak \u2014 the id would be minted by the design, not the world; graduation awaits real badges",
+  "all seven green \u2014 kinds, entities, relationships, letters, rules, weakness, route each witnessed",
+  "rents(mid, xid, rented_on), PK (mid, xid) \u2014 promoted to the triple if pair-history repeats",
+  "a bijection instance-by-instance \u2014 the boxed relationship reduces losslessly",
+  "admitted = the join of the (n\u22121)-ary projections \u2265 witnessed; equality only under lossless-join independence \u2014 SITS: 8 vs 4",
+  "refused: arity 1 vs 6 judges, lost history \u2014 the anomaly ch.5 will name"
+ ],
+ "termNames": [
+  "Own-facts test",
+  "Phantom",
+  "Aggregation",
+  "Optional attribute",
+  "Identity test",
+  "Design gate"
+ ],
+ "tableShapes": [
+  [
+   4,
+   6
+  ]
+ ],
+ "words": 6318
+}

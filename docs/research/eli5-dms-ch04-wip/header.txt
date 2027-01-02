@@ -1,0 +1,364 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Database Management Systems - chapter 4 "Database Design and E-R Modeling"
+ * (whole-chapter 3-of-3: EXAM-GAP LANE RUN 26, 2026-12-16 - the ALL-SUBJECTS
+ * rotation slot 8's DBMS visit. The gateway wall killed the three-seat launch
+ * empty (the eighth consecutive fire) - all three lessons ORCHESTRATOR-WRITTEN
+ * per the amendment-5 ladder and the standing run-25 precedent. The film-club
+ * world continues from ch.1-3; every number pinned by pin_check_db4.py 99/99
+ * pre-prose and recomputed in the three engines (db4A 45/45, db4B 45/45,
+ * db4C 44/44): 4.1 'The E-R Model and Cardinality' (the vocabulary, the four
+ * cardinality shapes priced on the club, participation claimed with witnesses,
+ * the weak COMPANION machinery, Chen 1976 TODS 1(1) 9-36); 4.2 'Reducing
+ * Diagrams to Relations' (the nine-card recipe, the two route censuses 10/31
+ * unfolded vs 9/30 folded recomputed from per-table primitives, the union-key
+ * arithmetic loan 3 / screening 3 / fee 4, the genre relocation loan 4->3 /
+ * film 3->4, the shipped-DDL reckoning); 4.3 'The Design-Issues Census' (the
+ * own-facts test, the SITS phantom census 8 admitted / 4 witnessed / 4
+ * phantoms computed from the witness, the aggregation box reducing to
+ * screening_eval 4 columns, the identity test COMPANION weak vs CARD strong,
+ * the null's ledger on Farid's city, the seven-question design gate). Quiz
+ * keys [0,0,4,1,3] / [0,1,0,4,2] / [0,1,1,2,4] - one-repeat class, pairwise
+ * distinct, probed FREE against the LIVE 926-tuple shipped census. The palette
+ * is the DLD slate scheme - the library-wide standard.
+ *
+ * PROVENANCE: ground = cs-db-sks7e-ch7 (Silberschatz, Korth, Sudarshan,
+ * Database System Concepts 7e ch.7 'Entity-Relationship Model', absorbed,
+ * never reproduced) + cs-db-chen1976 (Chen, ACM TODS 1(1) March 1976,
+ * pp. 9-36, web-verified 2026-12-16 at dl.acm.org) + cs-db-gate-s9 (the GATE
+ * CSE Section 9 line) + cs-db-ugc-net-u4 (the UGC-NET unit 4 line). OUR OWN
+ * film-club world replaces the book's examples throughout. STUDY-NEVER-
+ * REPRODUCE: every figure, Illustration, quiz item and exercise is OUR OWN.
+ */
+// ---------------------------------------------------------------------------
+// seat A part part-db4A.ts (the lesson object: lessonDb4A)
+// seat B part part-db4B.ts (the lesson object: lessonDb4B)
+// seat C part part-db4C.ts (the lesson object: lessonDb4C)
+// ---------------------------------------------------------------------------
+
+
+
+// ===================== SEAT A — lesson 4.1 =====================
+
+/* ==================================================================
+ * seat A — lesson 4.1 'The E-R Model and Cardinality'
+ * Database Management Systems ch.4 'Database Design and E-R Modeling'
+ * (the EXAM-GAP LANE RUN 26 fire, the ALL-SUBJECTS rotation slot 8's
+ * DBMS visit). Orchestrator-writes per the standing gateway-wall
+ * precedent (runs 5/6/7/12/13/22/23/24/25 — the 26th fire's three-seat
+ * launch died empty too, the amendment-5 ladder invoked).
+ *
+ * Every arithmetic fact is pinned in
+ * docs/research/dbms-ch04-wip/pin_check_db4.py (99/99 GREEN pre-prose);
+ * the TS engine v-db4A.ts recomputes every derived line again (engine
+ * wins over prose). The film-club world is the one ch.1-3 shipped:
+ * member m1..m6, the loan/fee/screening DDLs, the fee census
+ * sum 510 / count 5 / avg 102 / max 260 / min 0.
+ * STUDY-NEVER-REPRODUCE: every figure, Illustration, quiz item and
+ * exercise below is OUR OWN; the SKS 7e ch.7 ground is absorbed, not
+ * copied (provenance: cs-db-sks7e-ch7, cs-db-chen1976, cs-db-gate-s9).
+ * ================================================================== */
+
+/* ------------------------------------------------------------------ */
+/* seat A palette + font (the DLD slate census — 11 library-wide hexes) */
+/* ------------------------------------------------------------------ */
+const c4A = {
+  ink: '#1e293b',
+  mid: '#64748b',
+  slate: '#334155',
+  sep: '#94a3b8',
+  panel: '#e2e8f0',
+  teal: '#059669',
+  blue: '#2563eb',
+  violet: '#7c3aed',
+  amber: '#d97706',
+  red: '#dc2626',
+  white: '#ffffff',
+}
+const f4A = 'ui-sans-serif, system-ui, sans-serif'
+const r4A = (v: number): number => Math.round(v * 10) / 10
+
+/* ------------------------------------------------------------------ */
+/* db4A SVG helpers (plain text only — no $, minus is U+2212)          */
+/* ------------------------------------------------------------------ */
+const db4ATxt = (
+  x: number, y: number, s: string,
+  size = 12.5, color = c4A.ink, anchor = 'middle', weight = '600',
+): string =>
+  `<text stroke="${c4A.white}" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r4A(x)}" y="${r4A(y)}" font-family="${f4A}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+
+const db4ALine = (
+  x1: number, y1: number, x2: number, y2: number,
+  color = c4A.ink, w = 2, dash = '',
+): string =>
+  `<line x1="${r4A(x1)}" y1="${r4A(y1)}" x2="${r4A(x2)}" y2="${r4A(y2)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
+
+const db4ARect = (x: number, y: number, w: number, h: number, fill: string, stroke: string, sw = 2, dash = ''): string =>
+  `<rect x="${r4A(x)}" y="${r4A(y)}" width="${r4A(w)}" height="${r4A(h)}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
+
+const db4ARrect = (x: number, y: number, w: number, h: number, rad: number, fill: string, stroke: string, sw = 2, double = false): string => {
+  const base = `<rect x="${r4A(x)}" y="${r4A(y)}" width="${r4A(w)}" height="${r4A(h)}" rx="${rad}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`
+  if (!double) return base
+  return base + `<rect x="${r4A(x + 4)}" y="${r4A(y + 4)}" width="${r4A(w - 8)}" height="${r4A(h - 8)}" rx="${Math.max(rad - 3, 2)}" fill="none" stroke="${stroke}" stroke-width="1.6"/>`
+}
+
+const db4ADiamond = (cx: number, cy: number, w: number, h: number, fill: string, stroke: string, sw = 2, double = false): string => {
+  const pts = `${r4A(cx)},${r4A(cy - h / 2)} ${r4A(cx + w / 2)},${r4A(cy)} ${r4A(cx)},${r4A(cy + h / 2)} ${r4A(cx - w / 2)},${r4A(cy)}`
+  const base = `<polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`
+  if (!double) return base
+  const k = 0.68
+  const inner = `${r4A(cx)},${r4A(cy - (h * k) / 2)} ${r4A(cx + (w * k) / 2)},${r4A(cy)} ${r4A(cx)},${r4A(cy + (h * k) / 2)} ${r4A(cx - (w * k) / 2)},${r4A(cy)}`
+  return base + `<polygon points="${inner}" fill="none" stroke="${stroke}" stroke-width="1.5" stroke-linejoin="round"/>`
+}
+
+const db4AOval = (cx: number, cy: number, w: number, h: number, fill: string, stroke: string, sw = 1.8, style: 'solid' | 'dashed' | 'double' | 'double-dashed' = 'solid'): string => {
+  const dash = style === 'dashed' || style === 'double-dashed' ? ` stroke-dasharray="5 4"` : ''
+  const base = `<ellipse cx="${r4A(cx)}" cy="${r4A(cy)}" rx="${r4A(w / 2)}" ry="${r4A(h / 2)}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"${dash}/>`
+  if (style !== 'double' && style !== 'double-dashed') return base
+  return base + `<ellipse cx="${r4A(cx)}" cy="${r4A(cy)}" rx="${r4A(w / 2 - 4)}" ry="${r4A(h / 2 - 3.5)}" fill="none" stroke="${stroke}" stroke-width="1.4"${dash}/>`
+}
+
+const db4ASvg = (w: number, h: number, label: string, body: string | string[]): string =>
+  `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">${Array.isArray(body) ? body.join('') : body}</svg>`
+
+/* ------------------------------------------------------------------ */
+/* body figures                                                        */
+/* ------------------------------------------------------------------ */
+
+/* Fig 1 — the club's first E-R diagram */
+const db4AFig1 = (): string => {
+  const p: string[] = []
+  p.push(db4ATxt(390, 26, 'THE FILM CLUB DRAWS ITS FIRST E-R DIAGRAM', 13, c4A.slate, 'middle', '700'))
+  // entities
+  p.push(db4ARrect(30, 150, 118, 54, 8, c4A.panel, c4A.slate, 2.4))
+  p.push(db4ATxt(89, 182, 'MEMBER', 13, c4A.ink, 'middle', '700'))
+  p.push(db4ARect(318, 52, 106, 54, c4A.panel, c4A.slate, 2.4))
+  p.push(db4ATxt(371, 84, 'FILM', 13, c4A.ink, 'middle', '700'))
+  p.push(db4ARect(600, 52, 104, 54, c4A.panel, c4A.slate, 2.4))
+  p.push(db4ATxt(652, 84, 'HALL', 13, c4A.ink, 'middle', '700'))
+  // relationship diamonds
+  p.push(db4ADiamond(210, 200, 108, 60, '#ffffff', c4A.teal, 2.2))
+  p.push(db4ATxt(210, 196, 'BORROWS', 11.5, c4A.teal, 'middle', '700'))
+  p.push(db4ATxt(210, 212, 'due ⌄', 10, c4A.mid, 'middle', '600'))
+  p.push(db4ADiamond(210, 312, 108, 60, '#ffffff', c4A.violet, 2.2))
+  p.push(db4ATxt(210, 308, 'SETTLES', 11.5, c4A.violet, 'middle', '700'))
+  p.push(db4ATxt(210, 324, 'amount · paid_on', 9.5, c4A.mid, 'middle', '600'))
+  p.push(db4ADiamond(500, 160, 112, 60, '#ffffff', c4A.amber, 2.2))
+  p.push(db4ATxt(500, 156, 'SCREENS', 11.5, c4A.amber, 'middle', '700'))
+  p.push(db4ATxt(500, 172, 'hour ⌄', 10, c4A.mid, 'middle', '600'))
+  // edges with cardinality labels
+  p.push(db4ALine(140, 172, 162, 182, c4A.slate, 2))
+  p.push(db4ATxt(148, 166, 'M', 12, c4A.ink, 'middle', '700'))
+  p.push(db4ALine(258, 182, 318, 100, c4A.slate, 2))
+  p.push(db4ATxt(296, 128, 'N', 12, c4A.ink, 'middle', '700'))
+  p.push(db4ALine(140, 296, 170, 286, c4A.slate, 2))
+  p.push(db4ATxt(150, 302, 'M', 12, c4A.ink, 'middle', '700'))
+  p.push(db4ALine(250, 300, 326, 106, c4A.slate, 2))
+  p.push(db4ATxt(310, 216, 'N', 12, c4A.ink, 'middle', '700'))
+  p.push(db4ALine(424, 88, 448, 140, c4A.slate, 2))
+  p.push(db4ATxt(430, 116, 'M', 12, c4A.ink, 'middle', '700'))
+  p.push(db4ALine(554, 130, 600, 92, c4A.slate, 2))
+  p.push(db4ATxt(580, 106, 'N', 12, c4A.ink, 'middle', '700'))
+  p.push(db4ATxt(390, 348, 'rectangles hold the things the club remembers; diamonds name the things they DO together', 11.5, c4A.mid))
+  p.push(db4ATxt(390, 366, 'every diamond leg carries its M or N', 11.5, c4A.mid))
+  return db4ASvg(780, 380, 'The club E-R diagram: rectangles MEMBER, FILM and HALL; diamonds BORROWS with the descriptive due date, SETTLES with amount and paid on, and SCREENS with hour; cardinality letters M and N on every leg', p)
+}
+
+/* Fig 2 — the attribute census on MEMBER */
+const db4AFig2 = (): string => {
+  const p: string[] = []
+  p.push(db4ATxt(420, 26, 'THE ATTRIBUTE CENSUS: FIVE KINDS OF FACT ONE MEMBER CARRIES', 13, c4A.slate, 'middle', '700'))
+  // central entity
+  p.push(db4ARrect(340, 160, 160, 64, 8, c4A.panel, c4A.slate, 2.6))
+  p.push(db4ATxt(420, 188, 'MEMBER', 14, c4A.ink, 'middle', '700'))
+  p.push(db4ATxt(420, 208, 'm1 · Ana', 11, c4A.mid, 'middle', '600'))
+  // simple key attribute
+  p.push(db4AOval(120, 90, 96, 40, '#ffffff', c4A.teal, 2))
+  p.push(db4ATxt(120, 94, 'mid', 12, c4A.teal, 'middle', '700'))
+  p.push(db4ALine(164, 112, 350, 164, c4A.teal, 1.6))
+  p.push(db4ATxt(96, 66, 'key (underlined)', 9.5, c4A.teal, 'middle', '600'))
+  // simple
+  p.push(db4AOval(90, 180, 104, 40, '#ffffff', c4A.slate, 1.8))
+  p.push(db4ATxt(90, 184, 'name', 12, c4A.ink, 'middle', '600'))
+  p.push(db4ALine(142, 180, 340, 186, c4A.slate, 1.6))
+  // composite (address -> 3)
+  p.push(db4AOval(700, 110, 110, 42, '#ffffff', c4A.amber, 1.8))
+  p.push(db4ATxt(700, 114, 'address', 12, c4A.amber, 'middle', '700'))
+  p.push(db4ALine(648, 126, 490, 170, c4A.amber, 1.6))
+  for (const [i, sub] of ['street', 'city', 'pin'].entries()) {
+    const y = 186 + i * 40
+    p.push(db4AOval(702, y, 86, 30, '#ffffff', c4A.sep, 1.5))
+    p.push(db4ATxt(702, y + 4, sub, 10.5, c4A.mid, 'middle', '600'))
+    p.push(db4ALine(660, y - 8, 682, y - 16, c4A.sep, 1.3))
+  }
+  p.push(db4ATxt(736, 322, 'composite → columns', 9.5, c4A.amber, 'middle', '600'))
+  // multivalued (double ovals)
+  p.push(db4AOval(160, 300, 112, 44, '#ffffff', c4A.blue, 1.8, 'double'))
+  p.push(db4ATxt(160, 296, 'phone', 12, c4A.blue, 'middle', '700'))
+  p.push(db4ATxt(160, 312, '98… · 91…', 9.5, c4A.mid, 'middle', '600'))
+  p.push(db4ALine(206, 282, 348, 224, c4A.blue, 1.6))
+  p.push(db4ATxt(64, 262, 'multivalued', 9.5, c4A.blue, 'middle', '600'))
+  // derived (dashed)
+  p.push(db4AOval(430, 306, 140, 44, '#ffffff', c4A.violet, 1.8, 'dashed'))
+  p.push(db4ATxt(430, 310, 'years_in_club', 12, c4A.violet, 'middle', '700'))
+  p.push(db4ALine(430, 284, 424, 224, c4A.violet, 1.6))
+  p.push(db4ATxt(500, 322, 'derived: 2026 − joined', 9.5, c4A.violet, 'middle', '600'))
+  p.push(db4ATxt(420, 366, 'the census: key, simple, composite, multivalued, derived — five kinds, one rectangle', 11.5, c4A.mid))
+  return db4ASvg(840, 384, 'The MEMBER entity with five attribute kinds around it: key mid, simple name, composite address splitting into street city and pin, multivalued phone as a double oval, and derived years_in_club as a dashed oval', p)
+}
+
+/* Fig 3 — the four cardinality shapes */
+const db4AFig3 = (): string => {
+  const p: string[] = []
+  p.push(db4ATxt(400, 26, 'THE FOUR MAPPING CARDINALITIES, PRICED ON THE CLUB', 13, c4A.slate, 'middle', '700'))
+  const cell = (x: number, y: number, left: string, rel: string, right: string, lLab: string, rLab: string, cap: string, col: string) => {
+    p.push(db4ARect(x, y, 64, 30, c4A.panel, c4A.slate, 1.8))
+    p.push(db4ATxt(x + 32, y + 19, left, 9.5, c4A.ink, 'middle', '700'))
+    p.push(db4ADiamond(x + 122, y + 15, 80, 40, '#ffffff', col, 1.8))
+    p.push(db4ATxt(x + 122, y + 19, rel, 8.5, col, 'middle', '700'))
+    p.push(db4ARect(x + 220, y, 64, 30, c4A.panel, c4A.slate, 1.8))
+    p.push(db4ATxt(x + 252, y + 19, right, 9.5, c4A.ink, 'middle', '700'))
+    p.push(db4ALine(x + 64, y + 15, x + 88, y + 15, c4A.slate, 1.8))
+    p.push(db4ALine(x + 162, y + 15, x + 220, y + 15, c4A.slate, 1.8))
+    p.push(db4ATxt(x + 76, y + 10, lLab, 11, c4A.ink, 'middle', '700'))
+    p.push(db4ATxt(x + 208, y + 10, rLab, 11, c4A.ink, 'middle', '700'))
+    p.push(db4ATxt(x + 142, y + 58, cap, 9.5, c4A.mid, 'middle', '600'))
+  }
+  cell(6, 44, 'MEMBER', 'HOLDS', 'CARD', '1', '1', 'one card per member — 1:1', c4A.teal)
+  cell(406, 44, 'CARER', 'CARES', 'HALL', '1', 'N', 'one caretaker, many halls — 1:N', c4A.blue)
+  cell(6, 132, 'HALL', 'SERVED', 'CARER', 'N', '1', 'the mirror — N:1', c4A.blue)
+  cell(406, 132, 'MEMBER', 'BORROWS', 'FILM', 'M', 'N', 'both sides many — M:N', c4A.violet)
+  p.push(db4ATxt(400, 220, 'read the letter at the FAR end of each leg: it counts how many of', 11.5, c4A.mid))
+  p.push(db4ATxt(400, 238, 'that far entity one instance of the near entity may touch', 11.5, c4A.mid))
+  p.push(db4ATxt(400, 262, 'the M:N verdict: neither side can carry the other’s key alone — the pair is the key', 11.5, c4A.slate, 'middle', '700'))
+  return db4ASvg(800, 282, 'A two-by-two grid of the four cardinality shapes: HOLDS one-to-one, CARES one-to-many, SERVED many-to-one and BORROWS many-to-many, each drawn as two rectangles joined by a labelled diamond', p)
+}
+
+/* Fig 4 — participation census */
+const db4AFig4 = (): string => {
+  const p: string[] = []
+  p.push(db4ATxt(390, 26, 'PARTICIPATION: WHO MUST SHOW UP, WHO MAY STAY HOME', 13, c4A.slate, 'middle', '700'))
+  p.push(db4ARect(40, 110, 110, 48, c4A.panel, c4A.slate, 2.2))
+  p.push(db4ATxt(95, 138, 'FILM', 12.5, c4A.ink, 'middle', '700'))
+  p.push(db4ADiamond(250, 134, 110, 52, '#ffffff', c4A.amber, 2.2))
+  p.push(db4ATxt(250, 138, 'SCREENS', 11, c4A.amber, 'middle', '700'))
+  p.push(db4ARect(380, 110, 100, 48, c4A.panel, c4A.slate, 2.2))
+  p.push(db4ATxt(430, 138, 'HALL', 12.5, c4A.ink, 'middle', '700'))
+  // total participation: double line
+  p.push(db4ALine(150, 128, 196, 130, c4A.amber, 2))
+  p.push(db4ALine(150, 136, 196, 138, c4A.amber, 2))
+  p.push(db4ATxt(172, 118, 'M', 11, c4A.ink, 'middle', '700'))
+  p.push(db4ALine(306, 136, 380, 132, c4A.amber, 2))
+  p.push(db4ATxt(344, 126, 'N', 11, c4A.ink, 'middle', '700'))
+  p.push(db4ATxt(173, 158, 'double line = total', 9.5, c4A.amber, 'middle', '700'))
+  p.push(db4ATxt(345, 158, 'every film screens somewhere', 9.5, c4A.mid, 'middle', '600'))
+  // partial
+  p.push(db4ARect(40, 240, 110, 48, c4A.panel, c4A.slate, 2.2))
+  p.push(db4ATxt(95, 268, 'MEMBER', 12.5, c4A.ink, 'middle', '700'))
+  p.push(db4ADiamond(250, 264, 110, 52, '#ffffff', c4A.teal, 2.2))
+  p.push(db4ATxt(250, 268, 'BORROWS', 11, c4A.teal, 'middle', '700'))
+  p.push(db4ARect(380, 240, 100, 48, c4A.panel, c4A.slate, 2.2))
+  p.push(db4ATxt(430, 268, 'FILM', 12.5, c4A.ink, 'middle', '700'))
+  p.push(db4ALine(150, 264, 196, 264, c4A.teal, 2))
+  p.push(db4ATxt(172, 254, 'M', 11, c4A.ink, 'middle', '700'))
+  p.push(db4ALine(306, 264, 380, 264, c4A.teal, 2))
+  p.push(db4ATxt(344, 254, 'N', 11, c4A.ink, 'middle', '700'))
+  p.push(db4ATxt(173, 288, 'single line = partial', 9.5, c4A.teal, 'middle', '700'))
+  p.push(db4ATxt(345, 288, 'm6 borrowed nothing yet', 9.5, c4A.mid, 'middle', '600'))
+  p.push(db4ATxt(390, 330, 'the participation census: SCREENS total on the film side, BORROWS partial', 11.5, c4A.mid))
+  p.push(db4ATxt(390, 350, 'the fee ledger’s five settled rows against six members price SETTLES partial too', 11.5, c4A.mid))
+  return db4ASvg(780, 366, 'Two relationship diagrams comparing participation: FILM joins SCREENS with a double line meaning total, MEMBER joins BORROWS with a single line meaning partial, with the note that member m6 has borrowed nothing', p)
+}
+
+/* Fig 5 — the weak entity */
+const db4AFig5 = (): string => {
+  const p: string[] = []
+  p.push(db4ATxt(400, 26, 'THE WEAK ENTITY: COMPANION BORROWS ITS IDENTITY FROM MEMBER', 13, c4A.slate, 'middle', '700'))
+  p.push(db4ARrect(60, 140, 130, 60, 8, c4A.panel, c4A.slate, 2.6))
+  p.push(db4ATxt(125, 166, 'MEMBER', 13, c4A.ink, 'middle', '700'))
+  p.push(db4ATxt(125, 186, 'the owner', 10, c4A.mid, 'middle', '600'))
+  p.push(db4ADiamond(300, 170, 130, 62, '#ffffff', c4A.teal, 2.2, true))
+  p.push(db4ATxt(300, 166, 'BRINGS', 11.5, c4A.teal, 'middle', '700'))
+  p.push(db4ATxt(300, 184, 'identifying', 9.5, c4A.mid, 'middle', '600'))
+  p.push(db4ARrect(460, 140, 150, 60, 8, c4A.panel, c4A.blue, 2.6, true))
+  p.push(db4ATxt(535, 166, 'COMPANION', 13, c4A.blue, 'middle', '700'))
+  p.push(db4ATxt(535, 186, 'the weak set', 10, c4A.mid, 'middle', '600'))
+  p.push(db4ALine(190, 170, 235, 170, c4A.slate, 2))
+  p.push(db4ALine(365, 170, 460, 170, c4A.slate, 2))
+  p.push(db4ATxt(212, 160, '1', 11.5, c4A.ink, 'middle', '700'))
+  p.push(db4ATxt(415, 160, 'N', 11.5, c4A.ink, 'middle', '700'))
+  // the discriminator + cascade
+  p.push(db4AOval(535, 280, 120, 40, '#ffffff', c4A.blue, 1.8, 'dashed'))
+  p.push(db4ATxt(535, 284, 'name (partial key)', 10.5, c4A.blue, 'middle', '700'))
+  p.push(db4ALine(535, 200, 535, 260, c4A.blue, 1.6))
+  p.push(db4AOval(160, 280, 130, 40, '#ffffff', c4A.slate, 1.8))
+  p.push(db4ATxt(160, 284, 'mid (the owner’s key)', 10, c4A.slate, 'middle', '600'))
+  p.push(db4ALine(160, 200, 160, 260, c4A.slate, 1.6))
+  p.push(db4ATxt(400, 340, 'a companion is never just "Ria" — the club knows WHICH member brought Ria:', 11.5, c4A.mid))
+  p.push(db4ATxt(400, 360, 'the full identification is (mid, name), and the double outlines are the notation’s promise', 11.5, c4A.mid))
+  return db4ASvg(800, 380, 'The weak entity diagram: single rectangle MEMBER joined by a double diamond BRINGS to a double rectangle COMPANION, with the owner key mid and the dashed partial key name combining into the identification', p)
+}
+
+/* ------------------------------------------------------------------ */
+/* solution figures                                                    */
+/* ------------------------------------------------------------------ */
+
+/* Sol Fig 1 — the recursive relationship with roles */
+const db4ASol1 = (): string => {
+  const p: string[] = []
+  p.push(db4ARect(60, 60, 110, 44, c4A.panel, c4A.slate, 2.2))
+  p.push(db4ATxt(115, 86, 'MEMBER', 12, c4A.ink, 'middle', '700'))
+  p.push(db4ADiamond(330, 82, 120, 56, '#ffffff', c4A.violet, 2.2))
+  p.push(db4ATxt(330, 86, 'REFERRAL', 11, c4A.violet, 'middle', '700'))
+  p.push(db4ALine(170, 74, 270, 74, c4A.slate, 2))
+  p.push(db4ALine(170, 96, 270, 94, c4A.slate, 2))
+  p.push(db4ATxt(214, 68, 'referrer (1)', 9.5, c4A.slate, 'middle', '700'))
+  p.push(db4ATxt(222, 92, 'referred (N)', 9.5, c4A.slate, 'middle', '700'))
+  p.push(db4ATxt(330, 140, 'one diamond, TWO legs, two role names — a member refers and is referred', 11, c4A.mid))
+  p.push(db4ATxt(330, 162, 'the pair (referrer, referred) is the relationship’s key; m1 = m1 is refused', 11, c4A.mid))
+  return db4ASvg(660, 186, 'A recursive REFERRAL diamond on the MEMBER entity with two legs labelled referrer one and referred many, the pair forming the relationship key', p)
+}
+
+/* Sol Fig 2 — the participation repair */
+const db4ASol2 = (): string => {
+  const p: string[] = []
+  p.push(db4ARect(40, 60, 110, 44, c4A.panel, c4A.slate, 2.2))
+  p.push(db4ATxt(95, 86, 'FILM', 12, c4A.ink, 'middle', '700'))
+  p.push(db4ADiamond(280, 82, 110, 52, '#ffffff', c4A.teal, 2.2))
+  p.push(db4ATxt(280, 86, 'SCREENS', 10.5, c4A.teal, 'middle', '700'))
+  p.push(db4ARect(450, 60, 100, 44, c4A.panel, c4A.slate, 2.2))
+  p.push(db4ATxt(500, 86, 'HALL', 12, c4A.ink, 'middle', '700'))
+  p.push(db4ALine(150, 76, 226, 78, c4A.teal, 2))
+  p.push(db4ALine(150, 88, 226, 90, c4A.teal, 2))
+  p.push(db4ALine(336, 84, 450, 82, c4A.teal, 2))
+  p.push(db4ATxt(188, 68, 'TOTAL now', 9.5, c4A.teal, 'middle', '700'))
+  p.push(db4ATxt(390, 74, 'M', 11, c4A.ink, 'middle', '700'))
+  p.push(db4ATxt(300, 150, 'the repair rule: declare the edge total ONLY when the club’s own business says it', 11, c4A.mid))
+  p.push(db4ATxt(300, 172, 'a film the club owns but never schedules would make the double line a lie', 11, c4A.mid))
+  return db4ASvg(600, 196, 'The SCREENS relationship drawn with a double line from FILM showing total participation after the repair, and the note that a never-scheduled film would break the claim', p)
+}
+
+/* Sol Fig 3 — the ternary SITS diamond */
+const db4ASol3 = (): string => {
+  const p: string[] = []
+  p.push(db4ARect(30, 40, 96, 38, c4A.panel, c4A.slate, 2))
+  p.push(db4ATxt(78, 63, 'MEMBER', 10.5, c4A.ink, 'middle', '700'))
+  p.push(db4ARect(30, 150, 96, 38, c4A.panel, c4A.slate, 2))
+  p.push(db4ATxt(78, 173, 'HALL', 10.5, c4A.ink, 'middle', '700'))
+  p.push(db4ARect(360, 95, 96, 38, c4A.panel, c4A.slate, 2))
+  p.push(db4ATxt(408, 117, 'HOUR', 10.5, c4A.ink, 'middle', '700'))
+  p.push(db4ADiamond(200, 115, 110, 62, '#ffffff', c4A.amber, 2.2))
+  p.push(db4ATxt(200, 119, 'SITS', 11.5, c4A.amber, 'middle', '700'))
+  p.push(db4ALine(126, 59, 168, 100, c4A.slate, 1.8))
+  p.push(db4ALine(126, 169, 168, 130, c4A.slate, 1.8))
+  p.push(db4ALine(255, 115, 360, 115, c4A.slate, 1.8))
+  p.push(db4ARect(150, 196, 220, 34, c4A.panel, c4A.teal, 1.8))
+  p.push(db4ATxt(260, 217, 'key = (mid, hid, hour) — 3 columns', 10.5, c4A.teal, 'middle', '700'))
+  p.push(db4ATxt(260, 250, 'four witnessed triples become four rows; the key spans all three legs', 11, c4A.mid))
+  return db4ASvg(480, 268, 'The ternary SITS diamond connecting MEMBER, HALL and HOUR with the key chip reading mid hid hour three columns', p)
+}
+
+/* ================================================================== */
+/* the lesson                                                          */
+/* ================================================================== */

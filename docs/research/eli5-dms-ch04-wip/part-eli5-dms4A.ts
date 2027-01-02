@@ -1,0 +1,523 @@
+export const lessonDb4A: Lesson = {
+  id: 'db-er-model-cardinality',
+  number: '4.1',
+  title: 'The E-R Model and Cardinality',
+  concepts: [
+    'entity-relationship model', 'entity set and attribute', 'multivalued and derived attributes',
+    'mapping cardinality', 'total and partial participation', 'weak entity set and discriminator',
+  ],
+  objectives: [
+    'Read an E-R diagram the way the club reads its noticeboard: rectangles, diamonds, ovals, letters.',
+    'Classify every attribute the club carries as simple, composite, multivalued, derived or key.',
+    'Choose the honest mapping cardinality for a relationship and defend it in prose.',
+    'Mark participation total or partial only where the club’s own business says so.',
+    'Explain what a weak entity set borrows from its owner and what a discriminator is.',
+  ],
+  prerequisites: ['db-relations-tuples-keys', 'db-identification-craft'],
+  sources: ['cs-db-sks7e-ch7', 'cs-db-chen1976', 'cs-db-gate-s9'],
+  blocks: [
+    {
+      kind: 'para',
+      text: 'Chapter 3 left the club speaking SQL well — views declared, triggers priced, the injection hazard fenced. Yet one thing was always missing from those talks. Nowhere in the DDL did the club say what its data IS. Stop and feel the gap with the loan table. It quietly carries film as a varchar column. So the question "which halls screened Kantara?" has no honest path. The club knows films only as strings inside loans. It knows halls only as strings inside screenings. It knows nothing at all about guests, phone numbers or caretakers. The gap is not a syntax gap. It is a design gap. And design happens before the first create table is typed.',
+    },
+    {
+      kind: 'para',
+      text: 'The industry answers that gap with a drawing. The **entity-relationship model** is a notation for sketching the club as it truly is — the things it remembers, the facts it carries, the ways those things connect. Then you convert the sketch, rule by rule, into the relational tables of chapter 2. Why draw before you build? A wrong table is expensive to re-shape. Rows already live in it, and foreign keys already reference it. A wrong drawing costs one eraser swipe. This chapter walks you through the whole craft in three lessons. The vocabulary and the cardinality laws come first, here. The reduction recipe comes in 4.2. The honest tradeoffs — the design issues — come in 4.3.',
+    },
+    { kind: 'heading', text: 'Entities, Entity Sets and the Things the Club Remembers' },
+    {
+      kind: 'para',
+      text: 'Open a family album in your head. Every photo shows one person you can tell apart from all the others. That is the whole idea here. An **entity** is a thing the club can distinguish from every other thing — one thing it remembers by name. Member m1 (Ana) is an entity. The film Kantara is an entity. The hall Alpha is an entity. Now look at how the album groups its photos: one section per family. An **entity set** is that section — the family of similar entities. MEMBER is the set of all six members. FILM is the set of every film the club owns. HALL is the set of rooms it may book. The notation draws each entity set as a rectangle and names it in capitals. Notice the deliberate plural. The rectangle never holds one thing. It holds the SET. Each row the table will eventually store is one instance of that set. This is the same set-versus-instance honesty chapter 1 taught on the instructor relation. The E-R model simply draws the schema where chapter 1 declared it.',
+    },
+    {
+      kind: 'callout',
+      tone: 'definition',
+      title: 'Entity and entity set',
+      text: 'An entity is a distinguishable object the club represents; an entity set is the collection of entities of the same kind. In five-year-old words: an entity is one thing you can point at; an entity set is the whole shelf those things sit on. In notation: a rectangle named MEMBER. In the relational world of ch.2, the entity set becomes a relation and each entity becomes one tuple — m1 through m6 are MEMBER\'s six instances.',
+    },
+    {
+      kind: 'para',
+      text: 'Why does the club deserve five entity sets rather than one wide table? Think of your kitchen shelves. The club\'s facts cluster, and each cluster gets its own shelf. Facts about members (name, city, joined year) are stable. Facts about films (title, genre, minutes) are stable. Facts about halls (name, seat count) are stable. The connections between them change weekly — who borrowed what, which hall screened which film at which hour. So you separate the stable from the changing. That is the whole point of the drawing. When 4.2 reduces this sketch, each cluster will price out as its own table. The connections price out as the relationship tables.',
+    },
+    { kind: 'heading', text: 'Attributes: the Five Kinds of Fact' },
+    {
+      kind: 'para',
+      text: 'Picture a club member card in your hand. It carries small facts about one person, and nothing else. The drawing does the same. Every oval hanging off a rectangle is an **attribute** — one kind of fact the club keeps about that entity set. The member Ana carries five kinds at once, and the notation marks each honestly. A **key attribute** is underlined — it names one member and nobody else. mid identifies a member uniquely, exactly as ch.2\'s identification craft insisted. A **simple attribute** holds one atomic value: name. A **composite attribute** is a fact with internal structure, like an address written on two lines. Address splits into street, city and pin, and the notation draws the parts as sub-ovals. A **multivalued attribute** may hold several values per entity. Ana has a landline and a mobile, so phone is drawn as a DOUBLE oval. A **derived attribute** is computed rather than stored. years_in_club is today\'s year minus joined_on. The DASHED oval promises you it is never physically stored.',
+    },
+    { kind: 'figure', caption: 'The attribute census on MEMBER, read like a member card: a key oval (mid, underlined), a simple oval (name), a composite address splitting into street, city and pin, a double multivalued phone oval, and the dashed derived years_in_club. Five kinds of fact, one rectangle.', svg: db4AFig2() },
+    {
+      kind: 'para',
+      text: 'The five-way census is not decoration. Each kind prices a different reduction decision in 4.2. Simple attributes ride their entity\'s table as plain columns. Composite attributes flatten (address becomes street, city, pin columns). Multivalued attributes get their OWN table — member_phone(mid, phone) with the pair as key — because a column may hold one value, not two phones. Derived attributes store NOTHING. The engine computes years_in_club on demand. Storing a computed age invites the staleness anomalies ch.1\'s two-file roster already priced. Carry one rule forward with you: an attribute\'s kind in the drawing is its destiny in the tables.',
+    },
+    {
+      kind: 'callout',
+      tone: 'warn',
+      title: 'The derived trap',
+      text: 'Storing years_in_club as a column feels convenient — until the club\'s anniversary passes. Every stored age is now wrong by one, and nobody knows which rows were touched. Derived means computed. The dashed oval is a contract: the database stores the source (joined_on) and derives the rest. The same law kept ch.3\'s aggregate census honest. Sum 510 and count 5 were computed live, never transcribed.',
+    },
+    {
+      kind: 'callout',
+      tone: 'historical',
+      title: 'Chen, 1976',
+      text: 'The entity-relationship model was proposed by Peter Pin-Shan Chen in "The Entity-Relationship Model — Toward a Unified View of Data", ACM Transactions on Database Systems 1(1), March 1976, pages 9–36. Chen\'s unification argument was simple and bold. Entities, relationships and attributes could carry the network, relational and entity-set views of data in one notation. That argument is why every design course since opens with the rectangle-and-diamond drawing you now hold.',
+    },
+    { kind: 'heading', text: 'Relationship Sets: What Entities Do Together' },
+    {
+      kind: 'para',
+      text: 'Think of two friends wearing friendship bracelets. Each bracelet links two people, and the link itself has a story. Between the rectangles run the verbs, and each verb is one kind of bracelet. A **relationship set** is a family of associations among entities from two or more sets, drawn as a diamond and named in capitals — BORROWS, SETTLES, SCREENS, HOLDS, CARES. Each association is one pair (or tuple) of entities: (m1, Kantara) is one instance of BORROWS. A relationship may carry its own **descriptive attributes** — facts about the link itself. BORROWS remembers the due date. SETTLES remembers the amount and the paid_on date. SCREENS remembers the hour. Notice where such a fact lives. It belongs to the PAIR, not to either participant. The due date is a fact about m1-and-Kantara together. That is exactly why the shipped loan table keys on the pair (mid, film).',
+    },
+    {
+      kind: 'table',
+      caption: 'The club\'s five relationship sets — each one a bracelet, priced with degree and descriptions.',
+      head: ['Relationship set', 'Joins', 'Descriptive attributes', 'One instance means'],
+      rows: [
+        ['BORROWS', 'MEMBER – FILM', 'due', 'a member has a film out until a date'],
+        ['SETTLES', 'MEMBER – FILM', 'amount, paid_on', 'a member paid a fee for a film'],
+        ['SCREENS', 'FILM – HALL', 'hour', 'a film plays in a hall at an hour'],
+        ['HOLDS', 'MEMBER – CARD', 'issued', 'a member owns the club photo card'],
+        ['CARES', 'CARETAKER – HALL', '—', 'a caretaker tends a hall'],
+      ],
+    },
+    {
+      kind: 'para',
+      text: 'Degree counts how many entity sets a relationship joins — how many wrists one bracelet ties together. BORROWS joins two. That is a **binary** relationship — two sets joined — and by far the most common shape. The club also considers a **ternary** relationship — three sets joined: SITS(Member, Hall, Hour), recording which member sat in which hall at which hour. The notation allows any degree. But 4.3 will price exactly when a ternary is worth its extra weight. Relationships can even join an entity set to ITSELF. A REFERRAL relationship on MEMBER has one leg where a member acts as referrer and one where a member is referred. The diamond is a loop. The two legs get role names so you can tell them apart.',
+    },
+    { kind: 'figure', caption: 'The club\'s first E-R diagram: MEMBER, FILM and HALL rectangles; the BORROWS, SETTLES and SCREENS diamonds with their descriptive attributes; the M and N letters that the next sections will teach you to read.', svg: db4AFig1() },
+    {
+      kind: 'example',
+      title: 'Read the shipped loan table as a relationship set',
+      steps: [
+        'Take the shipped declaration: loan (mid, film, genre, due) with primary key (mid, film) and a foreign key on mid — ch.3\'s three-decision table.',
+        'Now, read the key: (mid, film) identifies the row. A member may borrow two films, so mid alone fails. The PAIR is the identity.',
+        'So, the pair is exactly the shape of a relationship set\'s instance: BORROWS(Member, Film) with the descriptive attribute due riding the pair.',
+        'Check the genre column against the drawing. Genre is a fact about the FILM — Kantara is action whether or not anyone borrows it. So the honest drawing hangs genre off FILM as an attribute, not off BORROWS.',
+        'Hence the drawing already repairs a real flaw: the shipped loan carries one column it should not. In 4.2 the reduction will relocate genre to the film table (loan loses a column, film gains one).',
+      ],
+      answer: 'loan is the BORROWS relationship reduced by hand; the drawing explains the pair key and exposes the misplaced genre column.',
+    },
+    { kind: 'heading', text: 'Mapping Cardinalities: the Four Shapes' },
+    {
+      kind: 'para',
+      text: 'Hold the member card in your mind again — one card per member. That pairing is the first shape below. Now the letters on the legs. A diamond with a letter M on one leg and N on the other is making a precise claim. The claim is called the **mapping cardinality** — how many may join, from each side. For a binary relationship there are exactly four shapes. **One-to-one (1:1)**: HOLDS pairs each member with exactly one photo card and each card with exactly one member. Both legs carry arrows. **One-to-many (1:N)**: CARES joins caretakers to halls — one caretaker tending several halls. **Many-to-one (N:1)**: the same fact read from the other end. Many halls are served by one caretaker. It is the mirror, not a new shape. **Many-to-many (M:N)**: BORROWS. A member may hold several films out. A film may be out with several members across the season.',
+    },
+    { kind: 'figure', caption: 'The four cardinality shapes priced on the club: HOLDS at 1:1, CARES at 1:N, its N:1 mirror SERVED, and BORROWS at M:N. Read the letter at the far end of each leg.', svg: db4AFig3() },
+    {
+      kind: 'para',
+      text: 'Here is your reading rule. It keeps exams honest. The letter at the FAR end of a leg counts how many of THAT entity one instance of the near entity may touch. Read CARES from the caretaker side. The far end says N — one caretaker touches N halls. Now read the same diamond from the hall side. The far end says 1 — one hall is touched by 1 caretaker. So every shape is its own mirror. When an exam asks "what is the cardinality of CARES?", it is really asking "from which side?". The club\'s answer names both legs.',
+    },
+    {
+      kind: 'derivation',
+      title: 'Why M:N can never fold into a participant table',
+      statement: 'BORROWS is M:N with the descriptive attribute due. Could the club attach due directly to MEMBER or to FILM and skip the loan table?',
+      steps: [
+        { label: 'Attempt the member-side fold', explanation: 'adding due to member would allow one due per member. But m1 holds Kantara and Sahib with different dues — the column silently keeps only one.' },
+        { label: 'Attempt the film-side fold', explanation: 'adding due to film fails the same way. Kantara is out with m1, m3 and m6 at once, each with its own due.' },
+        { label: 'Count what the fold loses', explanation: 'either fold stores 1 value where the club holds k. It is a lossy census — ch.1\'s duplicate-address anomaly already taught you to refuse it.' },
+        { label: 'Read the pair as the key', explanation: 'because both sides are "many", the identity must span BOTH participants: (mid, film) — precisely the shipped loan key.' },
+      ],
+      result: 'an M:N relationship with a descriptive attribute must be its own table keyed by the participant pair; no fold exists',
+    },
+    {
+      kind: 'para',
+      text: 'This derivation is the chapter\'s first honest law. Say it in one line and keep it with you: cardinality is not decoration on the diamond — it decides where keys live. A 1:1 may fold either way. A 1:N folds its foreign key into the many side. An M:N keeps a table of its own. Lesson 4.2 turns these three sentences into the reduction recipe. The derivation above is the recipe\'s proof of the hardest case.',
+    },
+    { kind: 'heading', text: 'Participation: Who Must Show Up' },
+    {
+      kind: 'para',
+      text: 'You know roll call from a club meeting. Some members must always show up; some may skip. Cardinality answers "how many". Participation answers "must they at all". An entity set\'s participation in a relationship is **total** when EVERY instance must appear in at least one association — the notation draws a double line. It is **partial** when some may sit out. The club\'s business rules price each edge honestly. FILM participates TOTALLY in SCREENS (double line): the club owns no film it never schedules, so every film appears in some screening. MEMBER participates PARTIALLY in BORROWS (single line): m6 joined, pays fees, and has never taken a film out.',
+    },
+    { kind: 'figure', caption: 'Participation drawn honestly: FILM joins SCREENS through a double line (total — every film screens somewhere); MEMBER joins BORROWS through a single line (partial — m6 has borrowed nothing yet).', svg: db4AFig4() },
+    {
+      kind: 'table',
+      caption: 'The participation census on the club\'s five relationship sets.',
+      head: ['Edge', 'Participation', 'The witness that prices it'],
+      rows: [
+        ['FILM in SCREENS', 'total', 'the club schedules everything it owns'],
+        ['HALL in SCREENS', 'total', 'a dark hall earns nothing — every hall hosts something'],
+        ['MEMBER in BORROWS', 'partial', 'm6 has no loan row'],
+        ['FILM in BORROWS', 'partial', 'a film may sit unborrowed on the shelf'],
+        ['MEMBER in SETTLES', 'partial', 'the fee ledger holds 5 rows for 6 members'],
+        ['MEMBER in HOLDS', 'total', 'every member carries the club photo card'],
+        ['HALL in CARES', 'total', 'no hall is left untended'],
+        ['CARETAKER in CARES', 'partial', 'the club may hire a caretaker before assigning halls'],
+      ],
+    },
+    {
+      kind: 'callout',
+      tone: 'warn',
+      title: 'Total participation is a claim, not a wish',
+      text: 'A double line is a promise the DATA must keep forever. Say the club declares FILM total in SCREENS. Then it accepts a donated film nobody schedules. Now the design lies. So declare total only where the club\'s own business rule enforces it. When the enforcement must be machine-checked, 4.2 will show which constraint (not-null, foreign key) carries the promise into the schema.',
+    },
+    { kind: 'heading', text: 'Weak Entity Sets: Identification Borrowed' },
+    {
+      kind: 'para',
+      text: 'Back to your family album. A friend visits and appears in one photo. The photo has no page of its own; you find it by whose album it sits in. Some things the club remembers have no identity of their own, either. A companion — the guest a member brings to a screening — is one of them. Two different members may each bring a guest named Ria, so "Ria" alone identifies nothing. The notation calls COMPANION a **weak entity set** — a set that borrows its identity — and draws it as a DOUBLE rectangle. A weak set has a **discriminator** (also called the partial key) — companion\'s name — drawn with a dashed underline. Its full identification is the owner\'s key plus the discriminator: (mid, name). The diamond that does the identifying, BRINGS, is the **identifying relationship**, drawn as a DOUBLE diamond. The weak set\'s participation in it is always TOTAL — a companion cannot exist without a member to belong to.',
+    },
+    { kind: 'figure', caption: 'The weak entity COMPANION: double rectangle, double identifying diamond BRINGS, the dashed discriminator name, and the owner key mid cascading into the identification (mid, name).', svg: db4AFig5() },
+    {
+      kind: 'para',
+      text: 'This machinery is the E-R answer to a question ch.2 solved with composite keys. The identification craft said it then: a weak tuple is identified by borrowing the owner\'s key. The drawing makes the borrowing visible and keeps the club honest about it. When 4.2 reduces COMPANION, the table companion(mid, name) with primary key (mid, name) is not a choice — it is a consequence. Strong entity sets that COULD have their own ids are a different case. The club could invent companion_id. But the honest model says identification by owner is what a companion IS. 4.3 returns to that choice as a design issue.',
+    },
+    { kind: 'heading', text: 'Reading the Diagram Aloud: the Club Walks Its Own Drawing' },
+    {
+      kind: 'para',
+      text: 'Here is a habit worth stealing: read a diagram aloud. A diagram nobody can read aloud is a diagram nobody can audit. So the E-R notation rewards a fixed reading order. The club\'s examiner — or the GATE paper — hands you a drawing and asks what it CLAIMS. The claim lives in four places. The rectangles name the sets. The ovals name the facts. The diamonds name the associations. The line decorations name the obligations. Read in that order and the drawing turns into sentences, and the sentences are what get graded. The club practices the walk on its own five-diamond sketch until the reading is mechanical.',
+    },
+    {
+      kind: 'list',
+      marker: 'roman',
+      items: [
+        'name every rectangle and count the entity sets — MEMBER, FILM, HALL, CARETAKER strong, COMPANION weak: five sets, four strong;',
+        'for each rectangle, read the ovals left to right and drop each attribute into the five-kind census — mid key, name simple, address composite, phone multivalued, years_in_club derived;',
+        'name every diamond and its degree — BORROWS binary, SCREENS binary, SETTLES binary, HOLDS binary, CARES binary; read any ternary or recursive diamond last, slowly;',
+        'read the descriptive attributes ON the diamonds — due on BORROWS, amount and paid_on on SETTLES, hour on SCREENS — and remind yourself they belong to the pair, not the participants;',
+        'read the letters on every leg with the far-end rule and name each shape: HOLDS 1:1, CARES 1:N from the caretaker side, BORROWS M:N;',
+        'read every line\'s weight: double line means total participation, single line means partial — and cite a business witness for each verdict, the way m6\'s empty loan row prices MEMBER partial in BORROWS;',
+        'find the weak machinery: double rectangle, double diamond, dashed discriminator — COMPANION identified by (mid, name) through BRINGS;',
+        'close by restating the design in one sentence you could say to a friend — the club remembers members, films, halls and caretakers; members borrow and settle, films screen in halls, every member holds a card, every hall has a tender.',
+      ],
+    },
+    {
+      kind: 'example',
+      title: 'Walk the BORROWS diamond end to end and say what the drawing claims',
+      steps: [
+        'Take the first leg: MEMBER\'s edge into BORROWS carries the letter M — one member touches many associations.',
+        'Now, the second leg: FILM\'s edge carries N — one film also touches many associations. The shape is M:N.',
+        'So, the descriptive oval: due hangs on the diamond itself. The due date belongs to the PAIR (m1, Kantara), matching the shipped loan key (mid, film).',
+        'Check the line weights: both edges single. The club prices BORROWS partial on both sides (m6 borrowed nothing; some films sit unborrowed).',
+        'Hence the spoken claim: "a member may borrow many films over time and a film may be out with many members; each borrowing carries its own due date, and neither side is obliged to participate."',
+      ],
+      answer: 'BORROWS reads as a partial M:N pair-key association carrying due — exactly the shipped loan table\'s contract, restated as prose.',
+    },
+    {
+      kind: 'para',
+      text: 'The walk pays off beyond exams. It is the design review. When the club\'s committee meets to change the schema, the drawing is read aloud in this order. Every sentence is challenged against a business witness — "must EVERY member hold a card? yes, the club prints one per member". A challenged sentence either survives with a witness or gets re-drawn. Chapter 5\'s normalization will audit the reduced tables the same way. But the drawing is where honesty is cheapest to fix. A flaw caught at the whiteboard costs one eraser. Caught after the loan table carries six months of rows, it costs a migration.',
+    },
+    {
+      kind: 'para',
+      text: 'One more reading habit closes 4.1: the discriminator\'s uniqueness scope. The dashed underline on COMPANION\'s name does NOT promise name is unique across the club. Two members may each bring a guest called Ria. The promise is narrower and precise. Name is unique WITHIN one owner\'s companions, so (mid, name) pins exactly one guest. Every composite identifier carries this two-scope honesty. The member\'s mid is unique club-wide. The companion\'s name is only owner-wide. Say which scope an attribute is unique in — that is part of reading, not just drawing. The same scoping discipline returns in chapter 5, where functional dependencies make it algebra.',
+    },
+    { kind: 'heading', text: 'The Club\'s E-R Census and the Exam Ground' },
+    {
+      kind: 'para',
+      text: 'Assembled, the drawing you now hold is worth counting, like a kit checked before you build. Four entity sets carry attributes of their own. MEMBER, FILM, HALL and CARETAKER are strong sets. COMPANION is the one weak set. Five relationship sets connect them: HOLDS (1:1), CARES (1:N), BORROWS (M:N), SETTLES (M:N) and SCREENS (M:N) — plus the ternary SITS and the recursive REFERRAL the club considered for exercises. Each edge carries a participation verdict priced on the club\'s real witnesses. Each attribute carries its kind. The census is the contract 4.2 will reduce and 4.3 will interrogate. Nothing in it is decoration.',
+    },
+    {
+      kind: 'table',
+      caption: 'The club E-R census (4.1\'s output, 4.2\'s input).',
+      head: ['Component', 'Census', 'The pinned detail'],
+      rows: [
+        ['Strong entity sets', '4', 'MEMBER (mid, name, city, joined_on), FILM (fid, title, genre, minutes), HALL (hid, hall, seats), CARETAKER (cid, name)'],
+        ['Weak entity sets', '1', 'COMPANION — owner MEMBER, discriminator name'],
+        ['Relationship sets', '5', 'HOLDS 1:1, CARES 1:N, BORROWS M:N, SETTLES M:N, SCREENS M:N'],
+        ['Descriptive attributes', '6', 'due; amount + paid_on; hour; issued; (SITS carries none)'],
+        ['Derived attributes', '1', 'years_in_club — computed from joined_on, stored nowhere'],
+        ['Multivalued attributes', '1', 'phone — double oval, its own table in 4.2'],
+      ],
+    },
+    {
+      kind: 'callout',
+      tone: 'exam',
+      title: 'Where the exams live',
+      text: 'GATE\'s CSE syllabus section 9 (Databases) names the ER-model as its own line. UGC-NET\'s Computer Science unit 4 opens "Data modeling: entity-relationship diagram". This lesson is that line\'s ground floor. University papers ask the shape-reading questions (name the four cardinalities; define total participation; when is an entity set weak?) exactly as the exercises below price them. The 4.1 census is the vocabulary every later DBMS question assumes.',
+    },
+    {
+      kind: 'para',
+      text: 'How do examiners ask? Worth one careful paragraph, because the question forms are as stable as the syllabus line itself. Reading questions hand you a drawing and ask for the letters — your far-end rule answers them. Definition questions ask for the vocabulary in one line — entity set versus entity, discriminator versus key, total versus partial. The club\'s terms block above is your one-line answer sheet. Conversion questions show you a small world (a library, a clinic, a hostel) and ask for the diagram. Copy the club\'s own five-set sketch: stable facts into rectangles, shared events into diamonds, borrowed identity into double outlines. Trap questions fold or unfold on purpose. They declare a "one-to-many BORROWS" and ask what breaks. The pair-key derivation above is the trap\'s disarmament.',
+    },
+    {
+      kind: 'para',
+      text: 'One habit the exam rewards — and you should keep it too: name the WITNESS with every verdict. An answer that says "MEMBER participates partially in BORROWS" earns half the marks. "MEMBER participates partially in BORROWS — m6 has borrowed nothing" earns all of them. Why? The witness proves the claim was read from the data, not recited. Every participation verdict in this lesson carries its witness. Every cardinality carries its club instance. Every attribute kind carries its example. The same habit will price 4.2\'s reduction table and 4.3\'s phantom census. The exam-gap lane\'s standing law — no number ships without its computation — applies to your answers too.',
+    },
+    {
+      kind: 'terms',
+      items: [
+        { term: 'Entity set', def: 'the family of similar distinguishable things the club remembers — one album section per kind; drawn as a rectangle (MEMBER, FILM, HALL).' },
+        { term: 'Multivalued attribute', def: 'a fact that may hold several values per entity (phone) — two phones, two slots; drawn as a double oval and reduced in 4.2 to its own table.' },
+        { term: 'Derived attribute', def: 'a computed fact (years_in_club from joined_on) — worked out when asked, never written down; drawn dashed and stored nowhere.' },
+        { term: 'Mapping cardinality', def: 'the 1:1, 1:N, N:1 or M:N claim a relationship makes; read from the letter at the far end of each leg.' },
+        { term: 'Total participation', def: 'every instance of the entity set must show up in at least one association — no sitting out; drawn as a double line.' },
+        { term: 'Weak entity set', def: 'a set with no key of its own (COMPANION) — it borrows identity like a guest found in someone\'s album; identified by the owner\'s key plus a discriminator, drawn with double outlines.' },
+      ],
+    },
+    {
+      kind: 'equation',
+      latex: '\\text{id(companion)} = \\underbrace{mid}_{\\text{owner key}} \\times \\underbrace{name}_{\\text{discriminator}}',
+      note: 'where the weak identification is the owner\'s key paired with the partial key — the (mid, name) pair 4.2 will pin as companion\'s primary key',
+    },
+    { kind: 'formula', name: 'Cardinality reading rule', latex: '\\text{far-end letter} = \\text{how many of the far entity one near instance touches}', note: 'CARES read from the caretaker: far end N — one caretaker, N halls; read from the hall: far end 1' },
+    { kind: 'formula', name: 'The fold law', latex: '1{:}1 \\Rightarrow \\text{fold either side};\\quad 1{:}N \\Rightarrow \\text{FK on the N side};\\quad M{:}N \\Rightarrow \\text{own table}', note: 'the three sentences 4.2 turns into the reduction recipe — proved for M:N by the pair-key derivation' },
+    { kind: 'formula', name: 'Weak identification', latex: '\\text{PK(weak)} = \\text{PK(owner)} \\cup \\{\\text{discriminator}\\}', note: 'companion(mid, name) with PK (mid, name) — the cascade made mechanical' },
+    {
+      kind: 'quiz',
+      title: 'Self-check 4.1',
+      items: [
+        {
+          q: 'The club draws MEMBER, FILM and HALL as rectangles joined by diamonds. In the E-R notation, what does a rectangle name?',
+          options: [
+            'an entity SET — the family of similar things, not one instance',
+            'one specific entity, such as m1 alone',
+            'a relationship between two things',
+            'a descriptive attribute of a relationship',
+            'the database table the entity will become',
+          ],
+          answer: 0,
+          explain: 'the rectangle names the entity set — MEMBER stands for all six members. One instance becomes one tuple only after 4.2\'s reduction. A diamond is the relationship, an oval the attribute, and the table is a later stage, not the drawing.',
+        },
+        {
+          q: 'Ana carries a landline AND a mobile number. How does the notation draw the phone fact on MEMBER?',
+          options: [
+            'as a double oval — phone is multivalued, so it prices its own table in 4.2',
+            'as a dashed oval, like years_in_club',
+            'as a rectangle of its own',
+            'as a diamond hanging off MEMBER',
+            'as an underlined key attribute',
+          ],
+          answer: 0,
+          explain: 'a multivalued attribute is a double oval. Dashed means derived (computed). A rectangle is an entity set. A diamond is a relationship. The underline marks the KEY — phone identifies nobody.',
+        },
+        {
+          q: 'm1 holds Kantara and Sahib out at the same time, each with its own due date. Why can the club not fold due into the member table?',
+          options: [
+            'because mid is varchar(4) and cannot carry dates',
+            'because the foreign key forbids extra columns',
+            'because due would then be public while fees are private',
+            'because SQL has no date type',
+            'because BORROWS is M:N — one member touches many films with distinct dues, so the pair (mid, film) must be the key and the relationship needs its own table',
+          ],
+          answer: 4,
+          explain: 'the fold derivation: any single column on member keeps only one due while the club holds several — the M:N pair-key law. The wrong options are engineering folklore. Varchar width, FK rules and privacy have nothing to do with it.',
+        },
+        {
+          q: 'The club declares "every film we own appears in at least one screening". In the drawing, this prices which notation?',
+          options: [
+            'a double line on FILM\'s leg into SCREENS — total participation',
+            'a dashed oval on FILM',
+            'a second diamond named MUST-SCREEN',
+            'an M instead of an N on the hall leg',
+            'a double rectangle around FILM',
+          ],
+          answer: 1,
+          explain: '"every instance must appear" is total participation — the double line. Dashed ovals are derived attributes. The M/N letters are cardinality, not obligation. Double rectangles mark weak entity sets, not promises.',
+        },
+        {
+          q: 'COMPANION is identified by which pair, and why is BRINGS drawn as a DOUBLE diamond?',
+          options: [
+            '(companion_id, name) — the id the club invented for guests',
+            '(name, hall) — because companions sit in halls',
+            '(mid, film) — guests borrow films too',
+            '(paid_on, amount) — guests settle fees',
+            '(mid, name) — the owner\'s key plus the discriminator name; the double diamond marks the IDENTIFYING relationship on which the weak set\'s participation is total',
+          ],
+          answer: 3,
+          explain: 'the weak identification: owner key mid + discriminator name. The double outlines promise the borrowed identity. An invented id would make COMPANION strong — 4.3 prices that choice honestly.',
+        },
+      ],
+    },
+    {
+      kind: 'exercises',
+      title: 'Exercises 4.1 — graded from first reading to design judgement',
+      sets: [
+        {
+          level: 'L1',
+          questions: [
+            {
+              q: 'Name the four mapping cardinalities of a binary relationship and give the club\'s witness for each.',
+              solution: [
+                'Sol. Split: one line per shape, one club witness each.',
+                'Take 1:1 — HOLDS: one member, one photo card, both directions unique.',
+                'Take 1:N — CARES: one caretaker tends several halls.',
+                'Take N:1 — the same CARES read from the hall side.',
+                'Hence M:N — BORROWS: members hold many films, films go out with many members.',
+              ],
+              answer: '1:1 HOLDS, 1:N CARES (caretaker side), N:1 CARES (hall side), M:N BORROWS',
+            },
+            {
+              q: 'Which attribute kind is drawn as a dashed oval, and what does the dash promise?',
+              solution: [
+                'Sol. Split: name the kind, then the promise.',
+                'Take the census: the five kinds are key, simple, composite, multivalued, derived.',
+                'Now, the dashed oval is the DERIVED attribute — the club\'s years_in_club.',
+                'Hence the promise: computed, never stored — joined_on is stored and 2026 − joined_on is computed on demand.',
+              ],
+              answer: 'derived — the dash promises the value is computed from stored sources, not physically kept',
+            },
+          ],
+        },
+        {
+          level: 'L2',
+          questions: [
+            {
+              q: 'Classify every attribute in the list as simple, composite, multivalued, derived or key: mid, address, phone, years_in_club, name.',
+              solution: [
+                'Sol. Split: one verdict per attribute, priced on the club\'s own data.',
+                'Take mid: it identifies a member uniquely — key.',
+                'Now, address: it splits into street, city, pin — composite.',
+                'So, phone: Ana holds two numbers at once — multivalued (double oval).',
+                'Take years_in_club: 2026 − joined_on — derived (dashed).',
+                'Hence name: one atomic value — simple.',
+              ],
+              answer: 'mid = key, address = composite, phone = multivalued, years_in_club = derived, name = simple',
+            },
+            {
+              q: 'The fee ledger holds 5 settled rows for 6 members. What does that witness price on MEMBER\'s participation in SETTLES?',
+              solution: [
+                'Sol. Split: read the census, then name the verdict.',
+                'Take the numbers: 6 members exist, 5 appear in fee rows.',
+                'Now, one member (the zero-amount row\'s neighbour) never settled — some members sit out.',
+                'So, "some may sit out" is PARTIAL participation — a single line in the drawing.',
+                'Hence MEMBER participates partially in SETTLES; had all 6 settled, the edge would be total (double line).',
+              ],
+              answer: 'partial — 5 of 6 members appear in SETTLES, so the single line is the honest verdict',
+            },
+            {
+              q: 'Why is the identifying relationship of a weak entity set always total on the weak side?',
+              solution: [
+                'Sol. Split: state the definition, then the consequence.',
+                'Take COMPANION: it has no key of its own — only (mid, name).',
+                'Now, a companion outside any BRINGS association would carry no mid at all.',
+                'So, without the owner\'s key the tuple is unidentifiable — the identification craft of ch.2 refuses it.',
+                'Hence BRINGS is drawn total on the COMPANION side: a weak entity cannot exist unpinned to its owner.',
+              ],
+              answer: 'total — an ownerless companion would carry no mid and thus no identity at all',
+            },
+          ],
+        },
+        {
+          level: 'L3',
+          questions: [
+            {
+              q: 'The club models REFERRAL on MEMBER alone: members refer new members. Draw its structure in prose and explain why role names are unavoidable.',
+              figures: [{ caption: 'The recursive REFERRAL diamond: one diamond, two legs, two role names; the pair (referrer, referred) is the key and m1 = m1 is refused.', svg: db4ASol1() }],
+              solution: [
+                'Sol. Split: the diamond joins MEMBER to itself.',
+                'Take the loop: one MEMBER rectangle, one REFERRAL diamond, TWO legs between them.',
+                'Now, the legs differ only in the role played: referrer (the 1 side) and referred (the N side).',
+                'So, without role names the two legs are indistinguishable — the notation demands them.',
+                'Hence the relationship\'s key is the ordered pair (referrer, referred); self-referral (m1, m1) is refused by the pair.',
+              ],
+              answer: 'a loop diamond with role names referrer (1) and referred (N); the ordered pair is the key',
+            },
+            {
+              q: 'State the reading rule for cardinality letters and apply it to CARES from both sides.',
+              solution: [
+                'Sol. Split: the rule first, then the two readings.',
+                'Take the rule: the letter at the FAR end of a leg counts how many of that far entity one near instance touches.',
+                'Now, read CARES from the caretaker side: the far end says N — one caretaker touches N halls.',
+                'So, read from the hall side: the far end says 1 — one hall is touched by exactly 1 caretaker.',
+                'Hence CARES is 1:N from the caretaker and N:1 from the hall — the mirror law; naming both legs is the complete answer.',
+              ],
+              answer: 'far-end letter counts far entities per near instance; CARES = 1:N caretaker-side, N:1 hall-side',
+            },
+            {
+              q: 'Give the club\'s reason (not the notation\'s) for pricing HALL total in SCREENS and CARETAKER partial in CARES.',
+              solution: [
+                'Sol. Split: each verdict cites a business rule, not a drawing habit.',
+                'Take HALL: a hall that never hosts a screening earns the club nothing. The business refuses dark halls, so every hall appears in SCREENS: total.',
+                'Now, CARETAKER: the club may hire a caretaker in advance of any assignment. A caretaker with zero halls is legitimate this week: partial.',
+                'So, the two verdicts are the same notation marking different truths.',
+                'Hence participation is a claim the data must keep forever — the club declares it only where business enforces it.',
+              ],
+              answer: 'HALL total (no dark halls by business rule), CARETAKER partial (hiring precedes assignment)',
+            },
+          ],
+        },
+        {
+          level: 'L4',
+          questions: [
+            {
+              q: 'The club\'s donated film "Audience" sits unborrowed and unscheduled. Which two of 4.1\'s claims would it break, and what is the honest repair?',
+              figures: [{ caption: 'The participation repair: SCREENS stays double-lined only where the business rule (no dark halls; no shelf films) can be enforced — the honest verdict prices each claim separately.', svg: db4ASol2() }],
+              solution: [
+                'Sol. Split: the film breaks one claim and fails one test.',
+                'Take the claims: FILM total in SCREENS, and FILM total in BORROWS.',
+                'Now, "Audience" is never screened — the SCREENS totality breaks. A shelf film contradicts the double line.',
+                'So, check BORROWS: an unborrowed film was ALREADY legal. The club priced FILM partial in BORROWS, so no break there.',
+                'Hence the repair: the club either schedules the film (the claim survives) or re-draws FILM as partial in SCREENS. A double line is a claim the data must keep, not a wish.',
+              ],
+              answer: 'the SCREENS totality breaks; BORROWS was already partial — schedule the film or honestly re-draw the edge',
+            },
+            {
+              q: 'Derive the reduced key and column count of SCREENS(Film, Hall) with the descriptive hour, and explain why the key spans three columns.',
+              figures: [{ caption: 'The ternary SITS diamond reduced to (mid, hid, hour): three participant keys form the key; the same arithmetic prices SCREENS at (fid, hid, hour).', svg: db4ASol3() }],
+              solution: [
+                'Sol. Split: the relationship is M:N with a descriptive attribute.',
+                'Take the participants: FILM keyed by fid, HALL keyed by hid.',
+                'Now, both sides are many: one film in many halls, one hall with many films. So neither key alone identifies an association.',
+                'So, the identity is the participant pair (fid, hid) PLUS the descriptive hour: the same film may play the same hall twice in one evening.',
+                'Hence screening carries exactly 3 columns (fid, hid, hour) with the triple as primary key — the union-key law of 4.2 previewed.',
+              ],
+              answer: 'screening(fid, hid, hour), PK = the 3-column triple — pair fails because hour distinguishes same-hall repeats',
+            },
+            {
+              q: 'A designer proposes CARD as a weak entity set owned by MEMBER. Argue the honest verdict.',
+              solution: [
+                'Sol. Split: test the weak-set definition against CARD\'s facts.',
+                'Take the definition: a weak set has NO identifying attribute of its own and exists only through its owner.',
+                'Now, CARD carries card_no — a number the club prints on the card, unique across all cards: an identity of its own.',
+                'So, CARD is strong. HOLDS is an ordinary 1:1 relationship between two strong sets, and the club may even key card rows by card_no alone.',
+                'Hence the proposal fails the test. COMPANION (no identity beyond the owner) is the club\'s one honest weak set. CARD must not borrow weakness it does not have.',
+              ],
+              answer: 'CARD is strong — card_no identifies it independently; only COMPANION earns the double outlines',
+            },
+          ],
+        },
+        {
+          level: 'L5',
+          questions: [
+            {
+              q: 'The club adds MEMBER.phone as a multivalued attribute. Predict every reduction consequence (tables, columns, keys) before 4.2 formalises them.',
+              solution: [
+                'Sol. Split: the drawing\'s kind is the table\'s destiny.',
+                'Take the kind: phone is multivalued — a column holds one value, Ana holds two.',
+                'Now, folding phone into member would either lose a number or invent phone1/phone2 columns — the duplicate-column anomaly ch.1 priced.',
+                'So, the honest reduction is a second table: member_phone(mid, phone), two columns, primary key the PAIR (mid, phone).',
+                'Hence member keeps its 4 columns and the phone facts move to a table whose key spans owner and value — the multivalued split 4.2 prices as un-foldable.',
+              ],
+              answer: 'member_phone(mid, phone), PK (mid, phone); member unchanged — the split is mandatory, never a fold',
+            },
+            {
+              q: 'Contrast the two honest models for SITS — ternary relationship vs the two-binary pairs — at the DRAWING stage (the numeric census is 4.3\'s). Which does the notation prefer and why?',
+              solution: [
+                'Sol. Split: price each model\'s expressive power.',
+                'Take the ternary: SITS(Member, Hall, Hour) — one diamond joins three sets; each instance is a full triple (m1, Alpha, 6).',
+                'Now, the two binaries: MEMBER–HALL and HALL–Hour edges hold pairs only. So a triple must be RECONSTRUCTED from two pairs.',
+                'So, the reconstruction admits combinations the club never witnessed (4.3 counts 8 admitted against 4 witnessed) — the drawing cannot refuse them.',
+                'Hence the notation prefers the ternary WHEN the fact is genuinely three-way; the pairs suffice only when one participant is functionally determined by the others — the judgement 4.3 prices with numbers.',
+              ],
+              answer: 'the ternary: it stores witnessed triples directly; binaries must reconstruct and thereby admit phantom combinations',
+            },
+          ],
+        },
+        {
+          level: 'L6',
+          questions: [
+            {
+              q: 'Prove: if an M:N relationship R(A, B) carries NO descriptive attributes, its information content equals the set of pairs — and state which TWO reductions remain legal.',
+              solution: [
+                'Sol. Split: separate the descriptive-attribute case from the bare case.',
+                'Take the bare M:N: each R instance is exactly a pair (a, b) — nothing else is recorded.',
+                'Now, the information content is the set of pairs itself; no attribute rides the pair.',
+                'So, a dedicated R-table would be exactly that set of pairs — legal reduction 1: the own-table with key (a, b).',
+                'Hence reduction 2: nothing descriptive exists, so nothing is lost if the pairs are RECONSTRUCTED elsewhere. But no fold into A or B exists either — A cannot hold its B-set as one value. The pair set must live in SOME table, so the own-table remains the only faithful reduction. The "fold" the notation allows here is dropping the table only when the pair set is derivable from OTHER declared constraints.',
+              ],
+              answer: 'bare M:N = the pair set; the own table keyed (a, b) is the faithful reduction — a fold exists only when other constraints derive the pairs',
+            },
+            {
+              q: 'The club insists every future business rule must be expressible WITHOUT redesigning the schema. Rank the five relationship sets of the census by how much redesign each silent mis-pricing would cost, with reasons.',
+              solution: [
+                'Sol. Split: mis-pricing cardinality and participation each carries a distinct redesign bill.',
+                'Take the M:N trio (BORROWS, SETTLES, SCREENS): mis-read as 1:N, the design folds away the relationship table — every future multi-borrow breaks it: the costliest error.',
+                'Now, the 1:1 HOLDS mis-read as 1:N: the card table survives but a member\'s second card is refused — moderate cost, caught by the first duplicate.',
+                'So, the 1:N CARES mis-read as M:N: an extra caretaker-hall table appears — wasteful but not breaking: the cheapest error.',
+                'Take participation mis-pricing: a false total is enforced by a not-null/refusal the data violates at first bad row — loud, immediate, but a schema edit to undo.',
+                'Hence the ranking: M:N folds (breaking), false 1:1 (refusing inserts), false 1:N (waste), false totals (loud failures) — and the club\'s guard is the census table itself, checked rule by rule before any DDL.',
+              ],
+              answer: 'costliest: mis-folded M:N; then false 1:1, then false 1:N, then false totals — the census check is the guard',
+            },
+          ],
+        },
+      ],
+    },
+  ],
+}

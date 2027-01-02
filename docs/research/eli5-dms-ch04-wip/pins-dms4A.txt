@@ -1,0 +1,94 @@
+lesson_4.1
+{
+ "number": "4.1",
+ "title": "The E-R Model and Cardinality",
+ "id": "db-er-model-cardinality",
+ "prereq": [
+  "db-relations-tuples-keys",
+  "db-identification-craft"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch7",
+  "cs-db-chen1976",
+  "cs-db-gate-s9"
+ ],
+ "concepts": [
+  "entity-relationship model",
+  "entity set and attribute",
+  "multivalued and derived attributes",
+  "mapping cardinality",
+  "total and partial participation",
+  "weak entity set and discriminator"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "para>para>heading>para>callout>para>heading>para>figure>para>callout>callout>heading>para>table>para>figure>example>heading>para>figure>para>derivation>para>heading>para>figure>table>callout>heading>para>figure>para>heading>para>list>example>para>para>heading>para>table>callout>para>para>terms>equation>formula>formula>formula>quiz>exercises",
+ "blockCounts": {
+  "para": 20,
+  "heading": 8,
+  "callout": 5,
+  "figure": 5,
+  "table": 3,
+  "example": 2,
+  "derivation": 1,
+  "list": 1,
+  "terms": 1,
+  "equation": 1,
+  "formula": 3,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "44bb6bc67be94884",
+  "2831bd2a23945c2e",
+  "29a302af201ec03a",
+  "ab76ff51e7e4021a",
+  "03e9737ea867d908"
+ ],
+ "quizKeys": [
+  0,
+  0,
+  4,
+  1,
+  3
+ ],
+ "exerciseAnswers": [
+  "1:1 HOLDS, 1:N CARES (caretaker side), N:1 CARES (hall side), M:N BORROWS",
+  "derived \u2014 the dash promises the value is computed from stored sources, not physically kept",
+  "mid = key, address = composite, phone = multivalued, years_in_club = derived, name = simple",
+  "partial \u2014 5 of 6 members appear in SETTLES, so the single line is the honest verdict",
+  "total \u2014 an ownerless companion would carry no mid and thus no identity at all",
+  "a loop diamond with role names referrer (1) and referred (N); the ordered pair is the key",
+  "far-end letter counts far entities per near instance; CARES = 1:N caretaker-side, N:1 hall-side",
+  "HALL total (no dark halls by business rule), CARETAKER partial (hiring precedes assignment)",
+  "the SCREENS totality breaks; BORROWS was already partial \u2014 schedule the film or honestly re-draw the edge",
+  "screening(fid, hid, hour), PK = the 3-column triple \u2014 pair fails because hour distinguishes same-hall repeats",
+  "CARD is strong \u2014 card_no identifies it independently; only COMPANION earns the double outlines",
+  "member_phone(mid, phone), PK (mid, phone); member unchanged \u2014 the split is mandatory, never a fold",
+  "the ternary: it stores witnessed triples directly; binaries must reconstruct and thereby admit phantom combinations",
+  "bare M:N = the pair set; the own table keyed (a, b) is the faithful reduction \u2014 a fold exists only when other constraints derive the pairs",
+  "costliest: mis-folded M:N; then false 1:1, then false 1:N, then false totals \u2014 the census check is the guard"
+ ],
+ "termNames": [
+  "Entity set",
+  "Multivalued attribute",
+  "Derived attribute",
+  "Mapping cardinality",
+  "Total participation",
+  "Weak entity set"
+ ],
+ "tableShapes": [
+  [
+   4,
+   5
+  ],
+  [
+   3,
+   8
+  ],
+  [
+   3,
+   6
+  ]
+ ],
+ "words": 6339
+}

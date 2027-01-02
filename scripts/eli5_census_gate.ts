@@ -26,7 +26,7 @@ if (!chapter) { console.error('no Chapter export found in ' + path); process.exi
 
 const sha = (s: string) => createHash('sha256').update(s).digest('hex').slice(0, 16)
 const out: Record<string, unknown> = {}
-out.chapter = { number: chapter.number, slug: chapter.slug, title: chapter.title, status: chapter.status, planned: chapter.plannedLessons.length }
+out.chapter = { number: chapter.number, slug: chapter.slug, title: chapter.title, status: chapter.status, planned: (chapter as any).plannedLessons?.length ?? 0 }
 
 chapter.lessons.forEach((L: import('../src/data/library/types').Lesson) => {
   const rec: Record<string, unknown> = {}

@@ -1,0 +1,91 @@
+lesson_4.2
+{
+ "number": "4.2",
+ "title": "Reducing Diagrams to Relations",
+ "id": "db-reducing-er-to-relations",
+ "prereq": [
+  "db-er-model-cardinality",
+  "db-relational-algebra-proved"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch7",
+  "cs-db-gate-s9"
+ ],
+ "concepts": [
+  "E-R to relational reduction",
+  "union key",
+  "foreign key placement",
+  "multivalued attribute split",
+  "weak entity reduction",
+  "fold arithmetic"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "para>para>figure>heading>para>para>figure>heading>para>figure>derivation>heading>para>callout>figure>heading>para>figure>algorithm>heading>para>table>figure>heading>para>figure>table>example>para>callout>heading>para>list>para>para>para>para>terms>formula>formula>formula>formula>heading>callout>para>para>para>callout>example>para>para>para>quiz>exercises",
+ "blockCounts": {
+  "para": 21,
+  "figure": 7,
+  "heading": 8,
+  "derivation": 1,
+  "callout": 4,
+  "algorithm": 1,
+  "table": 2,
+  "example": 2,
+  "list": 1,
+  "terms": 1,
+  "formula": 4,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "14f35370a5998862",
+  "60ab436bffae7c9f",
+  "941a49881c1e6957",
+  "5376cd2e23f8c229",
+  "c9fbf13f6c8f459f",
+  "9af3e4bbebd2c75f",
+  "d41db8d6cc62f837"
+ ],
+ "quizKeys": [
+  0,
+  1,
+  0,
+  4,
+  2
+ ],
+ "exerciseAnswers": [
+  "companion(mid, name), PK (mid, name)",
+  "3 columns; PK (mid, film)",
+  "the triple \u2014 the pair collides when one hall repeats a film at a second hour",
+  "hall carries cid (the N-side FK); caretaker stays at 2 \u2014 rule five\u2019s placement",
+  "0 stored columns \u2014 the source joined_on suffices; compute on demand",
+  "fee(mid, film, amount, paid_on), PK (mid, film) \u2014 the shipped DDL reproduced exactly",
+  "card\u2019s 3 columns = 2 that move + 1 FK absorbed: 10/31 \u2192 9/30",
+  "invented maximum arity + forced nulls (and a schema edit when a third number appears) \u2014 the split is the honest reduction",
+  "unfolded 10 tables / 31 columns; folded 9 / 30 \u2014 the fold\u2019s exact delta",
+  "which film, which halls for a film, and key-able hall references \u2014 the toy table could answer none honestly",
+  "(a) lost dues, (b) lost phones, (c) a hall-set in one cell \u2014 the 1:1 fold is the only legal move",
+  "the surrogate must never replace the triple \u2014 at best a UNIQUE-constrained passenger",
+  "referral(2 cols) + sits(3 cols): unfolded 12/36, folded 11/35",
+  "bare 1:N: FK-on-N is lossless; with repeatable descriptions R keeps its own table \u2014 rule nine is conditional",
+  "store unfolded (10/31), serve the fold as a join view \u2014 independence at the base, economy at query time"
+ ],
+ "termNames": [
+  "Reduction",
+  "Union key",
+  "Fold",
+  "Multivalued split",
+  "Weak reduction",
+  "Derived storage"
+ ],
+ "tableShapes": [
+  [
+   4,
+   12
+  ],
+  [
+   3,
+   5
+  ]
+ ],
+ "words": 6412
+}

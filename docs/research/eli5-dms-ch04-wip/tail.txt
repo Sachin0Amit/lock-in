@@ -1,0 +1,58 @@
+
+/* ------------------------------------------------------------------ */
+/* exercise-embedded solution figure builders                          */
+/* ------------------------------------------------------------------ */
+function db4CSolF1(): string {
+  const p: string[] = []
+  p.push(db4CRrect(30, 30, 240, 60, 6, c4C.panel, c4C.amber, 1.8))
+  p.push(db4CTxt(150, 52, 'the box\u2019s key', 10, c4C.amber, 'middle', '700'))
+  p.push(db4CTxt(150, 70, '(fid, hid, hour) — 3 columns', 10, c4C.mid, 'middle', '600'))
+  p.push(db4CArrow(276, 60, 320, 60, c4C.teal, 2.2))
+  p.push(db4CRrect(326, 30, 250, 60, 6, c4C.panel, c4C.teal, 2))
+  p.push(db4CTxt(451, 50, 'screening_eval', 11, c4C.teal, 'middle', '700'))
+  p.push(db4CTxt(451, 70, 'mid + fid + hid + hour = 4 columns', 10, c4C.mid, 'middle', '600'))
+  p.push(db4CTxt(300, 120, 'the member key concatenates onto the relationship\u2019s key — 1 + 3 = 4', 11, c4C.slate, 'middle', '700'))
+  return db4CSvg(600, 140, 'The aggregation reduction: the boxed relationship key of three columns joined by an arrow to the four column screening_eval table', p)
+}
+function db4CSolF2(): string {
+  const p: string[] = []
+  p.push(db4CRrect(40, 30, 180, 120, 8, c4C.panel, c4C.teal, 2))
+  p.push(db4CTxt(130, 54, 'the ternary', 11, c4C.teal, 'middle', '700'))
+  p.push(db4CTxt(130, 76, '4 witnessed triples', 10, c4C.mid, 'middle', '600'))
+  p.push(db4CTxt(130, 94, 'every refusal carried', 10, c4C.mid, 'middle', '600'))
+  p.push(db4CTxt(130, 118, '3 columns, 1 table', 10.5, c4C.teal, 'middle', '700'))
+  p.push(db4CRrect(260, 30, 180, 120, 8, c4C.panel, c4C.red, 2))
+  p.push(db4CTxt(350, 54, 'the two binaries', 11, c4C.red, 'middle', '700'))
+  p.push(db4CTxt(350, 76, '8 admitted', 10, c4C.mid, 'middle', '600'))
+  p.push(db4CTxt(350, 94, '4 phantoms believed', 10, c4C.red, 'middle', '700'))
+  p.push(db4CTxt(350, 118, 'saved: 1 table, 3 columns', 10.5, c4C.mid, 'middle', '600'))
+  p.push(db4CTxt(240, 176, 'the trade: 3 columns bought 4 false beliefs — refused', 11, c4C.slate, 'middle', '700'))
+  return db4CSvg(480, 196, 'The verdict board: the ternary keeping four witnessed triples against the binaries admitting eight with four red phantoms and the saved table price', p)
+}
+function db4CSolF3(): string {
+  const p: string[] = []
+  p.push(db4CRrect(40, 30, 240, 100, 8, c4C.panel, c4C.slate, 2))
+  p.push(db4CTxt(160, 52, 'nullable city', 11, c4C.slate, 'middle', '700'))
+  p.push(db4CTxt(160, 74, '1 null (Farid) + 3VL caveat', 10, c4C.mid, 'middle', '600'))
+  p.push(db4CTxt(160, 96, '0 extra tables, 0 extra joins', 10, c4C.mid, 'middle', '600'))
+  p.push(db4CRrect(320, 30, 240, 100, 8, c4C.panel, c4C.teal, 2))
+  p.push(db4CTxt(440, 52, 'decomposed', 11, c4C.teal, 'middle', '700'))
+  p.push(db4CTxt(440, 74, '0 nulls — Farid simply has no row', 10, c4C.mid, 'middle', '600'))
+  p.push(db4CTxt(440, 96, '+1 table, +1 join on EVERY city query', 10, c4C.red, 'middle', '600'))
+  p.push(db4CTxt(300, 158, 'verdict: one unknown ≠ a schema-wide join tax — keep the nullable column', 11, c4C.amber, 'middle', '700'))
+  p.push(db4CTxt(300, 178, 'decompose only when nulls DOMINATE the column', 10, c4C.mid, 'middle', '600'))
+  return db4CSvg(600, 198, 'The null ledger: the nullable design with one null against the decomposed design with an extra table and permanent join, and the verdict keeping the nullable column', p)
+}
+
+export const chapter4: Chapter = {
+  number: 4,
+  slug: 'database-design-and-er-modeling',
+  title: 'Database Design and E-R Modeling',
+  summary: 'Design before typing: the entity-relationship model on the film-club world — the vocabulary priced (entity sets and the five attribute kinds, relationship sets with their descriptive lives, the four mapping cardinalities read by the far-end rule, participation claimed only where a business witness can keep it, the weak COMPANION machinery with its borrowed (mid, name) identity), the reduction recipe run mechanically (nine rule cards; the two route censuses computed from per-table primitives — 10 tables / 31 columns unfolded, 9 / 30 folded, the fold saving exactly one table and one column; the union keys loan 3, screening 3, fee 4; the genre relocation loan 4→3 and film 3→4; the shipped-DDL reckoning reproducing fee and loan’s pair while upgrading screening), and the design issues judged with instruments (the own-facts test, the SITS phantom census 8 admitted − 4 witnessed = 4 phantoms, the aggregation box reducing to screening_eval’s 4 columns, the identity test separating COMPANION from CARD, the null’s ledger keeping Farid’s city nullable, and the seven-question design gate) — every number recomputed by the engines, never transcribed.',
+  status: 'complete',
+  lessons: [
+    lessonDb4A,
+    lessonDb4B,
+    lessonDb4C,
+  ],
+}
