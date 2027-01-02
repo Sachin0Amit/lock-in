@@ -17,6 +17,28 @@ THE LESSON'S ARC (know it before you re-voice):
   - The estimation craft: name the family, pull the row, take one root or one division
 
 
+MUST-KEEP VERIFIER TOKENS (the chapter verifier greps the shipped prose
+for these strings - weave every one into your re-voiced prose, exact;
+the ones marked CHAPTER-LEVEL may live anywhere in your lesson):
+  - 132,877
+  - 19,931,569
+  - 2.2
+  - 22,528
+  - 464³
+  - 465³
+  - 50,171.7
+  - monotonically increasing
+  - 10,000
+  - 100,000,000
+  - 3, 7, 10, 13, 17, 20
+  - 33, 664, 9,966, 132,877, 1,660,964, 19,931,569
+  - Sara
+  - [47, 33, 91, 28, 55, 12]
+  - if and only if
+  - only $\\Theta$ pins
+  - only Θ pins
+  - the register
+
 MECHANICAL FACTS: 42 blocks, quiz key [0, 1, 3, 4, 0], 13 exercise answers pinned, 9 terms.
 WORD FLOOR: 7326 (aim +2-5%, ~7545).
 

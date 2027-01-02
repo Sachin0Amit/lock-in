@@ -16,6 +16,27 @@ THE LESSON'S ARC (know it before you re-voice):
   - The cost model: name the charged operation, count its frequency, let the leading term carry the story — the triple hunt's 56-test guard on eight values
 
 
+MUST-KEEP VERIFIER TOKENS (the chapter verifier greps the shipped prose
+for these strings - weave every one into your re-voiced prose, exact;
+the ones marked CHAPTER-LEVEL may live anywhere in your lesson):
+  - 10 moves
+  - 12 comparisons
+  - 15 comparisons · 15 moves
+  - 5 comparisons · 0 moves
+  - n(n-1)/2
+  - one instruction at a time
+  - vertices and its edges jointly
+  - 10,000
+  - 100,000,000
+  - 3, 7, 10, 13, 17, 20
+  - 33, 664, 9,966, 132,877, 1,660,964, 19,931,569
+  - Sara
+  - [47, 33, 91, 28, 55, 12]
+  - if and only if
+  - only $\\Theta$ pins
+  - only Θ pins
+  - the register
+
 MECHANICAL FACTS: 39 blocks, quiz key [0, 0, 1, 3, 4], 13 exercise answers pinned, 11 terms.
 WORD FLOOR: 7456 (aim +2-5%, ~7679).
 

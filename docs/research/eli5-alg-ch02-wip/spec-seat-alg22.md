@@ -18,6 +18,25 @@ THE LESSON'S ARC (know it before you re-voice):
   - The abuse of notation — f = O(g) as one-way membership over a set — and the exam trap: O is not the tight bound; only Θ pins
 
 
+MUST-KEEP VERIFIER TOKENS (the chapter verifier greps the shipped prose
+for these strings - weave every one into your re-voiced prose, exact;
+the ones marked CHAPTER-LEVEL may live anywhere in your lesson):
+  - 121 ≤ 176 ≤ 242
+  - 45 ≤ 64
+  - 6 \\le 4
+  - if and only if g = Ω(f)
+  - n₀ = 22
+  - 10,000
+  - 100,000,000
+  - 3, 7, 10, 13, 17, 20
+  - 33, 664, 9,966, 132,877, 1,660,964, 19,931,569
+  - Sara
+  - [47, 33, 91, 28, 55, 12]
+  - if and only if
+  - only $\\Theta$ pins
+  - only Θ pins
+  - the register
+
 MECHANICAL FACTS: 44 blocks, quiz key [0, 1, 1, 3, 2], 13 exercise answers pinned, 10 terms.
 WORD FLOOR: 7333 (aim +2-5%, ~7552).
 

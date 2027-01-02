@@ -23,7 +23,7 @@ for nn in [f'{i:02d}' for i in range(1, 11)]:
         f.write(core)
     census = json.load(open(os.path.join(wip, 'census-before.json')))
     wc = census['_wordCounts']
-    must = VERPINS.get(nn, {})
+    must = VERPINS.get(str(int(nn)), {})
     for key, e in census.items():
         if key in ('chapter', '_wordCounts'):
             continue
@@ -32,11 +32,13 @@ for nn in [f'{i:02d}' for i in range(1, 11)]:
         part = f'part-eli5-alg{seat}.ts'
         arc = '\n'.join(f'  - {c}' for c in e['concepts'])
         must_block = ''
-        if num in must and must[num]:
-            toks = '\n'.join(f'  - {t}' for t in must[num])
+        chap_toks = (must.get(num) or []) + (must.get('*') or [])
+        if chap_toks:
+            toks = '\n'.join(f'  - {t}' for t in chap_toks)
             must_block = f"""
 MUST-KEEP VERIFIER TOKENS (the chapter verifier greps the shipped prose
-for these strings - weave every one into your re-voiced prose, exact):
+for these strings - weave every one into your re-voiced prose, exact;
+the ones marked CHAPTER-LEVEL may live anywhere in your lesson):
 {toks}
 """
         spec = f"""# SEAT alg{seat} — chapter {nn} — lesson {num} "{e['title']}"
