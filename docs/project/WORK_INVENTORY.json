@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2027-01-02 06:40:25 (Asia/Kolkata)",
+  "generated": "2027-01-02 08:44:40 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -41601,8 +41601,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8736,
-                "readMins": 44,
+                "words": 8928,
+                "readMins": 45,
                 "concepts": [
                   "the two-file roster: payroll.txt and benefits.txt, 12 rows, 6 duplicated addresses",
                   "the update anomaly walked: one move, two copies, one missed — the disagreement witness",
@@ -41660,8 +41660,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8163,
-                "readMins": 41,
+                "words": 8423,
+                "readMins": 42,
                 "concepts": [
                   "the type-vs-value contract: schema the type, instance the values at a moment",
                   "the instructor relation: ID, name, dept_name, salary — 4 columns",
@@ -41671,11 +41671,11 @@
                   "the keys preview: the candidate key as a schema promise"
                 ],
                 "objectives": [
-                  "state the schema-instance contract in one sentence",
-                  "walk the instructor instance from t1 to t2 with the schema held",
-                  "recite the four-family model census",
-                  "translate the relational dictionary into table language",
-                  "explain why the keys preview belongs to the schema"
+                  "state the schema-instance contract in one plain sentence",
+                  "walk the instructor instance from t1 to t2 and watch the schema hold",
+                  "recite the four-family model census by heart",
+                  "translate the relational dictionary into plain table language",
+                  "explain why the keys preview belongs to the schema side"
                 ],
                 "prerequisites": [
                   "db-why-files-stop-being-enough"
@@ -41721,8 +41721,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7718,
-                "readMins": 39,
+                "words": 7928,
+                "readMins": 40,
                 "concepts": [
                   "the levels census: external views, conceptual whole, internal files",
                   "logical data independence: the conceptual changes without breaking the external views",
@@ -41732,11 +41732,11 @@
                   "the SQL preview named as chapter 3’s subject"
                 ],
                 "objectives": [
-                  "walk the three-schema ladder level by level",
-                  "price each independence with its direction",
-                  "classify a change ticket physical or logical",
-                  "split DDL from DML on a command roster",
-                  "map the ladder onto a real system’s components"
+                  "walk the three-schema ladder level by level, naming what you meet at each step",
+                  "price each independence with its direction of change",
+                  "classify any change ticket as physical or logical",
+                  "split DDL from DML on a small command roster",
+                  "map the ladder onto a real system’s parts"
                 ],
                 "prerequisites": [
                   "db-schemas-instances-data-models"
@@ -41781,8 +41781,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8785,
-                "readMins": 44,
+                "words": 8992,
+                "readMins": 45,
                 "concepts": [
                   "the enhanced census: temporal, multimedia, deductive, mobile, spatial — 5 families",
                   "valid time against transaction time: the temporal honesty",
@@ -41792,9 +41792,9 @@
                   "the history echo: the ancestors, the relational turn, the NoSQL eventual-consistency trade"
                 ],
                 "objectives": [
-                  "recite the five-family enhanced census with each one-line law",
+                  "recite the five-family enhanced census, each family with its one-line law",
                   "separate valid time from transaction time on a worked week",
-                  "walk a three-fact advising derivation",
+                  "walk a three-fact advising derivation, step by step",
                   "declare the cross-references without duplicating their ground",
                   "name the NoSQL eventual-consistency trade honestly"
                 ],
@@ -41840,8 +41840,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9619,
-                "readMins": 48,
+                "words": 9984,
+                "readMins": 50,
                 "concepts": [
                   "the engine census: the storage manager, the query processor, the transaction manager",
                   "the storage sub-census: file manager, buffer manager, authorization and integrity manager, DDL interpreter",
@@ -41851,10 +41851,10 @@
                   "the history echo: the tape and disk ancestors to the relational turn"
                 ],
                 "objectives": [
-                  "recite the three-component engine census",
-                  "walk a query through its engine path",
-                  "price the 4/3/3 sub-censuses",
-                  "classify the three architecture generations",
+                  "recite the three-component engine census — all 3 names, cold",
+                  "walk a query through its engine path, station by station",
+                  "price the 4/3/3 sub-censuses, and re-add them to 10",
+                  "classify the three architecture generations: centralized, two-tier, three-tier",
                   "connect the transaction manager to the OS book’s ch.4/5 cross-references"
                 ],
                 "prerequisites": [
@@ -41902,8 +41902,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7805,
-                "readMins": 39,
+                "words": 8135,
+                "readMins": 41,
                 "concepts": [
                   "the unit census: five seats, five engines",
                   "the concept map: the file problem to the contract to the levels to the families to the engine",
@@ -41957,7 +41957,7 @@
                 "termsDefined": 6
               }
             ],
-            "words": 50826
+            "words": 52390
           },
           {
             "number": 2,
@@ -56784,7 +56784,7 @@
         "description": "The design discipline itself: the design process, codes and standards, factor of safety and its honest choice; design for static loading with the failure theories (maximum principal stress, shear, distortion energy); stress concentration factors; then fatigue — the S-N diagram, endurance limit and its modifying factors, fluctuating stresses by Goodman and Gerber/Soderberg, cumulative damage named; and the element catalogue priced by GATE — bolted, riveted and welded joints; shafts under combined bending and torsion with keys and couplings; spur, helical, bevel and worm gearing as loaded members (the Lewis form factor and wear loads); sliding and rolling-contact bearings with the Petroff/Sommerfeld glimpse and bearing-life arithmetic; springs (tension/compression, torsion); brakes and clutches; and the design synthesis that closes the mechanical branch’s core. Cross-references Strength of Materials (the stress engines), Materials Science (material selection) and Theory of Machines (the kinematics behind every element).",
         "status": "planned",
         "chaptersPlanned": 9,
-        "chaptersWritten": 5,
+        "chaptersWritten": 6,
         "chapters": [
           {
             "number": 1,
@@ -57837,15 +57837,177 @@
             "slug": "bearings",
             "title": "Bearings",
             "summary": "The two worlds: sliding-contact (journal) bearings — Petroff’s equation, the bearing characteristic number, Sommerfeld’s glimpse, bearing materials and lubrication regimes; and rolling-contact bearings — the life-load arithmetic (L10), equivalent dynamic load with radial/thrust factors, static capacity, and mounting/preload practice.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Journal Bearings: Petroff and Beyond",
-              "Rolling Bearings: the L10 Arithmetic",
-              "Selection, Mounting, Preload"
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "md-journal-petroff-beyond",
+                "number": "6.1",
+                "title": "Journal Bearings: Petroff and Beyond",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6086,
+                "readMins": 30,
+                "concepts": [
+                  "journal bearing",
+                  "sliding contact",
+                  "Petroff equation",
+                  "bearing characteristic number",
+                  "Sommerfeld number",
+                  "lubrication regimes",
+                  "bearing materials",
+                  "oil flow and heat"
+                ],
+                "objectives": [],
+                "prerequisites": [
+                  "md-couplings-flexibility"
+                ],
+                "sources": [
+                  "eng-md-ch6-shigley-bearings",
+                  "eng-md-ch6-khurmi-bearings",
+                  "eng-md-ch6-mrcet-bearings",
+                  "eng-md-ch6-gate-lines"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 21,
+                  "callout": 4,
+                  "terms": 2,
+                  "figure": 6,
+                  "derivation": 2,
+                  "table": 2,
+                  "example": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 4
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "md-rolling-l10-arithmetic",
+                "number": "6.2",
+                "title": "Rolling Bearings: the L10 Arithmetic",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6049,
+                "readMins": 30,
+                "concepts": [
+                  "rolling contact bearing",
+                  "basic dynamic load rating",
+                  "L10 life",
+                  "equivalent dynamic load",
+                  "radial and thrust factors",
+                  "reliability adjustment",
+                  "variable loading",
+                  "static load rating"
+                ],
+                "objectives": [],
+                "prerequisites": [
+                  "md-journal-petroff-beyond"
+                ],
+                "sources": [
+                  "eng-md-ch6-shigley-bearings",
+                  "eng-md-ch6-khurmi-bearings",
+                  "eng-md-ch6-mrcet-bearings",
+                  "eng-md-ch6-gate-lines"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 21,
+                  "callout": 2,
+                  "terms": 2,
+                  "figure": 7,
+                  "table": 1,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "md-selection-mounting-preload",
+                "number": "6.3",
+                "title": "Selection, Mounting, Preload",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6062,
+                "readMins": 30,
+                "concepts": [
+                  "bearing selection",
+                  "required dynamic capacity",
+                  "mounting practice",
+                  "fixed-floating pair",
+                  "fits and shoulders",
+                  "duplex preload",
+                  "lift-off boundary",
+                  "lubrication and speed bands"
+                ],
+                "objectives": [],
+                "prerequisites": [
+                  "md-rolling-l10-arithmetic"
+                ],
+                "sources": [
+                  "eng-md-ch6-shigley-bearings",
+                  "eng-md-ch6-khurmi-bearings",
+                  "eng-md-ch6-mrcet-bearings",
+                  "eng-md-ch6-gate-lines"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 21,
+                  "callout": 1,
+                  "terms": 2,
+                  "example": 1,
+                  "figure": 6,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 18197
           },
           {
             "number": 7,
@@ -119630,13 +119792,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 768,
-      "totalLines": 984757,
+      "totalLines": 984746,
       "byArea": {
         "src/app (routes, pages)": 4280,
         "other": 16764,
         "src/components/library (reader platform)": 9826,
         "src/components/ui (shadcn primitives)": 5450,
-        "src/data/library (content model + books)": 937554,
+        "src/data/library (content model + books)": 937543,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -119884,12 +120046,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -239532,33 +240056,306 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "8616ef261f964e2b382955dee44da3a2cd9ad70b",
+      "short": "8616ef26",
+      "date": "2027-01-02 01:10",
+      "message": "chemistry lane RUN 29 run-end ship — the ch.10 live-battery debt closed (rider commit 7b6c601c pushed earlier this run and survived the mid-run sandbox recycle losslessly via the early ship); ledgers + pointer updated: SOURCE_LOG +17 live reference-scan sources for the ch.11 ground; WORKLOG + DETAILED_LOG the full run record (battery 306/0, audit 0 issues x6, VLM 18/18, wave 0/5 + recycle + honest deferral per the 35-minute law); PROGRESS chemistryRun29; CHEMISTRY_AUTHORING_POINTER.json -> RUN 30 (ch.11 'Photochemistry and the Photophysical Register' WHOLE on the SAME book — the ground pre-banked upstream: SPEC_CORE families Q-U + pin_check_fphys11.py 74/74 + keys seated FREE; the book stands 10 of 12 COMPLETE; the pointer never advances to organic-chemistry until ch.12 closes and the book close-out runs). No token in any file.",
+      "filesChanged": 9,
+      "insertions": 7535,
+      "deletions": 6888,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 6891,
+          "del": 6881
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 402,
+          "del": 4
+        },
+        {
+          "path": "docs/research/fphys-ch11-wip/SPEC_CORE.md",
+          "add": 61,
+          "del": 0
+        },
+        {
+          "path": "scripts/ship_fphys29_ledgers.py",
+          "add": 130,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "c589294bf8b534cd09bd34f08407866ac0f8aa90",
+      "short": "c589294b",
+      "date": "2027-01-02 01:44",
+      "message": "eli5 retrofit lane: RUN 14 database-management-systems ch.1 'The Database Idea' closed COMPLETE 6 of 6 — the wave 6-for-6 (dms11 +192, dms12 +260, dms13 +210, dms15 +365, dms1R +219 first-try; dms14 empty-once, retry whole +207), chapter summary re-voiced in the tail; +1,453 words across the chapter (8928/8423/7928/8992/9984/8135 over floors 8736/8163/7718/8785/9619/7805); gates: per-seat stitched census 6/6 PASS, assembled ch-01.ts 490 KB, chapter census ZERO-DRIFT, chapter verifier 231/233 (the 2 Z5-wiring fails PROVEN pre-existing — identical on the stashed pre-retrofit tree: the stale 8-planned expectation vs the book's real 7-written state, not a retrofit defect), scoped tsc 0, eslint 0, lib:pack + lib:check PASS (pack v4, +1,453 EXACT), battery 12/12 (quiz 5/5 on seated keys x6, mobile 390 overflow 0 x6, console 0 x6, eli5-markers 2-12 — the marker bar CAUGHT dms1R missing glosses and they were added at source: one per term def, the 7R precedent); the RUN 14 tool twins born (eli5_dms.py unit-walk splitter for the mixed per-lesson-grouped + exam-gap layouts, bank_dms_grounds.py, eli5_dms_check_seat.py, gen_dms_seat_specs.py with verifier MUST-KEEP tokens injected, e2e-eli5-dms-dev.sh) + gitignore exceptions. No token in any file.",
+      "filesChanged": 30,
+      "insertions": 7655,
+      "deletions": 807,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch01-wip/SPEC-CORE.md",
+          "add": 161,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch01-wip/census-before.json",
+          "add": 491,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch01-wip/header.txt",
+          "add": 121,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch01-wip/manifest.txt",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch01-wip/part-eli5-dms11.ts",
+          "add": 512,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch01-wip/part-eli5-dms12.ts",
+          "add": 748,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch01-wip/part-eli5-dms13.ts",
+          "add": 1066,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch01-wip/part-eli5-dms14.ts",
+          "add": 688,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch01-wip/part-eli5-dms15.ts",
+          "add": 1020,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch01-wip/part-eli5-dms1R.ts",
+          "add": 823,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch01-wip/pins-dms11.txt",
+          "add": 82,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch01-wip/pins-dms12.txt",
+          "add": 84,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch01-wip/pins-dms13.txt",
+          "add": 76,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch01-wip/pins-dms14.txt",
+          "add": 81,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch01-wip/pins-dms15.txt",
+          "add": 83,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch01-wip/pins-dms1R.txt",
+          "add": 80,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch01-wip/spec-seat-dms11.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch01-wip/spec-seat-dms12.md",
+          "add": 29,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch01-wip/spec-seat-dms13.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch01-wip/spec-seat-dms14.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch01-wip/spec-seat-dms15.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch01-wip/spec-seat-dms1R.md",
+          "add": 29,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch01-wip/tail.txt",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "scripts/bank_dms_grounds.py",
+          "add": 52,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-eli5-dms-dev.sh",
+          "add": 113,
+          "del": 0
+        },
+        {
+          "path": "scripts/eli5_dms.py",
+          "add": 172,
+          "del": 0
+        },
+        {
+          "path": "scripts/eli5_dms_check_seat.py",
+          "add": 115,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_dms_seat_specs.py",
+          "add": 63,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/database-management-systems/ch-01.ts",
+          "add": 807,
+          "del": 807
+        }
+      ]
+    },
+    {
+      "sha": "be53cd8cfda9eb28c0edfe67a84f43200b59275d",
+      "short": "be53cd8c",
+      "date": "2027-01-02 02:16",
+      "message": "eng lane RUN 60 bank: machine-design ch.6 'Bearings' verify-first ground banked pre-prose — reference-scan-first pass banked (SOURCE_LOG eng-md-ch6-shigley-bearings: Shigley ch.11 'Rolling-Contact Bearings' 11.1-11.12 + ch.12 'Lubrication and Journal Bearings' 12.1-12.15 live-confirmed via the LoC ECIP TOC; eng-md-ch6-khurmi-bearings: Khurmi & Gupta ch.26 'Sliding Contact Bearings' pp.962-995 + ch.27 'Rolling Contact Bearings' pp.996-1020 live-confirmed via Google Books TOC; eng-md-ch6-mrcet-bearings: MRCET MD-II UNIT-I BEARINGS line; eng-md-ch6-gate-lines; eng-md-ch6-tom-whirling-xref) — MD_CH06_MASTER_PLAN (3 seats md601/md602/md603, registers M24 journal Petroff / M25 L10 arithmetic / M26 selection-preload declared once), scripts/probe_md6_keys.py seated 3 keys FREE vs the FRESH LIVE census (1,277 lessons / 922 distinct, dumped 2027-01-02T02:10:31.426Z): md601 [0,3,2,3,1] / md602 [2,0,4,0,3] / md603 [3,2,0,2,4] pairwise 5/5/5 disjoint from live + md chs1-5 banks + 42 carried; scripts/pin_check_md6.py 77/77 ALL GREEN before any prose (M24: P 0.8 MPa EXACT, BCN 8.4e-7 EXACT, S 0.21 EXACT, f 0.008290467696915061, T_f 0.6217850772686296 two-forms EXACT, Q_gen 93.762981 W, oil 5.921872 kg/h; M25: L10 2.7^3 = 19.683 EXACT, L_h 455.625 EXACT, days 56.953125 EXACT, a1 ladder 10.431990/4.133430 EXACT, P_eq 8680 EXACT, 66.124465 / 1530.658921, roller 27.408118 ratio 1.392477, cube mean 8796.029545 -> 63.542063 / 1470.881089, s0 2.9125 EXACT; M26: L 691.2 EXACT, C_req 76,745.744180 = 1.784785x the 6211 — SHELF OVERRUN, roller 61,716.436787, 96pct 94,833.623563 growth 1.235686, preload 650/150 EXACT, lift-off 800 EXACT, collapse -50, k ratio 1.175667, DN 36,000 EXACT); 3 born-ELI5 specs banked with figure plans F1..F6 + 2 solution figures each. No token in any file.",
+      "filesChanged": 9,
+      "insertions": 797,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch06-wip/MD_CH06_MASTER_PLAN.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch06-wip/quiz_census.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch06-wip/seated_keys.json",
+          "add": 32,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch06-wip/spec-md601.md",
+          "add": 134,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch06-wip/spec-md602.md",
+          "add": 121,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch06-wip/spec-md603.md",
+          "add": 135,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_md6.py",
+          "add": 265,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe_md6_keys.py",
+          "add": 74,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 285,
+    "chaptersWritten": 286,
     "chaptersInProgress": 1,
-    "lessonsWritten": 1277,
-    "wordsAuthored": 9743710,
-    "termsDefined": 11241,
-    "quizItems": 6385,
-    "exerciseQuestions": 14911,
+    "lessonsWritten": 1280,
+    "wordsAuthored": 9763471,
+    "termsDefined": 11277,
+    "quizItems": 6400,
+    "exerciseQuestions": 14956,
     "blockTotals": {
-      "para": 30089,
-      "callout": 7818,
-      "heading": 8520,
+      "para": 30152,
+      "callout": 7825,
+      "heading": 8545,
       "list": 1076,
-      "terms": 1600,
+      "terms": 1606,
       "image": 175,
       "equation": 1410,
-      "figure": 4959,
-      "derivation": 1916,
-      "table": 2502,
-      "example": 4150,
-      "quiz": 1277,
-      "exercises": 1281,
+      "figure": 4978,
+      "derivation": 1918,
+      "table": 2505,
+      "example": 4156,
+      "quiz": 1280,
+      "exercises": 1284,
       "formula": 3486,
       "algorithm": 603,
       "definition": 3,

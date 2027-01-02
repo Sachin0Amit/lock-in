@@ -4,19 +4,21 @@ import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
+import { chapter6 } from './ch-06'
 
 /**
  * Machine Design — the fourth book of the Engineering shelf (Mechanical branch).
  *
- * STATUS: IN PROGRESS (ENG RUN 59, 2027-01-01) — ch.1 'The Design Discipline'
+ * STATUS: IN PROGRESS (ENG RUN 60, 2027-01-02) — ch.1 'The Design Discipline'
  * COMPLETE (3 of 3 — closed ENG RUN 54), ch.2 'Static Loading and the
  * Failure Theories' COMPLETE (3 of 3 — closed ENG RUN 55), ch.3 'Fatigue
  * and the S-N Diagram' COMPLETE (3 of 3 — closed ENG RUN 56), ch.4 'Joints:
  * Bolted, Riveted and Welded' COMPLETE (4 of 4 — closed ENG RUN 57, repaired
- * at RUN 58) and ch.5 'Shafts, Keys and Couplings' COMPLETE (3 of 3 —
- * closed ENG RUN 59, all three seats orchestrator direct-write on the banked
- * specs, all BORN ELI5);
- * chs 6-9 planned — 9 chapters /
+ * at RUN 58), ch.5 'Shafts, Keys and Couplings' COMPLETE (3 of 3 — closed ENG RUN 59)
+ * and ch.6 'Bearings' COMPLETE (3 of 3 — closed ENG RUN 60,
+ * all three seats orchestrator direct-write on the banked specs, all
+ * BORN ELI5);
+ * chs 7-9 planned — 9 chapters /
  * 63 planned lessons, zero written. Lesson ids will use the `md-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -42,20 +44,7 @@ const chapters: Chapter[] = [
   chapter3,
   chapter4,
   chapter5,
-  {
-    number: 6,
-    slug: 'bearings',
-    title: 'Bearings',
-    summary:
-      'The two worlds: sliding-contact (journal) bearings — Petroff\u2019s equation, the bearing characteristic number, Sommerfeld\u2019s glimpse, bearing materials and lubrication regimes; and rolling-contact bearings — the life-load arithmetic (L10), equivalent dynamic load with radial/thrust factors, static capacity, and mounting/preload practice.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Journal Bearings: Petroff and Beyond',
-      'Rolling Bearings: the L10 Arithmetic',
-      'Selection, Mounting, Preload',
-    ],
-  },
+  chapter6,
   {
     number: 7,
     slug: 'gears-in-design',

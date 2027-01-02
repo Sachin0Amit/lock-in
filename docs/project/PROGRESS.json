@@ -6944,5 +6944,11 @@
    "mod-special-purpose-diodes"
   ],
   "updated": "2027-01-02T09:05:00+08:00"
+ },
+ "engRun60": {
+  "date": "2027-01-02",
+  "fire": "07:35 IST (trace cron-agent-loop-202701021005)",
+  "chapter": "machine-design ch.6 'Bearings'",
+  "state": "CLOSED COMPLETE 3 of 3 — the swarm wave died empty three-for-three (the thirteenth degraded-gateway cycle) and ALL THREE seats went ORCHESTRATOR DIRECT-WRITE on the banked specs (spec-md601..603.md, the RUN 50-59 precedent); assemble_md6.py built ch-06.ts 180,118 bytes with the chapter6 export complete + plannedLessons folded and book.ts seated (import + chapters array + STATUS -> RUN 60); gates ALL GREEN — pin_check_md6.py 77/77 twice (pre-prose AND post-assembly closed state), verify-md-ch06.ts 56/56 (word floors 6,0xx counted: 6086/6049/6062, quiz keys EXACT [0,3,2,3,1]/[2,0,4,0,3]/[3,2,0,2,4] vs the FRESH 1,277-lesson census, exercise census 3/3/3/3/2/1 x3, figure floors 6+2/7+3/6+3, prereq chain 5.3 -> 6.1 -> 6.2 -> 6.3, caret/raw-$ laws, witness numbers, ELI5 markers, staircases), scoped tsc 0 (tsconfig.md-ch06.json), eslint 0, lib:pack v91 1,280 written (+3 EXACT) + lib:check PASS, BUILD 0 (two 137s ridden by the kill-fleet law), e2e-md6.sh 3/3 LESSON OK (quiz 5/5 x3 modes x3 seats, overflow 0, console 0, katex 0, caret 0, raw-$ 0), the amendment-16 audit 72 -> 5 -> 0 at source in TWO cycles (the SMUDGE/SELF-HALO white-on-color labels de-haloed, the mdUF3/mdVF1 shelf-ladder scale bugs fixed, the mdVF5/mdVS2 force-scale redesigns, the demand line honestly annotated not-to-scale), VLM sample PASS light+dark (the register table exact at 150.796447/0.8 MPa EXACT, regime figure clean); lib:pack BEFORE build (the RUN 59 chain law); pushed per chapter close with ls-remote verification. No token in any file."
  }
 }
