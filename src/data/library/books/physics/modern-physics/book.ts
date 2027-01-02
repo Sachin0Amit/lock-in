@@ -6,23 +6,25 @@ import { lessonMod3A, lessonMod3B, lessonMod3C, lessonMod3D } from './ch-03'
 import { lessonMod4A, lessonMod4B, lessonMod4C, lessonMod4D, lessonMod4E, lessonMod4F } from './ch-04'
 import { lessonMod5A, lessonMod5B, lessonMod5C, lessonMod5D } from './ch-05'
 import { lessonMod6A, lessonMod6B, lessonMod6C, lessonMod6D, lessonMod6E } from './ch-06'
+import { lessonMod7A, lessonMod7B, lessonMod7C, lessonMod7D, lessonMod7E, lessonMod7F, lessonMod7G } from './ch-07'
 
 /**
  * Modern Physics — the ninth book of the Physics shelf.
  *
- * STATUS: IN-PROGRESS (exam-gap lane RUN 66, 2027-01-02) — ch.1 'The Quantum
+ * STATUS: IN-PROGRESS (exam-gap lane RUN 67, 2027-01-02) — ch.1 'The Quantum
  * Crisis' COMPLETE (4/4, RUN 8), ch.2 'Photons and the Photoelectric Effect'
  * COMPLETE (4/4, RUN 27), ch.3 'Atomic Models and Hydrogen's Spectra'
  * COMPLETE (4/4, RUN 39), ch.4 'X-Rays and the Compton Craft' COMPLETE
  * (6/6, RUN 52), ch.5 'Matter Waves and Uncertainty' COMPLETE (4/4,
- * RUN 65) and ch.6 'The Nucleus at First Pass' COMPLETE (5/5, RUN 66 —
- * the slot-9 physics visit continued under the v9.11 whole-book cadence:
- * the Z·A·N arithmetic, the mass-defect ledger with the Ni-62 peak named,
- * radioactivity's law with the dating and curie registers, fission and
- * fusion priced with their energy honesty, and the constant-density
- * geometry, 35,559 chapter words on the pinned register). Chapters 7-8
- * planned. Lesson ids use the `mod-` prefix (verified unused across all
- * existing lesson ids).
+ * RUN 65), ch.6 'The Nucleus at First Pass' COMPLETE (5/5, RUN 66) and
+ * ch.7 'Semiconductor Devices' COMPLETE (7/7, RUN 67 — the slot-9 physics
+ * visit continued under the v9.11 whole-book cadence: the doping ledgers,
+ * the junction barrier and width registers, the diode equation priced,
+ * the rectifier craft, the logic-gate census with the digital-logic
+ * cross-reference, the three configurations and the current-gain ledgers,
+ * and the special-diode family, 51,000+ chapter words on the pinned
+ * register). Chapter 8 planned. Lesson ids use the `mod-` prefix
+ * (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Modern Physics owns the modern survey register (JEE/NEET Dual Nature, Atoms and Nuclei, Electronic Devices units). The quantum-mechanics book owns the formalism; atomic-physics owns the spectra craft deep; nuclear-physics owns the nucleus deep; solid-state-physics owns the band theory — each cross-referenced as the next rung the survey names.
  *
@@ -84,17 +86,8 @@ const chapters: Chapter[] = [
     title: 'Semiconductor Devices',
     summary:
       'Intrinsic and extrinsic semiconductors by doping; the p-n junction\u2019s barrier and bias arithmetic; the diode as rectifier; the transistor\u2019s action and characteristic curves at school depth; and the logic-gate register previewed for the CS shelf\u2019s digital-logic book.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Doping and Carriers',
-      'The p-n Junction',
-      'Rectifiers and Transistors',
-      'Logic Gates Previewed',
-      'Three Configurations of a Transistor',
-      'Current Gains in a Transistor',
-      'Special Purpose Diodes',
-    ],
+    status: 'complete',
+    lessons: [lessonMod7A, lessonMod7B, lessonMod7C, lessonMod7D, lessonMod7E, lessonMod7F, lessonMod7G],
   },
   {
     number: 8,

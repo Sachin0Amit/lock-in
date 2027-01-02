@@ -2954,3 +2954,13 @@ tsconfig.fphys-ch09.json
 !/docs/research/fphys-ch11-wip/part-fphys1103.ts
 !/docs/research/fphys-ch11-wip/part-fphys1104.ts
 !/docs/research/fphys-ch11-wip/part-fphys1105.ts
+# exception: exam-gap RUN 67 modern-physics ch.7 (the eng-RUN-59 whitelist pattern)
+!/scripts/assemble_mod7.py
+!/scripts/verify-mod-ch07.ts
+!/scripts/e2e-mod7-1.page.js
+!/scripts/e2e-mod7-2.page.js
+!/scripts/e2e-mod7-3.page.js
+!/scripts/e2e-mod7-4.page.js
+!/scripts/e2e-mod7-5.page.js
+!/scripts/e2e-mod7-6.page.js
+!/scripts/e2e-mod7-7.page.js

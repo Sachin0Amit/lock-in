@@ -188,3 +188,12 @@ truth by seat 6.6 itself: the lead-206 rebound parenthetical reads −205u/207
 - `openstax-up3-matter-waves` (banked run 65) — the survey-arc reference the chapter hands off to.
 - `jee-main-2026-syllabus` / `neet-2026-syllabus` (banked) — the Atoms and Nuclei exam register the chapter serves; the official NTA landing page re-fetched LIVE 2027-01-02 (carries navigation only — the syllabus PDF link rides the next window).
 - **the AP/TS EAPCET official-PDF rider: ROLLED honestly (5th)** — the banked official URL (https://cets.apsche.ap.gov.in/EAPCET/PDF/APEAPCET2026_Syllabus_Engineering.pdf + the TG portal) again unreachable through the fetch proxy this window; no non-official substitution; the `state-cets` row unmodified (add-only law held).
+
+## 2027-01-02 — exam-gap RUN 67 (modern-physics ch.7 'Semiconductor Devices') sources
+
+- `mod-ch07-ground` — the run's own pinned census: docs/research/mod-ch07-wip/pin_check_mod7.py 139/139 GREEN pre-prose + GROUND.md (all values engine-computed from CODATA-2018 constants + the standard semiconductor register; no external number absorbed without pinning).
+- `openstax-up3-semiconductors` (REGISTERED this run) — OpenStax University Physics 3e vol. 3, the semiconductor-electronics chapters, the chapter's real-book survey-arc reference (banked at the chapter planning; study-never-reproduce honored — every figure and exercise is OUR OWN).
+- `codata-2018` (banked) — the constants register (e exact, kB exact, ε₀ = 8.8541878128e-12 F/m), re-asserted through the engine.
+- `jee-main-2026-syllabus` / `neet-2026-syllabus` (banked) — the Semiconductor Electronics exam register the chapter serves (the devices, the simple circuits, the logic gates).
+- `dld-gate-census-ic-families` (REGISTERED this run, INTERNAL) — the CS shelf's own digital-logic-design lesson `dld-gate-census-ic-families` (WRITTEN): 7.4 names it as the next rung and takes it as the cross-reference obligation — an internal pointer, not an external source; the add-only law held.
+- **the AP/TS EAPCET official-PDF rider: ROLLED honestly (6th)** — the banked official URL again unreachable through the fetch proxy this window; no non-official substitution; the `state-cets` row unmodified (add-only law held).

@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2027-01-02 04:47:48 (Asia/Kolkata)",
+  "generated": "2027-01-02 06:15:56 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -83668,7 +83668,7 @@
         "description": "The survey book of the modern register: the classical crisis from blackbody radiation, the photon and photoelectric craft, atomic models and hydrogen’s spectra, X-rays, matter waves and the uncertainty discipline, the nucleus at first pass, and the semiconductor device register. Cross-references quantum-mechanics (the duality register), atomic-physics and nuclear-physics — this book hands off to each honestly.",
         "status": "in-progress",
         "chaptersPlanned": 8,
-        "chaptersWritten": 6,
+        "chaptersWritten": 7,
         "chapters": [
           {
             "number": 1,
@@ -85591,19 +85591,497 @@
             "slug": "semiconductor-devices",
             "title": "Semiconductor Devices",
             "summary": "Intrinsic and extrinsic semiconductors by doping; the p-n junction’s barrier and bias arithmetic; the diode as rectifier; the transistor’s action and characteristic curves at school depth; and the logic-gate register previewed for the CS shelf’s digital-logic book.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Doping and Carriers",
-              "The p-n Junction",
-              "Rectifiers and Transistors",
-              "Logic Gates Previewed",
-              "Three Configurations of a Transistor",
-              "Current Gains in a Transistor",
-              "Special Purpose Diodes"
+            "status": "complete",
+            "lessonsWritten": 7,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "mod-doping-and-carriers",
+                "number": "7.1",
+                "title": "Doping and Carriers",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7843,
+                "readMins": 39,
+                "concepts": [
+                  "the band-gap fee: Si 1.12 eV, Ge 0.72 eV (exam roundings 1.1 and 0.7)",
+                  "intrinsic carrier density nᵢ: 1.0e10 published, 1.5e10 exam register, Ge 2.4e13",
+                  "the mass-action plank np = nᵢ² = 2.25e20 per cm⁶",
+                  "the donor rung: phosphorus 0.045 eV below Ec",
+                  "the acceptor rung: boron 0.045 eV above Ev",
+                  "the ionization ratio kT/level = 0.5745 at 300 K",
+                  "conductivity σ = e(nµₙ + pµₚ) with µₙ = 1350, µₚ = 480 cm²/V·s",
+                  "the ρ ladder: 227377.4 → 0.462334 → 1.7e-6 Ω·cm (copper 275551×)"
+                ],
+                "objectives": [
+                  "read the band-gap fee from the three-door picture and convert between the register (1.12, 0.72 eV) and the exam roundings (1.1, 0.7 eV)",
+                  "sort the three nᵢ registers for Si — naive 6.676e9, published 1.0e10, exam currency 1.5e10 — and never mix them mid-problem",
+                  "use the mass-action plank np = nᵢ² = 2.25e20 to deliver the minority carrier from any majority count in one division",
+                  "justify n ≈ N_D and p ≈ N_A at 300 K from the 0.045 eV rung fee and the kT/level = 0.5745 ratio",
+                  "run the full conductivity ledger σ = e(nµₙ + pµₚ) to ρ = 1/σ, including the intrinsic 227377.4 Ω·cm and the copper 275551× contrast"
+                ],
+                "prerequisites": [
+                  "mod-size-of-nuclei",
+                  "mod-the-series-census"
+                ],
+                "sources": [
+                  "codata-2018",
+                  "openstax-up3-semiconductors",
+                  "jee-main-2026-syllabus",
+                  "neet-2026-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 29,
+                  "callout": 6,
+                  "figure": 4,
+                  "table": 1,
+                  "derivation": 1,
+                  "example": 2,
+                  "terms": 1,
+                  "equation": 1,
+                  "list": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 2,
+                  "insight": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "mod-pn-junction",
+                "number": "7.2",
+                "title": "The p-n Junction",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6334,
+                "readMins": 32,
+                "concepts": [
+                  "p-n junction",
+                  "depletion region",
+                  "built-in potential",
+                  "barrier potential",
+                  "diode equation",
+                  "forward bias",
+                  "reverse saturation",
+                  "knee voltage"
+                ],
+                "objectives": [
+                  "explain how diffusion and drift build the depletion region all by themselves",
+                  "compute the built-in potential from the doping register and name the 0.7 V rounding honestly",
+                  "read the depletion width, including the one-over-N law that puts the width on the light side",
+                  "price the diode equation exactly: the 46.8549 read at 0.1 V and the 10.18487 decade at +60 mV",
+                  "locate the knee register (Si 0.7 V, Ge 0.3 V) on the V-I curve and explain what sets it"
+                ],
+                "prerequisites": [
+                  "mod-doping-and-carriers"
+                ],
+                "sources": [
+                  "codata-2018",
+                  "openstax-up3-semiconductors",
+                  "jee-main-2026-syllabus",
+                  "neet-2026-syllabus"
+                ],
+                "blockCounts": {
+                  "para": 36,
+                  "heading": 6,
+                  "callout": 5,
+                  "figure": 4,
+                  "equation": 2,
+                  "derivation": 1,
+                  "list": 1,
+                  "example": 2,
+                  "table": 1,
+                  "terms": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 7
+              },
+              {
+                "id": "mod-rectifiers-and-transistors",
+                "number": "7.3",
+                "title": "Rectifiers and Transistors",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8045,
+                "readMins": 40,
+                "concepts": [
+                  "rectifier as a one-way valve",
+                  "half-wave and full-wave rectification",
+                  "ripple factor register 1.21 vs 0.48",
+                  "peak inverse voltage craft",
+                  "capacitor filter and the I/(2fC) law",
+                  "rectification efficiency 40.6 vs 81.2 percent",
+                  "the transistor as the third terminal"
+                ],
+                "objectives": [
+                  "by the end you will read any rectifier circuit as a one-way valve and predict which half-cycles survive",
+                  "by the end you will derive and use V_dc = V_m/π and 2V_m/π for the half-wave and full-wave dc outputs",
+                  "by the end you will quote the register pairs: ripple 1.21 against 0.48, efficiency 40.6 against 81.2, and the PIV craft",
+                  "by the end you will size a capacitor filter with Vr ≈ I/(2fC) and predict the 1/C law",
+                  "by the end you will explain why the bridge stresses its diodes half as hard as the center tap"
+                ],
+                "prerequisites": [
+                  "mod-pn-junction",
+                  "mod-doping-and-carriers"
+                ],
+                "sources": [
+                  "codata-2018",
+                  "openstax-up3-semiconductors",
+                  "jee-main-2026-syllabus",
+                  "neet-2026-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 30,
+                  "callout": 5,
+                  "figure": 4,
+                  "equation": 3,
+                  "derivation": 2,
+                  "table": 1,
+                  "example": 2,
+                  "list": 1,
+                  "terms": 1,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 7
+              },
+              {
+                "id": "mod-logic-gates-previewed",
+                "number": "7.4",
+                "title": "Logic Gates Previewed",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7375,
+                "readMins": 37,
+                "concepts": [
+                  "logic level",
+                  "truth table",
+                  "the AND, OR, NOT trio",
+                  "the universal NAND and NOR pair",
+                  "De Morgan's doorways",
+                  "the transistor as a switch",
+                  "diode logic at survey depth"
+                ],
+                "objectives": [
+                  "read any two-input gate truth table in the fixed row order 00, 01, 10, 11",
+                  "state what AND, OR, NOT, NAND, NOR and XOR pay on every row, from memory",
+                  "verify NAND = NOT after AND and De Morgan's two doorways row by row by perfect induction",
+                  "name the transistor region a gate circuit lives in — cutoff, saturation, active — and say what the switch does",
+                  "trace the diode-OR and diode-AND pulls and explain why the transistor completes NOT",
+                  "name the next rung: the CS shelf's gate census and IC families lesson"
+                ],
+                "prerequisites": [
+                  "mod-rectifiers-and-transistors",
+                  "dld-boolean-algebra-axioms"
+                ],
+                "sources": [
+                  "openstax-up3-semiconductors",
+                  "jee-main-2026-syllabus",
+                  "neet-2026-syllabus",
+                  "dld-gate-census-ic-families"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 30,
+                  "callout": 5,
+                  "figure": 4,
+                  "table": 1,
+                  "equation": 1,
+                  "example": 2,
+                  "derivation": 1,
+                  "formula": 4,
+                  "list": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "theorem": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "mod-three-configurations-of-a-transistor",
+                "number": "7.5",
+                "title": "Three Configurations of a Transistor",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6844,
+                "readMins": 34,
+                "concepts": [
+                  "the three seats: common base, common emitter, common collector",
+                  "the common terminal and what common means",
+                  "the exact current-gain ledger β = α/(1−α) and α = β/(1+β)",
+                  "α < 1 always: no current amplification in the common-base seat",
+                  "the 180° phase inversion of the common-emitter seat",
+                  "impedance registers: about 1 kΩ to 50 kΩ for CE, 750 kΩ to 50 Ω for CC",
+                  "the emitter follower buffer and impedance matching"
+                ],
+                "objectives": [
+                  "name the common terminal of each configuration and say what common does to the signal bookkeeping",
+                  "convert either way along the exact ledger β = α/(1−α) and α = β/(1+β), including β = 100 giving α = 0.990099 and α = 0.98 giving β = 49",
+                  "state the phase behavior of all three seats: the 180° inversion in CE, none in CB or CC",
+                  "recall the impedance registers: CE about 1 kΩ in and 50 kΩ out, CC about 750 kΩ in and 50 Ω out",
+                  "choose the right seat for a job: CE for power gain, CC for buffering, CB for voltage gain",
+                  "derive β = α/(1−α) from I_E = I_B + I_C and explain why α can never reach 1"
+                ],
+                "prerequisites": [
+                  "mod-rectifiers-and-transistors",
+                  "mod-doping-and-carriers"
+                ],
+                "sources": [
+                  "openstax-up3-semiconductors",
+                  "jee-main-2026-syllabus",
+                  "neet-2026-syllabus",
+                  "codata-2018"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 27,
+                  "callout": 6,
+                  "figure": 4,
+                  "equation": 2,
+                  "derivation": 1,
+                  "example": 2,
+                  "table": 1,
+                  "list": 1,
+                  "terms": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "warn": 1,
+                  "exam": 2,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "mod-current-gains-in-a-transistor",
+                "number": "7.6",
+                "title": "Current Gains in a Transistor",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8086,
+                "readMins": 40,
+                "concepts": [
+                  "the current ledger I_E = I_B + I_C",
+                  "α = I_C/I_E, the share gain",
+                  "β = I_C/I_B, the multiple gain",
+                  "the bridge β = α/(1−α)",
+                  "the base-fraction ladder 49/99/199",
+                  "the CE output characteristics family",
+                  "the load line and the Q-point",
+                  "I_C(sat) = V_CC/R_C and V_CE(off) = V_CC"
+                ],
+                "objectives": [
+                  "run the current ledger I_E = I_B + I_C from any two of the three currents, meter by meter",
+                  "compute α and β from one split and convert across the bridge in both directions",
+                  "climb the base-fraction ladder — 2% gives 49, 1% gives 99, 0.5% gives 199 — and dodge the 2%-of-I_C trap (50)",
+                  "read the CE output family: the saturation knee, the flat active region, the cutoff floor",
+                  "draw a load line from V_CC and R_C, place the Q-point (10 V and 1 kΩ rest at 6.0 V, 4.0 mA) and test its region"
+                ],
+                "prerequisites": [
+                  "mod-three-configurations-of-a-transistor"
+                ],
+                "sources": [
+                  "openstax-up3-semiconductors",
+                  "jee-main-2026-syllabus",
+                  "neet-2026-syllabus",
+                  "codata-2018"
+                ],
+                "blockCounts": {
+                  "para": 35,
+                  "heading": 6,
+                  "callout": 5,
+                  "figure": 4,
+                  "terms": 1,
+                  "example": 2,
+                  "derivation": 1,
+                  "formula": 7,
+                  "equation": 2,
+                  "table": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "mod-special-purpose-diodes",
+                "number": "7.7",
+                "title": "Special Purpose Diodes",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7307,
+                "readMins": 37,
+                "concepts": [
+                  "the Zener voltage keeper",
+                  "the series resistor ledger",
+                  "reverse breakdown as a feature",
+                  "the LED photon energy register 1240 over lambda",
+                  "the photodiode reverse biased reader",
+                  "the solar cell forward biased generator",
+                  "the varactor capacitance knob"
+                ],
+                "objectives": [
+                  "wire a Zener regulator and compute its series resistor from the spare volts and the keeper current",
+                  "read any LED photon energy with E(eV) = 1240/λ(nm) and connect it to that color knee voltage",
+                  "explain why the photodiode sits in reverse bias while the solar cell runs a self-made forward bias",
+                  "trace the varactor direction: more reverse bias, wider layer, smaller capacitance",
+                  "quote the register numbers — 290 Ω, 345 Ω, 1.8788, 2.2545, 2.6383, 1.3191, 0.62 V — and say where each comes from"
+                ],
+                "prerequisites": [
+                  "mod-pn-junction",
+                  "mod-current-gains-in-a-transistor"
+                ],
+                "sources": [
+                  "openstax-up3-semiconductors",
+                  "jee-main-2026-syllabus",
+                  "neet-2026-syllabus",
+                  "codata-2018"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 26,
+                  "figure": 4,
+                  "callout": 5,
+                  "derivation": 1,
+                  "example": 2,
+                  "equation": 2,
+                  "table": 1,
+                  "list": 1,
+                  "terms": 1,
+                  "formula": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 7
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 51834
           },
           {
             "number": 8,
@@ -119152,13 +119630,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 767,
-      "totalLines": 979806,
+      "totalLines": 979799,
       "byArea": {
         "src/app (routes, pages)": 4280,
         "other": 16764,
         "src/components/library (reader platform)": 9826,
         "src/components/ui (shadcn primitives)": 5450,
-        "src/data/library (content model + books)": 932603,
+        "src/data/library (content model + books)": 932596,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -238369,34 +238847,321 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "9ef2e867de05170a311524099a4d39e336035c0a",
+      "short": "9ef2e867",
+      "date": "2027-01-01 23:16",
+      "message": "exam-gap RUN 66 run-end: modern-physics ch.6 'The Nucleus at First Pass' CLOSED COMPLETE 5 of 5 (35,559 words) — the ALL-SUBJECTS rotation slot 9 continued under the v9.11 whole-book cadence (the book stands 6 of 8) — 6.1 'Nuclear Arithmetic' 6,544 words 93/93 FROM THE STAGED REMAINS of the smaller-spec retry (key [3,4,0,3,1]; the Z·A·N ledger, the A=40 isobar trio, the 931.49410242 MeV/u conversion); 6.2 'The Mass Defect' 6,896 words 61/61 (key [4,2,3,1,3]; the deuteron 2.224566, He-4 7.0739/n, the Fe-56 ledger 56.463399 vs 55.93493633, Ni-62 8.7946/n THE TRUE PEAK named honestly); 6.3 'Radioactivity's Law' 6,746 words 64/64 (key [3,0,4,4,2]; the curie gap −1.1749% and the living-carbon −2.077% gaps NAMED, the ages 5730/11460/5752.9/22920 y, the U λ ratio 6.3432); 6.4 'Fission and Fusion Previewed' 8,091 words 81/81 (key [3,2,1,4,1]; the 173.2927 prompt vs ~200 total honesty, 82.1 TJ/kg, the 0.66% delayed fraction, the Sun 10.309 Gyr, the 0.003049 tunneling ratio); 6.5 'Size of Nuclei' 7,282 words 66/66 (key [2,1,4,0,2]; R=1.2A^(1/3) with 27→3.6 exact, ρ=2.29412e17 A-independent, the 1911 bound 41.3626 fm = 5.9244x the true radius); pin_check_mod6 188/188 GREEN pre-prose on the AME2020 register; the RIDERS PAID FIRST: the RUN 65 live battery in full (the prod-standalone route landed after two dev deaths, two build OOMs, a stale-cache catch and a renamed next-server trap; the ch.5 E2E 12 passes 5/5 on the shipped keys + KaTeX floors calibrated 14/43/20/19 + the ch.5 SVG audit 14→0 at source in ch-05.ts) and the ch.6 battery 80/80 (5/5 live on the pinned keys ×5 — the stale-key-array harness catch honestly recorded, the shipped data proven correct by DOM audit) + the ch.6 SVG audit 21→0 at source in the parts; swarm B/C/D/E whole first-try, seat A empty-once → smaller-spec retry whole; assemble_mod6 → ch-06.ts + book.ts swap (one import-strip regex fix at source); verify-mod-ch06 42/42 ×3; pack v7 1,263 written +5 EXACTLY; scoped tsc 0 touched; coverage 874/874, toc 4023/4023; RESEARCH: ame2020-atomic-masses + wna-physics-of-nuclear-energy registered, the EAPCET rider rolled (5th), no non-official substitution; ledgers + pointer → RUN 67 (the same book: ch.7 'Semiconductor Devices' WHOLE, 7 planned lessons)",
+      "filesChanged": 49,
+      "insertions": 25174,
+      "deletions": 13769,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 6863,
+          "del": 6848
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 9,
+          "del": 4
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 6863,
+          "del": 6848
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 560,
+          "del": 34
+        },
+        {
+          "path": "docs/research/mod-ch06-wip/COMMON_SPEC.md",
+          "add": 193,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch06-wip/GROUND.md",
+          "add": 150,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch06-wip/check_mod6B.ts",
+          "add": 155,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch06-wip/check_mod6C.ts",
+          "add": 139,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch06-wip/check_mod6D.ts",
+          "add": 145,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch06-wip/check_mod6E.ts",
+          "add": 141,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch06-wip/part-mod6A.ts",
+          "add": 634,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch06-wip/part-mod6B.ts",
+          "add": 727,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch06-wip/part-mod6C.ts",
+          "add": 728,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch06-wip/part-mod6D.ts",
+          "add": 788,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch06-wip/part-mod6E.ts",
+          "add": 637,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch06-wip/pin_check_mod6.py",
+          "add": 415,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch06-wip/spec-mod6A.md",
+          "add": 66,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch06-wip/spec-mod6B.md",
+          "add": 62,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch06-wip/spec-mod6C.md",
+          "add": 66,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch06-wip/spec-mod6D.md",
+          "add": 73,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch06-wip/spec-mod6E.md",
+          "add": 67,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch06-wip/v-mod6A.ts",
+          "add": 238,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch06-wip/v-mod6B.ts",
+          "add": 209,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch06-wip/v-mod6C.ts",
+          "add": 210,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch06-wip/v-mod6D.ts",
+          "add": 195,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch06-wip/v-mod6E.ts",
+          "add": 166,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_mod6.py",
+          "add": 190,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mod5-1.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mod5-2.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mod5-3.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mod5-4.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mod5.sh",
+          "add": 83,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mod6-1.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mod6-2.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mod6-3.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mod6-4.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mod6-5.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/ship_mod6.py",
+          "add": 83,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-mod-ch06.ts",
+          "add": 206,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/physics/modern-physics/book.ts",
+          "add": 14,
+          "del": 18
+        },
+        {
+          "path": "src/data/library/books/physics/modern-physics/ch-05.ts",
+          "add": 24,
+          "del": 17
+        },
+        {
+          "path": "src/data/library/books/physics/modern-physics/ch-06.ts",
+          "add": 3578,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "967262635af55dd5e3932db7ca790fb64080faac",
+      "short": "96726263",
+      "date": "2027-01-01 23:19",
+      "message": "exam-gap RUN 66 push record — 3aa420a2..9ef2e867 synced (the cs RUN 81 mid-fire collision ridden by the FIRST-SHIPPED-STANDS rebase; six shared-ledger conflicts union-resolved; re-gated on the merged line: verify-mod-ch06 42/42, pack v8 + lib:check PASS; ls-remote == HEAD == 9ef2e867; no token)",
+      "filesChanged": 4,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 284,
+    "chaptersWritten": 285,
     "chaptersInProgress": 1,
-    "lessonsWritten": 1270,
-    "wordsAuthored": 9691876,
-    "termsDefined": 11188,
-    "quizItems": 6350,
-    "exerciseQuestions": 14806,
+    "lessonsWritten": 1277,
+    "wordsAuthored": 9743710,
+    "termsDefined": 11241,
+    "quizItems": 6385,
+    "exerciseQuestions": 14911,
     "blockTotals": {
-      "para": 29876,
-      "callout": 7781,
-      "heading": 8477,
-      "list": 1069,
-      "terms": 1593,
+      "para": 30089,
+      "callout": 7818,
+      "heading": 8520,
+      "list": 1076,
+      "terms": 1600,
       "image": 175,
-      "equation": 1397,
-      "figure": 4931,
-      "derivation": 1908,
-      "table": 2495,
-      "example": 4136,
-      "quiz": 1270,
-      "exercises": 1274,
-      "formula": 3455,
+      "equation": 1410,
+      "figure": 4959,
+      "derivation": 1916,
+      "table": 2502,
+      "example": 4150,
+      "quiz": 1277,
+      "exercises": 1281,
+      "formula": 3486,
       "algorithm": 603,
       "definition": 3,
       "theorem": 1,
