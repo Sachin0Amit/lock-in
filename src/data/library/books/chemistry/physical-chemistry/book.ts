@@ -9,6 +9,7 @@ import { chapter7 } from './ch-07'
 import { chapter8 } from './ch-08'
 import { chapter9 } from './ch-09'
 import { chapter10 } from './ch-10'
+import { chapter11 } from './ch-11'
 
 /**
  * Physical Chemistry — the second book of the Chemistry shelf (the folds: Electrochemistry, Chemical Kinetics and Advanced Chemical Thermodynamics folded in).
@@ -32,7 +33,11 @@ import { chapter10 } from './ch-10'
  * same-run assembly close — the planned pool folded out per the no-leak law)
  * and ch.10 'Spectroscopy Foundations' COMPLETE (6 lessons, the RUN 28 six-seat
  * degraded-gateway ladder + same-run assembly close — the planned pool folded out
- * per the no-leak law).
+ * per the no-leak law)
+ * and ch.11 'Photochemistry and the Photophysical Register' COMPLETE (5 lessons,
+ * the RUN 30 five-seat degraded-gateway ladder incl. two orchestrator
+ * direct-writes + same-run assembly close — the planned pool folded out per
+ * the no-leak law).
  * Lesson ids use the `pchem-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -54,22 +59,7 @@ const chapters: Chapter[] = [
   chapter8,
   chapter9,
   chapter10,
-  {
-    number: 11,
-    slug: 'photochemistry-taster',
-    title: 'Photochemistry and the Photophysical Register',
-    summary:
-      'The light-driven register: the Grotthuss-Draper and Stark-Einstein laws; quantum yield as the efficiency ledger; fluorescence-and-phosphorescence named with the Jablonski diagram read; and the photochemical reaction census with the atmospheric registers previewed for the environmental book.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Two Laws',
-      'Quantum Yield',
-      'Jablonski Read',
-      'The Atmospheric Preview',
-      'Vision',
-    ],
-  },
+  chapter11,
   {
     number: 12,
     slug: 'the-physical-doorway',

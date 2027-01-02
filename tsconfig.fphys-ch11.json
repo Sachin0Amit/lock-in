@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "noEmit": true },
+  "include": [
+    "src/data/library/types.ts",
+    "docs/research/fphys-ch11-wip/part-fphys1101.ts",
+    "docs/research/fphys-ch11-wip/part-fphys1102.ts",
+    "docs/research/fphys-ch11-wip/part-fphys1103.ts",
+    "docs/research/fphys-ch11-wip/part-fphys1104.ts",
+    "docs/research/fphys-ch11-wip/part-fphys1105.ts",
+    "src/data/library/books/chemistry/physical-chemistry/ch-11.ts",
+    "src/data/library/books/chemistry/physical-chemistry/book.ts"
+  ]
+}

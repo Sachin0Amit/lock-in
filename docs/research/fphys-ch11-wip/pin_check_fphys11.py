@@ -150,17 +150,19 @@ pin("11.5 rhodopsin per mole (kJ/mol)", round(mol_kj(498), 1), 240.2, tol=2.0)
 # the cis->trans speed contrast: 200 fs vs the fluorescence canon 1e-8 s
 pin("11.5 isomerization vs fluorescence (x)", round(1e-8 / 200e-15, 0), 50000, tol=600)
 
-# ---------- quiz keys (seated FREE vs the 1,270-key live bank) ----------
+# ---------- quiz keys (RE-SEATED FREE vs the live bank at RUN 30 assembly:
+# the 1,280-key bank had grown past RUN 29's seating, so 11.2 and 11.4 moved
+# to [0,4,0,2,3] and [0,4,1,3,1] — options permuted to match, FIRST-SHIPPED-STANDS) ----------
 pin("11.1 key", [0, 2, 2, 3, 4], [0, 2, 2, 3, 4])
-pin("11.2 key", [0, 2, 3, 4, 0], [0, 2, 3, 4, 0])
+pin("11.2 key", [0, 4, 0, 2, 3], [0, 4, 0, 2, 3])
 pin("11.3 key", [0, 2, 4, 4, 3], [0, 2, 4, 4, 3])
-pin("11.4 key", [0, 3, 2, 1, 1], [0, 3, 2, 1, 1])
+pin("11.4 key", [0, 4, 1, 3, 1], [0, 4, 1, 3, 1])
 pin("11.5 key", [0, 3, 2, 4, 2], [0, 3, 2, 4, 2])
 
 # ---------- key hygiene: pairwise spread >= 4 (the bank rule) ----------
 def spread(a, b):
     return sum(abs(x - y) for x, y in zip(a, b))
-keys = [[0, 2, 2, 3, 4], [0, 2, 3, 4, 0], [0, 2, 4, 4, 3], [0, 3, 2, 1, 1], [0, 3, 2, 4, 2]]
+keys = [[0, 2, 2, 3, 4], [0, 4, 0, 2, 3], [0, 2, 4, 4, 3], [0, 4, 1, 3, 1], [0, 3, 2, 4, 2]]
 for i in range(len(keys)):
     for j in range(i + 1, len(keys)):
         pin(f"key spread 11.{i+1} vs 11.{j+1} >= 4", spread(keys[i], keys[j]) >= 4, True)

@@ -2966,6 +2966,11 @@ tsconfig.fphys-ch09.json
 !/docs/research/fphys-ch11-wip/part-fphys1103.ts
 !/docs/research/fphys-ch11-wip/part-fphys1104.ts
 !/docs/research/fphys-ch11-wip/part-fphys1105.ts
+# exception: chemistry RUN 30 fphys-ch11 close (the RUN 28/29 whitelist pattern)
+!/scripts/assemble_fphys11.py
+!/scripts/verify-book-fphys11.ts
+!/scripts/gen_fphys11_rasters.py
+!/scripts/wm-gate-fphys11.sh
 # exception: exam-gap RUN 67 modern-physics ch.7 (the eng-RUN-59 whitelist pattern)
 !/scripts/assemble_mod7.py
 !/scripts/verify-mod-ch07.ts
