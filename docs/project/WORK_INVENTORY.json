@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2027-01-02 06:15:56 (Asia/Kolkata)",
+  "generated": "2027-01-02 06:40:25 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -119629,14 +119629,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 767,
-      "totalLines": 979799,
+      "srcFilesTracked": 768,
+      "totalLines": 984757,
       "byArea": {
         "src/app (routes, pages)": 4280,
         "other": 16764,
         "src/components/library (reader platform)": 9826,
         "src/components/ui (shadcn primitives)": 5450,
-        "src/data/library (content model + books)": 932596,
+        "src/data/library (content model + books)": 937554,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -239109,6 +239109,404 @@
       "short": "96726263",
       "date": "2027-01-01 23:19",
       "message": "exam-gap RUN 66 push record — 3aa420a2..9ef2e867 synced (the cs RUN 81 mid-fire collision ridden by the FIRST-SHIPPED-STANDS rebase; six shared-ledger conflicts union-resolved; re-gated on the merged line: verify-mod-ch06 42/42, pack v8 + lib:check PASS; ls-remote == HEAD == 9ef2e867; no token)",
+      "filesChanged": 4,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "7b6c601c352f0f91cf92c8897709e7aa87f4c9e1",
+      "short": "7b6c601c",
+      "date": "2027-01-02 00:41",
+      "message": "chemistry lane rider: physical-chemistry ch.10 live battery paid in full — e2e-fphys10.sh + six page.js (306 PASS / 0 FAIL on the shipped keys), BUILD 0, routes 200 x6, amendment-16 audit 0 issues x6 after six at-source SVG label fixes (10.1 IR price row dropped below the spectrum bar, 10.1 axis unit cleared off the 600 tick, 10.3 dumbbell rod shortened past the bead labels, 10.3 IR-photon wave dropped clear of its label, 10.3 energy axis label re-homed above the axis), re-pack v86, VLM light+dark+raster 18/18 CLEAN; plus the ch.11 ground: pin_check_fphys11.py 74/74 ALL GREEN pre-prose, keys seated FREE vs the 1,270-key live bank (0,2,2,3,4 / 0,2,3,4,0 / 0,2,4,4,3 / 0,3,2,1,1 / 0,3,2,4,2). No token in any file.",
+      "filesChanged": 15,
+      "insertions": 884,
+      "deletions": 5,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch11-wip/pin_check_fphys11.py",
+          "add": 174,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-fphys10-svg.sh",
+          "add": 41,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-101.page.js",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-102.page.js",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-103.page.js",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-104.page.js",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-105.page.js",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-106.page.js",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys10.sh",
+          "add": 84,
+          "del": 0
+        },
+        {
+          "path": "scripts/fphys11_key_census.ts",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fphys10_e2e.py",
+          "add": 99,
+          "del": 0
+        },
+        {
+          "path": "scripts/vlm-judge-fphys10.py",
+          "add": 60,
+          "del": 0
+        },
+        {
+          "path": "scripts/vlm-sweep-fphys10.sh",
+          "add": 44,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/physical-chemistry/ch-10.ts",
+          "add": 5,
+          "del": 5
+        }
+      ]
+    },
+    {
+      "sha": "8bac8758ccb064cb2b6fa397328e367c8ead947b",
+      "short": "8bac8758",
+      "date": "2027-01-02 00:45",
+      "message": "exam-gap RUN 67 run-end: modern-physics ch.7 'Semiconductor Devices' CLOSED COMPLETE 7 of 7 (51,834 words) — the ALL-SUBJECTS rotation slot 9 continued under the v9.11 whole-book cadence (the book stands 7 of 8, one chapter remains) — 7.1 'Doping and Carriers' 7,843 words 46/46 (key [2,4,0,1,0]; the mass-action ladders, the 1.0e10-vs-naive-6.676e9 honesty, the conductivity ladder to copper 275551x); 7.2 'The p-n Junction' 6,334 words 24/24 ORCHESTRATOR DIRECT-WRITTEN after three empty seat deaths (key [4,2,0,0,1]; the 0.693353 V same-product barrier law, the 0.9516231 um width with the 0.0099010 light-side share, the diode reads 46.8549/1.2010370e10/10.18487); 7.3 'Rectifiers and Transistors' 8,045 words 73/73 from the smaller-spec retry (key [2,0,0,4,1]; the pi registers 0.31831/0.63662, ripple 1.21/0.48, efficiency 40.6/81.2, the filter ledger); 7.4 'Logic Gates Previewed' 7,375 words 60/60 (key [3,1,1,2,4]; the truth-table census, De Morgan both doorways, the dld cross-reference honored); 7.5 'Three Configurations' 6,844 words 73/73 (key [0,2,3,4,0]; the alpha-beta ledger with the alpha<1 honesty); 7.6 'Current Gains' 8,086 words 99/99 (key [0,3,2,1,1]; the 49/99/199 ladder, the load line with the Q at 4 mA/6.0 V); 7.7 'Special Purpose Diodes' 7,307 words 51/51 (key [4,1,3,4,2]; Zener Rs 290/345, the LED energy ladder 1.8788/2.2545/2.6383/1.3191 eV); pin_check_mod7 139/139 GREEN pre-prose; swarm A/D/E/F/G whole first-try, C empty-once -> retry whole, B empty-thrice -> the first no-remains orchestrator direct-write; verify-mod-ch07 44/44 x2; pack v14 1,270 written +7 EXACTLY; scoped tsc 0 touched; the ch.7 SVG audit 25->0 at source across four rounds; the ch.7 E2E 224/0 — 14 passes, quiz 5/5 live on all pinned keys; coverage 874/874; toc 4023/4023; RESEARCH: the EAPCET 6th roll blocked honestly; ledgers + pointer -> RUN 68 (ch.8 'The Modern Synthesis' WHOLE — the BOOK CLOSE)",
+      "filesChanged": 54,
+      "insertions": 14555,
+      "deletions": 59,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 9,
+          "del": 4
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 800,
+          "del": 35
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/COMMON_SPEC.md",
+          "add": 193,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/GROUND.md",
+          "add": 109,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/check_mod7A.ts",
+          "add": 155,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/check_mod7D.ts",
+          "add": 145,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/check_mod7E.ts",
+          "add": 141,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/check_mod7F.ts",
+          "add": 155,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/check_mod7G.ts",
+          "add": 161,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/frag-mod7B-1.ts",
+          "add": 192,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/frag-mod7B-2.ts",
+          "add": 86,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/frag-mod7B-3.ts",
+          "add": 205,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/part-mod7A.ts",
+          "add": 715,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/part-mod7B.ts",
+          "add": 491,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/part-mod7C.ts",
+          "add": 721,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/part-mod7D.ts",
+          "add": 803,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/part-mod7E.ts",
+          "add": 669,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/part-mod7F.ts",
+          "add": 725,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/part-mod7G.ts",
+          "add": 770,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/pin_check_mod7.py",
+          "add": 287,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/spec-mod7A.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/spec-mod7B.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/spec-mod7C.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/spec-mod7D.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/spec-mod7E.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/spec-mod7F.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/spec-mod7G.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/v-mod7A.ts",
+          "add": 134,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/v-mod7B.ts",
+          "add": 87,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/v-mod7C.ts",
+          "add": 176,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/v-mod7D.ts",
+          "add": 160,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/v-mod7E.ts",
+          "add": 152,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/v-mod7F.ts",
+          "add": 214,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch07-wip/v-mod7G.ts",
+          "add": 170,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_mod7.py",
+          "add": 193,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mod7-1.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mod7-2.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mod7-3.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mod7-4.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mod7-5.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mod7-6.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mod7-7.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-mod-ch07.ts",
+          "add": 210,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/physics/modern-physics/book.ts",
+          "add": 13,
+          "del": 20
+        },
+        {
+          "path": "src/data/library/books/physics/modern-physics/ch-07.ts",
+          "add": 4957,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "9fabadafb244435229ec6ea618a4e6f3277aa9c6",
+      "short": "9fabadaf",
+      "date": "2027-01-02 00:46",
+      "message": "exam-gap RUN 67 push record — 7b6c601c..8bac8758 synced (the chemistry ch.10 rider mid-fire collision ridden by the FIRST-SHIPPED-STANDS rebase; the .gitignore whitelist-tail conflict union-resolved, both lanes kept; re-gated on the merged line: verify-mod-ch07 44/44, lib:check PASS; ls-remote == HEAD == 8bac8758; no token)",
       "filesChanged": 4,
       "insertions": 4,
       "deletions": 0,

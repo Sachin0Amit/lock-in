@@ -2964,3 +2964,4 @@ tsconfig.fphys-ch09.json
 !/scripts/e2e-mod7-5.page.js
 !/scripts/e2e-mod7-6.page.js
 !/scripts/e2e-mod7-7.page.js
+!/scripts/ship_fphys29_ledgers.py
