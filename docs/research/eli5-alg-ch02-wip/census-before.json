@@ -1,0 +1,346 @@
+{
+ "chapter": {
+  "number": 2,
+  "slug": "analysis",
+  "title": "Analysis",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_2.1": {
+  "number": "2.1",
+  "title": "The RAM Model and What We Count",
+  "id": "alg-ram-model-counting",
+  "prereq": [],
+  "sources": [
+   "cs-alg-clrs3e-ch3",
+   "cs-alg-sedgewick4e-ch14"
+  ],
+  "concepts": [
+   "The unit of the calculus: one step under the random-access machine contract \u2014 one instruction at a time, no concurrency, each a constant tick",
+   "The honest instruction set: arithmetic, data movement, control \u2014 and the honesty band named (caches, unequal prices, compiler rewrites) rather than hidden",
+   "Running time = the number of primitive operations executed \u2014 counted, never timed in seconds",
+   "The input-size census: a register by length, a polynomial by degree, a graph by |V| and |E| jointly",
+   "The worst/average/best trichotomy with the worst case as the usual contract \u2014 bounding from above for any input",
+   "The insertion walk priced line by line on the witness [47, 33, 91, 28, 55, 12]: 15 \u00b7 15 worst, 12 \u00b7 10 ours, 5 \u00b7 0 best \u2014 the inner sum n(n\u22121)/2 derived by the pairing argument",
+   "The cost model: name the charged operation, count its frequency, let the leading term carry the story \u2014 the triple hunt's 56-test guard on eight values"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>callout>figure>heading>para>para>figure>callout>heading>para>para>algorithm>para>para>table>figure>para>derivation>example>para>heading>para>table>para>heading>para>para>example>callout>para>heading>para>para>callout>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 17,
+   "callout": 4,
+   "figure": 3,
+   "algorithm": 1,
+   "table": 2,
+   "derivation": 1,
+   "example": 2,
+   "terms": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "12f0eae4d360de83",
+   "10161a4f8936ff33",
+   "ef5488c84676ba00"
+  ],
+  "quizKeys": [
+   0,
+   0,
+   1,
+   3,
+   4
+  ],
+  "exerciseAnswers": [
+   "15 comparisons \u00b7 15 moves \u2014 the inner sum 1 + 2 + 3 + 4 + 5 = 15 = 6 \u00d7 5/2 on both counts.",
+   "5 comparisons \u00b7 0 moves; the floor holds because each of the n \u2212 1 keys must be tested at least once.",
+   "Arithmetic (add, divide), data movement (load, store), control (conditional branch, call); every instruction costs the same constant tick.",
+   "45 comparisons \u00b7 45 moves \u2014 1 + 2 + \u2026 + 9 = 45 = 10 \u00d7 9/2.",
+   "3 comparisons \u00b7 3 moves; the array seats as [28, 33, 47, 91, 55, 12].",
+   "The guard fires 120 times; the counter\u2019s frequency is data-decided \u2014 between 0 and 120 \u2014 and cannot be priced from the code alone.",
+   "Charged operation: the best-so-far comparison; frequency 6 on seven readings; the running-best pattern.",
+   "The average-of-endpoints assumes inputs split evenly between the two extremes; an honest average case must name a distribution over all inputs and take the true expectation.",
+   "(a) compares, by titles n; (b) compares and moves, by register length n; (c) guard comparisons, by register length n; (d) steps, by |V| and |E| jointly.",
+   "Ceiling: the run before position j has only j \u2212 1 keys, so at most 15 tests and 15 moves. Floor: each of the n \u2212 1 keys must be tested at least once, so at least 5 comparisons.",
+   "The sorted register pays 5 \u00b7 0 \u2014 linear. \u201cQuadratic\u201d is honest only as the worst-case (and tight worst-case) claim; the best case is separately linear, so the case must be named.",
+   "The guard fires 56 times on both; the increment fires 3 and 19 times respectively; the code-fixed line carries the leading term, the data-decided line needs a distribution.",
+   "Fast laptop: 1,000 s versus 0.0199 s. Slow laptop: 10,000 s versus 0.199 s. The factor on the fast machine: 50,171.7 \u2014 the banked \u201cfifty thousand times\u201d, now computed."
+  ],
+  "termNames": [
+   "random-access machine (RAM model)",
+   "primitive operation",
+   "running time",
+   "input size",
+   "worst case",
+   "best case",
+   "average case",
+   "charged operation",
+   "cost model",
+   "frequency of execution",
+   "leading term"
+  ],
+  "tableShapes": [
+   [
+    4,
+    6
+   ],
+   [
+    3,
+    4
+   ]
+  ]
+ },
+ "lesson_2.2": {
+  "number": "2.2",
+  "title": "Asymptotic Notation: Big-Oh Honestly, Definitions Priced",
+  "id": "alg-asymptotic-notation-priced",
+  "prereq": [
+   "alg-ram-model-counting"
+  ],
+  "sources": [
+   "cs-alg-clrs3e-ch3",
+   "cs-alg-sedgewick4e-ch14"
+  ],
+  "concepts": [
+   "Why \"about n\u00b2, eventually, up to a constant\" needs three symbols, not one",
+   "O priced: the set definition with the constants c and n\u2080 \u2014 the upper bound, eventually, up to a constant",
+   "\u03a9 priced: the lower-bound mirror \u2014 and the blanket \u03a9(n) every input of the insertion walk inherits from its sorted floor",
+   "\u0398 priced: the sandwich c\u2081g \u2264 f \u2264 c\u2082g \u2014 our exhibit \u00bdn\u00b2 \u2212 3n held between \u00bcn\u00b2 and \u00bdn\u00b2 from the verified n\u2080 = 22, the naive n\u2080 = 10 having failed at 25 > 20",
+   "The second exhibit caught failing: 2n\u00b2 + 3n + 1 = O(n\u00b2) with c = 4 \u2014 the naive n\u2080 = 1 fails at 6 > 4, repaired at n\u2080 = 4 with 45 \u2264 64",
+   "The \u0398 theorem: f = \u0398(g) iff f = O(g) and f = \u03a9(g), welded at n\u2080 = max",
+   "The duality mirror: f = O(g) iff g = \u03a9(f) \u2014 one inequality, two honest sentences",
+   "The property census: O and \u03a9 transitive and reflexive but not symmetric; \u0398 the equivalence relation; transpose symmetry the bridge",
+   "The abuse of notation \u2014 f = O(g) as one-way membership over a set \u2014 and the exam trap: O is not the tight bound; only \u0398 pins"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>heading>callout>para>para>table>para>heading>callout>para>heading>callout>figure>example>para>figure>para>heading>para>para>figure>para>heading>derivation>para>para>heading>callout>para>heading>para>table>para>para>heading>para>para>heading>para>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 10,
+   "para": 20,
+   "callout": 4,
+   "table": 2,
+   "figure": 3,
+   "example": 1,
+   "derivation": 1,
+   "terms": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "9dd7ec6e5b242499",
+   "e8cf66fdb5e0a565",
+   "a135852dbb062fd7"
+  ],
+  "quizKeys": [
+   0,
+   1,
+   1,
+   3,
+   2
+  ],
+  "exerciseAnswers": [
+   "Naive: 6 > 4 at n = 1, fails. Honest: c = 4, n\u2080 = 4 \u2014 45 \u2264 64, and holds for every n \u2265 4.",
+   "At n\u2080 = 22: 121 \u2264 176 \u2264 242, engine-checked for all n \u2265 22. At n = 10: 25 > 20 \u2014 the naive lower band fails.",
+   "O: 0 \u2264 f \u2264 cg past n\u2080; \u03a9: 0 \u2264 cg \u2264 f past n\u2080; \u0398: 0 \u2264 c\u2081g \u2264 f \u2264 c\u2082g past n\u2080 \u2014 \u0398 welds the O-claim and the \u03a9-claim.",
+   "\u22123n \u2264 0 gives the upper band with c\u2082 = \u00bd for every positive n; any c\u2082 < \u00bd fails eventually because the leading term wins the race.",
+   "c = \u00bd, n\u2080 = 2 (\u00bdn \u2264 n \u2212 1 for all n \u2265 2); by the mirror, n = O(n \u2212 1) is the same sentence.",
+   "n \u2264 n\u00b2 from n\u2080 = 1 gives n = O(n\u00b2); n\u00b2 \u2264 cn would need n \u2264 c forever, impossible \u2014 O is not symmetric, hence not an equivalence.",
+   "\u00bdn\u00b2 \u2212 3n = O(n\u00b3) with c = \u00bd, n\u2080 = 22 \u2014 by transitivity; true and loose, the tight class stays \u0398(n\u00b2).",
+   "O(n\u00b2) c = 4, n\u2080 = 4; \u03a9(n\u00b2) c = 2, n\u2080 = 1 (the riders are positive); \u0398(n\u00b2) \u2014 the weld at n\u2080 = 4.",
+   "\u0398 is reflexive, symmetric and transitive \u2014 an equivalence relation, so it partitions; O lacks symmetry (n = O(n\u00b2) true, n\u00b2 = O(n) false), so it cannot classify.",
+   "Dividing f \u2264 cg by c gives (1/c)f \u2264 g \u2014 the \u03a9-claim with the reflected constant and the same n\u2080; and multiplying back reverses it. Mirror: n = O(n \u2212 1).",
+   "T = \u00bdn\u00b2 \u2212 \u00bdn: c\u2082 = \u00bd needs no threshold (the rider subtracts); c\u2081 = \u00bc needs n \u2265 2 \u2014 T = \u0398(n\u00b2).",
+   "True but loose: T \u2264 n\u00b3 holds for n \u2265 1, yet T = \u0398(n\u00b2); only the \u0398-class pins, and the case must be named.",
+   "O(n\u00b2) c = \u00bd from n\u2080 = 1; \u03a9(n\u00b2) c = \u00bc from the verified n\u2080 = 22; \u0398(n\u00b2) \u2014 the weld at n\u2080 = 22."
+  ],
+  "termNames": [
+   "O-notation",
+   "\u03a9-notation",
+   "\u0398-notation",
+   "witness constants",
+   "the \u0398 theorem",
+   "duality (transpose symmetry)",
+   "transitivity",
+   "\u0398 as an equivalence relation",
+   "the abuse of notation",
+   "the O-trap"
+  ],
+  "tableShapes": [
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    4
+   ]
+  ]
+ },
+ "lesson_2.3": {
+  "number": "2.3",
+  "title": "Growth Rates: the Census Table",
+  "id": "alg-growth-rates-census",
+  "prereq": [
+   "alg-asymptotic-notation-priced"
+  ],
+  "sources": [
+   "cs-alg-clrs3e-ch3",
+   "cs-alg-sedgewick4e-ch14"
+  ],
+  "concepts": [
+   "The census table: six families priced at n = 10 through 10\u2076 \u2014 lg [3, 7, 10, 13, 17, 20], \u221an [3, 10, 32, 100, 316, 1,000], n lg n [33, 664, 9,966, 132,877, 1,660,964, 19,931,569], the polynomial rows scaling by degree, the exponential leaving at 10\u00b3\u2070",
+   "The row read and the column read \u2014 what each family is, and what it costs where you live",
+   "The constant family \u0398(1) with no column, and the square-root row between log and linear",
+   "The doubling census: +1, \u00d72, \u00d72.2 (22,528/10,240 at n = 2\u00b9\u2070), \u00d74, \u00d78 \u2014 and the exponential squaring itself off every panel",
+   "The one-second census at 10\u2078 ops/s: 100,000,000 / about 4.5 million / 10,000 / 464 \u2014 with 465\u00b3 already over the line",
+   "The technology revisit: 10\u00b9\u00b2 / 19,931,569 = 50,171.7 = n / lg n \u2014 machine-independent, growing without limit",
+   "The monotonicity census: eventually monotone families are why every \"for all n \u2265 n\u2080\" promise stands",
+   "The estimation craft: name the family, pull the row, take one root or one division"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>table>figure>para>para>para>para>callout>heading>para>figure>example>para>para>example>heading>para>table>figure>example>para>callout>para>para>heading>para>para>heading>callout>para>para>heading>para>para>para>para>list>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 21,
+   "table": 2,
+   "figure": 3,
+   "callout": 3,
+   "example": 3,
+   "list": 1,
+   "terms": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "f8a254517f5bde73",
+   "125a89a0db342d44",
+   "570bad69c6b663b4"
+  ],
+  "quizKeys": [
+   0,
+   1,
+   3,
+   4,
+   0
+  ],
+  "exerciseAnswers": [
+   "lg: 3, 7, 10, 13, 17, 20. n lg n: 33, 664, 9,966, 132,877, 1,660,964, 19,931,569.",
+   "22,528 / 10,240 = 2.2 exactly; the multiplier 2(k+1)/k slides toward 2 as k grows.",
+   "464\u00b3 = 99,897,344 \u2264 10\u2078; 465\u00b3 = 100,544,625 > 10\u2078. Quadratic: 10,000. Linear: 100,000,000.",
+   "3\u00b2 = 9 \u2264 10 < 16; 10\u00b2 = 100 \u2264 100 < 121; 31\u00b2 = 961 \u2264 1,000 < 32\u00b2 = 1,024 \u2014 the row: 3, 10, 32, 100, 316, 1,000.",
+   "The ratio 10\u00b9\u00b2 / 10\u2078 = 10,000 = 100\u00b2 on a 100\u00d7 input \u2014 the quadratic family, confirmed on the census row at both sizes.",
+   "n lg n < n\u00b2 exactly when lg n < n \u2014 true at every census column and at every size; the linearithmic family never passes the quadratic.",
+   "n lg n = 10\u2078 has no closed-form solution; the census squeezes it between 4.4 and 4.6 million and quotes the bracket honestly.",
+   "About 100\u00d7 at the thousand register against 50,171.7\u00d7 at the million \u2014 the advantage grows with the input, without limit.",
+   "+1 logarithmic; \u00d72 linear; \u00d72.2 linearithmic; \u00d74 quadratic; \u00d78 cubic \u2014 and the exponential answers \u201csquared\u201d, which no multiplier bar can draw.",
+   "lg 1 = 0 < 1; doubling adds 1 to the log and doubles n, so lg n < n survives every rung; multiplying by n gives n lg n < n\u00b2 everywhere.",
+   "Linear 50,000,000; quadratic \u2248 7,071 (\u221a(5\u00d710\u2077)); cubic 368 (368\u00b3 = 49,836,032 \u2264 5\u00d710\u2077); the n lg n cell re-squeezes near 2.2 million \u2014 halving the machine never halves a polynomial job.",
+   "At n = 10: 1,024 vs 1,000 \u2014 past by 2.4%. At n = 16: 65,536 vs 4,096 \u2014 sixteen times past, compounding at every further doubling.",
+   "The ratio is n / lg n = 50,171.7 \u2014 both machines multiply the two run times by the same constant, so the gap is machine-independent: the families decide."
+  ],
+  "termNames": [
+   "the growth census",
+   "the doubling census",
+   "the one-second census",
+   "the technology ratio",
+   "monotonically increasing",
+   "eventually monotone",
+   "the estimation craft",
+   "linearithmic",
+   "the cross-over strip"
+  ],
+  "tableShapes": [
+   [
+    7,
+    7
+   ],
+   [
+    3,
+    4
+   ]
+  ]
+ },
+ "lesson_2.4": {
+  "number": "2.4",
+  "title": "Logarithms: the Slow Miracle",
+  "id": "alg-logarithms-slow-miracle",
+  "prereq": [
+   "alg-growth-rates-census"
+  ],
+  "sources": [
+   "cs-alg-clrs3e-ch3",
+   "cs-alg-sedgewick4e-ch14"
+  ],
+  "concepts": [
+   "The slowest-growing useful function: coverage doubling per look is why halving methods pay lg",
+   "The three laws priced on worked numbers \u2014 products to sums, quotients to differences, powers out front \u2014 with lg 1000 = 9.9658 bracketed between 2\u2079 and 2\u00b9\u2070",
+   "The base-irrelevance law: log_b(n) = lg(n)/lg(b), the constant priced as lg 10 = 29.90/9 = 3.32 \u2014 one \u0398 class, any base",
+   "The handy conversion lg(n) \u2248 3\u00b7log\u2081\u2080(n) and its honesty: 27 against the true 29.90 \u2014 a field tool, never a pin",
+   "The halving census: \u230alg n\u230b + 1 \u2014 the quartet 16 \u2192 5, 1,000 \u2192 10, 10\u2076 \u2192 20, 10\u2079 \u2192 30 \u2014 with doubling adding exactly one look, forever",
+   "The floor/ceiling census: the four worked pairs with the negative trap, and the bracket chain that keeps brackets honest in arithmetic",
+   "The exponential asymmetry: every polynomial O(a\u207f), every lg n under every polynomial \u2014 proved by the doubling census",
+   "The factorial's logarithm: lg(n!) = \u0398(n lg n) \u2014 ratios 0.656 / 0.79 / 0.856 climbing to 1 (Stirling) \u2014 and the courier's 6! = 120 tours",
+   "The mod census: a mod n = a \u2212 \u230aa/n\u230b\u00b7n priced on the banked 30,031 = 59 \u00d7 509"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>para>callout>heading>para>figure>example>para>derivation>heading>callout>figure>para>example>para>heading>para>derivation>example>para>para>figure>heading>para>callout>heading>para>para>para>example>para>para>heading>para>para>para>figure>heading>para>para>para>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 8,
+   "para": 22,
+   "callout": 3,
+   "figure": 4,
+   "example": 4,
+   "derivation": 2,
+   "terms": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "eea870679fa88148",
+   "86c87982b103e68d",
+   "9cca96e689732436",
+   "974dc8afb76d80b6"
+  ],
+  "quizKeys": [
+   0,
+   2,
+   1,
+   3,
+   1
+  ],
+  "exerciseAnswers": [
+   "lg 16 + lg 8 = 7 = lg 128; lg 128 \u2212 lg 8 = 4 = lg 16; lg 8\u2075 = 15.",
+   "5 / 10 / 20 / 30 looks; doubling adds exactly one at every size \u2014 20 \u2192 21 and 30 \u2192 31 included.",
+   "lg(10) = 29.90/9 = 3.32; lg(10\u2076) = 6 \u00d7 3.32 = 19.93 \u2014 landing on the pinned census digit.",
+   "\u230a2.7\u230b = 2, \u23082.1\u2309 = 3, \u230a\u22122.7\u230b = \u22123, \u2308\u22122.1\u2309 = \u22122; the chain: \u230ax\u230b+\u230ay\u230b \u2264 \u230ax+y\u230b \u2264 \u2308x+y\u2309 \u2264 \u2308x\u2309+\u2308y\u2309.",
+   "True values 29.90 and \u224839.9; drifts 2.9 and 3.9 looks. Estimates at a whiteboard, exact pins on the census \u2014 never inside a floor.",
+   "20 \u2192 21 looks \u2014 one more, not double; only the logarithmic family answers a doubled register this way.",
+   "\u230a2.7\u230b + \u230a2.7\u230b = 4 < 5 = \u230a5.4\u230b \u2014 the discarded fractions can recombine; floor the total, never the parts.",
+   "0.656, 0.79, 0.856 \u2014 climbing toward 1; the climb witnesses lg(n!) = \u0398(n lg n) (Stirling: \u2248 n lg n \u2212 1.44n).",
+   "\u230a30,031/59\u230b = 509, so 30,031 mod 59 = 0; \u230a30,031/509\u230b = 59, so 30,031 mod 509 = 0 \u2014 the remainder as the floor's leavings.",
+   "Doubling: (2n)\u00b3 = 8n\u00b3 but 2\u00b2\u207f = (2\u207f)\u00b2. The ratio multiplies by 2\u207f/8 \u2265 2 for n \u2265 4 \u2014 the lead compounds; no fixed power catches it.",
+   "The widths 500, 250, 125, 62.5, 31.25, 15.6, 7.8, 3.9, 1.95, 0.98 cross below 1 at look 10 = \u230alg 1,000\u230b + 1 \u2014 derived and verified.",
+   "\u230alg n\u230b + 1 levels at n work each \u2014 the bill is about n lg n, the census row (19,931,569 at the million register).",
+   "(a) \u0398(log n) \u2014 slower than every polynomial; (b) a\u207f (a > 1) \u2014 faster than every polynomial; (c) lg(n!) = \u0398(n lg n) \u2014 the linearithmic row."
+  ],
+  "termNames": [
+   "the three log laws",
+   "base-change identity",
+   "base irrelevance",
+   "the handy conversion",
+   "the halving census",
+   "floor and ceiling",
+   "the bracket chain",
+   "the exponential asymmetry",
+   "the factorial-log verdict",
+   "the mod census"
+  ],
+  "tableShapes": []
+ },
+ "_wordCounts": {
+  "2.1": 7456,
+  "2.2": 7333,
+  "2.3": 7326,
+  "2.4": 7306
+ }
+}

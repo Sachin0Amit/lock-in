@@ -1,0 +1,91 @@
+lesson_1.R
+{
+ "number": "1.R",
+ "title": "Unit 1 Completion Review",
+ "id": "alg-unit-1-completion-review",
+ "prereq": [
+  "alg-what-an-algorithm-owes",
+  "alg-correctness-induction-invariants",
+  "alg-computational-thinking",
+  "alg-modeling-story-to-structure",
+  "alg-expressing-algorithms"
+ ],
+ "sources": [
+  "cs-alg-clrs3e-ch1-2",
+  "cs-alg-skiena3e-ch1"
+ ],
+ "concepts": [
+  "The unit census: five seats, five engine-verified flagships",
+  "The concept map: each edge named with the seat that owns it",
+  "The three bloodlines: definition, reasoning, expression",
+  "The honest trades recap: simplicity against the 5-look ceiling, greed against the optimum, the traps against the rules",
+  "The self-test ladder: 10+ worked questions across the unit",
+  "The doorstep to ch.2 Analysis: the step counts become a calculus"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>list>callout>heading>para>figure>para>example>para>heading>para>para>callout>para>para>para>para>callout>para>equation>para>callout>para>para>para>para>algorithm>para>heading>para>table>para>para>para>callout>figure>example>heading>para>heading>para>callout>para>para>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 27,
+  "list": 1,
+  "callout": 6,
+  "figure": 2,
+  "example": 2,
+  "equation": 1,
+  "algorithm": 1,
+  "table": 1,
+  "terms": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "642bf0d5b04cc395",
+  "646effeee11979e9"
+ ],
+ "quizKeys": [
+  1,
+  3,
+  0,
+  1,
+  4
+ ],
+ "exerciseAnswers": [
+  "Problem = the general wish; instance = one particular input; correct = halts with the right output on every instance.",
+  "All five clear: finiteness by the halving ladder (at most 5 looks), definiteness by exact steps, input the slip and shelf, output position or absence, effectiveness by basic acts \u2014 the claim carries the sortedness condition.",
+  "Decomposition, pattern recognition, abstraction, algorithm design; the throwaway list is abstraction; the topper is Sara with 439 out of 500.",
+  "The census: permutations, subsets, trees, graphs, points, polygons, strings, sets; films \u2192 intervals, clashes \u2192 a graph (4 vertices, 5 edges), courier \u2192 a permutation (120 orderings).",
+  "Input a sequence, output a nondecreasing permutation; the witness is [47, 33, 91, 28, 55, 12]; the walk costs 12 comparisons and 10 shifts, closing at [12, 28, 33, 47, 55, 91].",
+  "Invariant: A[1..j\u22121] sorted, initially true, maintained per iteration, terminating at j = n+1; 12 = 10 + 2, the two failing interior stops being the keys 91 and 55.",
+  "Six iterations; updates only at 71 and 88; the close is best = 88 at position 5; the columns are INTEGER, INTEGER, INTEGER, BOOLEAN.",
+  "(i) FALSE \u2014 inclusive of the bound; (ii) FALSE \u2014 := or the left arrow; (iii) FALSE \u2014 one flow in, two out; (iv) TRUE \u2014 short-circuiting.",
+  "N = 30,030, N + 1 = 30,031; the licensed conclusion is \u201ca prime factor not on the list\u201d; the engine adds 30,031 = 59 \u00d7 509 \u2014 composite.",
+  "Five edges, two triangles \u2014 Biology\u2013Chemistry\u2013Maths and Biology\u2013Chemistry\u2013Physics; not 2-colourable, so three exam slots are forced.",
+  "Days 1\u20132 the L1 recall rung; days 3\u20134 the L2 combination rung; day 5 the L3 ownership rung \u2014 recall, combine, own.",
+  "Fast + quadratic: 1,000 s (seventeen minutes); slow + n lg n: 190 ms; quadratic on the slow laptop 10,000 s \u2014 the counts grow into $\\Theta(n^2)$ versus $\\Theta(n \\lg n)$ in chapter 2."
+ ],
+ "termNames": [
+  "algorithm",
+  "computational problem",
+  "instance",
+  "correct algorithm",
+  "the five tollgates",
+  "loop invariant",
+  "induction",
+  "contradiction",
+  "counterexample",
+  "the four CT approaches",
+  "combinatorial objects",
+  "the earliest-end rule",
+  "pseudocode",
+  "flowchart",
+  "trace table",
+  "efficiency as a technology"
+ ],
+ "tableShapes": [
+  [
+   4,
+   4
+  ]
+ ],
+ "words": 8493
+}

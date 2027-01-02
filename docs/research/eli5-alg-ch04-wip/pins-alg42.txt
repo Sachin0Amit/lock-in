@@ -1,0 +1,79 @@
+lesson_4.2
+{
+ "number": "4.2",
+ "title": "Mergesort and Quicksort Honestly",
+ "id": "alg-mergesort-quicksort-honestly",
+ "prereq": [
+  "alg-sorting-census-bound"
+ ],
+ "sources": [
+  "cs-alg-clrs3e-ch4",
+  "cs-alg-clrs3e-ch1-2"
+ ],
+ "concepts": [
+  "The honest spine: mergesort's guarantee vs quicksort's gamble \u2014 both priced EXACTLY against the lg(n!) floor",
+  "Mergesort's census C(n) = C(\u230an/2\u230b) + C(\u2308n/2\u2309) + (n\u22121): powers of two give n lg n \u2212 n + 1 (1/5/17/49/129), odd sizes 3/8/11/14 exactly",
+  "The Lomuto walk on [3,6,1,7,2]: 6 comparisons (partition 4 + 1 + 1) \u2192 [1,2,3,6,7]",
+  "The worst priced honestly: W(n) = (n\u22121) + W(n\u22121) \u2192 n(n\u22121)/2 \u2014 15 at n = 6, 28 at n = 8, the cane tree",
+  "The best and the average: B(4) = 4 / B(7) = 10 / B(8) = 13; A(n) = (n\u22121) + (1/n)\u03a3_k[A(k)+A(n\u22121\u2212k)] with A(8) = 16.9214 and the closed form 2(n+1)H_n \u2212 4n exact",
+  "The finite-n honesty: A(500)/(2n ln n) = 0.773 \u2014 \u2248 1.39 n lg n is ASYMPTOTIC; the build-heap sift bill 14 is OUR census"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>heading>para>equation>para>derivation>para>figure>para>example>table>callout>terms>para>heading>para>para>example>figure>para>heading>para>derivation>para>callout>heading>para>para>heading>para>equation>derivation>para>para>equation>para>callout>figure>para>para>heading>para>para>figure>para>heading>para>para>callout>list>quiz>exercises",
+ "blockCounts": {
+  "heading": 8,
+  "para": 26,
+  "equation": 3,
+  "derivation": 3,
+  "figure": 4,
+  "example": 2,
+  "table": 1,
+  "callout": 4,
+  "terms": 1,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "d909999694a7e425",
+  "00e10a925905b0fc",
+  "996df3b2a5fbe280",
+  "0bcd45a0289543b7"
+ ],
+ "quizKeys": [
+  2,
+  0,
+  4,
+  2,
+  3
+ ],
+ "exerciseAnswers": [
+  "C(16) = 49; C(32) = 129",
+  "W(10) = 45",
+  "B(16) = 38",
+  "A(2) = 1 \u2014 closed form and DP agree",
+  "3 comparisons; output [1, 2, 5, 8] \u2014 the root-merge bill of Figure 1",
+  "4 comparisons; the array reads [1, 2, 3, 7, 6] with pivot 2 at rank two",
+  "2 comparisons \u2014 the floor of the 2 + 2 merge, met because one run exhausts early",
+  "4 comparisons \u2014 B(4) realized on [2, 1, 4, 3]",
+  "A(4) = 29/6 \u2248 4.8333",
+  "A(3) = 8/3 \u2248 2.6667, between B(3) = 2 and W(3) = 3",
+  "A(8)/8 = 2.1152 \u2014 the third dot of Figure 3",
+  "0.773 \u2014 the \u2212(4 \u2212 2\u03b3)\u00b7n correction is still priced; 1.39 n lg n is asymptotic only"
+ ],
+ "termNames": [
+  "comparison census",
+  "merge bill",
+  "structural split",
+  "power-of-two closed form",
+  "walk witness",
+  "guarantee"
+ ],
+ "tableShapes": [
+  [
+   4,
+   7
+  ]
+ ],
+ "words": 8295
+}

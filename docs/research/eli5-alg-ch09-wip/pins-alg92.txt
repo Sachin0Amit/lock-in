@@ -1,0 +1,87 @@
+lesson_9.2
+{
+ "number": "9.2",
+ "title": "String Matching: KMP and Rabin-Karp",
+ "id": "alg-string-matching-kmp-and-rabin-karp",
+ "prereq": [
+  "alg-binary-search-minimal",
+  "alg-hashing-randomized-analysis"
+ ],
+ "sources": [
+  "cs-alg-ch09-ground"
+ ],
+ "concepts": [
+  "string matching",
+  "naive scan",
+  "prefix function",
+  "Knuth-Morris-Pratt",
+  "Rabin-Karp",
+  "rolling hash"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>para>callout>heading>para>algorithm>para>figure>example>equation>para>para>heading>para>para>figure>callout>para>para>figure>heading>para>algorithm>figure>example>callout>callout>callout>heading>para>algorithm>para>terms>para>para>heading>para>para>callout>figure>example>equation>heading>para>para>equation>figure>example>callout>algorithm>heading>para>callout>para>figure>example>para>heading>para>table>para>list>callout>callout>callout>table>quiz>heading>formula>formula>formula>formula>formula>formula>exercises",
+ "blockCounts": {
+  "para": 25,
+  "callout": 11,
+  "heading": 9,
+  "algorithm": 4,
+  "figure": 7,
+  "example": 5,
+  "equation": 3,
+  "terms": 1,
+  "table": 2,
+  "list": 1,
+  "quiz": 1,
+  "formula": 6,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "1966584ad375f3af",
+  "cf8b3a4101d4505e",
+  "b8fae75838700051",
+  "77bf667f358c2537",
+  "5363924c41094c76",
+  "7fb1ad04e3d797e9",
+  "83c5143c15091646"
+ ],
+ "quizKeys": [
+  0,
+  2,
+  1,
+  4,
+  2
+ ],
+ "exerciseAnswers": [
+  "9 comparisons (3 + 3 + 3); aab does not occur in aaaaa",
+  "fall back to index \u03c0[5] = 4; the pattern slides 2 places",
+  "h(\"65\") = 65, the same value the rolling rehash gave",
+  "((26 \u2212 2 \u00d7 10) \u00d7 10 + 5) mod 101 = 65",
+  "\u03c0(abababca) = [0, 0, 1, 2, 3, 4, 0, 1]",
+  "shifts 0 and 7; 0 fall-backs",
+  "one true hit at shift 6; 0 false hits",
+  "1 false hit (window \"36\") and 1 true hit (shift 2)",
+  "the first safe slide is 2 places; it matches the fall-back q = 6 to \u03c0[5] = 4",
+  "naive: 24 comparisons; KMP: \u03c0(aab) = [0, 1, 0], 8 fall-backs, no match",
+  "h(\"141\") = ((11 \u2212 3 \u00d7 100) \u00d7 10 + 1) mod 101 = 40",
+  "about 99 false hits, roughly 792 wasted comparisons, against a naive ceiling of 79,944"
+ ],
+ "termNames": [
+  "Text $T$",
+  "Pattern $P$",
+  "Valid shift",
+  "Prefix function $\\pi$",
+  "Fall-back",
+  "Border"
+ ],
+ "tableShapes": [
+  [
+   5,
+   4
+  ],
+  [
+   3,
+   7
+  ]
+ ],
+ "words": 7616
+}

@@ -1,0 +1,85 @@
+lesson_5.3
+{
+ "number": "5.3",
+ "title": "Augmenting Structures: Order Statistics and Intervals",
+ "id": "alg-augmenting-os-intervals",
+ "prereq": [
+  "alg-red-black-guarantees"
+ ],
+ "sources": [
+  "cs-alg-clrs3e-ch11-14",
+  "cs-alg-sedgewick4e-ch3"
+ ],
+ "concepts": [
+  "The augmentation principle: one extra field, subtree-local, maintained in O(1) under rotation \u2014 the guaranteed tree from 5.2 taught to carry data",
+  "The size-augmented witness (20, 8, 26, 3, 12, 23, 31): sizes {20:7, 8:3, 26:3, leaves 1} \u2014 order-statistic trees answer select and rank at O(lg n)",
+  "The select walks: select(4) = 20 (the root, left size 3), select(2) = 8 (i = 2 = 1 + 1), select(6) = 26 \u2014 three cases priced",
+  "The rank walks: rank(23) = 5, rank(12) = 3, rank(31) = 7 \u2014 the accumulator adds left-subtree sizes plus one per right turn",
+  "The rotation audit: after the root rotation the sizes re-derive ONLY at the two touched nodes (8 \u2192 7, 20 \u2192 5) \u2014 five chips untouched, the O(1) claim honest",
+  "Interval trees: max-high augmentation on the six intervals [4,9],[1,6],[16,21],[8,12],[19,24],[11,15] \u2014 overlap queries [7,10] \u2192 {[4,9],[8,12]}, [13,18] \u2192 {[11,15],[16,21]}, [5,5] \u2192 {[1,6],[4,9]}, [22,26] \u2192 {[19,24]}"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>callout>para>equation>figure>para>para>heading>para>para>figure>para>table>derivation>example>callout>terms>para>heading>para>derivation>para>figure>para>example>para>callout>heading>para>figure>para>example>para>heading>para>para>derivation>para>callout>heading>para>formula>para>equation>para>figure>para>para>figure>para>table>para>callout>terms>para>heading>para>exercises>quiz>para",
+ "blockCounts": {
+  "heading": 7,
+  "para": 29,
+  "callout": 5,
+  "equation": 2,
+  "figure": 6,
+  "table": 2,
+  "derivation": 3,
+  "example": 3,
+  "terms": 2,
+  "formula": 1,
+  "exercises": 1,
+  "quiz": 1
+ },
+ "svgAndImageHashes": [
+  "9324e3da8de38d53",
+  "3f4559438f965caa",
+  "f780e5e1bfed0afa",
+  "d3078e95138c9409",
+  "124da51d706f0152",
+  "8819ba6dafe9853f"
+ ],
+ "quizKeys": [
+  0,
+  2,
+  3,
+  1,
+  4
+ ],
+ "exerciseAnswers": [
+  "size(20) = 7, size(8) = size(26) = 3, and 3, 12, 23, 31 all carry 1 \u2014 every chip re-derives as one plus its two children's chips.",
+  "select(1) = 3 and select(7) = 31, each landed by a single path \u2014 the carries subtracted 4 then 2 on the right-hand walk and nothing on the left-hand walk.",
+  "stamps: 1 \u2192 6, 4 \u2192 9, 11 \u2192 15, 19 \u2192 24, 16 \u2192 24, 8 \u2192 24; 16 inherits its 24 from the [19, 24] leaf beneath it, and the root's 24 is the global max-high.",
+  "local ranks: node 8 \u2192 2, node 23 \u2192 1; global ranks: rank(8) = 2 and rank(23) = 5 \u2014 local position plus the charges accumulated above.",
+  "select(6) = 26 \u2014 right at the root with i = 6 \u2212 4 = 2, then the stop case i = size(left) + 1 at 26.",
+  "rank(12) = 3 \u2014 a free left turn at 20, a charge of 2 at 8, a charge of 1 at 12.",
+  "[7, 10] overlaps [4, 9] and [8, 12]; the walk reports both, dismisses the subtree rooted at 1 by its stamp 6, and checks the three late bars without a hit.",
+  "[13, 18] overlaps [11, 15] and [16, 21]; the walk visits 8 \u2192 16 \u2192 11 \u2192 19 and skips the {4, 1} subtree whole by its stamp 9.",
+  "A rotation re-derives exactly the promoted child and the demoted parent in O(1); on the witness, 8 \u2192 7 and 20 \u2192 5, with 3, 12, 23, 26, 31 untouched \u2014 so insertion keeps its O(lg n) bill with the field installed.",
+  "Keys in [a, b] = rank(b) \u2212 rank(a) + 1 \u2014 two O(lg n) walks on the existing field; on the witness, [8, 23] \u2192 4 and [12, 26] \u2192 4, both verified against the key sets.",
+  "Stamp-less, the walk cannot prune (O(n) worst case); with stamps, the witness queries visit 3, 4, 5 and 6 of 6 nodes \u2014 one-overlap search is O(lg n), enumeration pays for its k reports, and every set was brute-verified.",
+  "Stale map 20 \u2192 6, 8 \u2192 2; select(4) walks to 23 instead of the true 20 \u2014 a silent wrong answer, which is why the cheap O(1) + O(lg n) maintenance is the correctness argument itself."
+ ],
+ "termNames": [
+  "augmentation",
+  "order-statistic tree",
+  "subtree size",
+  "interval tree",
+  "max-high augmentation",
+  "overlap"
+ ],
+ "tableShapes": [
+  [
+   5,
+   7
+  ],
+  [
+   4,
+   4
+  ]
+ ],
+ "words": 11856
+}

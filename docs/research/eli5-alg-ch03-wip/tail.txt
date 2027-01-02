@@ -1,0 +1,19 @@
+
+// ---------------------------------------------------------------------------
+// Chapter 3 export
+// ---------------------------------------------------------------------------
+
+export const chapter3: Chapter = {
+  number: 3,
+  slug: 'divide-and-conquer',
+  title: 'Divide and Conquer',
+  summary: 'The divide idea and its three-question checklist — self-similarity, independence, a cheap combine — with the frame T(n) = a·T(n/b) + f(n) naming the three costs and the mergesort archetype priced exactly (the quartet 4, 12, 32, 80 with the level audit 64 + 16 = n·lg n + n); recurrences solved three ways — the substitution proof closing at c ≥ 1 with the honest base witness c = 2, the recursion tree as a level-sum ledger (the 4T(n/2)+n audit 240 + 256 = 496), and the master method\'s three cases against the watershed n^lg a with the four verdicts incl. Strassen\'s Θ(n^lg 7); binary search as the minimal case (one subproblem, a constant combine, Θ(lg n) with the closed form ⌊lg n⌋ + 1, the walk ledger on the six-key register, the live-range invariant, the lg(n+1) decision-tree floor); and the census: the maximum subarray\'s crossing-window sum 10 over days 5-13, Strassen\'s seven products reproducing the classical product with the exponent margin 3.801 at the thousand scale, and the closest pair at √2 behind the δ-strip\'s 7-point window.',
+  status: 'complete',
+  lessons: [
+  lesson31,
+  lesson32,
+  lesson33,
+  lesson34,
+  ],
+  plannedLessons: [],
+}

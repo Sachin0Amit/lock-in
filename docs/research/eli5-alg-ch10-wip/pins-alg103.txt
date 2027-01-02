@@ -1,0 +1,92 @@
+lesson_10.3
+{
+ "number": "10.3",
+ "title": "The Doorsteps: Limits and Learning",
+ "id": "alg-the-doorsteps-limits-and-learning",
+ "prereq": [
+  "alg-the-catalog-craft-recognising-the-family",
+  "alg-the-doorstep-the-proof-theory"
+ ],
+ "sources": [
+  "cs-alg-ch10-ground"
+ ],
+ "concepts": [
+  "the limits doorstep",
+  "the learning doorstep",
+  "exponential census",
+  "verification witness",
+  "hand-off map",
+  "the four poles"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>para>heading>figure>para>para>terms>heading>para>para>equation>figure>para>derivation>para>callout>heading>para>para>para>equation>figure>callout>example>callout>callout>para>callout>para>heading>para>para>figure>table>para>heading>para>para>para>para>callout>callout>terms>heading>para>para>figure>para>table>callout>heading>para>figure>para>list>callout>quiz>formula>formula>formula>formula>formula>formula>exercises",
+ "blockCounts": {
+  "para": 26,
+  "heading": 7,
+  "figure": 6,
+  "terms": 2,
+  "equation": 2,
+  "derivation": 1,
+  "callout": 9,
+  "example": 1,
+  "table": 2,
+  "list": 1,
+  "quiz": 1,
+  "formula": 6,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "33fefe99c146f2ce",
+  "4472f3229585c06b",
+  "b035de68d5f7d374",
+  "5ecd7cc44ba3b4a7",
+  "10d8ae8fd297c28d",
+  "944f2081c22136f1"
+ ],
+ "quizKeys": [
+  0,
+  3,
+  0,
+  1,
+  4
+ ],
+ "exerciseAnswers": [
+  "$2^{10}$ = 1024 settings",
+  "2\u00b2\u2070 = 1,048,576 settings; one x 1024 multiplier per ten switches",
+  "30 checks (10 x 3): 10 clauses x 3 literals = 30 checks",
+  "2\u2076\u2074 ~ 584.5 years at 1 op/ns",
+  "44 lessons over 10 chapters (34 + 7 + 3)",
+  "(a) Theory of Computation; (b) Machine Learning; (c) Machine Learning",
+  "1024 settings vs 30 checks (10 x 3); the walk is worth about 34 verifications",
+  "2\u00b3\u2070 = 1,073,741,824 settings; about 1.074 seconds at 1 op/ns",
+  "2\u2078 = 256 settings; 16 checks per verification; affordable here \u2014 price before you climb",
+  "the claim verifies: 1024 = 2\u00b9\u2070, so the gift is exactly ten switches, with no escape from the ladder",
+  "the card goes to Machine Learning: rolling-hash fingerprints and the 1.5-near tour are its named cousins",
+  "1024; 1,048,576; about 584.5 years; 30 checks (10 x 3) \u2014 the promise turns trust into recomputation"
+ ],
+ "termNames": [
+  "the exponential census",
+  "the handed attempt",
+  "verification",
+  "the data-bearing cousins",
+  "the hand-off map",
+  "a register",
+  "fingerprint",
+  "sampler",
+  "nearness promise",
+  "feature",
+  "generalization",
+  "diagonalization"
+ ],
+ "tableShapes": [
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   4
+  ]
+ ],
+ "words": 5961
+}

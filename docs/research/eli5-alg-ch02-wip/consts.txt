@@ -1,0 +1,139 @@
+export const lesson21: Lesson = {
+  id: 'alg-ram-model-counting',
+  number: '2.1',
+  title: 'The RAM Model and What We Count',
+  concepts: [
+    'The unit of the calculus: one step under the random-access machine contract — one instruction at a time, no concurrency, each a constant tick',
+    'The honest instruction set: arithmetic, data movement, control — and the honesty band named (caches, unequal prices, compiler rewrites) rather than hidden',
+    'Running time = the number of primitive operations executed — counted, never timed in seconds',
+    'The input-size census: a register by length, a polynomial by degree, a graph by |V| and |E| jointly',
+    'The worst/average/best trichotomy with the worst case as the usual contract — bounding from above for any input',
+    'The insertion walk priced line by line on the witness [47, 33, 91, 28, 55, 12]: 15 · 15 worst, 12 · 10 ours, 5 · 0 best — the inner sum n(n−1)/2 derived by the pairing argument',
+    'The cost model: name the charged operation, count its frequency, let the leading term carry the story — the triple hunt\'s 56-test guard on eight values',
+  ],
+  objectives: [
+    'recite the three-clause RAM contract and its three instruction families',
+    'define running time as a count of primitive operations and name the input-size measure per problem family',
+    'price the insertion walk\'s three cases on the six-key witness with the inner sum derived',
+    'read a line-by-line cost table and derive its worst-case sum',
+    'name the charged operation of a method and state its frequency class',
+    'state the trichotomy and defend the worst case as the default contract',
+  ],
+  prerequisites: [
+  ],
+  sources: [
+    'cs-alg-clrs3e-ch3',
+    'cs-alg-sedgewick4e-ch14',
+  ],
+  blocks: [...blocks21a, ...blocks21b, ...blocks21c],
+}
+
+// ---------------------------------------------------------------------------
+// Lesson 2.2 export (orchestrator-written; the part files carry the blocks)
+// ---------------------------------------------------------------------------
+
+export const lesson22: Lesson = {
+  id: 'alg-asymptotic-notation-priced',
+  number: '2.2',
+  title: 'Asymptotic Notation: Big-Oh Honestly, Definitions Priced',
+  concepts: [
+    'Why "about n², eventually, up to a constant" needs three symbols, not one',
+    'O priced: the set definition with the constants c and n₀ — the upper bound, eventually, up to a constant',
+    'Ω priced: the lower-bound mirror — and the blanket Ω(n) every input of the insertion walk inherits from its sorted floor',
+    'Θ priced: the sandwich c₁g ≤ f ≤ c₂g — our exhibit ½n² − 3n held between ¼n² and ½n² from the verified n₀ = 22, the naive n₀ = 10 having failed at 25 > 20',
+    'The second exhibit caught failing: 2n² + 3n + 1 = O(n²) with c = 4 — the naive n₀ = 1 fails at 6 > 4, repaired at n₀ = 4 with 45 ≤ 64',
+    'The Θ theorem: f = Θ(g) iff f = O(g) and f = Ω(g), welded at n₀ = max',
+    'The duality mirror: f = O(g) iff g = Ω(f) — one inequality, two honest sentences',
+    'The property census: O and Ω transitive and reflexive but not symmetric; Θ the equivalence relation; transpose symmetry the bridge',
+    'The abuse of notation — f = O(g) as one-way membership over a set — and the exam trap: O is not the tight bound; only Θ pins',
+  ],
+  objectives: [
+    'recite the three set definitions with their quantifier chains',
+    'verify a bound claim by exhibiting constants and checking the threshold — including catching a naive witness that fails',
+    'prove the sandwich theorem in both directions and use it to weld one-sided bounds',
+    'apply the duality mirror to flip a bound claim and read it from the other end',
+    'recite the property census and say why only Θ classifies',
+    'answer the exam three-liner with constants and name the O-trap',
+  ],
+  prerequisites: [
+    'alg-ram-model-counting',
+  ],
+  sources: [
+    'cs-alg-clrs3e-ch3',
+    'cs-alg-sedgewick4e-ch14',
+  ],
+  blocks: [...blocks22a, ...blocks22b, ...blocks22c],
+}
+
+// ---------------------------------------------------------------------------
+// Lesson 2.3 export (orchestrator-written; the part files carry the blocks)
+// ---------------------------------------------------------------------------
+
+export const lesson23: Lesson = {
+  id: 'alg-growth-rates-census',
+  number: '2.3',
+  title: 'Growth Rates: the Census Table',
+  concepts: [
+    'The census table: six families priced at n = 10 through 10⁶ — lg [3, 7, 10, 13, 17, 20], √n [3, 10, 32, 100, 316, 1,000], n lg n [33, 664, 9,966, 132,877, 1,660,964, 19,931,569], the polynomial rows scaling by degree, the exponential leaving at 10³⁰',
+    'The row read and the column read — what each family is, and what it costs where you live',
+    'The constant family Θ(1) with no column, and the square-root row between log and linear',
+    'The doubling census: +1, ×2, ×2.2 (22,528/10,240 at n = 2¹⁰), ×4, ×8 — and the exponential squaring itself off every panel',
+    'The one-second census at 10⁸ ops/s: 100,000,000 / about 4.5 million / 10,000 / 464 — with 465³ already over the line',
+    'The technology revisit: 10¹² / 19,931,569 = 50,171.7 = n / lg n — machine-independent, growing without limit',
+    'The monotonicity census: eventually monotone families are why every "for all n ≥ n₀" promise stands',
+    'The estimation craft: name the family, pull the row, take one root or one division',
+  ],
+  objectives: [
+    'recite the census table\'s lg and n lg n rows digit for digit',
+    'identify a family from two timings via the doubling test',
+    'derive each one-second census cell with its one-line argument',
+    'price the technology gap exactly and explain the n/lg n identity',
+    'prove lg n < n by the doubling argument and conclude n lg n < n²',
+    'state the monotonicity census and the licence it grants threshold claims',
+  ],
+  prerequisites: [
+    'alg-asymptotic-notation-priced',
+  ],
+  sources: [
+    'cs-alg-clrs3e-ch3',
+    'cs-alg-sedgewick4e-ch14',
+  ],
+  blocks: [...blocks23a, ...blocks23b, ...blocks23c],
+}
+
+// ---------------------------------------------------------------------------
+// Lesson 2.4 export (orchestrator-written; the part files carry the blocks)
+// ---------------------------------------------------------------------------
+
+export const lesson24: Lesson = {
+  id: 'alg-logarithms-slow-miracle',
+  number: '2.4',
+  title: 'Logarithms: the Slow Miracle',
+  concepts: [
+    'The slowest-growing useful function: coverage doubling per look is why halving methods pay lg',
+    'The three laws priced on worked numbers — products to sums, quotients to differences, powers out front — with lg 1000 = 9.9658 bracketed between 2⁹ and 2¹⁰',
+    'The base-irrelevance law: log_b(n) = lg(n)/lg(b), the constant priced as lg 10 = 29.90/9 = 3.32 — one Θ class, any base',
+    'The handy conversion lg(n) ≈ 3·log₁₀(n) and its honesty: 27 against the true 29.90 — a field tool, never a pin',
+    'The halving census: ⌊lg n⌋ + 1 — the quartet 16 → 5, 1,000 → 10, 10⁶ → 20, 10⁹ → 30 — with doubling adding exactly one look, forever',
+    'The floor/ceiling census: the four worked pairs with the negative trap, and the bracket chain that keeps brackets honest in arithmetic',
+    'The exponential asymmetry: every polynomial O(aⁿ), every lg n under every polynomial — proved by the doubling census',
+    'The factorial\'s logarithm: lg(n!) = Θ(n lg n) — ratios 0.656 / 0.79 / 0.856 climbing to 1 (Stirling) — and the courier\'s 6! = 120 tours',
+    'The mod census: a mod n = a − ⌊a/n⌋·n priced on the banked 30,031 = 59 × 509',
+  ],
+  objectives: [
+    'price the three log laws on register numbers in both directions',
+    'apply the base-change identity and price its constant from banked registers',
+    'distinguish the handy estimate from the exact pin and never let it inside a floor',
+    'recite and derive the halving census quartet with the +1 examined look',
+    'price all four floor/ceiling pairs including the negatives, and apply the bracket chain',
+    'state the exponential asymmetry and the factorial-log verdict with their witnesses',
+  ],
+  prerequisites: [
+    'alg-growth-rates-census',
+  ],
+  sources: [
+    'cs-alg-clrs3e-ch3',
+    'cs-alg-sedgewick4e-ch14',
+  ],
+  blocks: [...blocks24a, ...blocks24b, ...blocks24c],
+}

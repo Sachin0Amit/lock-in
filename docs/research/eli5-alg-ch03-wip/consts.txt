@@ -1,0 +1,128 @@
+export const lesson31: Lesson = {
+  id: 'alg-divide-idea-checklist',
+  number: '3.1',
+  title: 'The Divide Idea and Its Checklist',
+  concepts: [
+    'From growth classes to the family that builds them: the recursive split as the design move the ch.2 census prices',
+    'The three-step census: divide into smaller instances of the same problem, conquer recursively (directly when small), combine into the original answer — the recurrence frame T(n) = a·T(n/b) + f(n) names the three costs',
+    'The archetype priced exactly: mergesort T(n) = 2T(n/2) + n with T(1) = 1 — the quartet T(2) = 4, T(4) = 12, T(8) = 32, T(16) = 80',
+    'The level-sum audit at n = 16: four internal levels each summing 16 (16, 2×8, 4×4, 8×2) + 16 unit leaves = 64 + 16 = 80 = n·lg n + n',
+    'The checklist: divide wins when the subproblems are smaller instances of the SAME problem (self-similarity), independent (no shared work to double-charge), and the combine is cheap',
+    'The level count rides the halving census: ⌊lg n⌋ + 1 levels — ch.2\'s logarithm made structural',
+  ],
+  objectives: [
+    'recite the three-step census and read a, b and f(n) off any recurrence in the frame\'s dress',
+    'price the mergesort quartet 4, 12, 32, 80 exactly and audit the level sums at n = 16',
+    'apply the three-question checklist to decide whether a problem admits a divide-and-conquer attack',
+    'connect the recursion tree\'s depth to the halving census ⌊lg n⌋ + 1 banked in ch.2',
+    'state why independence (no shared work) is what makes the recurrence honest',
+  ],
+  prerequisites: [
+  ],
+  sources: [
+    'cs-alg-clrs3e-ch4',
+    'cs-alg-clrs3e-ch3',
+  ],
+  blocks: [...blocks31a, ...blocks31b, ...blocks31c],
+}
+
+// ---------------------------------------------------------------------------
+// Lesson 3.2 export (orchestrator-written; the part files carry the blocks)
+// ---------------------------------------------------------------------------
+
+export const lesson32: Lesson = {
+  id: 'alg-recurrences-three-methods',
+  number: '3.2',
+  title: 'Recurrences: Substitution, Tree, Master',
+  concepts: [
+    'The frame is a promise, not an answer: three instruments turn T(n) = a·T(n/b) + f(n) into a Θ class',
+    'Substitution: the guess T(n) ≤ c·n·lg n closes because 2c(n/2)·lg(n/2) + n = c·n·lg n − cn + n ≤ c·n·lg n exactly when c ≥ 1 — the honest base needs the witness c = 2',
+    'The strengthened-guess trap: when the guess misses by a lower-order term, subtract d·n and re-induct — too-weak guesses fail in ways strengthening fixes',
+    'The recursion tree as a level-sum ledger: the 4T(n/2)+n tree at n = 16 prices internal sums 16 + 32 + 64 + 128 = 240 plus 256 unit leaves = 496 — the leaves dominate, the Θ(n²) verdict (n^lg 4 = n²)',
+    'The master method: three cases comparing f(n) against the watershed n^lg a — case 1 below, case 2 on (the ridge Θ(n^lg a · lg n)), case 3 above with the regularity condition',
+    'The four verdicts priced on OUR recurrences: 2T(n/2)+n → Θ(n lg n) (case 2); 2T(n/2)+1 → Θ(n) (case 1); 4T(n/2)+n → Θ(n²) (case 1, the tree audit); 7T(n/2)+n² → Θ(n^lg 7) — Strassen\'s exponent lg 7 = 2.807355',
+  ],
+  objectives: [
+    'carry a substitution proof through the induction step and the base, exhibiting the witness constant',
+    'price a recursion tree level by level and name whether internal levels or the leaf bank dominates',
+    'apply the master method\'s three cases and state the watershed compare each case hinges on',
+    'check the regularity condition that case 3 demands',
+    'reconcile the tree audit with the master verdict on the same recurrence',
+    'repair a too-weak guess with the strengthened form and re-induct',
+  ],
+  prerequisites: [
+    'alg-divide-idea-checklist',
+  ],
+  sources: [
+    'cs-alg-clrs3e-ch4',
+    'cs-alg-clrs3e-ch3',
+  ],
+  blocks: [...blocks32a, ...blocks32b, ...blocks32c],
+}
+
+// ---------------------------------------------------------------------------
+// Lesson 3.3 export (orchestrator-written; the part files carry the blocks)
+// ---------------------------------------------------------------------------
+
+export const lesson33: Lesson = {
+  id: 'alg-binary-search-minimal',
+  number: '3.3',
+  title: 'Binary Search: the Minimal Case',
+  concepts: [
+    'The minimal divide-and-conquer: ONE subproblem, the constant combine — the discard of half',
+    'The minimal recurrence T(n) = T(n/2) + 1 with T(1) = 1 priced by the master method: n^lg 1 = 1, f = Θ(1) rides the watershed, case 2 → Θ(lg n); the closed form ⌊lg n⌋ + 1',
+    'The walk ledger on OUR register [12, 28, 33, 47, 55, 91]: hunting 91, 28 and 47 takes 3 looks, 12 takes only 2, the absent 50 takes exactly 3 — every walk opens at index 2 (33), the register\'s middle',
+    'The invariant: if the key is present it lies in the live range [lo, hi] — initialization (the full range), maintenance (the discard is lawful only because the register is sorted), termination (the range empties or the key is found)',
+    'The decision-tree honesty: n sorted keys → n + 1 outcomes → tree height ≥ lg(n+1) — binary search within one look of the floor',
+    'The off-by-one cliff: the ceiling steps at the powers of two — 4 looks at n = 15, 5 at n = 16, 5 at n = 17',
+  ],
+  objectives: [
+    'price the minimal recurrence through the master method and derive the closed form ⌊lg n⌋ + 1',
+    'walk every hunt on the six-key register look by look and count the bill, including the failed hunt',
+    'state the three-leg invariant and name the leg that leans on sortedness',
+    'derive the lg(n+1) lower bound from the outcome census and place binary search against it',
+    'locate the ceiling cliffs of ⌊lg n⌋ + 1 at the powers of two',
+  ],
+  prerequisites: [
+    'alg-recurrences-three-methods',
+  ],
+  sources: [
+    'cs-alg-clrs3e-ch4',
+    'cs-alg-clrs3e-ch3',
+  ],
+  blocks: [...blocks33a, ...blocks33b, ...blocks33c],
+}
+
+// ---------------------------------------------------------------------------
+// Lesson 3.4 export (orchestrator-written; the part files carry the blocks)
+// ---------------------------------------------------------------------------
+
+export const lesson34: Lesson = {
+  id: 'alg-dc-census-flagships',
+  number: '3.4',
+  title: 'The Census: Subarray, Strassen, Closest Pair',
+  concepts: [
+    'Three flagships price the frame on real problems: a sum, a product, a distance',
+    'The maximum subarray on OUR 16-day register: the best window sums 10 over days 5-13 — the crossing-window census (wholly left / wholly right / crossing) prices T(n) = 2T(n/2) + Θ(n) = Θ(n lg n) against the brute O(n²)',
+    'Strassen on OUR matrices A = [[3,1],[2,4]], B = [[5,2],[1,6]]: the classical C = [[16,12],[14,28]] at 8 multiplications + 4 additions; the seven products M1..M7 = 77, 30, −12, −16, 24, −7, −21 reproduce it at 7 + 18',
+    'The exponent margin: T(n) = 7T(n/2) + Θ(n²) = Θ(n^lg 7), lg 7 = 2.807355 — at n = 2¹⁰ the bill 7¹⁰ = 282,475,249 vs 8¹⁰ = 1,073,741,824, the factor 3.801 growing without limit',
+    'The closest pair on OUR 8 points: sort by x, split at the median, δ = min of the halves, the δ-strip with the 7-point packing window — T(n) = 2T(n/2) + Θ(n) = Θ(n lg n)',
+    'The pair priced: (2,3)-(3,4) at √2 = 1.414214, the second-closest at 3.6056, the strip candidates enumerated on the witness set',
+  ],
+  objectives: [
+    'run the three-case census (wholly left, wholly right, crossing) on a sum problem and price its recurrence',
+    'compute Strassen\'s seven products on a 2×2 witness and recombine them to the classical product entry by entry',
+    'price the exponent margin 7¹⁰ against 8¹⁰ and explain why the saving grows without limit',
+    'execute the closest-pair divide census on a small point set and enumerate the strip candidates',
+    'apply the 7-point packing argument to bound the strip work',
+    'read the census: three problems, one frame, one instrument pricing them all',
+  ],
+  prerequisites: [
+    'alg-binary-search-minimal',
+  ],
+  sources: [
+    'cs-alg-clrs3e-ch4',
+    'cs-alg-clrs3e-ch34',
+  ],
+  blocks: [...blocks34a, ...blocks34b, ...blocks34c],
+}

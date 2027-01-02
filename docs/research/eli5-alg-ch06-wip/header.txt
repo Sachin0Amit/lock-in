@@ -1,0 +1,202 @@
+
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Algorithms — chapter 6 "Graph Algorithms" (CLOSED COMPLETE
+ * 4 of 4 by the CS RUN 76 swarm, 2026-12-26, the scheduled
+ * 03:05 IST Sat fire, under the whole-chapter cadence). Seats
+ * 6.1 'BFS and DFS: the Discovery Discipline' and 6.2 'Minimum
+ * Spanning Trees: Prim and Kruskal' landed in RUN 75 (orchestrator
+ * direct-write after both waves died empty); 6.3 'Shortest Paths:
+ * Dijkstra Derived' and 6.4 'Maximum Flow, Named' landed in RUN 76
+ * the same honest way (the wave died empty again — 10 launches now —
+ * and the orchestrator direct-write fallback law carried both seats
+ * whole on the banked specs, keys [3,4,0,2,1] / [0,4,1,2,3] seated
+ * FREE vs the 446-lesson live bank by pin_check_alg6.py 104/104
+ * ALL GREEN).
+ *
+ * PROVENANCE (SOURCE_LOG cs-alg-ch06-ground): CLRS 3e ch.22-26 (Drive
+ * cs-22 re-downloaded, pp. 589-712, 246,045 chars) + Sedgewick &
+ * Wayne 4e ch.4 Graphs (Drive cs-04, pp. 515-690, 311,155 chars) +
+ * the GATE CSE graphs web pole + the Data Structures sibling's
+ * graph-walk boundary. STUDY-NEVER-REPRODUCE: every register below
+ * is OUR OWN engine output (pin_check_alg6.py, 104/104 ALL GREEN
+ * before any prose).
+ *
+ * SEAT 6.1 pinned registers (the engine's witness tables, copied
+ * verbatim): the directed build DAG D1 — 8 vertices, 9 edges,
+ * alphabetical discipline, discovery bundle 1, codegen 5, deploy 2,
+ * docs 7, fmt 11, lint 15, test 8, types 12; finishes 4, 6, 3, 10,
+ * 14, 16, 9, 13 (ticks 16 = 2V); classification 3 tree / 0 back /
+ * 0 forward / 6 cross; topological order lint, fmt, types, docs,
+ * test, codegen, bundle, deploy. The forward-edge mini-witness D3
+ * (a,b,c: disc 1,2,3, fin 6,5,4, 2 tree + forward a-c). The cycle
+ * witness D2 (c1..c4: disc 1,2,3,6, fin 8,5,4,7, back edge c3-c1).
+ * The undirected service mesh U — 8 vertices, 9 edges, degrees
+ * 4,2,2,1,3,2,2,2, handshake 18 = 2|E|; BFS from web distances
+ * api 1, auth 2, cache 2, cdn 1, db 2, mail 3, web 0, worker 3,
+ * level ledger 1/2/3/2, tree 7, cross 2 (cache-db, mail-worker),
+ * ecc(web) 3, diameter 4 (mail-cdn), triangle api-cache-db kills
+ * bipartiteness; DFS on U (api-rooted): disc 1,2,6,13,5,3,12,4 /
+ * fin 16,11,7,14,8,10,15,9, 7 tree + 2 unique back (api-cache,
+ * api-db); storage census lists 2E = 18 entries, traversal touches
+ * V + 2E = 26, matrix V^2 = 64.
+ *
+ * SEAT 6.2 pinned registers: witness W — 8 vertices, 12 edges,
+ * distinct weights 1..12; Kruskal takes a-b 1, c-d 2, a-c 3, d-e 5,
+ * f-g 6, e-f 7, g-h 8 (cost 32), refuses b-c 4, b-d 9, e-g 10,
+ * f-h 11, c-e 12 (7 merges + 5 refusals = 12 finds); Prim from a:
+ * extraction order a..h, keys 1, 3, 2, 5, 7, 6, 8, improvements
+ * [2,1,2,1,2,2,1] = 11, plain scans 7 x 12 = 84, same roster cost 32;
+ * cut witnesses ({a,b,c,d}|rest): d-e 5 + c-e 12 crossing, min 5 in
+ * MST; ({a,b}|rest): a-c 3, b-c 4, b-d 9 crossing, min 3 in MST;
+ * cycle witness a-b-c (1,3,4): max b-c 4 refused; uniqueness via
+ * all-distinct weights.
+ *
+ * SEAT 6.3 pinned registers: witness SP — 6 vertices, 8 edges
+ * (src->hub2 2, src->hub1 4, hub1->hub3 5, hub2->hub1 1, hub2->hub3 8,
+ * hub2->hub4 10, hub3->dst 3, hub4->dst 2); Dijkstra distances src 0,
+ * hub2 2, hub1 3, hub3 8, dst 11, hub4 12; settle order src, hub2,
+ * hub1, hub3, dst, hub4; improvements 7 = 2 + 3 + 2 (hub1 inf->4,
+ * hub2 inf->2, hub1 4->3, hub3 inf->10, hub4 inf->12, hub3 10->8,
+ * dst inf->11), edge scans 8 = |E|; route src->hub2->hub1->hub3->dst
+ * = 11. The negative-edge witness SPN — hub4->hub2 -8; Dijkstra
+ * settles hub2 (2) BEFORE hub4 (3), the -5 correction lands one
+ * extraction too late; wrong answers hub2 2 / hub1 3 / hub3 8 /
+ * dst 11, every one short by EXACTLY 7; true Bellman-Ford field src 0,
+ * hub2 -5, hub1 -4, hub4 3, hub3 1, dst 4; BF converges in 3 changing
+ * passes (pass 1 hub2 -5; pass 2 hub1 -4, hub3 3, dst 6; pass 3
+ * hub3 1, dst 4; pass 4 confirms), budget |V|-1 = 5, V*E = 48 slots.
+ * Floyd-Warshall 4x4: open [[0,3,inf,7],[8,0,2,inf],[5,inf,0,1],
+ * [2,inf,inf,0]]; after k=2 [[0,3,5,7],[8,0,2,15],[5,8,0,1],
+ * [2,5,7,0]]; final [[0,3,5,6],[5,0,2,3],[3,6,0,1],[2,5,7,0]];
+ * priced improvements a->d 7->6 (via c 5+1), b->d 15->3 (via c 2+1),
+ * c->a 5->3 (via d 1+2), b->a 8->5 (final route b-c-d-a 2+1+2);
+ * 48 cell updates census, Theta(n^3) growth.
+ *
+ * SEAT 6.4 pinned registers: network N — 5 vertices, 7 edges
+ * (s->a 12, s->b 8, a->b 5, a->c 6, b->c 9, b->t 7, c->t 10);
+ * bounds s-out 20, sink-in 17; Edmonds-Karp 4 BFS shortest-first
+ * rounds: s->b->t bottleneck 7, s->a->c->t bottleneck 6,
+ * s->b->c->t bottleneck 1 (s->b's last unit), s->a->b->c->t
+ * bottleneck 3; total 7+6+1+3 = 17; final roster s->a 9/12 (slack),
+ * s->b 8/8 SATURATED, a->b 3/5, a->c 6/6 SATURATED, b->c 4/9,
+ * b->t 7/7 SATURATED, c->t 10/10 SATURATED; conservation s out 17,
+ * a 9 = 3+6, b 8+3 = 11 = 4+7, c 6+4 = 10 = 10; residual at 17:
+ * forward slack s->a 3, a->b 2, b->c 5 + seven undo arrows; t
+ * unreachable — the certificate; all 8 cuts enumerated:
+ * {s,a,b,c}|{t} = 17 THE UNIQUE MINIMUM (b->t 7 + c->t 10), {s,a} 19,
+ * {s} 20, {s,a,b} 22, {s,a,c} 23, {s,b} 28, {s,b,c} 29, {s,c} 30;
+ * max-flow == min-cut priced; the bipartite matching ride named.
+ */
+
+/* =================================================================== */
+
+// ---------------------------------------------------------------------------
+// seat 61 part part-alg61-a.ts
+// ---------------------------------------------------------------------------
+
+/* ------------------------------------------------------------------ */
+/*  CS RUN 75 · algorithms ch.6 · seat 6.1 'BFS and DFS: the           */
+/*  Discovery Discipline' — part A: the graph block\'s frame, the       */
+/*  service-mesh witness presented, and BFS priced. ORCHESTRATOR-      */
+/*  WRITTEN (the direct-write fallback law: both swarm waves died      */
+/*  empty, 8 launches). DLD slate palette, absolute coordinates, the   */
+/*  caret law (Unicode superscripts only), raw '<' escaped as &lt;     */
+/*  inside SVG text.                                                   */
+/* ------------------------------------------------------------------ */
+
+/* Body figure — the discovery discipline overview: BFS\'s queue rings
+   beside DFS\'s stack dive, the two frontier instruments side by side. */
+function alg61DisciplineMapSvg(): string {
+  let s = '<svg viewBox="0 0 1000 380" role="img" aria-label="The discovery discipline overview: on the left, breadth-first search marches a queue outward in concentric level rings 0, 1, 2, 3 around a source; on the right, depth-first search dives a recursion stack as deep as one edge allows, retreats when it hits already-visited ground, and stamps each vertex with a discovery and a finish time. The two frontiers are the queue and the stack — the whole behavioural difference between the walks lives in that one instrument." font-family="ui-sans-serif, system-ui, sans-serif">'
+  s += '<rect x="8" y="8" width="470" height="330" rx="12" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>'
+  s += '<rect x="522" y="8" width="470" height="330" rx="12" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>'
+  s += '<text x="30" y="40" font-size="15" font-weight="800" fill="#1e293b">BFS — the queue front</text>'
+  s += '<text x="545" y="40" font-size="15" font-weight="800" fill="#1e293b">DFS — the stack front</text>'
+  s += '<text x="30" y="62" font-size="12" fill="#64748b">marches outward: level k before level k + 1</text>'
+  s += '<text x="545" y="62" font-size="12" fill="#64748b">dives deep: retreat only when the front is closed</text>'
+  // BFS side: source + three level bands
+  s += '<circle cx="243" cy="190" r="17" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>'
+  s += '<text x="243" y="195" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">src</text>'
+  const ring = (r: number, label: string) =>
+    '<circle cx="243" cy="190" r="' + r + '" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>' +
+    '<text x="243" y="' + (190 - r - 6) + '" text-anchor="middle" font-size="11" fill="#64748b">' + label + '</text>'
+  s += ring(44, 'level 1')
+  s += ring(74, 'level 2')
+  s += ring(104, 'level 3')
+  const lvlNode = (x: number, y: number, n: string) =>
+    '<circle cx="' + x + '" cy="' + y + '" r="13" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>' +
+    '<text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">' + n + '</text>'
+  s += lvlNode(199, 190, 'a')
+  s += lvlNode(287, 190, 'b')
+  s += lvlNode(196, 247, 'c')
+  s += lvlNode(290, 247, 'd')
+  s += lvlNode(243, 294, 'e')
+  s += '<text x="30" y="322" font-size="11.5" fill="#059669" font-weight="700">queue: discover a, b, then c, d, then e — 1 / 2 / 2 / 1 per level</text>'
+  // DFS side: a dive path with stack snapshots
+  const dnode = (x: number, y: number, n: string, badge: string) =>
+    '<circle cx="' + x + '" cy="' + y + '" r="13" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>' +
+    '<text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">' + n + '</text>' +
+    '<text x="' + (x + 20) + '" y="' + (y + 4) + '" font-size="10" fill="#64748b">' + badge + '</text>'
+  s += dnode(600, 120, 'r', 'd 1')
+  s += dnode(680, 170, 'u', 'd 2 f 9')
+  s += dnode(760, 220, 'v', 'd 3 f 8')
+  s += dnode(840, 270, 'w', 'd 4 f 5')
+  s += '<line x1="613" y1="128" x2="667" y2="160" stroke="#334155" stroke-width="1.6"/>'
+  s += '<line x1="693" y1="178" x2="747" y2="210" stroke="#334155" stroke-width="1.6"/>'
+  s += '<line x1="773" y1="228" x2="827" y2="260" stroke="#334155" stroke-width="1.6"/>'
+  s += '<text x="545" y="322" font-size="11.5" fill="#64748b">the stack: r, u, v, w — then w f 5, v f 8, u f 9, r f 10</text>'
+  s += '<text x="545" y="300" font-size="11.5" fill="#7c3aed" font-weight="700">clock: every vertex earns a discovery d and a finish f</text>'
+  s += '</svg>'
+  return s
+}
+
+/* Body figure — the service-mesh witness U with BFS level bands, tree
+   edges solid, same-level cross edges dashed, the triangle marked. */
+function alg61ServiceMeshBfsSvg(): string {
+  let s = '<svg viewBox="0 0 1000 430" role="img" aria-label="The service-mesh witness U drawn to the register: eight vertices, nine edges. Breadth-first search from web paints four level bands: level 0 holds web alone, level 1 holds api and cdn, level 2 holds auth, cache and db, level 3 holds mail and worker. The seven tree edges are drawn solid and the two same-level cross edges, cache-db and mail-worker, are drawn dashed. The triangle api-cache-db is outlined in red: one odd cycle, so the mesh cannot be two-coloured." font-family="ui-sans-serif, system-ui, sans-serif">'
+  s += '<rect x="8" y="8" width="984" height="360" rx="12" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>'
+  // level bands
+  const band = (x: number, w: number, label: string) =>
+    '<rect x="' + x + '" y="30" width="' + w + '" height="300" rx="10" fill="#e2e8f0" opacity="0.45" stroke="#94a3b8" stroke-width="1"/>' +
+    '<text x="' + (x + 12) + '" y="52" font-size="12" font-weight="800" fill="#334155">' + label + '</text>'
+  s += band(24, 210, 'level 0 — web')
+  s += band(246, 210, 'level 1 — 2 vertices')
+  s += band(468, 250, 'level 2 — 3 vertices')
+  s += band(730, 246, 'level 3 — 2 vertices')
+  const edge = (x1: number, y1: number, x2: number, y2: number, dash: string, col: string) =>
+    '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="1.8"' + (dash ? ' stroke-dasharray="6 4"' : '') + '/>'
+  // tree edges (solid) — drawn beneath the vertices
+  s += edge(150, 172, 309, 134, '', '#334155')
+  s += edge(150, 192, 309, 244, '', '#334155')
+  s += edge(351, 122, 524, 112, '', '#334155')
+  s += edge(351, 136, 524, 184, '', '#334155')
+  s += edge(351, 140, 524, 262, '', '#334155')
+  s += edge(545, 130, 545, 168, '', '#334155') // auth-mail placeholder replaced below
+  s += edge(566, 262, 799, 254, '', '#334155') // db-worker
+  s += edge(566, 118, 799, 136, '', '#334155') // auth-mail
+  // cross edges (dashed, same level)
+  s += edge(566, 192, 566, 264, 'd', '#94a3b8') // cache-db
+  s += edge(820, 161, 820, 229, 'd', '#94a3b8') // mail-worker
+  // triangle outline — beneath the vertices
+  s += '<polygon points="330,130 545,190 545,270" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="2 3"/>'
+  const node = (x: number, y: number, n: string, d: string) =>
+    '<circle cx="' + x + '" cy="' + y + '" r="21" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>' +
+    '<text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">' + n + '</text>' +
+    '<text x="' + x + '" y="' + (y + 40) + '" text-anchor="middle" font-size="10.5" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">dist ' + d + '</text>'
+  // positions
+  s += node(129, 180, 'web', '0')
+  s += node(330, 130, 'api', '1')
+  s += node(330, 250, 'cdn', '1')
+  s += node(545, 110, 'auth', '2')
+  s += node(545, 190, 'cache', '2')
+  s += node(545, 270, 'db', '2')
+  s += node(820, 140, 'mail', '3')
+  s += node(820, 250, 'worker', '3')
+  s += '<text x="468" y="343" font-size="11.5" fill="#64748b">dashed = same-level cross edges: cache-db (level 2), mail-worker (level 3)</text>'
+  s += '<text x="430" y="361" font-size="11.5" fill="#dc2626" font-weight="700">the triangle api-cache-db: one odd cycle — the mesh is NOT bipartite</text>'
+  s += '</svg>'
+  return s
+}
+

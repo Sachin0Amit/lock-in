@@ -1,0 +1,155 @@
+
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Algorithms — chapter 1 "The Algorithm Idea" (whole-chapter 6-of-6:
+ * CS RUN 65, 2026-12-15 — the book's FIRST written chapter). The pins
+ * engine ALL GREEN 31/31 before any prose (the shelf hunt 16 vs 5, the
+ * two-laptops technology pricing 10^9-vs-10^8 steps/s, the witness-array
+ * insertion walk 12 comparisons / 10 shifts, the 30031 composite audit
+ * 59 x 509 with the honest wording, the grid-city counterexample
+ * optimal 46 vs nearest-neighbour 58 brute-forced over all 120 tours,
+ * the film festival 4-of-8 earliest-end against the 2-film longest
+ * trap, the exam-clash graph two triangles three slots, the engine
+ * trace table best 88 at position 5). The six seats: 1.1 what an
+ * algorithm owes (the definition census + the five properties + the
+ * first priced example + algorithms as a technology), 1.2 correctness
+ * reasoning (the loop invariant walk + induction + contradiction +
+ * the counterexample craft), 1.3 computational thinking (decompose,
+ * pattern, abstract + the 439/500 topper), 1.4 modeling story to
+ * structure (the objects census + the film festival + the exam clash
+ * + the courier), 1.5 expressing algorithms (the pseudocode
+ * conventions + the 9618 census + the flowchart census + the trace
+ * table), 1.R the unit completion review (the concept map, the three
+ * bloodlines, the honest trades, the self-test ladder, the ch.2
+ * doorstep). Sources: CLRS 3e ch.1-2 + Skiena 3e ch.1 (the banked
+ * extracts). STUDY-NEVER-REPRODUCE absolute: every roster, program,
+ * output, figure, quiz item and exercise below is OUR OWN,
+ * engine-pinned in scripts/pins_alg1.py and scanned per-file by
+ * scripts/scan_cs65.py.
+ */
+// ---------------------------------------------------------------------------
+// seat 11 part part-alg11-a.ts
+// ---------------------------------------------------------------------------
+
+/* ------------------------------------------------------------------ */
+/*  CS RUN 65 · algorithms ch.1 · seat 1.1 ‘What an Algorithm Owes’    */
+/*  part A — the two part-A SVG builders (DLD slate palette) + the    */
+/*  first third of the lesson blocks (opening + definition census +  */
+/*  the first priced example).                                        */
+/* ------------------------------------------------------------------ */
+
+/* Body figure — the definition census: the input → steps → output
+   pipeline with the five property tollgates beneath it. */
+function alg11DefinitionCensusSvg(): string {
+  const gates = [
+    { name: 'Finiteness', l1: 'halts after', l2: 'finitely many steps' },
+    { name: 'Definiteness', l1: 'every step is', l2: 'precisely defined' },
+    { name: 'Input', l1: 'zero or more values', l2: 'given initially' },
+    { name: 'Output', l1: 'one or more values', l2: 'produced' },
+    { name: 'Effectiveness', l1: 'each step basic', l2: 'enough to carry out' },
+  ]
+  const gateX = [20, 200, 380, 560, 740]
+  let tollgates = ''
+  for (let i = 0; i < gates.length; i++) {
+    const x = gateX[i]
+    const cx = x + 85
+    tollgates += `<rect x="${x}" y="185" width="170" height="118" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>`
+    tollgates += `<circle cx="${cx}" cy="215" r="14" fill="none" stroke="#2563eb" stroke-width="1.5"/>`
+    tollgates += `<text x="${cx}" y="219" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">${i + 1}</text>`
+    tollgates += `<text x="${cx}" y="247" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">${gates[i].name}</text>`
+    tollgates += `<text x="${cx}" y="266" text-anchor="middle" font-size="12" fill="#64748b">${gates[i].l1}</text>`
+    tollgates += `<text x="${cx}" y="281" text-anchor="middle" font-size="12" fill="#64748b">${gates[i].l2}</text>`
+    tollgates += `<path d="M ${cx - 9} 295 L ${cx - 4} 300 L ${cx + 7} 289" fill="none" stroke="#059669" stroke-width="2"/>`
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 340" role="img" aria-label="Definition census: given input values flow through a sequence of computational steps and leave as produced output values, passing five tollgates: finiteness, definiteness, input, output and effectiveness.">
+  <g font-family="ui-sans-serif, system-ui, sans-serif">
+    <rect x="20" y="60" width="150" height="64" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+    <text x="95" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">INPUT</text>
+    <text x="95" y="106" text-anchor="middle" font-size="12" fill="#64748b">the given values</text>
+    <line x1="170" y1="92" x2="195" y2="92" stroke="#334155" stroke-width="1.5"/>
+    <path d="M 195 88 L 205 92 L 195 96 Z" fill="#334155"/>
+    <rect x="205" y="44" width="530" height="96" rx="10" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="470" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">A SEQUENCE OF COMPUTATIONAL STEPS</text>
+    <circle cx="280" cy="104" r="14" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="280" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">1</text>
+    <circle cx="470" cy="104" r="14" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="470" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">2</text>
+    <circle cx="660" cy="104" r="14" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="660" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">3</text>
+    <line x1="294" y1="104" x2="447" y2="104" stroke="#94a3b8" stroke-width="1.5"/>
+    <path d="M 447 100 L 456 104 L 447 108 Z" fill="#94a3b8"/>
+    <line x1="484" y1="104" x2="637" y2="104" stroke="#94a3b8" stroke-width="1.5"/>
+    <path d="M 637 100 L 646 104 L 637 108 Z" fill="#94a3b8"/>
+    <text x="280" y="134" text-anchor="middle" font-size="12" fill="#64748b">compare</text>
+    <text x="470" y="134" text-anchor="middle" font-size="12" fill="#64748b">decide</text>
+    <text x="660" y="134" text-anchor="middle" font-size="12" fill="#64748b">move</text>
+    <line x1="735" y1="92" x2="760" y2="92" stroke="#334155" stroke-width="1.5"/>
+    <path d="M 760 88 L 770 92 L 760 96 Z" fill="#334155"/>
+    <rect x="770" y="60" width="150" height="64" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+    <text x="845" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">OUTPUT</text>
+    <text x="845" y="106" text-anchor="middle" font-size="12" fill="#64748b">the produced values</text>
+    <path d="M 640 140 L 640 170" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="105" y1="170" x2="825" y2="170" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="105" y1="170" x2="105" y2="183" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="285" y1="170" x2="285" y2="183" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="465" y1="170" x2="465" y2="183" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="645" y1="170" x2="645" y2="183" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="825" y1="170" x2="825" y2="183" stroke="#94a3b8" stroke-width="1"/>
+    <text x="470" y="160" text-anchor="middle" font-size="12" font-style="italic" fill="#64748b">the five tollgates — a procedure must clear all five</text>
+    ${tollgates}
+  </g>
+</svg>`
+}
+
+/* Body figure — the shelf hunt: the 16-title shelf drawn, the linear
+   arrow walking all 16 spines, the halving bars cutting 16 → 8 → 4 → 2 → 1. */
+function alg11ShelfHuntSvg(): string {
+  const n = 16
+  const spineW = 48
+  const gap = 5
+  const x0 = 44
+  let spines = ''
+  let ticks = ''
+  for (let i = 0; i < n; i++) {
+    const x = x0 + i * (spineW + gap)
+    const cx = x + spineW / 2
+    spines += `<rect x="${x}" y="48" width="${spineW}" height="78" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1"/>`
+    spines += `<text x="${cx}" y="142" text-anchor="middle" font-size="12" fill="#64748b">${i + 1}</text>`
+    ticks += `<circle cx="${cx}" cy="210" r="3.5" fill="#2563eb"/>`
+  }
+  const rows = [
+    { y: 272, w: 704, count: '16 titles', dia: 512, glossAnchor: 'end', glossX: 848, gloss: 'one look: 16 → 8' },
+    { y: 298, w: 352, count: '8 titles', dia: 336, glossAnchor: 'start', glossX: 520, gloss: 'one look: 8 → 4' },
+    { y: 324, w: 176, count: '4 titles', dia: 248, glossAnchor: 'start', glossX: 344, gloss: 'one look: 4 → 2' },
+    { y: 350, w: 88, count: '2 titles', dia: 204, glossAnchor: 'start', glossX: 256, gloss: 'one look: 2 → 1' },
+    { y: 376, w: 44, count: '1 title', dia: 182, glossAnchor: 'start', glossX: 212, gloss: 'the fifth look examines the last title' },
+  ]
+  let halving = ''
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i]
+    const cy = r.y + 8
+    halving += `<rect x="160" y="${r.y}" width="${r.w}" height="16" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>`
+    halving += `<text x="48" y="${r.y + 12}" text-anchor="start" font-size="12" fill="#64748b">look ${i + 1}</text>`
+    halving += `<text x="84" y="${r.y + 12}" text-anchor="start" font-size="12" fill="#1e293b">${r.count}</text>`
+    halving += `<path d="M ${r.dia} ${cy - 5} L ${r.dia + 5} ${cy} L ${r.dia} ${cy + 5} L ${r.dia - 5} ${cy} Z" fill="#d97706"/>`
+    halving += `<text x="${r.glossX}" y="${r.y + 12}" text-anchor="${r.glossAnchor}" font-size="12" fill="#64748b">${r.gloss}</text>`
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 430" role="img" aria-label="A shelf of sixteen sorted titles: a linear scan lane touching all sixteen spines, and five halving rows whose live range falls sixteen to eight to four to two to one, at most five looks; on eight titles the same walk needs at most four looks.">
+  <g font-family="ui-sans-serif, system-ui, sans-serif">
+    <text x="470" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">A sorted shelf of 16 titles — two hunts, one wanted call number</text>
+    ${spines}
+    <text x="470" y="158" text-anchor="middle" font-size="12" fill="#64748b">titles stand in call-number order — position 1 smallest, position 16 largest</text>
+    <text x="44" y="196" text-anchor="start" font-size="13" font-weight="700" fill="#2563eb">linear scan — one spine at a time, up to 16 looks</text>
+    <line x1="44" y1="210" x2="890" y2="210" stroke="#2563eb" stroke-width="2"/>
+    <path d="M 890 205 L 900 210 L 890 215 Z" fill="#2563eb"/>
+    ${ticks}
+    <text x="44" y="248" text-anchor="start" font-size="13" font-weight="700" fill="#059669">halving scan — cut the live range in half each look</text>
+    ${halving}
+    <rect x="724" y="372" width="156" height="22" rx="11" fill="#059669"/>
+    <text x="802" y="387" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">at most 5 looks</text>
+    <text x="470" y="416" text-anchor="middle" font-size="12" fill="#64748b">on an 8-title shelf the same walk reads 8 → 4 → 2 → 1 — at most 4 looks</text>
+  </g>
+</svg>`
+}
+

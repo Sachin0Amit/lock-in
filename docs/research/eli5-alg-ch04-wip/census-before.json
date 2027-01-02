@@ -1,0 +1,339 @@
+{
+ "chapter": {
+  "number": 4,
+  "slug": "sorting-and-selection",
+  "title": "Sorting and Selection",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_4.1": {
+  "number": "4.1",
+  "title": "The Sorting Census and Its Bound",
+  "id": "alg-sorting-census-bound",
+  "prereq": [],
+  "sources": [
+   "cs-alg-clrs3e-ch4",
+   "cs-alg-clrs3e-ch34"
+  ],
+  "concepts": [
+   "The comparison model named: a census counts comparisons between keys \u2014 the only act that reveals order \u2014 not moves, writes or seconds",
+   "The insertion warm-up priced exactly: 5 / 7 / 15 comparisons on the sorted / pi-prefix / reversed lanes, same keys, same method",
+   "The inversion bridge: comparisons = inversions + (n \u2212 1) \u2212 early stops, exact on all three lanes; comparisons \u2265 inversions for every comparison sort",
+   "The decision-tree bound: n! outcomes force height \u2265 lg(n!) \u2014 \u2308lg 4!\u2309 = 5 met by the optimal four-key tree, \u2308lg 12!\u2309 = 29",
+   "Stirling's census: lg n! \u2248 n lg n \u2212 n lg e + \u00bd lg(2\u03c0n), gaps under one bit at n = 10/100/1000 \u2014 the bound's shape is n lg n",
+   "The honesty census: lg(10\u2076!) \u2248 18,488,885 comparisons vs 10\u2076 counting touches \u2014 the bound binds a model, not the world"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>equation>para>terms>heading>para>example>para>example>para>figure>table>heading>para>figure>derivation>para>callout>heading>para>equation>derivation>example>figure>para>example>table>heading>para>para>derivation>figure>table>para>para>callout>heading>para>para>callout>example>para>para>callout>para>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 20,
+   "equation": 2,
+   "terms": 1,
+   "example": 5,
+   "figure": 4,
+   "table": 3,
+   "derivation": 3,
+   "callout": 4,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "3055077be2c9b01b",
+   "ead836d6e248897f",
+   "58738a3ee97d5753",
+   "827204eed320ee8f"
+  ],
+  "quizKeys": [
+   0,
+   4,
+   4,
+   1,
+   3
+  ],
+  "exerciseAnswers": [
+   "1 comparison; the identity 1 + 1 \u2212 1 = 1 holds exactly.",
+   "lg(5!) \u2248 6.9069, ceiling 7 \u2014 height 6 carries only 64 leaves against 120 outcomes.",
+   "2 inversions; the bill 5, predicted by 2 + 3 \u2212 0 and confirmed by the walk.",
+   "Seconds measure the machine; comparisons carry the theorem \u2014 the bound lives only in the model's currency.",
+   "7 comparisons; the identity 3 + 5 \u2212 1 = 7 audits it exactly.",
+   "3 comparisons \u2192 [2, 5, 8]; the \u2308lg 3!\u2309 = 3 floor met on the worst path.",
+   "15 inversions; 15 + 5 \u2212 5 = 15 \u2014 the tax fully refunded by the five front placements.",
+   "24 leaves; height \u2265 5 (16 < 24 at height 4); the optimal tree walks 5 everywhere.",
+   "n! outcomes \u2264 2\u02b0 leaves \u27f9 h \u2265 lg(n!); distinctness builds the n! census.",
+   "3 distinguishable outcomes; the true floor is \u2308lg 3\u2309 = 2 \u2014 \u2308lg 6\u2309 = 3 overstates it.",
+   "a:b, then c:d, then the join a:c \u2014 a regular 5-deep tree meeting lg(4!) = 4.585 \u2192 5.",
+   "18,488,885 comparisons vs ~10\u2076 touches \u2014 lawful because value-reading lies outside the comparison model."
+  ],
+  "termNames": [
+   "the comparison model",
+   "key",
+   "inversion",
+   "decision tree",
+   "the census"
+  ],
+  "tableShapes": [
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    5
+   ]
+  ]
+ },
+ "lesson_4.2": {
+  "number": "4.2",
+  "title": "Mergesort and Quicksort Honestly",
+  "id": "alg-mergesort-quicksort-honestly",
+  "prereq": [
+   "alg-sorting-census-bound"
+  ],
+  "sources": [
+   "cs-alg-clrs3e-ch4",
+   "cs-alg-clrs3e-ch1-2"
+  ],
+  "concepts": [
+   "The honest spine: mergesort's guarantee vs quicksort's gamble \u2014 both priced EXACTLY against the lg(n!) floor",
+   "Mergesort's census C(n) = C(\u230an/2\u230b) + C(\u2308n/2\u2309) + (n\u22121): powers of two give n lg n \u2212 n + 1 (1/5/17/49/129), odd sizes 3/8/11/14 exactly",
+   "The Lomuto walk on [3,6,1,7,2]: 6 comparisons (partition 4 + 1 + 1) \u2192 [1,2,3,6,7]",
+   "The worst priced honestly: W(n) = (n\u22121) + W(n\u22121) \u2192 n(n\u22121)/2 \u2014 15 at n = 6, 28 at n = 8, the cane tree",
+   "The best and the average: B(4) = 4 / B(7) = 10 / B(8) = 13; A(n) = (n\u22121) + (1/n)\u03a3_k[A(k)+A(n\u22121\u2212k)] with A(8) = 16.9214 and the closed form 2(n+1)H_n \u2212 4n exact",
+   "The finite-n honesty: A(500)/(2n ln n) = 0.773 \u2014 \u2248 1.39 n lg n is ASYMPTOTIC; the build-heap sift bill 14 is OUR census"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>heading>para>equation>para>derivation>para>figure>para>example>table>callout>terms>para>heading>para>para>example>figure>para>heading>para>derivation>para>callout>heading>para>para>heading>para>equation>derivation>para>para>equation>para>callout>figure>para>para>heading>para>para>figure>para>heading>para>para>callout>list>quiz>exercises",
+  "blockCounts": {
+   "heading": 8,
+   "para": 26,
+   "equation": 3,
+   "derivation": 3,
+   "figure": 4,
+   "example": 2,
+   "table": 1,
+   "callout": 4,
+   "terms": 1,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "d909999694a7e425",
+   "00e10a925905b0fc",
+   "996df3b2a5fbe280",
+   "0bcd45a0289543b7"
+  ],
+  "quizKeys": [
+   2,
+   0,
+   4,
+   2,
+   3
+  ],
+  "exerciseAnswers": [
+   "C(16) = 49; C(32) = 129",
+   "W(10) = 45",
+   "B(16) = 38",
+   "A(2) = 1 \u2014 closed form and DP agree",
+   "3 comparisons; output [1, 2, 5, 8] \u2014 the root-merge bill of Figure 1",
+   "4 comparisons; the array reads [1, 2, 3, 7, 6] with pivot 2 at rank two",
+   "2 comparisons \u2014 the floor of the 2 + 2 merge, met because one run exhausts early",
+   "4 comparisons \u2014 B(4) realized on [2, 1, 4, 3]",
+   "A(4) = 29/6 \u2248 4.8333",
+   "A(3) = 8/3 \u2248 2.6667, between B(3) = 2 and W(3) = 3",
+   "A(8)/8 = 2.1152 \u2014 the third dot of Figure 3",
+   "0.773 \u2014 the \u2212(4 \u2212 2\u03b3)\u00b7n correction is still priced; 1.39 n lg n is asymptotic only"
+  ],
+  "termNames": [
+   "comparison census",
+   "merge bill",
+   "structural split",
+   "power-of-two closed form",
+   "walk witness",
+   "guarantee"
+  ],
+  "tableShapes": [
+   [
+    4,
+    7
+   ]
+  ]
+ },
+ "lesson_4.3": {
+  "number": "4.3",
+  "title": "Linear-Time Sorting: Counting, Radix, Bucket",
+  "id": "alg-linear-time-sorting",
+  "prereq": [
+   "alg-mergesort-quicksort-honestly"
+  ],
+  "sources": [
+   "cs-alg-clrs3e-ch4",
+   "cs-alg-clrs3e-ch34"
+  ],
+  "concepts": [
+   "The escape named: the lg(n!) bound binds the COMPARISON model; counting, radix and bucket sort by reading keys directly",
+   "Counting sort walked: [4,1,3,4,2,1,0,4] \u2192 [0,1,1,2,3,4,4,4] in 13 cell touches (n + (k+1) prefix cells + n writes), \u0398(n + k) priced",
+   "Stability defined and why it is the hinge: radix's LSD passes are stable counting sorts on one digit",
+   "Radix on OUR witness [329,457,657,839,436,720,355]: three passes, the stability argument read from the pass registers",
+   "Bucket's assumption named: uniformity buys E[\u03a3n_i\u00b2]/n \u2212 1 = 1 \u2212 1/n (7/8 at n = 8); the degenerate lane pays insertion's quadratic 28",
+   "The honesty census: lg(10\u2076!) \u2248 18,488,885 vs 10\u2076 touches, lg(10\u2074!) = 118,458 \u2014 the model shift priced"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>callout>heading>para>algorithm>para>table>para>para>figure>para>equation>example>heading>para>callout>callout>terms>para>heading>para>para>algorithm>table>para>para>para>figure>para>para>callout>derivation>equation>para>heading>para>para>equation>para>equation>callout>figure>para>heading>para>figure>para>table>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 23,
+   "callout": 5,
+   "algorithm": 2,
+   "table": 3,
+   "figure": 4,
+   "equation": 4,
+   "example": 1,
+   "terms": 1,
+   "derivation": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "efa83ad7692e1cc1",
+   "ab9481fb298945b3",
+   "add03555ad501934",
+   "a42bacb9fc6ab501"
+  ],
+  "quizKeys": [
+   1,
+   3,
+   1,
+   0,
+   4
+  ],
+  "exerciseAnswers": [
+   "lg(n!) binds comparison sorting; counting pays k, radix pays d\u00b7(n + k), bucket pays uniformity \u2014 direct address replaces comparison.",
+   "counts 1, 1, 0, 2; prefix 1, 2, 2, 4; result [0, 1, 3, 3] \u2014 8 cell touches, \u0398(n + k).",
+   "per pass 7 + 10 = 17 touches; d\u00b7(n + k) = 3 \u00d7 17 = 51 for the witness \u2014 the \u0398(d(n + k)) class.",
+   "E[collisions] = 3.5; expected extra = 7/8 = 0.875; worst case n(n \u2212 1)/2 = 28.",
+   "out = [0, 1, 1, 2, 3, 4, 4, 4]; 5 prefix cells + 8 writes = 13 cell touches, walked right-to-left.",
+   "[720, 355, 436, 457, 657, 329, 839] \u2192 [720, 329, 436, 839, 355, 457, 657] \u2192 [329, 355, 436, 457, 657, 720, 839].",
+   "pass 1 orders them (ones 6 < 9); pass 2's stability carries the order through the shared tens-3 cell; pass 3's hundreds (4 < 8) agree.",
+   "result [2, 2, 2, 5, 5]; census 6 + 5 = 11 cell touches \u2014 empties are touches too.",
+   "lg(10\u2076!) \u2248 18,488,885 never binds (no comparisons are made); the bill is n + (k + 1) \u2248 1,000,101 touches; the spent property is addressability \u2014 bounded, discrete values.",
+   "[51, 52] with an unstable tens pass \u2014 the ones-order dies at pass 2 and no later digit can repair it; stability is load-bearing.",
+   "diagnose with max bucket load m (uniform: 1); the failure bills n(n \u2212 1)/2 = 28 at n = 8; repair by narrower buckets, equal-frequency mapping, or comparison-sorted recursion into heavy buckets.",
+   "counting wins when k + 9 < 17, i.e. k \u2264 7 at n = 8; the witness's k = 4 gives 13 vs 17 \u2014 the law is k < n(lg n \u2212 2), k = O(n)."
+  ],
+  "termNames": [
+   "the comparison model",
+   "direct address",
+   "stability",
+   "the prefix census",
+   "the digit pass"
+  ],
+  "tableShapes": [
+   [
+    5,
+    5
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    4
+   ]
+  ]
+ },
+ "lesson_4.4": {
+  "number": "4.4",
+  "title": "Selection: the Median in Linear Time",
+  "id": "alg-selection-median-linear",
+  "prereq": [
+   "alg-linear-time-sorting"
+  ],
+  "sources": [
+   "cs-alg-clrs3e-ch4",
+   "cs-alg-clrs3e-ch34"
+  ],
+  "concepts": [
+   "Order statistics named: sorting to find one statistic pays the whole census; selection pays linear",
+   "The min/max tournament: \u23083n/2\u2309 \u2212 2 (1/3/4/6/7/9/10 at n = 2..8), the pairwise-pairing argument, odd n's lone survivor",
+   "The second smallest: n \u2212 1 + the winner's path \u2308lg n\u2309 \u2212 1 \u2192 n + \u2308lg n\u2309 \u2212 2 (4/7/9 at n = 4/6/8)",
+   "Randomized select: the quicksort partition with ONE side recursed; the (pivot, target) DP with t = r allowed \u2014 E(3) = 22/9, E(100) = 271.086 < 4n",
+   "Median-of-medians: groups of 5 at \u2308lg 5!\u2309 = 7 comparisons, the discard \u2265 3\u00b7\u230ag/2\u230b (3/6/15/30), the decay 1/5 + 7/10 = 0.9 < 1 capped at 10 levels",
+   "The ch.3 register returns: [12,28,33,47,55,91,7,3] \u2014 median 30.5, 3rd statistic 12, upper median 33"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>terms>equation>callout>heading>para>para>figure>derivation>table>para>example>heading>para>derivation>para>callout>para>heading>para>para>equation>para>figure>derivation>table>para>para>callout>example>para>heading>para>para>list>derivation>callout>figure>derivation>equation>para>para>example>para>quiz>exercises>callout",
+  "blockCounts": {
+   "heading": 5,
+   "para": 20,
+   "terms": 1,
+   "equation": 3,
+   "callout": 5,
+   "figure": 3,
+   "derivation": 5,
+   "table": 2,
+   "example": 3,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "afcede2fd05643f4",
+   "8f5c30f93e49ecea",
+   "9b01bf96dd2acab2"
+  ],
+  "quizKeys": [
+   4,
+   1,
+   0,
+   4,
+   3
+  ],
+  "exerciseAnswers": [
+   "7 comparisons \u2014 3 pairings plus 2 and 2 for the two races.",
+   "9 comparisons \u2014 the survivor plays both races, 3 + 3 + 3.",
+   "7 comparisons \u2014 5 for the tournament plus 2 for the runoff.",
+   "maximum 91 and minimum 3, in exactly 10 comparisons.",
+   "E(2) = 1 and E(3) = 22/9 \u2248 2.4444.",
+   "second smallest 7, certified in 9 comparisons.",
+   "E(100) = 271.086 < 4n = 400; E(200) = 565.741 inside (2n, 4n) = (400, 800).",
+   "7 comparisons per group; 7\u230an/5\u230b = \u0398(n) in total.",
+   "\u23083n/2\u2309 \u2212 2 is tight \u2014 the tournament meets the adversary's floor.",
+   "at least 6 of 25 keys eliminated; at most 19 recurse.",
+   "the decay 0.9 < 1 caps the levels at 1/(1 \u2212 0.9) = 10, so the total is \u0398(n).",
+   "3rd order statistic 12; upper median 33; true median 30.5."
+  ],
+  "termNames": [
+   "order statistic",
+   "selection",
+   "lower and upper median",
+   "pairwise tournament",
+   "the winner's path",
+   "census",
+   "adversary argument",
+   "median-of-medians"
+  ],
+  "tableShapes": [
+   [
+    5,
+    7
+   ],
+   [
+    3,
+    6
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "4.1": 7009,
+  "4.2": 8295,
+  "4.3": 8921,
+  "4.4": 8467
+ }
+}

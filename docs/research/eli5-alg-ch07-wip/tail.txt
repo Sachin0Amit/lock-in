@@ -1,0 +1,15 @@
+
+
+// ---------------------------------------------------------------------------
+// Chapter 7 export — CLOSED COMPLETE 4 of 4 (CS RUN 77)
+// ---------------------------------------------------------------------------
+
+export const chapter7: Chapter = {
+  number: 7,
+  slug: 'dynamic-programming',
+  title: 'Dynamic Programming',
+  summary:
+    'The DP idea from overlapping subproblems and optimal substructure (each priced on a first example where recursion\u2019s tree is the disease), the memo-to-table discipline, the canonical census — rod cutting, LCS, matrix-chain, knapsack — and the honest craft of recognizing a DP problem in the wild.',
+  status: 'complete',
+  lessons: [lesson71, lesson72, lesson73, lesson74],
+}

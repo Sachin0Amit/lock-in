@@ -1,0 +1,87 @@
+lesson_9.6
+{
+ "number": "9.6",
+ "title": "Approximation: Coping with NP",
+ "id": "alg-approximation-coping-with-np",
+ "prereq": [
+  "alg-the-greedy-idea-and-its-proof-duty",
+  "alg-recognising-dp-in-the-wild"
+ ],
+ "sources": [
+  "cs-alg-ch09-ground"
+ ],
+ "concepts": [
+  "approximation algorithm",
+  "approximation ratio",
+  "vertex cover",
+  "metric TSP",
+  "set cover",
+  "knapsack problem"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>para>heading>callout>para>equation>terms>para>para>heading>para>callout>para>algorithm>para>figure>para>para>callout>derivation>callout>example>figure>example>callout>heading>para>para>callout>para>algorithm>figure>derivation>example>para>callout>heading>para>callout>para>algorithm>figure>example>para>callout>equation>callout>callout>heading>para>para>figure>example>para>callout>para>para>heading>table>para>figure>para>heading>para>table>para>example>callout>heading>para>list>para>callout>para>para>list>heading>callout>para>para>callout>callout>para>quiz>heading>para>formula>formula>formula>formula>formula>formula>exercises",
+ "blockCounts": {
+  "para": 35,
+  "heading": 10,
+  "callout": 17,
+  "equation": 2,
+  "terms": 1,
+  "algorithm": 3,
+  "figure": 6,
+  "derivation": 2,
+  "example": 6,
+  "table": 2,
+  "list": 2,
+  "quiz": 1,
+  "formula": 6,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "9fb52f8fd65602c9",
+  "d7c4b00f2abbacc8",
+  "f3b640d1ea5e86a4",
+  "4bc99165f9d5a5d5",
+  "2dba830a5d16ede3",
+  "969c6c780a4970ab"
+ ],
+ "quizKeys": [
+  0,
+  3,
+  1,
+  0,
+  4
+ ],
+ "exerciseAnswers": [
+  "matching 2, cover 4, optimum 3, ratio 4/3 < 2",
+  "matching 1, cover 2 = optimum 2, ratio 1, within the promise",
+  "doubled walk 24, shortcut tour 16 (the returned tour), ceiling 32",
+  "first {1,2,3,4}, second {3,4,5,6}; the cover has 2 sets, equal to the optimum",
+  "densities [2.0, 2.0, 2.0, 1.0]; density greedy 18; 0/1 optimum 20",
+  "greedy 2, optimum 10, ratio 5; in general the ratio is W/2, which is unbounded",
+  "H\u2086 = 49/20 = 2.45, ln 6 = 1.791759; at most 4 sets when the optimum is 2",
+  "cover 6 vertices; ratio 6/4 = 1.5, within the promise of 2",
+  "|C| = 2|M| and the optimum has at least |M| vertices, hence |C| is at most twice the optimum: a 2-approximation",
+  "tour is at most 2 times the tree weight, which is at most 2 times the optimum: a 2-approximation",
+  "a tour within the ratio can only use edges of G, so the recipe would decide Hamiltonian cycle fast; no constant ratio exists unless P = NP",
+  "fractional optimum 20 = 0/1 optimum 20; the whole-box greedy earns 18 here, which is luck rather than a guarantee"
+ ],
+ "termNames": [
+  "approximation algorithm",
+  "approximation ratio",
+  "lower bound (sizing stick)",
+  "matching",
+  "triangle inequality",
+  "harmonic number"
+ ],
+ "tableShapes": [
+  [
+   7,
+   5
+  ],
+  [
+   4,
+   6
+  ]
+ ],
+ "words": 8625
+}

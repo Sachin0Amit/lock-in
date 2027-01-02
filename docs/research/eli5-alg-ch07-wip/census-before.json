@@ -1,0 +1,356 @@
+{
+ "chapter": {
+  "number": 7,
+  "slug": "dynamic-programming",
+  "title": "Dynamic Programming",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_7.1": {
+  "number": "7.1",
+  "title": "Overlapping Subproblems: the Disease",
+  "id": "alg-overlapping-subproblems-the-disease",
+  "prereq": [
+   "alg-recurrences-three-methods"
+  ],
+  "sources": [
+   "cs-alg-clrs3e-ch15",
+   "cs-alg-gate-cse-dp"
+  ],
+  "concepts": [
+   "The naive fib tree: 25 calls for 7 distinct questions \u2014 the disease made visible (multiplicity 5, 8, 5, 3, 2, 1, 1)",
+   "The call census C(n) = 1 + C(n-1) + C(n-2): 177 at n = 10, 2,692,537 at n = 30, climbing about 1.62\u00d7 per step",
+   "The sticky-note cure: memo calls exactly 2n \u2212 1 (misses n \u2212 1, seeds 2, repeat hits n \u2212 2) \u2014 59 calls at n = 30",
+   "The tree folds into a 7-node, 10-arrow DAG \u2014 dynamic programming sees the map instead of the tree",
+   "fib(2) is invoked 34 times inside fib(10): repeats walk the fibonacci ladder backwards",
+   "The two-condition gate: optimal substructure + overlapping subproblems \u2014 both green or no table"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>para>para>heading>para>figure>para>para>figure>table>para>heading>terms>callout>para>callout>para>heading>para>para>para>para>callout>heading>para>para>para>example>para>para>para>para>callout>para>para>para>heading>para>derivation>figure>para>table>para>callout>heading>para>figure>para>derivation>callout>heading>para>figure>para>formula>formula>formula>heading>para>para>para>para>para>callout>para>para>para>para>para>heading>para>list>para>callout>callout>para>callout>quiz>exercises>para>para>para>para>para>figure>para>para>para>para>para>para>para>para>para>para>para>para>para>para>para>para>para>para",
+  "blockCounts": {
+   "para": 66,
+   "heading": 9,
+   "figure": 6,
+   "table": 2,
+   "terms": 1,
+   "callout": 10,
+   "example": 1,
+   "derivation": 2,
+   "formula": 3,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "6938c56c0da2d2e7",
+   "a988516ca747ddc3",
+   "b7fdd42bf3571ead",
+   "e57210792bb7b330",
+   "77ff4d7a30000791",
+   "6546ebb828dc00b5"
+  ],
+  "quizKeys": [
+   0,
+   1,
+   2,
+   4,
+   3
+  ],
+  "exerciseAnswers": [
+   "15 calls",
+   "fib(1), 8 times",
+   "one glance, no work",
+   "10 distinct subproblems",
+   "41 calls",
+   "it terminates every path, so every path visits it",
+   "19 = 9 + 2 + 8",
+   "about 68\u00d7",
+   "ledger sums to 67 = C(8)",
+   "21,891 vs 39, about 561\u00d7",
+   "merge sort \u2014 independent subproblems, no overlap",
+   "ratios 1.67 \u2192 1.62, approaching \u03c6 \u2248 1.618"
+  ],
+  "termNames": [
+   "subproblem",
+   "overlapping subproblems",
+   "call tree",
+   "multiplicity",
+   "memoization",
+   "dynamic programming"
+  ],
+  "tableShapes": [
+   [
+    3,
+    7
+   ],
+   [
+    3,
+    6
+   ]
+  ]
+ },
+ "lesson_7.2": {
+  "number": "7.2",
+  "title": "From Recursion to Tables",
+  "id": "alg-from-recursion-to-tables",
+  "prereq": [
+   "alg-overlapping-subproblems-the-disease"
+  ],
+  "sources": [
+   "cs-alg-clrs3e-ch15",
+   "cs-alg-gate-cse-dp"
+  ],
+  "concepts": [
+   "The rod-cutter witness: prices 1, 5, 8, 9, 10, 17, 17, 20, 24, 30 \u2014 revenues 1, 5, 8, 10, 13, 17, 18, 22, 25, 30",
+   "The naive census T(n) = 2\u207f doubles per inch: 1,024 calls at n = 10 against 55 bottom-up inner loops",
+   "The memo-to-table discipline: same answers, one chosen fill order, dependency arrows respected",
+   "The split table s = 1, 2, 3, 2, 2, 6, 1, 2, 3, 10 reconstructs n = 9 as pieces 3 + 6 worth 25",
+   "The n = 4 snap: two 2-inch pieces pay 10, beating the 9-dollar sticker \u2014 the table finds what instinct splits wrong",
+   "The per-inch trap priced: for n = 6 the whole 6-inch piece (17/6 \u2248 2.83 per inch) is the best single buy"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>para>para>para>heading>para>para>para>para>list>para>para>terms>callout>para>para>para>table>figure>para>para>example>para>para>figure>para>figure>para>para>heading>para>para>equation>para>derivation>figure>table>para>heading>para>para>para>para>heading>para>para>figure>para>derivation>figure>example>para>heading>para>table>para>para>para>figure>table>para>para>heading>formula>formula>formula>formula>formula>para>heading>para>para>callout>figure>para>para>para>callout>para>heading>callout>para>para>quiz>heading>exercises>para>para>para",
+  "blockCounts": {
+   "para": 50,
+   "heading": 9,
+   "list": 1,
+   "terms": 1,
+   "callout": 4,
+   "table": 4,
+   "figure": 8,
+   "example": 2,
+   "equation": 1,
+   "derivation": 2,
+   "formula": 5,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "c3904d1368b9c914",
+   "a5dec62e0d6fbbb0",
+   "841956dc44714a07",
+   "3d44430ad74846b7",
+   "c2e54224aa656aa8",
+   "e91f5e0f1313c0f0",
+   "82344ac47677556a",
+   "dc9130a882272d68"
+  ],
+  "quizKeys": [
+   0,
+   1,
+   4,
+   3,
+   2
+  ],
+  "exerciseAnswers": [
+   "p5 = 10 dollars; p7 = 17 dollars.",
+   "r(2) = 5 dollars, the whole 2-inch piece (s(2) = 2).",
+   "T(2) = 4, T(3) = 8, T(4) = 16, T(5) = 32, T(6) = 64.",
+   "One whole 10-inch rod \u2014 30 dollars, no cuts.",
+   "r(6) = 17 dollars, first piece s(6) = 6 (the whole rod).",
+   "Pieces 2, 6 worth 5 + 17 = 22 dollars = r(8).",
+   "28 comparisons \u2014 7 \u00d7 8 \u00f7 2 = 28.",
+   "Memoized \u0398(n) visits, then 55 loops, then 1024 calls.",
+   "Greedy sells 3 + 1 for 9 dollars; the optimum is 2 + 2 for 10 dollars.",
+   "Pieces 3, 6; ledger 8 + 17 = 25 = r(9).",
+   "r(8) = 22, s(8) = 2 (the tie at i = 6 loses the first-argmax race).",
+   "Row j reads only smaller rows, so ascending order guarantees no read ever lands on an empty cell."
+  ],
+  "termNames": [
+   "Price table",
+   "Optimal revenue",
+   "Split",
+   "Subproblem",
+   "Memoization",
+   "Bottom-up table"
+  ],
+  "tableShapes": [
+   [
+    11,
+    1
+   ],
+   [
+    11,
+    1
+   ],
+   [
+    11,
+    2
+   ],
+   [
+    3,
+    4
+   ]
+  ]
+ },
+ "lesson_7.3": {
+  "number": "7.3",
+  "title": "The Canonical Census: LCS, Matrix-Chain, Knapsack",
+  "id": "alg-lcs-matrix-chain-knapsack-census",
+  "prereq": [
+   "alg-from-recursion-to-tables"
+  ],
+  "sources": [
+   "cs-alg-clrs3e-ch15",
+   "cs-alg-gate-cse-dp"
+  ],
+  "concepts": [
+   "LCS witness: riverbed \u00d7 driver fills 63 cells with 48 comparisons and walks the diagonal r-i-v-e-r to length 5",
+   "The two-branch c-rule: diagonal-plus-one on a match, max-of-above-and-left otherwise \u2014 a proved sentence per cell",
+   "Matrix-chain witness: dimensions (20, 15, 40, 10, 25, 5, 30) \u2014 optimum 10,750 scalars via ((A1(A2(A3(A4A5))))A6)",
+   "The order spread priced: left-to-right 30,500, worst 79,750, 41 distinct costs \u2014 a 7.4\u00d7 lever closed by 15 cells",
+   "Knapsack witness: capacity 11, items A(2,7) B(3,11) C(5,16) D(7,24) E(4,14) \u2014 optimum 38 at the exactly-full pack {D,E}",
+   "The census table: states first, cells second, neighbours third \u2014 \u0398(mn), \u0398(n\u00b3), \u0398(nW) as three growth personalities"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>para>heading>para>para>figure>para>figure>derivation>para>table>para>callout>callout>para>para>para>table>example>para>para>para>para>para>para>para>para>para>heading>para>para>para>para>derivation>figure>para>figure>table>callout>heading>para>para>para>figure>para>derivation>callout>para>para>para>callout>example>para>para>para>para>para>para>heading>para>table>para>para>para>para>callout>callout>callout>quiz>exercises>example>para>para>para>para>para>para>figure>para>para>para>para>para>para>para>para>para>para>para>para>para>para",
+  "blockCounts": {
+   "para": 62,
+   "heading": 4,
+   "figure": 6,
+   "derivation": 3,
+   "table": 4,
+   "callout": 8,
+   "example": 3,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "981622289ebbecb9",
+   "9394215d7531ab02",
+   "2fb388732ed6c219",
+   "4ede24438b6a059c",
+   "f6ff68093392c015",
+   "62668be064e8cd0e"
+  ],
+  "quizKeys": [
+   0,
+   2,
+   1,
+   4,
+   3
+  ],
+  "exerciseAnswers": [
+   "empty prefixes share nothing",
+   "12,000 scalar multiplications",
+   "weight 11, value 38",
+   "the best value from the first i items within capacity w",
+   "grows at column 3 to 2",
+   "30,500 scalars",
+   "E only fits usefully beside D at w = 11",
+   "35 split trials",
+   "4 \u2014 the spine s-a-i-n",
+   "{D, E} \u2014 24 + 14 = 38",
+   "about 7.4\u00d7 \u2014 prevented by the m/s tables",
+   "greedy reaches 32, the table finds 38"
+  ],
+  "termNames": [],
+  "tableShapes": [
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    4,
+    3
+   ]
+  ]
+ },
+ "lesson_7.4": {
+  "number": "7.4",
+  "title": "Recognising DP in the Wild",
+  "id": "alg-recognising-dp-in-the-wild",
+  "prereq": [
+   "alg-lcs-matrix-chain-knapsack-census"
+  ],
+  "sources": [
+   "cs-alg-clrs3e-ch15",
+   "cs-alg-gate-cse-dp"
+  ],
+  "concepts": [
+   "The two-question gate: optimal substructure plus overlapping subproblems \u2014 both green or no table",
+   "Coin witness: coins {1, 3, 4} fill T[0..8] = 0, 1, 2, 1, 1, 2, 2, 2, 2 \u2014 greedy takes 3 coins at 6, the table 2 (3+3)",
+   "LIS witness: [5, 2, 8, 6, 3, 9] fills L = 1, 1, 2, 2, 2, 3 with witness chain 5\u21928\u21929 and honest ties named",
+   "The state-space census: 31, 10, 63, 21, 72, 9, 6 cells across the seven witnesses \u2014 states \u00d7 neighbours = work",
+   "The three state shapes: index (fib, coin), pair (LCS, pack), interval (chain) \u2014 write the state sentence first",
+   "The boundaries: strangers vs overlaps splits D&C from DP; proved vs plausible splits greedy from DP; memo changes bookkeeping, never maths"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>para>heading>terms>callout>para>heading>para>figure>para>figure>derivation>callout>para>para>para>example>para>para>para>para>para>para>para>para>para>para>heading>para>para>figure>derivation>callout>heading>para>table>figure>heading>para>list>formula>formula>formula>heading>para>para>para>para>para>para>para>para>para>table>para>para>para>para>para>para>para>para>heading>para>list>para>para>para>para>callout>callout>callout>quiz>exercises>example>para>para>para>para>para>para>para>para>figure>figure>para>para>para>para>para>para>para>para>para>para>para>para>para",
+  "blockCounts": {
+   "para": 65,
+   "heading": 7,
+   "terms": 1,
+   "callout": 6,
+   "figure": 6,
+   "derivation": 2,
+   "example": 2,
+   "table": 2,
+   "list": 2,
+   "formula": 3,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "53e94ce48690f9e0",
+   "08fd8025c47607cc",
+   "3a45ba777439b8b3",
+   "0437cecdc5e733e4",
+   "c9d8539ed9211877",
+   "32d0fdee84ecc517"
+  ],
+  "quizKeys": [
+   0,
+   2,
+   3,
+   1,
+   4
+  ],
+  "exerciseAnswers": [
+   "optimal substructure AND overlapping subproblems",
+   "2 coins \u2014 1 and 4",
+   "2 \u2014 riding 5 or 2",
+   "LIS \u2014 6 cells",
+   "T[6] = 2 (3+3)",
+   "a tie proves nothing; the failure at 6 retires the rule",
+   "A+1 cells, \u0398(A\u00b7k) work",
+   "DP-shaped but exponential-state (n\u00b2\u00b72\u207f)",
+   "L = [1,1,2,2,2,3]; ties 2\u21926\u21929, 2\u21923\u21929",
+   "half-true \u2014 savings only when subproblems overlap",
+   "W[a] = W[a\u22121] + W[a\u22123] + W[a\u22124], W[0] = 1",
+   "(A) D&C; (B) DP-shaped, exponential states"
+  ],
+  "termNames": [
+   "optimal substructure",
+   "overlapping subproblems",
+   "state",
+   "recurrence",
+   "greedy choice",
+   "exchange argument"
+  ],
+  "tableShapes": [
+   [
+    4,
+    7
+   ],
+   [
+    2,
+    7
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "7.1": 7137,
+  "7.2": 7613,
+  "7.3": 7218,
+  "7.4": 7144
+ }
+}

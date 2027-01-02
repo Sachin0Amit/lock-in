@@ -1,0 +1,75 @@
+lesson_6.3
+{
+ "number": "6.3",
+ "title": "Shortest Paths: Dijkstra Derived",
+ "id": "alg-shortest-paths-dijkstra-derived",
+ "prereq": [
+  "alg-bfs-dfs-discovery-discipline"
+ ],
+ "sources": [
+  "cs-alg-clrs3e-ch22-26",
+  "cs-alg-gate-cse-graphs"
+ ],
+ "concepts": [
+  "The weighted question: from cheap connections to cheap routes \u2014 dist(v) as the minimum-weight walk",
+  "Dijkstra's settle-minimum discipline on SP: 7 improvements over 8 edge scans, route src->hub2->hub1->hub3->dst = 11",
+  "The settle seal proved: at settle time every unsettled key is already >= k, and non-negative suffixes only add cost",
+  "The negative-edge trap SPN: hub2 sealed at 2, the -5 correction one extraction too late, every wrong answer short by EXACTLY 7",
+  "Bellman-Ford's ripple: 3 changing passes inside a 5-pass budget, 48 worst-case slots, no precondition",
+  "Floyd-Warshall's all-pairs rule: try k as an intermediate \u2014 48 cell updates on the 4x4, four priced improvements"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>callout>para>figure>heading>para>para>para>figure>callout>para>algorithm>para>callout>para>para>figure>para>para>callout>heading>para>para>figure>para>algorithm>para>para>derivation>para>callout>heading>para>para>figure>para>para>para>example>example>figure>terms>formula>formula>formula>heading>exercises>quiz>heading>para>para",
+ "blockCounts": {
+  "para": 25,
+  "callout": 5,
+  "figure": 6,
+  "heading": 5,
+  "algorithm": 2,
+  "derivation": 1,
+  "example": 2,
+  "terms": 1,
+  "formula": 3,
+  "exercises": 1,
+  "quiz": 1
+ },
+ "svgAndImageHashes": [
+  "74faf38794009531",
+  "ade89b4d00fb5e4e",
+  "4bf1e0a4fc1ea87b",
+  "99dc031bd791067f",
+  "cb58a0bca9406ada",
+  "09073eb5539944c0"
+ ],
+ "quizKeys": [
+  3,
+  4,
+  0,
+  2,
+  1
+ ],
+ "exerciseAnswers": [
+  "dst 11, hub1 3, hub2 2, hub3 8, hub4 12, src 0.",
+  "src, hub2, hub1, hub3, dst, hub4 \u2014 dst settles before hub4.",
+  "7 improvements over 8 edge scans.",
+  "dst 4, hub1 \u22124, hub2 \u22125, hub3 1, hub4 3, src 0.",
+  "Keys before: hub1 3, hub3 10, hub4 12, dst \u221e; hub1 settles and hub3 falls 10 \u2192 8.",
+  "hub1 \u22124, hub3 3 (via two falls), dst 6 \u2014 end field 0, \u22125, \u22124, 3, 3, 6.",
+  "c \u2192 a falls 5 \u2192 3 when d unlocks (1 + 2).",
+  "2 + 3 + 2 = 7 improvements, rounds 4-6 contributing zero.",
+  "The crossing-edge argument: unsettled keys are already \u2265 k at settle time and non-negative suffixes only add cost.",
+  "The \u22125 correction arrives after hub2's seal; its size 7 propagates whole through every route that crosses hub2, while hub4's direct-edge answer never crosses it.",
+  "One hop of ripple per pass; the |V| \u2212 1 path-length bound caps the count; a no-change pass certifies finality.",
+  "Density decides: dense \u2192 Floyd-Warshall's n\u00b3; sparse \u2192 n heap-runs; negative edges \u2192 Floyd-Warshall regardless."
+ ],
+ "termNames": [
+  "Settle (the seal)",
+  "Relaxation",
+  "Improvement (decrease-key)",
+  "Pass (Bellman-Ford)",
+  "Intermediate vertex (Floyd-Warshall)",
+  "All-pairs contract"
+ ],
+ "tableShapes": [],
+ "words": 7716
+}

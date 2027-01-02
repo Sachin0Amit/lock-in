@@ -1,0 +1,83 @@
+lesson_10.2
+{
+ "number": "10.2",
+ "title": "The Catalog Craft: Recognising the Family",
+ "id": "alg-the-catalog-craft-recognising-the-family",
+ "prereq": [
+  "alg-the-algorithm-map-with-costs",
+  "alg-recognising-dp-in-the-wild"
+ ],
+ "sources": [
+  "cs-alg-ch10-ground"
+ ],
+ "concepts": [
+  "the catalog craft",
+  "recognition archetype",
+  "family recognition",
+  "witness problem",
+  "the recognition flowchart",
+  "reading discipline"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>para>heading>callout>para>callout>list>callout>heading>para>figure>para>terms>heading>para>para>derivation>figure>callout>heading>para>para>para>example>figure>callout>heading>para>para>figure>callout>callout>heading>para>para>equation>figure>callout>para>heading>para>para>figure>derivation>callout>heading>para>para>equation>callout>heading>para>para>callout>heading>para>para>derivation>callout>heading>para>table>figure>heading>para>derivation>example>example>example>example>example>quiz>formula>formula>formula>formula>formula>formula>formula>formula>callout>callout>para>exercises",
+ "blockCounts": {
+  "para": 27,
+  "heading": 12,
+  "callout": 14,
+  "list": 1,
+  "figure": 7,
+  "terms": 1,
+  "derivation": 4,
+  "example": 6,
+  "equation": 2,
+  "table": 1,
+  "quiz": 1,
+  "formula": 8,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "0d4d5bc25dcc6009",
+  "e75f34f53f5b81c1",
+  "7b50e459a8afae4e",
+  "5d10356b6796e756",
+  "8f2be44ecf0c8cd8",
+  "f81b3162bf77744d",
+  "cc083457d7778db7"
+ ],
+ "quizKeys": [
+  0,
+  2,
+  4,
+  2,
+  3
+ ],
+ "exerciseAnswers": [
+  "3 shows \u2014 {F, H, J}; 3 = optimum",
+  "fractional 57, whole-item 51 \u2014 the family split is 6",
+  "subsets 32 \u2014 DP counts, backtracking enumerates",
+  "1024 keys -> 10 probes \u2014 the divide-and-conquer shelf",
+  "matching 2 -> cover 4 vs optimum 3; ratio 4/3 under the promise 2",
+  "Bloom FP 0.017637 (m=100 k=3 n=10); zero false negatives",
+  "2 proper crossings at (2,2) and (1,1); the touch at (1,3) is not counted",
+  "gcd(89,55) = 1 in 9 steps \u2014 the number-theory family",
+  "family: approximation; technique: MST walk + shortcut; promise: ratio 1.5 on square maps",
+  "true bill 31; charge 3 \u00d7 16 = 48; jar ends at 17 \u2014 amortized 3",
+  "set cover 2 of 4 \u2014 {1,2,3,4} then {3,4,5,6}; 2 is optimal here",
+  "with loops: NP-hard \u2014 refuse the polytime hunt; offer exhaustive or approximation honestly"
+ ],
+ "termNames": [
+  "recognition",
+  "the catalog",
+  "family",
+  "witness problem",
+  "technique",
+  "cost promise"
+ ],
+ "tableShapes": [
+  [
+   4,
+   12
+  ]
+ ],
+ "words": 7702
+}

@@ -1,0 +1,11 @@
+
+
+export const chapter10: Chapter = {
+  number: 10,
+  slug: 'the-synthesis-and-the-doorstep',
+  title: 'The Synthesis and the Doorstep',
+  summary:
+    'The book folded into one page: the algorithm map with costs (eleven family rows, one representative register and one honest cost cell each, from the mergesort recurrence 17/49/129 through the FFT race 102.4x), the catalog craft of recognising the family (the shape-family-technique-cost flowchart and twelve brute-forced witness problems), and the two doorsteps — the limits handed to Theory of Computation (the exponential census, the 30-check verification witness, Cook-Levin 1971 and Karp 1972) and the data-bearing cousins named for Machine Learning — with the book\u2019s own closing census: 44 lessons over 10 chapters, the four poles kept whole.',
+  status: 'complete',
+  lessons: [lesson11, lesson12, lesson13],
+}

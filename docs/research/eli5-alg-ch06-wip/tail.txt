@@ -1,0 +1,20 @@
+
+// ---------------------------------------------------------------------------
+// Chapter 6 export (COMPLETE 4 of 4 — the honest RUN 76 close)
+// ---------------------------------------------------------------------------
+
+export const chapter6: Chapter = {
+  number: 6,
+  slug: 'graph-algorithms',
+  title: 'Graph Algorithms',
+  summary: 'The graph block closes on its four questions: BFS and DFS\'s discovery discipline (the level ledger 1/2/3/2, the interval clock, the DAG certificate), MST\'s cut and cycle properties (cost 32 both instruments agree), shortest paths\' three instruments (Dijkstra\'s settle seal with the 7-improvement/8-scan census and the route at 11, Bellman-Ford\'s 3-changing-pass ripple over the -8 trap with every wrong answer short by exactly 7, Floyd-Warshall\'s 48-cell all-pairs census), and maximum flow (Edmonds-Karp\'s 7+6+1+3 = 17 on BFS shortest-first, the residual\'s undo arrows, and all 8 cuts enumerated with the unique minimum {s,a,b,c}|{t} at 17 — max-flow = min-cut priced). Dynamic programming waits behind the door.',
+  status: 'complete',
+  lessons: [
+  lesson61,
+  lesson62,
+  lesson63,
+  lesson64,
+  ],
+  plannedLessons: [
+  ],
+}

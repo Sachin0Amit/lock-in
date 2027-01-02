@@ -1,0 +1,126 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Algorithms — chapter 7 "Dynamic Programming" (CLOSED COMPLETE
+ * 4 of 4 by the CS RUN 77 swarm, 2026-12-29, the scheduled 01:05 IST
+ * Tue fire, under the whole-chapter cadence). Seat 7.2 'From Recursion
+ * to Tables' landed via the swarm agent (the one seat of the wave that
+ * survived — 11 launches now across RUNS 75-77); seats 7.1, 7.3 and 7.4
+ * were carried whole by the orchestrator direct-write fallback on the
+ * banked specs, exactly as RUNS 75-76 carried their wave-dead seats.
+ * Keys [0,1,2,4,3] / [0,1,4,3,2] / [0,2,1,4,3] / [0,2,3,1,4] seated FREE
+ * vs the 477-lesson live bank by pin_check_alg7.py 74/74 ALL GREEN
+ * (all-distinct digit class, pairwise distinct).
+ *
+ * PROVENANCE (SOURCE_LOG cs-alg-ch07-ground): CLRS 3e ch.15 Dynamic
+ * Programming (Drive cs-22 re-downloaded, PDF pp. 363-400 = book pp.
+ * 342-379, 78,327 chars extracted to docs/research/algo-ch07-wip/
+ * clrs3e-ch15-ref.txt — 15.1 rod cutting, 15.2 matrix-chain, 15.3 the
+ * two characteristics, 15.4 LCS) + the GATE CSE dynamic-programming web
+ * pole. STUDY-NEVER-REPRODUCE: every register below is OUR OWN engine
+ * output (pin_check_alg7.py, 74/74 ALL GREEN before any prose).
+ *
+ * SEAT 7.1 pinned registers: naive census C(n)=1+C(n-1)+C(n-2),
+ * C(0..6)=[1,1,3,5,9,15,25], C(10)=177, C(15)=1973, C(20)=21891,
+ * C(25)=242785, C(30)=2692537; fib(6) tree multiplicity k=0..6 =
+ * [5,8,5,3,2,1,1]; fib(2) invoked 34x inside fib(10); memo calls
+ * 2n-1 (11/19/59 at n=6/10/30); distinct subproblems n+1; bottom-up
+ * additions n-1; ratios 177/19≈9.3 and 2692537//59=45636; growth
+ * ≈1.62x/step.
+ *
+ * SEAT 7.2 pinned registers: prices p1..p10=[1,5,8,9,10,17,17,20,24,30];
+ * revenues r1..r10=[1,5,8,10,13,17,18,22,25,30]; splits
+ * s1..s10=[1,2,3,2,2,6,1,2,3,10]; reconstructions 9→(3,6)=25, 8→(2,6)=22,
+ * 7→(1,6)=18, 10→(10)=30; n=4 → p2+p2=10; naive calls T(n)=2^n
+ * (T1..T10=[2,4,8,16,32,64,128,256,512,1024]); bottom-up inner loops
+ * n(n+1)/2 (55 at n=10); per-inch best for n=6 is the 6-inch piece.
+ *
+ * SEAT 7.3 pinned registers: LCS riverbed(8)×driver(6) → 'river' (5),
+ * cells 63, comparisons 48; LCS(station,saint)=4 ('sain'); MCM
+ * p=(20,15,40,10,25,5,30), m[1,2]=12000, m[2,3]=6000, m[1,6]=10750,
+ * parens ((A1(A2(A3(A4A5))))A6), cells 15, split trials 35, L2R 30500,
+ * worst 79750, 41 distinct costs; knapsack W=11, items A(2,7) B(3,11)
+ * C(5,16) D(7,24) E(4,14), optimum 38={D,E} at weight 11, cells 72,
+ * K[4][11]=35, E\'s lift +3.
+ *
+ * SEAT 7.4 pinned registers: coins {1,3,4} → T[0..8]=[0,1,2,1,1,2,2,2,2],
+ * greedy on 6 = 3 coins (4+1+1) vs DP 2 (3+3), greedy ties on 7;
+ * LIS [5,2,8,6,3,9] → L=[1,1,2,2,2,3], witness 5→8→9, ties 2→6→9 and
+ * 2→3→9, comparisons 15; state census fib 31 / rod 10 / LCS 63 / MCM 21
+ * / pack 72 / coins 9 / LIS 6 with work Θ(n) Θ(n²) Θ(mn) Θ(n³) Θ(nW)
+ * Θ(A·k) Θ(n²).
+ */
+
+/* =================================================================== */
+
+
+/* ================================================================== */
+/* 7.1 OVERLAPPING SUBPROBLEMS: THE DISEASE — PART A (opening: hook,   */
+/* terms, definition, the fib(6) tree witness and its multiplicity     */
+/* ledger). All numbers come from SEAT 7.1\'s pinned register in        */
+/* COMMON_SPEC.md (pin_check_alg7.py, 74/74 ALL GREEN).                */
+/* ================================================================== */
+
+/* Body figure — the naive fib(6) call tree with repeats highlighted. */
+function fib71aTreeSvg(): string {
+  // programmatic DFS layout of the naive fib(6) tree — 31 calls, 8 leaves,
+  // first-meeting blue vs repeat purple (multiplicity register 5,8,5,3,2,1,1)
+  const nodes: Array<{ k: number; x: number; y: number; d: number; rep: boolean }> = []
+  const edges: Array<[number, number]> = []
+  let leafCursor = 0
+  const seen = new Set<number>()
+  const build = (k: number, d: number, parent: number): number => {
+    const idx = nodes.length
+    const rep = seen.has(k)
+    seen.add(k)
+    nodes.push({ k, x: 0, y: 40 + d * 44, d, rep })
+    if (parent >= 0) edges.push([parent, idx])
+    if (k < 2) {
+      nodes[idx].x = 40 + leafCursor * 56
+      leafCursor++
+    } else {
+      const l = build(k - 1, d + 1, idx)
+      const r = build(k - 2, d + 1, idx)
+      nodes[idx].x = (nodes[l].x + nodes[r].x) / 2
+    }
+    return idx
+  }
+  build(6, 0, -1)
+  let s = '<svg viewBox="0 0 800 400" role="img" aria-label="The naive call tree for fibonacci of 6. Blue bubbles are first meetings, purple bubbles are repeats. Fibonacci of 6 sits at the top, calls 5 and 4, and the tree fans out until 31 bubbles stand on 6 rows. Small numbers like 0 and 1 appear again and again near the bottom." font-family="ui-sans-serif, system-ui, sans-serif">'
+  s += '<rect x="6" y="6" width="788" height="388" rx="12" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>'
+  for (const [a, b] of edges) {
+    const xa = nodes[a].x, ya = nodes[a].y, xb = nodes[b].x, yb = nodes[b].y
+    const ymid = ya + 20
+    s += '<path d="M ' + xa + ' ' + (ya + 12) + ' C ' + xa + ' ' + ymid + ', ' + xb + ' ' + ymid + ', ' + xb + ' ' + (yb - 12) + '" fill="none" stroke="#e2e8f0" stroke-width="1.6"/>'
+  }
+  for (const n of nodes) {
+    s += '<circle cx="' + n.x + '" cy="' + n.y + '" r="13" fill="' + (n.rep ? '#e2e8f0' : '#2563eb') + '" stroke="' + (n.rep ? '#7c3aed' : '#2563eb') + '" stroke-width="1.6"/>'
+    s += '<text x="' + n.x + '" y="' + (n.y + 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="' + (n.rep ? '#7c3aed' : '#ffffff') + '">' + n.k + '</text>'
+  }
+  s += '<circle cx="40" cy="372" r="7" fill="#2563eb"/><text x="54" y="376" font-size="10.5" fill="#334155">first meeting</text>'
+  s += '<circle cx="170" cy="372" r="7" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/><text x="184" y="376" font-size="10.5" fill="#334155">a repeat — the disease</text>'
+  s += '</svg>'
+  return s
+}
+
+/* Body figure — the multiplicity ledger as a bar row chart. */
+function fib71aMultSvg(): string {
+  const labs = ['fib(0)', 'fib(1)', 'fib(2)', 'fib(3)', 'fib(4)', 'fib(5)', 'fib(6)']
+  const vals = [5, 8, 5, 3, 2, 1, 1]
+  const cols = ['#dc2626', '#dc2626', '#dc2626', '#7c3aed', '#7c3aed', '#2563eb', '#2563eb']
+  let s = '<svg viewBox="0 0 840 300" role="img" aria-label="How many times each helper runs inside the naive tree for fibonacci of 6. Fibonacci of 1 is the worst hurt, asked 8 times. Fibonacci of 0 is asked 5 times and fibonacci of 2 also 5 times. Fibonacci of 5 and fibonacci of 6 are asked once each." font-family="ui-sans-serif, system-ui, sans-serif">'
+  s += '<rect x="6" y="6" width="828" height="288" rx="12" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>'
+  s += '<text x="36" y="44" font-size="12.5" font-weight="700" fill="#334155">the multiplicity ledger for the fib(6) tree — calls of each helper</text>'
+  const rowY0 = 60
+  for (let i = 0; i < labs.length; i++) {
+    const y = rowY0 + i * 30
+    s += '<text x="120" y="' + (y + 14) + '" text-anchor="end" font-size="11.5" fill="#334155">' + labs[i] + '</text>'
+    const w = vals[i] * 78
+    s += '<rect x="132" y="' + y + '" width="' + w + '" height="20" rx="5" fill="' + cols[i] + '"/>'
+    s += '<text x="' + (132 + w + 12) + '" y="' + (y + 14) + '" font-size="12" font-weight="700" fill="#334155">' + vals[i] + '</text>'
+  }
+  s += '<text x="36" y="276" font-size="11" font-weight="700" fill="#dc2626">25 calls total — but only 7 different questions live in this tree</text>'
+  s += '</svg>'
+  return s
+}
+

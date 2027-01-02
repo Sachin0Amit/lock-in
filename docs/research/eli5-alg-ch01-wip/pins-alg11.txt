@@ -1,0 +1,75 @@
+lesson_1.1
+{
+ "number": "1.1",
+ "title": "What an Algorithm Owes",
+ "id": "alg-what-an-algorithm-owes",
+ "prereq": [],
+ "sources": [
+  "cs-alg-clrs3e-ch1-2",
+  "cs-alg-skiena3e-ch1"
+ ],
+ "concepts": [
+  "A procedure is not yet an algorithm \u2014 the shelf hunt as the opening scene",
+  "The definition census: a well-defined computational procedure, input to output",
+  "Problem versus instance versus correct \u2014 halts with the right output on EVERY instance",
+  "The five-property census: finiteness, definiteness, input, output, effectiveness",
+  "The first priced example: the linear scan 16 looks versus the halving scan 5",
+  "Algorithms as a technology: the two-laptops pricing, the method beats the machine",
+  "Sorting as the book's running problem"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>callout>para>heading>para>callout>para>para>para>callout>para>figure>para>list>para>para>callout>heading>para>para>algorithm>para>figure>example>para>callout>para>heading>para>para>para>para>table>para>para>para>figure>example>para>callout>para>para>callout>heading>para>para>callout>para>para>para>para>heading>para>para>para>para>callout>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 37,
+  "callout": 9,
+  "figure": 3,
+  "list": 1,
+  "algorithm": 1,
+  "example": 2,
+  "table": 1,
+  "terms": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "3b6281e55632de3b",
+  "8e9c51e0f68b3666",
+  "bde54186b306c4dc"
+ ],
+ "quizKeys": [
+  0,
+  2,
+  4,
+  0,
+  1
+ ],
+ "exerciseAnswers": [
+  "Linear: 16 looks; halving: 5 looks \u2014 the ladder 16 \u2192 8 \u2192 4 \u2192 2 \u2192 1.",
+  "On 8 titles: linear 8 looks, halving 4. Censuses: 16 vs 5 on the full shelf, 8 vs 4 on the half-size shelf.",
+  "fast + quadratic 0.1 s \u00b7 slow + quadratic 1.0 s \u00b7 slow + n lg n 1.30 ms \u00b7 fast + n lg n 0.13 ms.",
+  "(i) fails finiteness; (ii) fails definiteness; (iii) fails effectiveness.",
+  "fast + quadratic 1,000 s (seventeen minutes); slow + n lg n 190 ms; quadratic on the slow laptop would be 10,000 s.",
+  "Correct means halting with the right output on every instance; the halving hunt is correct only under the sorted-input condition, and on this unsorted instance it reports a false absence."
+ ],
+ "termNames": [
+  "algorithm",
+  "computational problem",
+  "instance",
+  "correct algorithm",
+  "incorrect algorithm",
+  "finiteness",
+  "definiteness",
+  "input",
+  "output",
+  "effectiveness",
+  "efficiency as a technology"
+ ],
+ "tableShapes": [
+  [
+   4,
+   4
+  ]
+ ],
+ "words": 7833
+}

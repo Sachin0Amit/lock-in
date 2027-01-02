@@ -1,0 +1,103 @@
+lesson_9.1
+{
+ "number": "9.1",
+ "title": "Amortized Analysis: the Three Methods",
+ "id": "alg-amortized-analysis-the-three-methods",
+ "prereq": [
+  "alg-asymptotic-notation-priced",
+  "alg-hashing-randomized-analysis"
+ ],
+ "sources": [
+  "cs-alg-ch09-ground"
+ ],
+ "concepts": [
+  "amortized analysis",
+  "aggregate method",
+  "accounting method",
+  "potential method",
+  "dynamic table",
+  "binary counter"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>para>para>terms>callout>heading>para>para>algorithm>para>figure>table>callout>heading>para>callout>equation>derivation>para>para>figure>example>para>heading>para>para>callout>para>table>figure>para>para>para>para>callout>heading>para>para>callout>para>equation>derivation>para>para>para>table>example>figure>para>para>para>heading>para>para>algorithm>para>para>table>figure>para>para>para>terms>para>para>para>figure>heading>para>table>callout>para>list>callout>para>para>callout>para>callout>callout>callout>formula>formula>formula>formula>formula>formula>formula>quiz>exercises",
+ "blockCounts": {
+  "para": 42,
+  "terms": 2,
+  "callout": 12,
+  "heading": 6,
+  "algorithm": 2,
+  "figure": 6,
+  "table": 5,
+  "equation": 2,
+  "derivation": 2,
+  "example": 2,
+  "list": 1,
+  "formula": 7,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "9b716640e18f2f65",
+  "c4f7c7994ca2fca7",
+  "8378af39e3fa00a5",
+  "636e30b365589bef",
+  "87d83d8981e29ce6",
+  "09edc88d36c9447e"
+ ],
+ "quizKeys": [
+  0,
+  1,
+  4,
+  4,
+  3
+ ],
+ "exerciseAnswers": [
+  "doubling inserts [2, 3, 5, 9], moving 1, 2, 4 and 8 toys: 15 moves",
+  "total cost 31, so 31/16 = 1.9375 steps per insert",
+  "credit 9 after 8 inserts and 17 after 16 inserts",
+  "flips [16, 8, 4, 2] = 30, so 1.875 flips per increment",
+  "amortized cost 9 + (2 \u2212 8) = 3",
+  "valid, because the potential never falls below its starting value of -1",
+  "36 steps against 15 steps: 4.5 against 1.875 steps per insert",
+  "with charge 2 the bank reaches \u22122 at the fifth insert, so the scheme is invalid",
+  "total cost at most 3n \u2212 3, hence less than 3n, and amortized cost below 3 for every n",
+  "amortized cost 2 for 0111 \u2192 1000 and 0 for the rollover 1111 \u2192 0000",
+  "both saved 17; the potential shows 16 only because it started at -1",
+  "flips [32, 16, 8, 4, 2] = 62, amortized 1.9375, worst single increment 5 flips"
+ ],
+ "termNames": [
+  "Amortized analysis",
+  "Actual cost",
+  "Amortized cost",
+  "Sequence of operations",
+  "Worst-case cost",
+  "Binary counter",
+  "Bit flip",
+  "Carry-out",
+  "Rollover",
+  "Bound"
+ ],
+ "tableShapes": [
+  [
+   6,
+   17
+  ],
+  [
+   4,
+   17
+  ],
+  [
+   6,
+   17
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   5,
+   3
+  ]
+ ],
+ "words": 7391
+}

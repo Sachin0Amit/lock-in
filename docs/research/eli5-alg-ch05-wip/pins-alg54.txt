@@ -1,0 +1,92 @@
+lesson_5.4
+{
+ "number": "5.4",
+ "title": "Hashing as a Randomized Analysis",
+ "id": "alg-hashing-randomized-analysis",
+ "prereq": [
+  "alg-augmenting-os-intervals"
+ ],
+ "sources": [
+  "cs-alg-clrs3e-ch11-14",
+  "cs-alg-sedgewick4e-ch3",
+  "cs-alg-mit-6.006-l4"
+ ],
+ "concepts": [
+  "The comparison floor attacked: hashing computes the slot from the key's value \u2014 the decision-tree law ceil lg(n+1) no longer applies",
+  "The progression register 7, 15, 23, 31, 39, 47, 55: division m = 8 rains all seven keys into slot 7; m = 7 (prime) spreads them perfectly \u2014 the prime-table law priced",
+  "The multiplicative method at A = (sqrt(5)-1)/2, m = 8: slots [2,2,1,1,0,0,7] \u2014 four distinct; the golden constant does not cure this register",
+  "The universal family h_{a,b}(k) = ((a\u00b7k + b) mod 17) mod 6 on keys [2,5,10,14]: 272 functions, expected collision pairs 12/17 = 0.705882 <= C(4,2)/m = 1, 112 zero-collision functions, 0 collapses",
+  "The exact chaining census (n = 6, m = 4, all 4\u2076 = 4096 assignments): E[unsuccessful probes] = 2.5, E[successful probes per key] = 1.625, E[max chain] = 2.818359375",
+  "The occupancy census: E[max load] = 2.408179012 at n = m = 6 exact; the frame lg n/lg lg n reads 3.004472 at 1000, 4.610671 at 10\u2076, 6.105410 at 10\u2079 against comparison floors 10/20/30 \u2014 expectation, never guarantee"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>para>figure>terms>equation>heading>para>para>example>para>formula>heading>para>figure>example>table>para>para>callout>formula>para>para>heading>para>para>table>figure>para>para>callout>heading>para>equation>para>example>para>figure>derivation>heading>para>figure>derivation>derivation>para>heading>para>derivation>figure>para>para>formula>formula>formula>para>heading>para>table>para>para>callout>para>quiz>exercises>callout",
+ "blockCounts": {
+  "heading": 8,
+  "para": 28,
+  "figure": 6,
+  "terms": 1,
+  "equation": 2,
+  "example": 3,
+  "formula": 5,
+  "table": 3,
+  "callout": 4,
+  "derivation": 4,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "c2cbe20c0e7355e8",
+  "f158297056109267",
+  "ebd3a541d3957d9b",
+  "572f123e52b2943c",
+  "e9d255bb1af93df5",
+  "33863590e1dcec25"
+ ],
+ "quizKeys": [
+  1,
+  3,
+  4,
+  2,
+  0
+ ],
+ "exerciseAnswers": [
+  "7, 7 and 7 \u2014 all three land in slot 7; the progression shares its remainder with the modulus.",
+  "\u03b1 = 1 and 2 expected probes; \u03b1 = 1.5 and 2.5 expected probes \u2014 the census value 2.5 confirmed exactly.",
+  "h(55) = \u230a8 \u00d7 0.991869381244220\u230b = \u230a7.934955049953760\u230b = 7.",
+  "272 functions; any fixed pair collides with probability at most 1/6 \u2014 the census reads 2/17 \u2248 0.117647 per pair.",
+  "slots 0, 1, 2, 3, 4, 5, 6 \u2014 one key each, zero collisions at m = 7.",
+  "slots [0, 3, 1, 2] \u2014 zero collisions; one of the 112 collision-free members of the 272.",
+  "2.5 unsuccessful and 1.625 successful \u2014 both matched exactly by the 4096-assignment census.",
+  "0.693151 expected colliding pairs \u2014 the expected-pairs quantity is the pinned, quotable census.",
+  "E[pairs] \u2264 C(|X|, 2)/m by definition plus linearity; the census verifies 12/17 = 0.705882 \u2264 1 on all 272 functions.",
+  "A fixed h can be adversarially piled; a random (a, b) draw caps ANY fixed register at expected pairs \u2264 C(|X|, 2)/m \u2014 12/17 = 0.705882 on the witness.",
+  "frame 3.004472 / 4.610671 / 6.105410 expected against floors 10 / 20 / 30 guaranteed \u2014 expectation versus guarantee, priced at three sizes.",
+  "E[max load] = \u0398(lg n / lg lg n): exact 2.408179012 at n = m = 6, sampled 3.004472 / 4.610671 / 6.105410 \u2014 an expectation, not a guarantee."
+ ],
+ "termNames": [
+  "hash function",
+  "direct addressing",
+  "load factor alpha",
+  "collision",
+  "simple uniform hashing",
+  "universal family",
+  "chaining",
+  "occupancy"
+ ],
+ "tableShapes": [
+  [
+   3,
+   7
+  ],
+  [
+   5,
+   7
+  ],
+  [
+   3,
+   3
+  ]
+ ],
+ "words": 11283
+}

@@ -1,0 +1,81 @@
+lesson_1.4
+{
+ "number": "1.4",
+ "title": "Modeling: from Story to Structure",
+ "id": "alg-modeling-story-to-structure",
+ "prereq": [
+  "alg-computational-thinking"
+ ],
+ "sources": [
+  "cs-alg-clrs3e-ch1-2",
+  "cs-alg-skiena3e-ch1"
+ ],
+ "concepts": [
+  "Skiena's discipline: the algorithm is the easy part \u2014 the modeling is the craft",
+  "The combinatorial-objects census: permutations, subsets, trees, graphs, points, polygons, strings, sets",
+  "Recursive descriptions need basis cases \u2014 the empty set, the single vertex, the triangle, the empty string",
+  "The film festival modelled as intervals: earliest-end 4 of 8 against the longest-film trap 2 of 8",
+  "The exam clash modelled as a graph: two triangles, three exam slots forced",
+  "The courier story modelled as a permutation question \u2014 120 orderings at 6 stops"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>callout>para>para>heading>para>table>para>para>para>figure>para>callout>para>list>para>callout>para>terms>heading>para>table>para>para>para>example>algorithm>figure>para>para>heading>para>table>para>para>example>figure>para>para>heading>para>para>equation>para>para>example>formula>heading>para>para>para>list>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 31,
+  "callout": 4,
+  "table": 3,
+  "figure": 3,
+  "list": 2,
+  "terms": 1,
+  "example": 3,
+  "algorithm": 1,
+  "equation": 1,
+  "formula": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "4396e10d4a4715df",
+  "1f792a51bab6d718",
+  "60b576002d657f63"
+ ],
+ "quizKeys": [
+  3,
+  4,
+  0,
+  2,
+  3
+ ],
+ "exerciseAnswers": [
+  "(a) permutation; (b) subset \u2014 of intervals on a line; (c) graph \u2014 vertices are subjects, edges are shared students.",
+  "Permutations: delete the first element, renumbering; basis the empty set. Strings: delete the first character; basis the empty string. Polygons: split by an internal chord; basis the triangle.",
+  "The longest-first slate is Granite Peak and High Tide \u2014 2 of 8 films.",
+  "The earliest-end slate: Crimson Tide, Blue Umbrella, Dune Sea, High Tide \u2014 4 of 8.",
+  "Five edges; Biology\u2019s adjacency is Chemistry, Maths, Physics; triangles Biology-Chemistry-Maths and Biology-Chemistry-Physics; three slots forced and sufficient.",
+  "120 orderings at six places \u2014 brute-forceable; 254,251,200 already at fifty \u2014 hopeless; the difficulty was fixed by the object at the naming.",
+  "A permutation carries no pairwise clash facts; the graph carries exactly those facts \u2014 and exhibits the two triangles that force three slots."
+ ],
+ "termNames": [
+  "Modelling",
+  "Combinatorial object",
+  "Trigger words",
+  "Decomposition rule",
+  "Basis case"
+ ],
+ "tableShapes": [
+  [
+   3,
+   8
+  ],
+  [
+   4,
+   8
+  ],
+  [
+   2,
+   5
+  ]
+ ],
+ "words": 8499
+}

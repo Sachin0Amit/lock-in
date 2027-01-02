@@ -1,0 +1,74 @@
+lesson_8.3
+{
+ "number": "8.3",
+ "title": "Randomized Algorithms: the Hiring Analysis",
+ "id": "alg-randomized-algorithms-the-hiring-analysis",
+ "prereq": [
+  "alg-the-greedy-idea-and-its-proof-duty"
+ ],
+ "sources": [
+  "cs-alg-ch08-clrs-ch05",
+  "cs-alg-ch08-gate-cse-greedy"
+ ],
+ "concepts": [
+  "The best-so-far hiring policy hires candidate i exactly when i is the best of the first i arrivals \u2014 probability 1/i by pure symmetry",
+  "The indicator trick: flags X_i per day, summed by linearity of expectation with NO independence needed",
+  "E[hires] = H_n: H_8 = 761/280 = 2.717857, H_10 = 7381/2520 = 2.928968, H_100 = 5.187378 \u2014 the ln n crawl",
+  "The bill ladder at ci=1, ch=4, n=8: best 12, expected 18.871429, worst 40 \u2014 all 28 of the gap lives in the hire column",
+  "The worst order is 1 of 40320 equally likely shuffles \u2014 probability 0.000025, a 1-in-40,320 tail",
+  "The seeded census (778899, 100k weeks): mean 2.712810 vs theory 2.717857; the hump sits at 2-3 hires"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>heading>para>figure>para>heading>terms>callout>heading>para>figure>heading>para>figure>derivation>para>figure>callout>figure>para>heading>para>figure>para>callout>heading>list>callout>callout>formula>formula>formula>formula>heading>quiz>heading>exercises",
+ "blockCounts": {
+  "para": 10,
+  "heading": 8,
+  "figure": 6,
+  "terms": 1,
+  "callout": 5,
+  "derivation": 1,
+  "list": 1,
+  "formula": 4,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "5a96bbf9af06bce5",
+  "e4385e43468d199d",
+  "9e454fe299d738ff",
+  "e9c76cf5fa0c35ff",
+  "e21c6fd16ef93e21",
+  "2ab6b654f7af3206"
+ ],
+ "quizKeys": [
+  0,
+  1,
+  4,
+  0,
+  2
+ ],
+ "exerciseAnswers": [
+  "H_4 = 25/12; H_8 = 761/280",
+  "no predecessor exists \u2014 the seed hire is certain",
+  "days 1, 3, 5, 6, 7, 8 \u2014 six hires, bill 32",
+  "8! = 40320; P = 1/40320 = 0.000025",
+  "761/280 = 2.717857",
+  "no \u2014 the law prices rank-events only; other rules need their own analysis",
+  "the entire 28 of gap lives in the hire column",
+  "the terms shrink; the sum trails the natural log",
+  "a bijection slides candidate i through i positions; exactly one wins",
+  "the switch price is ch > (n+1)\u00b7ci/H_n \u2248 3.31 at n = 8, ci = 1",
+  "a mean of 2.48 carries Poisson noise; one hit is ordinary",
+  "redefine the flags per rule; H_n is the unfrozen ceiling"
+ ],
+ "termNames": [
+  "randomized algorithm",
+  "expected value",
+  "indicator variable",
+  "harmonic number",
+  "linearity of expectation",
+  "uniform random order"
+ ],
+ "tableShapes": [],
+ "words": 3441
+}

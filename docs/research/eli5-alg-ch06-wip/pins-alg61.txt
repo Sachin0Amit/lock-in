@@ -1,0 +1,86 @@
+lesson_6.1
+{
+ "number": "6.1",
+ "title": "BFS and DFS: the Discovery Discipline",
+ "id": "alg-bfs-dfs-discovery-discipline",
+ "prereq": [],
+ "sources": [
+  "cs-alg-clrs3e-ch22-26",
+  "cs-alg-sedgewick4e-ch4"
+ ],
+ "concepts": [
+  "The graph block's frame: the Data Structures shelf owns storage; this book prices the ALGORITHMS on it",
+  "BFS's queue discipline: level ledger 1/2/3/2 from web on the service mesh U, distances are shortest, tree = V-1 = 7",
+  "The honest all-pairs census: ecc(web) = 3 but the diameter is 4 (mail-cdn) \u2014 one BFS never prices a diameter",
+  "DFS's clock: D1 stamped to 16 ticks = 2V, the interval chart, and the nesting law d[u] < d[v] < f[v] < f[u]",
+  "The four-case edge census: D1 reads 3 tree / 0 back / 0 forward / 6 cross \u2014 the DAG certificate",
+  "The acyclicity theorem priced both ways: D2's back edge c3-c1 catches the cycle; the topological ladder reads off decreasing finish"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>callout>para>figure>heading>para>para>figure>para>callout>para>callout>para>para>algorithm>table>para>callout>para>heading>para>para>figure>para>figure>heading>para>figure>para>callout>heading>para>figure>para>callout>para>algorithm>table>para>callout>para>para>para>table>callout>para>para>para>para>para>heading>example>example>example>terms>formula>formula>formula>callout>heading>exercises>quiz",
+ "blockCounts": {
+  "para": 28,
+  "callout": 9,
+  "figure": 6,
+  "heading": 6,
+  "algorithm": 2,
+  "table": 3,
+  "example": 3,
+  "terms": 1,
+  "formula": 3,
+  "exercises": 1,
+  "quiz": 1
+ },
+ "svgAndImageHashes": [
+  "7b7cb330e45042b1",
+  "f3122f9eaa73b905",
+  "b8ad2a46ff205158",
+  "288a8f30f5a3027e",
+  "30dd0af899982512",
+  "4bbacc12d806fe81"
+ ],
+ "quizKeys": [
+  4,
+  2,
+  0,
+  3,
+  2
+ ],
+ "exerciseAnswers": [
+  "api 1, cache 2, mail 3, worker 3.",
+  "7 edges \u2014 every connected spanning tree on V = 8 vertices carries V \u2212 1 = 7.",
+  "Tree: bundle\u2192deploy, docs\u2192test, fmt\u2192types; cross: codegen\u2192bundle, lint\u2192docs, lint\u2192types, test\u2192bundle, types\u2192codegen, types\u2192test.",
+  "lint d 15 f 16; types d 12 f 13.",
+  "[api, cdn] \u2192 [cdn, auth, cache, db].",
+  "Cross \u2014 docs finished (f 10) before lint was even discovered (d 15).",
+  "lint, fmt, types, docs, test, codegen, bundle, deploy.",
+  "Sum of degrees 18 = 2 \u00d7 9 edges.",
+  "Every edge satisfies f[v] < f[u], so decreasing-finish order is topological.",
+  "Undirected DFS finds only tree edges (WHITE strikes) and back edges (GRAY strikes); forward/cross need finished targets, which first examination never supplies.",
+  "The diameter is 4 (pair mail\u2013cdn); 3 was ecc(web), one source's eccentricity.",
+  "V + 2E = 26 touches on U's lists against V\u00b2 = 64 matrix cells."
+ ],
+ "termNames": [
+  "breadth-first search (BFS)",
+  "depth-first search (DFS)",
+  "discovery and finish times",
+  "back edge",
+  "topological order",
+  "cross edge"
+ ],
+ "tableShapes": [
+  [
+   4,
+   8
+  ],
+  [
+   4,
+   8
+  ],
+  [
+   3,
+   6
+  ]
+ ],
+ "words": 7205
+}

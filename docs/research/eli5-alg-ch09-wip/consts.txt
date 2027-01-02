@@ -1,0 +1,76 @@
+export const lesson01: Lesson = {
+  id: 'alg-amortized-analysis-the-three-methods',
+  number: '9.1',
+  title: 'Amortized Analysis: the Three Methods',
+  concepts: ['amortized analysis', 'aggregate method', 'accounting method', 'potential method', 'dynamic table', 'binary counter'],
+  objectives: ['price a sequence of costly operations by its amortized cost and say why the total is the only promise', 'run the aggregate method on the 16-insert dynamic table and derive the 31/16 = 1.9375 bound', 'run the accounting method with charge 3 and show the credit bank never dips below 2', 'run the potential method with Phi = 2n - m and prove every amortized cost is exactly 3', 'count binary-counter flips for 16 increments ([16,8,4,2] = 30) and price the worst single increment', 'choose among the three methods for a new structure and justify the choice'],
+  prerequisites: ['alg-asymptotic-notation-priced', 'alg-hashing-randomized-analysis'],
+  sources: ['cs-alg-ch09-ground'],
+  blocks: [...blocks01a, ...blocks01b, ...blocks01c],
+}
+
+export const lesson02: Lesson = {
+  id: 'alg-string-matching-kmp-and-rabin-karp',
+  number: '9.2',
+  title: 'String Matching: KMP and Rabin-Karp',
+  concepts: ['string matching', 'naive scan', 'prefix function', 'Knuth-Morris-Pratt', 'Rabin-Karp', 'rolling hash'],
+  objectives: ['count naive-scan comparisons on a witness text and explain the quadratic worst case', 'build the prefix-function table of a pattern by hand and read each entry as a safe slide', 'trace the KMP search on a witness (shift 2, 10 comparisons, 1 fall-back) and state the linear-time theorem', 'compute a Horner hash and roll it forward with the drop-add rehash identity', 'predict and explain Rabin-Karp false hits on a small modulus witness', 'choose between KMP and Rabin-Karp for a given matching task and say why'],
+  prerequisites: ['alg-binary-search-minimal', 'alg-hashing-randomized-analysis'],
+  sources: ['cs-alg-ch09-ground'],
+  blocks: [...blocks02a, ...blocks02b, ...blocks02c],
+}
+
+export const lesson03: Lesson = {
+  id: 'alg-the-number-theoretic-toolkit-euclid-sieve-fast-exponentiation',
+  number: '9.3',
+  title: 'The Number-Theoretic Toolkit: Euclid, Sieve, Fast Exponentiation',
+  concepts: ['Euclid gcd algorithm', 'sieve of Eratosthenes', 'fast modular exponentiation', 'trial division', 'Euler phi', 'modular arithmetic'],
+  objectives: ['run Euclid on a pair and record every remainder step (gcd(1071, 462) = 21 in 3 steps)', "explain why consecutive Fibonacci numbers are Euclid's worst family (89, 55 -> 9 steps)", 'sieve to 120 and account for the 30 primes and 89 crossings', 'compute $3^{100}$ mod 1e9+7 by square-and-multiply and count the 3 multiplications and 7 squarings', 'factor small integers by trial division and prove primality up to a bound', 'compute Euler phi(100) = 40 and connect the toolkit to its crypto doorstep'],
+  prerequisites: ['alg-asymptotic-notation-priced', 'alg-hashing-randomized-analysis'],
+  sources: ['cs-alg-ch09-ground'],
+  blocks: [...blocks03a, ...blocks03b, ...blocks03c],
+}
+
+export const lesson04: Lesson = {
+  id: 'alg-polynomial-arithmetic-and-the-fft',
+  number: '9.4',
+  title: 'Polynomial Arithmetic and the FFT',
+  concepts: ['polynomial arithmetic', 'point-value representation', 'discrete Fourier transform', 'fast Fourier transform', 'convolution', 'interpolation'],
+  objectives: ['evaluate a polynomial at the 4th roots of unity and read the DFT as sampling', 'multiply polynomials in coefficient form and count the naive multiplications', 'multiply the same polynomials in point-value form via the convolution theorem', 'count FFT butterflies for n = 1024 against the naive $n^{2}$ baseline (102.4x)', 'interpolate a quadratic through three points and check it at a fourth', 'explain the even/odd split that makes the FFT a divide-and-conquer recurrence'],
+  prerequisites: ['alg-recurrences-three-methods', 'alg-divide-idea-checklist'],
+  sources: ['cs-alg-ch09-ground'],
+  blocks: [...blocks04a, ...blocks04b, ...blocks04c],
+}
+
+export const lesson05: Lesson = {
+  id: 'alg-geometric-algorithms-convex-hull-sweep-line-cross-products',
+  number: '9.5',
+  title: 'Geometric Algorithms: Convex Hull, Sweep Line, Cross Products',
+  concepts: ['cross product orientation', 'convex hull', 'Graham scan', 'sweep line', 'point-in-polygon', 'closest pair'],
+  objectives: ['compute cross products to classify turns as left, right or straight', 'run Graham scan on a point set and output the hull in order with its shoelace area', 'test point-in-polygon by ray casting with the half-open rule', 'schedule a sweep line over segments and count true crossings versus endpoint touches', 'compute the closest pair on a small set and cross-reference the divide-and-conquer method', 'choose between the geometric tools for a given spatial task'],
+  prerequisites: ['alg-dc-census-flagships', 'alg-mergesort-quicksort-honestly'],
+  sources: ['cs-alg-ch09-ground'],
+  blocks: [...blocks05a, ...blocks05b, ...blocks05c],
+}
+
+export const lesson06: Lesson = {
+  id: 'alg-approximation-coping-with-np',
+  number: '9.6',
+  title: 'Approximation: Coping with NP',
+  concepts: ['approximation algorithm', 'approximation ratio', 'vertex cover', 'metric TSP', 'set cover', 'knapsack problem'],
+  objectives: ['state an approximation ratio and explain what it promises about nearness', 'derive the 2-approximation for vertex cover from a maximal matching and run it on C5 (ratio 4/3)', 'run the double-tree TSP tour on a square witness (MST 12, tour 24, shortcut 16, ratio 1.5)', 'run greedy set cover on a witness universe and bound its picks by the harmonic law', 'run density-greedy knapsack and say honestly that it carries no constant promise', 'decide when an approximation is the right answer to an NP-hard problem'],
+  prerequisites: ['alg-the-greedy-idea-and-its-proof-duty', 'alg-recognising-dp-in-the-wild'],
+  sources: ['cs-alg-ch09-ground'],
+  blocks: [...blocks06a, ...blocks06b, ...blocks06c],
+}
+
+export const lesson07: Lesson = {
+  id: 'alg-the-doorstep-the-proof-theory',
+  number: '9.7',
+  title: 'The Doorstep: the Proof Theory',
+  concepts: ['P versus NP', 'polynomial verification', 'polynomial reduction', 'Cook-Levin theorem', 'NP-completeness', 'exponential census'],
+  objectives: ['define P and NP in terms of checking versus finding and keep the two directions straight', 'price exponential growth against the polynomial clock with the $2^{n}$ census', 'explain why constants and exponents both matter at the crossover witness', 'sketch a polynomial reduction and count the gadgets it introduces', "state the Cook-Levin theorem and Karp's 1972 census honestly", 'hand the proof theory to Theory of Computation with the map this book built'],
+  prerequisites: ['alg-amortized-analysis-the-three-methods', 'alg-approximation-coping-with-np'],
+  sources: ['cs-alg-ch09-ground'],
+  blocks: [...blocks07a, ...blocks07b, ...blocks07c],
+}

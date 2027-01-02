@@ -1,0 +1,84 @@
+lesson_1.2
+{
+ "number": "1.2",
+ "title": "Correctness Reasoning: Induction and Invariants",
+ "id": "alg-correctness-induction-invariants",
+ "prereq": [
+  "alg-what-an-algorithm-owes"
+ ],
+ "sources": [
+  "cs-alg-clrs3e-ch1-2",
+  "cs-alg-skiena3e-ch1"
+ ],
+ "concepts": [
+  "The proof census: precise statement, assumptions, chain of reasoning, QED",
+  "The loop invariant walk: initialization, maintenance, termination",
+  "The witness array walked state by state \u2014 12 comparisons, 10 shifts",
+  "Induction: the invariant walk is induction on the iteration count",
+  "Recursion as induction turned inward \u2014 decomposition rules and basis cases",
+  "Contradiction: Euclid's unbounded primes with the honest 30031 wording",
+  "The counterexample craft: small decisive witnesses break pretenders"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>callout>list>para>callout>figure>terms>heading>para>algorithm>para>callout>para>para>para>para>callout>example>para>table>para>heading>para>para>derivation>figure>formula>para>para>para>list>para>callout>heading>para>para>para>table>example>para>callout>heading>para>para>list>para>figure>example>para>para>heading>para>para>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 29,
+  "callout": 7,
+  "list": 3,
+  "figure": 3,
+  "terms": 1,
+  "algorithm": 1,
+  "example": 3,
+  "table": 2,
+  "derivation": 1,
+  "formula": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "b6082af539c23fab",
+  "c98b6da7e537930f",
+  "975f4059e9ec3721"
+ ],
+ "quizKeys": [
+  1,
+  0,
+  2,
+  4,
+  0
+ ],
+ "exerciseAnswers": [
+  "2 comparisons \u00b7 1 shift \u2014 the array becomes [28, 33, 47, 55, 91, 12]",
+  "$1 + 2 + \\cdots + 8 = 36 = 8 \\times 9 / 2$",
+  "N = 30,030; N + 1 = 30,031 = 59 \u00d7 509; every remainder is 1 \u2014 a prime factor outside the list",
+  "Nearest neighbour: 58 blocks, versus the optimal 46 \u2014 12 blocks wasted",
+  "j = n + 1 at the end \u2014 the invariant then reads: the entire array is sorted",
+  "58 versus 46 \u2014 the 23-block return is the decisive witness, and the rule is not optimal"
+ ],
+ "termNames": [
+  "proof",
+  "statement",
+  "assumption",
+  "QED marker",
+  "insertion sort",
+  "key",
+  "loop invariant",
+  "initialization",
+  "maintenance",
+  "termination",
+  "induction",
+  "counterexample"
+ ],
+ "tableShapes": [
+  [
+   5,
+   6
+  ],
+  [
+   3,
+   6
+  ]
+ ],
+ "words": 7822
+}

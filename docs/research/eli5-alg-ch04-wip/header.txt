@@ -1,0 +1,109 @@
+
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Algorithms — chapter 4 "Sorting and Selection" (whole-chapter 4-of-4:
+ * CS RUN 71, 2026-12-22). The pins engine ALL GREEN before any prose
+ * (docs/research/algo-ch04-wip/pin_check_alg4.py, 88/88): the comparison
+ * model named and the insertion warm-up priced (5 / 7 / 15 on the sorted
+ * / pi-prefix / reversed lanes with the exact bridge identity
+ * comparisons = inversions + (n−1) − front placements); the inversion
+ * census 3 on [3,1,4,1,5,9] (pairs (3,1),(3,1),(4,1)); the decision-tree
+ * lower bound lg(n!) — lg 4! = 4.5850 → 5, lg 12! = 28.8355 → 29, the
+ * 3-key optimal sort at 3 — with Stirling's census under one bit at
+ * n = 10/100/1000 and the honesty census lg(10⁶!) ≈ 18,488,885 vs 10⁶
+ * counting touches; mergesort's exact census C(n) = n lg n − n + 1 on
+ * the powers of two (1/5/17/49/129) with the odd sizes 3/8/11/14 and
+ * the walk witness [5,2,8,1] at 5; quicksort honestly — the Lomuto walk
+ * [3,6,1,7,2] at 6, the worst W(n) = n(n−1)/2 (15/28 at 6/8), the best
+ * B(4) = 4 / B(7) = 10 / B(8) = 13, the average DP A(8) = 16.9214 with
+ * the closed form 2(n+1)H_n − 4n exact and the finite-n honesty ratio
+ * 0.773 at n = 500; the build-heap sift bill 14 on OUR witness; the
+ * linear-time escape — counting on [4,1,3,4,2,1,0,4] in 13 cell touches
+ * → [0,1,1,2,3,4,4,4], radix LSD on [329,457,657,839,436,720,355] in
+ * three stable passes, bucket's expected census 1 − 1/n = 7/8 at n = 8
+ * against the all-one-bucket quadratic 28; selection — the tournament
+ * ⌈3n/2⌉ − 2 (1/3/4/6/7/9/10 at n = 2..8), the second smallest at
+ * n + ⌈lg n⌉ − 2 (4/7/9), randomized select's DP E(3) = 22/9 with
+ * E(100) = 271.086 < 4n, median-of-medians' discard 3·⌊g/2⌋ (3/6/15/30)
+ * and the 0.9 decay capped at 10 levels. The four seats: 4.1 the census
+ * and its bound, 4.2 mergesort and quicksort honestly, 4.3 linear-time
+ * sorting, 4.4 selection. Quiz keys [0,4,4,1,3]/[2,0,4,2,3]/
+ * [1,3,1,0,4]/[4,1,0,4,3] — pairwise distinct, probed free vs the live
+ * bank. Sources: the banked extracts clrs3e-ch4-ref.txt + clrs3e-ch34-
+ * ref.txt + clrs-ch1-2-ref.txt (the merge register), the ds sibling
+ * book's sorting blocks, and the CMU 15-451/Stanford CS161 internet
+ * notes (framing only, zero numbers shipped from them).
+ * STUDY-NEVER-REPRODUCE absolute: every roster, register, figure, quiz
+ * item and exercise below is OUR OWN, engine-pinned in
+ * docs/research/algo-ch04-wip/pin_check_alg4.py.
+ */
+
+// ---------------------------------------------------------------------------
+// seat 41 part part-alg41-a.ts
+// ---------------------------------------------------------------------------
+
+/* ------------------------------------------------------------------ */
+/*  CS RUN 71 · algorithms ch.4 · seat 4.1 'The Sorting Census and     */
+/*  Its Bound' — part A: the comparison model named, the insertion-    */
+/*  sort warm-up priced, and the inversion bridge. ORCHESTRATOR-       */
+/*  WRITTEN (the three-deaths ladder law, RUN 71). DLD slate palette,  */
+/*  absolute coordinates, the caret law (Unicode superscripts only).   */
+/* ------------------------------------------------------------------ */
+
+/* Body figure — the comparison census: the three lanes (sorted /
+   pi-prefix / reversed) with their comparison bills 5 / 7 / 15. */
+function alg41ComparisonCensusSvg(): string {
+  const lane = (y: number, cells: number[], fill: string, bill: string, name: string, sub: string): string => {
+    let art = ''
+    for (let i = 0; i < cells.length; i++) {
+      const x = 250 + i * 74
+      art += `<rect x="${x}" y="${y}" width="62" height="42" rx="7" fill="${fill}" stroke="#334155" stroke-width="1.3"/>`
+      art += `<text x="${x + 31}" y="${y + 27}" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">${cells[i]}</text>`
+    }
+    art += `<text x="18" y="${y + 18}" font-size="12.5" font-weight="700" fill="#1e293b">${name}</text>`
+    art += `<text x="18" y="${y + 35}" font-size="10.5" fill="#64748b">${sub}</text>`
+    art += `<text x="250 + ${cells.length - 1} * 74 + 96" y="${y + 27}" font-size="0" fill="#1e293b"> </text>`
+    art += `<rect x="${250 + (cells.length - 1) * 74 + 88}" y="${y + 2}" width="132" height="38" rx="9" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`
+    art += `<text x="${250 + (cells.length - 1) * 74 + 154}" y="${y + 26}" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">${bill}</text>`
+    return art
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" role="img" aria-label="The comparison census on three lanes: the already-sorted register 1 2 3 4 5 6 costs 5 comparisons; our pi-prefix register 3 1 4 1 5 9 costs 7; the reversed register 6 5 4 3 2 1 costs 15. Same six keys, same method, bills set by the starting order." font-family="ui-sans-serif, system-ui, sans-serif">
+  <text x="480" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE COMPARISON CENSUS — one method, three starting orders</text>
+  ${lane(64, [1, 2, 3, 4, 5, 6], '#e2e8f0', '5 comparisons', 'sorted', 'the n − 1 floor')}
+  ${lane(148, [3, 1, 4, 1, 5, 9], '#e2e8f0', '7 comparisons', 'pi-prefix', 'our chapter register')}
+  ${lane(232, [6, 5, 4, 3, 2, 1], '#e2e8f0', '15 comparisons', 'reversed', 'n(n−1)/2, the ceiling')}
+  <text x="480" y="312" text-anchor="middle" font-size="11" fill="#64748b">insertion sort on all three — the method never changes; the bill is set by the starting order</text>
+</svg>`
+}
+
+/* Body figure — the inversion bridge: the pi-prefix cells with the
+   three inverted pairs arc-ed, each arc labeled with its pair. */
+function alg41InversionBridgeSvg(): string {
+  const cells = [3, 1, 4, 1, 5, 9]
+  let art = ''
+  for (let i = 0; i < cells.length; i++) {
+    const x = 250 + i * 92
+    art += `<rect x="${x}" y="150" width="76" height="46" rx="7" fill="#e2e8f0" stroke="#334155" stroke-width="1.3"/>`
+    art += `<text x="${x + 38}" y="180" text-anchor="middle" font-size="17" font-weight="700" fill="#1e293b">${cells[i]}</text>`
+    art += `<text x="${x + 38}" y="214" text-anchor="middle" font-size="10.5" fill="#94a3b8">pos ${i}</text>`
+  }
+  const arc = (i: number, j: number, label: string, color: string, yTop: number) => {
+    const x1 = 250 + i * 92 + 38
+    const x2 = 250 + j * 92 + 38
+    const mid = (x1 + x2) / 2
+    return `<path d="M ${x1} 146 C ${x1} ${yTop}, ${x2} ${yTop}, ${x2} 146" fill="none" stroke="${color}" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <text x="${mid}" y="${yTop - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="${color}">${label}</text>`
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" role="img" aria-label="The inversion bridge on the pi-prefix register 3 1 4 1 5 9. Three dashed arcs mark the three inverted pairs: the 3 at position 0 over the 1 at position 1, the 3 at position 0 over the 1 at position 3, and the 4 at position 2 over the 1 at position 3. Every arc is a pair the sort must repair, and insertion sort's scan witnesses each arc exactly once." font-family="ui-sans-serif, system-ui, sans-serif">
+  <text x="480" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE INVERSION BRIDGE — three arcs, three repairs</text>
+  <text x="480" y="54" text-anchor="middle" font-size="11.5" fill="#64748b">a pair (larger earlier, smaller later) is an inversion; the sort exists to flip every arc</text>
+  ${arc(0, 1, '(3, 1)', '#2563eb', 96)}
+  ${arc(0, 3, '(3, 1)', '#7c3aed', 78)}
+  ${arc(2, 3, '(4, 1)', '#059669', 96)}
+  ${art}
+  <text x="480" y="262" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">inversions([3, 1, 4, 1, 5, 9]) = 3 — and insertion sort's scan witnesses each exactly once</text>
+  <text x="480" y="292" text-anchor="middle" font-size="11.5" fill="#64748b">comparisons = inversions + (n − 1) − early stops — the bridge priced, not just named</text>
+</svg>`
+}
+

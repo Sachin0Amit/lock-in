@@ -1,0 +1,197 @@
+export const lesson11: Lesson = {
+  id: 'alg-what-an-algorithm-owes',
+  number: '1.1',
+  title: 'What an Algorithm Owes',
+  concepts: [
+    'A procedure is not yet an algorithm — the shelf hunt as the opening scene',
+    'The definition census: a well-defined computational procedure, input to output',
+    'Problem versus instance versus correct — halts with the right output on EVERY instance',
+    'The five-property census: finiteness, definiteness, input, output, effectiveness',
+    'The first priced example: the linear scan 16 looks versus the halving scan 5',
+    'Algorithms as a technology: the two-laptops pricing, the method beats the machine',
+    'Sorting as the book\'s running problem',
+  ],
+  objectives: [
+    'state the definition census and the five-property census, each priced on the shelf hunt',
+    'distinguish problem, instance and correct with one example of each',
+    'price the linear scan against the halving scan (16 versus 5 looks on 16 titles)',
+    'recount the two-laptops technology argument at n = 10,000 and n = 1,000,000',
+    'say what an algorithm owes: finite, definite, effective steps and a defensible price',
+  ],
+  prerequisites: [],
+  sources: [
+    'cs-alg-clrs3e-ch1-2',
+    'cs-alg-skiena3e-ch1',
+  ],
+  blocks: [...blocks11a, ...blocks11b, ...blocks11c],
+}
+
+// ---------------------------------------------------------------------------
+// Lesson 1.2 export (orchestrator-written; the part files carry the blocks)
+// ---------------------------------------------------------------------------
+
+export const lesson12: Lesson = {
+  id: 'alg-correctness-induction-invariants',
+  number: '1.2',
+  title: 'Correctness Reasoning: Induction and Invariants',
+  concepts: [
+    'The proof census: precise statement, assumptions, chain of reasoning, QED',
+    'The loop invariant walk: initialization, maintenance, termination',
+    'The witness array walked state by state — 12 comparisons, 10 shifts',
+    'Induction: the invariant walk is induction on the iteration count',
+    'Recursion as induction turned inward — decomposition rules and basis cases',
+    'Contradiction: Euclid\'s unbounded primes with the honest 30031 wording',
+    'The counterexample craft: small decisive witnesses break pretenders',
+  ],
+  objectives: [
+    'state the proof census and say why correctness is demonstrated, never assumed',
+    'walk the insertion-sort invariant through its three steps on the witness array',
+    'recognise the invariant walk as induction and recursion as induction turned inward',
+    'run the contradiction craft on Euclid\'s primes with the honest 30031 wording',
+    'break a pretender algorithm with a small decisive counterexample',
+  ],
+  prerequisites: [
+    'alg-what-an-algorithm-owes',
+  ],
+  sources: [
+    'cs-alg-clrs3e-ch1-2',
+    'cs-alg-skiena3e-ch1',
+  ],
+  blocks: [...blocks12a, ...blocks12b, ...blocks12c],
+}
+
+// ---------------------------------------------------------------------------
+// Lesson 1.3 export (orchestrator-written; the part files carry the blocks)
+// ---------------------------------------------------------------------------
+
+export const lesson13: Lesson = {
+  id: 'alg-computational-thinking',
+  number: '1.3',
+  title: 'Computational Thinking: Decompose, Pattern, Abstract',
+  concepts: [
+    'The four approaches: decomposition, pattern recognition, abstraction, algorithm design',
+    'Decomposition: the topper hunt broken into four subproblems',
+    'Pattern recognition: the repetition IS the pattern',
+    'Abstraction: the roster reduced to (name, total) pairs — totals 438, 433, 439',
+    'What is thrown away matters as much as what is kept',
+    'The chapter\'s three recurring shapes: halving, running-best, insert-into-sorted-run',
+  ],
+  objectives: [
+    'name the four computational-thinking approaches and their order',
+    'decompose the topper hunt into its four subproblems',
+    'abstract the roster to (name, total) pairs and say what was thrown away',
+    'recognise the three recurring shapes across chapter 1\'s examples',
+    'bridge the four approaches to modeling (1.4) and expression (1.5)',
+  ],
+  prerequisites: [
+    'alg-correctness-induction-invariants',
+  ],
+  sources: [
+    'cs-alg-clrs3e-ch1-2',
+    'cs-alg-skiena3e-ch1',
+  ],
+  blocks: [...blocks13a, ...blocks13b, ...blocks13c],
+}
+
+// ---------------------------------------------------------------------------
+// Lesson 1.4 export (orchestrator-written; the part files carry the blocks)
+// ---------------------------------------------------------------------------
+
+export const lesson14: Lesson = {
+  id: 'alg-modeling-story-to-structure',
+  number: '1.4',
+  title: 'Modeling: from Story to Structure',
+  concepts: [
+    'Skiena\'s discipline: the algorithm is the easy part — the modeling is the craft',
+    'The combinatorial-objects census: permutations, subsets, trees, graphs, points, polygons, strings, sets',
+    'Recursive descriptions need basis cases — the empty set, the single vertex, the triangle, the empty string',
+    'The film festival modelled as intervals: earliest-end 4 of 8 against the longest-film trap 2 of 8',
+    'The exam clash modelled as a graph: two triangles, three exam slots forced',
+    'The courier story modelled as a permutation question — 120 orderings at 6 stops',
+  ],
+  objectives: [
+    'recite the combinatorial-objects census with their basis cases',
+    'model the film festival as intervals and beat the longest-film trap',
+    'model the exam clash as a graph and show three slots are forced',
+    'model the courier story as a permutation question',
+    'price the object before any algorithm is chosen',
+  ],
+  prerequisites: [
+    'alg-computational-thinking',
+  ],
+  sources: [
+    'cs-alg-clrs3e-ch1-2',
+    'cs-alg-skiena3e-ch1',
+  ],
+  blocks: [...blocks14a, ...blocks14b, ...blocks14c],
+}
+
+// ---------------------------------------------------------------------------
+// Lesson 1.5 export (orchestrator-written; the part files carry the blocks)
+// ---------------------------------------------------------------------------
+
+export const lesson15: Lesson = {
+  id: 'alg-expressing-algorithms',
+  number: '1.5',
+  title: 'Expressing Algorithms: Pseudocode, Flowcharts, Trace Tables',
+  concepts: [
+    'The pseudocode conventions: indentation as block structure, for/downto/while/repeat-until',
+    'The 9618 census: identifiers, assignment, constants, variables, the data types',
+    'The three control structures: sequence, selection, iteration',
+    'The flowchart census: terminal, process, input/output, decision, flow lines, connector',
+    'The trace table audit trail: row by row to best = 88 at position 5',
+    'One hunt, three expressions: English, pseudocode, flowchart — audited by the table',
+  ],
+  objectives: [
+    'apply the CLRS pseudocode conventions to a five-line loop',
+    'recite the 9618 identifier, assignment, constant, variable and data-type census',
+    'draw the flowchart census symbols with their shapes',
+    'audit a maximum-finding walk with a full trace table',
+    'write one hunt in English, pseudocode and a flowchart, then audit it',
+  ],
+  prerequisites: [
+    'alg-modeling-story-to-structure',
+  ],
+  sources: [
+    'cs-alg-clrs3e-ch1-2',
+    'cs-alg-skiena3e-ch1',
+  ],
+  blocks: [...blocks15a, ...blocks15b, ...blocks15c],
+}
+
+// ---------------------------------------------------------------------------
+// Lesson 1.R export (orchestrator-written; the part files carry the blocks)
+// ---------------------------------------------------------------------------
+
+export const lesson1R: Lesson = {
+  id: 'alg-unit-1-completion-review',
+  number: '1.R',
+  title: 'Unit 1 Completion Review',
+  concepts: [
+    'The unit census: five seats, five engine-verified flagships',
+    'The concept map: each edge named with the seat that owns it',
+    'The three bloodlines: definition, reasoning, expression',
+    'The honest trades recap: simplicity against the 5-look ceiling, greed against the optimum, the traps against the rules',
+    'The self-test ladder: 10+ worked questions across the unit',
+    'The doorstep to ch.2 Analysis: the step counts become a calculus',
+  ],
+  objectives: [
+    'recite the unit census with all five flagships cold',
+    'walk the concept map edge by edge',
+    'trace the three bloodlines through the unit',
+    're-price the honest trades',
+    'take the self-test ladder and name the ch.2 doorstep',
+  ],
+  prerequisites: [
+    'alg-what-an-algorithm-owes',
+    'alg-correctness-induction-invariants',
+    'alg-computational-thinking',
+    'alg-modeling-story-to-structure',
+    'alg-expressing-algorithms',
+  ],
+  sources: [
+    'cs-alg-clrs3e-ch1-2',
+    'cs-alg-skiena3e-ch1',
+  ],
+  blocks: [...blocks1Ra, ...blocks1Rb, ...blocks1Rc],
+}

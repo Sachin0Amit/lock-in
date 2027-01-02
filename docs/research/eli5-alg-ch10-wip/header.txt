@@ -1,0 +1,44 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Algorithms — chapter 10 "The Synthesis and the Doorstep" (CLOSED COMPLETE
+ * 3 of 3 by the CS RUN 80 swarm, 2027-01-02, the scheduled 01:05 IST Sat
+ * fire, under the 2027-01-01 WHOLE-BOOK LAW — this chapter COMPLETES the
+ * book). The 3-seat opus wave: 10.3 landed first-try, 10.2 on relaunch,
+ * 10.1 on its third launch after two empty gateway deaths — 3-for-3
+ * shipped, the maximum-model law on every seat. Keys [0,2,1,4,4] /
+ * [0,2,4,2,3] / [0,3,0,1,4] seated FREE vs the live bank by
+ * pin_check_alg10.py 47/47 ALL GREEN (pairwise Hamming >= 3).
+ *
+ * PROVENANCE (SOURCE_LOG cs-alg-ch10-ground): the map census recomputes
+ * this book's own chapters 2-9 registers (pin_check_alg10.py, 47/47
+ * before any prose; the engine caught 5 census slips pre-prose) + Skiena
+ * 3e ch.9 and the TSP catalog entry (Drive cs-27, extracts in
+ * docs/research/algo-ch09-wip/) + CLRS 3e ch.34/35 extracts (Drive
+ * cs-22). STUDY-NEVER-REPRODUCE: every register below is OUR OWN engine
+ * output or this book's own recomputed census; no Skiena text, war
+ * story, catalog entry or exercise is reproduced.
+ *
+ * SEAT 10.1 pinned: mergesort comparisons 17 (n=8), 49 (n=16), 129
+ * (n=32); decision-tree floors 16 (8 items) and 29 (12 items); LCS 72
+ * cells, knapsack 55 cells; Huffman 2720 = 90+140+200+290+390+610+1000;
+ * Dijkstra 9 relaxations / 15 touches; amortized 3, 31 total at 16
+ * inserts; KMP pi length 8; h("26") = 26; Euclid 3 steps to 21; 3^100 in
+ * 10 ops vs 99; hull 4 vertices area 10; FFT 102.4x at n=1024; the map
+ * carries 11 family rows and 11 cost cells.
+ *
+ * SEAT 10.2 pinned: earliest-finish greedy 4 = optimum; the 51 vs 57
+ * family split; 32 subsets; matching 2 -> cover 4 vs optimum 3; FFT
+ * 102.4x; Bloom FP 0.017637 (m=100 k=3 n=10); amortized 3; 1024 keys ->
+ * 10 probes; 12! = 479,001,600; gcd(89,55) = 1 in 9 steps; 3 segments ->
+ * 2 crossings + 1 endpoint touch; set cover 2 of 4; square TSP ratio
+ * 1.5; the catalog carries 12 witness problems.
+ *
+ * SEAT 10.3 pinned: 2^10 = 1024; 2^20 = 1,048,576; 2^64 ~ 584.5 years at
+ * 1 op/ns; 30 checks (10 clauses x 3 literals); Cook-Levin 1971; Karp
+ * 1972 with 21 problems; the hand-off map (ToC the limits, ML the
+ * data-bearing cousins); the book closes at 44 lessons over 10 chapters
+ * (34 + 7 + 3); the four poles kept whole.
+ */
+
+

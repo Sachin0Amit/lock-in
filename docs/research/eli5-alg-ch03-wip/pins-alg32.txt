@@ -1,0 +1,79 @@
+lesson_3.2
+{
+ "number": "3.2",
+ "title": "Recurrences: Substitution, Tree, Master",
+ "id": "alg-recurrences-three-methods",
+ "prereq": [
+  "alg-divide-idea-checklist"
+ ],
+ "sources": [
+  "cs-alg-clrs3e-ch4",
+  "cs-alg-clrs3e-ch3"
+ ],
+ "concepts": [
+  "The frame is a promise, not an answer: three instruments turn T(n) = a\u00b7T(n/b) + f(n) into a \u0398 class",
+  "Substitution: the guess T(n) \u2264 c\u00b7n\u00b7lg n closes because 2c(n/2)\u00b7lg(n/2) + n = c\u00b7n\u00b7lg n \u2212 cn + n \u2264 c\u00b7n\u00b7lg n exactly when c \u2265 1 \u2014 the honest base needs the witness c = 2",
+  "The strengthened-guess trap: when the guess misses by a lower-order term, subtract d\u00b7n and re-induct \u2014 too-weak guesses fail in ways strengthening fixes",
+  "The recursion tree as a level-sum ledger: the 4T(n/2)+n tree at n = 16 prices internal sums 16 + 32 + 64 + 128 = 240 plus 256 unit leaves = 496 \u2014 the leaves dominate, the \u0398(n\u00b2) verdict (n^lg 4 = n\u00b2)",
+  "The master method: three cases comparing f(n) against the watershed n^lg a \u2014 case 1 below, case 2 on (the ridge \u0398(n^lg a \u00b7 lg n)), case 3 above with the regularity condition",
+  "The four verdicts priced on OUR recurrences: 2T(n/2)+n \u2192 \u0398(n lg n) (case 2); 2T(n/2)+1 \u2192 \u0398(n) (case 1); 4T(n/2)+n \u2192 \u0398(n\u00b2) (case 1, the tree audit); 7T(n/2)+n\u00b2 \u2192 \u0398(n^lg 7) \u2014 Strassen's exponent lg 7 = 2.807355"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>para>heading>para>para>para>example>callout>para>para>heading>para>figure>para>heading>callout>figure>para>para>derivation>example>example>para>table>para>para>para>para>para>heading>para>para>para>terms>quiz>exercises>para>para",
+ "blockCounts": {
+  "heading": 5,
+  "para": 23,
+  "example": 3,
+  "callout": 2,
+  "figure": 2,
+  "derivation": 1,
+  "table": 1,
+  "terms": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "f8c35b4a3e5f720b",
+  "e34cdb707626d92b"
+ ],
+ "quizKeys": [
+  1,
+  0,
+  4,
+  3,
+  1
+ ],
+ "exerciseAnswers": [
+  "T(n) \u2264 c\u00b7n(lg n \u2212 1) + n = c\u00b7n\u00b7lg n \u2212 (c \u2212 1)n \u2264 c\u00b7n\u00b7lg n when c \u2265 1 \u2014 the induction saves cn and pays the combine n.",
+  "4 \u2264 2c forces c \u2265 2; with the step needing c \u2265 1, the honest witness is c = 2.",
+  "Case 1 below \u2192 \u0398(n\u02e1\u1d4d \u1d43); case 2 on the ridge \u2192 \u0398(n\u02e1\u1d4d \u1d43 \u00b7 lg n); case 3 above with regularity \u2192 \u0398(f(n)) \u2014 the combine vs the watershed n\u02e1\u1d4d \u1d43.",
+  "16 + 32 + 64 + 128 = 240 internal + 256 leaves = 496; the leaves (16\u00b2) dominate \u2192 \u0398(n\u00b2).",
+  "Case 2 \u0398(n lg n); case 1 \u0398(n); case 1 \u0398(n\u00b2); case 1 \u0398(n\u00b2\u00b7\u2078\u2070\u2077) \u2014 the watershed comparison decides each.",
+  "No case applies: n lg n is neither polynomially above nor below the watershed n \u2014 the boundary falls outside the census; the tree method prices it (\u0398(n lg\u00b2 n)).",
+  "Row k costs n\u00b72\u1d4f; the rows are geometric with ratio 2, summing to 15n = 240 at n = 16 \u2014 about n\u00b2/2, with the leaf census n\u00b2 still dominating.",
+  "4\u2074 = 256 = 16\u00b2; 7\u2074 = 2,401 = 16\u00b2\u00b7\u2078\u2070\u2077 \u2014 the leaf count read from both ends, the master method's watershed.",
+  "T(n) \u2264 c\u00b7n\u00b7lg n \u2212 dn: the \u2212dn rides the step as extra slack ((c + d \u2212 1)n \u2264 (c\u22121)n + dn holds), closing where the bare guess jams.",
+  "Row k pays a\u1d4f\u00b7(n/b\u1d4f)\u02e1\u1d4d \u1d43 = n\u02e1\u1d4d \u1d43 \u2014 flat rows of the watershed; log_b n levels give \u0398(n\u02e1\u1d4d \u1d43 \u00b7 lg n) (the log base rides the conversion law).",
+  "f = 1 \u2192 \u0398(n) (case 1); f = lg n \u2192 outside the doors; f = n \u2192 \u0398(n lg n) (case 2); f = n lg n \u2192 outside the doors; f = n\u00b2 \u2192 \u0398(n\u00b2) (case 3, regularity holds).",
+  "a\u02e1\u1d4d \u207f and n\u02e1\u1d4d \u1d43 are both 2 raised to the product lg a \u00b7 lg n \u2014 which commutes \u2014 so the two counts agree: the leaf count read from both ends, and the watershed IS the base row's price.",
+  "T(32) = 4\u00b7496 + 32 = 2,016; the closed form: internal 31n = 992 + leaves 32\u00b2 = 1,024 = 2,016 \u2014 agreeing to the unit."
+ ],
+ "termNames": [
+  "substitution method",
+  "the substitution witness",
+  "recursion-tree method",
+  "the tree ledger",
+  "the watershed (leaf census)",
+  "master method",
+  "the regularity condition",
+  "Strassen's exponent",
+  "the strengthened guess"
+ ],
+ "tableShapes": [
+  [
+   3,
+   3
+  ]
+ ],
+ "words": 7306
+}

@@ -1,0 +1,85 @@
+lesson_7.1
+{
+ "number": "7.1",
+ "title": "Overlapping Subproblems: the Disease",
+ "id": "alg-overlapping-subproblems-the-disease",
+ "prereq": [
+  "alg-recurrences-three-methods"
+ ],
+ "sources": [
+  "cs-alg-clrs3e-ch15",
+  "cs-alg-gate-cse-dp"
+ ],
+ "concepts": [
+  "The naive fib tree: 25 calls for 7 distinct questions \u2014 the disease made visible (multiplicity 5, 8, 5, 3, 2, 1, 1)",
+  "The call census C(n) = 1 + C(n-1) + C(n-2): 177 at n = 10, 2,692,537 at n = 30, climbing about 1.62\u00d7 per step",
+  "The sticky-note cure: memo calls exactly 2n \u2212 1 (misses n \u2212 1, seeds 2, repeat hits n \u2212 2) \u2014 59 calls at n = 30",
+  "The tree folds into a 7-node, 10-arrow DAG \u2014 dynamic programming sees the map instead of the tree",
+  "fib(2) is invoked 34 times inside fib(10): repeats walk the fibonacci ladder backwards",
+  "The two-condition gate: optimal substructure + overlapping subproblems \u2014 both green or no table"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>para>heading>para>figure>para>para>figure>table>para>heading>terms>callout>para>callout>para>heading>para>para>para>para>callout>heading>para>para>para>example>para>para>para>para>callout>para>para>para>heading>para>derivation>figure>para>table>para>callout>heading>para>figure>para>derivation>callout>heading>para>figure>para>formula>formula>formula>heading>para>para>para>para>para>callout>para>para>para>para>para>heading>para>list>para>callout>callout>para>callout>quiz>exercises>para>para>para>para>para>figure>para>para>para>para>para>para>para>para>para>para>para>para>para>para>para>para>para>para",
+ "blockCounts": {
+  "para": 66,
+  "heading": 9,
+  "figure": 6,
+  "table": 2,
+  "terms": 1,
+  "callout": 10,
+  "example": 1,
+  "derivation": 2,
+  "formula": 3,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "6938c56c0da2d2e7",
+  "a988516ca747ddc3",
+  "b7fdd42bf3571ead",
+  "e57210792bb7b330",
+  "77ff4d7a30000791",
+  "6546ebb828dc00b5"
+ ],
+ "quizKeys": [
+  0,
+  1,
+  2,
+  4,
+  3
+ ],
+ "exerciseAnswers": [
+  "15 calls",
+  "fib(1), 8 times",
+  "one glance, no work",
+  "10 distinct subproblems",
+  "41 calls",
+  "it terminates every path, so every path visits it",
+  "19 = 9 + 2 + 8",
+  "about 68\u00d7",
+  "ledger sums to 67 = C(8)",
+  "21,891 vs 39, about 561\u00d7",
+  "merge sort \u2014 independent subproblems, no overlap",
+  "ratios 1.67 \u2192 1.62, approaching \u03c6 \u2248 1.618"
+ ],
+ "termNames": [
+  "subproblem",
+  "overlapping subproblems",
+  "call tree",
+  "multiplicity",
+  "memoization",
+  "dynamic programming"
+ ],
+ "tableShapes": [
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   6
+  ]
+ ],
+ "words": 7137
+}

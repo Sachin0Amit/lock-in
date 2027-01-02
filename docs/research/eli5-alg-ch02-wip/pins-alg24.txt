@@ -1,0 +1,79 @@
+lesson_2.4
+{
+ "number": "2.4",
+ "title": "Logarithms: the Slow Miracle",
+ "id": "alg-logarithms-slow-miracle",
+ "prereq": [
+  "alg-growth-rates-census"
+ ],
+ "sources": [
+  "cs-alg-clrs3e-ch3",
+  "cs-alg-sedgewick4e-ch14"
+ ],
+ "concepts": [
+  "The slowest-growing useful function: coverage doubling per look is why halving methods pay lg",
+  "The three laws priced on worked numbers \u2014 products to sums, quotients to differences, powers out front \u2014 with lg 1000 = 9.9658 bracketed between 2\u2079 and 2\u00b9\u2070",
+  "The base-irrelevance law: log_b(n) = lg(n)/lg(b), the constant priced as lg 10 = 29.90/9 = 3.32 \u2014 one \u0398 class, any base",
+  "The handy conversion lg(n) \u2248 3\u00b7log\u2081\u2080(n) and its honesty: 27 against the true 29.90 \u2014 a field tool, never a pin",
+  "The halving census: \u230alg n\u230b + 1 \u2014 the quartet 16 \u2192 5, 1,000 \u2192 10, 10\u2076 \u2192 20, 10\u2079 \u2192 30 \u2014 with doubling adding exactly one look, forever",
+  "The floor/ceiling census: the four worked pairs with the negative trap, and the bracket chain that keeps brackets honest in arithmetic",
+  "The exponential asymmetry: every polynomial O(a\u207f), every lg n under every polynomial \u2014 proved by the doubling census",
+  "The factorial's logarithm: lg(n!) = \u0398(n lg n) \u2014 ratios 0.656 / 0.79 / 0.856 climbing to 1 (Stirling) \u2014 and the courier's 6! = 120 tours",
+  "The mod census: a mod n = a \u2212 \u230aa/n\u230b\u00b7n priced on the banked 30,031 = 59 \u00d7 509"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>para>callout>heading>para>figure>example>para>derivation>heading>callout>figure>para>example>para>heading>para>derivation>example>para>para>figure>heading>para>callout>heading>para>para>para>example>para>para>heading>para>para>para>figure>heading>para>para>para>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 8,
+  "para": 22,
+  "callout": 3,
+  "figure": 4,
+  "example": 4,
+  "derivation": 2,
+  "terms": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "eea870679fa88148",
+  "86c87982b103e68d",
+  "9cca96e689732436",
+  "974dc8afb76d80b6"
+ ],
+ "quizKeys": [
+  0,
+  2,
+  1,
+  3,
+  1
+ ],
+ "exerciseAnswers": [
+  "lg 16 + lg 8 = 7 = lg 128; lg 128 \u2212 lg 8 = 4 = lg 16; lg 8\u2075 = 15.",
+  "5 / 10 / 20 / 30 looks; doubling adds exactly one at every size \u2014 20 \u2192 21 and 30 \u2192 31 included.",
+  "lg(10) = 29.90/9 = 3.32; lg(10\u2076) = 6 \u00d7 3.32 = 19.93 \u2014 landing on the pinned census digit.",
+  "\u230a2.7\u230b = 2, \u23082.1\u2309 = 3, \u230a\u22122.7\u230b = \u22123, \u2308\u22122.1\u2309 = \u22122; the chain: \u230ax\u230b+\u230ay\u230b \u2264 \u230ax+y\u230b \u2264 \u2308x+y\u2309 \u2264 \u2308x\u2309+\u2308y\u2309.",
+  "True values 29.90 and \u224839.9; drifts 2.9 and 3.9 looks. Estimates at a whiteboard, exact pins on the census \u2014 never inside a floor.",
+  "20 \u2192 21 looks \u2014 one more, not double; only the logarithmic family answers a doubled register this way.",
+  "\u230a2.7\u230b + \u230a2.7\u230b = 4 < 5 = \u230a5.4\u230b \u2014 the discarded fractions can recombine; floor the total, never the parts.",
+  "0.656, 0.79, 0.856 \u2014 climbing toward 1; the climb witnesses lg(n!) = \u0398(n lg n) (Stirling: \u2248 n lg n \u2212 1.44n).",
+  "\u230a30,031/59\u230b = 509, so 30,031 mod 59 = 0; \u230a30,031/509\u230b = 59, so 30,031 mod 509 = 0 \u2014 the remainder as the floor's leavings.",
+  "Doubling: (2n)\u00b3 = 8n\u00b3 but 2\u00b2\u207f = (2\u207f)\u00b2. The ratio multiplies by 2\u207f/8 \u2265 2 for n \u2265 4 \u2014 the lead compounds; no fixed power catches it.",
+  "The widths 500, 250, 125, 62.5, 31.25, 15.6, 7.8, 3.9, 1.95, 0.98 cross below 1 at look 10 = \u230alg 1,000\u230b + 1 \u2014 derived and verified.",
+  "\u230alg n\u230b + 1 levels at n work each \u2014 the bill is about n lg n, the census row (19,931,569 at the million register).",
+  "(a) \u0398(log n) \u2014 slower than every polynomial; (b) a\u207f (a > 1) \u2014 faster than every polynomial; (c) lg(n!) = \u0398(n lg n) \u2014 the linearithmic row."
+ ],
+ "termNames": [
+  "the three log laws",
+  "base-change identity",
+  "base irrelevance",
+  "the handy conversion",
+  "the halving census",
+  "floor and ceiling",
+  "the bracket chain",
+  "the exponential asymmetry",
+  "the factorial-log verdict",
+  "the mod census"
+ ],
+ "tableShapes": [],
+ "words": 7306
+}

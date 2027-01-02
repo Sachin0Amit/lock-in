@@ -1,0 +1,488 @@
+{
+ "chapter": {
+  "number": 1,
+  "slug": "the-algorithm-idea",
+  "title": "The Algorithm Idea",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_1.1": {
+  "number": "1.1",
+  "title": "What an Algorithm Owes",
+  "id": "alg-what-an-algorithm-owes",
+  "prereq": [],
+  "sources": [
+   "cs-alg-clrs3e-ch1-2",
+   "cs-alg-skiena3e-ch1"
+  ],
+  "concepts": [
+   "A procedure is not yet an algorithm \u2014 the shelf hunt as the opening scene",
+   "The definition census: a well-defined computational procedure, input to output",
+   "Problem versus instance versus correct \u2014 halts with the right output on EVERY instance",
+   "The five-property census: finiteness, definiteness, input, output, effectiveness",
+   "The first priced example: the linear scan 16 looks versus the halving scan 5",
+   "Algorithms as a technology: the two-laptops pricing, the method beats the machine",
+   "Sorting as the book's running problem"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>callout>para>heading>para>callout>para>para>para>callout>para>figure>para>list>para>para>callout>heading>para>para>algorithm>para>figure>example>para>callout>para>heading>para>para>para>para>table>para>para>para>figure>example>para>callout>para>para>callout>heading>para>para>callout>para>para>para>para>heading>para>para>para>para>callout>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 37,
+   "callout": 9,
+   "figure": 3,
+   "list": 1,
+   "algorithm": 1,
+   "example": 2,
+   "table": 1,
+   "terms": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "3b6281e55632de3b",
+   "8e9c51e0f68b3666",
+   "bde54186b306c4dc"
+  ],
+  "quizKeys": [
+   0,
+   2,
+   4,
+   0,
+   1
+  ],
+  "exerciseAnswers": [
+   "Linear: 16 looks; halving: 5 looks \u2014 the ladder 16 \u2192 8 \u2192 4 \u2192 2 \u2192 1.",
+   "On 8 titles: linear 8 looks, halving 4. Censuses: 16 vs 5 on the full shelf, 8 vs 4 on the half-size shelf.",
+   "fast + quadratic 0.1 s \u00b7 slow + quadratic 1.0 s \u00b7 slow + n lg n 1.30 ms \u00b7 fast + n lg n 0.13 ms.",
+   "(i) fails finiteness; (ii) fails definiteness; (iii) fails effectiveness.",
+   "fast + quadratic 1,000 s (seventeen minutes); slow + n lg n 190 ms; quadratic on the slow laptop would be 10,000 s.",
+   "Correct means halting with the right output on every instance; the halving hunt is correct only under the sorted-input condition, and on this unsorted instance it reports a false absence."
+  ],
+  "termNames": [
+   "algorithm",
+   "computational problem",
+   "instance",
+   "correct algorithm",
+   "incorrect algorithm",
+   "finiteness",
+   "definiteness",
+   "input",
+   "output",
+   "effectiveness",
+   "efficiency as a technology"
+  ],
+  "tableShapes": [
+   [
+    4,
+    4
+   ]
+  ]
+ },
+ "lesson_1.2": {
+  "number": "1.2",
+  "title": "Correctness Reasoning: Induction and Invariants",
+  "id": "alg-correctness-induction-invariants",
+  "prereq": [
+   "alg-what-an-algorithm-owes"
+  ],
+  "sources": [
+   "cs-alg-clrs3e-ch1-2",
+   "cs-alg-skiena3e-ch1"
+  ],
+  "concepts": [
+   "The proof census: precise statement, assumptions, chain of reasoning, QED",
+   "The loop invariant walk: initialization, maintenance, termination",
+   "The witness array walked state by state \u2014 12 comparisons, 10 shifts",
+   "Induction: the invariant walk is induction on the iteration count",
+   "Recursion as induction turned inward \u2014 decomposition rules and basis cases",
+   "Contradiction: Euclid's unbounded primes with the honest 30031 wording",
+   "The counterexample craft: small decisive witnesses break pretenders"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>callout>list>para>callout>figure>terms>heading>para>algorithm>para>callout>para>para>para>para>callout>example>para>table>para>heading>para>para>derivation>figure>formula>para>para>para>list>para>callout>heading>para>para>para>table>example>para>callout>heading>para>para>list>para>figure>example>para>para>heading>para>para>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 29,
+   "callout": 7,
+   "list": 3,
+   "figure": 3,
+   "terms": 1,
+   "algorithm": 1,
+   "example": 3,
+   "table": 2,
+   "derivation": 1,
+   "formula": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "b6082af539c23fab",
+   "c98b6da7e537930f",
+   "975f4059e9ec3721"
+  ],
+  "quizKeys": [
+   1,
+   0,
+   2,
+   4,
+   0
+  ],
+  "exerciseAnswers": [
+   "2 comparisons \u00b7 1 shift \u2014 the array becomes [28, 33, 47, 55, 91, 12]",
+   "$1 + 2 + \\cdots + 8 = 36 = 8 \\times 9 / 2$",
+   "N = 30,030; N + 1 = 30,031 = 59 \u00d7 509; every remainder is 1 \u2014 a prime factor outside the list",
+   "Nearest neighbour: 58 blocks, versus the optimal 46 \u2014 12 blocks wasted",
+   "j = n + 1 at the end \u2014 the invariant then reads: the entire array is sorted",
+   "58 versus 46 \u2014 the 23-block return is the decisive witness, and the rule is not optimal"
+  ],
+  "termNames": [
+   "proof",
+   "statement",
+   "assumption",
+   "QED marker",
+   "insertion sort",
+   "key",
+   "loop invariant",
+   "initialization",
+   "maintenance",
+   "termination",
+   "induction",
+   "counterexample"
+  ],
+  "tableShapes": [
+   [
+    5,
+    6
+   ],
+   [
+    3,
+    6
+   ]
+  ]
+ },
+ "lesson_1.3": {
+  "number": "1.3",
+  "title": "Computational Thinking: Decompose, Pattern, Abstract",
+  "id": "alg-computational-thinking",
+  "prereq": [
+   "alg-correctness-induction-invariants"
+  ],
+  "sources": [
+   "cs-alg-clrs3e-ch1-2",
+   "cs-alg-skiena3e-ch1"
+  ],
+  "concepts": [
+   "The four approaches: decomposition, pattern recognition, abstraction, algorithm design",
+   "Decomposition: the topper hunt broken into four subproblems",
+   "Pattern recognition: the repetition IS the pattern",
+   "Abstraction: the roster reduced to (name, total) pairs \u2014 totals 438, 433, 439",
+   "What is thrown away matters as much as what is kept",
+   "The chapter's three recurring shapes: halving, running-best, insert-into-sorted-run"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>callout>para>para>para>para>heading>para>para>para>para>terms>figure>para>list>callout>para>heading>para>para>para>para>figure>para>example>para>algorithm>para>callout>heading>para>para>table>para>para>figure>example>para>para>callout>para>para>heading>para>para>table>para>para>para>callout>para>heading>para>para>list>para>callout>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 36,
+   "callout": 6,
+   "terms": 1,
+   "figure": 3,
+   "list": 2,
+   "example": 2,
+   "algorithm": 1,
+   "table": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "21ccc6ba5dab00bf",
+   "2968c7c5db645dc2",
+   "daf002351ac3ae6e"
+  ],
+  "quizKeys": [
+   4,
+   1,
+   2,
+   3,
+   1
+  ],
+  "exerciseAnswers": [
+   "Decomposition \u2192 pattern recognition \u2192 abstraction \u2192 algorithm design, with the topper thread supplying each stage\u2019s move.",
+   "(a) the halving pattern; (b) the running-best pattern; (c) the insert-into-sorted-run pattern.",
+   "(i) (name, total) with totals 438, 433, 439 \u2014 topper Sara at 439/500; (ii) (name, third mark) with marks 79, 88, 92 \u2014 leader Sara at 92.",
+   "The topper hunt wears the running-best pattern \u2014 one pass over 40 totals; halving is illegal without sorted structure.",
+   "The running best moves 438 \u2192 438 \u2192 439; the topper is Sara at 439/500.",
+   "The rival keeps a sorted list of 40 pairs; the question reads one name \u2014 the running best is the least view that answers."
+  ],
+  "termNames": [
+   "Computational thinking",
+   "Decomposition",
+   "Pattern recognition",
+   "Abstraction",
+   "Algorithm design"
+  ],
+  "tableShapes": [
+   [
+    6,
+    3
+   ],
+   [
+    4,
+    3
+   ]
+  ]
+ },
+ "lesson_1.4": {
+  "number": "1.4",
+  "title": "Modeling: from Story to Structure",
+  "id": "alg-modeling-story-to-structure",
+  "prereq": [
+   "alg-computational-thinking"
+  ],
+  "sources": [
+   "cs-alg-clrs3e-ch1-2",
+   "cs-alg-skiena3e-ch1"
+  ],
+  "concepts": [
+   "Skiena's discipline: the algorithm is the easy part \u2014 the modeling is the craft",
+   "The combinatorial-objects census: permutations, subsets, trees, graphs, points, polygons, strings, sets",
+   "Recursive descriptions need basis cases \u2014 the empty set, the single vertex, the triangle, the empty string",
+   "The film festival modelled as intervals: earliest-end 4 of 8 against the longest-film trap 2 of 8",
+   "The exam clash modelled as a graph: two triangles, three exam slots forced",
+   "The courier story modelled as a permutation question \u2014 120 orderings at 6 stops"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>callout>para>para>heading>para>table>para>para>para>figure>para>callout>para>list>para>callout>para>terms>heading>para>table>para>para>para>example>algorithm>figure>para>para>heading>para>table>para>para>example>figure>para>para>heading>para>para>equation>para>para>example>formula>heading>para>para>para>list>callout>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 31,
+   "callout": 4,
+   "table": 3,
+   "figure": 3,
+   "list": 2,
+   "terms": 1,
+   "example": 3,
+   "algorithm": 1,
+   "equation": 1,
+   "formula": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "4396e10d4a4715df",
+   "1f792a51bab6d718",
+   "60b576002d657f63"
+  ],
+  "quizKeys": [
+   3,
+   4,
+   0,
+   2,
+   3
+  ],
+  "exerciseAnswers": [
+   "(a) permutation; (b) subset \u2014 of intervals on a line; (c) graph \u2014 vertices are subjects, edges are shared students.",
+   "Permutations: delete the first element, renumbering; basis the empty set. Strings: delete the first character; basis the empty string. Polygons: split by an internal chord; basis the triangle.",
+   "The longest-first slate is Granite Peak and High Tide \u2014 2 of 8 films.",
+   "The earliest-end slate: Crimson Tide, Blue Umbrella, Dune Sea, High Tide \u2014 4 of 8.",
+   "Five edges; Biology\u2019s adjacency is Chemistry, Maths, Physics; triangles Biology-Chemistry-Maths and Biology-Chemistry-Physics; three slots forced and sufficient.",
+   "120 orderings at six places \u2014 brute-forceable; 254,251,200 already at fifty \u2014 hopeless; the difficulty was fixed by the object at the naming.",
+   "A permutation carries no pairwise clash facts; the graph carries exactly those facts \u2014 and exhibits the two triangles that force three slots."
+  ],
+  "termNames": [
+   "Modelling",
+   "Combinatorial object",
+   "Trigger words",
+   "Decomposition rule",
+   "Basis case"
+  ],
+  "tableShapes": [
+   [
+    3,
+    8
+   ],
+   [
+    4,
+    8
+   ],
+   [
+    2,
+    5
+   ]
+  ]
+ },
+ "lesson_1.5": {
+  "number": "1.5",
+  "title": "Expressing Algorithms: Pseudocode, Flowcharts, Trace Tables",
+  "id": "alg-expressing-algorithms",
+  "prereq": [
+   "alg-modeling-story-to-structure"
+  ],
+  "sources": [
+   "cs-alg-clrs3e-ch1-2",
+   "cs-alg-skiena3e-ch1"
+  ],
+  "concepts": [
+   "The pseudocode conventions: indentation as block structure, for/downto/while/repeat-until",
+   "The 9618 census: identifiers, assignment, constants, variables, the data types",
+   "The three control structures: sequence, selection, iteration",
+   "The flowchart census: terminal, process, input/output, decision, flow lines, connector",
+   "The trace table audit trail: row by row to best = 88 at position 5",
+   "One hunt, three expressions: English, pseudocode, flowchart \u2014 audited by the table"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>callout>para>heading>para>algorithm>para>para>list>callout>para>heading>para>terms>para>table>para>para>callout>heading>para>para>para>figure>example>para>figure>callout>heading>para>para>table>figure>para>example>para>table>para>callout>para>para>heading>para>para>para>para>example>callout>list>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 28,
+   "callout": 6,
+   "algorithm": 1,
+   "list": 2,
+   "terms": 1,
+   "table": 3,
+   "figure": 3,
+   "example": 3,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "0c23b8f6216fbdba",
+   "0a0551fde898c0e2",
+   "8cf7354941d18b7e"
+  ],
+  "quizKeys": [
+   2,
+   4,
+   3,
+   0,
+   2
+  ],
+  "exerciseAnswers": [
+   "terminal (rounded rectangle), process (rectangle), input/output (parallelogram), decision (diamond), flow lines (arrows), connector (small circle).",
+   "INTEGER, INTEGER, INTEGER, INTEGER, BOOLEAN \u2014 with best = 88, bestPos = 5 and the flag True at i = 2 and i = 5.",
+   "best \u2190 R[1]; bestPos \u2190 1; for i \u2190 2 to 7: if R[i] > best then best \u2190 R[i]; bestPos \u2190 i; next i \u2014 six passes, closing at best = 88 at position 5.",
+   "total = 326, after the running totals 23, 94, 139, 148, 236 and 292.",
+   "rows (2, 71, 23, False), (3, 45, 23, False), (4, 9, 23, True), (5, 88, 9, False), (6, 56, 9, False), (7, 34, 9, False) \u2014 closing at best = 9 at position 4.",
+   "repeat the body (if R[i] > best then update; i = i + 1) until i > 7 \u2014 the same six rows, closing at best = 88 at position 5.",
+   "the first conjunct is false at i = 8, so the short-circuit AND never examines R[8]; swapped, the out-of-range access would be the caller\u2019s error."
+  ],
+  "termNames": [
+   "identifier",
+   "assignment",
+   "constant",
+   "variable"
+  ],
+  "tableShapes": [
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    6,
+    1
+   ]
+  ]
+ },
+ "lesson_1.R": {
+  "number": "1.R",
+  "title": "Unit 1 Completion Review",
+  "id": "alg-unit-1-completion-review",
+  "prereq": [
+   "alg-what-an-algorithm-owes",
+   "alg-correctness-induction-invariants",
+   "alg-computational-thinking",
+   "alg-modeling-story-to-structure",
+   "alg-expressing-algorithms"
+  ],
+  "sources": [
+   "cs-alg-clrs3e-ch1-2",
+   "cs-alg-skiena3e-ch1"
+  ],
+  "concepts": [
+   "The unit census: five seats, five engine-verified flagships",
+   "The concept map: each edge named with the seat that owns it",
+   "The three bloodlines: definition, reasoning, expression",
+   "The honest trades recap: simplicity against the 5-look ceiling, greed against the optimum, the traps against the rules",
+   "The self-test ladder: 10+ worked questions across the unit",
+   "The doorstep to ch.2 Analysis: the step counts become a calculus"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>list>callout>heading>para>figure>para>example>para>heading>para>para>callout>para>para>para>para>callout>para>equation>para>callout>para>para>para>para>algorithm>para>heading>para>table>para>para>para>callout>figure>example>heading>para>heading>para>callout>para>para>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 27,
+   "list": 1,
+   "callout": 6,
+   "figure": 2,
+   "example": 2,
+   "equation": 1,
+   "algorithm": 1,
+   "table": 1,
+   "terms": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "642bf0d5b04cc395",
+   "646effeee11979e9"
+  ],
+  "quizKeys": [
+   1,
+   3,
+   0,
+   1,
+   4
+  ],
+  "exerciseAnswers": [
+   "Problem = the general wish; instance = one particular input; correct = halts with the right output on every instance.",
+   "All five clear: finiteness by the halving ladder (at most 5 looks), definiteness by exact steps, input the slip and shelf, output position or absence, effectiveness by basic acts \u2014 the claim carries the sortedness condition.",
+   "Decomposition, pattern recognition, abstraction, algorithm design; the throwaway list is abstraction; the topper is Sara with 439 out of 500.",
+   "The census: permutations, subsets, trees, graphs, points, polygons, strings, sets; films \u2192 intervals, clashes \u2192 a graph (4 vertices, 5 edges), courier \u2192 a permutation (120 orderings).",
+   "Input a sequence, output a nondecreasing permutation; the witness is [47, 33, 91, 28, 55, 12]; the walk costs 12 comparisons and 10 shifts, closing at [12, 28, 33, 47, 55, 91].",
+   "Invariant: A[1..j\u22121] sorted, initially true, maintained per iteration, terminating at j = n+1; 12 = 10 + 2, the two failing interior stops being the keys 91 and 55.",
+   "Six iterations; updates only at 71 and 88; the close is best = 88 at position 5; the columns are INTEGER, INTEGER, INTEGER, BOOLEAN.",
+   "(i) FALSE \u2014 inclusive of the bound; (ii) FALSE \u2014 := or the left arrow; (iii) FALSE \u2014 one flow in, two out; (iv) TRUE \u2014 short-circuiting.",
+   "N = 30,030, N + 1 = 30,031; the licensed conclusion is \u201ca prime factor not on the list\u201d; the engine adds 30,031 = 59 \u00d7 509 \u2014 composite.",
+   "Five edges, two triangles \u2014 Biology\u2013Chemistry\u2013Maths and Biology\u2013Chemistry\u2013Physics; not 2-colourable, so three exam slots are forced.",
+   "Days 1\u20132 the L1 recall rung; days 3\u20134 the L2 combination rung; day 5 the L3 ownership rung \u2014 recall, combine, own.",
+   "Fast + quadratic: 1,000 s (seventeen minutes); slow + n lg n: 190 ms; quadratic on the slow laptop 10,000 s \u2014 the counts grow into $\\Theta(n^2)$ versus $\\Theta(n \\lg n)$ in chapter 2."
+  ],
+  "termNames": [
+   "algorithm",
+   "computational problem",
+   "instance",
+   "correct algorithm",
+   "the five tollgates",
+   "loop invariant",
+   "induction",
+   "contradiction",
+   "counterexample",
+   "the four CT approaches",
+   "combinatorial objects",
+   "the earliest-end rule",
+   "pseudocode",
+   "flowchart",
+   "trace table",
+   "efficiency as a technology"
+  ],
+  "tableShapes": [
+   [
+    4,
+    4
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "1.1": 7833,
+  "1.2": 7822,
+  "1.3": 7440,
+  "1.4": 8499,
+  "1.5": 7325,
+  "1.R": 8493
+ }
+}

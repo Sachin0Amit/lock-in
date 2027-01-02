@@ -1,0 +1,96 @@
+lesson_7.2
+{
+ "number": "7.2",
+ "title": "From Recursion to Tables",
+ "id": "alg-from-recursion-to-tables",
+ "prereq": [
+  "alg-overlapping-subproblems-the-disease"
+ ],
+ "sources": [
+  "cs-alg-clrs3e-ch15",
+  "cs-alg-gate-cse-dp"
+ ],
+ "concepts": [
+  "The rod-cutter witness: prices 1, 5, 8, 9, 10, 17, 17, 20, 24, 30 \u2014 revenues 1, 5, 8, 10, 13, 17, 18, 22, 25, 30",
+  "The naive census T(n) = 2\u207f doubles per inch: 1,024 calls at n = 10 against 55 bottom-up inner loops",
+  "The memo-to-table discipline: same answers, one chosen fill order, dependency arrows respected",
+  "The split table s = 1, 2, 3, 2, 2, 6, 1, 2, 3, 10 reconstructs n = 9 as pieces 3 + 6 worth 25",
+  "The n = 4 snap: two 2-inch pieces pay 10, beating the 9-dollar sticker \u2014 the table finds what instinct splits wrong",
+  "The per-inch trap priced: for n = 6 the whole 6-inch piece (17/6 \u2248 2.83 per inch) is the best single buy"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>para>para>heading>para>para>para>para>list>para>para>terms>callout>para>para>para>table>figure>para>para>example>para>para>figure>para>figure>para>para>heading>para>para>equation>para>derivation>figure>table>para>heading>para>para>para>para>heading>para>para>figure>para>derivation>figure>example>para>heading>para>table>para>para>para>figure>table>para>para>heading>formula>formula>formula>formula>formula>para>heading>para>para>callout>figure>para>para>para>callout>para>heading>callout>para>para>quiz>heading>exercises>para>para>para",
+ "blockCounts": {
+  "para": 50,
+  "heading": 9,
+  "list": 1,
+  "terms": 1,
+  "callout": 4,
+  "table": 4,
+  "figure": 8,
+  "example": 2,
+  "equation": 1,
+  "derivation": 2,
+  "formula": 5,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "c3904d1368b9c914",
+  "a5dec62e0d6fbbb0",
+  "841956dc44714a07",
+  "3d44430ad74846b7",
+  "c2e54224aa656aa8",
+  "e91f5e0f1313c0f0",
+  "82344ac47677556a",
+  "dc9130a882272d68"
+ ],
+ "quizKeys": [
+  0,
+  1,
+  4,
+  3,
+  2
+ ],
+ "exerciseAnswers": [
+  "p5 = 10 dollars; p7 = 17 dollars.",
+  "r(2) = 5 dollars, the whole 2-inch piece (s(2) = 2).",
+  "T(2) = 4, T(3) = 8, T(4) = 16, T(5) = 32, T(6) = 64.",
+  "One whole 10-inch rod \u2014 30 dollars, no cuts.",
+  "r(6) = 17 dollars, first piece s(6) = 6 (the whole rod).",
+  "Pieces 2, 6 worth 5 + 17 = 22 dollars = r(8).",
+  "28 comparisons \u2014 7 \u00d7 8 \u00f7 2 = 28.",
+  "Memoized \u0398(n) visits, then 55 loops, then 1024 calls.",
+  "Greedy sells 3 + 1 for 9 dollars; the optimum is 2 + 2 for 10 dollars.",
+  "Pieces 3, 6; ledger 8 + 17 = 25 = r(9).",
+  "r(8) = 22, s(8) = 2 (the tie at i = 6 loses the first-argmax race).",
+  "Row j reads only smaller rows, so ascending order guarantees no read ever lands on an empty cell."
+ ],
+ "termNames": [
+  "Price table",
+  "Optimal revenue",
+  "Split",
+  "Subproblem",
+  "Memoization",
+  "Bottom-up table"
+ ],
+ "tableShapes": [
+  [
+   11,
+   1
+  ],
+  [
+   11,
+   1
+  ],
+  [
+   11,
+   2
+  ],
+  [
+   3,
+   4
+  ]
+ ],
+ "words": 7613
+}

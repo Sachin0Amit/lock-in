@@ -1,0 +1,74 @@
+lesson_8.2
+{
+ "number": "8.2",
+ "title": "Huffman Coding Derived",
+ "id": "alg-huffman-coding-derived",
+ "prereq": [
+  "alg-the-greedy-idea-and-its-proof-duty"
+ ],
+ "sources": [
+  "cs-alg-ch08-clrs-ch16",
+  "cs-alg-ch08-gate-cse-greedy"
+ ],
+ "concepts": [
+  "The roster: S 320, T 190, A 150, N 110, E 80, O 60, I 50, X 40 \u2014 1000 letters, 8 kinds",
+  "n \u2212 1 merges, always: each merge shrinks the queue by one \u2014 7 merges for 8 letters, outputs [90,140,200,290,390,610,1000]",
+  "Code lengths [2,2,3,3,4,4,4,4]: the rarest (X, I) sit deepest as siblings, the commonest (S) rides a 2-bit code",
+  "The cost identity: merge outputs sum to 2720 = the per-letter book 640+380+450+330+240+320+160+200",
+  "Fixed 3-bit costs 3000; Huffman saves 280 bits = 9.33%; average length 2.72 bits per letter",
+  "The Kraft ladder closes at exactly 1 (full binary tree), and the sibling-swap lemma pays the proof duty"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>heading>para>figure>para>heading>para>para>figure>para>heading>terms>callout>heading>para>figure>para>callout>heading>para>figure>para>figure>derivation>callout>figure>heading>para>para>callout>heading>list>callout>callout>formula>formula>formula>formula>heading>quiz>heading>exercises",
+ "blockCounts": {
+  "para": 13,
+  "heading": 9,
+  "figure": 6,
+  "terms": 1,
+  "callout": 6,
+  "derivation": 1,
+  "list": 1,
+  "formula": 4,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "fe480e5c6c722e84",
+  "47abd4336954e672",
+  "81f3221b20f9d22d",
+  "2ebd3a94bb3aeb57",
+  "1d1ffa8ba9415314",
+  "5e621b3011460bd8"
+ ],
+ "quizKeys": [
+  3,
+  1,
+  2,
+  0,
+  4
+ ],
+ "exerciseAnswers": [
+  "S = 11 (2 bits)",
+  "they were merged first, so they sit deepest",
+  "3000 vs 2720: 280 bits, 9.33% saved",
+  "4 \u00d7 1/16 = 1/4 \u2014 the tier books balance",
+  "queue 90,110,140,150,190,320 -> pop 90 and 110 -> 200",
+  "flat roster: every leaf at depth 3, cost 3000, zero savings",
+  "cost 2490 but Kraft 1.125 \u2014 illegal; 2720 stands",
+  "small weights should ride the deepest, busiest forks",
+  "sibling swap + induction: 2720 is the floor",
+  "ties reshape the tree, never the cost",
+  "2640 fails both books \u2014 the report is corrupt",
+  "raise the skew: a 400-count S earns a 1-bit code and pulls the average down"
+ ],
+ "termNames": [
+  "variable-length code",
+  "prefix-free (prefix code)",
+  "Huffman coding",
+  "weighted path length",
+  "Kraft sum",
+  "merge"
+ ],
+ "tableShapes": [],
+ "words": 4098
+}

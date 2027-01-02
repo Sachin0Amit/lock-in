@@ -1,0 +1,21 @@
+
+// ---------------------------------------------------------------------------
+// Chapter 1 export
+// ---------------------------------------------------------------------------
+
+export const chapter1: Chapter = {
+  number: 1,
+  slug: 'the-algorithm-idea',
+  title: 'The Algorithm Idea',
+  summary: 'What an algorithm owes its user — a finite, definite, effective procedure priced on a first example (16 versus 5 looks; the two-laptops technology argument), correctness reasoning as a first-class skill (the loop-invariant walk 12/10, induction, contradiction with the honest 30031 wording, the grid-city counterexample 46 vs 58), computational thinking (the four approaches, the 439/500 topper), modeling from story to structure (the objects census; the film festival 4-of-8; the exam clash\'s two triangles; the courier\'s 120 tours), and the expression layer (the pseudocode conventions, the 9618 census, the flowchart symbols, the trace table closing at 88).',
+  status: 'complete',
+  lessons: [
+  lesson11,
+  lesson12,
+  lesson13,
+  lesson14,
+  lesson15,
+  lesson1R
+  ],
+  plannedLessons: [],
+}

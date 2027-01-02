@@ -1,0 +1,237 @@
+export const lesson81: Lesson = {
+  id: 'alg-the-greedy-idea-and-its-proof-duty',
+  number: '8.1',
+  title: 'The Greedy Idea and Its Proof Duty',
+  concepts: [
+    'The booking game: one room, half-open slices [s, f), touching is compatible — 32 subsets brute-forced on W1, 8 on W2',
+    'The earliest-start trap: grabbing A [0,10) first books 1 showing against the unique optimum 4 {B,C,D,E}',
+    'The shortest-first trap on W2: booking the 2-wide B blocks both neighbours — 1 against the optimum 2 {A,C}',
+    'Earliest-finish wins by proof: f* = 2 (B) heads the unique optimum, and the remainder is a smaller booking game',
+    'The exchange argument: any optimum swaps into the greedy\'s choices one head at a time, never shrinking',
+    'Fractional knapsack by density: B(7.0), A(6.0), C(3.0) fills 10 exactly for 57 — provable; the 0/1 optimum is 51, gap 6, no proof',
+  ],
+  objectives: [
+    'trace earliest-start, shortest-first and earliest-finish greedy rules on a given roster and price each against the brute-forced optimum',
+    'construct trap rosters that break a proposed greedy rule and explain which property the rule lacks',
+    'run the first swap step of the exchange argument on any roster and say what "some optimum wears the greedy pick" means',
+    'fill a fractional knapsack in density order with a pro-rata leftover and prove the fill optimal',
+    'contrast the fractional optimum (57) with the 0/1 optimum (51) on the same items and locate the boundary where DP takes over',
+    'apply the two-condition checklist (greedy-choice property + optimal substructure) before ever trusting a greedy rule',
+  ],
+  prerequisites: [
+    'alg-lcs-matrix-chain-knapsack-census',
+    'alg-recognising-dp-in-the-wild',
+  ],
+  sources: [
+    'cs-alg-ch08-clrs-ch16',
+    'cs-alg-ch08-gate-cse-greedy',
+  ],
+  blocks: [...blocks81a, ...blocks81b],
+}
+
+/* Solution figure — the root-to-leaf walk for S.                       */
+function alg82cSWalkSvg(): string {
+  const W = 460, H = 200
+  let out = `<rect width="${W}" height="${H}" fill="#ffffff"/>`
+  out += `<text x="${W / 2}" y="20" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">Reading S = 11 off the tree</text>`
+  out += `<circle cx="120" cy="60" r="20" fill="#e2e8f0"/><text x="120" y="65" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">1000</text>`
+  out += `<circle cx="230" cy="110" r="20" fill="#e2e8f0"/><text x="230" y="115" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">610</text>`
+  out += `<circle cx="330" cy="160" r="20" fill="#059669"/><text x="330" y="165" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">S</text>`
+  out += `<path d="M 138 72 L 212 98" stroke="#64748b" stroke-width="1.8"/><text x="168" y="72" font-size="12" font-weight="700" fill="#2563eb">1</text>`
+  out += `<path d="M 248 122 L 312 150" stroke="#64748b" stroke-width="1.8"/><text x="275" y="122" font-size="12" font-weight="700" fill="#2563eb">1</text>`
+  out += `<text x="330" y="60" font-size="10.5" fill="#64748b">right turn = 1</text>`
+  out += `<text x="330" y="76" font-size="10.5" fill="#64748b">right turn = 1</text>`
+  out += `<text x="330" y="92" font-size="11" font-weight="700" fill="#059669">code 11 — depth 2</text>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="A two-step path from the root 1000 through the 610 bundle to the leaf S. Both turns are right turns, so the code word is one-one, two bits.">${out}</svg>`
+}
+
+/* Solution figure — the swap-and-collapse proof skeleton.              */
+function alg82cSwapProofSvg(): string {
+  const W = 540, H = 180
+  let out = `<rect width="${W}" height="${H}" fill="#ffffff"/>`
+  const boxes = [
+    { x: 25, t: '1. any optimum T', c: '#e2e8f0', tc: '#1e293b' },
+    { x: 150, t: '2. rarest to deepest (swap)', c: '#dcfce7', tc: '#1e293b' },
+    { x: 290, t: '3. collapse X+I -> 90', c: '#fef9c3', tc: '#1e293b' },
+    { x: 420, t: '4. recurse on 7 letters', c: '#dbeafe', tc: '#1e293b' },
+  ]
+  boxes.forEach((b) => {
+    out += `<rect x="${b.x}" y="60" width="110" height="56" rx="8" fill="${b.c}" stroke="#94a3b8"/>`
+    const words = b.t.split(' ')
+    out += `<text x="${b.x + 55}" y="82" font-size="10" font-weight="700" text-anchor="middle" fill="${b.tc}">${words.slice(0, 3).join(' ')}</text>`
+    out += `<text x="${b.x + 55}" y="96" font-size="10" font-weight="700" text-anchor="middle" fill="${b.tc}">${words.slice(3).join(' ') || '·'}</text>`
+  })
+  out += `<path d="M 135 88 L 148 88 M 262 88 L 288 88 M 402 88 L 418 88" stroke="#334155" stroke-width="2"/>`
+  out += `<text x="${W / 2}" y="24" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">The sibling-swap proof in four moves</text>`
+  out += `<text x="${W / 2}" y="140" font-size="10.5" text-anchor="middle" fill="#64748b">the swap never raises cost; the collapse is exactly the greedy's first merge; induction closes it</text>`
+  out += `<text x="${W / 2}" y="160" font-size="11" font-weight="700" text-anchor="middle" fill="#059669">greedy cost = optimum cost = 2720 at every scale</text>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Four connected boxes sketch the proof: take any optimum, swap the rarest letters to the deepest spots, collapse their sibling pair into weight 90, and recurse on the smaller roster. The caption states greedy cost equals optimum cost at every scale.">${out}</svg>`
+}
+
+export const lesson82: Lesson = {
+  id: 'alg-huffman-coding-derived',
+  number: '8.2',
+  title: 'Huffman Coding Derived',
+  concepts: [
+    'The roster: S 320, T 190, A 150, N 110, E 80, O 60, I 50, X 40 — 1000 letters, 8 kinds',
+    'n − 1 merges, always: each merge shrinks the queue by one — 7 merges for 8 letters, outputs [90,140,200,290,390,610,1000]',
+    'Code lengths [2,2,3,3,4,4,4,4]: the rarest (X, I) sit deepest as siblings, the commonest (S) rides a 2-bit code',
+    'The cost identity: merge outputs sum to 2720 = the per-letter book 640+380+450+330+240+320+160+200',
+    'Fixed 3-bit costs 3000; Huffman saves 280 bits = 9.33%; average length 2.72 bits per letter',
+    'The Kraft ladder closes at exactly 1 (full binary tree), and the sibling-swap lemma pays the proof duty',
+  ],
+  objectives: [
+    'run the merge-two-smallest greedy on any roster and record every merge output in order',
+    'read code lengths off the finished tree and explain why the rarest letters sit deepest',
+    'price a code by the per-letter book AND by the merge book, and use their agreement as a self-check',
+    'compute the Kraft sum for any length multiset and reject counterfeit codes whose sum exceeds 1',
+    'state the sibling-swap lemma and outline how swap-plus-induction proves greedy optimality',
+    'contrast flat rosters (zero savings) with skewed rosters (savings from skew) and locate the mechanism',
+  ],
+  prerequisites: [
+    'alg-the-greedy-idea-and-its-proof-duty',
+  ],
+  sources: [
+    'cs-alg-ch08-clrs-ch16',
+    'cs-alg-ch08-gate-cse-greedy',
+  ],
+  blocks: [...blocks82a, ...blocks82b, ...blocks82c],
+}
+
+/* Solution figure — the flag contributions stacking to H_8.            */
+function alg83cStackSvg(): string {
+  const W = 500, H = 180
+  const parts = [1, 0.5, 0.333333, 0.25, 0.2, 0.166667, 0.142857, 0.125]
+  let out = `<rect width="${W}" height="${H}" fill="#ffffff"/>`
+  out += `<text x="${W / 2}" y="20" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">Eight flags stack to H₈ = 761/280 ≈ 2.717857</text>`
+  let x = 50
+  const colors = ['#059669', '#2563eb', '#2563eb', '#2563eb', '#7c3aed', '#7c3aed', '#7c3aed', '#7c3aed']
+  parts.forEach((p, i) => {
+    const w = p * 120
+    out += `<rect x="${x}" y="46" width="${Math.max(w, 12)}" height="36" fill="${colors[i]}" opacity="0.92"/>`
+    x += Math.max(w, 12) + 3
+  })
+  out += `<text x="50" y="110" font-size="10.5" fill="#64748b">bar widths proportional to 1/i — the seed flag alone is half the total</text>`
+  out += `<text x="${W / 2}" y="140" font-size="12" font-weight="700" text-anchor="middle" fill="#059669">2283/840 = 761/280 = 2.717857</text>`
+  out += `<text x="${W / 2}" y="162" font-size="10.5" text-anchor="middle" fill="#64748b">day-1 flag 1.0 · day-2 0.5 · day-3 0.333 · … · day-8 0.125</text>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Eight bars of width proportional to one over i, stacking from 1 down to 0.125, totalling 2.717857. The caption notes the seed flag alone is half the total.">${out}</svg>`
+}
+
+/* Solution figure — the symmetry argument.                             */
+function alg83cSymSvg(): string {
+  const W = 500, H = 190
+  let out = `<rect width="${W}" height="${H}" fill="#ffffff"/>`
+  out += `<text x="${W / 2}" y="20" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">The symmetry slide: i spots, one crown</text>`
+  for (let i = 1; i <= 8; i++) {
+    const x = 60 + (i - 1) * 52
+    out += `<rect x="${x}" y="48" width="38" height="30" rx="5" fill="${i === 8 ? '#dcfce7' : '#e2e8f0'}" stroke="#94a3b8"/>`
+    out += `<text x="${x + 19}" y="68" font-size="10" text-anchor="middle" fill="#334155">p${i}</text>`
+  }
+  out += `<circle cx="${60 + 7 * 52 + 19}" cy="40" r="12" fill="#059669"/>`
+  out += `<text x="${60 + 7 * 52 + 19}" y="44" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">★</text>`
+  out += `<text x="${W / 2}" y="112" font-size="11" fill="#334155" text-anchor="middle">fix the other i − 1 people in any order</text>`
+  out += `<text x="${W / 2}" y="132" font-size="11" fill="#334155" text-anchor="middle">slide the newcomer through the i positions — exactly one is the crown</text>`
+  out += `<text x="${W / 2}" y="158" font-size="11.5" font-weight="700" text-anchor="middle" fill="#059669">P(crown) = 1/i — pure symmetry, no dice needed per day</text>`
+  out += `<text x="${W / 2}" y="178" font-size="10.5" text-anchor="middle" fill="#64748b">the star marks the winning slot for the newest candidate among the first i</text>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Eight slots in a row with a star over the last one. The text explains that fixing the other people and sliding the newcomer through the eight positions gives exactly one winning slot, so the crown probability is one over eight.">${out}</svg>`
+}
+
+export const lesson83: Lesson = {
+  id: 'alg-randomized-algorithms-the-hiring-analysis',
+  number: '8.3',
+  title: 'Randomized Algorithms: the Hiring Analysis',
+  concepts: [
+    'The best-so-far hiring policy hires candidate i exactly when i is the best of the first i arrivals — probability 1/i by pure symmetry',
+    'The indicator trick: flags X_i per day, summed by linearity of expectation with NO independence needed',
+    'E[hires] = H_n: H_8 = 761/280 = 2.717857, H_10 = 7381/2520 = 2.928968, H_100 = 5.187378 — the ln n crawl',
+    'The bill ladder at ci=1, ch=4, n=8: best 12, expected 18.871429, worst 40 — all 28 of the gap lives in the hire column',
+    'The worst order is 1 of 40320 equally likely shuffles — probability 0.000025, a 1-in-40,320 tail',
+    'The seeded census (778899, 100k weeks): mean 2.712810 vs theory 2.717857; the hump sits at 2-3 hires',
+  ],
+  objectives: [
+    'justify P(hire on day i) = 1/i from the uniform-shuffle symmetry and identify exactly where symmetry is used',
+    'deploy indicator variables and linearity of expectation on dependent events without flinching',
+    'compute H_n for small n exactly and price expected costs n·ci + ch·H_n against best and worst brackets',
+    'read a seeded simulation census against its theoretical mean and reason about which discrepancies matter',
+    'locate the parameter boundary where a rival policy beats the analyzed one and explain the switch price',
+    'carry the flag-and-sum grammar to a new rule honestly — redefining flags rather than transplanting constants',
+  ],
+  prerequisites: [
+    'alg-the-greedy-idea-and-its-proof-duty',
+  ],
+  sources: [
+    'cs-alg-ch08-clrs-ch05',
+    'cs-alg-ch08-gate-cse-greedy',
+  ],
+  blocks: [...blocks83a, ...blocks83b, ...blocks83c],
+}
+
+/* Solution figure — the k=3 vs k=7 trade.                              */
+function alg84cTradeSvg(): string {
+  const W = 500, H = 170
+  let out = `<rect width="${W}" height="${H}" fill="#ffffff"/>`
+  out += `<text x="${W / 2}" y="20" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">The k-trade at m/n = 10: lies bought with CPU</text>`
+  out += `<text x="150" y="52" font-size="11" font-weight="700" text-anchor="end" fill="#334155">k = 3</text>`
+  out += `<rect x="160" y="38" width="310" height="20" rx="4" fill="#dc2626"/>`
+  out += `<text x="494" y="32" font-size="11" font-weight="700" text-anchor="end" fill="#dc2626">0.0174</text>`
+  out += `<text x="150" y="86" font-size="11" font-weight="700" text-anchor="end" fill="#334155">k = 7</text>`
+  out += `<rect x="160" y="72" width="146" height="20" rx="4" fill="#059669"/>`
+  out += `<text x="312" y="86" font-size="11" font-weight="700" fill="#059669">0.0082</text>`
+  out += `<text x="160" y="112" font-size="10.5" fill="#64748b">2.12× fewer lies; 7 hash computations per query instead of 3</text>`
+  out += `<text x="160" y="132" font-size="10.5" fill="#64748b">same memory budget — the dial is k, the price is CPU</text>`
+  out += `<text x="${W / 2}" y="148" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2563eb">hashes are cheap; lies are not — unless queries are hot</text>`
+  out += `<text x="${W / 2}" y="162" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2563eb">then k = 3 is honest engineering</text>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Two bars comparing false positive rates: k 3 at 0.0174 in red, k 7 at 0.0082 in green. The trade note says the same memory budget is split by the hash-count dial.">${out}</svg>`
+}
+
+/* Solution figure — the FP bowl and its calculus.                      */
+function alg84cBowlSvg(): string {
+  const W = 500, H = 180
+  let out = `<rect width="${W}" height="${H}" fill="#ffffff"/>`
+  out += `<text x="${W / 2}" y="20" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">The bowl\'s calculus: the derivative root at k* = (m/n)ln2</text>`
+  const pts: Array<[number, number]> = []
+  for (let kk = 1; kk <= 14; kk++) pts.push([kk, Math.pow(1 - Math.exp((-kk * 10) / 100), kk)])
+  const sx = (k: number) => 50 + ((k - 1) / 13) * 400
+  const sy = (p: number) => 140 - Math.min(p / 0.26, 1) * 100
+  let path = ''
+  pts.forEach(([k, p], i) => {
+    path += (i === 0 ? 'M' : 'L') + ` ${sx(k).toFixed(1)} ${sy(p).toFixed(1)}`
+  })
+  out += `<path d="${path}" fill="none" stroke="#2563eb" stroke-width="2.2"/>`
+  out += `<circle cx="${sx(7)}" cy="${sy(0.008194)}" r="5" fill="#059669"/>`
+  out += `<text x="${sx(7)}" y="${sy(0.008194) - 12}" font-size="10.5" font-weight="700" fill="#059669">k* → 7</text>`
+  out += `<text x="70" y="60" font-size="10.5" fill="#dc2626">left wall: too few tests</text>`
+  out += `<text x="330" y="60" font-size="10.5" fill="#dc2626">right wall: too much flood</text>`
+  out += `<text x="${W / 2}" y="165" font-size="10.5" text-anchor="middle" fill="#64748b">d/dk [k·ln(1 − exp(−kn/m))] = 0 ⟺ kn/m = ln 2 — the exact address of the floor</text>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="The false positive bowl from k 1 to 14 with its minimum marked at k 7, flanked by the too-few-tests wall and the too-much-flood wall, and the derivative equation underneath.">${out}</svg>`
+}
+
+export const lesson84: Lesson = {
+  id: 'alg-bloom-filters-and-the-birthday-paradox',
+  number: '8.4',
+  title: 'Bloom Filters and the Birthday Paradox',
+  concepts: [
+    'The birthday crossover: P(collision) crosses 1/2 at n = 23 (0.507297) for d = 365; 22 stays under; 100 people give 0.9999997',
+    'The pair census explains the speed: n(n−1)/2 pairs each carry a 1/365 chance — the threshold scales like √d (1.178√d ≈ 22.5, table says 23)',
+    'The Bloom witness m=100, k=3, n=10: 0.99³⁰ = 0.739700 dark, 0.260300 lit, expected 26.03 set bits',
+    'FP pricing: exact (1 − 0.99³⁰)³ = 0.017637; the e-approximation 0.017411 sits within 2.2%',
+    'The Goldilocks dial k* = (m/n)ln2 = 6.931472 → 7 hashes; the sweep floors at 0.008194; k = 3 pays 2.12× the floor',
+    'The honesty law: zero false negatives (insertion only sets bits); plain filters cannot delete; counting counters are the honest cousin',
+  ],
+  objectives: [
+    'compute birthday no-collision products for small n and locate the crossover with the pair-census explanation',
+    'state and verify the √d threshold law against the pinned table (1.178√d ≈ 22.5 vs the actual 23)',
+    'price a Bloom filter\'s dark-bit, lit-bit and FP quantities from m, k, n — exact and e-approximated forms side by side',
+    'derive or verify k* = (m/n)ln2 and read the FP bowl\'s two failure walls',
+    'prove the zero-false-negative law from insertion\'s set-only behaviour and explain the deletion straitjacket',
+    'connect the two halves formally: both price one coincidence among many chances by multiplying misses',
+  ],
+  prerequisites: [
+    'alg-randomized-algorithms-the-hiring-analysis',
+  ],
+  sources: [
+    'cs-alg-ch08-clrs-ch05',
+    'cs-alg-ch08-bloom-wikipedia',
+  ],
+  blocks: [...blocks84a, ...blocks84b, ...blocks84c],
+}

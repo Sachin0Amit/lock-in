@@ -1,0 +1,19 @@
+
+// ---------------------------------------------------------------------------
+// Chapter 4 export
+// ---------------------------------------------------------------------------
+
+export const chapter4: Chapter = {
+  number: 4,
+  slug: 'sorting-and-selection',
+  title: 'Sorting and Selection',
+  summary: 'The comparison model named and the sorting census opened — insertion sort priced exactly on the three lanes (5 / 7 / 15) with the inversion bridge comparisons = inversions + (n − 1) − early stops, the decision-tree bound lg(n!) (⌈lg 4!⌉ = 5, ⌈lg 12!⌉ = 29, the 3-key optimal at 3) and Stirling\'s census under one bit of error at every scale, closing with the honesty census lg(10⁶!) ≈ 18,488,885 vs 10⁶ counting touches; mergesort and quicksort honestly — C(n) = n lg n − n + 1 on the powers of two (1/5/17/49/129, odd sizes 3/8/11/14, the [5,2,8,1] walk at 5), the Lomuto walk at 6, the worst n(n−1)/2 (15/28), the best 4/10/13, the average DP A(8) = 16.9214 with the exact closed form 2(n+1)H_n − 4n and the finite-n ratio 0.773 at n = 500, plus our own build-heap sift bill 14; the linear-time escape — counting sort\'s 13-touch walk to [0,1,1,2,3,4,4,4], radix\'s three stable passes on the 7-key witness, bucket\'s expected census 7/8 against the degenerate 28; and selection — the tournament ⌈3n/2⌉ − 2, the second smallest at n + ⌈lg n⌉ − 2, randomized select\'s DP E(3) = 22/9 with E(100) = 271.086 < 4n, median-of-medians\' discard census and the 0.9 decay capped at 10 levels, closing on our ch.3 register\'s median 30.5.',
+  status: 'complete',
+  lessons: [
+  lesson41,
+  lesson42,
+  lesson43,
+  lesson44,
+  ],
+  plannedLessons: [],
+}

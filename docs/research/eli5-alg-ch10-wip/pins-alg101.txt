@@ -1,0 +1,87 @@
+lesson_10.1
+{
+ "number": "10.1",
+ "title": "The Algorithm Map with Costs",
+ "id": "alg-the-algorithm-map-with-costs",
+ "prereq": [
+  "alg-the-doorstep-the-proof-theory",
+  "alg-amortized-analysis-the-three-methods"
+ ],
+ "sources": [
+  "cs-alg-ch10-ground"
+ ],
+ "concepts": [
+  "the algorithm map",
+  "family census",
+  "cost shape",
+  "decision-tree floor",
+  "mergesort recurrence",
+  "the one-page synthesis"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>heading>para>para>para>callout>terms>callout>figure>heading>para>para>para>figure>para>derivation>figure>para>callout>figure>para>callout>para>heading>para>para>derivation>figure>heading>para>para>callout>figure>heading>para>para>derivation>figure>heading>para>example>figure>heading>para>para>figure>heading>para>para>figure>figure>heading>para>figure>heading>para>table>list>callout>quiz>formula>formula>formula>formula>formula>formula>callout>para>heading>para>exercises>para",
+ "blockCounts": {
+  "para": 28,
+  "heading": 11,
+  "callout": 7,
+  "terms": 1,
+  "figure": 12,
+  "derivation": 3,
+  "example": 1,
+  "table": 1,
+  "list": 1,
+  "quiz": 1,
+  "formula": 6,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "87ea4989eb298bff",
+  "1324b9d25065f0ad",
+  "39fe4fc970647086",
+  "f1069f86c20e09a9",
+  "2dab00363adc5f26",
+  "e0bb3f11f8c6b257",
+  "ac76f316eec2ef24",
+  "ebfa175f7aa55413",
+  "4d2dc5d8be58967b",
+  "b2d4129316ac7bef",
+  "bfe8c06517c5505c",
+  "2b00136d175b4f30"
+ ],
+ "quizKeys": [
+  0,
+  2,
+  1,
+  4,
+  4
+ ],
+ "exerciseAnswers": [
+  "10 probes; log\u2082 1024 = 10",
+  "72 cells (8 \u00d7 9)",
+  "h(\"26\") = 26",
+  "55 cells (5 \u00d7 11)",
+  "49 comparisons (15 + 17 + 17)",
+  "2720 = 90+140+200+290+390+610+1000",
+  "9 relaxations; 6 + 9 = 15 touches",
+  "floor 16; mergesort achieved 17",
+  "31 total for 16 inserts; promise 3 per insert (3 \u00d7 16 = 48)",
+  "3 division steps; gcd(1071, 462) = 21",
+  "3 + 7 = 10 ops vs 99 naive multiplies",
+  "10,240 vs 1,048,576 \u2192 102.4x"
+ ],
+ "termNames": [
+  "algorithm map",
+  "family (or paradigm)",
+  "representative register",
+  "cost cell",
+  "decision-tree floor",
+  "amortized cost"
+ ],
+ "tableShapes": [
+  [
+   3,
+   11
+  ]
+ ],
+ "words": 5846
+}

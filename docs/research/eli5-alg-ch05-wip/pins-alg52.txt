@@ -1,0 +1,86 @@
+lesson_5.2
+{
+ "number": "5.2",
+ "title": "Red-Black Trees: the Guarantees Proved",
+ "id": "alg-red-black-guarantees",
+ "prereq": [
+  "alg-symbol-tables-bst-claims"
+ ],
+ "sources": [
+  "cs-alg-clrs3e-ch11-14",
+  "cs-alg-sedgewick4e-ch3"
+ ],
+ "concepts": [
+  "The cure proved: five color clauses as a height CONTRACT \u2014 every node red or black, the root black, NIL black, red nodes have black children, every root-to-NIL path carries the same black count",
+  "The witness register 23, 41, 8, 36, 55, 3, 47, 61, 14 runs PURE RECOLOR: per-insert ops (1,0),(0,0),(0,0),(3,0),(0,0),(0,0),(2,0),(0,0),(0,0) \u2014 6 recolors, 0 rotations",
+  "The final tree: in-order colors 3R 8B 14R 23B 36B 41R 47R 55B 61R \u2014 5 red, 4 black, black-height 3, height 4 levels (3 edges)",
+  "The rotation mini-witnesses: [10,5,1] straight-line costs (1,0),(0,0),(1,1); [10,1,5] zigzag costs (1,0),(0,0),(1,2) \u2014 both end in-order 1R 5B 10R, at most 2 rotations per insert",
+  "The guarantee proved in four steps: bh >= h/2, so n \u2265 2\u1d47\u02b0 \u2212 1, so bh <= lg(n+1), so h <= 2 lg(n+1) \u2014 2 lg(n+1) = 6/8/20 at n = 7/15/1023 against perfect floors 3/4/10",
+  "At n = 1,000,000 the ceiling reads 39.863137 edges against the perfect floor 20 \u2014 the price of the guarantee never exceeds double the perfect shape"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>para>para>callout>figure>para>para>equation>para>table>para>callout>para>example>terms>callout>para>heading>para>para>list>para>para>figure>para>para>para>figure>para>para>para>figure>para>para>figure>para>para>para>derivation>formula>formula>para>table>figure>para>callout>para>heading>para>exercises>para>quiz>heading>para>para>callout",
+ "blockCounts": {
+  "heading": 4,
+  "para": 32,
+  "callout": 5,
+  "figure": 6,
+  "equation": 1,
+  "table": 2,
+  "example": 1,
+  "terms": 1,
+  "list": 1,
+  "derivation": 1,
+  "formula": 2,
+  "exercises": 1,
+  "quiz": 1
+ },
+ "svgAndImageHashes": [
+  "51ff8373977a90ab",
+  "bbab92f6f0f35156",
+  "4a934135a1537a0a",
+  "a581514e3818de9f",
+  "6be1eadb39547986",
+  "a8178c51e0562967"
+ ],
+ "quizKeys": [
+  4,
+  0,
+  2,
+  3,
+  1
+ ],
+ "exerciseAnswers": [
+  "legal on all five clauses; census 5 red / 4 black, bh 3, height 4 levels (3 edges).",
+  "3, 3 and 3 \u2014 clause 5 holds, the shared tally is the black-height bh 3, and the reds (41R, 47R) lengthen walks without entering any count.",
+  "illegal \u2014 clause 2 (red root) and clause 4 (red root over red child 41R) both break; clause 5 merely deflates to 2 on every walk; the root coda repairs it.",
+  "illegal on clause 5 alone \u2014 right walks tally 4 blacks, left walks 3; the cascade flips its pairs precisely so tallies move together.",
+  "(1, 0), (0, 0), (1, 1); the third insert lands in the straight-line case; final in-order 1R \u00b7 5B \u00b7 10R with root 5B, bh 2, 2 levels.",
+  "(1, 0), (0, 0), (1, 2); zigzag \u2014 one left rotation at 1, then the recolor pair and one right rotation at 10; the same final tree 1R \u00b7 5B \u00b7 10R, one rotation dearer.",
+  "(a) cascade, recolors only; (b) straight line, one rotation; (c) zigzag, two rotations \u2014 uncle color picks the family, shape picks the count.",
+  "(1,0), (0,0), (0,0), (3,0), (0,0), (0,0), (2,0), (0,0), (0,0) \u2014 totals 6 recolors, 0 rotations; every violation met a red uncle, so the run stayed pure recolor.",
+  "bh \u2265 h/2 (clauses 4 + 2 + 3), n \u2265 2\u1d47\u02b0 \u2212 1 (clause 5), bh \u2264 lg(n+1) (algebra), h \u2264 2 lg(n+1) \u2014 witness-stamped 3 \u2265 2, 9 \u2265 7, 3 \u2264 3.32, 4 \u2264 6.64.",
+  "AVL buys shallower walks (about 1.44 lg(n+1)) with uncapped rotation cascades; red-black buys a hard two-rotation update cap with a 2 lg(n+1) ceiling \u2014 reads lean AVL, writes lean red-black, and our register shows the cap paid mostly in paint.",
+  "clause 5 forces the perfect tree \u2014 every walk the same length, n = 2\u02b0 \u2212 1 and bh = h + 1; the all-black shape meets the floor lg(n+1), half the ceiling; the witness at n = 9 sits on the floor (h 4 = ceil lg 10) with five reds of slack.",
+  "6/3, 8/4, 20/10 \u2014 ratio exactly 2 at every power of two; at n = 1,000,000 the ceiling is 39.863137 \u2192 39 edges against a floor of 20, where the chain paid 999,999."
+ ],
+ "termNames": [
+  "red-black property",
+  "black-height",
+  "NIL sentinel",
+  "uncle",
+  "recolor cascade",
+  "rotation"
+ ],
+ "tableShapes": [
+  [
+   5,
+   10
+  ],
+  [
+   4,
+   4
+  ]
+ ],
+ "words": 10571
+}

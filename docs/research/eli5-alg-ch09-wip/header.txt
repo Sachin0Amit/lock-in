@@ -1,0 +1,70 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Algorithms — chapter 9 "The Limits and the Frontier" (CLOSED COMPLETE
+ * 7 of 7 by the CS RUN 79 swarm, 2027-01-01, the owner-triggered manual
+ * fire at 09:50 IST, under the 2027-01-01 WHOLE-BOOK LAW). The 7-seat
+ * opus wave landed 4 first-try (9.1, 9.3, 9.5, 9.6) and 3 on relaunch
+ * after empty gateway deaths (9.2, 9.4, 9.7) — 7-for-7 shipped, the
+ * maximum-model law carried on every seat. Keys [0,1,4,4,3] /
+ * [0,2,1,4,2] / [0,2,2,1,4] / [0,2,4,3,0] / [0,3,0,4,1] /
+ * [0,3,1,0,4] / [0,3,4,2,2] seated FREE vs the 882-key live bank by
+ * pin_check_alg9.py 102/102 ALL GREEN (pairwise Hamming >= 3).
+ *
+ * PROVENANCE (SOURCE_LOG cs-alg-ch09-ground): CLRS 3e ch.17 amortized,
+ * ch.31 number-theoretic, ch.32 string matching, ch.33 computational
+ * geometry, ch.34 NP-completeness, ch.35 approximation (Drive cs-22,
+ * extracts in docs/research/algo-ch09-wip/) + Skiena 3e ch.9 and the
+ * TSP catalog entry (Drive cs-27) + the official GATE CSE 2026
+ * Algorithms syllabus section as the web pole. STUDY-NEVER-REPRODUCE:
+ * every register below is OUR OWN engine output (pin_check_alg9.py
+ * 102/102 before any prose; the engine caught 18 hand-constant slips
+ * pre-prose).
+ *
+ * SEAT 9.1 pinned: 16-insert dynamic table — doubling at inserts
+ * 2/3/5/9, copy moves 15, total 31, aggregate 31/16 = 1.9375;
+ * accounting charge 3 (min credit 2, 17 left at n=16, 9 at n=8);
+ * potential Phi = 2n - m, Phi(0) = -1, amortized 3 every insert,
+ * Phi(9) = 2, Phi(16) = 16; binary counter [16,8,4,2] flips = 30,
+ * amortized 1.875, worst single increment 4.
+ *
+ * SEAT 9.2 pinned: naive 16 comparisons (7+1+8) on T = ababababca,
+ * P = abababca; pi(abababca) = [0,0,1,2,3,4,0,1]; KMP finds shift 2
+ * in 10 comparisons with 1 fall-back; h("26") = 26 (base 10 mod 101);
+ * rolling rehash ((26 - 2*10)*10 + 5) mod 101 = 65; false-hit witness
+ * "362" vs "26" mod 10: 1 false hit, 0 true.
+ *
+ * SEAT 9.3 pinned: gcd(1071, 462) = 21 in 3 steps (147, 21, 0);
+ * gcd(89, 55) = 1 in 9 steps; sieve to 120: 30 primes, first ten
+ * [2,3,5,7,11,13,17,19,23,29], 89 crossings, sqrt gate p = 10, ends
+ * 109, 113; 3^100 mod 1e9+7 = 886041711 in 3 mults + 7 squarings;
+ * 2^10 mod 11 = 1; 120 = 2*2*2*3*5; 1001 = 7*11*13; 97 prime; phi(100) = 40.
+ *
+ * SEAT 9.4 pinned: DFT4([1,2,3,4]) with e^{-2*pi*i*j*k/n}: X0 = 10,
+ * X1 = -2+2i, X2 = -2, X3 = -2-2i; conv([1,2,3],[4,5,6]) =
+ * [4,13,28,27,18] (9 naive mults); 8-point FFT 24 butterflies; n=1024:
+ * 10,240 vs 1,048,576 (102.4x); p(x) = x^2+x+1 through (0,1),(1,3),(2,7),
+ * p(3) = 13, p(-1) = 1; (x+1)(x+2) = x^2+3x+2.
+ *
+ * SEAT 9.5 pinned: orient((0,0),(2,0),(1,2)) = +4, reversed -4,
+ * collinear 0; hull of the 8-point witness [(0,0),(3,1),(4,4),(0,3)],
+ * shoelace area 10; (2,1) inside, (5,5) outside; 3-segment witness:
+ * crossing pairs (0,1) and (0,2), endpoint touch (1,2) not counted;
+ * closest pair 1.0 = (1,1)-(1,2).
+ *
+ * SEAT 9.6 pinned: C5 maximal matching 2 -> cover 4 vs optimum 3,
+ * ratio 4/3 < 2; triangle matching 1 -> cover 2 = optimum; square TSP:
+ * MST 12, doubled 24, shortcut 16 = optimal, ratio 1.5 < 2; greedy set
+ * cover picks [{1,2,3,4},{3,4,5,6}] = 2 sets; ln 6 = 1.791759;
+ * H_6 = 49/20 = 2.45; knapsack densities [2.0,2.0,2.0,1.0], 0/1
+ * optimum 20.
+ *
+ * SEAT 9.7 pinned: 2^10 = 1024, 2^20 = 1,048,576, 2^50 ~ 1.1259e15,
+ * 10! = 3,628,800; at 1 op/ns 2^30 ~ 1.074 s, 2^40 ~ 1099.5 s,
+ * 2^64 ~ 584.5 years; crossover 10^2 = 100 < 2^10 = 1024; n^10 =
+ * 10^10 at n = 10; 3 literals per clause, 8 assignments per clause,
+ * 1024 total, 30 checks to verify, at most 10 auxiliary variables per
+ * clause; Cook-Levin 1971; Karp 1972 (21 problems).
+ */
+
+

@@ -1,0 +1,83 @@
+lesson_7.3
+{
+ "number": "7.3",
+ "title": "The Canonical Census: LCS, Matrix-Chain, Knapsack",
+ "id": "alg-lcs-matrix-chain-knapsack-census",
+ "prereq": [
+  "alg-from-recursion-to-tables"
+ ],
+ "sources": [
+  "cs-alg-clrs3e-ch15",
+  "cs-alg-gate-cse-dp"
+ ],
+ "concepts": [
+  "LCS witness: riverbed \u00d7 driver fills 63 cells with 48 comparisons and walks the diagonal r-i-v-e-r to length 5",
+  "The two-branch c-rule: diagonal-plus-one on a match, max-of-above-and-left otherwise \u2014 a proved sentence per cell",
+  "Matrix-chain witness: dimensions (20, 15, 40, 10, 25, 5, 30) \u2014 optimum 10,750 scalars via ((A1(A2(A3(A4A5))))A6)",
+  "The order spread priced: left-to-right 30,500, worst 79,750, 41 distinct costs \u2014 a 7.4\u00d7 lever closed by 15 cells",
+  "Knapsack witness: capacity 11, items A(2,7) B(3,11) C(5,16) D(7,24) E(4,14) \u2014 optimum 38 at the exactly-full pack {D,E}",
+  "The census table: states first, cells second, neighbours third \u2014 \u0398(mn), \u0398(n\u00b3), \u0398(nW) as three growth personalities"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>heading>para>para>figure>para>figure>derivation>para>table>para>callout>callout>para>para>para>table>example>para>para>para>para>para>para>para>para>para>heading>para>para>para>para>derivation>figure>para>figure>table>callout>heading>para>para>para>figure>para>derivation>callout>para>para>para>callout>example>para>para>para>para>para>para>heading>para>table>para>para>para>para>callout>callout>callout>quiz>exercises>example>para>para>para>para>para>para>figure>para>para>para>para>para>para>para>para>para>para>para>para>para>para",
+ "blockCounts": {
+  "para": 62,
+  "heading": 4,
+  "figure": 6,
+  "derivation": 3,
+  "table": 4,
+  "callout": 8,
+  "example": 3,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "981622289ebbecb9",
+  "9394215d7531ab02",
+  "2fb388732ed6c219",
+  "4ede24438b6a059c",
+  "f6ff68093392c015",
+  "62668be064e8cd0e"
+ ],
+ "quizKeys": [
+  0,
+  2,
+  1,
+  4,
+  3
+ ],
+ "exerciseAnswers": [
+  "empty prefixes share nothing",
+  "12,000 scalar multiplications",
+  "weight 11, value 38",
+  "the best value from the first i items within capacity w",
+  "grows at column 3 to 2",
+  "30,500 scalars",
+  "E only fits usefully beside D at w = 11",
+  "35 split trials",
+  "4 \u2014 the spine s-a-i-n",
+  "{D, E} \u2014 24 + 14 = 38",
+  "about 7.4\u00d7 \u2014 prevented by the m/s tables",
+  "greedy reaches 32, the table finds 38"
+ ],
+ "termNames": [],
+ "tableShapes": [
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   4,
+   3
+  ]
+ ],
+ "words": 7218
+}

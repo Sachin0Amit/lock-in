@@ -1,0 +1,86 @@
+lesson_2.3
+{
+ "number": "2.3",
+ "title": "Growth Rates: the Census Table",
+ "id": "alg-growth-rates-census",
+ "prereq": [
+  "alg-asymptotic-notation-priced"
+ ],
+ "sources": [
+  "cs-alg-clrs3e-ch3",
+  "cs-alg-sedgewick4e-ch14"
+ ],
+ "concepts": [
+  "The census table: six families priced at n = 10 through 10\u2076 \u2014 lg [3, 7, 10, 13, 17, 20], \u221an [3, 10, 32, 100, 316, 1,000], n lg n [33, 664, 9,966, 132,877, 1,660,964, 19,931,569], the polynomial rows scaling by degree, the exponential leaving at 10\u00b3\u2070",
+  "The row read and the column read \u2014 what each family is, and what it costs where you live",
+  "The constant family \u0398(1) with no column, and the square-root row between log and linear",
+  "The doubling census: +1, \u00d72, \u00d72.2 (22,528/10,240 at n = 2\u00b9\u2070), \u00d74, \u00d78 \u2014 and the exponential squaring itself off every panel",
+  "The one-second census at 10\u2078 ops/s: 100,000,000 / about 4.5 million / 10,000 / 464 \u2014 with 465\u00b3 already over the line",
+  "The technology revisit: 10\u00b9\u00b2 / 19,931,569 = 50,171.7 = n / lg n \u2014 machine-independent, growing without limit",
+  "The monotonicity census: eventually monotone families are why every \"for all n \u2265 n\u2080\" promise stands",
+  "The estimation craft: name the family, pull the row, take one root or one division"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>table>figure>para>para>para>para>callout>heading>para>figure>example>para>para>example>heading>para>table>figure>example>para>callout>para>para>heading>para>para>heading>callout>para>para>heading>para>para>para>para>list>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 21,
+  "table": 2,
+  "figure": 3,
+  "callout": 3,
+  "example": 3,
+  "list": 1,
+  "terms": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "f8a254517f5bde73",
+  "125a89a0db342d44",
+  "570bad69c6b663b4"
+ ],
+ "quizKeys": [
+  0,
+  1,
+  3,
+  4,
+  0
+ ],
+ "exerciseAnswers": [
+  "lg: 3, 7, 10, 13, 17, 20. n lg n: 33, 664, 9,966, 132,877, 1,660,964, 19,931,569.",
+  "22,528 / 10,240 = 2.2 exactly; the multiplier 2(k+1)/k slides toward 2 as k grows.",
+  "464\u00b3 = 99,897,344 \u2264 10\u2078; 465\u00b3 = 100,544,625 > 10\u2078. Quadratic: 10,000. Linear: 100,000,000.",
+  "3\u00b2 = 9 \u2264 10 < 16; 10\u00b2 = 100 \u2264 100 < 121; 31\u00b2 = 961 \u2264 1,000 < 32\u00b2 = 1,024 \u2014 the row: 3, 10, 32, 100, 316, 1,000.",
+  "The ratio 10\u00b9\u00b2 / 10\u2078 = 10,000 = 100\u00b2 on a 100\u00d7 input \u2014 the quadratic family, confirmed on the census row at both sizes.",
+  "n lg n < n\u00b2 exactly when lg n < n \u2014 true at every census column and at every size; the linearithmic family never passes the quadratic.",
+  "n lg n = 10\u2078 has no closed-form solution; the census squeezes it between 4.4 and 4.6 million and quotes the bracket honestly.",
+  "About 100\u00d7 at the thousand register against 50,171.7\u00d7 at the million \u2014 the advantage grows with the input, without limit.",
+  "+1 logarithmic; \u00d72 linear; \u00d72.2 linearithmic; \u00d74 quadratic; \u00d78 cubic \u2014 and the exponential answers \u201csquared\u201d, which no multiplier bar can draw.",
+  "lg 1 = 0 < 1; doubling adds 1 to the log and doubles n, so lg n < n survives every rung; multiplying by n gives n lg n < n\u00b2 everywhere.",
+  "Linear 50,000,000; quadratic \u2248 7,071 (\u221a(5\u00d710\u2077)); cubic 368 (368\u00b3 = 49,836,032 \u2264 5\u00d710\u2077); the n lg n cell re-squeezes near 2.2 million \u2014 halving the machine never halves a polynomial job.",
+  "At n = 10: 1,024 vs 1,000 \u2014 past by 2.4%. At n = 16: 65,536 vs 4,096 \u2014 sixteen times past, compounding at every further doubling.",
+  "The ratio is n / lg n = 50,171.7 \u2014 both machines multiply the two run times by the same constant, so the gap is machine-independent: the families decide."
+ ],
+ "termNames": [
+  "the growth census",
+  "the doubling census",
+  "the one-second census",
+  "the technology ratio",
+  "monotonically increasing",
+  "eventually monotone",
+  "the estimation craft",
+  "linearithmic",
+  "the cross-over strip"
+ ],
+ "tableShapes": [
+  [
+   7,
+   7
+  ],
+  [
+   3,
+   4
+  ]
+ ],
+ "words": 7326
+}

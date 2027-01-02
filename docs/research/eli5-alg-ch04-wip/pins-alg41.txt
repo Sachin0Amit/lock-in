@@ -1,0 +1,83 @@
+lesson_4.1
+{
+ "number": "4.1",
+ "title": "The Sorting Census and Its Bound",
+ "id": "alg-sorting-census-bound",
+ "prereq": [],
+ "sources": [
+  "cs-alg-clrs3e-ch4",
+  "cs-alg-clrs3e-ch34"
+ ],
+ "concepts": [
+  "The comparison model named: a census counts comparisons between keys \u2014 the only act that reveals order \u2014 not moves, writes or seconds",
+  "The insertion warm-up priced exactly: 5 / 7 / 15 comparisons on the sorted / pi-prefix / reversed lanes, same keys, same method",
+  "The inversion bridge: comparisons = inversions + (n \u2212 1) \u2212 early stops, exact on all three lanes; comparisons \u2265 inversions for every comparison sort",
+  "The decision-tree bound: n! outcomes force height \u2265 lg(n!) \u2014 \u2308lg 4!\u2309 = 5 met by the optimal four-key tree, \u2308lg 12!\u2309 = 29",
+  "Stirling's census: lg n! \u2248 n lg n \u2212 n lg e + \u00bd lg(2\u03c0n), gaps under one bit at n = 10/100/1000 \u2014 the bound's shape is n lg n",
+  "The honesty census: lg(10\u2076!) \u2248 18,488,885 comparisons vs 10\u2076 counting touches \u2014 the bound binds a model, not the world"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>equation>para>terms>heading>para>example>para>example>para>figure>table>heading>para>figure>derivation>para>callout>heading>para>equation>derivation>example>figure>para>example>table>heading>para>para>derivation>figure>table>para>para>callout>heading>para>para>callout>example>para>para>callout>para>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 20,
+  "equation": 2,
+  "terms": 1,
+  "example": 5,
+  "figure": 4,
+  "table": 3,
+  "derivation": 3,
+  "callout": 4,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "3055077be2c9b01b",
+  "ead836d6e248897f",
+  "58738a3ee97d5753",
+  "827204eed320ee8f"
+ ],
+ "quizKeys": [
+  0,
+  4,
+  4,
+  1,
+  3
+ ],
+ "exerciseAnswers": [
+  "1 comparison; the identity 1 + 1 \u2212 1 = 1 holds exactly.",
+  "lg(5!) \u2248 6.9069, ceiling 7 \u2014 height 6 carries only 64 leaves against 120 outcomes.",
+  "2 inversions; the bill 5, predicted by 2 + 3 \u2212 0 and confirmed by the walk.",
+  "Seconds measure the machine; comparisons carry the theorem \u2014 the bound lives only in the model's currency.",
+  "7 comparisons; the identity 3 + 5 \u2212 1 = 7 audits it exactly.",
+  "3 comparisons \u2192 [2, 5, 8]; the \u2308lg 3!\u2309 = 3 floor met on the worst path.",
+  "15 inversions; 15 + 5 \u2212 5 = 15 \u2014 the tax fully refunded by the five front placements.",
+  "24 leaves; height \u2265 5 (16 < 24 at height 4); the optimal tree walks 5 everywhere.",
+  "n! outcomes \u2264 2\u02b0 leaves \u27f9 h \u2265 lg(n!); distinctness builds the n! census.",
+  "3 distinguishable outcomes; the true floor is \u2308lg 3\u2309 = 2 \u2014 \u2308lg 6\u2309 = 3 overstates it.",
+  "a:b, then c:d, then the join a:c \u2014 a regular 5-deep tree meeting lg(4!) = 4.585 \u2192 5.",
+  "18,488,885 comparisons vs ~10\u2076 touches \u2014 lawful because value-reading lies outside the comparison model."
+ ],
+ "termNames": [
+  "the comparison model",
+  "key",
+  "inversion",
+  "decision tree",
+  "the census"
+ ],
+ "tableShapes": [
+  [
+   4,
+   3
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   4,
+   5
+  ]
+ ],
+ "words": 7009
+}

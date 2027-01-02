@@ -1,0 +1,32 @@
+export const lesson11: Lesson = {
+  id: 'alg-the-algorithm-map-with-costs',
+  number: '10.1',
+  title: 'The Algorithm Map with Costs',
+  concepts: ['the algorithm map', 'family census', 'cost shape', 'decision-tree floor', 'mergesort recurrence', 'the one-page synthesis'],
+  objectives: ['read the one-page map: eleven families, one representative register each, one honest cost cell each', 'recompute the mergesort comparison census 17/49/129 from the (n-1) + T(a) + T(b) recurrence', 'read the decision-tree floors 16 and 29 against the sorting census and say what a floor promises', 'count the DP cell census (72 + 55) and the graph-pole touch census (9 relaxations, 15 touches)', 'place every ch.2-9 register on the map and price it with its cost shape', 'use the map as a synthesis tool: given a new algorithm, locate its row and its cost'],
+  prerequisites: ['alg-the-doorstep-the-proof-theory', 'alg-amortized-analysis-the-three-methods'],
+  sources: ['cs-alg-ch10-ground'],
+  blocks: [...blocks11a, ...blocks11b, ...blocks11c],
+}
+
+export const lesson12: Lesson = {
+  id: 'alg-the-catalog-craft-recognising-the-family',
+  number: '10.2',
+  title: 'The Catalog Craft: Recognising the Family',
+  concepts: ['the catalog craft', 'recognition archetype', 'family recognition', 'witness problem', 'the recognition flowchart', 'reading discipline'],
+  objectives: ['run the recognition flowchart: shape, family, technique, cost', 'match an interval roster to the earliest-finish greedy family and check 4 = the optimum', 'split the bag family honestly: the 0/1 DP optimum 51 versus the fractional greedy 57', 'recognise the matching-to-cover, convolution, Bloom-membership and doubling-table archetypes', 'price the twelve witness problems into their families with brute-forced verdicts', "explain why naming the family is half the proof (Skiena's reading discipline, our witnesses)"],
+  prerequisites: ['alg-the-algorithm-map-with-costs', 'alg-recognising-dp-in-the-wild'],
+  sources: ['cs-alg-ch10-ground'],
+  blocks: [...blocks12a, ...blocks12b, ...blocks12c],
+}
+
+export const lesson13: Lesson = {
+  id: 'alg-the-doorsteps-limits-and-learning',
+  number: '10.3',
+  title: 'The Doorsteps: Limits and Learning',
+  concepts: ['the limits doorstep', 'the learning doorstep', 'exponential census', 'verification witness', 'hand-off map', 'the four poles'],
+  objectives: ['read the exponential census honestly: 1024, 1,048,576 and 584.5 years at one op/ns', 'run the 30-check verification witness and state what checking-fast means', 'place Cook-Levin 1971 and Karp 1972 on the history plaque and say what each proved', 'trace the hand-off map: Theory of Computation takes the limits, Machine Learning the data-bearing cousins', "recite the book's closing census: 44 lessons over 10 chapters and the four poles kept whole", 'leave with the map in hand: price every new problem before you trust it'],
+  prerequisites: ['alg-the-catalog-craft-recognising-the-family', 'alg-the-doorstep-the-proof-theory'],
+  sources: ['cs-alg-ch10-ground'],
+  blocks: [...blocks13a, ...blocks13b, ...blocks13c],
+}

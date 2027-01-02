@@ -2977,3 +2977,23 @@ tsconfig.fphys-ch09.json
 !/scripts/e2e-mod7-6.page.js
 !/scripts/e2e-mod7-7.page.js
 !/scripts/ship_fphys29_ledgers.py
+# exception: eli5 retrofit RUN 15 algorithms (the DLD/DMS retrofit whitelist pattern)
+!/scripts/eli5_alg.py
+!/scripts/eli5_alg_check_seat.py
+!/scripts/bank_alg_grounds.py
+!/scripts/gen_alg_seat_specs.py
+!/scripts/gen_alg_twins.py
+!/scripts/directwrite_alg12.py
+!/scripts/fire_pull_decode.py
+!/scripts/vlm_dms_debt.sh
+!/tsconfig.alg-ch01.json
+!/docs/research/eli5-alg-ch01-wip/
+!/docs/research/eli5-alg-ch02-wip/
+!/docs/research/eli5-alg-ch03-wip/
+!/docs/research/eli5-alg-ch04-wip/
+!/docs/research/eli5-alg-ch05-wip/
+!/docs/research/eli5-alg-ch06-wip/
+!/docs/research/eli5-alg-ch07-wip/
+!/docs/research/eli5-alg-ch08-wip/
+!/docs/research/eli5-alg-ch09-wip/
+!/docs/research/eli5-alg-ch10-wip/

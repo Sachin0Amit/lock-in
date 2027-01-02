@@ -1,0 +1,86 @@
+lesson_2.1
+{
+ "number": "2.1",
+ "title": "The RAM Model and What We Count",
+ "id": "alg-ram-model-counting",
+ "prereq": [],
+ "sources": [
+  "cs-alg-clrs3e-ch3",
+  "cs-alg-sedgewick4e-ch14"
+ ],
+ "concepts": [
+  "The unit of the calculus: one step under the random-access machine contract \u2014 one instruction at a time, no concurrency, each a constant tick",
+  "The honest instruction set: arithmetic, data movement, control \u2014 and the honesty band named (caches, unequal prices, compiler rewrites) rather than hidden",
+  "Running time = the number of primitive operations executed \u2014 counted, never timed in seconds",
+  "The input-size census: a register by length, a polynomial by degree, a graph by |V| and |E| jointly",
+  "The worst/average/best trichotomy with the worst case as the usual contract \u2014 bounding from above for any input",
+  "The insertion walk priced line by line on the witness [47, 33, 91, 28, 55, 12]: 15 \u00b7 15 worst, 12 \u00b7 10 ours, 5 \u00b7 0 best \u2014 the inner sum n(n\u22121)/2 derived by the pairing argument",
+  "The cost model: name the charged operation, count its frequency, let the leading term carry the story \u2014 the triple hunt's 56-test guard on eight values"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>callout>figure>heading>para>para>figure>callout>heading>para>para>algorithm>para>para>table>figure>para>derivation>example>para>heading>para>table>para>heading>para>para>example>callout>para>heading>para>para>callout>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 17,
+  "callout": 4,
+  "figure": 3,
+  "algorithm": 1,
+  "table": 2,
+  "derivation": 1,
+  "example": 2,
+  "terms": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "12f0eae4d360de83",
+  "10161a4f8936ff33",
+  "ef5488c84676ba00"
+ ],
+ "quizKeys": [
+  0,
+  0,
+  1,
+  3,
+  4
+ ],
+ "exerciseAnswers": [
+  "15 comparisons \u00b7 15 moves \u2014 the inner sum 1 + 2 + 3 + 4 + 5 = 15 = 6 \u00d7 5/2 on both counts.",
+  "5 comparisons \u00b7 0 moves; the floor holds because each of the n \u2212 1 keys must be tested at least once.",
+  "Arithmetic (add, divide), data movement (load, store), control (conditional branch, call); every instruction costs the same constant tick.",
+  "45 comparisons \u00b7 45 moves \u2014 1 + 2 + \u2026 + 9 = 45 = 10 \u00d7 9/2.",
+  "3 comparisons \u00b7 3 moves; the array seats as [28, 33, 47, 91, 55, 12].",
+  "The guard fires 120 times; the counter\u2019s frequency is data-decided \u2014 between 0 and 120 \u2014 and cannot be priced from the code alone.",
+  "Charged operation: the best-so-far comparison; frequency 6 on seven readings; the running-best pattern.",
+  "The average-of-endpoints assumes inputs split evenly between the two extremes; an honest average case must name a distribution over all inputs and take the true expectation.",
+  "(a) compares, by titles n; (b) compares and moves, by register length n; (c) guard comparisons, by register length n; (d) steps, by |V| and |E| jointly.",
+  "Ceiling: the run before position j has only j \u2212 1 keys, so at most 15 tests and 15 moves. Floor: each of the n \u2212 1 keys must be tested at least once, so at least 5 comparisons.",
+  "The sorted register pays 5 \u00b7 0 \u2014 linear. \u201cQuadratic\u201d is honest only as the worst-case (and tight worst-case) claim; the best case is separately linear, so the case must be named.",
+  "The guard fires 56 times on both; the increment fires 3 and 19 times respectively; the code-fixed line carries the leading term, the data-decided line needs a distribution.",
+  "Fast laptop: 1,000 s versus 0.0199 s. Slow laptop: 10,000 s versus 0.199 s. The factor on the fast machine: 50,171.7 \u2014 the banked \u201cfifty thousand times\u201d, now computed."
+ ],
+ "termNames": [
+  "random-access machine (RAM model)",
+  "primitive operation",
+  "running time",
+  "input size",
+  "worst case",
+  "best case",
+  "average case",
+  "charged operation",
+  "cost model",
+  "frequency of execution",
+  "leading term"
+ ],
+ "tableShapes": [
+  [
+   4,
+   6
+  ],
+  [
+   3,
+   4
+  ]
+ ],
+ "words": 7456
+}

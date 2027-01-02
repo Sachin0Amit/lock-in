@@ -1,0 +1,131 @@
+export const lesson51: Lesson = {
+  id: 'alg-symbol-tables-bst-claims',
+  number: '5.1',
+  title: 'Symbol Tables and the BST Claims',
+  concepts: [
+    'The symbol-table contract: nine operations the ADT owes (get, put, contains, min, max, floor, ceiling, rank, select) — ch.3 priced the hunt, this seat prices the whole contract',
+    'The witness tree built in insert order fork, bash, kill, cron, nice, grep, tar — depths 0,1,1,2,2,2,3, height 3, average successful depth 11/7 = 1.571429',
+    'The unsuccessful hunt census: aaa 2, dog 3, heap 3, quark 4, sed 4, zoo 4 — max = height + 1, one honest step over the lg(n+1) = 3 floor',
+    'The ordered operations priced on the size-free tree: rank(grep) = 3, rank(kill) = 4, select(4) = grep, select(7) = tar, floor(heap) = grep, ceiling(heap) = kill',
+    'The disease named: the sorted-insert chain reaches height 6 = n − 1 — the worst case the next seat buys down',
+    'The decision-tree floor: ceil lg(n+1) at n = 7/15/63/1000 → 3/4/6/10; the random-BST frame 2 ln n = 1.3863 lg n → 13.815511 at n = 1000, the average above the floor',
+  ],
+  objectives: [
+    'state the nine-operation contract and name which operations need ORDER, not just membership',
+    'rebuild the witness tree from the pinned insert order and read every depth off it',
+    'walk successful and unsuccessful hunts and price both in comparisons',
+    'execute rank and select as size-free walks and read floor/ceiling off the gap',
+    'derive the ceil lg(n+1) decision-tree floor and place the witness tree against it',
+    'state why the sorted-insert chain is the worst case and what a guarantee would have to buy',
+  ],
+  prerequisites: [
+  ],
+  sources: [
+    'cs-alg-clrs3e-ch11-14',
+    'cs-alg-sedgewick4e-ch3',
+  ],
+  blocks: [...blocks51a, ...blocks51b, ...blocks51c],
+}
+
+// ---------------------------------------------------------------------------
+// Lesson 5.2 export (swarm-authored; the part files carry the blocks)
+// ---------------------------------------------------------------------------
+
+export const lesson52: Lesson = {
+  id: 'alg-red-black-guarantees',
+  number: '5.2',
+  title: 'Red-Black Trees: the Guarantees Proved',
+  concepts: [
+    'The cure proved: five color clauses as a height CONTRACT — every node red or black, the root black, NIL black, red nodes have black children, every root-to-NIL path carries the same black count',
+    'The witness register 23, 41, 8, 36, 55, 3, 47, 61, 14 runs PURE RECOLOR: per-insert ops (1,0),(0,0),(0,0),(3,0),(0,0),(0,0),(2,0),(0,0),(0,0) — 6 recolors, 0 rotations',
+    'The final tree: in-order colors 3R 8B 14R 23B 36B 41R 47R 55B 61R — 5 red, 4 black, black-height 3, height 4 levels (3 edges)',
+    'The rotation mini-witnesses: [10,5,1] straight-line costs (1,0),(0,0),(1,1); [10,1,5] zigzag costs (1,0),(0,0),(1,2) — both end in-order 1R 5B 10R, at most 2 rotations per insert',
+    'The guarantee proved in four steps: bh >= h/2, so n ≥ 2ᵇʰ − 1, so bh <= lg(n+1), so h <= 2 lg(n+1) — 2 lg(n+1) = 6/8/20 at n = 7/15/1023 against perfect floors 3/4/10',
+    'At n = 1,000,000 the ceiling reads 39.863137 edges against the perfect floor 20 — the price of the guarantee never exceeds double the perfect shape',
+  ],
+  objectives: [
+    'check any colored tree against the five clauses and compute its black-height',
+    'trace the witness register insert by insert and price every recolor and rotation',
+    'classify a violation by the uncle\'s color and the shape (straight line vs zigzag) and name the fix',
+    'carry the four-step proof through with the witness numbers stamped at each clause',
+    'read the guarantee table against the perfect-BST floor and state the price of the promise',
+    'bound the per-insert cost: at most 2 rotations and O(lg n) recolors, every insertion',
+  ],
+  prerequisites: [
+    'alg-symbol-tables-bst-claims',
+  ],
+  sources: [
+    'cs-alg-clrs3e-ch11-14',
+    'cs-alg-sedgewick4e-ch3',
+  ],
+  blocks: [...blocks52a, ...blocks52b, ...blocks52c],
+}
+
+// ---------------------------------------------------------------------------
+// Lesson 5.3 export (swarm-authored; the part files carry the blocks)
+// ---------------------------------------------------------------------------
+
+export const lesson53: Lesson = {
+  id: 'alg-augmenting-os-intervals',
+  number: '5.3',
+  title: 'Augmenting Structures: Order Statistics and Intervals',
+  concepts: [
+    'The augmentation principle: one extra field, subtree-local, maintained in O(1) under rotation — the guaranteed tree from 5.2 taught to carry data',
+    'The size-augmented witness (20, 8, 26, 3, 12, 23, 31): sizes {20:7, 8:3, 26:3, leaves 1} — order-statistic trees answer select and rank at O(lg n)',
+    'The select walks: select(4) = 20 (the root, left size 3), select(2) = 8 (i = 2 = 1 + 1), select(6) = 26 — three cases priced',
+    'The rank walks: rank(23) = 5, rank(12) = 3, rank(31) = 7 — the accumulator adds left-subtree sizes plus one per right turn',
+    'The rotation audit: after the root rotation the sizes re-derive ONLY at the two touched nodes (8 → 7, 20 → 5) — five chips untouched, the O(1) claim honest',
+    'Interval trees: max-high augmentation on the six intervals [4,9],[1,6],[16,21],[8,12],[19,24],[11,15] — overlap queries [7,10] → {[4,9],[8,12]}, [13,18] → {[11,15],[16,21]}, [5,5] → {[1,6],[4,9]}, [22,26] → {[19,24]}',
+  ],
+  objectives: [
+    'state the augmentation principle and name the two designs it powers',
+    'rebuild the size map on the witness and walk select(4), select(2) and select(6) case by case',
+    'execute rank walks with the accumulator and reconcile them with brute-force order',
+    'verify the rotation-preservation law: only the two touched nodes re-derive',
+    'build the max-high augmentation and run the overlap walk on the pinned queries',
+    'design an augmentation for a new query (the range-count essay)',
+  ],
+  prerequisites: [
+    'alg-red-black-guarantees',
+  ],
+  sources: [
+    'cs-alg-clrs3e-ch11-14',
+    'cs-alg-sedgewick4e-ch3',
+  ],
+  blocks: [...blocks53a, ...blocks53b, ...blocks53c],
+}
+
+// ---------------------------------------------------------------------------
+// Lesson 5.4 export (swarm-authored; the part files carry the blocks)
+// ---------------------------------------------------------------------------
+
+export const lesson54: Lesson = {
+  id: 'alg-hashing-randomized-analysis',
+  number: '5.4',
+  title: 'Hashing as a Randomized Analysis',
+  concepts: [
+    'The comparison floor attacked: hashing computes the slot from the key\'s value — the decision-tree law ceil lg(n+1) no longer applies',
+    'The progression register 7, 15, 23, 31, 39, 47, 55: division m = 8 rains all seven keys into slot 7; m = 7 (prime) spreads them perfectly — the prime-table law priced',
+    'The multiplicative method at A = (sqrt(5)-1)/2, m = 8: slots [2,2,1,1,0,0,7] — four distinct; the golden constant does not cure this register',
+    'The universal family h_{a,b}(k) = ((a·k + b) mod 17) mod 6 on keys [2,5,10,14]: 272 functions, expected collision pairs 12/17 = 0.705882 <= C(4,2)/m = 1, 112 zero-collision functions, 0 collapses',
+    'The exact chaining census (n = 6, m = 4, all 4⁶ = 4096 assignments): E[unsuccessful probes] = 2.5, E[successful probes per key] = 1.625, E[max chain] = 2.818359375',
+    'The occupancy census: E[max load] = 2.408179012 at n = m = 6 exact; the frame lg n/lg lg n reads 3.004472 at 1000, 4.610671 at 10⁶, 6.105410 at 10⁹ against comparison floors 10/20/30 — expectation, never guarantee',
+  ],
+  objectives: [
+    'read the addressing spectrum: direct addressing, comparison search, hashing — and name what each pays',
+    'price the division method on the progression register and state why the prime modulus cures it',
+    'evaluate a universal family on a witness key set and verify the collision-pair bound',
+    'derive E[unsuccessful] = 1 + alpha and E[successful] = 1 + (n−1)/(2m) and check them on the exact census',
+    'reconcile the expected-max-load frame with the comparison floor at the same scale',
+    'state the honest model census: hashing buys EXPECTED O(1), comparisons buy GUARANTEED O(lg n) — and what universal hashing does to the adversarial register',
+  ],
+  prerequisites: [
+    'alg-augmenting-os-intervals',
+  ],
+  sources: [
+    'cs-alg-clrs3e-ch11-14',
+    'cs-alg-sedgewick4e-ch3',
+    'cs-alg-mit-6.006-l4',
+  ],
+  blocks: [...blocks54a, ...blocks54b, ...blocks54c],
+}

@@ -1,0 +1,19 @@
+
+// ---------------------------------------------------------------------------
+// Chapter 5 export
+// ---------------------------------------------------------------------------
+
+export const chapter5: Chapter = {
+  number: 5,
+  slug: 'searching-structures-as-machinery',
+  title: 'Searching: Structures as Machinery',
+  summary: 'Symbol tables as the search abstraction — the nine-operation contract priced on a seven-key witness tree (height 3, average depth 11/7, the unsuccessful census, rank, select, floor and ceiling) against the decision-tree floor ceil lg(n+1); red-black trees as the cure PROVED — five color clauses, a pure-recolor witness (6 recolors, 0 rotations), the two rotation mini-witnesses, and the four-step guarantee h <= 2 lg(n+1) with the price table 6/8/20 against perfect floors 3/4/10; augmentation — size fields answering select and rank at O(lg n) (sizes {20:7, 8:3, 26:3}, the walks select(4) = 20, rank(23) = 5, the O(1) rotation re-derivation) and max-high fields answering interval overlaps on the six-bar witness; hashing as a randomized analysis — the progression register\'s division failure and prime cure, the multiplicative honesty, a 272-function universal family enumerated to its expected-pairs bound 12/17, the exact chaining census (2.5 / 1.625 / 2.818359375), and the occupancy frame 3.004472 at the thousand scale against the comparison floor 10.',
+  status: 'complete',
+  lessons: [
+  lesson51,
+  lesson52,
+  lesson53,
+  lesson54,
+  ],
+  plannedLessons: [],
+}

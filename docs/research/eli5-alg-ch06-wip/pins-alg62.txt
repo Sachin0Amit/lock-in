@@ -1,0 +1,85 @@
+lesson_6.2
+{
+ "number": "6.2",
+ "title": "Minimum Spanning Trees: Prim and Kruskal",
+ "id": "alg-mst-prim-kruskal",
+ "prereq": [
+  "alg-bfs-dfs-discovery-discipline"
+ ],
+ "sources": [
+  "cs-alg-clrs3e-ch22-26",
+  "cs-alg-sedgewick4e-ch4"
+ ],
+ "concepts": [
+  "From the free tree to the weighted question: the MST contract on witness W (8 vertices, 12 distinct weights)",
+  "Kruskal's cheapest-first ledger: 7 takes (a-b 1 ... g-h 8), 5 refusals, cost 32 \u2014 union-find as the instrument",
+  "Prim's grow-one-tree discipline: keys 1, 3, 2, 5, 7, 6, 8, improvements [2,1,2,1,2,2,1] = 11, 84 plain scans",
+  "The cut property PROVED by exchange: ({a,b,c,d}|rest) crossed by d-e 5 + c-e 12, the minimum in the MST",
+  "The cycle property as the dual: the triangle a-b-c (1,3,4) \u2014 the maximum b-c 4 refused",
+  "Uniqueness from distinct weights: two greedy licences, one tree, cost 32 both ways"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>callout>para>figure>heading>para>para>figure>callout>para>algorithm>table>callout>para>para>para>para>heading>para>figure>para>callout>figure>para>callout>figure>callout>para>algorithm>derivation>para>callout>para>para>para>heading>example>example>terms>formula>formula>formula>callout>heading>exercises>quiz>para>figure>para>example>table>para>para>para>para>para>para>para>para>para>para>para>para",
+ "blockCounts": {
+  "para": 31,
+  "callout": 8,
+  "figure": 6,
+  "heading": 4,
+  "algorithm": 2,
+  "table": 2,
+  "derivation": 1,
+  "example": 3,
+  "terms": 1,
+  "formula": 3,
+  "exercises": 1,
+  "quiz": 1
+ },
+ "svgAndImageHashes": [
+  "c0a359185ec0b82c",
+  "c0081836f77e5243",
+  "0409c1d0229cda15",
+  "ffcbbaca35f91be3",
+  "385a38c596dd3815",
+  "6d07180ef13f26d9"
+ ],
+ "quizKeys": [
+  2,
+  1,
+  0,
+  1,
+  4
+ ],
+ "exerciseAnswers": [
+  "Cost 32 \u2014 roster {a-b, c-d, a-c, d-e, f-g, e-f, g-h}.",
+  "b-c 4, b-d 9, e-g 10, f-h 11, c-e 12.",
+  "Key 2, through edge c-d.",
+  "84 edge-scans.",
+  "a-c 3, b-c 4, b-d 9 cross; a-c 3 is in the MST.",
+  "g's key fell 10 \u2192 6 when f joined; the extraction admits that round's cut-minimum f-g 6.",
+  "Census 2+1+2+1+2+2+1 = 11 improvements.",
+  "36 vs 32 \u2014 the star loses by 4.",
+  "Swapping c-e 12 for d-e 5 saves 7 \u2014 no MST can lack the cut minimum.",
+  "The cheapest-symmetric-difference exchange beats the duplicate \u2014 uniqueness follows.",
+  "Each key is a per-vertex cut minimum; the global minimum key is the round's cut minimum \u2014 Prim is greedy on cuts, Kruskal greedy on cycles.",
+  "BFS prices hops, not weights; no level discipline enforces the cut property \u2014 Prim and Kruskal must run instead."
+ ],
+ "termNames": [
+  "minimum spanning tree (MST)",
+  "Kruskal's algorithm",
+  "Prim's algorithm",
+  "cut property",
+  "cycle property",
+  "key (in Prim)"
+ ],
+ "tableShapes": [
+  [
+   4,
+   12
+  ],
+  [
+   4,
+   7
+  ]
+ ],
+ "words": 7387
+}

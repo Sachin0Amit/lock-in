@@ -1,0 +1,196 @@
+
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Algorithms — chapter 5 "Searching: Structures as Machinery"
+ * (whole-chapter 4-of-4: CS RUN 73, 2026-12-24). The pins engine ALL GREEN
+ * before any prose (pin_check_alg5.py, 77/77): the symbol-table ADT census
+ * with the witness tree fork/bash/kill/cron/nice/grep/tar (depths 0,1,1,2,2,
+ * 2,3 — height 3, average successful depth 11/7 = 1.571429, unsuccessful
+ * hunts aaa 2 / dog 3 / heap 3 / quark 4 / sed 4 / zoo 4, max = height + 1,
+ * rank(grep) = 3, rank(kill) = 4, select(4) = grep, select(7) = tar,
+ * floor(heap) = grep, ceiling(heap) = kill, the sorted-insert chain height 6
+ * = n − 1, the decision-tree floor ceil lg(n+1) at n = 7/15/63/1000 →
+ * 3/4/6/10, the random-BST frame 2 ln n = 1.3863 lg n → 13.815511 at
+ * n = 1000); the red-black witness 23,41,8,36,55,3,47,61,14 — per-insert
+ * recolors/rotations (1,0),(0,0),(0,0),(3,0),(0,0),(0,0),(2,0),(0,0),(0,0)
+ * = 6 recolors, 0 rotations, final in-order colors 3R 8B 14R 23B 36B 41R
+ * 47R 55B 61R (5 red, 4 black, bh 3, height 4 levels), the rotation
+ * mini-witnesses [10,5,1] (1,0),(0,0),(1,1) and [10,1,5] (1,0),(0,0),(1,2)
+ * both ending 1R 5B 10R, the guarantee 2 lg(n+1) → 6/8/20 at n = 7/15/1023
+ * against perfect floors 3/4/10, 39.863137 at a million against 20; the
+ * augmentation census (sizes {20:7, 8:3, 26:3, leaves 1}, select(4) = 20,
+ * select(2) = 8, select(6) = 26, rank(23) = 5, rank(12) = 3, rank(31) = 7,
+ * the interval set [4,9],[1,6],[16,21],[8,12],[19,24],[11,15] with overlap
+ * queries [7,10] → {[4,9],[8,12]}, [13,18] → {[11,15],[16,21]},
+ * [5,5] → {[1,6],[4,9]}, [22,26] → {[19,24]}, max high 24, the rotation
+ * re-derivation 8 → 7, 20 → 5); the hashing census (the progression register
+ * 7,15,23,31,39,47,55 all slot 7 at m = 8 vs the perfect spread at m = 7,
+ * the multiplicative slots [2,2,1,1,0,0,7] at four distinct, the universal
+ * family p = 17 m = 6 keys [2,5,10,14] — 272 functions, expected pairs
+ * 12/17 = 0.705882 ≤ C(4,2)/m = 1, 112 zero-collision, 0 collapses; the
+ * exact chaining census n = 6 m = 4 — E[unsuccessful] 2.5, E[successful]
+ * 1.625, E[max chain] 2.818359375 over all 4^6 = 4096; balls-and-bins
+ * E[max load] 2.408179012 at n = m = 6, the frame lg n/lg lg n → 3.004472
+ * at 1000, 4.610671 at 10⁶, 6.105410 at 10⁹ against floors 10/20/30; the
+ * birthday expected pairs 0.693151). The four seats: 5.1 the symbol-table
+ * contract and the BST claims, 5.2 the red-black guarantees proved,
+ * 5.3 augmentation (order statistics and intervals), 5.4 hashing as a
+ * randomized analysis. Quiz keys [0,1,2,4,3]/[4,0,2,3,1]/[0,2,3,1,4]/
+ * [1,3,4,2,0] — pairwise distinct, probed FREE vs the live 430-key bank.
+ * Sources: the banked extracts clrs3e-ch11-14-ref.txt (CLRS 3e ch.11-14)
+ * + sedgewick4e-ch31-34-ref.txt (Sedgewick & Wayne 4e §3.1-3.4), the Data
+ * Structures sibling book as the structure-owner cross-reference, MIT OCW
+ * 6.006 S20 Lecture 4 (hashing, the comparison-model frame).
+ * STUDY-NEVER-REPRODUCE absolute: every roster, register, figure, quiz
+ * item and exercise below is OUR OWN, engine-pinned in
+ * docs/research/algo-ch05-wip/pin_check_alg5.py and assembled by
+ * scripts/assemble_cs70.py.
+ */
+
+// ---------------------------------------------------------------------------
+// seat 51 part part-alg51-a.ts
+// ---------------------------------------------------------------------------
+
+/* ------------------------------------------------------------------ */
+/*  CS RUN 73 · algorithms ch.5 · seat 5.1 'Symbol Tables and the      */
+/*  BST Claims' — part A: the contract named, the witness tree built,  */
+/*  and the search walks priced. ORCHESTRATOR-WRITTEN (staged-seats    */
+/*  law, RUN 73). DLD slate palette, absolute coordinates, the caret   */
+/*  law (Unicode superscripts only), raw '<' escaped as &lt; inside    */
+/*  SVG text. Import depth matches the sibling ch.4 parts (3 ups).     */
+/* ------------------------------------------------------------------ */
+
+/* Body figure — the symbol-table ADT census: the nine operations as
+   chips (core three + ordered six) beside the three incumbents' bills. */
+function alg51ApiCensusSvg(): string {
+  const chip = (x: number, y: number, label: string, stroke: string) =>
+    `<rect x="${x}" y="${y}" width="118" height="30" rx="8" fill="#ffffff" stroke="${stroke}" stroke-width="1.5"/>` +
+    `<text x="${x + 59}" y="${y + 20}" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">${label}</text>`
+  const lane = (y: number, name: string, sub: string, chipX: number, chipW: number, chipFill: string, chipStroke: string, bill: string, billSub?: string) => {
+    let art = `<rect x="312" y="${y}" width="624" height="96" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>`
+    art += `<text x="328" y="${y + 28}" font-size="13" font-weight="800" fill="#1e293b">${name}</text>`
+    art += `<text x="328" y="${y + 48}" font-size="11" fill="#64748b">${sub}</text>`
+    if (billSub) art += `<text x="328" y="${y + 66}" font-size="11" fill="#64748b">${billSub}</text>`
+    art += `<rect x="${chipX}" y="${y + (billSub ? 30 : 28)}" width="${chipW}" height="40" rx="9" fill="${chipFill}" stroke="${chipStroke}" stroke-width="1.5"/>`
+    art += `<text x="${chipX + chipW / 2}" y="${y + (billSub ? 55 : 53)}" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e293b">${bill}</text>`
+    return art
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-label="The symbol-table contract as a census. The left panel lists the nine operations as chips: get, put and contains form the core three, and min, max, floor, ceiling, rank and select form the ordered six that read the keys' order. The right panel prices three incumbents: the unordered array whose hunts cost order n, the sorted array whose hunts cost order log n but whose puts cost order n, and the binary search tree whose every bill this lesson prices claim by claim." font-family="ui-sans-serif, system-ui, sans-serif">
+  <text x="480" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE SYMBOL-TABLE CONTRACT — nine operations, three incumbents</text>
+  <text x="480" y="48" text-anchor="middle" font-size="11" fill="#64748b">the census prices the whole contract, not one clause of it</text>
+  <rect x="24" y="66" width="268" height="316" rx="12" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>
+  <text x="158" y="92" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e293b">THE NINE OPERATIONS</text>
+  ${chip(40, 104, 'get', '#2563eb')}
+  ${chip(166, 104, 'put', '#2563eb')}
+  ${chip(40, 142, 'contains', '#2563eb')}
+  <text x="158" y="196" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748b">the ordered six — this chapter's subject</text>
+  ${chip(40, 208, 'min', '#7c3aed')}
+  ${chip(166, 208, 'max', '#7c3aed')}
+  ${chip(40, 246, 'floor', '#7c3aed')}
+  ${chip(166, 246, 'ceiling', '#7c3aed')}
+  ${chip(40, 284, 'rank', '#7c3aed')}
+  ${chip(166, 284, 'select', '#7c3aed')}
+  <text x="158" y="346" text-anchor="middle" font-size="10.5" fill="#64748b">the core three move data;</text>
+  <text x="158" y="362" text-anchor="middle" font-size="10.5" fill="#64748b">the six read ORDER</text>
+  ${lane(66, 'THE UNORDERED ARRAY', 'keys kept in arrival order — a hunt scans until it finds or exhausts', 746, 180, '#e2e8f0', '#dc2626', 'hunt: O(n)', 'every miss may walk all n cells')}
+  ${lane(176, 'THE SORTED ARRAY', 'order buys the halved hunt — ch.3\'s binary search rides it', 746, 180, '#e2e8f0', '#059669', 'hunt: O(lg n)', 'but every put shifts the tail')}
+  ${lane(286, 'THE BINARY SEARCH TREE', 'the shape itself carries the order — every claim below is proved here', 746, 180, '#e2e8f0', '#2563eb', 'priced this seat')}
+  <text x="480" y="404" text-anchor="middle" font-size="11" fill="#64748b">the same nine operations on all three incumbents — the structure, not the API, sets the bill</text>
+</svg>`
+}
+
+/* Body figure — the witness tree built in the pinned insertion order:
+   discs for the seven keys, comparisons on the edges, a depth rail on
+   the left, and the eight nulls as hollow squares at true positions. */
+function alg51InsertionTreeSvg(): string {
+  const disc = (x: number, y: number, key: string) =>
+    `<circle cx="${x}" cy="${y}" r="27" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>` +
+    `<text x="${x}" y="${y + 5}" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">${key}</text>`
+  const edge = (x1: number, y1: number, x2: number, y2: number, tag: string, tx: number, ty: number) =>
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#334155" stroke-width="1.4"/>` +
+    `<text x="${tx}" y="${ty}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">${tag}</text>`
+  const nullLine = (x1: number, y1: number, x2: number, y2: number) =>
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="2 3"/>`
+  const nullSq = (x: number, y: number) =>
+    `<rect x="${x - 7}" y="${y - 7}" width="14" height="14" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>`
+  const badge = (y: number, label: string) =>
+    `<circle cx="88" cy="${y}" r="15" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>` +
+    `<text x="88" y="${y + 4.5}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">${label}</text>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img" aria-label="The witness tree built by inserting seven keys in the order fork, bash, kill, cron, nice, grep, tar. Fork is the root at depth 0; bash and kill are its children at depth 1; cron hangs right of bash, and grep and nice hang left and right of kill at depth 2; tar hangs right of nice at depth 3, giving height 3. Every edge carries the comparison that chose it, a depth rail badges levels 0 to 3, and the eight null pointers appear as hollow squares at their true positions, the deepest sitting at depth 4." font-family="ui-sans-serif, system-ui, sans-serif">
+  <text x="480" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE WITNESS TREE — seven keys, one insertion order</text>
+  <text x="480" y="46" text-anchor="middle" font-size="11" fill="#64748b">inserted fork, bash, kill, cron, nice, grep, tar — the shape is the order's history, not the alphabet's</text>
+  <line x1="88" y1="84" x2="88" y2="368" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="88" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">depth</text>
+  ${badge(92, '0')}${badge(182, '1')}${badge(272, '2')}${badge(362, '3')}
+  ${edge(450, 92, 290, 182, 'bash &lt; fork', 352, 124)}
+  ${edge(450, 92, 610, 182, 'kill > fork', 556, 124)}
+  ${edge(290, 182, 380, 272, 'cron > bash', 296, 230)}
+  ${edge(610, 182, 530, 272, 'grep &lt; kill', 522, 230)}
+  ${edge(610, 182, 690, 272, 'nice > kill', 700, 230)}
+  ${edge(690, 272, 770, 362, 'tar > nice', 782, 320)}
+  ${nullLine(290, 182, 205, 272)}${nullSq(205, 272)}
+  ${nullLine(380, 272, 330, 352)}${nullSq(330, 352)}
+  ${nullLine(380, 272, 430, 352)}${nullSq(430, 352)}
+  ${nullLine(530, 272, 480, 352)}${nullSq(480, 352)}
+  ${nullLine(530, 272, 580, 352)}${nullSq(580, 352)}
+  ${nullLine(690, 272, 640, 352)}${nullSq(640, 352)}
+  ${nullLine(770, 362, 720, 428)}${nullSq(720, 428)}
+  ${nullLine(770, 362, 830, 428)}${nullSq(830, 428)}
+  ${disc(450, 92, 'fork')}${disc(290, 182, 'bash')}${disc(610, 182, 'kill')}
+  ${disc(380, 272, 'cron')}${disc(530, 272, 'grep')}${disc(690, 272, 'nice')}${disc(770, 362, 'tar')}
+  <rect x="708" y="96" width="228" height="46" rx="9" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="822" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">average successful depth</text>
+  <text x="822" y="132" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e293b">11/7 = 1.571429</text>
+  <rect x="700" y="60" width="236" height="28" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+  <rect x="710" y="67" width="13" height="13" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+  <text x="731" y="78" font-size="10.5" fill="#64748b">hollow square = a null pointer (8 of them)</text>
+  <text x="480" y="452" text-anchor="middle" font-size="10.5" fill="#64748b">height 3 — the deepest key tar sits at depth 3; the deepest nulls sit at depth 4</text>
+</svg>`
+}
+
+/* Body figure — the hunt ladder: the successful hunt for tar down the
+   right spine, the unsuccessful hunt for heap dying at a hollow null. */
+function alg51HuntLadderSvg(): string {
+  const disc = (x: number, y: number, key: string, hot: boolean) =>
+    `<circle cx="${x}" cy="${y}" r="24" fill="#e2e8f0" stroke="${hot ? '#059669' : '#334155'}" stroke-width="${hot ? 2.6 : 1.5}"/>` +
+    `<text x="${x}" y="${y + 5}" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e293b">${key}</text>`
+  const arrow = (x1: number, x2: number, y: number) => {
+    const head = x2 + 10
+    return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#64748b" stroke-width="1.4"/>` +
+      `<polygon points="${head},${y} ${x2},${y - 4} ${x2},${y + 4}" fill="#64748b"/>`
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" role="img" aria-label="The hunt ladder on the witness tree, two lanes. The successful hunt for tar walks fork, kill, nice and lands on tar at depth 3 after three comparisons down the right spine, the target disc ringed green. The unsuccessful hunt for heap walks fork, kill, grep and dies at a hollow red null square after three comparisons plus the null stop. A note prices the same key on the sorted array: the linear hunt for tar pays seven comparisons where the tree pays three levels." font-family="ui-sans-serif, system-ui, sans-serif">
+  <text x="480" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE HUNT LADDER — two hunts, two endings, one bill shape</text>
+  <text x="480" y="46" text-anchor="middle" font-size="11" fill="#64748b">a successful walk lands on its key; an unsuccessful walk dies at a null — count the comparisons, then the stop</text>
+  <text x="36" y="92" font-size="12.5" font-weight="800" fill="#1e293b">successful</text>
+  <text x="36" y="110" font-size="10.5" fill="#64748b">hunt for tar</text>
+  ${disc(250, 100, 'fork', false)}
+  ${arrow(278, 326, 100)}
+  ${disc(360, 100, 'kill', false)}
+  ${arrow(388, 436, 100)}
+  ${disc(470, 100, 'nice', false)}
+  ${arrow(498, 566, 100)}
+  ${disc(600, 100, 'tar', true)}
+  <text x="600" y="140" text-anchor="middle" font-size="10.5" font-weight="700" fill="#059669">found at depth 3</text>
+  <rect x="700" y="62" width="226" height="42" rx="9" fill="#e2e8f0" stroke="#059669" stroke-width="1.6"/>
+  <text x="813" y="88" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">3 comparisons</text>
+  <text x="813" y="120" text-anchor="middle" font-size="10.5" fill="#64748b">one per level — the floor's own shape</text>
+  <text x="36" y="202" font-size="12.5" font-weight="800" fill="#1e293b">unsuccessful</text>
+  <text x="36" y="220" font-size="10.5" fill="#64748b">hunt for heap</text>
+  ${disc(250, 210, 'fork', false)}
+  ${arrow(278, 326, 210)}
+  ${disc(360, 210, 'kill', false)}
+  ${arrow(388, 436, 210)}
+  ${disc(470, 210, 'grep', false)}
+  ${arrow(498, 576, 210)}
+  <rect x="590" y="200" width="20" height="20" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+  <text x="600" y="244" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">the null — nothing left to compare</text>
+  <rect x="700" y="172" width="226" height="42" rx="9" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="813" y="198" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e293b">3 comparisons + the null</text>
+  <text x="813" y="230" text-anchor="middle" font-size="10.5" fill="#64748b">the null stop is not a key comparison</text>
+  <text x="480" y="306" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">the linear hunt for tar on the sorted array pays 7 comparisons — the witness tree walks 3 levels on the same key</text>
+  <text x="480" y="326" text-anchor="middle" font-size="10.5" fill="#64748b">and the decision-tree floor lg(n+1) = lg 8 = 3 says no hunt structure on seven keys can do better in the worst case</text>
+</svg>`
+}
+

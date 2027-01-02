@@ -1,0 +1,88 @@
+lesson_2.2
+{
+ "number": "2.2",
+ "title": "Asymptotic Notation: Big-Oh Honestly, Definitions Priced",
+ "id": "alg-asymptotic-notation-priced",
+ "prereq": [
+  "alg-ram-model-counting"
+ ],
+ "sources": [
+  "cs-alg-clrs3e-ch3",
+  "cs-alg-sedgewick4e-ch14"
+ ],
+ "concepts": [
+  "Why \"about n\u00b2, eventually, up to a constant\" needs three symbols, not one",
+  "O priced: the set definition with the constants c and n\u2080 \u2014 the upper bound, eventually, up to a constant",
+  "\u03a9 priced: the lower-bound mirror \u2014 and the blanket \u03a9(n) every input of the insertion walk inherits from its sorted floor",
+  "\u0398 priced: the sandwich c\u2081g \u2264 f \u2264 c\u2082g \u2014 our exhibit \u00bdn\u00b2 \u2212 3n held between \u00bcn\u00b2 and \u00bdn\u00b2 from the verified n\u2080 = 22, the naive n\u2080 = 10 having failed at 25 > 20",
+  "The second exhibit caught failing: 2n\u00b2 + 3n + 1 = O(n\u00b2) with c = 4 \u2014 the naive n\u2080 = 1 fails at 6 > 4, repaired at n\u2080 = 4 with 45 \u2264 64",
+  "The \u0398 theorem: f = \u0398(g) iff f = O(g) and f = \u03a9(g), welded at n\u2080 = max",
+  "The duality mirror: f = O(g) iff g = \u03a9(f) \u2014 one inequality, two honest sentences",
+  "The property census: O and \u03a9 transitive and reflexive but not symmetric; \u0398 the equivalence relation; transpose symmetry the bridge",
+  "The abuse of notation \u2014 f = O(g) as one-way membership over a set \u2014 and the exam trap: O is not the tight bound; only \u0398 pins"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>heading>callout>para>para>table>para>heading>callout>para>heading>callout>figure>example>para>figure>para>heading>para>para>figure>para>heading>derivation>para>para>heading>callout>para>heading>para>table>para>para>heading>para>para>heading>para>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 10,
+  "para": 20,
+  "callout": 4,
+  "table": 2,
+  "figure": 3,
+  "example": 1,
+  "derivation": 1,
+  "terms": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "9dd7ec6e5b242499",
+  "e8cf66fdb5e0a565",
+  "a135852dbb062fd7"
+ ],
+ "quizKeys": [
+  0,
+  1,
+  1,
+  3,
+  2
+ ],
+ "exerciseAnswers": [
+  "Naive: 6 > 4 at n = 1, fails. Honest: c = 4, n\u2080 = 4 \u2014 45 \u2264 64, and holds for every n \u2265 4.",
+  "At n\u2080 = 22: 121 \u2264 176 \u2264 242, engine-checked for all n \u2265 22. At n = 10: 25 > 20 \u2014 the naive lower band fails.",
+  "O: 0 \u2264 f \u2264 cg past n\u2080; \u03a9: 0 \u2264 cg \u2264 f past n\u2080; \u0398: 0 \u2264 c\u2081g \u2264 f \u2264 c\u2082g past n\u2080 \u2014 \u0398 welds the O-claim and the \u03a9-claim.",
+  "\u22123n \u2264 0 gives the upper band with c\u2082 = \u00bd for every positive n; any c\u2082 < \u00bd fails eventually because the leading term wins the race.",
+  "c = \u00bd, n\u2080 = 2 (\u00bdn \u2264 n \u2212 1 for all n \u2265 2); by the mirror, n = O(n \u2212 1) is the same sentence.",
+  "n \u2264 n\u00b2 from n\u2080 = 1 gives n = O(n\u00b2); n\u00b2 \u2264 cn would need n \u2264 c forever, impossible \u2014 O is not symmetric, hence not an equivalence.",
+  "\u00bdn\u00b2 \u2212 3n = O(n\u00b3) with c = \u00bd, n\u2080 = 22 \u2014 by transitivity; true and loose, the tight class stays \u0398(n\u00b2).",
+  "O(n\u00b2) c = 4, n\u2080 = 4; \u03a9(n\u00b2) c = 2, n\u2080 = 1 (the riders are positive); \u0398(n\u00b2) \u2014 the weld at n\u2080 = 4.",
+  "\u0398 is reflexive, symmetric and transitive \u2014 an equivalence relation, so it partitions; O lacks symmetry (n = O(n\u00b2) true, n\u00b2 = O(n) false), so it cannot classify.",
+  "Dividing f \u2264 cg by c gives (1/c)f \u2264 g \u2014 the \u03a9-claim with the reflected constant and the same n\u2080; and multiplying back reverses it. Mirror: n = O(n \u2212 1).",
+  "T = \u00bdn\u00b2 \u2212 \u00bdn: c\u2082 = \u00bd needs no threshold (the rider subtracts); c\u2081 = \u00bc needs n \u2265 2 \u2014 T = \u0398(n\u00b2).",
+  "True but loose: T \u2264 n\u00b3 holds for n \u2265 1, yet T = \u0398(n\u00b2); only the \u0398-class pins, and the case must be named.",
+  "O(n\u00b2) c = \u00bd from n\u2080 = 1; \u03a9(n\u00b2) c = \u00bc from the verified n\u2080 = 22; \u0398(n\u00b2) \u2014 the weld at n\u2080 = 22."
+ ],
+ "termNames": [
+  "O-notation",
+  "\u03a9-notation",
+  "\u0398-notation",
+  "witness constants",
+  "the \u0398 theorem",
+  "duality (transpose symmetry)",
+  "transitivity",
+  "\u0398 as an equivalence relation",
+  "the abuse of notation",
+  "the O-trap"
+ ],
+ "tableShapes": [
+  [
+   4,
+   3
+  ],
+  [
+   4,
+   4
+  ]
+ ],
+ "words": 7333
+}

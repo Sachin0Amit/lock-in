@@ -1,0 +1,11 @@
+
+
+export const chapter9: Chapter = {
+  number: 9,
+  slug: 'the-limits-and-the-frontier',
+  title: 'The Limits and the Frontier',
+  summary:
+    'The frontier toolkits priced honestly: amortized analysis by the aggregate, accounting and potential methods on the dynamic table and the binary counter; string matching by the naive scan, KMP and its prefix function, and Rabin-Karp as a randomized rolling hash; the number-theoretic toolkit (Euclid, the sieve, fast modular exponentiation, trial division, Euler phi); polynomial arithmetic and the FFT from point-value sampling to the convolution theorem; geometric algorithms by cross products, Graham scan, sweep line and ray casting; approximation algorithms as the NP-coping craft (vertex cover, metric TSP, set cover, knapsack); and the doorstep where checking becomes easy and finding stays hard — the proof theory handed to Theory of Computation.',
+  status: 'complete',
+  lessons: [lesson01, lesson02, lesson03, lesson04, lesson05, lesson06, lesson07],
+}

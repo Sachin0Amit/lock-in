@@ -1,0 +1,83 @@
+lesson_8.4
+{
+ "number": "8.4",
+ "title": "Bloom Filters and the Birthday Paradox",
+ "id": "alg-bloom-filters-and-the-birthday-paradox",
+ "prereq": [
+  "alg-randomized-algorithms-the-hiring-analysis"
+ ],
+ "sources": [
+  "cs-alg-ch08-clrs-ch05",
+  "cs-alg-ch08-bloom-wikipedia"
+ ],
+ "concepts": [
+  "The birthday crossover: P(collision) crosses 1/2 at n = 23 (0.507297) for d = 365; 22 stays under; 100 people give 0.9999997",
+  "The pair census explains the speed: n(n\u22121)/2 pairs each carry a 1/365 chance \u2014 the threshold scales like \u221ad (1.178\u221ad \u2248 22.5, table says 23)",
+  "The Bloom witness m=100, k=3, n=10: 0.99\u00b3\u2070 = 0.739700 dark, 0.260300 lit, expected 26.03 set bits",
+  "FP pricing: exact (1 \u2212 0.99\u00b3\u2070)\u00b3 = 0.017637; the e-approximation 0.017411 sits within 2.2%",
+  "The Goldilocks dial k* = (m/n)ln2 = 6.931472 \u2192 7 hashes; the sweep floors at 0.008194; k = 3 pays 2.12\u00d7 the floor",
+  "The honesty law: zero false negatives (insertion only sets bits); plain filters cannot delete; counting counters are the honest cousin"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>heading>para>figure>table>para>callout>figure>heading>terms>callout>heading>para>figure>para>callout>heading>para>figure>table>para>callout>heading>para>figure>callout>heading>para>heading>para>figure>list>callout>callout>formula>formula>formula>formula>heading>quiz>heading>exercises",
+ "blockCounts": {
+  "para": 11,
+  "heading": 9,
+  "figure": 6,
+  "table": 2,
+  "callout": 7,
+  "terms": 1,
+  "list": 1,
+  "formula": 4,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "7e5f8397f0a582f8",
+  "3cb9e50938e557af",
+  "e26c1e5b10f6024a",
+  "97a12bbd0a1020e5",
+  "23bea8999270d2ae",
+  "f85f71f8d9b00c78"
+ ],
+ "quizKeys": [
+  0,
+  1,
+  4,
+  3,
+  3
+ ],
+ "exerciseAnswers": [
+  "\u2248 0.991796; collision \u2248 0.008204",
+  "253 pairs at 23; 4,950 pairs at 100",
+  "30 rolls; 0.7397 dark; 0.2603 lit",
+  "bits, once set, stay set \u2014 present keys always pass",
+  "exact 0.017637 vs approx 0.017411 \u2014 within 2.2%",
+  "0.017411 vs 0.008194: 2.12\u00d7 fewer lies for 2.3\u00d7 more hashing",
+  "\u2248 120 people \u2014 the \u221ad law at work",
+  "the array floods: 0.632 lit beats the coverage gain \u2014 FP climbs to 0.010186",
+  "k* = (m/n)ln2 = 6.931472; integer 7",
+  "disk traffic drops from 100% to \u2248 10.74% of queries",
+  "n \u2248 1.178\u221ad; 22.5 predicted vs 23 actual",
+  "counters, not bits: delete safely, pay 3-4\u00d7 memory"
+ ],
+ "termNames": [
+  "birthday paradox",
+  "Bloom filter",
+  "false positive",
+  "false negative",
+  "load factor (m/n)",
+  "optimal hash count k*"
+ ],
+ "tableShapes": [
+  [
+   3,
+   8
+  ],
+  [
+   3,
+   6
+  ]
+ ],
+ "words": 3702
+}

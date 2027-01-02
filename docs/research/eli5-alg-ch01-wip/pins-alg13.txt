@@ -1,0 +1,74 @@
+lesson_1.3
+{
+ "number": "1.3",
+ "title": "Computational Thinking: Decompose, Pattern, Abstract",
+ "id": "alg-computational-thinking",
+ "prereq": [
+  "alg-correctness-induction-invariants"
+ ],
+ "sources": [
+  "cs-alg-clrs3e-ch1-2",
+  "cs-alg-skiena3e-ch1"
+ ],
+ "concepts": [
+  "The four approaches: decomposition, pattern recognition, abstraction, algorithm design",
+  "Decomposition: the topper hunt broken into four subproblems",
+  "Pattern recognition: the repetition IS the pattern",
+  "Abstraction: the roster reduced to (name, total) pairs \u2014 totals 438, 433, 439",
+  "What is thrown away matters as much as what is kept",
+  "The chapter's three recurring shapes: halving, running-best, insert-into-sorted-run"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>callout>para>para>para>para>heading>para>para>para>para>terms>figure>para>list>callout>para>heading>para>para>para>para>figure>para>example>para>algorithm>para>callout>heading>para>para>table>para>para>figure>example>para>para>callout>para>para>heading>para>para>table>para>para>para>callout>para>heading>para>para>list>para>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 36,
+  "callout": 6,
+  "terms": 1,
+  "figure": 3,
+  "list": 2,
+  "example": 2,
+  "algorithm": 1,
+  "table": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "21ccc6ba5dab00bf",
+  "2968c7c5db645dc2",
+  "daf002351ac3ae6e"
+ ],
+ "quizKeys": [
+  4,
+  1,
+  2,
+  3,
+  1
+ ],
+ "exerciseAnswers": [
+  "Decomposition \u2192 pattern recognition \u2192 abstraction \u2192 algorithm design, with the topper thread supplying each stage\u2019s move.",
+  "(a) the halving pattern; (b) the running-best pattern; (c) the insert-into-sorted-run pattern.",
+  "(i) (name, total) with totals 438, 433, 439 \u2014 topper Sara at 439/500; (ii) (name, third mark) with marks 79, 88, 92 \u2014 leader Sara at 92.",
+  "The topper hunt wears the running-best pattern \u2014 one pass over 40 totals; halving is illegal without sorted structure.",
+  "The running best moves 438 \u2192 438 \u2192 439; the topper is Sara at 439/500.",
+  "The rival keeps a sorted list of 40 pairs; the question reads one name \u2014 the running best is the least view that answers."
+ ],
+ "termNames": [
+  "Computational thinking",
+  "Decomposition",
+  "Pattern recognition",
+  "Abstraction",
+  "Algorithm design"
+ ],
+ "tableShapes": [
+  [
+   6,
+   3
+  ],
+  [
+   4,
+   3
+  ]
+ ],
+ "words": 7440
+}

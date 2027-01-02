@@ -1,0 +1,634 @@
+{
+ "chapter": {
+  "number": 9,
+  "slug": "the-limits-and-the-frontier",
+  "title": "The Limits and the Frontier",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_9.1": {
+  "number": "9.1",
+  "title": "Amortized Analysis: the Three Methods",
+  "id": "alg-amortized-analysis-the-three-methods",
+  "prereq": [
+   "alg-asymptotic-notation-priced",
+   "alg-hashing-randomized-analysis"
+  ],
+  "sources": [
+   "cs-alg-ch09-ground"
+  ],
+  "concepts": [
+   "amortized analysis",
+   "aggregate method",
+   "accounting method",
+   "potential method",
+   "dynamic table",
+   "binary counter"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>para>para>para>terms>callout>heading>para>para>algorithm>para>figure>table>callout>heading>para>callout>equation>derivation>para>para>figure>example>para>heading>para>para>callout>para>table>figure>para>para>para>para>callout>heading>para>para>callout>para>equation>derivation>para>para>para>table>example>figure>para>para>para>heading>para>para>algorithm>para>para>table>figure>para>para>para>terms>para>para>para>figure>heading>para>table>callout>para>list>callout>para>para>callout>para>callout>callout>callout>formula>formula>formula>formula>formula>formula>formula>quiz>exercises",
+  "blockCounts": {
+   "para": 42,
+   "terms": 2,
+   "callout": 12,
+   "heading": 6,
+   "algorithm": 2,
+   "figure": 6,
+   "table": 5,
+   "equation": 2,
+   "derivation": 2,
+   "example": 2,
+   "list": 1,
+   "formula": 7,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "9b716640e18f2f65",
+   "c4f7c7994ca2fca7",
+   "8378af39e3fa00a5",
+   "636e30b365589bef",
+   "87d83d8981e29ce6",
+   "09edc88d36c9447e"
+  ],
+  "quizKeys": [
+   0,
+   1,
+   4,
+   4,
+   3
+  ],
+  "exerciseAnswers": [
+   "doubling inserts [2, 3, 5, 9], moving 1, 2, 4 and 8 toys: 15 moves",
+   "total cost 31, so 31/16 = 1.9375 steps per insert",
+   "credit 9 after 8 inserts and 17 after 16 inserts",
+   "flips [16, 8, 4, 2] = 30, so 1.875 flips per increment",
+   "amortized cost 9 + (2 \u2212 8) = 3",
+   "valid, because the potential never falls below its starting value of -1",
+   "36 steps against 15 steps: 4.5 against 1.875 steps per insert",
+   "with charge 2 the bank reaches \u22122 at the fifth insert, so the scheme is invalid",
+   "total cost at most 3n \u2212 3, hence less than 3n, and amortized cost below 3 for every n",
+   "amortized cost 2 for 0111 \u2192 1000 and 0 for the rollover 1111 \u2192 0000",
+   "both saved 17; the potential shows 16 only because it started at -1",
+   "flips [32, 16, 8, 4, 2] = 62, amortized 1.9375, worst single increment 5 flips"
+  ],
+  "termNames": [
+   "Amortized analysis",
+   "Actual cost",
+   "Amortized cost",
+   "Sequence of operations",
+   "Worst-case cost",
+   "Binary counter",
+   "Bit flip",
+   "Carry-out",
+   "Rollover",
+   "Bound"
+  ],
+  "tableShapes": [
+   [
+    6,
+    17
+   ],
+   [
+    4,
+    17
+   ],
+   [
+    6,
+    17
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    5,
+    3
+   ]
+  ]
+ },
+ "lesson_9.2": {
+  "number": "9.2",
+  "title": "String Matching: KMP and Rabin-Karp",
+  "id": "alg-string-matching-kmp-and-rabin-karp",
+  "prereq": [
+   "alg-binary-search-minimal",
+   "alg-hashing-randomized-analysis"
+  ],
+  "sources": [
+   "cs-alg-ch09-ground"
+  ],
+  "concepts": [
+   "string matching",
+   "naive scan",
+   "prefix function",
+   "Knuth-Morris-Pratt",
+   "Rabin-Karp",
+   "rolling hash"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>para>para>callout>heading>para>algorithm>para>figure>example>equation>para>para>heading>para>para>figure>callout>para>para>figure>heading>para>algorithm>figure>example>callout>callout>callout>heading>para>algorithm>para>terms>para>para>heading>para>para>callout>figure>example>equation>heading>para>para>equation>figure>example>callout>algorithm>heading>para>callout>para>figure>example>para>heading>para>table>para>list>callout>callout>callout>table>quiz>heading>formula>formula>formula>formula>formula>formula>exercises",
+  "blockCounts": {
+   "para": 25,
+   "callout": 11,
+   "heading": 9,
+   "algorithm": 4,
+   "figure": 7,
+   "example": 5,
+   "equation": 3,
+   "terms": 1,
+   "table": 2,
+   "list": 1,
+   "quiz": 1,
+   "formula": 6,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "1966584ad375f3af",
+   "cf8b3a4101d4505e",
+   "b8fae75838700051",
+   "77bf667f358c2537",
+   "5363924c41094c76",
+   "7fb1ad04e3d797e9",
+   "83c5143c15091646"
+  ],
+  "quizKeys": [
+   0,
+   2,
+   1,
+   4,
+   2
+  ],
+  "exerciseAnswers": [
+   "9 comparisons (3 + 3 + 3); aab does not occur in aaaaa",
+   "fall back to index \u03c0[5] = 4; the pattern slides 2 places",
+   "h(\"65\") = 65, the same value the rolling rehash gave",
+   "((26 \u2212 2 \u00d7 10) \u00d7 10 + 5) mod 101 = 65",
+   "\u03c0(abababca) = [0, 0, 1, 2, 3, 4, 0, 1]",
+   "shifts 0 and 7; 0 fall-backs",
+   "one true hit at shift 6; 0 false hits",
+   "1 false hit (window \"36\") and 1 true hit (shift 2)",
+   "the first safe slide is 2 places; it matches the fall-back q = 6 to \u03c0[5] = 4",
+   "naive: 24 comparisons; KMP: \u03c0(aab) = [0, 1, 0], 8 fall-backs, no match",
+   "h(\"141\") = ((11 \u2212 3 \u00d7 100) \u00d7 10 + 1) mod 101 = 40",
+   "about 99 false hits, roughly 792 wasted comparisons, against a naive ceiling of 79,944"
+  ],
+  "termNames": [
+   "Text $T$",
+   "Pattern $P$",
+   "Valid shift",
+   "Prefix function $\\pi$",
+   "Fall-back",
+   "Border"
+  ],
+  "tableShapes": [
+   [
+    5,
+    4
+   ],
+   [
+    3,
+    7
+   ]
+  ]
+ },
+ "lesson_9.3": {
+  "number": "9.3",
+  "title": "The Number-Theoretic Toolkit: Euclid, Sieve, Fast Exponentiation",
+  "id": "alg-the-number-theoretic-toolkit-euclid-sieve-fast-exponentiation",
+  "prereq": [
+   "alg-asymptotic-notation-priced",
+   "alg-hashing-randomized-analysis"
+  ],
+  "sources": [
+   "cs-alg-ch09-ground"
+  ],
+  "concepts": [
+   "Euclid gcd algorithm",
+   "sieve of Eratosthenes",
+   "fast modular exponentiation",
+   "trial division",
+   "Euler phi",
+   "modular arithmetic"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>para>para>heading>para>callout>equation>para>table>example>figure>algorithm>para>para>derivation>callout>callout>heading>para>equation>para>figure>para>terms>callout>callout>para>heading>para>callout>para>para>figure>table>para>example>algorithm>list>callout>callout>heading>para>para>equation>figure>derivation>example>algorithm>para>callout>heading>para>para>para>figure>table>heading>para>callout>para>figure>derivation>heading>para>para>callout>callout>heading>quiz>formula>formula>formula>formula>formula>formula>heading>para>exercises",
+  "blockCounts": {
+   "para": 26,
+   "heading": 9,
+   "callout": 12,
+   "equation": 3,
+   "table": 3,
+   "example": 3,
+   "figure": 6,
+   "algorithm": 3,
+   "derivation": 3,
+   "terms": 1,
+   "list": 1,
+   "quiz": 1,
+   "formula": 6,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "4c9b8b4be141be97",
+   "269284623f67bb2d",
+   "358748048c54a650",
+   "0caae51c93e32fd8",
+   "92dbabc56908df22",
+   "3a99ec8e06299e6d"
+  ],
+  "quizKeys": [
+   0,
+   2,
+   2,
+   1,
+   4
+  ],
+  "exerciseAnswers": [
+   "gcd(1071,462) = 21 \u2014 3 steps, remainders [147, 21, 0]",
+   "10 primes from 19 crossings; the worker loop stops at p = 5",
+   "$2^{10}$ mod 11 = 1 (the Fermat witness); $2^{11}$ mod 11 = 2",
+   "1001 = 7 \u00d7 11 \u00d7 13 \u2014 the run stops once 11\u00b2 = 121 passes the leftover 13",
+   "$3^{100}$ mod 1e9+7 = 886041711 \u2014 3 mults + 7 squarings vs 99 naive",
+   "phi(100) = 40 \u2014 by 100 \u2212 50 \u2212 20 + 10, and by 40 green lattice cells",
+   "59 + 19 + 7 + 4 = 89 fresh crossings; the naive 128 double-counts",
+   "gcd(462,120) = 6 in 5 steps \u2014 deeper quotients than the 9-step Fibonacci pair",
+   "the two pairs share every common divisor, so their gcds are equal",
+   "97 is prime \u2014 no divisor up to 9, and 10\u00b2 = 100 > 97",
+   "the error is counting 1 as crossed; the honest census is 89 crossings",
+   "gcd(89,55) = 1 in 9 steps; Lam\u00e9's bound is 10, so it holds"
+  ],
+  "termNames": [
+   "gcd (greatest common divisor)",
+   "remainder",
+   "Euclid's algorithm",
+   "coprime (relatively prime)",
+   "Fibonacci numbers"
+  ],
+  "tableShapes": [
+   [
+    4,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    3
+   ]
+  ]
+ },
+ "lesson_9.4": {
+  "number": "9.4",
+  "title": "Polynomial Arithmetic and the FFT",
+  "id": "alg-polynomial-arithmetic-and-the-fft",
+  "prereq": [
+   "alg-recurrences-three-methods",
+   "alg-divide-idea-checklist"
+  ],
+  "sources": [
+   "cs-alg-ch09-ground"
+  ],
+  "concepts": [
+   "polynomial arithmetic",
+   "point-value representation",
+   "discrete Fourier transform",
+   "fast Fourier transform",
+   "convolution",
+   "interpolation"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>figure>para>heading>para>callout>equation>para>terms>heading>para>figure>callout>para>callout>heading>para>callout>equation>para>heading>para>equation>derivation>figure>figure>para>para>example>para>callout>heading>para>figure>equation>callout>example>table>para>heading>para>callout>para>figure>algorithm>derivation>figure>figure>para>table>heading>para>callout>para>example>figure>para>callout>quiz>formula>formula>formula>formula>formula>formula>callout>callout>para>exercises",
+  "blockCounts": {
+   "para": 21,
+   "figure": 9,
+   "heading": 7,
+   "callout": 11,
+   "equation": 4,
+   "terms": 1,
+   "derivation": 2,
+   "example": 3,
+   "table": 2,
+   "algorithm": 1,
+   "quiz": 1,
+   "formula": 6,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "5ed85e3070cbe02b",
+   "803442405f51ffad",
+   "8170e564d4f98102",
+   "bcfc96d8bab49ee9",
+   "7a3075300f0327d4",
+   "4cd06f13d9655b36",
+   "f6a89d2f84fa9c34",
+   "48ac632a04cadce3",
+   "3bebce4441932da0"
+  ],
+  "quizKeys": [
+   0,
+   2,
+   4,
+   3,
+   0
+  ],
+  "exerciseAnswers": [
+   "A(2) = 49",
+   "conv([1, 2], [3, 4]) = [3, 10, 8] \u2014 4 naive multiplications",
+   "9 naive multiplications, folded into 5 piles",
+   "(x+1)(x+2) = x\u00b2 + 3x + 2 \u2014 pinned by the tastings 2, 6 and 12",
+   "conv([1,2,3],[4,5,6]) = [4,13,28,27,18]",
+   "24 butterflies \u2014 8 wires through 3 stages",
+   "102.4\u00d7 faster: 10,240 butterflies vs 1,048,576 naive multiplications",
+   "p(x) = x\u00b2 + 2x + 2, with p(3) = 17",
+   "DFT4 of [1, 2, 3, 4] = [10, -2+2i, -2, -2-2i]",
+   "p(x) = x\u00b2 + x + 1 and p(3) = 13 \u2014 three hats, one walk",
+   "X = [10, -2+2i, -2, -2-2i] \u2014 the even/odd split rebuilds the DFT4 witness",
+   "T(n) = n log\u2082 n; at n = 1024 that is 10,240 butterflies \u2014 102.4\u00d7 fewer than naive"
+  ],
+  "termNames": [
+   "coefficient",
+   "degree",
+   "evaluation",
+   "point-value pair",
+   "sample"
+  ],
+  "tableShapes": [
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    3
+   ]
+  ]
+ },
+ "lesson_9.5": {
+  "number": "9.5",
+  "title": "Geometric Algorithms: Convex Hull, Sweep Line, Cross Products",
+  "id": "alg-geometric-algorithms-convex-hull-sweep-line-cross-products",
+  "prereq": [
+   "alg-dc-census-flagships",
+   "alg-mergesort-quicksort-honestly"
+  ],
+  "sources": [
+   "cs-alg-ch09-ground"
+  ],
+  "concepts": [
+   "cross product orientation",
+   "convex hull",
+   "Graham scan",
+   "sweep line",
+   "point-in-polygon",
+   "closest pair"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>callout>para>heading>para>para>equation>derivation>figure>para>terms>callout>callout>heading>para>para>equation>example>callout>heading>para>callout>figure>para>heading>para>para>figure>algorithm>para>example>callout>callout>heading>para>equation>derivation>figure>para>callout>heading>para>para>algorithm>para>figure>example>table>callout>callout>callout>heading>para>para>algorithm>para>figure>para>para>table>example>callout>callout>callout>heading>para>para>figure>example>table>para>para>callout>quiz>formula>formula>formula>formula>formula>formula>formula>para>exercises",
+  "blockCounts": {
+   "para": 27,
+   "callout": 15,
+   "heading": 8,
+   "equation": 3,
+   "derivation": 2,
+   "figure": 7,
+   "terms": 1,
+   "example": 5,
+   "algorithm": 3,
+   "table": 3,
+   "quiz": 1,
+   "formula": 7,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "7b9ad7b7c3d26416",
+   "727ca588bcf3b286",
+   "59e0e9140bfdfd70",
+   "9e272abfbd57271e",
+   "5a23e8ecfd8d8bb6",
+   "cb0e45d5f581b8d4",
+   "686cbe3e9789e94d"
+  ],
+  "quizKeys": [
+   0,
+   3,
+   0,
+   4,
+   1
+  ],
+  "exerciseAnswers": [
+   "+6, so the walk turns left at (3,0)",
+   "Yes: orient((0,0),(1,1),(3,3)) = 0, so the three points are collinear",
+   "(1,1), (2,2), (3,3) and (1,2) are not hull vertices",
+   "area = 8",
+   "orient((3,1),(4,4),(0,3)) = +11, a left turn at (4,4)",
+   "1 crossing, so (1,1) is inside the hull",
+   "stops at x = 0, 1, 2, 4; the crossing (2,2) of pair (0,1) is discovered at x = 0, and the crossing (1,1) of pair (0,2) at x = 1",
+   "Yes: the values are +3, \u22129, \u22124 and +8, so the sticks cross properly at (1,1)",
+   "hull = [(0,0),(3,1),(4,4),(0,3)]; pops in order: (1,1) on \u22122, (2,2) on \u22122, (3,3) on \u22122, (1,2) on \u22125",
+   "the four turn values are +9, +8, +11 and +12; all positive, so the polygon is convex and counterclockwise",
+   "\u03b4 = 1.0; the strip holds (1,1), (1,2) and (2,2); the closest distance stays 1.0 = (1,1)-(1,2)",
+   "four stops, at x = 0, 1, 2 and 4; one crossing event scheduled in advance, at x = 2; the pair (1,2) is only a touch at (1,3)"
+  ],
+  "termNames": [
+   "Cross product (orient)",
+   "Left turn (counterclockwise)",
+   "Right turn (clockwise)",
+   "Collinear",
+   "Proper crossing",
+   "Hull vertex"
+  ],
+  "tableShapes": [
+   [
+    5,
+    4
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    4,
+    7
+   ]
+  ]
+ },
+ "lesson_9.6": {
+  "number": "9.6",
+  "title": "Approximation: Coping with NP",
+  "id": "alg-approximation-coping-with-np",
+  "prereq": [
+   "alg-the-greedy-idea-and-its-proof-duty",
+   "alg-recognising-dp-in-the-wild"
+  ],
+  "sources": [
+   "cs-alg-ch09-ground"
+  ],
+  "concepts": [
+   "approximation algorithm",
+   "approximation ratio",
+   "vertex cover",
+   "metric TSP",
+   "set cover",
+   "knapsack problem"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>para>para>heading>callout>para>equation>terms>para>para>heading>para>callout>para>algorithm>para>figure>para>para>callout>derivation>callout>example>figure>example>callout>heading>para>para>callout>para>algorithm>figure>derivation>example>para>callout>heading>para>callout>para>algorithm>figure>example>para>callout>equation>callout>callout>heading>para>para>figure>example>para>callout>para>para>heading>table>para>figure>para>heading>para>table>para>example>callout>heading>para>list>para>callout>para>para>list>heading>callout>para>para>callout>callout>para>quiz>heading>para>formula>formula>formula>formula>formula>formula>exercises",
+  "blockCounts": {
+   "para": 35,
+   "heading": 10,
+   "callout": 17,
+   "equation": 2,
+   "terms": 1,
+   "algorithm": 3,
+   "figure": 6,
+   "derivation": 2,
+   "example": 6,
+   "table": 2,
+   "list": 2,
+   "quiz": 1,
+   "formula": 6,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "9fb52f8fd65602c9",
+   "d7c4b00f2abbacc8",
+   "f3b640d1ea5e86a4",
+   "4bc99165f9d5a5d5",
+   "2dba830a5d16ede3",
+   "969c6c780a4970ab"
+  ],
+  "quizKeys": [
+   0,
+   3,
+   1,
+   0,
+   4
+  ],
+  "exerciseAnswers": [
+   "matching 2, cover 4, optimum 3, ratio 4/3 < 2",
+   "matching 1, cover 2 = optimum 2, ratio 1, within the promise",
+   "doubled walk 24, shortcut tour 16 (the returned tour), ceiling 32",
+   "first {1,2,3,4}, second {3,4,5,6}; the cover has 2 sets, equal to the optimum",
+   "densities [2.0, 2.0, 2.0, 1.0]; density greedy 18; 0/1 optimum 20",
+   "greedy 2, optimum 10, ratio 5; in general the ratio is W/2, which is unbounded",
+   "H\u2086 = 49/20 = 2.45, ln 6 = 1.791759; at most 4 sets when the optimum is 2",
+   "cover 6 vertices; ratio 6/4 = 1.5, within the promise of 2",
+   "|C| = 2|M| and the optimum has at least |M| vertices, hence |C| is at most twice the optimum: a 2-approximation",
+   "tour is at most 2 times the tree weight, which is at most 2 times the optimum: a 2-approximation",
+   "a tour within the ratio can only use edges of G, so the recipe would decide Hamiltonian cycle fast; no constant ratio exists unless P = NP",
+   "fractional optimum 20 = 0/1 optimum 20; the whole-box greedy earns 18 here, which is luck rather than a guarantee"
+  ],
+  "termNames": [
+   "approximation algorithm",
+   "approximation ratio",
+   "lower bound (sizing stick)",
+   "matching",
+   "triangle inequality",
+   "harmonic number"
+  ],
+  "tableShapes": [
+   [
+    7,
+    5
+   ],
+   [
+    4,
+    6
+   ]
+  ]
+ },
+ "lesson_9.7": {
+  "number": "9.7",
+  "title": "The Doorstep: the Proof Theory",
+  "id": "alg-the-doorstep-the-proof-theory",
+  "prereq": [
+   "alg-amortized-analysis-the-three-methods",
+   "alg-approximation-coping-with-np"
+  ],
+  "sources": [
+   "cs-alg-ch09-ground"
+  ],
+  "concepts": [
+   "P versus NP",
+   "polynomial verification",
+   "polynomial reduction",
+   "Cook-Levin theorem",
+   "NP-completeness",
+   "exponential census"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>para>para>heading>figure>callout>para>callout>para>callout>para>callout>terms>heading>para>para>equation>figure>para>heading>para>equation>para>derivation>figure>para>callout>figure>para>callout>heading>para>para>figure>equation>callout>para>heading>para>para>para>figure>para>list>para>figure>para>example>para>table>heading>callout>figure>para>callout>heading>para>para>callout>para>formula>formula>formula>formula>formula>formula>quiz>exercises",
+  "blockCounts": {
+   "para": 27,
+   "heading": 7,
+   "figure": 8,
+   "callout": 10,
+   "terms": 1,
+   "equation": 3,
+   "derivation": 1,
+   "list": 1,
+   "example": 1,
+   "table": 1,
+   "formula": 6,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "72e8b44f5c29f26d",
+   "0590fa022e63014e",
+   "bdd2f9b8b443e679",
+   "2f476521d1b1cfc6",
+   "3f03b084f81deec7",
+   "5781bdfa7b8528ae",
+   "bf85d2ed5a3f4686",
+   "70edbc81e3ada331"
+  ],
+  "quizKeys": [
+   0,
+   3,
+   4,
+   2,
+   2
+  ],
+  "exerciseAnswers": [
+   "$2^{10}$ = 1024 total settings",
+   "$2^{30}$ ~ 1.074 s at one operation per nanosecond",
+   "8 assignments per clause (2\u00b3 = 8)",
+   "30 checks to verify (10 clauses \u00d7 3 literals)",
+   "$2^{40}$ ~ 1099.5 s, about 18.3 minutes",
+   "100 < 1024 < 10,000,000,000 at n = 10",
+   "$2^{64}$ ~ 584.5 years at 1 op/ns",
+   "30,720 checks in the worst case (1024 \u00d7 30)",
+   "11 clauses of 3 literals with 10 auxiliary variables",
+   "factor 1024; $2^{50}$ waits about 1,125,900 s (near 13 days)",
+   "2,097,152 < 3,628,800 < 4,194,304: 10! is exponential-grade",
+   "P \u2286 NP: a fast finder is automatically a fast checker"
+  ],
+  "termNames": [
+   "decision problem",
+   "polynomial time",
+   "P",
+   "NP",
+   "certificate",
+   "exponential time"
+  ],
+  "tableShapes": [
+   [
+    3,
+    12
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "9.1": 7391,
+  "9.2": 7616,
+  "9.3": 6424,
+  "9.4": 6074,
+  "9.5": 7833,
+  "9.6": 8625,
+  "9.7": 5343
+ }
+}

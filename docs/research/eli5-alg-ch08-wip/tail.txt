@@ -1,0 +1,11 @@
+
+export const chapter8: Chapter = {
+  number: 8,
+  slug: 'greedy-and-randomized',
+  title: 'Greedy and Randomized',
+  summary:
+    'The greedy idea and its proof duty (the exchange argument — when local choice is globally right, priced on two trap rosters and the fractional bag), Huffman coding derived (the merge census, the cost identity, the Kraft ladder, the sibling-swap proof), the randomized family (the hiring analysis priced by the 1/i law and the indicator trick, the seeded 100,000-week census) and the birthday paradox with Bloom filters (the 23 crossover, the FP bowl, the honesty law) as the honest census of what randomness can promise.',
+  status: 'complete',
+  lessons: [lesson81, lesson82, lesson83, lesson84],
+}
+

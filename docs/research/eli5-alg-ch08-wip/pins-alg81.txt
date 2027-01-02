@@ -1,0 +1,81 @@
+lesson_8.1
+{
+ "number": "8.1",
+ "title": "The Greedy Idea and Its Proof Duty",
+ "id": "alg-the-greedy-idea-and-its-proof-duty",
+ "prereq": [
+  "alg-lcs-matrix-chain-knapsack-census",
+  "alg-recognising-dp-in-the-wild"
+ ],
+ "sources": [
+  "cs-alg-ch08-clrs-ch16",
+  "cs-alg-ch08-gate-cse-greedy"
+ ],
+ "concepts": [
+  "The booking game: one room, half-open slices [s, f), touching is compatible \u2014 32 subsets brute-forced on W1, 8 on W2",
+  "The earliest-start trap: grabbing A [0,10) first books 1 showing against the unique optimum 4 {B,C,D,E}",
+  "The shortest-first trap on W2: booking the 2-wide B blocks both neighbours \u2014 1 against the optimum 2 {A,C}",
+  "Earliest-finish wins by proof: f* = 2 (B) heads the unique optimum, and the remainder is a smaller booking game",
+  "The exchange argument: any optimum swaps into the greedy's choices one head at a time, never shrinking",
+  "Fractional knapsack by density: B(7.0), A(6.0), C(3.0) fills 10 exactly for 57 \u2014 provable; the 0/1 optimum is 51, gap 6, no proof"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>para>heading>para>figure>para>table>para>figure>callout>heading>terms>callout>heading>para>para>heading>para>figure>callout>heading>para>derivation>figure>para>para>callout>heading>para>figure>para>para>figure>callout>heading>list>callout>callout>callout>formula>formula>formula>heading>quiz>heading>exercises",
+ "blockCounts": {
+  "para": 15,
+  "heading": 9,
+  "figure": 6,
+  "table": 1,
+  "callout": 8,
+  "terms": 1,
+  "derivation": 1,
+  "list": 1,
+  "formula": 3,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "a7ddf3b89a475198",
+  "dc329c5f13890b97",
+  "4551e88fca280ea6",
+  "4b9a41bfbf2356c8",
+  "6bcfeff45f726a75",
+  "990d1520939681cd"
+ ],
+ "quizKeys": [
+  3,
+  1,
+  0,
+  4,
+  2
+ ],
+ "exerciseAnswers": [
+  "B, C, D, E \u2014 4 showings",
+  "half-open [s,f) slices make touching legal",
+  "B (7.0), A (6.0), C (3.0) \u2014 fill order B, A, C",
+  "32 subsets (W1), 8 subsets (W2)",
+  "no optimum can wear A \u2014 the property fails",
+  "51 from {A,B}; the fractional optimum 57 exceeds it by 6",
+  "{X,Z} swaps to {Y,Z}, still size 2, still optimal",
+  "finishing first leaves the largest remainder",
+  "no trap exists \u2014 the exchange argument + optimal substructure close it",
+  "ties the optimum on W1 and W2 by luck; carries no proof on unbounded timelines",
+  "at three-to-four items the greedy resists; the honest ruling is \"no proof, so no trust\" \u2014 DP owns 0/1",
+  "{B,C,D,E} is the unique optimum"
+ ],
+ "termNames": [
+  "greedy algorithm",
+  "locally optimal",
+  "globally optimal",
+  "compatible activities",
+  "exchange argument",
+  "proof duty"
+ ],
+ "tableShapes": [
+  [
+   4,
+   5
+  ]
+ ],
+ "words": 4409
+}

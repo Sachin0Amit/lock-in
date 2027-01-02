@@ -1,0 +1,76 @@
+lesson_6.4
+{
+ "number": "6.4",
+ "title": "Maximum Flow, Named",
+ "id": "alg-maximum-flow-named",
+ "prereq": [
+  "alg-bfs-dfs-discovery-discipline",
+  "alg-shortest-paths-dijkstra-derived"
+ ],
+ "sources": [
+  "cs-alg-clrs3e-ch22-26",
+  "cs-alg-sedgewick4e-ch4"
+ ],
+ "concepts": [
+  "The capacity question: throughput priced, not movement \u2014 cap/flow stamps on network N",
+  "The flow contract: capacity constraint, conservation, value \u2014 and the 20 vs 17 a-priori bounds",
+  "Edmonds-Karp's four pinned BFS rounds: bottlenecks 7 + 6 + 1 + 3 = 17, shortest-first",
+  "The residual graph: forward slack and undo arrows \u2014 one instrument behind augmenting, terminating and the min cut",
+  "Max-flow = min-cut priced: all 8 cuts enumerated, unique minimum {s,a,b,c}|{t} at 17",
+  "The named census: bipartite matching rides unit flows; integrality; the min cut as bottleneck certificate"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>callout>para>figure>heading>para>para>callout>heading>para>para>para>para>algorithm>para>para>para>figure>heading>para>figure>para>derivation>heading>para>para>callout>para>algorithm>para>callout>heading>para>figure>para>callout>figure>para>para>example>example>heading>para>figure>terms>formula>formula>formula>callout>heading>exercises>quiz>heading>para>para>para",
+ "blockCounts": {
+  "para": 26,
+  "callout": 6,
+  "figure": 6,
+  "heading": 8,
+  "algorithm": 2,
+  "derivation": 1,
+  "example": 2,
+  "terms": 1,
+  "formula": 3,
+  "exercises": 1,
+  "quiz": 1
+ },
+ "svgAndImageHashes": [
+  "346b52632d16c10b",
+  "0c8089c776425d1d",
+  "8f49d2836bf19499",
+  "ba7e1dafd5f40d08",
+  "ca926c677976c9b6",
+  "f9ea685988c9b0be"
+ ],
+ "quizKeys": [
+  0,
+  4,
+  1,
+  2,
+  3
+ ],
+ "exerciseAnswers": [
+  "Roster 9/12, 8/8, 3/5, 6/6, 4/9, 7/7, 10/10; value 17.",
+  "s\u2192b, a\u2192c, b\u2192t, c\u2192t \u2014 zero forward slack on all four.",
+  "In 8 + 3 = 11; out 4 + 7 = 11 \u2014 balanced.",
+  "Bounds 20 (source) and 17 (sink); the sink's 17 binds and is achieved.",
+  "Spares 12, 6, 10; bottleneck 6; total 7 + 6 = 13.",
+  "22 \u2014 a\u2192c 6 + b\u2192c 9 + b\u2192t 7.",
+  "Slack 2; all 3 units came from round 4.",
+  "min(6, 5, 8, 3) = 3 \u2014 c \u2192 t's ceiling; the push saturates it.",
+  "Weak duality caps |f| at 17; the residual-reachable set achieves it \u2014 both directions close.",
+  "Shortest-first makes BFS distances monotonically non-decreasing; each edge is critical O(V) times.",
+  "20 is what could leave, 17 what can arrive; the value meets the binding 17 \u2014 max-flow = min-cut.",
+  "Super-source/sink with unit capacities; integrality makes flow units = matched pairs."
+ ],
+ "termNames": [
+  "Flow network",
+  "Flow value |f|",
+  "Augmenting path",
+  "Residual graph",
+  "Cut (S | complement)",
+  "Integrality"
+ ],
+ "tableShapes": [],
+ "words": 7797
+}

@@ -1,0 +1,88 @@
+lesson_9.4
+{
+ "number": "9.4",
+ "title": "Polynomial Arithmetic and the FFT",
+ "id": "alg-polynomial-arithmetic-and-the-fft",
+ "prereq": [
+  "alg-recurrences-three-methods",
+  "alg-divide-idea-checklist"
+ ],
+ "sources": [
+  "cs-alg-ch09-ground"
+ ],
+ "concepts": [
+  "polynomial arithmetic",
+  "point-value representation",
+  "discrete Fourier transform",
+  "fast Fourier transform",
+  "convolution",
+  "interpolation"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>figure>para>heading>para>callout>equation>para>terms>heading>para>figure>callout>para>callout>heading>para>callout>equation>para>heading>para>equation>derivation>figure>figure>para>para>example>para>callout>heading>para>figure>equation>callout>example>table>para>heading>para>callout>para>figure>algorithm>derivation>figure>figure>para>table>heading>para>callout>para>example>figure>para>callout>quiz>formula>formula>formula>formula>formula>formula>callout>callout>para>exercises",
+ "blockCounts": {
+  "para": 21,
+  "figure": 9,
+  "heading": 7,
+  "callout": 11,
+  "equation": 4,
+  "terms": 1,
+  "derivation": 2,
+  "example": 3,
+  "table": 2,
+  "algorithm": 1,
+  "quiz": 1,
+  "formula": 6,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "5ed85e3070cbe02b",
+  "803442405f51ffad",
+  "8170e564d4f98102",
+  "bcfc96d8bab49ee9",
+  "7a3075300f0327d4",
+  "4cd06f13d9655b36",
+  "f6a89d2f84fa9c34",
+  "48ac632a04cadce3",
+  "3bebce4441932da0"
+ ],
+ "quizKeys": [
+  0,
+  2,
+  4,
+  3,
+  0
+ ],
+ "exerciseAnswers": [
+  "A(2) = 49",
+  "conv([1, 2], [3, 4]) = [3, 10, 8] \u2014 4 naive multiplications",
+  "9 naive multiplications, folded into 5 piles",
+  "(x+1)(x+2) = x\u00b2 + 3x + 2 \u2014 pinned by the tastings 2, 6 and 12",
+  "conv([1,2,3],[4,5,6]) = [4,13,28,27,18]",
+  "24 butterflies \u2014 8 wires through 3 stages",
+  "102.4\u00d7 faster: 10,240 butterflies vs 1,048,576 naive multiplications",
+  "p(x) = x\u00b2 + 2x + 2, with p(3) = 17",
+  "DFT4 of [1, 2, 3, 4] = [10, -2+2i, -2, -2-2i]",
+  "p(x) = x\u00b2 + x + 1 and p(3) = 13 \u2014 three hats, one walk",
+  "X = [10, -2+2i, -2, -2-2i] \u2014 the even/odd split rebuilds the DFT4 witness",
+  "T(n) = n log\u2082 n; at n = 1024 that is 10,240 butterflies \u2014 102.4\u00d7 fewer than naive"
+ ],
+ "termNames": [
+  "coefficient",
+  "degree",
+  "evaluation",
+  "point-value pair",
+  "sample"
+ ],
+ "tableShapes": [
+  [
+   3,
+   5
+  ],
+  [
+   4,
+   3
+  ]
+ ],
+ "words": 6074
+}

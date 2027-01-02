@@ -1,0 +1,73 @@
+lesson_3.1
+{
+ "number": "3.1",
+ "title": "The Divide Idea and Its Checklist",
+ "id": "alg-divide-idea-checklist",
+ "prereq": [],
+ "sources": [
+  "cs-alg-clrs3e-ch4",
+  "cs-alg-clrs3e-ch3"
+ ],
+ "concepts": [
+  "From growth classes to the family that builds them: the recursive split as the design move the ch.2 census prices",
+  "The three-step census: divide into smaller instances of the same problem, conquer recursively (directly when small), combine into the original answer \u2014 the recurrence frame T(n) = a\u00b7T(n/b) + f(n) names the three costs",
+  "The archetype priced exactly: mergesort T(n) = 2T(n/2) + n with T(1) = 1 \u2014 the quartet T(2) = 4, T(4) = 12, T(8) = 32, T(16) = 80",
+  "The level-sum audit at n = 16: four internal levels each summing 16 (16, 2\u00d78, 4\u00d74, 8\u00d72) + 16 unit leaves = 64 + 16 = 80 = n\u00b7lg n + n",
+  "The checklist: divide wins when the subproblems are smaller instances of the SAME problem (self-similarity), independent (no shared work to double-charge), and the combine is cheap",
+  "The level count rides the halving census: \u230alg n\u230b + 1 levels \u2014 ch.2's logarithm made structural"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>callout>figure>para>para>para>para>heading>para>para>figure>para>callout>para>callout>example>heading>para>derivation>para>para>para>heading>figure>para>example>example>heading>callout>para>para>para>para>heading>para>para>para>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 22,
+  "callout": 4,
+  "figure": 3,
+  "example": 3,
+  "derivation": 1,
+  "terms": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "2045165929252589",
+  "bca51de9ad1bfa59",
+  "03d0cc6cc2e58f42"
+ ],
+ "quizKeys": [
+  0,
+  2,
+  0,
+  3,
+  1
+ ],
+ "exerciseAnswers": [
+  "T(2) = 4, T(4) = 12, T(8) = 32, T(16) = 80; the audit 4 \u00d7 16 + 16 = 80 agrees.",
+  "Divide/conquer/combine; a = 2, b = 2, f(n) = n \u2014 T(n) = 2T(n/2) + n.",
+  "10 levels at 1,000; 30 at 10\u2079 \u2014 the quartet \u230alg n\u230b + 1 re-dressed as tree depth.",
+  "The shared-work trap (dependence) and the combine trap (2T(n/2) + n\u00b2 = \u0398(n\u00b2)); the checklist is only as strong as its most expensive step.",
+  "6 \u00d7 64 + 64 = 448 = 64\u00b7lg 64 + 64 \u2014 the \u0398(n lg n) family.",
+  "Row k costs 2\u1d4f \u00d7 n/2\u1d4f = n for the linear combine; with f = n\u00b2 the rows cost n\u00b2/2\u1d4f, shrinking geometrically \u2014 the top dominates, \u0398(n\u00b2).",
+  "31 nodes: 15 internal (1 + 2 + 4 + 8) and 16 leaves \u2014 the full-tree law leaves = internal + 1 holds.",
+  "T(n) = 4T(n/2) + n; rows 16/32/64/128 = 240 internal + 256 leaves = 496; the leaves dominate \u2192 \u0398(n\u00b2).",
+  "T(32) = 2\u00b780 + 32 = 192; the ratio 192/80 = 2.4 = 2(k+1)/k at k = 5 \u2014 the linearithmic voice, sliding toward 2.",
+  "Row k: 2\u1d4f nodes \u00d7 n/2\u1d4f = n, by induction; lg n internal rows + the leaf row give T(n) = n\u00b7lg n + n \u2014 \u0398(n lg n).",
+  "2T(n/2) + 1 = \u0398(n) (rows doubling, leaf census n) and 4T(n/2) + n = \u0398(n\u00b2) (leaves dominate) \u2014 the split alone sets no class; a and f do.",
+  "Internal n \u2212 1, leaves n, total 2n \u2212 1 with leaves = internal + 1; the leaves' share is 20% at n = 16 and ~9.1% at n = 1,024 \u2014 shrinking with depth.",
+  "Yes \u2014 but a one-level tree: 4 \u00d7 4\u00b2 + 16 = 80 at n = 16, class \u0398(n\u00b2) against the archetype's \u0398(n lg n); the depth, not the split, is what pays."
+ ],
+ "termNames": [
+  "divide and conquer",
+  "the recurrence frame",
+  "the mergesort archetype",
+  "the level-sum audit",
+  "the level count",
+  "self-similarity",
+  "independence",
+  "cheap combine",
+  "the shared-work trap",
+  "the combine trap"
+ ],
+ "tableShapes": [],
+ "words": 7423
+}

@@ -1,0 +1,90 @@
+lesson_9.3
+{
+ "number": "9.3",
+ "title": "The Number-Theoretic Toolkit: Euclid, Sieve, Fast Exponentiation",
+ "id": "alg-the-number-theoretic-toolkit-euclid-sieve-fast-exponentiation",
+ "prereq": [
+  "alg-asymptotic-notation-priced",
+  "alg-hashing-randomized-analysis"
+ ],
+ "sources": [
+  "cs-alg-ch09-ground"
+ ],
+ "concepts": [
+  "Euclid gcd algorithm",
+  "sieve of Eratosthenes",
+  "fast modular exponentiation",
+  "trial division",
+  "Euler phi",
+  "modular arithmetic"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>para>heading>para>callout>equation>para>table>example>figure>algorithm>para>para>derivation>callout>callout>heading>para>equation>para>figure>para>terms>callout>callout>para>heading>para>callout>para>para>figure>table>para>example>algorithm>list>callout>callout>heading>para>para>equation>figure>derivation>example>algorithm>para>callout>heading>para>para>para>figure>table>heading>para>callout>para>figure>derivation>heading>para>para>callout>callout>heading>quiz>formula>formula>formula>formula>formula>formula>heading>para>exercises",
+ "blockCounts": {
+  "para": 26,
+  "heading": 9,
+  "callout": 12,
+  "equation": 3,
+  "table": 3,
+  "example": 3,
+  "figure": 6,
+  "algorithm": 3,
+  "derivation": 3,
+  "terms": 1,
+  "list": 1,
+  "quiz": 1,
+  "formula": 6,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "4c9b8b4be141be97",
+  "269284623f67bb2d",
+  "358748048c54a650",
+  "0caae51c93e32fd8",
+  "92dbabc56908df22",
+  "3a99ec8e06299e6d"
+ ],
+ "quizKeys": [
+  0,
+  2,
+  2,
+  1,
+  4
+ ],
+ "exerciseAnswers": [
+  "gcd(1071,462) = 21 \u2014 3 steps, remainders [147, 21, 0]",
+  "10 primes from 19 crossings; the worker loop stops at p = 5",
+  "$2^{10}$ mod 11 = 1 (the Fermat witness); $2^{11}$ mod 11 = 2",
+  "1001 = 7 \u00d7 11 \u00d7 13 \u2014 the run stops once 11\u00b2 = 121 passes the leftover 13",
+  "$3^{100}$ mod 1e9+7 = 886041711 \u2014 3 mults + 7 squarings vs 99 naive",
+  "phi(100) = 40 \u2014 by 100 \u2212 50 \u2212 20 + 10, and by 40 green lattice cells",
+  "59 + 19 + 7 + 4 = 89 fresh crossings; the naive 128 double-counts",
+  "gcd(462,120) = 6 in 5 steps \u2014 deeper quotients than the 9-step Fibonacci pair",
+  "the two pairs share every common divisor, so their gcds are equal",
+  "97 is prime \u2014 no divisor up to 9, and 10\u00b2 = 100 > 97",
+  "the error is counting 1 as crossed; the honest census is 89 crossings",
+  "gcd(89,55) = 1 in 9 steps; Lam\u00e9's bound is 10, so it holds"
+ ],
+ "termNames": [
+  "gcd (greatest common divisor)",
+  "remainder",
+  "Euclid's algorithm",
+  "coprime (relatively prime)",
+  "Fibonacci numbers"
+ ],
+ "tableShapes": [
+  [
+   4,
+   3
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   3
+  ]
+ ],
+ "words": 6424
+}

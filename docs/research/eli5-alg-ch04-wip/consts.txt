@@ -1,0 +1,126 @@
+export const lesson41: Lesson = {
+  id: 'alg-sorting-census-bound',
+  number: '4.1',
+  title: 'The Sorting Census and Its Bound',
+  concepts: [
+    'The comparison model named: a census counts comparisons between keys — the only act that reveals order — not moves, writes or seconds',
+    'The insertion warm-up priced exactly: 5 / 7 / 15 comparisons on the sorted / pi-prefix / reversed lanes, same keys, same method',
+    'The inversion bridge: comparisons = inversions + (n − 1) − early stops, exact on all three lanes; comparisons ≥ inversions for every comparison sort',
+    'The decision-tree bound: n! outcomes force height ≥ lg(n!) — ⌈lg 4!⌉ = 5 met by the optimal four-key tree, ⌈lg 12!⌉ = 29',
+    'Stirling\'s census: lg n! ≈ n lg n − n lg e + ½ lg(2πn), gaps under one bit at n = 10/100/1000 — the bound\'s shape is n lg n',
+    'The honesty census: lg(10⁶!) ≈ 18,488,885 comparisons vs 10⁶ counting touches — the bound binds a model, not the world',
+  ],
+  objectives: [
+    'price insertion sort on any small register with the exact bridge identity and audit it twice',
+    'derive the lg(n!) bound from the outcome census and the leaf census of a binary tree',
+    'walk the 3-key optimal sort and say where its depth-2 fast paths come from',
+    'read Stirling\'s approximation as the bound\'s shape and price its gap at any n',
+    'state what the bound buys the chapter: floors for 4.2\'s champions and the boundary seat 4.3 escapes',
+  ],
+  prerequisites: [
+  ],
+  sources: [
+    'cs-alg-clrs3e-ch4',
+    'cs-alg-clrs3e-ch34',
+  ],
+  blocks: [...blocks41a, ...blocks41b, ...blocks41c],
+}
+
+// ---------------------------------------------------------------------------
+// Lesson 4.2 export (orchestrator-written; the part files carry the blocks)
+// ---------------------------------------------------------------------------
+
+export const lesson42: Lesson = {
+  id: 'alg-mergesort-quicksort-honestly',
+  number: '4.2',
+  title: 'Mergesort and Quicksort Honestly',
+  concepts: [
+    'The honest spine: mergesort\'s guarantee vs quicksort\'s gamble — both priced EXACTLY against the lg(n!) floor',
+    'Mergesort\'s census C(n) = C(⌊n/2⌋) + C(⌈n/2⌉) + (n−1): powers of two give n lg n − n + 1 (1/5/17/49/129), odd sizes 3/8/11/14 exactly',
+    'The Lomuto walk on [3,6,1,7,2]: 6 comparisons (partition 4 + 1 + 1) → [1,2,3,6,7]',
+    'The worst priced honestly: W(n) = (n−1) + W(n−1) → n(n−1)/2 — 15 at n = 6, 28 at n = 8, the cane tree',
+    'The best and the average: B(4) = 4 / B(7) = 10 / B(8) = 13; A(n) = (n−1) + (1/n)Σ_k[A(k)+A(n−1−k)] with A(8) = 16.9214 and the closed form 2(n+1)H_n − 4n exact',
+    'The finite-n honesty: A(500)/(2n ln n) = 0.773 — ≈ 1.39 n lg n is ASYMPTOTIC; the build-heap sift bill 14 is OUR census',
+  ],
+  objectives: [
+    'price mergesort\'s comparison census at any n by the split recursion and read the n lg n − n + 1 law off the powers of two',
+    'walk a Lomuto partition and count its bill on our witness',
+    'derive the quicksort worst case from the pivot-rank recursion and name the input that triggers it',
+    'compute the average DP\'s first rows and reconcile it with the closed form 2(n+1)H_n − 4n',
+    'state the asymptotic honesty: why 1.39 n lg n cannot be read at n = 8 or n = 500',
+  ],
+  prerequisites: [
+    'alg-sorting-census-bound',
+  ],
+  sources: [
+    'cs-alg-clrs3e-ch4',
+    'cs-alg-clrs3e-ch1-2',
+  ],
+  blocks: [...blocks42a, ...blocks42b, ...blocks42c],
+}
+
+// ---------------------------------------------------------------------------
+// Lesson 4.3 export (orchestrator-written; the part files carry the blocks)
+// ---------------------------------------------------------------------------
+
+export const lesson43: Lesson = {
+  id: 'alg-linear-time-sorting',
+  number: '4.3',
+  title: 'Linear-Time Sorting: Counting, Radix, Bucket',
+  concepts: [
+    'The escape named: the lg(n!) bound binds the COMPARISON model; counting, radix and bucket sort by reading keys directly',
+    'Counting sort walked: [4,1,3,4,2,1,0,4] → [0,1,1,2,3,4,4,4] in 13 cell touches (n + (k+1) prefix cells + n writes), Θ(n + k) priced',
+    'Stability defined and why it is the hinge: radix\'s LSD passes are stable counting sorts on one digit',
+    'Radix on OUR witness [329,457,657,839,436,720,355]: three passes, the stability argument read from the pass registers',
+    'Bucket\'s assumption named: uniformity buys E[Σn_i²]/n − 1 = 1 − 1/n (7/8 at n = 8); the degenerate lane pays insertion\'s quadratic 28',
+    'The honesty census: lg(10⁶!) ≈ 18,488,885 vs 10⁶ touches, lg(10⁴!) = 118,458 — the model shift priced',
+  ],
+  objectives: [
+    'execute a counting sort walk and audit its cell-touch census',
+    'run three radix passes and argue stability from the registers themselves',
+    'state what uniformity buys bucket sort and what the degenerate lane costs',
+    'price the model shift with the 18.5M-vs-1M honesty census',
+    'choose the right family for a key distribution and defend the choice',
+  ],
+  prerequisites: [
+    'alg-mergesort-quicksort-honestly',
+  ],
+  sources: [
+    'cs-alg-clrs3e-ch4',
+    'cs-alg-clrs3e-ch34',
+  ],
+  blocks: [...blocks43a, ...blocks43b, ...blocks43c],
+}
+
+// ---------------------------------------------------------------------------
+// Lesson 4.4 export (orchestrator-written; the part files carry the blocks)
+// ---------------------------------------------------------------------------
+
+export const lesson44: Lesson = {
+  id: 'alg-selection-median-linear',
+  number: '4.4',
+  title: 'Selection: the Median in Linear Time',
+  concepts: [
+    'Order statistics named: sorting to find one statistic pays the whole census; selection pays linear',
+    'The min/max tournament: ⌈3n/2⌉ − 2 (1/3/4/6/7/9/10 at n = 2..8), the pairwise-pairing argument, odd n\'s lone survivor',
+    'The second smallest: n − 1 + the winner\'s path ⌈lg n⌉ − 1 → n + ⌈lg n⌉ − 2 (4/7/9 at n = 4/6/8)',
+    'Randomized select: the quicksort partition with ONE side recursed; the (pivot, target) DP with t = r allowed — E(3) = 22/9, E(100) = 271.086 < 4n',
+    'Median-of-medians: groups of 5 at ⌈lg 5!⌉ = 7 comparisons, the discard ≥ 3·⌊g/2⌋ (3/6/15/30), the decay 1/5 + 7/10 = 0.9 < 1 capped at 10 levels',
+    'The ch.3 register returns: [12,28,33,47,55,91,7,3] — median 30.5, 3rd statistic 12, upper median 33',
+  ],
+  objectives: [
+    'price the min/max tournament at any n and say where the lone survivor goes',
+    'derive the second-smallest census from the winner\'s path',
+    'compute the select DP\'s first rows and contrast it with quicksort\'s both-sides sum',
+    'walk the median-of-medians discard census and the 0.9 decay that caps the levels at 10',
+    'close the chapter\'s arc: the bound, the sorts, the escape, the statistic selected',
+  ],
+  prerequisites: [
+    'alg-linear-time-sorting',
+  ],
+  sources: [
+    'cs-alg-clrs3e-ch4',
+    'cs-alg-clrs3e-ch34',
+  ],
+  blocks: [...blocks44a, ...blocks44b, ...blocks44c],
+}

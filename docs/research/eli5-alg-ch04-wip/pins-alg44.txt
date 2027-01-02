@@ -1,0 +1,84 @@
+lesson_4.4
+{
+ "number": "4.4",
+ "title": "Selection: the Median in Linear Time",
+ "id": "alg-selection-median-linear",
+ "prereq": [
+  "alg-linear-time-sorting"
+ ],
+ "sources": [
+  "cs-alg-clrs3e-ch4",
+  "cs-alg-clrs3e-ch34"
+ ],
+ "concepts": [
+  "Order statistics named: sorting to find one statistic pays the whole census; selection pays linear",
+  "The min/max tournament: \u23083n/2\u2309 \u2212 2 (1/3/4/6/7/9/10 at n = 2..8), the pairwise-pairing argument, odd n's lone survivor",
+  "The second smallest: n \u2212 1 + the winner's path \u2308lg n\u2309 \u2212 1 \u2192 n + \u2308lg n\u2309 \u2212 2 (4/7/9 at n = 4/6/8)",
+  "Randomized select: the quicksort partition with ONE side recursed; the (pivot, target) DP with t = r allowed \u2014 E(3) = 22/9, E(100) = 271.086 < 4n",
+  "Median-of-medians: groups of 5 at \u2308lg 5!\u2309 = 7 comparisons, the discard \u2265 3\u00b7\u230ag/2\u230b (3/6/15/30), the decay 1/5 + 7/10 = 0.9 < 1 capped at 10 levels",
+  "The ch.3 register returns: [12,28,33,47,55,91,7,3] \u2014 median 30.5, 3rd statistic 12, upper median 33"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>terms>equation>callout>heading>para>para>figure>derivation>table>para>example>heading>para>derivation>para>callout>para>heading>para>para>equation>para>figure>derivation>table>para>para>callout>example>para>heading>para>para>list>derivation>callout>figure>derivation>equation>para>para>example>para>quiz>exercises>callout",
+ "blockCounts": {
+  "heading": 5,
+  "para": 20,
+  "terms": 1,
+  "equation": 3,
+  "callout": 5,
+  "figure": 3,
+  "derivation": 5,
+  "table": 2,
+  "example": 3,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "afcede2fd05643f4",
+  "8f5c30f93e49ecea",
+  "9b01bf96dd2acab2"
+ ],
+ "quizKeys": [
+  4,
+  1,
+  0,
+  4,
+  3
+ ],
+ "exerciseAnswers": [
+  "7 comparisons \u2014 3 pairings plus 2 and 2 for the two races.",
+  "9 comparisons \u2014 the survivor plays both races, 3 + 3 + 3.",
+  "7 comparisons \u2014 5 for the tournament plus 2 for the runoff.",
+  "maximum 91 and minimum 3, in exactly 10 comparisons.",
+  "E(2) = 1 and E(3) = 22/9 \u2248 2.4444.",
+  "second smallest 7, certified in 9 comparisons.",
+  "E(100) = 271.086 < 4n = 400; E(200) = 565.741 inside (2n, 4n) = (400, 800).",
+  "7 comparisons per group; 7\u230an/5\u230b = \u0398(n) in total.",
+  "\u23083n/2\u2309 \u2212 2 is tight \u2014 the tournament meets the adversary's floor.",
+  "at least 6 of 25 keys eliminated; at most 19 recurse.",
+  "the decay 0.9 < 1 caps the levels at 1/(1 \u2212 0.9) = 10, so the total is \u0398(n).",
+  "3rd order statistic 12; upper median 33; true median 30.5."
+ ],
+ "termNames": [
+  "order statistic",
+  "selection",
+  "lower and upper median",
+  "pairwise tournament",
+  "the winner's path",
+  "census",
+  "adversary argument",
+  "median-of-medians"
+ ],
+ "tableShapes": [
+  [
+   5,
+   7
+  ],
+  [
+   3,
+   6
+  ]
+ ],
+ "words": 8467
+}

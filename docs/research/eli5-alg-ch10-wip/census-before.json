@@ -1,0 +1,270 @@
+{
+ "chapter": {
+  "number": 10,
+  "slug": "the-synthesis-and-the-doorstep",
+  "title": "The Synthesis and the Doorstep",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_10.1": {
+  "number": "10.1",
+  "title": "The Algorithm Map with Costs",
+  "id": "alg-the-algorithm-map-with-costs",
+  "prereq": [
+   "alg-the-doorstep-the-proof-theory",
+   "alg-amortized-analysis-the-three-methods"
+  ],
+  "sources": [
+   "cs-alg-ch10-ground"
+  ],
+  "concepts": [
+   "the algorithm map",
+   "family census",
+   "cost shape",
+   "decision-tree floor",
+   "mergesort recurrence",
+   "the one-page synthesis"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>para>heading>para>para>para>callout>terms>callout>figure>heading>para>para>para>figure>para>derivation>figure>para>callout>figure>para>callout>para>heading>para>para>derivation>figure>heading>para>para>callout>figure>heading>para>para>derivation>figure>heading>para>example>figure>heading>para>para>figure>heading>para>para>figure>figure>heading>para>figure>heading>para>table>list>callout>quiz>formula>formula>formula>formula>formula>formula>callout>para>heading>para>exercises>para",
+  "blockCounts": {
+   "para": 28,
+   "heading": 11,
+   "callout": 7,
+   "terms": 1,
+   "figure": 12,
+   "derivation": 3,
+   "example": 1,
+   "table": 1,
+   "list": 1,
+   "quiz": 1,
+   "formula": 6,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "87ea4989eb298bff",
+   "1324b9d25065f0ad",
+   "39fe4fc970647086",
+   "f1069f86c20e09a9",
+   "2dab00363adc5f26",
+   "e0bb3f11f8c6b257",
+   "ac76f316eec2ef24",
+   "ebfa175f7aa55413",
+   "4d2dc5d8be58967b",
+   "b2d4129316ac7bef",
+   "bfe8c06517c5505c",
+   "2b00136d175b4f30"
+  ],
+  "quizKeys": [
+   0,
+   2,
+   1,
+   4,
+   4
+  ],
+  "exerciseAnswers": [
+   "10 probes; log\u2082 1024 = 10",
+   "72 cells (8 \u00d7 9)",
+   "h(\"26\") = 26",
+   "55 cells (5 \u00d7 11)",
+   "49 comparisons (15 + 17 + 17)",
+   "2720 = 90+140+200+290+390+610+1000",
+   "9 relaxations; 6 + 9 = 15 touches",
+   "floor 16; mergesort achieved 17",
+   "31 total for 16 inserts; promise 3 per insert (3 \u00d7 16 = 48)",
+   "3 division steps; gcd(1071, 462) = 21",
+   "3 + 7 = 10 ops vs 99 naive multiplies",
+   "10,240 vs 1,048,576 \u2192 102.4x"
+  ],
+  "termNames": [
+   "algorithm map",
+   "family (or paradigm)",
+   "representative register",
+   "cost cell",
+   "decision-tree floor",
+   "amortized cost"
+  ],
+  "tableShapes": [
+   [
+    3,
+    11
+   ]
+  ]
+ },
+ "lesson_10.2": {
+  "number": "10.2",
+  "title": "The Catalog Craft: Recognising the Family",
+  "id": "alg-the-catalog-craft-recognising-the-family",
+  "prereq": [
+   "alg-the-algorithm-map-with-costs",
+   "alg-recognising-dp-in-the-wild"
+  ],
+  "sources": [
+   "cs-alg-ch10-ground"
+  ],
+  "concepts": [
+   "the catalog craft",
+   "recognition archetype",
+   "family recognition",
+   "witness problem",
+   "the recognition flowchart",
+   "reading discipline"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>para>para>heading>callout>para>callout>list>callout>heading>para>figure>para>terms>heading>para>para>derivation>figure>callout>heading>para>para>para>example>figure>callout>heading>para>para>figure>callout>callout>heading>para>para>equation>figure>callout>para>heading>para>para>figure>derivation>callout>heading>para>para>equation>callout>heading>para>para>callout>heading>para>para>derivation>callout>heading>para>table>figure>heading>para>derivation>example>example>example>example>example>quiz>formula>formula>formula>formula>formula>formula>formula>formula>callout>callout>para>exercises",
+  "blockCounts": {
+   "para": 27,
+   "heading": 12,
+   "callout": 14,
+   "list": 1,
+   "figure": 7,
+   "terms": 1,
+   "derivation": 4,
+   "example": 6,
+   "equation": 2,
+   "table": 1,
+   "quiz": 1,
+   "formula": 8,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "0d4d5bc25dcc6009",
+   "e75f34f53f5b81c1",
+   "7b50e459a8afae4e",
+   "5d10356b6796e756",
+   "8f2be44ecf0c8cd8",
+   "f81b3162bf77744d",
+   "cc083457d7778db7"
+  ],
+  "quizKeys": [
+   0,
+   2,
+   4,
+   2,
+   3
+  ],
+  "exerciseAnswers": [
+   "3 shows \u2014 {F, H, J}; 3 = optimum",
+   "fractional 57, whole-item 51 \u2014 the family split is 6",
+   "subsets 32 \u2014 DP counts, backtracking enumerates",
+   "1024 keys -> 10 probes \u2014 the divide-and-conquer shelf",
+   "matching 2 -> cover 4 vs optimum 3; ratio 4/3 under the promise 2",
+   "Bloom FP 0.017637 (m=100 k=3 n=10); zero false negatives",
+   "2 proper crossings at (2,2) and (1,1); the touch at (1,3) is not counted",
+   "gcd(89,55) = 1 in 9 steps \u2014 the number-theory family",
+   "family: approximation; technique: MST walk + shortcut; promise: ratio 1.5 on square maps",
+   "true bill 31; charge 3 \u00d7 16 = 48; jar ends at 17 \u2014 amortized 3",
+   "set cover 2 of 4 \u2014 {1,2,3,4} then {3,4,5,6}; 2 is optimal here",
+   "with loops: NP-hard \u2014 refuse the polytime hunt; offer exhaustive or approximation honestly"
+  ],
+  "termNames": [
+   "recognition",
+   "the catalog",
+   "family",
+   "witness problem",
+   "technique",
+   "cost promise"
+  ],
+  "tableShapes": [
+   [
+    4,
+    12
+   ]
+  ]
+ },
+ "lesson_10.3": {
+  "number": "10.3",
+  "title": "The Doorsteps: Limits and Learning",
+  "id": "alg-the-doorsteps-limits-and-learning",
+  "prereq": [
+   "alg-the-catalog-craft-recognising-the-family",
+   "alg-the-doorstep-the-proof-theory"
+  ],
+  "sources": [
+   "cs-alg-ch10-ground"
+  ],
+  "concepts": [
+   "the limits doorstep",
+   "the learning doorstep",
+   "exponential census",
+   "verification witness",
+   "hand-off map",
+   "the four poles"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>para>para>heading>figure>para>para>terms>heading>para>para>equation>figure>para>derivation>para>callout>heading>para>para>para>equation>figure>callout>example>callout>callout>para>callout>para>heading>para>para>figure>table>para>heading>para>para>para>para>callout>callout>terms>heading>para>para>figure>para>table>callout>heading>para>figure>para>list>callout>quiz>formula>formula>formula>formula>formula>formula>exercises",
+  "blockCounts": {
+   "para": 26,
+   "heading": 7,
+   "figure": 6,
+   "terms": 2,
+   "equation": 2,
+   "derivation": 1,
+   "callout": 9,
+   "example": 1,
+   "table": 2,
+   "list": 1,
+   "quiz": 1,
+   "formula": 6,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "33fefe99c146f2ce",
+   "4472f3229585c06b",
+   "b035de68d5f7d374",
+   "5ecd7cc44ba3b4a7",
+   "10d8ae8fd297c28d",
+   "944f2081c22136f1"
+  ],
+  "quizKeys": [
+   0,
+   3,
+   0,
+   1,
+   4
+  ],
+  "exerciseAnswers": [
+   "$2^{10}$ = 1024 settings",
+   "2\u00b2\u2070 = 1,048,576 settings; one x 1024 multiplier per ten switches",
+   "30 checks (10 x 3): 10 clauses x 3 literals = 30 checks",
+   "2\u2076\u2074 ~ 584.5 years at 1 op/ns",
+   "44 lessons over 10 chapters (34 + 7 + 3)",
+   "(a) Theory of Computation; (b) Machine Learning; (c) Machine Learning",
+   "1024 settings vs 30 checks (10 x 3); the walk is worth about 34 verifications",
+   "2\u00b3\u2070 = 1,073,741,824 settings; about 1.074 seconds at 1 op/ns",
+   "2\u2078 = 256 settings; 16 checks per verification; affordable here \u2014 price before you climb",
+   "the claim verifies: 1024 = 2\u00b9\u2070, so the gift is exactly ten switches, with no escape from the ladder",
+   "the card goes to Machine Learning: rolling-hash fingerprints and the 1.5-near tour are its named cousins",
+   "1024; 1,048,576; about 584.5 years; 30 checks (10 x 3) \u2014 the promise turns trust into recomputation"
+  ],
+  "termNames": [
+   "the exponential census",
+   "the handed attempt",
+   "verification",
+   "the data-bearing cousins",
+   "the hand-off map",
+   "a register",
+   "fingerprint",
+   "sampler",
+   "nearness promise",
+   "feature",
+   "generalization",
+   "diagonalization"
+  ],
+  "tableShapes": [
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    4
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "10.1": 5846,
+  "10.2": 7702,
+  "10.3": 5961
+ }
+}

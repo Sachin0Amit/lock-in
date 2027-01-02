@@ -1,0 +1,78 @@
+lesson_1.5
+{
+ "number": "1.5",
+ "title": "Expressing Algorithms: Pseudocode, Flowcharts, Trace Tables",
+ "id": "alg-expressing-algorithms",
+ "prereq": [
+  "alg-modeling-story-to-structure"
+ ],
+ "sources": [
+  "cs-alg-clrs3e-ch1-2",
+  "cs-alg-skiena3e-ch1"
+ ],
+ "concepts": [
+  "The pseudocode conventions: indentation as block structure, for/downto/while/repeat-until",
+  "The 9618 census: identifiers, assignment, constants, variables, the data types",
+  "The three control structures: sequence, selection, iteration",
+  "The flowchart census: terminal, process, input/output, decision, flow lines, connector",
+  "The trace table audit trail: row by row to best = 88 at position 5",
+  "One hunt, three expressions: English, pseudocode, flowchart \u2014 audited by the table"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>callout>para>heading>para>algorithm>para>para>list>callout>para>heading>para>terms>para>table>para>para>callout>heading>para>para>para>figure>example>para>figure>callout>heading>para>para>table>figure>para>example>para>table>para>callout>para>para>heading>para>para>para>para>example>callout>list>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 28,
+  "callout": 6,
+  "algorithm": 1,
+  "list": 2,
+  "terms": 1,
+  "table": 3,
+  "figure": 3,
+  "example": 3,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "0c23b8f6216fbdba",
+  "0a0551fde898c0e2",
+  "8cf7354941d18b7e"
+ ],
+ "quizKeys": [
+  2,
+  4,
+  3,
+  0,
+  2
+ ],
+ "exerciseAnswers": [
+  "terminal (rounded rectangle), process (rectangle), input/output (parallelogram), decision (diamond), flow lines (arrows), connector (small circle).",
+  "INTEGER, INTEGER, INTEGER, INTEGER, BOOLEAN \u2014 with best = 88, bestPos = 5 and the flag True at i = 2 and i = 5.",
+  "best \u2190 R[1]; bestPos \u2190 1; for i \u2190 2 to 7: if R[i] > best then best \u2190 R[i]; bestPos \u2190 i; next i \u2014 six passes, closing at best = 88 at position 5.",
+  "total = 326, after the running totals 23, 94, 139, 148, 236 and 292.",
+  "rows (2, 71, 23, False), (3, 45, 23, False), (4, 9, 23, True), (5, 88, 9, False), (6, 56, 9, False), (7, 34, 9, False) \u2014 closing at best = 9 at position 4.",
+  "repeat the body (if R[i] > best then update; i = i + 1) until i > 7 \u2014 the same six rows, closing at best = 88 at position 5.",
+  "the first conjunct is false at i = 8, so the short-circuit AND never examines R[8]; swapped, the out-of-range access would be the caller\u2019s error."
+ ],
+ "termNames": [
+  "identifier",
+  "assignment",
+  "constant",
+  "variable"
+ ],
+ "tableShapes": [
+  [
+   3,
+   5
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   6,
+   1
+  ]
+ ],
+ "words": 7325
+}
