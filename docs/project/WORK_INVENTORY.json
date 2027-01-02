@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2027-01-02 19:28:45 (Asia/Kolkata)",
+  "generated": "2027-01-03 01:57:31 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -83827,10 +83827,10 @@
         "subtitle": "The quantum doorway: blackbody to the nucleus, matter waves to the semiconductor — the survey before the deep books",
         "discipline": "physics",
         "level": "Class 12 + competitive → university first pass",
-        "description": "The survey book of the modern register: the classical crisis from blackbody radiation, the photon and photoelectric craft, atomic models and hydrogen’s spectra, X-rays, matter waves and the uncertainty discipline, the nucleus at first pass, and the semiconductor device register. Cross-references quantum-mechanics (the duality register), atomic-physics and nuclear-physics — this book hands off to each honestly.",
-        "status": "in-progress",
+        "description": "The complete survey of the modern register: the classical crisis from blackbody radiation, the photon and photoelectric craft, atomic models and hydrogen’s spectra, X-rays, matter waves and the uncertainty discipline, the nucleus at first pass, the semiconductor device register, and the closing synthesis — the duality ledger, the complementarity grammar, and the map that names the four deep doors (quantum mechanics, atomic, nuclear, solid-state) with their registers. Every chapter closes with its pinned number census; this book hands off to each deep door honestly.",
+        "status": "complete",
         "chaptersPlanned": 8,
-        "chaptersWritten": 7,
+        "chaptersWritten": 8,
         "chapters": [
           {
             "number": 1,
@@ -86250,16 +86250,284 @@
             "slug": "the-modern-synthesis",
             "title": "The Modern Synthesis",
             "summary": "The survey’s consolidation chapter: the wave-particle duality ledger read as the double experiment register — photoelectric beside interference; the complementarity reading; and the map of the deep books — quantum mechanics, atomic, nuclear, solid-state — with their registers named as doors ahead.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Duality Ledger",
-              "Complementarity Read",
-              "The Deep Map",
-              "The Doors Named"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "mod-the-duality-ledger",
+                "number": "8.1",
+                "title": "The Duality Ledger",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6985,
+                "readMins": 35,
+                "concepts": [
+                  "one ledger, four entries: light and matter each show a particle face and a wave face",
+                  "the photon price E = hc/λ with hc = 1239.841984 eV·nm (500 nm → 2.479684 eV)",
+                  "photon momentum p = h/λ: 1.32521403e-27 kg·m/s at 500 nm",
+                  "the electron ladder λ(Å) = 12.264260/√V (1 V → 12.264260, 100 V → 1.226426)",
+                  "Davisson-Germer: 48 V → 1.770193 Å against the 2d = 1.82 Å ceiling",
+                  "the Compton wavelength λ_C = 2.426310238683092e-12 m as the photon's momentum ruler",
+                  "the Duane-Hunt floor λ_min(50 kV) = 24.796840 pm",
+                  "thermal neutron wave 1.778856 Å at 300 K (E = kT)"
+                ],
+                "objectives": [
+                  "recompute the photon price and the photon shove for any wavelength from hc = 1239.841984 eV·nm and h = 6.62607015e-34 J·s",
+                  "run the electron ladder λ = 12.264260/√V and the proton and thermal registers from the CODATA constants",
+                  "read the DG register: the 2d = 1.82 Å ceiling, 44 V → no first order, 48 V → the peak back at 1.770193 Å",
+                  "sort any experiment into its ledger entry (light or matter, particle or wave face) and quote its shipped number",
+                  "state the honesty rule — every duality claim names its experiment — and apply it to exam traps"
+                ],
+                "prerequisites": [
+                  "mod-photons-have-momentum",
+                  "mod-thought-experiments"
+                ],
+                "sources": [
+                  "codata-2018",
+                  "jee-main-2026-syllabus",
+                  "neet-2026-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 26,
+                  "callout": 6,
+                  "figure": 4,
+                  "example": 2,
+                  "table": 2,
+                  "derivation": 1,
+                  "list": 1,
+                  "equation": 1,
+                  "terms": 1,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 2,
+                  "historical": 1,
+                  "exam": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "mod-complementarity-read",
+                "number": "8.2",
+                "title": "Complementarity Read",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7436,
+                "readMins": 37,
+                "concepts": [
+                  "complementarity principle",
+                  "which-path knowledge",
+                  "fringe visibility",
+                  "the Englert bound",
+                  "uncertainty pair",
+                  "wave face",
+                  "particle face",
+                  "confinement speed floor"
+                ],
+                "objectives": [
+                  "state the complementarity claim in your own words and never misread it as a mood",
+                  "define V and D as measured numbers and price the bound V² + D² ≤ 1 rung by rung",
+                  "run the confinement walk: Δx = 0.1 nm → Δp → Δv ≈ 5.79e5 m/s, and compare it with the Bohr speed",
+                  "explain why one photon at a time still builds fringes and why marking the slits kills them",
+                  "choose the face per setup in exam questions: name the setup first, then the face"
+                ],
+                "prerequisites": [
+                  "mod-the-duality-ledger",
+                  "mod-uncertainty-pair"
+                ],
+                "sources": [
+                  "codata-2018",
+                  "jee-main-2026-syllabus",
+                  "neet-2026-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 37,
+                  "callout": 5,
+                  "figure": 4,
+                  "derivation": 1,
+                  "table": 2,
+                  "equation": 1,
+                  "example": 2,
+                  "list": 1,
+                  "formula": 4,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "theorem": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "mod-the-deep-map",
+                "number": "8.3",
+                "title": "The Deep Map",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8269,
+                "readMins": 41,
+                "concepts": [
+                  "the deep map: four doors past the survey",
+                  "one taste register per door",
+                  "particle in a box: E₁ = 0.376030 eV at L = 1 nm",
+                  "the 21 cm line at 1.42040575177 × 10⁹ Hz",
+                  "the liquid-drop walk for Fe 56",
+                  "magic numbers 2, 8, 20, 28, 50, 82, 126",
+                  "band gaps Si 1.12 and Ge 0.72 eV beside kT = 0.025852 eV"
+                ],
+                "objectives": [
+                  "by the end you will name the four deep doors and say what each one deepens",
+                  "by the end you will compute the box ladder: E₁ = 0.376030 eV, E₂ = 1.504121 eV, E₃ = 3.384271 eV, and its 1099.06 nm photon",
+                  "by the end you will price hydrogen at both doors: the 21 cm radio register and the Balmer-alpha visible register",
+                  "by the end you will walk the liquid-drop model through Fe 56 and name the honest 0.0167 gap",
+                  "by the end you will say which exam units feed which door, from the ground floor this book priced"
+                ],
+                "prerequisites": [
+                  "mod-complementarity-read",
+                  "mod-size-of-nuclei"
+                ],
+                "sources": [
+                  "codata-2018",
+                  "jee-main-2026-syllabus",
+                  "neet-2026-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 29,
+                  "figure": 5,
+                  "callout": 4,
+                  "equation": 2,
+                  "derivation": 2,
+                  "example": 2,
+                  "table": 2,
+                  "list": 1,
+                  "terms": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "mod-the-doors-named",
+                "number": "8.4",
+                "title": "The Doors Named",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7757,
+                "readMins": 39,
+                "concepts": [
+                  "the arc rail",
+                  "registers and re-reading",
+                  "the four deep doors",
+                  "exam registers",
+                  "honest limits",
+                  "the book close"
+                ],
+                "objectives": [
+                  "walk the arc rail and recite one pinned number per station",
+                  "recompute the spine prices: 2.479684 eV at 500 nm, 24.796840 pm at 50 kV, 1.770193 Å at 48 V, 501.518 nm at 5778 K, 3.83330×10⁻¹² s⁻¹ for C-14",
+                  "match each JEE Main and NEET unit to its door and its ground-floor numbers",
+                  "state the four honest limits and defend each deferral as named, not hidden",
+                  "name the next steps: the deep books, the taste registers, the revision sheet"
+                ],
+                "prerequisites": [
+                  "mod-the-deep-map",
+                  "mod-special-purpose-diodes"
+                ],
+                "sources": [
+                  "codata-2018",
+                  "jee-main-2026-syllabus",
+                  "neet-2026-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 29,
+                  "figure": 4,
+                  "table": 1,
+                  "callout": 5,
+                  "list": 2,
+                  "derivation": 1,
+                  "example": 3,
+                  "formula": 5,
+                  "equation": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 30447
           }
         ]
       },
@@ -120067,13 +120335,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 770,
-      "totalLines": 988032,
+      "totalLines": 988020,
       "byArea": {
         "src/app (routes, pages)": 4280,
         "other": 16764,
         "src/components/library (reader platform)": 9826,
         "src/components/ui (shadcn primitives)": 5450,
-        "src/data/library (content model + books)": 940829,
+        "src/data/library (content model + books)": 940817,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -242523,34 +242791,96 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "93cdcfc81000ca97122e0704f474e39f50523490",
+      "short": "93cdcfc8",
+      "date": "2027-01-02 13:58",
+      "message": "chemistry RUN 30 ledgers: WORKLOG + DETAILED_LOG + PROGRESS chemistryRun30 + SOURCE_LOG raster provenance + WORK_INVENTORY regenerated + the pointer -> RUN 31 (ch.11 battery/audit/VLM debt riders first, then ch.12 whole, then the book close); ls-remote == HEAD == 4ddddcc9 after the chapter push; no token in any file",
+      "filesChanged": 6,
+      "insertions": 8826,
+      "deletions": 6963,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 6918,
+          "del": 6908
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 1872,
+          "del": 53
+        }
+      ]
+    },
+    {
+      "sha": "bf8000875dd59423cc540da5a06ce7c63716173d",
+      "short": "bf800087",
+      "date": "2027-01-02 13:59",
+      "message": "chemistry RUN 30: final sync record — ls-remote == HEAD == 93cdcfc8 after the ledger push (4ddddcc9..93cdcfc8); no token in any file; the fire ends clean",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 287,
+    "chaptersWritten": 288,
     "chaptersInProgress": 1,
-    "lessonsWritten": 1285,
-    "wordsAuthored": 9807215,
-    "termsDefined": 11318,
-    "quizItems": 6425,
-    "exerciseQuestions": 14986,
+    "lessonsWritten": 1289,
+    "wordsAuthored": 9837662,
+    "termsDefined": 11350,
+    "quizItems": 6445,
+    "exerciseQuestions": 15046,
     "blockTotals": {
-      "para": 30298,
-      "callout": 7844,
-      "heading": 8573,
-      "list": 1076,
-      "terms": 1611,
+      "para": 30419,
+      "callout": 7864,
+      "heading": 8601,
+      "list": 1081,
+      "terms": 1615,
       "image": 180,
-      "equation": 1410,
-      "figure": 4998,
-      "derivation": 1918,
-      "table": 2512,
-      "example": 4156,
-      "quiz": 1285,
-      "exercises": 1289,
-      "formula": 3486,
+      "equation": 1415,
+      "figure": 5015,
+      "derivation": 1923,
+      "table": 2519,
+      "example": 4165,
+      "quiz": 1289,
+      "exercises": 1293,
+      "formula": 3504,
       "algorithm": 603,
       "definition": 3,
       "theorem": 1,

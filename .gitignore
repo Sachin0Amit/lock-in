@@ -3002,3 +3002,11 @@ tsconfig.fphys-ch09.json
 !/docs/research/eli5-alg-ch08-wip/
 !/docs/research/eli5-alg-ch09-wip/
 !/docs/research/eli5-alg-ch10-wip/
+# exception: exam-gap RUN 68 modern-physics ch.8 'The Modern Synthesis' (THE BOOK CLOSE)
+!/scripts/probe_mod8_keys.py
+!/scripts/assemble_mod8.py
+!/scripts/verify-mod-ch08.ts
+!/scripts/e2e-mod8.sh
+!/scripts/e2e-mod8-lesson.page.js
+!/tsconfig.mod-ch08.json
+!/docs/research/mod-ch08-wip/

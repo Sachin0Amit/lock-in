@@ -1,0 +1,48 @@
+{
+ "dumpedAt": "2027-01-02T19:25:08.558Z",
+ "seats": [
+  "mod-the-duality-ledger",
+  "mod-complementarity-read",
+  "mod-the-deep-map",
+  "mod-the-doors-named"
+ ],
+ "keys": {
+  "mod-the-duality-ledger": [
+   2,
+   1,
+   3,
+   3,
+   4
+  ],
+  "mod-complementarity-read": [
+   3,
+   1,
+   0,
+   4,
+   3
+  ],
+  "mod-the-deep-map": [
+   3,
+   0,
+   2,
+   0,
+   1
+  ],
+  "mod-the-doors-named": [
+   0,
+   4,
+   1,
+   2,
+   1
+  ]
+ },
+ "pairwiseSpreads": [
+  4,
+  5,
+  5,
+  4,
+  5,
+  4
+ ],
+ "minSpreadVsBank": 3
+}

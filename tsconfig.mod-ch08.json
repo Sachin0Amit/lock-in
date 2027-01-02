@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "ESNext", "moduleResolution": "bundler",
+    "strict": true, "noEmit": true, "skipLibCheck": true,
+    "jsx": "preserve", "esModuleInterop": true, "isolatedModules": true
+  },
+  "include": [
+    "src/data/library/books/physics/modern-physics/ch-08.ts",
+    "src/data/library/books/physics/modern-physics/book.ts",
+    "scripts/verify-mod-ch08.ts"
+  ]
+}
