@@ -1,0 +1,15 @@
+
+export { lessonDb6C }
+
+export const chapter6: Chapter = {
+  number: 6,
+  slug: 'storage-and-indexing',
+  title: 'Storage and Indexing',
+  summary: 'The disk-scale structures: the page discipline that prices every layout - 4096-byte pages, the 32-byte fee record, 127 rows per page with 8 bytes of slack, the 86-page archive at 344.0 KiB, the arm law 11.24 ms sequential against 632 ms random (56.2x), the binary-search bound of 7 reads and the buffer pool’s 316-read law; the B+ tree PROVED as the structure disk wants - fanout 509 from the byte law 8k + 4 <= 4072, the height ladder 64,643 / 32,903,287 / 16,747,773,083 rows, the federation archive at height 3 and 525x, the teaching-tree insert walk (four leaf splits and the interior split whose middle key moves up) and the delete walk (borrow, merge, interior merge, root contraction), and the fill-factor economics 79 vs 120 leaves; and the ordered-versus-hashed verdict - the 12-byte entry and 339 per page, 64 buckets with zero overflow against the 16-bucket tax, the extendible directory doubling at slips 7 and 13 to g = 3, the range census 3,330 slips in [40,120] priced four ways (the unclustered trap 2370x worse than the scan, the clustered winner 1.23x better, the hash blind to order), the one-clustered-index-per-table law, and the LSM echo named with its m + n - 1 merge bound - every number recomputed by the engines, never transcribed.',
+  status: 'complete',
+  lessons: [
+    lessonDb6A,
+    lessonDb6B,
+    lessonDb6C,
+  ],
+}

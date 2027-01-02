@@ -1,0 +1,83 @@
+lesson_6.3
+{
+ "number": "6.3",
+ "title": "Ordered versus Hashed Indexing",
+ "id": "db-ordered-vs-hashed",
+ "prereq": [
+  "db-page-discipline",
+  "db-b-plus-trees"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch9-10",
+  "cs-db-gate-s9",
+  "cs-db-ugcnet-u4"
+ ],
+ "concepts": [
+  "static hashing",
+  "bucket arithmetic",
+  "extendible hashing",
+  "directory doubling",
+  "clustered versus unclustered",
+  "the range-scan trap",
+  "the verdict matrix",
+  "the LSM echo"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>figure>heading>para>para>figure>callout>example>heading>para>para>figure>derivation>callout>example>heading>para>para>figure>example>callout>heading>para>figure>callout>para>para>example>heading>para>para>figure>callout>heading>para>para>para>callout>formula>formula>formula>formula>formula>terms>quiz>exercises",
+ "blockCounts": {
+  "para": 15,
+  "figure": 6,
+  "heading": 6,
+  "callout": 6,
+  "example": 4,
+  "derivation": 1,
+  "formula": 5,
+  "terms": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "bb959737d13a3bf6",
+  "397e4abbf60bc314",
+  "797df702475cd7f2",
+  "66518a0620ca9c5a",
+  "c5a7807b77684536",
+  "bd597244a5cd3c06"
+ ],
+ "quizKeys": [
+  0,
+  1,
+  4,
+  2,
+  0
+ ],
+ "exerciseAnswers": [
+  "equality \u2192 hash (1 read); range/order \u2192 the clustered tree (29 reads on the audit)",
+  "bucket = the hash\u2019s storage region; entry = mid 4 + slip 4 + rid 4 = 12 B",
+  "339 entries/page; 156.25 per bucket \u2014 1 page each, 0 overflow",
+  "30 buckets minimum for zero overflow; the 1-read hash lookup is the chapter\u2019s floor",
+  "the second read is the overflow page holding the 286 spilled entries",
+  "9 values \u00d7 370 = 3,330 slips \u2014 one third of the archive",
+  "12 index reads + 3,330 \u00d7 8 ms = 26,640 ms \u2014 2370x the scan",
+  "clustered 29 reads \u2248 9.11 ms; ranking: clustered < scan < hash < unclustered",
+  "g = 2, 4 slots; slip 7 doubled, slip 8 split without doubling; buckets {4,8}{2,6}{1,5}{3,7}",
+  "no order in the buckets: the range reads all 64 buckets (512 ms) and sorts \u2014 the hash wins equality only",
+  "keep the slip tree clustered (2 reads, ranges free); add the 64-bucket mid hash (1 read) if equality dominates \u2014 65 index pages total",
+  "R < 1.4 rows \u2014 from 2 rows on, the scan wins; the unclustered range never wins",
+  "m + n \u2212 1 comparisons; 7 for 4 + 4",
+  "bit 2 separates nothing (all keys carry 0); the bucket must deepen again \u2014 bit 3 finally splits {1,17,33} / {9,25}",
+  "5,760,000 inserts; ~11.5 M B+ page writes vs sequential LSM sweeps \u2014 the counter gets LSM, the archive keeps the tree"
+ ],
+ "termNames": [
+  "bucket",
+  "overflow page",
+  "global depth g",
+  "local depth d",
+  "unclustered index",
+  "clustered index",
+  "memtable",
+  "read amplification"
+ ],
+ "tableShapes": [],
+ "words": 6378
+}

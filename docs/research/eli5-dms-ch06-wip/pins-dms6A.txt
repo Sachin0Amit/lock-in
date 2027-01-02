@@ -1,0 +1,88 @@
+lesson_6.1
+{
+ "number": "6.1",
+ "title": "The Page Discipline",
+ "id": "db-page-discipline",
+ "prereq": [
+  "db-when-to-stop-normalizing",
+  "db-relations-tuples-keys"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch9-10",
+  "cs-db-gate-s9",
+  "cs-db-ugcnet-u4"
+ ],
+ "concepts": [
+  "the page discipline",
+  "fixed-width record layout",
+  "slot directory",
+  "heap versus sorted file",
+  "sequential versus random I/O",
+  "the buffer pool",
+  "the normalization dividend in I/Os"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>heading>para>callout>para>list>para>para>figure>heading>para>derivation>para>table>figure>example>callout>heading>para>para>figure>callout>heading>para>para>figure>example>para>callout>heading>para>para>figure>example>callout>heading>para>para>callout>heading>para>para>callout>para>list>para>formula>formula>formula>formula>formula>terms>quiz>exercises",
+ "blockCounts": {
+  "para": 21,
+  "heading": 7,
+  "callout": 7,
+  "list": 2,
+  "figure": 5,
+  "derivation": 1,
+  "table": 1,
+  "example": 3,
+  "formula": 5,
+  "terms": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "81b486a9065afde9",
+  "d3ce9a8a0cf466ba",
+  "64be65cf6ead1dc6",
+  "2027bdae226fddc0",
+  "acdcdaae6cf0fcff"
+ ],
+ "quizKeys": [
+  0,
+  1,
+  1,
+  4,
+  3
+ ],
+ "exerciseAnswers": [
+  "slip 4 B, mid 4 B, ftitle 16 B, amount 4 B, paid_on 4 B \u2014 32 B total",
+  "header (24 B), record body, slack; usable = 4072 B",
+  "127 records/page, 8 B slack",
+  "4 pages; the last page uses 2,184 B of 4,072",
+  "344.0 KiB total; the fee table (316.0 KiB, 91.9%) dominates",
+  "11.24 ms vs 632 ms \u2014 56.2x",
+  "ceil(log2(80)) = 7 reads worst case \u2014 11.3x fewer than the scan",
+  "158 pages (the last holds 61 rows)",
+  "395 reads at pool 64; 79 at pool 79+; 316 saved",
+  "0% within a scan; savings need repetition or a pool that fits the table",
+  "archive: 2 I/Os (1 read + 1 write in place); the ledger walked 2 rows",
+  "pool \u2265 n: n reads total; pool < n: k\u00b7n reads; here 79 vs 395, saving (k\u22121)\u00b7n = 316",
+  "sweep wins while t < 624/79 \u2248 7.9 ms/page (~0.52 MB/s) \u2014 the 100 MB/s disk clears it ~193x",
+  "variable \u2248 161-181 rows/page after the directory tax vs 127 fixed \u2014 the fixed layout\u2019s computed offsets are worth the slack",
+  "fee 1575 pages; archive 1623 pages \u2248 6.34 MiB; the fee table is 97.0% of it"
+ ],
+ "termNames": [
+  "page",
+  "page header",
+  "fixed-width record",
+  "slack",
+  "heap file",
+  "sorted file",
+  "buffer pool",
+  "normalization dividend"
+ ],
+ "tableShapes": [
+  [
+   5,
+   6
+  ]
+ ],
+ "words": 6320
+}

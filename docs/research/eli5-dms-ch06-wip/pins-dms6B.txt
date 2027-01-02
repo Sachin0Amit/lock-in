@@ -1,0 +1,88 @@
+lesson_6.2
+{
+ "number": "6.2",
+ "title": "B+ Trees: the Structure Disk Wants",
+ "id": "db-b-plus-trees",
+ "prereq": [
+  "db-page-discipline"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch9-10",
+  "cs-db-gate-s9",
+  "cs-db-ugcnet-u4"
+ ],
+ "concepts": [
+  "B+ tree",
+  "fanout arithmetic",
+  "copy-up versus move-up",
+  "leaf split",
+  "borrow before merge",
+  "root contraction",
+  "bulk loading",
+  "the height bound"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>callout>heading>para>figure>para>heading>para>derivation>table>figure>heading>para>example>para>callout>heading>para>para>para>figure>para>callout>heading>para>para>figure>example>para>list>heading>para>figure>para>callout>example>heading>para>list>callout>para>para>example>para>para>para>formula>formula>formula>formula>terms>quiz>exercises",
+ "blockCounts": {
+  "para": 21,
+  "callout": 5,
+  "heading": 7,
+  "figure": 5,
+  "derivation": 1,
+  "table": 1,
+  "example": 4,
+  "list": 2,
+  "formula": 4,
+  "terms": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "9d7f3646ff0f7fb5",
+  "30d1e443e15324fa",
+  "2b0c15acd9e9cdeb",
+  "cc2fdcb850df2d6b",
+  "a9c5220a17a13758"
+ ],
+ "quizKeys": [
+  0,
+  1,
+  3,
+  0,
+  4
+ ],
+ "exerciseAnswers": [
+  "data in linked, ordered leaves; interiors hold only separators and pointers; one node = one page",
+  "fanout 509; the root uses 79 children (628 B, 15.3% of the page)",
+  "k = 124 keys, fanout 125",
+  "height 2 (root + 79 leaves); 2 reads per lookup",
+  "root [3,5,7] (full), leaves [1,2][3,4][5,6][7,8], height 2",
+  "32,903,287 rows at height 3 \u2014 the federation uses 0.6% of it",
+  "1,575 leaves; 3 reads vs the scan = 525x",
+  "628 B = 15.3% of one page; the slack is growth room, not waste",
+  "splits at 4, 6, 8, 10 (leaf) and 10 (interior, 7 moves up); final root [7], interiors [3,5]/[9]",
+  "the rightmost leaf splits at every 3rd insert and the cascade runs up the right edge \u2014 4 leaf + 1 interior splits in 10 inserts",
+  "1 silent; 2 merge; 5 borrow (sep 5\u21923); 6 merge + interior merge (7 down) + contraction",
+  "reach = 509^(h\u22121) \u00d7 127; a 1-billion-row archive needs height 4",
+  "50/30 starts pages at 40% average fill \u2014 worse than 2/3; 50/50 maximizes the minimum fill of the pair",
+  "k = 254, fanout 255; height-3 reach 8,257,875 \u2014 key width halves the fanout, not the height",
+  "the root fills to [7,11,13,15] then splits \u2014 height 4; 90% load prices the archive at 88 leaves"
+ ],
+ "termNames": [
+  "B+ tree",
+  "fanout",
+  "clustered leaf",
+  "copy-up",
+  "move-up",
+  "borrow before merge",
+  "root contraction",
+  "fill factor"
+ ],
+ "tableShapes": [
+  [
+   4,
+   3
+  ]
+ ],
+ "words": 6396
+}

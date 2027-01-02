@@ -1,0 +1,267 @@
+{
+ "chapter": {
+  "number": 6,
+  "slug": "storage-and-indexing",
+  "title": "Storage and Indexing",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_6.1": {
+  "number": "6.1",
+  "title": "The Page Discipline",
+  "id": "db-page-discipline",
+  "prereq": [
+   "db-when-to-stop-normalizing",
+   "db-relations-tuples-keys"
+  ],
+  "sources": [
+   "cs-db-sks7e-ch9-10",
+   "cs-db-gate-s9",
+   "cs-db-ugcnet-u4"
+  ],
+  "concepts": [
+   "the page discipline",
+   "fixed-width record layout",
+   "slot directory",
+   "heap versus sorted file",
+   "sequential versus random I/O",
+   "the buffer pool",
+   "the normalization dividend in I/Os"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>para>heading>para>callout>para>list>para>para>figure>heading>para>derivation>para>table>figure>example>callout>heading>para>para>figure>callout>heading>para>para>figure>example>para>callout>heading>para>para>figure>example>callout>heading>para>para>callout>heading>para>para>callout>para>list>para>formula>formula>formula>formula>formula>terms>quiz>exercises",
+  "blockCounts": {
+   "para": 21,
+   "heading": 7,
+   "callout": 7,
+   "list": 2,
+   "figure": 5,
+   "derivation": 1,
+   "table": 1,
+   "example": 3,
+   "formula": 5,
+   "terms": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "81b486a9065afde9",
+   "d3ce9a8a0cf466ba",
+   "64be65cf6ead1dc6",
+   "2027bdae226fddc0",
+   "acdcdaae6cf0fcff"
+  ],
+  "quizKeys": [
+   0,
+   1,
+   1,
+   4,
+   3
+  ],
+  "exerciseAnswers": [
+   "slip 4 B, mid 4 B, ftitle 16 B, amount 4 B, paid_on 4 B \u2014 32 B total",
+   "header (24 B), record body, slack; usable = 4072 B",
+   "127 records/page, 8 B slack",
+   "4 pages; the last page uses 2,184 B of 4,072",
+   "344.0 KiB total; the fee table (316.0 KiB, 91.9%) dominates",
+   "11.24 ms vs 632 ms \u2014 56.2x",
+   "ceil(log2(80)) = 7 reads worst case \u2014 11.3x fewer than the scan",
+   "158 pages (the last holds 61 rows)",
+   "395 reads at pool 64; 79 at pool 79+; 316 saved",
+   "0% within a scan; savings need repetition or a pool that fits the table",
+   "archive: 2 I/Os (1 read + 1 write in place); the ledger walked 2 rows",
+   "pool \u2265 n: n reads total; pool < n: k\u00b7n reads; here 79 vs 395, saving (k\u22121)\u00b7n = 316",
+   "sweep wins while t < 624/79 \u2248 7.9 ms/page (~0.52 MB/s) \u2014 the 100 MB/s disk clears it ~193x",
+   "variable \u2248 161-181 rows/page after the directory tax vs 127 fixed \u2014 the fixed layout\u2019s computed offsets are worth the slack",
+   "fee 1575 pages; archive 1623 pages \u2248 6.34 MiB; the fee table is 97.0% of it"
+  ],
+  "termNames": [
+   "page",
+   "page header",
+   "fixed-width record",
+   "slack",
+   "heap file",
+   "sorted file",
+   "buffer pool",
+   "normalization dividend"
+  ],
+  "tableShapes": [
+   [
+    5,
+    6
+   ]
+  ]
+ },
+ "lesson_6.2": {
+  "number": "6.2",
+  "title": "B+ Trees: the Structure Disk Wants",
+  "id": "db-b-plus-trees",
+  "prereq": [
+   "db-page-discipline"
+  ],
+  "sources": [
+   "cs-db-sks7e-ch9-10",
+   "cs-db-gate-s9",
+   "cs-db-ugcnet-u4"
+  ],
+  "concepts": [
+   "B+ tree",
+   "fanout arithmetic",
+   "copy-up versus move-up",
+   "leaf split",
+   "borrow before merge",
+   "root contraction",
+   "bulk loading",
+   "the height bound"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>callout>heading>para>figure>para>heading>para>derivation>table>figure>heading>para>example>para>callout>heading>para>para>para>figure>para>callout>heading>para>para>figure>example>para>list>heading>para>figure>para>callout>example>heading>para>list>callout>para>para>example>para>para>para>formula>formula>formula>formula>terms>quiz>exercises",
+  "blockCounts": {
+   "para": 21,
+   "callout": 5,
+   "heading": 7,
+   "figure": 5,
+   "derivation": 1,
+   "table": 1,
+   "example": 4,
+   "list": 2,
+   "formula": 4,
+   "terms": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "9d7f3646ff0f7fb5",
+   "30d1e443e15324fa",
+   "2b0c15acd9e9cdeb",
+   "cc2fdcb850df2d6b",
+   "a9c5220a17a13758"
+  ],
+  "quizKeys": [
+   0,
+   1,
+   3,
+   0,
+   4
+  ],
+  "exerciseAnswers": [
+   "data in linked, ordered leaves; interiors hold only separators and pointers; one node = one page",
+   "fanout 509; the root uses 79 children (628 B, 15.3% of the page)",
+   "k = 124 keys, fanout 125",
+   "height 2 (root + 79 leaves); 2 reads per lookup",
+   "root [3,5,7] (full), leaves [1,2][3,4][5,6][7,8], height 2",
+   "32,903,287 rows at height 3 \u2014 the federation uses 0.6% of it",
+   "1,575 leaves; 3 reads vs the scan = 525x",
+   "628 B = 15.3% of one page; the slack is growth room, not waste",
+   "splits at 4, 6, 8, 10 (leaf) and 10 (interior, 7 moves up); final root [7], interiors [3,5]/[9]",
+   "the rightmost leaf splits at every 3rd insert and the cascade runs up the right edge \u2014 4 leaf + 1 interior splits in 10 inserts",
+   "1 silent; 2 merge; 5 borrow (sep 5\u21923); 6 merge + interior merge (7 down) + contraction",
+   "reach = 509^(h\u22121) \u00d7 127; a 1-billion-row archive needs height 4",
+   "50/30 starts pages at 40% average fill \u2014 worse than 2/3; 50/50 maximizes the minimum fill of the pair",
+   "k = 254, fanout 255; height-3 reach 8,257,875 \u2014 key width halves the fanout, not the height",
+   "the root fills to [7,11,13,15] then splits \u2014 height 4; 90% load prices the archive at 88 leaves"
+  ],
+  "termNames": [
+   "B+ tree",
+   "fanout",
+   "clustered leaf",
+   "copy-up",
+   "move-up",
+   "borrow before merge",
+   "root contraction",
+   "fill factor"
+  ],
+  "tableShapes": [
+   [
+    4,
+    3
+   ]
+  ]
+ },
+ "lesson_6.3": {
+  "number": "6.3",
+  "title": "Ordered versus Hashed Indexing",
+  "id": "db-ordered-vs-hashed",
+  "prereq": [
+   "db-page-discipline",
+   "db-b-plus-trees"
+  ],
+  "sources": [
+   "cs-db-sks7e-ch9-10",
+   "cs-db-gate-s9",
+   "cs-db-ugcnet-u4"
+  ],
+  "concepts": [
+   "static hashing",
+   "bucket arithmetic",
+   "extendible hashing",
+   "directory doubling",
+   "clustered versus unclustered",
+   "the range-scan trap",
+   "the verdict matrix",
+   "the LSM echo"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>figure>heading>para>para>figure>callout>example>heading>para>para>figure>derivation>callout>example>heading>para>para>figure>example>callout>heading>para>figure>callout>para>para>example>heading>para>para>figure>callout>heading>para>para>para>callout>formula>formula>formula>formula>formula>terms>quiz>exercises",
+  "blockCounts": {
+   "para": 15,
+   "figure": 6,
+   "heading": 6,
+   "callout": 6,
+   "example": 4,
+   "derivation": 1,
+   "formula": 5,
+   "terms": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "bb959737d13a3bf6",
+   "397e4abbf60bc314",
+   "797df702475cd7f2",
+   "66518a0620ca9c5a",
+   "c5a7807b77684536",
+   "bd597244a5cd3c06"
+  ],
+  "quizKeys": [
+   0,
+   1,
+   4,
+   2,
+   0
+  ],
+  "exerciseAnswers": [
+   "equality \u2192 hash (1 read); range/order \u2192 the clustered tree (29 reads on the audit)",
+   "bucket = the hash\u2019s storage region; entry = mid 4 + slip 4 + rid 4 = 12 B",
+   "339 entries/page; 156.25 per bucket \u2014 1 page each, 0 overflow",
+   "30 buckets minimum for zero overflow; the 1-read hash lookup is the chapter\u2019s floor",
+   "the second read is the overflow page holding the 286 spilled entries",
+   "9 values \u00d7 370 = 3,330 slips \u2014 one third of the archive",
+   "12 index reads + 3,330 \u00d7 8 ms = 26,640 ms \u2014 2370x the scan",
+   "clustered 29 reads \u2248 9.11 ms; ranking: clustered < scan < hash < unclustered",
+   "g = 2, 4 slots; slip 7 doubled, slip 8 split without doubling; buckets {4,8}{2,6}{1,5}{3,7}",
+   "no order in the buckets: the range reads all 64 buckets (512 ms) and sorts \u2014 the hash wins equality only",
+   "keep the slip tree clustered (2 reads, ranges free); add the 64-bucket mid hash (1 read) if equality dominates \u2014 65 index pages total",
+   "R < 1.4 rows \u2014 from 2 rows on, the scan wins; the unclustered range never wins",
+   "m + n \u2212 1 comparisons; 7 for 4 + 4",
+   "bit 2 separates nothing (all keys carry 0); the bucket must deepen again \u2014 bit 3 finally splits {1,17,33} / {9,25}",
+   "5,760,000 inserts; ~11.5 M B+ page writes vs sequential LSM sweeps \u2014 the counter gets LSM, the archive keeps the tree"
+  ],
+  "termNames": [
+   "bucket",
+   "overflow page",
+   "global depth g",
+   "local depth d",
+   "unclustered index",
+   "clustered index",
+   "memtable",
+   "read amplification"
+  ],
+  "tableShapes": []
+ },
+ "_wordCounts": {
+  "6.1": 6320,
+  "6.2": 6396,
+  "6.3": 6378
+ }
+}
