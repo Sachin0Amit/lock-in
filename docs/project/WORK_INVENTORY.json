@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2027-01-02 11:54:18 (Asia/Kolkata)",
+  "generated": "2027-01-02 19:28:45 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -35363,8 +35363,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7833,
-                "readMins": 39,
+                "words": 8293,
+                "readMins": 41,
                 "concepts": [
                   "A procedure is not yet an algorithm — the shelf hunt as the opening scene",
                   "The definition census: a well-defined computational procedure, input to output",
@@ -35421,8 +35421,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7822,
-                "readMins": 39,
+                "words": 7955,
+                "readMins": 40,
                 "concepts": [
                   "The proof census: precise statement, assumptions, chain of reasoning, QED",
                   "The loop invariant walk: initialization, maintenance, termination",
@@ -35484,8 +35484,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7440,
-                "readMins": 37,
+                "words": 7813,
+                "readMins": 39,
                 "concepts": [
                   "The four approaches: decomposition, pattern recognition, abstraction, algorithm design",
                   "Decomposition: the topper hunt broken into four subproblems",
@@ -35543,8 +35543,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8499,
-                "readMins": 42,
+                "words": 8763,
+                "readMins": 44,
                 "concepts": [
                   "Skiena's discipline: the algorithm is the easy part — the modeling is the craft",
                   "The combinatorial-objects census: permutations, subsets, trees, graphs, points, polygons, strings, sets",
@@ -35604,8 +35604,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7325,
-                "readMins": 37,
+                "words": 7630,
+                "readMins": 38,
                 "concepts": [
                   "The pseudocode conventions: indentation as block structure, for/downto/while/repeat-until",
                   "The 9618 census: identifiers, assignment, constants, variables, the data types",
@@ -35662,8 +35662,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8493,
-                "readMins": 42,
+                "words": 8916,
+                "readMins": 45,
                 "concepts": [
                   "The unit census: five seats, five engine-verified flagships",
                   "The concept map: each edge named with the seat that owns it",
@@ -35721,7 +35721,7 @@
                 "termsDefined": 16
               }
             ],
-            "words": 47412
+            "words": 49370
           },
           {
             "number": 2,
@@ -35739,8 +35739,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7456,
-                "readMins": 37,
+                "words": 7924,
+                "readMins": 40,
                 "concepts": [
                   "The unit of the calculus: one step under the random-access machine contract — one instruction at a time, no concurrency, each a constant tick",
                   "The honest instruction set: arithmetic, data movement, control — and the honesty band named (caches, unequal prices, compiler rewrites) rather than hidden",
@@ -35797,8 +35797,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7333,
-                "readMins": 37,
+                "words": 7515,
+                "readMins": 38,
                 "concepts": [
                   "Why \"about n², eventually, up to a constant\" needs three symbols, not one",
                   "O priced: the set definition with the constants c and n₀ — the upper bound, eventually, up to a constant",
@@ -35857,8 +35857,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7326,
-                "readMins": 37,
+                "words": 7576,
+                "readMins": 38,
                 "concepts": [
                   "The census table: six families priced at n = 10 through 10⁶ — lg [3, 7, 10, 13, 17, 20], √n [3, 10, 32, 100, 316, 1,000], n lg n [33, 664, 9,966, 132,877, 1,660,964, 19,931,569], the polynomial rows scaling by degree, the exponential leaving at 10³⁰",
                   "The row read and the column read — what each family is, and what it costs where you live",
@@ -35917,8 +35917,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7306,
-                "readMins": 37,
+                "words": 7523,
+                "readMins": 38,
                 "concepts": [
                   "The slowest-growing useful function: coverage doubling per look is why halving methods pay lg",
                   "The three laws priced on worked numbers — products to sums, quotients to differences, powers out front — with lg 1000 = 9.9658 bracketed between 2⁹ and 2¹⁰",
@@ -35971,7 +35971,7 @@
                 "termsDefined": 10
               }
             ],
-            "words": 29421
+            "words": 30538
           },
           {
             "number": 3,
@@ -100745,7 +100745,7 @@
         "description": "The branch’s full register: chemical thermodynamics with the laws’ chemistry dress, chemical and ionic equilibrium with the pH machinery, the folded electrochemistry and chemical-kinetics arcs at full depth, the solid state and solutions registers, gaseous and surface chemistry, and the spectroscopy-and-advanced-thermodynamics doorway to the research register.",
         "status": "in-progress",
         "chaptersPlanned": 12,
-        "chaptersWritten": 10,
+        "chaptersWritten": 11,
         "chapters": [
           {
             "number": 1,
@@ -104690,18 +104690,293 @@
             "number": 11,
             "slug": "photochemistry-taster",
             "title": "Photochemistry and the Photophysical Register",
-            "summary": "The light-driven register: the Grotthuss-Draper and Stark-Einstein laws; quantum yield as the efficiency ledger; fluorescence-and-phosphorescence named with the Jablonski diagram read; and the photochemical reaction census with the atmospheric registers previewed for the environmental book.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Two Laws",
-              "Quantum Yield",
-              "Jablonski Read",
-              "The Atmospheric Preview",
-              "Vision"
+            "summary": "The light-driven register closed whole: the Grotthuss-Draper and Stark-Einstein laws with the photon priced per mole; quantum yield as the efficiency ledger from the lossy 0.4 to the 10⁶ chain; the Jablonski diagram read with every clock from the 10⁻¹⁵ s climb to the 10⁻¹ s afterglow; the atmospheric Chapman shield previewed for the environmental book; and the photochemistry of vision — one 498 nm photon, one 200 fs snap, one sight.",
+            "status": "complete",
+            "lessonsWritten": 5,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pchem-two-photo-laws",
+                "number": "11.1",
+                "title": "The Two Laws",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7214,
+                "readMins": 36,
+                "concepts": [
+                  "the Grotthuss-Draper law: only light absorbed by a system can bring about a photochemical change — Grotthuss 1817, Draper 1842",
+                  "the Stark-Einstein law: every photon absorbed activates exactly one molecule in the primary act — Stark and Einstein, 1908 to 1913",
+                  "the einstein: one mole of photons, banking 399.2 kJ mol⁻¹ at 300 nm and 478.7 kJ mol⁻¹ at 250 nm",
+                  "the photon price ladder E = hc/λ with hc = 1.986 × 10⁻²⁵ J m — 598 kJ mol⁻¹ at 200 nm falling to 170.7 kJ mol⁻¹ at 700 nm",
+                  "the absorbed fraction I_abs = I₀(1 − 10⁻ᴬ): chapter 10’s Beer-Lambert law deciding which photons may act; A = 0.301 hands half the beam to chemistry",
+                  "the two coins: the thermal kT = 2.49 kJ mol⁻¹ at 300 K against the 300 nm einstein at 399.2 kJ mol⁻¹ — a 160× gap",
+                  "the chapter map: 11.2 grades the law’s \"at most\" as quantum yield, 11.3 times the excited state, 11.4 and 11.5 spend the laws on sky and eye"
+                ],
+                "objectives": [
+                  "State the Grotthuss-Draper law and apply it: decide which beams may act, and compute the absorbed fraction with I_abs = I₀(1 − 10⁻ᴬ), as A = 0.301 hands half the beam to chemistry.",
+                  "State the Stark-Einstein law in both forms — one photon activates one molecule, and one einstein activates at most one mole — and run the 250 nm walk to 478.7 kJ mol⁻¹.",
+                  "Price photons with E = hc/λ using hc = 1.986 × 10⁻²⁵ J m: 9.93 × 10⁻¹⁹ J and 598 kJ mol⁻¹ at 200 nm, falling to 170.7 kJ mol⁻¹ at 700 nm.",
+                  "Contrast the two coins: the thermal kT = 2.49 kJ mol⁻¹ at 300 K against the 300 nm einstein at 399.2 kJ mol⁻¹, and quote the 160× sunburn ratio.",
+                  "Read the two laws as one register — gatekeeper, then counter — and place the five ladder photons against the dashed ~400 kJ mol⁻¹ bond mark."
+                ],
+                "prerequisites": [
+                  "pchem-light-waves-color"
+                ],
+                "sources": [
+                  "wiki-photoelectrochem-laws",
+                  "wiki-photochemistry",
+                  "openstax-chemistry-2e"
+                ],
+                "blockCounts": {
+                  "para": 28,
+                  "image": 1,
+                  "heading": 5,
+                  "figure": 4,
+                  "callout": 3,
+                  "terms": 1,
+                  "table": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 3
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L2": 3,
+                  "L4": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 8
+              },
+              {
+                "id": "pchem-quantum-yield-ledger",
+                "number": "11.2",
+                "title": "Quantum Yield",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6314,
+                "readMins": 32,
+                "concepts": [
+                  "the quantum yield Φ = molecules reacted ÷ photons absorbed — one division grades the whole experiment",
+                  "the three registers: Φ below 1 leaks, Φ at 1 breaks even, Φ above 1 announces a chain",
+                  "walk-a: 1.0 × 10⁻⁴ mol reacted ÷ 2.5 × 10⁻⁵ mol photons absorbed → Φ = 4.0, the chain register",
+                  "walk-c: 0.012 mol product ÷ 0.030 mol photons absorbed → Φ = 0.4, the lossy register",
+                  "the chain giant: H₂ + Cl₂ → 2 HCl runs up to 10⁶ HCl molecules per blue-light quantum absorbed",
+                  "the Beer tie-in: A = 0.301 → T = 0.50 → of 2.0 × 10¹⁶ photons s⁻¹ incident, 1.0 × 10¹⁶ s⁻¹ absorbed",
+                  "the fluorescence-yield census: tryptophan 0.13, quinine sulfate 0.60, rhodamine 6G 0.94, fluorescein 0.95",
+                  "the photon-efficiency restate: Φf = photons emitted ÷ photons absorbed, bounded by 0 and 1"
+                ],
+                "objectives": [
+                  "Define the quantum yield Φ = molecules reacted ÷ photons absorbed and compute it from two mole counts, as walk-a turns 1.0 × 10⁻⁴ ÷ 2.5 × 10⁻⁵ into 4.0.",
+                  "Read the three registers from a score alone — lossy below 1, perfect primary at 1.0, chain above 1 — and place walk-c’s 0.4 and walk-a’s 4.0 in their homes.",
+                  "Run the Beer tie-in: convert A = 0.301 into T = 0.50, then halve the incident 2.0 × 10¹⁶ photons s⁻¹ into the 1.0 × 10¹⁶ photons s⁻¹ the cell actually absorbs.",
+                  "Rank the fluorescence census — tryptophan 0.13, quinine sulfate 0.60, rhodamine 6G 0.94, fluorescein 0.95 — and restate Φf = photons emitted ÷ photons absorbed with its 0 → 1 bound.",
+                  "Explain why the hydrogen-chlorine chain’s Φ up to 10⁶ does not break the one-photon-one-molecule law, because the chain, not the photon, carries the extra work."
+                ],
+                "prerequisites": [
+                  "pchem-two-photo-laws"
+                ],
+                "sources": [
+                  "wiki-quantum-yield",
+                  "libretexts-ia-fluor",
+                  "openstax-chemistry-2e"
+                ],
+                "blockCounts": {
+                  "para": 27,
+                  "image": 1,
+                  "heading": 5,
+                  "figure": 4,
+                  "callout": 3,
+                  "terms": 1,
+                  "table": 2,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 3
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L2": 3,
+                  "L3": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 9
+              },
+              {
+                "id": "pchem-jablonski-read",
+                "number": "11.3",
+                "title": "Jablonski Read",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6074,
+                "readMins": 30,
+                "concepts": [
+                  "the energy staircase: S₀ the ground singlet, S₁ the first excited singlet, T₁ the triplet with spins flipped — the three landings a excited molecule can stand on",
+                  "absorption: the climb from S₀ to S₁ in about 10⁻¹⁵ s, the fastest event in the whole register",
+                  "fluorescence: the spin-allowed fast glow, canon lifetime 10⁻⁸ s — the glow that stops when the lamp stops",
+                  "intersystem crossing: the spin-flip door from S₁ to T₁, taking 10⁻⁸ to 10⁻³ s",
+                  "phosphorescence: the spin-forbidden slow glow from T₁, 10⁻⁴ to 10⁻¹ s — the glow-in-the-dark register",
+                  "the decay-count walk: one phosphorescence lifetime (10⁻¹ s) holds about 10⁷ fluorescent lifetimes (10⁻⁸ s)",
+                  "Kasha’s rule: emission always speaks from the lowest excited singlet S₁, because higher singlets relax by internal conversion first"
+                ],
+                "objectives": [
+                  "Name the three landings of the Jablonski staircase — S₀, S₁ and T₁ — and say what makes the triplet different: its spins are flipped.",
+                  "Read every arrow of the Jablonski diagram with its timescale: absorption 10⁻¹⁵ s, vibrational relaxation 10⁻¹⁴ to 10⁻¹¹ s, fluorescence 10⁻⁸ s canon, ISC 10⁻⁸ to 10⁻³ s, phosphorescence 10⁻⁴ to 10⁻¹ s.",
+                  "Tell fluorescence and phosphorescence apart by speed and by spin: the fast spin-allowed glow against the slow spin-forbidden afterglow.",
+                  "Run the decay-count walk: divide one phosphorescence lifetime 10⁻¹ s by one fluorescent lifetime 10⁻⁸ s and land the 10⁷ ratio.",
+                  "State Kasha’s rule and use it to explain why a molecule that absorbed high still glows from S₁ — the lowest excited singlet speaks."
+                ],
+                "prerequisites": [
+                  "pchem-quantum-yield-ledger"
+                ],
+                "sources": [
+                  "libretexts-jablonski",
+                  "libretexts-fluor-phos",
+                  "libretexts-pc-relax"
+                ],
+                "blockCounts": {
+                  "para": 31,
+                  "image": 1,
+                  "heading": 6,
+                  "callout": 5,
+                  "figure": 4,
+                  "table": 1,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "warn": 1,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L3": 3,
+                  "L4": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 8
+              },
+              {
+                "id": "pchem-atmospheric-preview",
+                "number": "11.4",
+                "title": "The Atmospheric Preview",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6571,
+                "readMins": 33,
+                "concepts": [
+                  "the ozone shield: the layer of O₃ that drinks 97-99% of the Sun’s 200-315 nm ultraviolet, absorbing hardest near 250 nm inside its 200-310 nm shield band",
+                  "the oxygen gate: only photons under 242 nm — priced at 494.4 kJ mol⁻¹ per mole — can split the O=O bond worth about 498 kJ mol⁻¹; at longer wavelengths the bond survives",
+                  "the Chapman cycle (Sydney Chapman, 1930): four steps — O₂ + hν → 2 O·; O· + O₂ + A → O₃ + A; O₃ + hν → O₂ + O·; O₃ + O· → 2 O₂ — a circle that builds and spends the shield forever",
+                  "the third body A: any molecule standing nearby that carries away the heat released when ozone forms, letting step 2 close its books",
+                  "the ultraviolet census: UV-C 100-280 nm (all blocked), UV-B 280-315 nm (mostly blocked), UV-A 315-400 nm (reaches the ground)",
+                  "the Dobson watch: the ozone-hole threshold reads 220 Dobson Units on NASA’s Ozone Watch, and the sun-shield ratio prices a 300 nm photon at 2.0× a 600 nm photon",
+                  "the preview frame: photochemistry builds the shield — this lesson opens the door, and the environmental-chemistry book owns the full atmosphere register later"
+                ],
+                "objectives": [
+                  "State the oxygen photolysis gate — light under 242 nm — and price the gate photon at 494.4 kJ mol⁻¹ per mole against the O=O bond’s roughly 498 kJ mol⁻¹.",
+                  "Recite the four Chapman steps in order, name the third body A, and say which steps build ozone and which steps spend it.",
+                  "Read the ultraviolet census — UV-C 100-280 nm, UV-B 280-315 nm, UV-A 315-400 nm — and place each band against the shield band of 200-310 nm.",
+                  "Run the sun-shield ratio walk: 399.2 kJ mol⁻¹ at 300 nm against 199.6 kJ mol⁻¹ at 600 nm, landing the 2.0× verdict.",
+                  "Quote the ozone-hole threshold — 220 Dobson Units, NASA Ozone Watch — and frame this lesson honestly as a preview of the environmental-chemistry register."
+                ],
+                "prerequisites": [
+                  "pchem-jablonski-read"
+                ],
+                "sources": [
+                  "wiki-ozone-oxygen-cycle",
+                  "libretexts-chem315-ozone",
+                  "nasa-ozonewatch-hole"
+                ],
+                "blockCounts": {
+                  "para": 28,
+                  "image": 1,
+                  "heading": 6,
+                  "callout": 3,
+                  "figure": 4,
+                  "terms": 1,
+                  "table": 2,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 3
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L2": 3,
+                  "L5": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 8
+              },
+              {
+                "id": "pchem-vision-register",
+                "number": "11.5",
+                "title": "Vision",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6033,
+                "readMins": 30,
+                "concepts": [
+                  "rhodopsin: the rod cell’s light-drinking protein, with retinal seated inside it as the coin pocket that catches the photon",
+                  "the absorption peak: rhodopsin drinks most eagerly at λmax = 498 nm, the green-blue heart of daylight",
+                  "the visual photon priced: a 498 nm photon carries 3.99 × 10⁻¹⁹ J, and a mole of them banks 240.2 kJ mol⁻¹",
+                  "the photoisomerization: 11-cis-retinal snaps to all-trans-retinal in about 200 femtoseconds — the first step of seeing",
+                  "the speed race: 200 fs against the 10⁻⁸ s fluorescence canon is a 50,000× victory — the shape change outruns every competing decay",
+                  "the threshold: 5 to 14 rods, each absorbing one photon, are enough for the eye to report a flash — rods signal single photons",
+                  "the cone census: L-cones peak near 560 nm, M-cones near 530 nm, S-cones near 420 nm — the three-family colour register"
+                ],
+                "objectives": [
+                  "Name rhodopsin and retinal and say where the photon is caught: retinal is the coin pocket inside the rod’s light-drinking protein.",
+                  "Price the visual photon two ways: a 498 nm photon carries 3.99 × 10⁻¹⁹ J, and one mole of them carries 240.2 kJ mol⁻¹.",
+                  "Tell the photoisomerization story: 11-cis-retinal bends to all-trans-retinal in about 200 fs, the shape change that starts vision.",
+                  "Run the speed contrast: the 200 fs shape change beats the 10⁻⁸ s fluorescence decay by 50,000×, and say why winning that race is the whole trick.",
+                  "State the eye’s threshold — 5 to 14 rods each absorbing one photon — and read the cone census peaks at 560, 530 and 420 nm."
+                ],
+                "prerequisites": [
+                  "pchem-atmospheric-preview"
+                ],
+                "sources": [
+                  "pubmed-schoenlein-1991",
+                  "pubmed-nathans-1990",
+                  "webvision-phototransduction"
+                ],
+                "blockCounts": {
+                  "para": 32,
+                  "image": 1,
+                  "heading": 6,
+                  "callout": 5,
+                  "figure": 4,
+                  "table": 1,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "warn": 1,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L3": 3,
+                  "L5": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 32206
           },
           {
             "number": 12,
@@ -119791,14 +120066,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 769,
-      "totalLines": 986340,
+      "srcFilesTracked": 770,
+      "totalLines": 988032,
       "byArea": {
         "src/app (routes, pages)": 4280,
         "other": 16764,
         "src/components/library (reader platform)": 9826,
         "src/components/ui (shadcn primitives)": 5450,
-        "src/data/library (content model + books)": 939137,
+        "src/data/library (content model + books)": 940829,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -240704,33 +240979,1577 @@
           "del": 261
         }
       ]
+    },
+    {
+      "sha": "164bcbc24e965bedfd2a4f6b4b4848f8e2968469",
+      "short": "164bcbc2",
+      "date": "2027-01-02 06:24",
+      "message": "eli5 retrofit lane: RUN 14 run-end — database-management-systems FINISHED WHOLE (the campaign's SIXTH whole-book fire, one fire): the RUN-13 debt rider paid first (the 14 DLD battery seat-runs 28/28, the routes smoke at the route level, the ch.4-10 VLM light+dark samples 13/14 with the 1 finding a pre-existing raw-LaTeX concepts chip recorded as a cross-lane defect note for the CS authoring lane), then 7 written chapters / 33 lessons re-voiced WHOLE (+10,186 words, censuses ZERO-DRIFT x7, every lesson grew, 33/33 stitched seat checks, verifiers with every fail proven pre-existing on the stashed originals — ch7 137/0 clean — repo tsc 0 x7, eslint 0, pack+check at every gate, batteries effective green x7), the book close (description re-voiced: the little club and its fee slips grown into the machine the whole world runs on; routes smoke: book 200 fresh-voice with the old voice GONE, lesson 200 live ELI5 content); 7 chapter pushes each ls-remote verified (c589294b, 93c44b10, 63e21387, 8b100073, 0d860f34, 8b8b3ed1, 849d8387) + this run-end push; ledgers both copies (WORKLOG + DETAILED_LOG + PROGRESS eli5Run14 + WORK_INVENTORY regenerated) + the pointer -> done [1..7], nextAction RUN 15 algorithms with the DBMS VLM samples DEBT-FIRST + the cross-lane chip note carried. No token in any file.",
+      "filesChanged": 17,
+      "insertions": 8116,
+      "deletions": 7403,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 6909,
+          "del": 6891
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ELI5_RETROFIT_POINTER.json",
+          "add": 32,
+          "del": 23
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 98,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 863,
+          "del": 488
+        },
+        {
+          "path": "docs/research/eli5-dld-ch01-wip/spec-seat-dld11.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch01-wip/spec-seat-dld12.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch01-wip/spec-seat-dld13.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch01-wip/spec-seat-dld14.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch01-wip/spec-seat-dld15.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch01-wip/spec-seat-dld16.md",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch01-wip/spec-seat-dld17.md",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dld-ch01-wip/spec-seat-dld1R.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/database-management-systems/book.ts",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "e316039d1602854511d44adf65e18d70305588fd",
+      "short": "e316039d",
+      "date": "2027-01-02 06:24",
+      "message": "eli5 retrofit lane: RUN 14 final sync record — ls-remote == HEAD == 164bcbc2; the fire ends clean",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "3bccdec890a80482c6bfc836002918cf0846494e",
+      "short": "3bccdec8",
+      "date": "2027-01-02 12:17",
+      "message": "physics+chemistry cadence: owner 2027-01-02 two-fires directive - the every-6h pair 594118/594119 deleted, once-daily replacements 594812 chemistry 05:35 IST + 594811 physics 17:35 IST (exactly 12h apart, two authoring fires/day); RUN_PROTOCOL Status + amendments entry, WORKLOG/DETAILED_LOG both copies, pointer lane-field cadence notes; no token in any file",
+      "filesChanged": 7,
+      "insertions": 25,
+      "deletions": 3,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PHYSICS_AUTHORING_POINTER.json",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/project/RUN_PROTOCOL.md",
+          "add": 3,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 8,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "1dc649cf814e61c36858b229d22a39cdd39153e7",
+      "short": "1dc649cf",
+      "date": "2027-01-02 12:17",
+      "message": "physics+chemistry cadence: final sync record - ls-remote == HEAD == 3bccdec8 after the ledger push (e316039d..3bccdec8); no token in any file; the turn ends clean",
+      "filesChanged": 2,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "0c704fa4a0d1f924d4207cbb36cb1d2b052d75c2",
+      "short": "0c704fa4",
+      "date": "2027-01-02 12:39",
+      "message": "eli5 retrofit lane: RUN 15 algorithms ch.1 'The Algorithm Idea' closed COMPLETE 6 of 6 — the wave 4-for-6 first-try (alg11 +460, alg13 +373, alg14 +264, alg1R +423), alg15 empty-once then whole on the retry (+305), alg12 empty THREE times across three launches -> ORCHESTRATOR DIRECT-WRITE on the banked spec (+133, 39 fields re-voiced via the field-targeted splice instrument) — +1,933 words across the chapter (8293/7955/7813/8763/7630/8916 over floors 7833/7822/7440/8499/7325/8493); the RUN-15 toolchain born: eli5_alg.py generalized unit-walk splitter (const-tail canonical layout — parts carry the lesson's arrays + helper gaps only, all lesson consts ride consts.txt; handles the DLD letter-grouped chapters, ch.7's ten-array lesson 7.4, ch.8's a+b-only lesson 8.1, ch.9/10's let-decl + assignment swarm scopes with flat cross-seat brace spans, and the copy-paste const names lesson01..07/lesson11..13 via number-field seat mapping; dead arrays 72d/e/f routed by stem), eli5_alg_check_seat.py stitched census gate (header + parts + consts.txt + tail), bank_alg_grounds.py, gen_alg_seat_specs.py with verifier MUST-KEEP tokens extracted from verify-cs-alg-ch01/02/03/05/06, gen_alg_twins.py; the 44-seat zero-drift BASELINE proven before any re-voice (44/44 stitched checks PASS on unmodified parts); gates: per-seat stitched census 6/6 PASS, assembled ch-01.ts 443 KB, chapter census ZERO-DRIFT (0 fields drifted, every lesson grew), verifier 3209/3218 with every fail classified — Z5-pins 38/38 GREEN + Z4-palette 133/0 GREEN, the 3 Z2/Z6 fails PROVEN PRE-EXISTING on the stashed original tree (identical: the stale dbms-23-tuple key-bank census + the stale 'in-progress at 1 of 10' book wiring vs the book's real 10-of-10), the 6 Z3 word-census fails are the retrofit's LEGAL never-thin growth (ELI5_PEDAGOGY law 7); scoped tsc 0, eslint 0, lib:pack + lib:check PASS on the merged tree; routes smoke + e2e battery + VLM ride as honest-deferral debt (the dev-server lesson-route compile OOM wall: 6 next-server kills at 2.6-2.8GB across fresh-boot + cache-wipe variants); the RUN-14 DEBT-FIRST pass: the DBMS VLM samples 1 of 7 cleared (db-enhanced-model-census CLEAN light+dark), 6 remain against the same wall; the fire also survived a mid-run BOX RECYCLE losslessly (the local ch.1 commit was eaten, the disk edits survived, the 917-commit re-sync re-proved the base census-identical to the banked pins and all six seats re-verified green on the merged tree). No token in any file.",
+      "filesChanged": 203,
+      "insertions": 46019,
+      "deletions": 570,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch01-wip/SPEC-CORE.md",
+          "add": 152,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch01-wip/census-before.json",
+          "add": 488,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch01-wip/consts.txt",
+          "add": 197,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch01-wip/header.txt",
+          "add": 155,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch01-wip/manifest.txt",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch01-wip/part-eli5-alg11.ts",
+          "add": 630,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch01-wip/part-eli5-alg12.ts",
+          "add": 759,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch01-wip/part-eli5-alg13.ts",
+          "add": 793,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch01-wip/part-eli5-alg14.ts",
+          "add": 897,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch01-wip/part-eli5-alg15.ts",
+          "add": 736,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch01-wip/part-eli5-alg1R.ts",
+          "add": 762,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch01-wip/pins-alg11.txt",
+          "add": 75,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch01-wip/pins-alg12.txt",
+          "add": 84,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch01-wip/pins-alg13.txt",
+          "add": 74,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch01-wip/pins-alg14.txt",
+          "add": 81,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch01-wip/pins-alg15.txt",
+          "add": 78,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch01-wip/pins-alg1R.txt",
+          "add": 91,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch01-wip/spec-seat-alg11.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch01-wip/spec-seat-alg12.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch01-wip/spec-seat-alg13.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch01-wip/spec-seat-alg14.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch01-wip/spec-seat-alg15.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch01-wip/spec-seat-alg1R.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch01-wip/tail.txt",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch02-wip/SPEC-CORE.md",
+          "add": 152,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch02-wip/census-before.json",
+          "add": 346,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch02-wip/consts.txt",
+          "add": 139,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch02-wip/header.txt",
+          "add": 87,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch02-wip/manifest.txt",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch02-wip/part-eli5-alg21.ts",
+          "add": 677,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch02-wip/part-eli5-alg22.ts",
+          "add": 733,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch02-wip/part-eli5-alg23.ts",
+          "add": 691,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch02-wip/part-eli5-alg24.ts",
+          "add": 725,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch02-wip/pins-alg21.txt",
+          "add": 86,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch02-wip/pins-alg22.txt",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch02-wip/pins-alg23.txt",
+          "add": 86,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch02-wip/pins-alg24.txt",
+          "add": 79,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch02-wip/spec-seat-alg21.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch02-wip/spec-seat-alg22.md",
+          "add": 25,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch02-wip/spec-seat-alg23.md",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch02-wip/spec-seat-alg24.md",
+          "add": 25,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch02-wip/tail.txt",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch03-wip/SPEC-CORE.md",
+          "add": 152,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch03-wip/census-before.json",
+          "add": 309,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch03-wip/consts.txt",
+          "add": 128,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch03-wip/header.txt",
+          "add": 134,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch03-wip/manifest.txt",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch03-wip/part-eli5-alg31.ts",
+          "add": 585,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch03-wip/part-eli5-alg32.ts",
+          "add": 639,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch03-wip/part-eli5-alg33.ts",
+          "add": 639,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch03-wip/part-eli5-alg34.ts",
+          "add": 589,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch03-wip/pins-alg31.txt",
+          "add": 73,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch03-wip/pins-alg32.txt",
+          "add": 79,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch03-wip/pins-alg33.txt",
+          "add": 75,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch03-wip/pins-alg34.txt",
+          "add": 75,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch03-wip/spec-seat-alg31.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch03-wip/spec-seat-alg32.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch03-wip/spec-seat-alg33.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch03-wip/spec-seat-alg34.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch03-wip/tail.txt",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch04-wip/SPEC-CORE.md",
+          "add": 152,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch04-wip/census-before.json",
+          "add": 339,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch04-wip/consts.txt",
+          "add": 126,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch04-wip/header.txt",
+          "add": 109,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch04-wip/manifest.txt",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch04-wip/part-eli5-alg41.ts",
+          "add": 472,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch04-wip/part-eli5-alg42.ts",
+          "add": 957,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch04-wip/part-eli5-alg43.ts",
+          "add": 850,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch04-wip/part-eli5-alg44.ts",
+          "add": 777,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch04-wip/pins-alg41.txt",
+          "add": 83,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch04-wip/pins-alg42.txt",
+          "add": 79,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch04-wip/pins-alg43.txt",
+          "add": 86,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch04-wip/pins-alg44.txt",
+          "add": 84,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch04-wip/spec-seat-alg41.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch04-wip/spec-seat-alg42.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch04-wip/spec-seat-alg43.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch04-wip/spec-seat-alg44.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch04-wip/tail.txt",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch05-wip/SPEC-CORE.md",
+          "add": 152,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch05-wip/census-before.json",
+          "add": 360,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch05-wip/consts.txt",
+          "add": 131,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch05-wip/header.txt",
+          "add": 196,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch05-wip/manifest.txt",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch05-wip/part-eli5-alg51.ts",
+          "add": 547,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch05-wip/part-eli5-alg52.ts",
+          "add": 1113,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch05-wip/part-eli5-alg53.ts",
+          "add": 964,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch05-wip/part-eli5-alg54.ts",
+          "add": 1018,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch05-wip/pins-alg51.txt",
+          "add": 90,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch05-wip/pins-alg52.txt",
+          "add": 86,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch05-wip/pins-alg53.txt",
+          "add": 85,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch05-wip/pins-alg54.txt",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch05-wip/spec-seat-alg51.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch05-wip/spec-seat-alg52.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch05-wip/spec-seat-alg53.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch05-wip/spec-seat-alg54.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch05-wip/tail.txt",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch06-wip/SPEC-CORE.md",
+          "add": 152,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch06-wip/census-before.json",
+          "add": 329,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch06-wip/consts.txt",
+          "add": 131,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch06-wip/header.txt",
+          "add": 202,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch06-wip/manifest.txt",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch06-wip/part-eli5-alg61.ts",
+          "add": 821,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch06-wip/part-eli5-alg62.ts",
+          "add": 852,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch06-wip/part-eli5-alg63.ts",
+          "add": 843,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch06-wip/part-eli5-alg64.ts",
+          "add": 853,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch06-wip/pins-alg61.txt",
+          "add": 86,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch06-wip/pins-alg62.txt",
+          "add": 85,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch06-wip/pins-alg63.txt",
+          "add": 75,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch06-wip/pins-alg64.txt",
+          "add": 76,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch06-wip/spec-seat-alg61.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch06-wip/spec-seat-alg62.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch06-wip/spec-seat-alg63.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch06-wip/spec-seat-alg64.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch06-wip/tail.txt",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch07-wip/SPEC-CORE.md",
+          "add": 152,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch07-wip/census-before.json",
+          "add": 356,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch07-wip/consts.txt",
+          "add": 131,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch07-wip/header.txt",
+          "add": 126,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch07-wip/manifest.txt",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch07-wip/part-eli5-alg71.ts",
+          "add": 361,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch07-wip/part-eli5-alg72.ts",
+          "add": 712,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch07-wip/part-eli5-alg73.ts",
+          "add": 416,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch07-wip/part-eli5-alg74.ts",
+          "add": 402,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch07-wip/pins-alg71.txt",
+          "add": 85,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch07-wip/pins-alg72.txt",
+          "add": 96,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch07-wip/pins-alg73.txt",
+          "add": 83,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch07-wip/pins-alg74.txt",
+          "add": 85,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch07-wip/spec-seat-alg71.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch07-wip/spec-seat-alg72.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch07-wip/spec-seat-alg73.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch07-wip/spec-seat-alg74.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch07-wip/tail.txt",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch08-wip/SPEC-CORE.md",
+          "add": 152,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch08-wip/census-before.json",
+          "add": 319,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch08-wip/consts.txt",
+          "add": 237,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch08-wip/header.txt",
+          "add": 210,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch08-wip/manifest.txt",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch08-wip/part-eli5-alg81.ts",
+          "add": 175,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch08-wip/part-eli5-alg82.ts",
+          "add": 266,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch08-wip/part-eli5-alg83.ts",
+          "add": 240,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch08-wip/part-eli5-alg84.ts",
+          "add": 276,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch08-wip/pins-alg81.txt",
+          "add": 81,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch08-wip/pins-alg82.txt",
+          "add": 74,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch08-wip/pins-alg83.txt",
+          "add": 74,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch08-wip/pins-alg84.txt",
+          "add": 83,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch08-wip/spec-seat-alg81.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch08-wip/spec-seat-alg82.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch08-wip/spec-seat-alg83.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch08-wip/spec-seat-alg84.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch08-wip/tail.txt",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch09-wip/SPEC-CORE.md",
+          "add": 152,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch09-wip/census-before.json",
+          "add": 634,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch09-wip/consts.txt",
+          "add": 76,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch09-wip/header.txt",
+          "add": 70,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch09-wip/manifest.txt",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch09-wip/part-eli5-alg91.ts",
+          "add": 812,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch09-wip/part-eli5-alg92.ts",
+          "add": 1256,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch09-wip/part-eli5-alg93.ts",
+          "add": 478,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch09-wip/part-eli5-alg94.ts",
+          "add": 1316,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch09-wip/part-eli5-alg95.ts",
+          "add": 1324,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch09-wip/part-eli5-alg96.ts",
+          "add": 802,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch09-wip/part-eli5-alg97.ts",
+          "add": 707,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch09-wip/pins-alg91.txt",
+          "add": 103,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch09-wip/pins-alg92.txt",
+          "add": 87,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch09-wip/pins-alg93.txt",
+          "add": 90,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch09-wip/pins-alg94.txt",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch09-wip/pins-alg95.txt",
+          "add": 91,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch09-wip/pins-alg96.txt",
+          "add": 87,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch09-wip/pins-alg97.txt",
+          "add": 84,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch09-wip/spec-seat-alg91.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch09-wip/spec-seat-alg92.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch09-wip/spec-seat-alg93.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch09-wip/spec-seat-alg94.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch09-wip/spec-seat-alg95.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch09-wip/spec-seat-alg96.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch09-wip/spec-seat-alg97.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch09-wip/tail.txt",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch10-wip/SPEC-CORE.md",
+          "add": 152,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch10-wip/census-before.json",
+          "add": 270,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch10-wip/consts.txt",
+          "add": 32,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch10-wip/header.txt",
+          "add": 44,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch10-wip/manifest.txt",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch10-wip/part-eli5-alg101.ts",
+          "add": 813,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch10-wip/part-eli5-alg102.ts",
+          "add": 723,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch10-wip/part-eli5-alg103.ts",
+          "add": 699,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch10-wip/pins-alg101.txt",
+          "add": 87,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch10-wip/pins-alg102.txt",
+          "add": 83,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch10-wip/pins-alg103.txt",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch10-wip/spec-seat-alg101.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch10-wip/spec-seat-alg102.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch10-wip/spec-seat-alg103.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch10-wip/tail.txt",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "scripts/bank_alg_grounds.py",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "scripts/directwrite_alg12.py",
+          "add": 126,
+          "del": 0
+        },
+        {
+          "path": "scripts/eli5_alg.py",
+          "add": 240,
+          "del": 0
+        },
+        {
+          "path": "scripts/eli5_alg_check_seat.py",
+          "add": 119,
+          "del": 0
+        },
+        {
+          "path": "scripts/fire_pull_decode.py",
+          "add": 116,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_alg_seat_specs.py",
+          "add": 63,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_alg_twins.py",
+          "add": 151,
+          "del": 0
+        },
+        {
+          "path": "scripts/vlm_dms_debt.sh",
+          "add": 45,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/ch-01.ts",
+          "add": 570,
+          "del": 570
+        },
+        {
+          "path": "tsconfig.alg-ch01.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "6e7a79860cc5f0efec720cefc2dd3dce56c19133",
+      "short": "6e7a7986",
+      "date": "2027-01-02 13:14",
+      "message": "eli5 retrofit lane: RUN 15 algorithms ch.2 'Analysis: the Cost of Computing' closed COMPLETE 4 of 4 — the wave 3-for-4 first-try (alg21 +468, alg22 +182, alg23 +250), alg24 empty-once then whole on the retry (+217) — +1,117 words across the chapter (7924/7515/7576/7523 over floors 7456/7333/7326/7306); gates: per-seat stitched census 4/4 PASS, assembled ch-02.ts 289 KB, chapter census ZERO-DRIFT (0 fields drifted, every lesson grew), verifier 2400/2407 with every fail classified — the 3 Z2/Z6 fails PROVEN PRE-EXISTING on the stashed original tree (identical: the growing key-bank ledger 254 vs the stale pinned 248 + the stale 'in-progress' book wiring vs the real 10-of-10), the 4 Z3 word-census fails are the retrofit's LEGAL never-thin growth (ELI5_PEDAGOGY law 7); scoped tsc 0, eslint 0, lib:pack + lib:check PASS; e2e/VLM ride as honest-deferral debt (the dev-route compile OOM wall, 6 kills recorded at the ch.1 gate); the fire also rode a mid-run BOX RECYCLE: the ch.1 commit was restored from disk + re-verified (6/6 seats) on the 917-commit re-synced tree before this wave opened. No token in any file.",
+      "filesChanged": 10,
+      "insertions": 1139,
+      "deletions": 1052,
+      "files": [
+        {
+          "path": "docs/research/eli5-alg-ch02-wip/part-eli5-alg21.ts",
+          "add": 161,
+          "del": 161
+        },
+        {
+          "path": "docs/research/eli5-alg-ch02-wip/part-eli5-alg22.ts",
+          "add": 90,
+          "del": 90
+        },
+        {
+          "path": "docs/research/eli5-alg-ch02-wip/part-eli5-alg23.ts",
+          "add": 143,
+          "del": 143
+        },
+        {
+          "path": "docs/research/eli5-alg-ch02-wip/part-eli5-alg24.ts",
+          "add": 130,
+          "del": 130
+        },
+        {
+          "path": "docs/research/eli5-alg-ch02-wip/spec-seat-alg21.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch02-wip/spec-seat-alg22.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch02-wip/spec-seat-alg23.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch02-wip/spec-seat-alg24.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_alg_seat_specs.py",
+          "add": 6,
+          "del": 4
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/ch-02.ts",
+          "add": 524,
+          "del": 524
+        }
+      ]
+    },
+    {
+      "sha": "f8c1e79a59e9cdbbf9454b2cca260c5c082c96da",
+      "short": "f8c1e79a",
+      "date": "2027-01-02 13:54",
+      "message": "eli5 retrofit lane: RUN 15 run-end (evening fire) — algorithms ch.1-2 SHIPPED (pushes 0c704fa4, 6e7a7986 each ls-remote verified), ch.3 banked in flight: alg31 +422 / alg33 +282 green first-try, alg32 + alg34 orchestrator-direct-written after triple empty gateway deaths (alg32 CLOSED 7306 == floor with ALL CHECKS PASS — 25 growing fields via the apostrophe-safe field-splice instrument; alg34's voice pass banked at 6,453/7,258 — the +805 never-thin growth rides FIRST next fire before assembly), ch.3 gates not run; the mid-fire BOX RECYCLE ridden losslessly (the eaten ch.1 commit re-landed from disk on the 917-commit re-synced tree, base census re-proven identical, all six ch.1 seats re-verified); the MUST-KEEP gen fix (verifier-pins key '02'->'2' + chapter-level '*' tokens now emitted); the pointer -> DEBT-FIRST queue (alg34 floor growth -> ch.3 assembly/gates/push -> ch.4-10 waves -> book close; DBMS VLM 1/7 cleared, 6 remain; ch.1-3 e2e/VLM honest-deferral on the OOM wall); ledgers both copies. No token in any file.",
+      "filesChanged": 27,
+      "insertions": 609,
+      "deletions": 381,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 13,
+          "del": 26
+        },
+        {
+          "path": "docs/project/ELI5_RETROFIT_POINTER.json",
+          "add": 25,
+          "del": 22
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 46,
+          "del": 118
+        },
+        {
+          "path": "docs/research/eli5-alg-ch01-wip/spec-seat-alg11.md",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch01-wip/spec-seat-alg12.md",
+          "add": 26,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch01-wip/spec-seat-alg13.md",
+          "add": 25,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch01-wip/spec-seat-alg14.md",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch01-wip/spec-seat-alg15.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch01-wip/spec-seat-alg1R.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch03-wip/part-eli5-alg31.ts",
+          "add": 82,
+          "del": 82
+        },
+        {
+          "path": "docs/research/eli5-alg-ch03-wip/part-eli5-alg32.ts",
+          "add": 21,
+          "del": 21
+        },
+        {
+          "path": "docs/research/eli5-alg-ch03-wip/part-eli5-alg33.ts",
+          "add": 93,
+          "del": 93
+        },
+        {
+          "path": "docs/research/eli5-alg-ch03-wip/part-eli5-alg34.ts",
+          "add": 19,
+          "del": 19
+        },
+        {
+          "path": "docs/research/eli5-alg-ch03-wip/spec-seat-alg31.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch03-wip/spec-seat-alg32.md",
+          "add": 26,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch03-wip/spec-seat-alg33.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch03-wip/spec-seat-alg34.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch05-wip/spec-seat-alg51.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch05-wip/spec-seat-alg52.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch05-wip/spec-seat-alg53.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch05-wip/spec-seat-alg54.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch06-wip/spec-seat-alg61.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch06-wip/spec-seat-alg62.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch06-wip/spec-seat-alg63.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-alg-ch06-wip/spec-seat-alg64.md",
+          "add": 7,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "f07e7bc30987f46f954457f0dac50e4dc476f026",
+      "short": "f07e7bc3",
+      "date": "2027-01-02 13:54",
+      "message": "eli5 retrofit lane: RUN 15 run-end push record — 6e7a7986..f8c1e79a synced (ls-remote == HEAD == f8c1e79a; no token)",
+      "filesChanged": 2,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "4ddddcc980b56b00d1e8dfeaf392808881f2a5e6",
+      "short": "4ddddcc9",
+      "date": "2027-01-02 13:56",
+      "message": "chemistry RUN 30: physical-chemistry ch.11 'Photochemistry and the Photophysical Register' CLOSED COMPLETE (5 lessons, 32,206 words) — the five-seat degraded-gateway ladder (wave-1 landed 11.2; fast-tier retries landed 11.1+11.4; orchestrator direct-write authored 11.3+11.5 after four empty deaths each); pin_check_fphys11.py 74/74 green; verify-book-fphys11 109/109 ALL GREEN; two quiz keys re-seated FREE vs the grown 1,280-key bank (11.2 -> [0,4,0,2,3], 11.4 -> [0,4,1,3,1], options permuted); 5 AI rasters through the NO-WATERMARK GATE 5/5 CLEAN; scoped tsc 0; eslint 0; lib:pack+check PASS; BUILD 0; the live E2E battery + amendment-16 audit + VLM sweep ride as recorded DEBT-FIRST (the RUN 28->29 precedent) — no token in any file",
+      "filesChanged": 19,
+      "insertions": 3958,
+      "deletions": 21,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch11-wip/part-fphys1101.ts",
+          "add": 339,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch11-wip/part-fphys1102.ts",
+          "add": 324,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch11-wip/part-fphys1103.ts",
+          "add": 325,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch11-wip/part-fphys1104.ts",
+          "add": 353,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch11-wip/part-fphys1105.ts",
+          "add": 291,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch11-wip/pin_check_fphys11.py",
+          "add": 6,
+          "del": 4
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-11-1-flask.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-11-2-counter.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-11-3-glowstairs.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-11-4-sky.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-11-5-eye.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_fphys11.py",
+          "add": 196,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fphys11_rasters.py",
+          "add": 59,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-book-fphys11.ts",
+          "add": 314,
+          "del": 0
+        },
+        {
+          "path": "scripts/wm-gate-fphys11.sh",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/physical-chemistry/book.ts",
+          "add": 7,
+          "del": 17
+        },
+        {
+          "path": "src/data/library/books/chemistry/physical-chemistry/ch-11.ts",
+          "add": 1701,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.fphys-ch11.json",
+          "add": 14,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 286,
+    "chaptersWritten": 287,
     "chaptersInProgress": 1,
-    "lessonsWritten": 1280,
-    "wordsAuthored": 9771934,
-    "termsDefined": 11277,
-    "quizItems": 6400,
-    "exerciseQuestions": 14956,
+    "lessonsWritten": 1285,
+    "wordsAuthored": 9807215,
+    "termsDefined": 11318,
+    "quizItems": 6425,
+    "exerciseQuestions": 14986,
     "blockTotals": {
-      "para": 30152,
-      "callout": 7825,
-      "heading": 8545,
+      "para": 30298,
+      "callout": 7844,
+      "heading": 8573,
       "list": 1076,
-      "terms": 1606,
-      "image": 175,
+      "terms": 1611,
+      "image": 180,
       "equation": 1410,
-      "figure": 4978,
+      "figure": 4998,
       "derivation": 1918,
-      "table": 2505,
+      "table": 2512,
       "example": 4156,
-      "quiz": 1280,
-      "exercises": 1284,
+      "quiz": 1285,
+      "exercises": 1289,
       "formula": 3486,
       "algorithm": 603,
       "definition": 3,
