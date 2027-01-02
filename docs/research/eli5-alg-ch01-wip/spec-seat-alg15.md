@@ -15,6 +15,29 @@ THE LESSON'S ARC (know it before you re-voice):
   - One hunt, three expressions: English, pseudocode, flowchart — audited by the table
 
 
+MUST-KEEP VERIFIER TOKENS (the chapter verifier greps the shipped prose
+for these strings - weave every one into your re-voiced prose, exact;
+the ones marked CHAPTER-LEVEL may live anywhere in your lesson):
+  - position 5
+  - trace table
+  - Arjun
+  - Ashfall
+  - Blue Umbrella
+  - Crimson Tide
+  - DECISION
+  - INPUT/OUTPUT
+  - Meera
+  - PROCESS
+  - Sara
+  - definiteness
+  - diamond
+  - effectiveness
+  - finiteness
+  - input
+  - output
+  - parallelogram
+  - rectangle
+
 MECHANICAL FACTS: 55 blocks, quiz key [2, 4, 3, 0, 2], 7 exercise answers pinned, 4 terms.
 WORD FLOOR: 7325 (aim +2-5%, ~7544).
 

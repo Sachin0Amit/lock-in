@@ -15,6 +15,27 @@ THE LESSON'S ARC (know it before you re-voice):
   - The level count rides the halving census: ⌊lg n⌋ + 1 levels — ch.2's logarithm made structural
 
 
+MUST-KEEP VERIFIER TOKENS (the chapter verifier greps the shipped prose
+for these strings - weave every one into your re-voiced prose, exact;
+the ones marked CHAPTER-LEVEL may live anywhere in your lesson):
+  - 64 + 16 = 80
+  - T(2) = 4, T(4) = 12, T(8) = 32, T(16) = 80
+  - lg n⌋ + 1
+  - smaller instances of the same problem
+  - (2,3)-(3,4)
+  - (2,3)–(3,4)
+  - [12, 28, 33, 47, 55, 91]
+  - [4, -2, 3, -7, 6, -1, 2, -3, 5, -4, 3, -6, 8, -2, 1, -5]
+  - [[3, 1], [2, 4]]
+  - [[3,1],[2,4]]
+  - [[5, 2], [1, 6]]
+  - [[5,2],[1,6]]
+  - case 1
+  - case 2
+  - presort
+  - sqrt{26}
+  - watershed
+
 MECHANICAL FACTS: 42 blocks, quiz key [0, 2, 0, 3, 1], 13 exercise answers pinned, 10 terms.
 WORD FLOOR: 7423 (aim +2-5%, ~7645).
 

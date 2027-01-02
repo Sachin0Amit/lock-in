@@ -15,6 +15,13 @@ THE LESSON'S ARC (know it before you re-voice):
   - Interval trees: max-high augmentation on the six intervals [4,9],[1,6],[16,21],[8,12],[19,24],[11,15] — overlap queries [7,10] → {[4,9],[8,12]}, [13,18] → {[11,15],[16,21]}, [5,5] → {[1,6],[4,9]}, [22,26] → {[19,24]}
 
 
+MUST-KEEP VERIFIER TOKENS (the chapter verifier greps the shipped prose
+for these strings - weave every one into your re-voiced prose, exact;
+the ones marked CHAPTER-LEVEL may live anywhere in your lesson):
+  - 4/4/4
+  - <svg
+  - aria-label=
+
 MECHANICAL FACTS: 62 blocks, quiz key [0, 2, 3, 1, 4], 12 exercise answers pinned, 6 terms.
 WORD FLOOR: 11856 (aim +2-5%, ~12211).
 

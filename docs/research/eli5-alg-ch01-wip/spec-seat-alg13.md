@@ -15,6 +15,31 @@ THE LESSON'S ARC (know it before you re-voice):
   - The chapter's three recurring shapes: halving, running-best, insert-into-sorted-run
 
 
+MUST-KEEP VERIFIER TOKENS (the chapter verifier greps the shipped prose
+for these strings - weave every one into your re-voiced prose, exact;
+the ones marked CHAPTER-LEVEL may live anywhere in your lesson):
+  - 433
+  - 438
+  - 439
+  - position 5
+  - Arjun
+  - Ashfall
+  - Blue Umbrella
+  - Crimson Tide
+  - DECISION
+  - INPUT/OUTPUT
+  - Meera
+  - PROCESS
+  - Sara
+  - definiteness
+  - diamond
+  - effectiveness
+  - finiteness
+  - input
+  - output
+  - parallelogram
+  - rectangle
+
 MECHANICAL FACTS: 61 blocks, quiz key [4, 1, 2, 3, 1], 6 exercise answers pinned, 5 terms.
 WORD FLOOR: 7440 (aim +2-5%, ~7663).
 

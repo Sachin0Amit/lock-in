@@ -15,6 +15,13 @@ THE LESSON'S ARC (know it before you re-voice):
   - Floyd-Warshall's all-pairs rule: try k as an intermediate — 48 cell updates on the 4x4, four priced improvements
 
 
+MUST-KEEP VERIFIER TOKENS (the chapter verifier greps the shipped prose
+for these strings - weave every one into your re-voiced prose, exact;
+the ones marked CHAPTER-LEVEL may live anywhere in your lesson):
+  - 4/4/4
+  - <svg
+  - aria-label=
+
 MECHANICAL FACTS: 52 blocks, quiz key [3, 4, 0, 2, 1], 12 exercise answers pinned, 6 terms.
 WORD FLOOR: 7716 (aim +2-5%, ~7947).
 

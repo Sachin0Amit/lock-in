@@ -15,6 +15,13 @@ THE LESSON'S ARC (know it before you re-voice):
   - The acyclicity theorem priced both ways: D2's back edge c3-c1 catches the cycle; the topological ladder reads off decreasing finish
 
 
+MUST-KEEP VERIFIER TOKENS (the chapter verifier greps the shipped prose
+for these strings - weave every one into your re-voiced prose, exact;
+the ones marked CHAPTER-LEVEL may live anywhere in your lesson):
+  - 4/4/4
+  - <svg
+  - aria-label=
+
 MECHANICAL FACTS: 63 blocks, quiz key [4, 2, 0, 3, 2], 12 exercise answers pinned, 6 terms.
 WORD FLOOR: 7205 (aim +2-5%, ~7421).
 

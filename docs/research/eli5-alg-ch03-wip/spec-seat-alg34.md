@@ -15,6 +15,36 @@ THE LESSON'S ARC (know it before you re-voice):
   - The pair priced: (2,3)-(3,4) at √2 = 1.414214, the second-closest at 3.6056, the strip candidates enumerated on the witness set
 
 
+MUST-KEEP VERIFIER TOKENS (the chapter verifier greps the shipped prose
+for these strings - weave every one into your re-voiced prose, exact;
+the ones marked CHAPTER-LEVEL may live anywhere in your lesson):
+  - 1,073,741,824
+  - 1.4142
+  - 136
+  - 282,475,249
+  - 3.6056
+  - 3.801
+  - 5.0990
+  - 77 − 16 − 24 − 21
+  - 77 − 30 − 12 − 7
+  - 77, 30, −12, −16, 24, −7, −21
+  - days 5–13
+  - seven
+  - sum 10
+  - (2,3)-(3,4)
+  - (2,3)–(3,4)
+  - [12, 28, 33, 47, 55, 91]
+  - [4, -2, 3, -7, 6, -1, 2, -3, 5, -4, 3, -6, 8, -2, 1, -5]
+  - [[3, 1], [2, 4]]
+  - [[3,1],[2,4]]
+  - [[5, 2], [1, 6]]
+  - [[5,2],[1,6]]
+  - case 1
+  - case 2
+  - presort
+  - sqrt{26}
+  - watershed
+
 MECHANICAL FACTS: 42 blocks, quiz key [3, 2, 4, 1, 3], 12 exercise answers pinned, 0 terms.
 WORD FLOOR: 7258 (aim +2-5%, ~7475).
 

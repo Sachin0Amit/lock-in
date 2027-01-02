@@ -15,6 +15,13 @@ THE LESSON'S ARC (know it before you re-voice):
   - At n = 1,000,000 the ceiling reads 39.863137 edges against the perfect floor 20 — the price of the guarantee never exceeds double the perfect shape
 
 
+MUST-KEEP VERIFIER TOKENS (the chapter verifier greps the shipped prose
+for these strings - weave every one into your re-voiced prose, exact;
+the ones marked CHAPTER-LEVEL may live anywhere in your lesson):
+  - 4/4/4
+  - <svg
+  - aria-label=
+
 MECHANICAL FACTS: 58 blocks, quiz key [4, 0, 2, 3, 1], 12 exercise answers pinned, 6 terms.
 WORD FLOOR: 10571 (aim +2-5%, ~10888).
 

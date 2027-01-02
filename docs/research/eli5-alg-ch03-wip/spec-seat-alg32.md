@@ -15,6 +15,32 @@ THE LESSON'S ARC (know it before you re-voice):
   - The four verdicts priced on OUR recurrences: 2T(n/2)+n → Θ(n lg n) (case 2); 2T(n/2)+1 → Θ(n) (case 1); 4T(n/2)+n → Θ(n²) (case 1, the tree audit); 7T(n/2)+n² → Θ(n^lg 7) — Strassen's exponent lg 7 = 2.807355
 
 
+MUST-KEEP VERIFIER TOKENS (the chapter verifier greps the shipped prose
+for these strings - weave every one into your re-voiced prose, exact;
+the ones marked CHAPTER-LEVEL may live anywhere in your lesson):
+  - 2.807355
+  - 240
+  - 256
+  - 496
+  - c = 2
+  - c ≥ 1
+  - regularity
+  - Θ(n lg n)
+  - Θ(n²)
+  - (2,3)-(3,4)
+  - (2,3)–(3,4)
+  - [12, 28, 33, 47, 55, 91]
+  - [4, -2, 3, -7, 6, -1, 2, -3, 5, -4, 3, -6, 8, -2, 1, -5]
+  - [[3, 1], [2, 4]]
+  - [[3,1],[2,4]]
+  - [[5, 2], [1, 6]]
+  - [[5,2],[1,6]]
+  - case 1
+  - case 2
+  - presort
+  - sqrt{26}
+  - watershed
+
 MECHANICAL FACTS: 40 blocks, quiz key [1, 0, 4, 3, 1], 13 exercise answers pinned, 9 terms.
 WORD FLOOR: 7306 (aim +2-5%, ~7525).
 

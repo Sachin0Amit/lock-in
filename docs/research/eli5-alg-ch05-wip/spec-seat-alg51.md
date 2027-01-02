@@ -15,6 +15,13 @@ THE LESSON'S ARC (know it before you re-voice):
   - The decision-tree floor: ceil lg(n+1) at n = 7/15/63/1000 → 3/4/6/10; the random-BST frame 2 ln n = 1.3863 lg n → 13.815511 at n = 1000, the average above the floor
 
 
+MUST-KEEP VERIFIER TOKENS (the chapter verifier greps the shipped prose
+for these strings - weave every one into your re-voiced prose, exact;
+the ones marked CHAPTER-LEVEL may live anywhere in your lesson):
+  - 4/4/4
+  - <svg
+  - aria-label=
+
 MECHANICAL FACTS: 68 blocks, quiz key [0, 1, 2, 4, 3], 12 exercise answers pinned, 5 terms.
 WORD FLOOR: 9324 (aim +2-5%, ~9603).
 

@@ -16,6 +16,30 @@ THE LESSON'S ARC (know it before you re-voice):
   - Sorting as the book's running problem
 
 
+MUST-KEEP VERIFIER TOKENS (the chapter verifier greps the shipped prose
+for these strings - weave every one into your re-voiced prose, exact;
+the ones marked CHAPTER-LEVEL may live anywhere in your lesson):
+  - 16 titles
+  - 16 vs 5
+  - at most 5 looks
+  - Arjun
+  - Ashfall
+  - Blue Umbrella
+  - Crimson Tide
+  - DECISION
+  - INPUT/OUTPUT
+  - Meera
+  - PROCESS
+  - Sara
+  - definiteness
+  - diamond
+  - effectiveness
+  - finiteness
+  - input
+  - output
+  - parallelogram
+  - rectangle
+
 MECHANICAL FACTS: 63 blocks, quiz key [0, 2, 4, 0, 1], 6 exercise answers pinned, 11 terms.
 WORD FLOOR: 7833 (aim +2-5%, ~8067).
 

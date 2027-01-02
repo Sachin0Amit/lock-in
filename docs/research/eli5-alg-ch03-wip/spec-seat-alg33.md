@@ -15,6 +15,29 @@ THE LESSON'S ARC (know it before you re-voice):
   - The off-by-one cliff: the ceiling steps at the powers of two — 4 looks at n = 15, 5 at n = 16, 5 at n = 17
 
 
+MUST-KEEP VERIFIER TOKENS (the chapter verifier greps the shipped prose
+for these strings - weave every one into your re-voiced prose, exact;
+the ones marked CHAPTER-LEVEL may live anywhere in your lesson):
+  - (2, 33)
+  - (4, 55) → (3, 47)
+  - 4 at n = 15
+  - T(n/2) + 1
+  - lg(n+1)
+  - lo > hi
+  - (2,3)-(3,4)
+  - (2,3)–(3,4)
+  - [12, 28, 33, 47, 55, 91]
+  - [4, -2, 3, -7, 6, -1, 2, -3, 5, -4, 3, -6, 8, -2, 1, -5]
+  - [[3, 1], [2, 4]]
+  - [[3,1],[2,4]]
+  - [[5, 2], [1, 6]]
+  - [[5,2],[1,6]]
+  - case 1
+  - case 2
+  - presort
+  - sqrt{26}
+  - watershed
+
 MECHANICAL FACTS: 34 blocks, quiz key [2, 4, 1, 0, 2], 13 exercise answers pinned, 0 terms.
 WORD FLOOR: 7522 (aim +2-5%, ~7747).
 

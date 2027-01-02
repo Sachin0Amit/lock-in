@@ -15,6 +15,28 @@ THE LESSON'S ARC (know it before you re-voice):
   - The doorstep to ch.2 Analysis: the step counts become a calculus
 
 
+MUST-KEEP VERIFIER TOKENS (the chapter verifier greps the shipped prose
+for these strings - weave every one into your re-voiced prose, exact;
+the ones marked CHAPTER-LEVEL may live anywhere in your lesson):
+  - 30031
+  - Arjun
+  - Ashfall
+  - Blue Umbrella
+  - Crimson Tide
+  - DECISION
+  - INPUT/OUTPUT
+  - Meera
+  - PROCESS
+  - Sara
+  - definiteness
+  - diamond
+  - effectiveness
+  - finiteness
+  - input
+  - output
+  - parallelogram
+  - rectangle
+
 MECHANICAL FACTS: 50 blocks, quiz key [1, 3, 0, 1, 4], 12 exercise answers pinned, 16 terms.
 WORD FLOOR: 8493 (aim +2-5%, ~8747).
 

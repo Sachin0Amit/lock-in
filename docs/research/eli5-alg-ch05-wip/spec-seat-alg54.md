@@ -15,6 +15,13 @@ THE LESSON'S ARC (know it before you re-voice):
   - The occupancy census: E[max load] = 2.408179012 at n = m = 6 exact; the frame lg n/lg lg n reads 3.004472 at 1000, 4.610671 at 10⁶, 6.105410 at 10⁹ against comparison floors 10/20/30 — expectation, never guarantee
 
 
+MUST-KEEP VERIFIER TOKENS (the chapter verifier greps the shipped prose
+for these strings - weave every one into your re-voiced prose, exact;
+the ones marked CHAPTER-LEVEL may live anywhere in your lesson):
+  - 4/4/4
+  - <svg
+  - aria-label=
+
 MECHANICAL FACTS: 66 blocks, quiz key [1, 3, 4, 2, 0], 12 exercise answers pinned, 8 terms.
 WORD FLOOR: 11283 (aim +2-5%, ~11621).
 

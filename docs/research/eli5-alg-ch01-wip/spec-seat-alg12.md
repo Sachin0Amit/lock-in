@@ -16,6 +16,32 @@ THE LESSON'S ARC (know it before you re-voice):
   - The counterexample craft: small decisive witnesses break pretenders
 
 
+MUST-KEEP VERIFIER TOKENS (the chapter verifier greps the shipped prose
+for these strings - weave every one into your re-voiced prose, exact;
+the ones marked CHAPTER-LEVEL may live anywhere in your lesson):
+  - 10 element shifts
+  - 12 comparisons
+  - 46-block
+  - loop invariant
+  - nearest-neighbour 58
+  - Arjun
+  - Ashfall
+  - Blue Umbrella
+  - Crimson Tide
+  - DECISION
+  - INPUT/OUTPUT
+  - Meera
+  - PROCESS
+  - Sara
+  - definiteness
+  - diamond
+  - effectiveness
+  - finiteness
+  - input
+  - output
+  - parallelogram
+  - rectangle
+
 MECHANICAL FACTS: 59 blocks, quiz key [1, 0, 2, 4, 0], 6 exercise answers pinned, 12 terms.
 WORD FLOOR: 7822 (aim +2-5%, ~8056).
 

@@ -15,6 +15,13 @@ THE LESSON'S ARC (know it before you re-voice):
   - The named census: bipartite matching rides unit flows; integrality; the min cut as bottleneck certificate
 
 
+MUST-KEEP VERIFIER TOKENS (the chapter verifier greps the shipped prose
+for these strings - weave every one into your re-voiced prose, exact;
+the ones marked CHAPTER-LEVEL may live anywhere in your lesson):
+  - 4/4/4
+  - <svg
+  - aria-label=
+
 MECHANICAL FACTS: 57 blocks, quiz key [0, 4, 1, 2, 3], 12 exercise answers pinned, 6 terms.
 WORD FLOOR: 7797 (aim +2-5%, ~8030).
 

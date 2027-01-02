@@ -15,6 +15,30 @@ THE LESSON'S ARC (know it before you re-voice):
   - The courier story modelled as a permutation question — 120 orderings at 6 stops
 
 
+MUST-KEEP VERIFIER TOKENS (the chapter verifier greps the shipped prose
+for these strings - weave every one into your re-voiced prose, exact;
+the ones marked CHAPTER-LEVEL may live anywhere in your lesson):
+  - 120 tours
+  - 2 of 8
+  - 4 of 8
+  - Arjun
+  - Ashfall
+  - Blue Umbrella
+  - Crimson Tide
+  - DECISION
+  - INPUT/OUTPUT
+  - Meera
+  - PROCESS
+  - Sara
+  - definiteness
+  - diamond
+  - effectiveness
+  - finiteness
+  - input
+  - output
+  - parallelogram
+  - rectangle
+
 MECHANICAL FACTS: 58 blocks, quiz key [3, 4, 0, 2, 3], 7 exercise answers pinned, 5 terms.
 WORD FLOOR: 8499 (aim +2-5%, ~8753).
 

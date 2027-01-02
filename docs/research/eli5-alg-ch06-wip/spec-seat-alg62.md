@@ -15,6 +15,13 @@ THE LESSON'S ARC (know it before you re-voice):
   - Uniqueness from distinct weights: two greedy licences, one tree, cost 32 both ways
 
 
+MUST-KEEP VERIFIER TOKENS (the chapter verifier greps the shipped prose
+for these strings - weave every one into your re-voiced prose, exact;
+the ones marked CHAPTER-LEVEL may live anywhere in your lesson):
+  - 4/4/4
+  - <svg
+  - aria-label=
+
 MECHANICAL FACTS: 63 blocks, quiz key [2, 1, 0, 1, 4], 12 exercise answers pinned, 6 terms.
 WORD FLOOR: 7387 (aim +2-5%, ~7608).
 
