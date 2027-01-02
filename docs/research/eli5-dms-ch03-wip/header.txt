@@ -1,0 +1,102 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Database Management Systems - chapter 3 "SQL: the Standard Voice"
+ * (whole-chapter 8-of-8: CS RUN 55, 2026-12-11 — the algebra's industrial
+ * voice. The bank-first swarm: pins-db3.txt 75 witnesses ALL GREEN before
+ * any prose; eight seats authored against COMMON_SPEC + seat specs on the
+ * SAME film-club world (member, loan, fee, screening — the club year 2026).
+ * Seat 3.1 walks the basic structure (the bag honesty, the 5-row join, the
+ * three-valued null); 3.2 declares the club (the seven-type census, the
+ * create-table paperwork, the DML trio with the +30 walk, alter/drop);
+ * 3.3 censuses the functions (math/text/date families, the aggregate five
+ * sum 510 / count 5 / avg 102 / max 260 / min 0, the retention honesty);
+ * 3.4 groups and nests (group-by, having, in/not-in/exists, SOME/ALL, the
+ * derived table's 170-versus-102 denominator lesson); 3.5 layers the three
+ * promises (the pune_members view, the five constraint families, the
+ * cascade arithmetic 3-rows-die, the grant tree); 3.6 stores logic and
+ * prices the hazard (add_fine 510->580, the loan-arrival trigger once,
+ * the quote-break tautology flooding all 5 rows, the defense census);
+ * 3.7 is the craft census (the 8-line register, the four traps, the
+ * five-step discipline); 3.R recites the unit (the concept map's eight
+ * stations and seven named edges, every pinned witness re-run). Quiz keys
+ * pairwise distinct against the banked tuples ledger. The palette is the
+ * DLD slate scheme — the library-wide standard.
+ *
+ * PROVENANCE: ground = cs-db-sks7e-ch3 + cs-db-sks7e-ch4-5 (Silberschatz,
+ * Korth, Sudarshan, Database System Concepts 7e, the banked extracts) +
+ * cs-db-mysql-ref (the MySQL 8 reference manual function census, cited) +
+ * cs-db-owasp (the OWASP SQL Injection Prevention Cheat Sheet, cited) +
+ * cs-db-gate-s9 — absorbed, never reproduced. OUR OWN film-club world
+ * replaces the book's university schema throughout.
+ */
+// ---------------------------------------------------------------------------
+// seat 31 part part-db31-a.ts
+// ---------------------------------------------------------------------------
+
+// part-db31-a.ts — CS RUN 55, seat 3.1 'The Basic Structure Walked', first third:
+// the opening (SQL as the algebra's industrial voice — the System R echo, the
+// standard's seven-part census, the chapter's seat map) and the single-relation
+// walk (the query pipe, the bag honesty, distinct, the where gate). Registry:
+// the builder db31QueryPipeSvg is defined here and used by this file's figure
+// only; the lesson's other builders live in their own parts (db31JoinBoardSvg
+// in part b, db31NullLadderSvg in part c, with the two solution builders).
+
+function db31QueryPipeSvg(): string {
+  const font = 'ui-sans-serif, system-ui, sans-serif'
+  const W = 760
+  const roster = ['m1 · Ana · Pune', 'm2 · Bala · Delhi', 'm3 · Cara · Pune', 'm4 · Divya · Nashik', 'm5 · Esha · Delhi']
+  const verdicts: { t: string; pass: boolean }[] = [
+    { t: 'Ana — pass', pass: true },
+    { t: 'Bala — refuse', pass: false },
+    { t: 'Cara — pass', pass: true },
+    { t: 'Divya — refuse', pass: false },
+    { t: 'Esha — refuse', pass: false },
+  ]
+  const strike = (cx: number, y: number): string =>
+    `<line x1="${cx - 62}" y1="${y - 4}" x2="${cx + 62}" y2="${y - 4}" stroke="#dc2626" stroke-width="1.3" stroke-opacity="0.75"/>`
+  const station = (x: number, w: number): string =>
+    `<rect x="${x}" y="64" width="${w}" height="180" rx="8" fill="#e2e8f0" fill-opacity="0.55" stroke="#94a3b8" stroke-width="1.2"/>`
+  return (
+    `<svg viewBox="0 0 ${W} 340" role="img" aria-label="The query pipe: select name from member where city equals Pune, drawn as three stations. The from station admits member's five tuples; the where gate tests city equals Pune and keeps two rows, refusing three; the select station hands out the name column alone. The algebra mirrors: where is sigma keeping two of five, select is pi keeping one of three columns.">` +
+    `<rect x="120" y="16" width="520" height="32" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>` +
+    `<text x="380" y="36" text-anchor="middle" font-family="${font}" font-size="13" font-weight="600" fill="#1e293b">select name from member where city = 'Pune'</text>` +
+    station(16, 216) +
+    `<text x="124" y="84" text-anchor="middle" font-family="${font}" font-size="12.5" font-weight="600" fill="#2563eb">from — the range</text>` +
+    `<text x="124" y="102" text-anchor="middle" font-family="${font}" font-size="12" fill="#64748b">member · 5 tuples in</text>` +
+    roster.map((t, i) => `<text x="124" y="${124 + i * 22}" text-anchor="middle" font-family="${font}" font-size="12" fill="#1e293b">${t}</text>`).join('') +
+    station(296, 216) +
+    `<text x="404" y="84" text-anchor="middle" font-family="${font}" font-size="12.5" font-weight="600" fill="#d97706">where — the gate</text>` +
+    `<text x="404" y="102" text-anchor="middle" font-family="${font}" font-size="12" fill="#64748b">city = 'Pune' · read once per row</text>` +
+    verdicts
+      .map((v, i) => {
+        const y = 124 + i * 22
+        const fill = v.pass ? '#059669' : '#64748b'
+        const weight = v.pass ? ' font-weight="600"' : ''
+        return (
+          `<text x="404" y="${y}" text-anchor="middle" font-family="${font}" font-size="12"${weight} fill="${fill}">${v.t}</text>` +
+          (v.pass ? '' : strike(404, y))
+        )
+      })
+      .join('') +
+    `<text x="404" y="232" text-anchor="middle" font-family="${font}" font-size="11.5" font-weight="600" fill="#334155">2 survive · 3 refused</text>` +
+    station(576, 168) +
+    `<text x="660" y="84" text-anchor="middle" font-family="${font}" font-size="12.5" font-weight="600" fill="#059669">select — the columns</text>` +
+    `<text x="660" y="102" text-anchor="middle" font-family="${font}" font-size="12" fill="#64748b">the name column only</text>` +
+    `<rect x="616" y="116" width="88" height="22" rx="4" fill="#7c3aed" fill-opacity="0.12" stroke="#7c3aed" stroke-width="1.2"/>` +
+    `<text x="660" y="131" text-anchor="middle" font-family="${font}" font-size="12" font-weight="600" fill="#7c3aed">name</text>` +
+    `<text x="660" y="166" text-anchor="middle" font-family="${font}" font-size="13" fill="#1e293b">Ana</text>` +
+    `<text x="660" y="190" text-anchor="middle" font-family="${font}" font-size="13" fill="#1e293b">Cara</text>` +
+    `<text x="660" y="232" text-anchor="middle" font-family="${font}" font-size="11.5" font-weight="600" fill="#334155">1 column out</text>` +
+    `<line x1="236" y1="160" x2="290" y2="160" stroke="#2563eb" stroke-width="1.6" marker-end="url(#db31qp-arr)"/>` +
+    `<text x="263" y="150" text-anchor="middle" font-family="${font}" font-size="11" fill="#334155">5 rows</text>` +
+    `<line x1="516" y1="160" x2="570" y2="160" stroke="#d97706" stroke-width="1.6" marker-end="url(#db31qp-arr)"/>` +
+    `<text x="543" y="150" text-anchor="middle" font-family="${font}" font-size="11" fill="#334155">2 rows</text>` +
+    `<rect x="16" y="288" width="728" height="40" rx="6" fill="#e2e8f0" fill-opacity="0.55" stroke="#94a3b8" stroke-width="1.0"/>` +
+    `<text x="380" y="304" text-anchor="middle" font-family="${font}" font-size="12" fill="#1e293b">the reading order — from sets the range · where keeps the rows that pass · select keeps the columns named</text>` +
+    `<text x="380" y="322" text-anchor="middle" font-family="${font}" font-size="12" fill="#64748b">the algebra mirrors: where is σ keeping 2 of 5 rows · select is π keeping 1 of 3 columns</text>` +
+    `<defs><marker id="db31qp-arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#334155"/></marker></defs>` +
+    `</svg>`
+  )
+}
+

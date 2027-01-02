@@ -1,0 +1,73 @@
+lesson_3.2
+{
+ "number": "3.2",
+ "title": "DDL and DML: CREATE, ALTER, DROP, INSERT, UPDATE, DELETE",
+ "id": "db-ddl-dml-census",
+ "prereq": [
+  "db-basic-structure-walked"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch3",
+  "cs-db-gate-s9"
+ ],
+ "concepts": [
+  "The schema-instance contract as the DDL/DML split",
+  "The seven-type census with the char/varchar and numeric-precision laws",
+  "The create-table walk with composite and foreign keys",
+  "The DML trio: insert, the insert-select, update, delete",
+  "Alter and drop: renovating and retiring the structure"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>callout>para>heading>para>para>para>figure>para>heading>para>para>table>callout>derivation>heading>para>algorithm>para>algorithm>para>example>heading>para>figure>para>heading>para>para>para>example>table>para>heading>para>para>para>figure>para>example>heading>para>para>table>para>exercises>para>heading>para>para>heading>quiz>exercises",
+ "blockCounts": {
+  "heading": 10,
+  "para": 28,
+  "callout": 2,
+  "figure": 3,
+  "table": 3,
+  "derivation": 1,
+  "algorithm": 2,
+  "example": 3,
+  "exercises": 2,
+  "quiz": 1
+ },
+ "svgAndImageHashes": [
+  "9d4fa15c80d7b50a",
+  "9bac4a75f04caac2",
+  "e2f42dc7cc63a495"
+ ],
+ "quizKeys": [
+  0,
+  3,
+  3,
+  4,
+  2
+ ],
+ "exerciseAnswers": [
+  "(i) 6 rows, sum 545; (ii) refused (the check guards the negative); (iii) 5 rows, sum 510",
+  "create table member (mid varchar(4), name varchar(20), city varchar(15), primary key (mid)) \u2014 every choice priced from the census evidence",
+  "DDL (schema grows) / DML (instance gains a row) / DDL (relation removed)",
+  "refused \u2014 24 characters exceed the declared ceiling of 15 (ceiling binds char and varchar alike)",
+  "create table screening (hall varchar(8), hour int, film varchar(20), day date, primary key (hall, hour, day))",
+  "660 (all five rows +30); 710 (only the 260 row doubles)",
+  "6 members; Pune 2, Delhi 2, Nashik 1, Surat 1; insert 1 lands, insert 2 refused (duplicate key), update moves Ana",
+  "refused \u2014 m9 exists in no member tuple; ch.2\u2019s m9 referential refusal now engine-enforced",
+  "schema: create and drop; instance: the inserts, the update, the delete; drop erases both together"
+ ],
+ "termNames": [],
+ "tableShapes": [
+  [
+   4,
+   6
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   4,
+   6
+  ]
+ ],
+ "words": 7380
+}

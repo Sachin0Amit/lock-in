@@ -1,0 +1,785 @@
+{
+ "chapter": {
+  "number": 3,
+  "slug": "sql-the-standard-voice",
+  "title": "SQL: the Standard Voice",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_3.1": {
+  "number": "3.1",
+  "title": "The Basic Structure Walked",
+  "id": "db-basic-structure-walked",
+  "prereq": [
+   "db-relations-tuples-keys",
+   "db-relational-algebra-proved"
+  ],
+  "sources": [
+   "cs-db-sks7e-ch3",
+   "cs-db-gate-s9"
+  ],
+  "concepts": [
+   "The transversal of languages: SQL next to the algebra",
+   "The single-relation walk: select, from, where",
+   "The bag honesty and the distinct discipline",
+   "The join and the rename: comma, as, the SQL-92 forms",
+   "The predicate extensions: like, order by, the set operations",
+   "The null honesty: three-valued logic at the where gate"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>callout>para>table>para>terms>heading>para>formula>figure>para>table>table>algorithm>table>para>para>algorithm>table>para>derivation>algorithm>table>para>algorithm>table>callout>example>para>heading>para>formula>para>callout>algorithm>figure>table>para>para>algorithm>para>para>callout>example>heading>para>algorithm>table>para>para>algorithm>table>para>algorithm>table>para>algorithm>table>para>callout>heading>para>para>figure>para>table>derivation>para>algorithm>callout>para>para>terms>callout>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 30,
+   "callout": 7,
+   "table": 13,
+   "terms": 2,
+   "formula": 2,
+   "figure": 3,
+   "algorithm": 11,
+   "derivation": 2,
+   "example": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "2af24b2c17e9cdd3",
+   "9440f728f384b856",
+   "7ebede20a681cf32"
+  ],
+  "quizKeys": [
+   0,
+   0,
+   1,
+   2,
+   3
+  ],
+  "exerciseAnswers": [
+   "(a) 5 rows; (b) 5 rows \u2014 the bag Pune 2, Delhi 2, Nashik 1; (c) 3 rows \u2014 Delhi, Nashik, Pune; the law is the bag-versus-set discipline, priced by the word distinct.",
+   "(a) Ana and Cara; (b) Ana, then Cara \u2014 where kept the rows, order by arranged them for display.",
+   "25 pairings \u2192 5 matches: Ana-Sahib, Bala-Ravan, Cara-Vastra, Cara-Ravan, Divya-Sahib; Esha drops (no loan row), Cara doubles (two loan rows).",
+   "(a) the two Ravan rows; (b) Bala and Cara; (c) Esha, Divya, Cara, Bala, Ana.",
+   "(a) {Delhi, Pune} \u2014 2 rows; (b) 4 rows; (c) {Sahib} \u2014 1 row; (d) {Ravan, Vastra} \u2014 2 rows.",
+   "(a) Farid drops \u2014 unknown; (b) Farid drops again \u2014 unknown; (c) city is null reads true and keeps him; the four tests read unknown, unknown, true, false."
+  ],
+  "termNames": [
+   "SQL",
+   "declarative query",
+   "data-definition language (DDL)",
+   "data-manipulation language (DML)",
+   "bag (multiset)",
+   "null",
+   "unknown",
+   "three-valued logic",
+   "is null / is not null"
+  ],
+  "tableShapes": [
+   [
+    3,
+    7
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    4,
+    6
+   ]
+  ]
+ },
+ "lesson_3.2": {
+  "number": "3.2",
+  "title": "DDL and DML: CREATE, ALTER, DROP, INSERT, UPDATE, DELETE",
+  "id": "db-ddl-dml-census",
+  "prereq": [
+   "db-basic-structure-walked"
+  ],
+  "sources": [
+   "cs-db-sks7e-ch3",
+   "cs-db-gate-s9"
+  ],
+  "concepts": [
+   "The schema-instance contract as the DDL/DML split",
+   "The seven-type census with the char/varchar and numeric-precision laws",
+   "The create-table walk with composite and foreign keys",
+   "The DML trio: insert, the insert-select, update, delete",
+   "Alter and drop: renovating and retiring the structure"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>callout>para>heading>para>para>para>figure>para>heading>para>para>table>callout>derivation>heading>para>algorithm>para>algorithm>para>example>heading>para>figure>para>heading>para>para>para>example>table>para>heading>para>para>para>figure>para>example>heading>para>para>table>para>exercises>para>heading>para>para>heading>quiz>exercises",
+  "blockCounts": {
+   "heading": 10,
+   "para": 28,
+   "callout": 2,
+   "figure": 3,
+   "table": 3,
+   "derivation": 1,
+   "algorithm": 2,
+   "example": 3,
+   "exercises": 2,
+   "quiz": 1
+  },
+  "svgAndImageHashes": [
+   "9d4fa15c80d7b50a",
+   "9bac4a75f04caac2",
+   "e2f42dc7cc63a495"
+  ],
+  "quizKeys": [
+   0,
+   3,
+   3,
+   4,
+   2
+  ],
+  "exerciseAnswers": [
+   "(i) 6 rows, sum 545; (ii) refused (the check guards the negative); (iii) 5 rows, sum 510",
+   "create table member (mid varchar(4), name varchar(20), city varchar(15), primary key (mid)) \u2014 every choice priced from the census evidence",
+   "DDL (schema grows) / DML (instance gains a row) / DDL (relation removed)",
+   "refused \u2014 24 characters exceed the declared ceiling of 15 (ceiling binds char and varchar alike)",
+   "create table screening (hall varchar(8), hour int, film varchar(20), day date, primary key (hall, hour, day))",
+   "660 (all five rows +30); 710 (only the 260 row doubles)",
+   "6 members; Pune 2, Delhi 2, Nashik 1, Surat 1; insert 1 lands, insert 2 refused (duplicate key), update moves Ana",
+   "refused \u2014 m9 exists in no member tuple; ch.2\u2019s m9 referential refusal now engine-enforced",
+   "schema: create and drop; instance: the inserts, the update, the delete; drop erases both together"
+  ],
+  "termNames": [],
+  "tableShapes": [
+   [
+    4,
+    6
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    4,
+    6
+   ]
+  ]
+ },
+ "lesson_3.3": {
+  "number": "3.3",
+  "title": "The Function Census: Math, Text, Date, Aggregates",
+  "id": "db-function-census",
+  "prereq": [
+   "db-ddl-dml-census"
+  ],
+  "sources": [
+   "cs-db-sks7e-ch3",
+   "cs-db-mysql-ref",
+   "cs-db-gate-s9"
+  ],
+  "concepts": [
+   "The toolbox: scalar versus aggregate functions",
+   "The math family: abs, round, ceil, floor, mod, power",
+   "The text family: concat, upper, length, substring, replace, trim",
+   "The date family: year, month, day, datediff, date_format, curdate",
+   "The aggregate five over the fee ledger, with the retention honesty"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>callout>para>para>para>terms>callout>heading>para>para>para>para>para>algorithm>table>para>algorithm>table>para>figure>heading>para>para>para>para>para>para>para>algorithm>table>example>heading>para>para>para>para>para>para>para>para>algorithm>table>figure>example>callout>terms>para>heading>para>para>table>para>para>para>para>table>algorithm>para>heading>para>para>para>para>callout>terms>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 40,
+   "callout": 4,
+   "terms": 3,
+   "algorithm": 5,
+   "table": 6,
+   "figure": 2,
+   "example": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "928c871d8e88f332",
+   "9cc4f3de049d6889"
+  ],
+  "quizKeys": [
+   1,
+   2,
+   3,
+   0,
+   1
+  ],
+  "exerciseAnswers": [
+   "40 \u00b7 103 \u00b7 3 \u00b7 2 \u00b7 1 \u00b7 1024; the computed column reads 90, 290, 100, 150, 30 with the stored amounts untouched.",
+   "\u2018Sahib disc\u2019 \u00b7 \u2018CLASSIC\u2019/\u2018classic\u2019 \u00b7 5 \u00b7 \u2018Vas\u2019 \u00b7 \u2018klassik\u2019 \u00b7 \u2018Ravan\u2019 \u2014 and the slice is one-based: positions 1, 2, 3.",
+   "2026, 3, 2 \u00b7 3 \u00b7 10 \u00b7 \u22123 \u00b7 \u201802/03\u2019 \u2014 and the two rows Sahib (m1) and Vastra (m3).",
+   "sum 510 \u00b7 count 5 \u00b7 avg 102 \u00b7 max 260 (m2\u2019s Ravan) \u00b7 min 0 (m4\u2019s Sahib) \u00b7 count(distinct mid) = 4 \u2014 m3\u2019s pair collapses.",
+   "sum 630 \u00b7 count 6 \u00b7 avg 105 \u00b7 max 260 \u00b7 min 0 \u00b7 count(distinct mid) 4 \u00b7 sum(distinct amount) 510 \u2014 the bag and the set diverge by exactly the duplicated 120.",
+   "The refusal is a timing clash \u2014 subquery or having instead; count(*) 5, count(amount) 4, sum 510 with the null skipped; coalesce(amount, 0) is the display guard."
+  ],
+  "termNames": [
+   "function",
+   "scalar function",
+   "aggregate function",
+   "argument",
+   "dialect",
+   "date literal",
+   "extractor",
+   "day gap",
+   "format code",
+   "clock function",
+   "aggregate function",
+   "bag operator",
+   "distinct inside an aggregate",
+   "null-skip",
+   "coalesce"
+  ],
+  "tableShapes": [
+   [
+    3,
+    6
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    3,
+    7
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    6
+   ]
+  ]
+ },
+ "lesson_3.4": {
+  "number": "3.4",
+  "title": "Aggregation, Grouping and Subqueries",
+  "id": "db-aggregation-grouping-subqueries",
+  "prereq": [
+   "db-function-census"
+  ],
+  "sources": [
+   "cs-db-sks7e-ch3",
+   "cs-db-gate-s9"
+  ],
+  "concepts": [
+   "Group by: the group-then-count discipline",
+   "The join-then-group pipe and the having gate",
+   "The nest: in, not in, exists, not exists, the scalar subquery",
+   "Some and all: the quantifier discipline",
+   "Derived tables and the with clause"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>callout>terms>para>heading>para>algorithm>table>para>callout>para>example>figure>para>para>algorithm>table>para>para>heading>para>algorithm>table>para>derivation>para>heading>para>para>para>terms>para>algorithm>table>para>algorithm>table>para>para>algorithm>table>callout>para>algorithm>table>para>para>algorithm>table>para>algorithm>table>callout>example>figure>para>heading>para>para>algorithm>table>algorithm>table>para>para>heading>para>para>algorithm>table>equation>para>para>callout>para>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 36,
+   "callout": 5,
+   "terms": 2,
+   "algorithm": 12,
+   "table": 12,
+   "example": 2,
+   "figure": 2,
+   "derivation": 1,
+   "equation": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "62ec01b71a64105a",
+   "83825cb279d27a82"
+  ],
+  "quizKeys": [
+   2,
+   0,
+   3,
+   4,
+   4
+  ],
+  "exerciseAnswers": [
+   "city \u2192 count(*): Pune 2, Delhi 2, Nashik 1 \u2014 three piles, conserved at 2 + 2 + 1 = 5.",
+   "city \u2192 sum(amount): Pune 250, Delhi 260, Nashik 0 \u2014 Esha absent for want of a pair; Nashik present with an honest zero.",
+   "The cities with more than one member: Delhi and Pune \u2014 Nashik\u2019s group of 1 refused at the having gate.",
+   "exists \u2192 Ana, Bala, Cara, Divya (4 borrowers); not exists \u2192 Esha; count(distinct mid) over loan = 4 agrees with both.",
+   "The survivors: (Sahib, 120) and (Ravan, 260) \u2014 the film set {Ravan, Sahib}, both amounts above the frozen threshold 102.",
+   "The average per-city debt is 170 (= 510/3) \u2014 not the ledger\u2019s 102 (= 510/5): averaging the three piles divides by three cities, not five fines."
+  ],
+  "termNames": [
+   "aggregate function",
+   "grouping",
+   "group",
+   "group by clause",
+   "group-then-count discipline",
+   "subquery (nested query)",
+   "inner query / outer query",
+   "uncorrelated subquery",
+   "correlated subquery",
+   "correlation name (alias)",
+   "scalar subquery"
+  ],
+  "tableShapes": [
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    3
+   ]
+  ]
+ },
+ "lesson_3.5": {
+  "number": "3.5",
+  "title": "Views, Constraints and Authorization",
+  "id": "db-views-constraints-authorization",
+  "prereq": [
+   "db-aggregation-grouping-subqueries"
+  ],
+  "sources": [
+   "cs-db-sks7e-ch3",
+   "cs-db-sks7e-ch4-5",
+   "cs-db-gate-s9"
+  ],
+  "concepts": [
+   "The view: a stored query worn as a table",
+   "The view-update honesty and views for security",
+   "The five-family constraint census",
+   "The cascade arithmetic: cascade, set null, restrict",
+   "The privilege census: grant, revoke, roles"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>callout>heading>para>para>figure>para>heading>para>para>example>para>para>heading>para>para>para>table>heading>para>para>figure>example>example>heading>para>para>para>para>para>heading>para>para>figure>para>para>para>para>para>para>heading>para>para>heading>quiz>exercises",
+  "blockCounts": {
+   "heading": 9,
+   "para": 29,
+   "callout": 1,
+   "figure": 3,
+   "example": 3,
+   "table": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "078092734e2dd833",
+   "fe8214e5c17ac244",
+   "dbf0a08bd9de9c12"
+  ],
+  "quizKeys": [
+   2,
+   4,
+   1,
+   4,
+   0
+  ],
+  "exerciseAnswers": [
+   "not null; primary key; foreign key; unique; check \u2014 with mid not null, the loan pair key, the member reference, the name-city uniqueness and the non-negative amount",
+   "the member select runs; the member insert and the loan select are both refused",
+   "the window select runs; the base-table select and the view update are both refused",
+   "neither insert is refused \u2014 distinct pairs; a second (\"Ana Kulkarni\", \"Pune\") would be refused",
+   "create view pune_members as select mid, name from member where city = \"Pune\"; grant select on pune_members to statdesk",
+   "the grants are independent catalog entries \u2014 the window grant survives, and the layered defense stands",
+   "cascade 3 rows die; set null 1 dies and 2 survive (the loan with a null mid); restrict refuses the delete",
+   "select; then select plus the re-grant right; then the revoke with cascade strips the clerk and every branch the clerk granted",
+   "unique binds the PAIR \u2014 Ana-Pune + Ana-Nashik coexist, Ana-Pune twice refused; the primary key is identification: uniqueness plus no nulls",
+   "the select runs (4 rows, Divya\u2019s zero row behind the frame); the update is refused \u2014 no update privilege"
+  ],
+  "termNames": [],
+  "tableShapes": [
+   [
+    4,
+    5
+   ]
+  ]
+ },
+ "lesson_3.6": {
+  "number": "3.6",
+  "title": "Stored Procedures, Triggers and the SQL-Injection Risk",
+  "id": "db-procedures-triggers-injection",
+  "prereq": [
+   "db-views-constraints-authorization"
+  ],
+  "sources": [
+   "cs-db-sks7e-ch3",
+   "cs-db-sks7e-ch4-5",
+   "cs-db-owasp",
+   "cs-db-gate-s9"
+  ],
+  "concepts": [
+   "Functions and procedures: the stored logic",
+   "The add_fine walk and the function-versus-procedure split",
+   "Triggers: event, condition, action, begin atomic",
+   "The quote-break: the injection tautology priced at 5 rows",
+   "The defense census: parameterize, procedure, least privilege, validate"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>heading>para>para>para>figure>example>heading>para>para>example>para>para>heading>para>para>para>figure>para>heading>para>para>figure>example>heading>para>para>para>para>para>para>heading>para>para>figure>table>para>para>example>para>derivation>para>heading>para>para>heading>quiz>exercises>para",
+  "blockCounts": {
+   "heading": 9,
+   "para": 30,
+   "figure": 4,
+   "example": 4,
+   "table": 1,
+   "derivation": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "45c59996dc667c49",
+   "14a770fccfe512de",
+   "c320b3e0ebb3808f",
+   "9a79f9d0ba11c960"
+  ],
+  "quizKeys": [
+   4,
+   2,
+   3,
+   1,
+   0
+  ],
+  "exerciseAnswers": [
+   "function returns a value (fees_total \u2192 510, usable in select); procedure performs work (add_fine, called standalone)",
+   "event: insert on loan; condition: every inserted row; action: the atomic zero-fee insert",
+   "3 firings, 3 zero-fee rows; a failed third insert costs only its own firing \u2014 the first two stand",
+   "allows the call with values; refuses ledger reads and direct writes \u2014 the signature is the whole surface",
+   "string-built: the drop executes; parameterized: the input is an inert name value matching nobody",
+   "the check is the right home for the promise; the trigger earns its place only for clamp/log/veto behavior the constraint cannot express",
+   "prepare the two-lane structure, ship the values through the lanes; the quote-break becomes an inert name matching nobody",
+   "two firings, two zero-fee rows; the deny-list breaks honest names and misses unlisted tricks \u2014 the wall is structural",
+   "five false verdicts, an empty result \u2014 the tautology cannot form in the lane grammar"
+  ],
+  "termNames": [],
+  "tableShapes": [
+   [
+    3,
+    4
+   ]
+  ]
+ },
+ "lesson_3.7": {
+  "number": "3.7",
+  "title": "The Craft Census: Queries Written",
+  "id": "db-craft-census-queries-written",
+  "prereq": [
+   "db-procedures-triggers-injection"
+  ],
+  "sources": [
+   "cs-db-sks7e-ch3",
+   "cs-db-gate-s9"
+  ],
+  "concepts": [
+   "The craft census: English to SQL to result to shape",
+   "The single-relation set walked",
+   "The multi-relation set: joins, roll-ups, the 170-versus-102 denominator",
+   "The five-step discipline and the four standing traps",
+   "The register re-printed and the GATE lens"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>terms>table>table>table>table>para>figure>callout>heading>para>para>algorithm>table>derivation>para>para>algorithm>table>para>algorithm>table>para>algorithm>table>example>callout>para>heading>para>para>algorithm>table>table>para>algorithm>table>para>algorithm>table>para>para>derivation>formula>algorithm>table>example>heading>para>list>algorithm>para>figure>para>table>callout>para>heading>para>table>para>callout>para>para>callout>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 25,
+   "terms": 1,
+   "table": 15,
+   "figure": 2,
+   "callout": 5,
+   "algorithm": 9,
+   "derivation": 2,
+   "example": 2,
+   "formula": 1,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "b435bb71e0d5ea8c",
+   "ea7c37ad3b398df7"
+  ],
+  "quizKeys": [
+   3,
+   2,
+   3,
+   0,
+   4
+  ],
+  "exerciseAnswers": [
+   "(a) Ana, Divya \u2014 2 rows; (b) Delhi, Pune \u2014 2 rows; (c) Beta \u2014 1 row; the shapes: join with a row gate, group with a group gate, plain filter.",
+   "(a) unknown column \u2014 join loan first; the fix returns Ana and Divya. (b) aggregate in where \u2014 move it to having; the fix returns Pune and Delhi.",
+   "Bala, Ravan, 260 \u2014 via the equality nest where amount = (select max(amount) from fee) joined back to member; the greater-than-avg form answers the above-average set instead.",
+   "Delhi 260 \u00b7 Nashik 0 \u00b7 Pune 250; the average city debt 170 = 510 \u00f7 3; avg(amount) answers 102 = 510 \u00f7 5 \u2014 average per row, a different question.",
+   "Cara \u2014 select name from member where mid in (select mid from loan group by mid having count(*) = 2); the equality states the question the English asked.",
+   "Esha is missed \u2014 no loan rows, no group; the correlated count form or the left-join count(loan.mid) form both return Ana, Bala, Divya and Esha.",
+   "The piles: Pune 250, Delhi 260, Nashik 0 \u2014 conservation holds at 510; the city average is 170 (510 \u00f7 3) and the row average 102 (510 \u00f7 5) is the decoy; 170 answers the question."
+  ],
+  "termNames": [
+   "craft",
+   "predict-the-output",
+   "find-the-bug",
+   "query shape",
+   "verification"
+  ],
+  "tableShapes": [
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    8
+   ]
+  ]
+ },
+ "lesson_3.R": {
+  "number": "3.R",
+  "title": "Unit 3 Completion Review",
+  "id": "db-unit-3-completion-review",
+  "prereq": [
+   "db-craft-census-queries-written"
+  ],
+  "sources": [
+   "cs-db-sks7e-ch3",
+   "cs-db-gate-s9"
+  ],
+  "concepts": [
+   "The chapter recited seat by seat with the pinned witnesses",
+   "The concept map: eight stations, seven named edges",
+   "The cousin census and the dependency boards",
+   "The exam lens and the craft census re-printed",
+   "The ch.4 E-R doorstep"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>para>para>table>algorithm>para>para>table>para>para>table>para>para>table>callout>para>para>table>para>para>table>para>para>algorithm>table>table>example>table>callout>heading>para>figure>para>para>para>example>list>callout>heading>para>para>equation>para>equation>derivation>para>algorithm>equation>terms>callout>heading>para>para>figure>para>heading>para>para>para>callout>heading>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 32,
+   "table": 9,
+   "algorithm": 3,
+   "callout": 5,
+   "example": 2,
+   "figure": 2,
+   "list": 1,
+   "equation": 3,
+   "derivation": 1,
+   "terms": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "2d0b644ad6ca94d3",
+   "e7ddb843edb80ab1"
+  ],
+  "quizKeys": [
+   4,
+   1,
+   1,
+   3,
+   0
+  ],
+  "exerciseAnswers": [
+   "5 \u00b7 the bag 5 (2-2-1) \u00b7 distinct 3 \u00b7 {Ana, Cara} \u00b7 like 1 and 2 \u00b7 the sort and {Delhi, Pune} and {Sahib} as pinned \u00b7 the null drops from both arms.",
+   "7 types \u00b7 7 spaces \u00b7 44.5 yes, 444.5 no \u00b7 the keyed declarations \u00b7 6 tuples, the duplicate refused, 2 zero rows, [70, 120], 4 remain, 4 columns, the relation gone.",
+   "the six math calls \u00b7 the six text calls \u00b7 2026/3/2 \u00b7 3 \u00b7 10 \u00b7 02/03 \u00b7 avg 102 \u00b7 sum 510 \u00b7 max 260 \u00b7 min 0 \u00b7 count 5 \u00b7 count(distinct) 4 \u00b7 the 120-again walk: avg 105.",
+   "piles 2-2-1 \u00b7 fees 250/260/0 \u00b7 having keeps two \u00b7 {Ravan, Sahib} \u00b7 {Sahib, Vastra} \u00b7 {Esha} twice \u00b7 exists 4 \u00b7 > all empty \u00b7 > some the four nonzero.",
+   "3 rows die together under cascade; set null leaves the loan row alive with a null mid; unique and check hold on the pinned instance.",
+   "the call seats the 6th row (510 \u2192 580); the trigger fires once for (m5, Gulaab, 0); the tautology leaks 5 rows \u2014 the parameterized wall and least privilege stop the class, not the instance.",
+   "{Ana, Divya} \u00b7 {Delhi, Pune} \u00b7 Ravan at 260 \u00b7 the city average 170, not 102.",
+   "Ila, Kiran \u2014 5 candidates, 2 survivors, both Pune; the new c5 row means nobody drops where Esha dropped.",
+   "Restudy 3.1 \u2192 3.2 \u2192 3.5 in dependency order; 3.3 and 3.4 wait this pass.",
+   "\u03c0 over \u03c3 \u2192 2; \u22c8 then the grouping \u2192 250/260/0 with Esha dropped; the difference \u2192 {m5} \u2014 three bloodlines, three accents, one algebra.",
+   "S9\u2019s SQL rung served whole by the seven seats; the doorstep is chapter 4\u2019s E-R design \u2014 the schema before the queries."
+  ],
+  "termNames": [
+   "query pipe",
+   "bag (multiset)",
+   "DDL / DML",
+   "group-then-count",
+   "virtual relation",
+   "trigger",
+   "tautology",
+   "parameterized query"
+  ],
+  "tableShapes": [
+   [
+    2,
+    10
+   ],
+   [
+    2,
+    9
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    2,
+    7
+   ],
+   [
+    2,
+    7
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    3,
+    7
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "3.1": 10704,
+  "3.2": 7380,
+  "3.3": 10279,
+  "3.4": 10289,
+  "3.5": 7094,
+  "3.6": 7126,
+  "3.7": 10697,
+  "3.R": 12824
+ }
+}

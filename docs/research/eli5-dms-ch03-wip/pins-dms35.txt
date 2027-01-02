@@ -1,0 +1,65 @@
+lesson_3.5
+{
+ "number": "3.5",
+ "title": "Views, Constraints and Authorization",
+ "id": "db-views-constraints-authorization",
+ "prereq": [
+  "db-aggregation-grouping-subqueries"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch3",
+  "cs-db-sks7e-ch4-5",
+  "cs-db-gate-s9"
+ ],
+ "concepts": [
+  "The view: a stored query worn as a table",
+  "The view-update honesty and views for security",
+  "The five-family constraint census",
+  "The cascade arithmetic: cascade, set null, restrict",
+  "The privilege census: grant, revoke, roles"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>callout>heading>para>para>figure>para>heading>para>para>example>para>para>heading>para>para>para>table>heading>para>para>figure>example>example>heading>para>para>para>para>para>heading>para>para>figure>para>para>para>para>para>para>heading>para>para>heading>quiz>exercises",
+ "blockCounts": {
+  "heading": 9,
+  "para": 29,
+  "callout": 1,
+  "figure": 3,
+  "example": 3,
+  "table": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "078092734e2dd833",
+  "fe8214e5c17ac244",
+  "dbf0a08bd9de9c12"
+ ],
+ "quizKeys": [
+  2,
+  4,
+  1,
+  4,
+  0
+ ],
+ "exerciseAnswers": [
+  "not null; primary key; foreign key; unique; check \u2014 with mid not null, the loan pair key, the member reference, the name-city uniqueness and the non-negative amount",
+  "the member select runs; the member insert and the loan select are both refused",
+  "the window select runs; the base-table select and the view update are both refused",
+  "neither insert is refused \u2014 distinct pairs; a second (\"Ana Kulkarni\", \"Pune\") would be refused",
+  "create view pune_members as select mid, name from member where city = \"Pune\"; grant select on pune_members to statdesk",
+  "the grants are independent catalog entries \u2014 the window grant survives, and the layered defense stands",
+  "cascade 3 rows die; set null 1 dies and 2 survive (the loan with a null mid); restrict refuses the delete",
+  "select; then select plus the re-grant right; then the revoke with cascade strips the clerk and every branch the clerk granted",
+  "unique binds the PAIR \u2014 Ana-Pune + Ana-Nashik coexist, Ana-Pune twice refused; the primary key is identification: uniqueness plus no nulls",
+  "the select runs (4 rows, Divya\u2019s zero row behind the frame); the update is refused \u2014 no update privilege"
+ ],
+ "termNames": [],
+ "tableShapes": [
+  [
+   4,
+   5
+  ]
+ ],
+ "words": 7094
+}

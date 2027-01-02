@@ -1,0 +1,66 @@
+lesson_3.6
+{
+ "number": "3.6",
+ "title": "Stored Procedures, Triggers and the SQL-Injection Risk",
+ "id": "db-procedures-triggers-injection",
+ "prereq": [
+  "db-views-constraints-authorization"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch3",
+  "cs-db-sks7e-ch4-5",
+  "cs-db-owasp",
+  "cs-db-gate-s9"
+ ],
+ "concepts": [
+  "Functions and procedures: the stored logic",
+  "The add_fine walk and the function-versus-procedure split",
+  "Triggers: event, condition, action, begin atomic",
+  "The quote-break: the injection tautology priced at 5 rows",
+  "The defense census: parameterize, procedure, least privilege, validate"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>heading>para>para>para>figure>example>heading>para>para>example>para>para>heading>para>para>para>figure>para>heading>para>para>figure>example>heading>para>para>para>para>para>para>heading>para>para>figure>table>para>para>example>para>derivation>para>heading>para>para>heading>quiz>exercises>para",
+ "blockCounts": {
+  "heading": 9,
+  "para": 30,
+  "figure": 4,
+  "example": 4,
+  "table": 1,
+  "derivation": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "45c59996dc667c49",
+  "14a770fccfe512de",
+  "c320b3e0ebb3808f",
+  "9a79f9d0ba11c960"
+ ],
+ "quizKeys": [
+  4,
+  2,
+  3,
+  1,
+  0
+ ],
+ "exerciseAnswers": [
+  "function returns a value (fees_total \u2192 510, usable in select); procedure performs work (add_fine, called standalone)",
+  "event: insert on loan; condition: every inserted row; action: the atomic zero-fee insert",
+  "3 firings, 3 zero-fee rows; a failed third insert costs only its own firing \u2014 the first two stand",
+  "allows the call with values; refuses ledger reads and direct writes \u2014 the signature is the whole surface",
+  "string-built: the drop executes; parameterized: the input is an inert name value matching nobody",
+  "the check is the right home for the promise; the trigger earns its place only for clamp/log/veto behavior the constraint cannot express",
+  "prepare the two-lane structure, ship the values through the lanes; the quote-break becomes an inert name matching nobody",
+  "two firings, two zero-fee rows; the deny-list breaks honest names and misses unlisted tricks \u2014 the wall is structural",
+  "five false verdicts, an empty result \u2014 the tautology cannot form in the lane grammar"
+ ],
+ "termNames": [],
+ "tableShapes": [
+  [
+   3,
+   4
+  ]
+ ],
+ "words": 7126
+}

@@ -1,0 +1,127 @@
+lesson_3.7
+{
+ "number": "3.7",
+ "title": "The Craft Census: Queries Written",
+ "id": "db-craft-census-queries-written",
+ "prereq": [
+  "db-procedures-triggers-injection"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch3",
+  "cs-db-gate-s9"
+ ],
+ "concepts": [
+  "The craft census: English to SQL to result to shape",
+  "The single-relation set walked",
+  "The multi-relation set: joins, roll-ups, the 170-versus-102 denominator",
+  "The five-step discipline and the four standing traps",
+  "The register re-printed and the GATE lens"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>terms>table>table>table>table>para>figure>callout>heading>para>para>algorithm>table>derivation>para>para>algorithm>table>para>algorithm>table>para>algorithm>table>example>callout>para>heading>para>para>algorithm>table>table>para>algorithm>table>para>algorithm>table>para>para>derivation>formula>algorithm>table>example>heading>para>list>algorithm>para>figure>para>table>callout>para>heading>para>table>para>callout>para>para>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 25,
+  "terms": 1,
+  "table": 15,
+  "figure": 2,
+  "callout": 5,
+  "algorithm": 9,
+  "derivation": 2,
+  "example": 2,
+  "formula": 1,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "b435bb71e0d5ea8c",
+  "ea7c37ad3b398df7"
+ ],
+ "quizKeys": [
+  3,
+  2,
+  3,
+  0,
+  4
+ ],
+ "exerciseAnswers": [
+  "(a) Ana, Divya \u2014 2 rows; (b) Delhi, Pune \u2014 2 rows; (c) Beta \u2014 1 row; the shapes: join with a row gate, group with a group gate, plain filter.",
+  "(a) unknown column \u2014 join loan first; the fix returns Ana and Divya. (b) aggregate in where \u2014 move it to having; the fix returns Pune and Delhi.",
+  "Bala, Ravan, 260 \u2014 via the equality nest where amount = (select max(amount) from fee) joined back to member; the greater-than-avg form answers the above-average set instead.",
+  "Delhi 260 \u00b7 Nashik 0 \u00b7 Pune 250; the average city debt 170 = 510 \u00f7 3; avg(amount) answers 102 = 510 \u00f7 5 \u2014 average per row, a different question.",
+  "Cara \u2014 select name from member where mid in (select mid from loan group by mid having count(*) = 2); the equality states the question the English asked.",
+  "Esha is missed \u2014 no loan rows, no group; the correlated count form or the left-join count(loan.mid) form both return Ana, Bala, Divya and Esha.",
+  "The piles: Pune 250, Delhi 260, Nashik 0 \u2014 conservation holds at 510; the city average is 170 (510 \u00f7 3) and the row average 102 (510 \u00f7 5) is the decoy; 170 answers the question."
+ ],
+ "termNames": [
+  "craft",
+  "predict-the-output",
+  "find-the-bug",
+  "query shape",
+  "verification"
+ ],
+ "tableShapes": [
+  [
+   3,
+   5
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   2,
+   2
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   2,
+   2
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   1,
+   1
+  ],
+  [
+   1,
+   1
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   1,
+   1
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   4,
+   8
+  ]
+ ],
+ "words": 10697
+}

@@ -1,0 +1,110 @@
+lesson_3.R
+{
+ "number": "3.R",
+ "title": "Unit 3 Completion Review",
+ "id": "db-unit-3-completion-review",
+ "prereq": [
+  "db-craft-census-queries-written"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch3",
+  "cs-db-gate-s9"
+ ],
+ "concepts": [
+  "The chapter recited seat by seat with the pinned witnesses",
+  "The concept map: eight stations, seven named edges",
+  "The cousin census and the dependency boards",
+  "The exam lens and the craft census re-printed",
+  "The ch.4 E-R doorstep"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>para>para>table>algorithm>para>para>table>para>para>table>para>para>table>callout>para>para>table>para>para>table>para>para>algorithm>table>table>example>table>callout>heading>para>figure>para>para>para>example>list>callout>heading>para>para>equation>para>equation>derivation>para>algorithm>equation>terms>callout>heading>para>para>figure>para>heading>para>para>para>callout>heading>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 32,
+  "table": 9,
+  "algorithm": 3,
+  "callout": 5,
+  "example": 2,
+  "figure": 2,
+  "list": 1,
+  "equation": 3,
+  "derivation": 1,
+  "terms": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "2d0b644ad6ca94d3",
+  "e7ddb843edb80ab1"
+ ],
+ "quizKeys": [
+  4,
+  1,
+  1,
+  3,
+  0
+ ],
+ "exerciseAnswers": [
+  "5 \u00b7 the bag 5 (2-2-1) \u00b7 distinct 3 \u00b7 {Ana, Cara} \u00b7 like 1 and 2 \u00b7 the sort and {Delhi, Pune} and {Sahib} as pinned \u00b7 the null drops from both arms.",
+  "7 types \u00b7 7 spaces \u00b7 44.5 yes, 444.5 no \u00b7 the keyed declarations \u00b7 6 tuples, the duplicate refused, 2 zero rows, [70, 120], 4 remain, 4 columns, the relation gone.",
+  "the six math calls \u00b7 the six text calls \u00b7 2026/3/2 \u00b7 3 \u00b7 10 \u00b7 02/03 \u00b7 avg 102 \u00b7 sum 510 \u00b7 max 260 \u00b7 min 0 \u00b7 count 5 \u00b7 count(distinct) 4 \u00b7 the 120-again walk: avg 105.",
+  "piles 2-2-1 \u00b7 fees 250/260/0 \u00b7 having keeps two \u00b7 {Ravan, Sahib} \u00b7 {Sahib, Vastra} \u00b7 {Esha} twice \u00b7 exists 4 \u00b7 > all empty \u00b7 > some the four nonzero.",
+  "3 rows die together under cascade; set null leaves the loan row alive with a null mid; unique and check hold on the pinned instance.",
+  "the call seats the 6th row (510 \u2192 580); the trigger fires once for (m5, Gulaab, 0); the tautology leaks 5 rows \u2014 the parameterized wall and least privilege stop the class, not the instance.",
+  "{Ana, Divya} \u00b7 {Delhi, Pune} \u00b7 Ravan at 260 \u00b7 the city average 170, not 102.",
+  "Ila, Kiran \u2014 5 candidates, 2 survivors, both Pune; the new c5 row means nobody drops where Esha dropped.",
+  "Restudy 3.1 \u2192 3.2 \u2192 3.5 in dependency order; 3.3 and 3.4 wait this pass.",
+  "\u03c0 over \u03c3 \u2192 2; \u22c8 then the grouping \u2192 250/260/0 with Esha dropped; the difference \u2192 {m5} \u2014 three bloodlines, three accents, one algebra.",
+  "S9\u2019s SQL rung served whole by the seven seats; the doorstep is chapter 4\u2019s E-R design \u2014 the schema before the queries."
+ ],
+ "termNames": [
+  "query pipe",
+  "bag (multiset)",
+  "DDL / DML",
+  "group-then-count",
+  "virtual relation",
+  "trigger",
+  "tautology",
+  "parameterized query"
+ ],
+ "tableShapes": [
+  [
+   2,
+   10
+  ],
+  [
+   2,
+   9
+  ],
+  [
+   2,
+   4
+  ],
+  [
+   2,
+   8
+  ],
+  [
+   2,
+   7
+  ],
+  [
+   2,
+   7
+  ],
+  [
+   2,
+   2
+  ],
+  [
+   2,
+   8
+  ],
+  [
+   3,
+   7
+  ]
+ ],
+ "words": 12824
+}

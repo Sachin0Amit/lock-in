@@ -1,0 +1,19 @@
+
+export const chapter3: Chapter = {
+  number: 3,
+  slug: 'sql-the-standard-voice',
+  title: 'SQL: the Standard Voice',
+  summary: 'The industry\u2019s language from data definition to the query craft: basic structure (select-from-where walked honestly), the DDL/DML/DQL split priced on MySQL (CREATE TABLE, DROP, ALTER with the data-type census; INSERT, UPDATE, DELETE), the function census (math, text, date and the aggregates \u2014 GROUP BY, HAVING, ORDER BY), joins, set operations, null values\u2019 three-valued discipline, nested subqueries (correlated and not), views, integrity constraints and authorization, stored procedures, functions and triggers with the SQL-injection risk named (Cybersecurity cross-referenced), and indexes declared in SQL.',
+  status: 'complete',
+  lessons: [
+  lesson31,
+  lesson32,
+  lesson33,
+  lesson34,
+  lesson35,
+  lesson36,
+  lesson37,
+  lesson3R
+  ],
+  plannedLessons: [],
+}

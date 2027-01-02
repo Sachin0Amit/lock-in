@@ -1,0 +1,119 @@
+lesson_3.4
+{
+ "number": "3.4",
+ "title": "Aggregation, Grouping and Subqueries",
+ "id": "db-aggregation-grouping-subqueries",
+ "prereq": [
+  "db-function-census"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch3",
+  "cs-db-gate-s9"
+ ],
+ "concepts": [
+  "Group by: the group-then-count discipline",
+  "The join-then-group pipe and the having gate",
+  "The nest: in, not in, exists, not exists, the scalar subquery",
+  "Some and all: the quantifier discipline",
+  "Derived tables and the with clause"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>callout>terms>para>heading>para>algorithm>table>para>callout>para>example>figure>para>para>algorithm>table>para>para>heading>para>algorithm>table>para>derivation>para>heading>para>para>para>terms>para>algorithm>table>para>algorithm>table>para>para>algorithm>table>callout>para>algorithm>table>para>para>algorithm>table>para>algorithm>table>callout>example>figure>para>heading>para>para>algorithm>table>algorithm>table>para>para>heading>para>para>algorithm>table>equation>para>para>callout>para>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 36,
+  "callout": 5,
+  "terms": 2,
+  "algorithm": 12,
+  "table": 12,
+  "example": 2,
+  "figure": 2,
+  "derivation": 1,
+  "equation": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "62ec01b71a64105a",
+  "83825cb279d27a82"
+ ],
+ "quizKeys": [
+  2,
+  0,
+  3,
+  4,
+  4
+ ],
+ "exerciseAnswers": [
+  "city \u2192 count(*): Pune 2, Delhi 2, Nashik 1 \u2014 three piles, conserved at 2 + 2 + 1 = 5.",
+  "city \u2192 sum(amount): Pune 250, Delhi 260, Nashik 0 \u2014 Esha absent for want of a pair; Nashik present with an honest zero.",
+  "The cities with more than one member: Delhi and Pune \u2014 Nashik\u2019s group of 1 refused at the having gate.",
+  "exists \u2192 Ana, Bala, Cara, Divya (4 borrowers); not exists \u2192 Esha; count(distinct mid) over loan = 4 agrees with both.",
+  "The survivors: (Sahib, 120) and (Ravan, 260) \u2014 the film set {Ravan, Sahib}, both amounts above the frozen threshold 102.",
+  "The average per-city debt is 170 (= 510/3) \u2014 not the ledger\u2019s 102 (= 510/5): averaging the three piles divides by three cities, not five fines."
+ ],
+ "termNames": [
+  "aggregate function",
+  "grouping",
+  "group",
+  "group by clause",
+  "group-then-count discipline",
+  "subquery (nested query)",
+  "inner query / outer query",
+  "uncorrelated subquery",
+  "correlated subquery",
+  "correlation name (alias)",
+  "scalar subquery"
+ ],
+ "tableShapes": [
+  [
+   2,
+   3
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   2,
+   2
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   1,
+   1
+  ],
+  [
+   1,
+   4
+  ],
+  [
+   1,
+   1
+  ],
+  [
+   2,
+   2
+  ],
+  [
+   2,
+   0
+  ],
+  [
+   2,
+   4
+  ],
+  [
+   2,
+   3
+  ]
+ ],
+ "words": 10289
+}

@@ -1,0 +1,98 @@
+lesson_3.3
+{
+ "number": "3.3",
+ "title": "The Function Census: Math, Text, Date, Aggregates",
+ "id": "db-function-census",
+ "prereq": [
+  "db-ddl-dml-census"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch3",
+  "cs-db-mysql-ref",
+  "cs-db-gate-s9"
+ ],
+ "concepts": [
+  "The toolbox: scalar versus aggregate functions",
+  "The math family: abs, round, ceil, floor, mod, power",
+  "The text family: concat, upper, length, substring, replace, trim",
+  "The date family: year, month, day, datediff, date_format, curdate",
+  "The aggregate five over the fee ledger, with the retention honesty"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>callout>para>para>para>terms>callout>heading>para>para>para>para>para>algorithm>table>para>algorithm>table>para>figure>heading>para>para>para>para>para>para>para>algorithm>table>example>heading>para>para>para>para>para>para>para>para>algorithm>table>figure>example>callout>terms>para>heading>para>para>table>para>para>para>para>table>algorithm>para>heading>para>para>para>para>callout>terms>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 40,
+  "callout": 4,
+  "terms": 3,
+  "algorithm": 5,
+  "table": 6,
+  "figure": 2,
+  "example": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "928c871d8e88f332",
+  "9cc4f3de049d6889"
+ ],
+ "quizKeys": [
+  1,
+  2,
+  3,
+  0,
+  1
+ ],
+ "exerciseAnswers": [
+  "40 \u00b7 103 \u00b7 3 \u00b7 2 \u00b7 1 \u00b7 1024; the computed column reads 90, 290, 100, 150, 30 with the stored amounts untouched.",
+  "\u2018Sahib disc\u2019 \u00b7 \u2018CLASSIC\u2019/\u2018classic\u2019 \u00b7 5 \u00b7 \u2018Vas\u2019 \u00b7 \u2018klassik\u2019 \u00b7 \u2018Ravan\u2019 \u2014 and the slice is one-based: positions 1, 2, 3.",
+  "2026, 3, 2 \u00b7 3 \u00b7 10 \u00b7 \u22123 \u00b7 \u201802/03\u2019 \u2014 and the two rows Sahib (m1) and Vastra (m3).",
+  "sum 510 \u00b7 count 5 \u00b7 avg 102 \u00b7 max 260 (m2\u2019s Ravan) \u00b7 min 0 (m4\u2019s Sahib) \u00b7 count(distinct mid) = 4 \u2014 m3\u2019s pair collapses.",
+  "sum 630 \u00b7 count 6 \u00b7 avg 105 \u00b7 max 260 \u00b7 min 0 \u00b7 count(distinct mid) 4 \u00b7 sum(distinct amount) 510 \u2014 the bag and the set diverge by exactly the duplicated 120.",
+  "The refusal is a timing clash \u2014 subquery or having instead; count(*) 5, count(amount) 4, sum 510 with the null skipped; coalesce(amount, 0) is the display guard."
+ ],
+ "termNames": [
+  "function",
+  "scalar function",
+  "aggregate function",
+  "argument",
+  "dialect",
+  "date literal",
+  "extractor",
+  "day gap",
+  "format code",
+  "clock function",
+  "aggregate function",
+  "bag operator",
+  "distinct inside an aggregate",
+  "null-skip",
+  "coalesce"
+ ],
+ "tableShapes": [
+  [
+   3,
+   6
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   8
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   3,
+   6
+  ]
+ ],
+ "words": 10279
+}

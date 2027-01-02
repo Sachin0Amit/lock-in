@@ -1,0 +1,124 @@
+lesson_3.1
+{
+ "number": "3.1",
+ "title": "The Basic Structure Walked",
+ "id": "db-basic-structure-walked",
+ "prereq": [
+  "db-relations-tuples-keys",
+  "db-relational-algebra-proved"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch3",
+  "cs-db-gate-s9"
+ ],
+ "concepts": [
+  "The transversal of languages: SQL next to the algebra",
+  "The single-relation walk: select, from, where",
+  "The bag honesty and the distinct discipline",
+  "The join and the rename: comma, as, the SQL-92 forms",
+  "The predicate extensions: like, order by, the set operations",
+  "The null honesty: three-valued logic at the where gate"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>callout>para>table>para>terms>heading>para>formula>figure>para>table>table>algorithm>table>para>para>algorithm>table>para>derivation>algorithm>table>para>algorithm>table>callout>example>para>heading>para>formula>para>callout>algorithm>figure>table>para>para>algorithm>para>para>callout>example>heading>para>algorithm>table>para>para>algorithm>table>para>algorithm>table>para>algorithm>table>para>callout>heading>para>para>figure>para>table>derivation>para>algorithm>callout>para>para>terms>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 30,
+  "callout": 7,
+  "table": 13,
+  "terms": 2,
+  "formula": 2,
+  "figure": 3,
+  "algorithm": 11,
+  "derivation": 2,
+  "example": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "2af24b2c17e9cdd3",
+  "9440f728f384b856",
+  "7ebede20a681cf32"
+ ],
+ "quizKeys": [
+  0,
+  0,
+  1,
+  2,
+  3
+ ],
+ "exerciseAnswers": [
+  "(a) 5 rows; (b) 5 rows \u2014 the bag Pune 2, Delhi 2, Nashik 1; (c) 3 rows \u2014 Delhi, Nashik, Pune; the law is the bag-versus-set discipline, priced by the word distinct.",
+  "(a) Ana and Cara; (b) Ana, then Cara \u2014 where kept the rows, order by arranged them for display.",
+  "25 pairings \u2192 5 matches: Ana-Sahib, Bala-Ravan, Cara-Vastra, Cara-Ravan, Divya-Sahib; Esha drops (no loan row), Cara doubles (two loan rows).",
+  "(a) the two Ravan rows; (b) Bala and Cara; (c) Esha, Divya, Cara, Bala, Ana.",
+  "(a) {Delhi, Pune} \u2014 2 rows; (b) 4 rows; (c) {Sahib} \u2014 1 row; (d) {Ravan, Vastra} \u2014 2 rows.",
+  "(a) Farid drops \u2014 unknown; (b) Farid drops again \u2014 unknown; (c) city is null reads true and keeps him; the four tests read unknown, unknown, true, false."
+ ],
+ "termNames": [
+  "SQL",
+  "declarative query",
+  "data-definition language (DDL)",
+  "data-manipulation language (DML)",
+  "bag (multiset)",
+  "null",
+  "unknown",
+  "three-valued logic",
+  "is null / is not null"
+ ],
+ "tableShapes": [
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   1,
+   3
+  ],
+  [
+   2,
+   2
+  ],
+  [
+   2,
+   5
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   2,
+   5
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   1,
+   1
+  ],
+  [
+   4,
+   6
+  ]
+ ],
+ "words": 10704
+}
