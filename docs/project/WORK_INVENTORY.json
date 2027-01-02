@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2027-01-02 08:44:40 (Asia/Kolkata)",
+  "generated": "2027-01-02 11:54:18 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -41580,7 +41580,7 @@
         "subtitle": "From the relational idea to the transaction that survives the crash",
         "discipline": "computer-science",
         "level": "First database course → the internals doorstep",
-        "description": "The Silberschatz-Korth arc on the shelf. The database idea and its engine census; the relational model with the algebra PROVED; SQL from the basic structure through aggregation, subqueries, views and authorization with a query-writing craft census; E-R modeling and the reduction craft; normalization — the anomaly census, FD closure with Armstrong’s axioms, the normal-form ladder and the when-to-stop honesty; storage and indexing with B+ trees traced and the height arithmetic; query processing — join algorithms compared and the optimizer’s transformations; transactions — ACID priced, serializability, two-phase locking PROVED, isolation levels; recovery — the write-ahead log traced through a worked crash, two-phase commit named. Cross-references Set Theory and Mathematical Logic (the algebra’s mathematics); hands off to Big Data Engineering and Backend Engineering.",
+        "description": "This book is the story of one little club and its fee slips, grown into the machine the whole world runs on. It opens where the pain opens: two notebook files that disagree, and a clerk who copies the same address seventeen times — the database idea priced in the accidents it prevents. Then the tables become mathematics: relations, keys, and the relational algebra proved operation by operation on the club’s own films. SQL follows as the voice you ask questions in — from the basic walk through aggregation, subqueries, views and authorization, with a query-writing craft census. Design comes next: E-R drawings on the club world and the reduction recipe, then normalization — the anomaly census, FD closure by the axioms, the normal-form ladder, and the honesty of knowing when to stop. The last stretch goes under the hood: pages and the buffer pool, B+ trees with their height arithmetic, ordered versus hashed indexing, the operator cost census, join algorithms raced against each other, and the optimizer’s transformations with priced plans. Transactions close the arc — ACID priced, serializability, two-phase locking proved, isolation levels, and the log that outlives the crash. Cross-references Set Theory and Mathematical Logic (the algebra’s mathematics); hands off to Big Data Engineering and Backend Engineering.",
         "status": "in-progress",
         "chaptersPlanned": 10,
         "chaptersWritten": 7,
@@ -41963,7 +41963,7 @@
             "number": 2,
             "slug": "the-relational-model",
             "title": "The Relational Model",
-            "summary": "The spine chapter makes the tables mathematics: relations as sets of tuples over domains with the atomic-value law, the relational algebra proved operation by operation on our own film-club world (selection and projection, the set operations under the arity discipline, the cartesian product against the natural join with its duplication and drop-out witnesses, the closure that composes them), the relational calculus as the declarative mirror (tuple and domain flavors, the completeness equivalence), the identification craft from superkeys through candidate and composite keys to the foreign key's referential promise, and Codd's twelve rules audited with rule zero.",
+            "summary": "This chapter turns plain tables into mathematics you can trust. A relation is a set of tuples over domains, with the atomic-value law keeping every cell indivisible — think of a class register where each box holds exactly one fact. The relational algebra is then proved operation by operation on our own film-club world: selection picks the Pune rows, projection keeps one column, the set operations respect the arity discipline, the cartesian product and the natural join show their duplication and drop-out witnesses, and closure composes the steps into a recipe. The relational calculus is the declarative mirror — you describe the answer instead of the steps (tuple and domain flavors, the completeness equivalence). The identification craft names every row honestly: superkeys through candidate and composite keys to the foreign key's referential promise. And Codd's twelve rules are audited with rule zero, the way a school checks its own rule chart.",
             "status": "complete",
             "lessonsWritten": 6,
             "plannedLessons": [],
@@ -41975,8 +41975,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9208,
-                "readMins": 46,
+                "words": 9514,
+                "readMins": 48,
                 "concepts": [
                   "the film club: member(mid, name, city) 5 tuples degree 3 and loan(mid, film, genre, due) 5 tuples degree 4 — the chapter world walked row by row",
                   "the relation as a SET: no duplicates, order carries no meaning — the retype refused at the door",
@@ -41986,11 +41986,11 @@
                   "the schema-vs-instance contract repriced on the club: the schema declared once, the instance these 5 rows today"
                 ],
                 "objectives": [
-                  "walk the two relations row by row and read the degree against the cardinality",
-                  "price the set law on a duplicate-refusal and an order shuffle",
-                  "state the atomic-value law and refuse a set-valued cell",
+                  "walk the club’s two relations row by row and read the degree against the cardinality",
+                  "price the set law on a clerk’s duplicate refusal and a tutor’s order shuffle",
+                  "state the atomic-value law and refuse a set-valued cell — one film per cell",
                   "run the domain census: 3 lived city values for 5 tuples",
-                  "underline the primary key honestly and say why loan’s mid is not one"
+                  "underline member’s primary key honestly and say why loan’s mid is not one"
                 ],
                 "prerequisites": [
                   "db-schemas-instances-data-models",
@@ -42039,8 +42039,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9740,
-                "readMins": 49,
+                "words": 10199,
+                "readMins": 51,
                 "concepts": [
                   "the unary pair: σ selection — Pune 2 (Ana, Cara), Delhi 2 (Bala, Esha), predicates compounding with ∧ ∨ ¬",
                   "π projection — name 5 values, city the 5-to-3 collapse (Pune, Delhi, Nashik), genre 3 — the set-dedup witness",
@@ -42050,11 +42050,11 @@
                   "ρ the rename and ← the assignment: temporaries named honestly, the expression census proved on the club"
                 ],
                 "objectives": [
-                  "walk σ and π on the member relation tuple by tuple",
-                  "price the union’s arity gate and the difference’s direction",
-                  "compute the product 25 and the join 5 against each other",
-                  "compose a three-stage expression and name every temporary",
-                  "recite the closure law and say why it makes the algebra a query language"
+                  "you can walk σ and π on the member relation, tuple by tuple",
+                  "you can price the union’s arity gate and the difference’s direction",
+                  "you can compute the product 25 and the join 5 against each other",
+                  "you can compose a three-stage expression and name every temporary",
+                  "you can recite the closure law and say why it makes the algebra a query language"
                 ],
                 "prerequisites": [
                   "db-relations-tuples-keys",
@@ -42104,7 +42104,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9913,
+                "words": 10088,
                 "readMins": 50,
                 "concepts": [
                   "the procedural against the declarative: the algebra says HOW, the calculus says WHAT",
@@ -42168,8 +42168,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9474,
-                "readMins": 47,
+                "words": 9900,
+                "readMins": 50,
                 "concepts": [
                   "identification as a schema promise: a property of the whole relation, not of any single tuple",
                   "the patron roster: 5 tuples, 4 attributes, Ravi twice — the name column killed as a key (4 distinct of 5)",
@@ -42232,8 +42232,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9025,
-                "readMins": 45,
+                "words": 9370,
+                "readMins": 47,
                 "concepts": [
                   "rule zero first: a system that cannot manage itself relationally cannot satisfy 1-12",
                   "the representation block (rules 1-6): information, guaranteed access, systematic nulls, the online catalog, the comprehensive sublanguage, view updating",
@@ -42243,11 +42243,11 @@
                   "the rules as a map, not a courtroom — most real systems score partial, honestly"
                 ],
                 "objectives": [
-                  "recite the twelve rules with rule zero gating them",
+                  "recite the twelve rules, with rule zero gating them first",
                   "audit the film club against the representation block rule by rule",
                   "tie rules 8 and 9 back to chapter 1’s two independences",
                   "price the m9 refusal as rule 10’s witness and the join as rule 5’s proof",
-                  "grade a real system honestly against the census"
+                  "grade a real system honestly against the census — witnessed, carried, untested"
                 ],
                 "prerequisites": [
                   "db-identification-craft",
@@ -42293,8 +42293,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9843,
-                "readMins": 49,
+                "words": 10079,
+                "readMins": 50,
                 "concepts": [
                   "the unit census: five seats, five engines — the film club, the algebra proved, the calculus mirror, the identification craft, the Codd audit",
                   "the concept map walked edge by edge: the tables → the set law → the operations → the declarative mirror → the identification promise → the audit",
@@ -42349,13 +42349,13 @@
                 "termsDefined": 8
               }
             ],
-            "words": 57203
+            "words": 59150
           },
           {
             "number": 3,
             "slug": "sql-the-standard-voice",
             "title": "SQL: the Standard Voice",
-            "summary": "The industry’s language from data definition to the query craft: basic structure (select-from-where walked honestly), the DDL/DML/DQL split priced on MySQL (CREATE TABLE, DROP, ALTER with the data-type census; INSERT, UPDATE, DELETE), the function census (math, text, date and the aggregates — GROUP BY, HAVING, ORDER BY), joins, set operations, null values’ three-valued discipline, nested subqueries (correlated and not), views, integrity constraints and authorization, stored procedures, functions and triggers with the SQL-injection risk named (Cybersecurity cross-referenced), and indexes declared in SQL.",
+            "summary": "This chapter teaches the language the whole database industry speaks, one small step at a time. You start with the basic walk (select, from, where — three words that ask almost every question), then learn to DECLARE data, not just ask for it: the DDL/DML/DQL split priced on MySQL, with CREATE TABLE, DROP, ALTER and the data-type census, then INSERT, UPDATE, DELETE. The function census hands you little helpers — math, text, date and the aggregate five (count, sum, avg, min, max). Then the craft: GROUP BY sorts rows into boxes, HAVING gates the boxes, ORDER BY lines them up; joins marry tables; set operations stack and subtract; null values follow their three-valued discipline; nested subqueries tuck a small question inside a big one (correlated and not); views are windows onto part of a room; constraints are the house rules; authorization is the diary lock; stored procedures are recipe cards, triggers are self-ringing doorbells, and the SQL-injection risk is the stranger at the door (Cybersecurity cross-referenced); indexes declared in SQL close the census.",
             "status": "complete",
             "lessonsWritten": 8,
             "plannedLessons": [],
@@ -42367,8 +42367,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10704,
-                "readMins": 54,
+                "words": 10980,
+                "readMins": 55,
                 "concepts": [
                   "The transversal of languages: SQL next to the algebra",
                   "The single-relation walk: select, from, where",
@@ -42378,8 +42378,8 @@
                   "The null honesty: three-valued logic at the where gate"
                 ],
                 "objectives": [
-                  "Walk every basic query shape on the film club and read its exact row census",
-                  "Price the bag-versus-set honesty: duplicates, distinct, and the union-all escape",
+                  "Walk every basic query shape on the film club, and read its exact row census with your own eyes",
+                  "Price the bag-versus-set honesty for yourself: duplicates, distinct, and the union-all escape",
                   "Write the join four ways — comma-plus-where, join-on, natural, cross — and rename with as",
                   "Run the predicate extensions: like patterns, order-by walks, union, intersect, except",
                   "Apply the three-valued null discipline: unknown at the gate, is null as the rescue"
@@ -42429,8 +42429,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7380,
-                "readMins": 37,
+                "words": 7562,
+                "readMins": 38,
                 "concepts": [
                   "The schema-instance contract as the DDL/DML split",
                   "The seven-type census with the char/varchar and numeric-precision laws",
@@ -42439,9 +42439,9 @@
                   "Alter and drop: renovating and retiring the structure"
                 ],
                 "objectives": [
-                  "Declare the club: three create-table walks with keys and references",
-                  "Price the seven basic types with the char-pad and numeric-precision arithmetic",
-                  "Walk the DML trio with exact row and sum arithmetic at every station",
+                  "Declare the club: three create-table walks, with keys and references",
+                  "Price the seven basic types: the char-pad and numeric-precision arithmetic",
+                  "Walk the DML trio: exact row and sum arithmetic at every station",
                   "Distinguish delete from drop and alter from insert by what each leaves behind",
                   "Recite the lifecycle: create, insert, update, delete, drop with row counts"
                 ],
@@ -42484,8 +42484,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10279,
-                "readMins": 51,
+                "words": 10792,
+                "readMins": 54,
                 "concepts": [
                   "The toolbox: scalar versus aggregate functions",
                   "The math family: abs, round, ceil, floor, mod, power",
@@ -42494,9 +42494,9 @@
                   "The aggregate five over the fee ledger, with the retention honesty"
                 ],
                 "objectives": [
-                  "Census the four function families with the MySQL 8 register as the named dialect",
-                  "Compute every pinned function walk on the club values",
-                  "Price the aggregate five: sum 510, count 5, avg 102, max 260, min 0, count-distinct 4",
+                  "Walk the four function families, with the MySQL 8 register as the named dialect",
+                  "Compute every pinned function walk on the club values, and audit it by hand",
+                  "Price the aggregate five on the ledger: sum 510, count 5, avg 102, max 260, min 0, count-distinct 4",
                   "Apply the retention honesty: what a sixth row changes and what it does not",
                   "Guard the null-skip trap with the coalesce bridge to grouping"
                 ],
@@ -42541,8 +42541,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10289,
-                "readMins": 51,
+                "words": 10562,
+                "readMins": 53,
                 "concepts": [
                   "Group by: the group-then-count discipline",
                   "The join-then-group pipe and the having gate",
@@ -42598,8 +42598,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7094,
-                "readMins": 35,
+                "words": 7305,
+                "readMins": 37,
                 "concepts": [
                   "The view: a stored query worn as a table",
                   "The view-update honesty and views for security",
@@ -42651,8 +42651,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7126,
-                "readMins": 36,
+                "words": 7329,
+                "readMins": 37,
                 "concepts": [
                   "Functions and procedures: the stored logic",
                   "The add_fine walk and the function-versus-procedure split",
@@ -42703,8 +42703,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10697,
-                "readMins": 53,
+                "words": 10919,
+                "readMins": 55,
                 "concepts": [
                   "The craft census: English to SQL to result to shape",
                   "The single-relation set walked",
@@ -42713,7 +42713,7 @@
                   "The register re-printed and the GATE lens"
                 ],
                 "objectives": [
-                  "Translate every census query from English to SQL to exact result",
+                  "Translate every census query from English to SQL to exact result, checked by hand",
                   "Price the conservation checks: the join count, the group sum, the average denominator",
                   "Apply the five-step query discipline and escape the four standing traps",
                   "Re-print the whole register with results earned, not quoted",
@@ -42763,8 +42763,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 12824,
-                "readMins": 64,
+                "words": 13581,
+                "readMins": 68,
                 "concepts": [
                   "The chapter recited seat by seat with the pinned witnesses",
                   "The concept map: eight stations, seven named edges",
@@ -42773,8 +42773,8 @@
                   "The ch.4 E-R doorstep"
                 ],
                 "objectives": [
-                  "Recite every pinned witness of seats 3.1-3.7 from the club world",
-                  "Walk the concept map edge by edge with the question each seat forced",
+                  "Recite every pinned witness of seats 3.1-3.7 in the club world, from memory, cold",
+                  "Walk the concept map edge by edge, naming the question each seat forced",
                   "Re-run the census arithmetic: 510, 102, 170, the cascades, the tautology flood",
                   "Answer the exam-lens plates: query writing, subqueries, constraints, injection",
                   "Name the doorstep: the E-R design craft that decides what the schema should be"
@@ -42817,13 +42817,13 @@
                 "termsDefined": 8
               }
             ],
-            "words": 76393
+            "words": 79030
           },
           {
             "number": 4,
             "slug": "database-design-and-er-modeling",
             "title": "Database Design and E-R Modeling",
-            "summary": "Design before typing: the entity-relationship model on the film-club world — the vocabulary priced (entity sets and the five attribute kinds, relationship sets with their descriptive lives, the four mapping cardinalities read by the far-end rule, participation claimed only where a business witness can keep it, the weak COMPANION machinery with its borrowed (mid, name) identity), the reduction recipe run mechanically (nine rule cards; the two route censuses computed from per-table primitives — 10 tables / 31 columns unfolded, 9 / 30 folded, the fold saving exactly one table and one column; the union keys loan 3, screening 3, fee 4; the genre relocation loan 4→3 and film 3→4; the shipped-DDL reckoning reproducing fee and loan’s pair while upgrading screening), and the design issues judged with instruments (the own-facts test, the SITS phantom census 8 admitted − 4 witnessed = 4 phantoms, the aggregation box reducing to screening_eval’s 4 columns, the identity test separating COMPANION from CARD, the null’s ledger keeping Farid’s city nullable, and the seven-question design gate) — every number recomputed by the engines, never transcribed.",
+            "summary": "Draw before you build: this chapter plans the film-club database on paper first, the way a family sketches a garden before planting. The entity-relationship vocabulary gets priced with small scenes — entity sets like pages in a family album, the five attribute kinds like the fields on a club member card, relationship sets like friendship bracelets joining two wrists, the four mapping cardinalities read by the far-end rule, participation claimed only where a business witness can keep it, and the weak COMPANION machinery borrowing its (mid, name) identity like a guest tag pinned to a member badge. Then the reduction recipe runs mechanically — nine rule cards; the two route censuses computed from per-table primitives (10 tables / 31 columns unfolded, 9 / 30 folded — the fold saves exactly one table and one column); the union keys loan 3, screening 3, fee 4; the genre relocation loan 4→3 and film 3→4; the shipped-DDL reckoning reproducing fee and loan’s pair while upgrading screening. Finally the design issues are judged with instruments a five-year-old can trust: the own-facts test, the SITS phantom census (8 admitted − 4 witnessed = 4 phantoms), the aggregation box reducing to screening_eval’s 4 columns, the identity test separating COMPANION from CARD, the null’s ledger keeping Farid’s city nullable, and the seven-question design gate — every number recomputed by the engines, never transcribed.",
             "status": "complete",
             "lessonsWritten": 3,
             "plannedLessons": [],
@@ -42835,8 +42835,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6339,
-                "readMins": 32,
+                "words": 6644,
+                "readMins": 33,
                 "concepts": [
                   "entity-relationship model",
                   "entity set and attribute",
@@ -42901,8 +42901,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6412,
-                "readMins": 32,
+                "words": 6696,
+                "readMins": 33,
                 "concepts": [
                   "E-R to relational reduction",
                   "union key",
@@ -42912,11 +42912,11 @@
                   "fold arithmetic"
                 ],
                 "objectives": [
-                  "Reduce any strong entity set to a table with its key attribute as primary key.",
-                  "Reduce an M:N relationship to its own table keyed by the participant pair.",
-                  "Apply the fold rules: 1:1 folds either side, 1:N folds into the many side, M:N never folds.",
-                  "Split a multivalued attribute into its own table and refuse the illegal fold.",
-                  "Recompute the club’s two route censuses (10/31 unfolded, 9/30 folded) from per-table column counts."
+                  "Reduce any strong entity set to a table of its own, with its key attribute as primary key.",
+                  "Reduce an M:N relationship to its own table, keyed by the participant pair.",
+                  "Apply the fold rules: 1:1 folds either side, 1:N folds into the many side, and M:N never folds at all.",
+                  "Split a multivalued attribute into its own table, and refuse the illegal fold every time.",
+                  "Recompute the club’s two route censuses (10/31 unfolded, 9/30 folded) from the per-table column counts."
                 ],
                 "prerequisites": [
                   "db-er-model-cardinality",
@@ -42966,8 +42966,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6318,
-                "readMins": 32,
+                "words": 6567,
+                "readMins": 33,
                 "concepts": [
                   "entity vs attribute decision",
                   "binary vs ternary relationships",
@@ -42977,12 +42977,12 @@
                   "design gate"
                 ],
                 "objectives": [
-                  "Apply the own-facts test to decide entity versus attribute and defend the verdict with evidence.",
-                  "Compute the phantom census that decides binary pairs versus a ternary relationship.",
-                  "Recognise when a relationship is ABOUT a relationship and price the aggregation.",
-                  "Argue the weak-versus-strong choice for a candidate entity set.",
-                  "Price the null’s cost against the decomposition’s join tax on the club’s own witness.",
-                  "Run the seven-question design gate before any DDL."
+                  "Run the own-facts test yourself: pick entity or attribute, then defend your verdict with evidence.",
+                  "Compute the phantom census that settles binary pairs versus a ternary relationship.",
+                  "Spot when a relationship is ABOUT a relationship, and price the aggregation.",
+                  "Argue both sides of the weak-versus-strong choice for a candidate entity set.",
+                  "Price the null’s cost against the decomposition’s join tax, using the club’s own witness.",
+                  "Run the seven-question design gate before you type any DDL."
                 ],
                 "prerequisites": [
                   "db-er-model-cardinality",
@@ -43026,13 +43026,13 @@
                 "termsDefined": 6
               }
             ],
-            "words": 19069
+            "words": 19907
           },
           {
             "number": 5,
             "slug": "normalization",
             "title": "Normalization",
-            "summary": "Why some tables lie: the season ledger priced - the door desk’s 5-row by 13-column sheet, the 17 redundant fact-copies, the update/insert/delete anomalies walked with witnesses (Cara’s two-row move and the missed-row lie, Ranbhoomi’s null ghosts, the delete that takes Nashik and Divya with slip 5), the storage scaling law 13S vs 36+5S crossing at S = 4.5; the dependency machinery that explains it - six business rules as a minimal cover, Armstrong’s axioms priced on the club, the closure walks (mid+ 3, ftitle+ 7, (mid,ftitle)+ 13, slip+ 13) and the candidate-key lattice finding exactly two keys, the seasonal probe that moves hall/hour off the film card; the normal-form ladder run on the ledger - the 2NF partial census and the 3+7+5 split with lossless joins proved at every edge, the 3NF sweep finding film2’s one transitive violation and the 5+3 split, the BCNF audit landing 4 tables in 16 slots with all 6 FDs preserved, and the circle witness where BCNF honestly costs preservation; and the honest stop - Ana’s cartesian sheet lifting the ladder to 4NF and recovering ch.4’s own member_phone and companion tables, 5NF named with a computed sponsor witness, the stopping rule stated, and the door desk rebuilt as a VIEW over normalized storage - every number recomputed by the engines, never transcribed.",
+            "summary": "Why some tables lie: this chapter teaches you to hear the lie in a table the way you hear a copied birthday go wrong. The season ledger gets priced — the door desk’s 5-row by 13-column sheet, the 17 redundant fact-copies, the update/insert/delete anomalies walked to their witnesses. Then the cure, in four small lessons: functional dependencies named as the family rules the clerk keeps re-copying (six rules, thirteen right-hand slots), Armstrong’s axioms as the grammar of the arrow, the closure loop as a treasure chain from one clue to all the clues it forces, the key census by lattice sorting all 8191 subsets into 5120 superkeys and exactly two candidate keys ({slip} and the fee pair) with the 3/10 prime split, the no-season probe showing which conclusions die with a rule, and the minimal cover certified with nothing extraneous. Then the ladder: 1NF’s atomic cells, 2NF’s no-partial rule, 3NF’s no-transitive rule, BCNF’s every-decisive-arrow law — each rung with its home-first picture and its honest cost. And the stop sign: when the just-right amount of tidiness beats the too-tidy room — MVDs, 4NF, join dependencies, 5NF, 6NF, denormalization, and the system-of-record honesty. Every number recomputed by the engines, never transcribed.",
             "status": "complete",
             "lessonsWritten": 4,
             "plannedLessons": [],
@@ -43044,8 +43044,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8742,
-                "readMins": 44,
+                "words": 9156,
+                "readMins": 46,
                 "concepts": [
                   "the season ledger",
                   "update anomaly",
@@ -43112,8 +43112,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8852,
-                "readMins": 44,
+                "words": 9086,
+                "readMins": 45,
                 "concepts": [
                   "functional dependency",
                   "Armstrong’s axioms",
@@ -43180,8 +43180,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7855,
-                "readMins": 39,
+                "words": 8151,
+                "readMins": 41,
                 "concepts": [
                   "first normal form",
                   "second normal form",
@@ -43193,11 +43193,11 @@
                   "the circle witness"
                 ],
                 "objectives": [
-                  "State each rung’s law — 1NF, 2NF, 3NF and BCNF — and test the season ledger against it clause by clause.",
-                  "Compute the partial-dependency census and split the ledger losslessly into member2, film2 and fee2.",
-                  "Run the 3NF per-FD test (superkey, prime, or key-subset) and sweep film2 into film3 and hallinfo.",
-                  "Audit the finished BCNF schema: four tables, 16 attribute slots, preservation 6 of 6.",
-                  "Price the circle witness: when BCNF is lossless but loses a rule, and why 3NF keeps it at the redundancy price."
+                  "State each rung’s law — 1NF, 2NF, 3NF and BCNF — and test the season ledger against it clause by clause, one rung at a time.",
+                  "Compute the partial-dependency census and split the ledger losslessly into member2, film2 and fee2, key kept with every card.",
+                  "Run the 3NF per-FD test (superkey, prime, or key-subset) and sweep film2 into film3 and hallinfo without dropping a fact.",
+                  "Audit the finished BCNF schema: four tables, 16 attribute slots, preservation 6 of 6 — every number computed.",
+                  "Price the circle witness: when BCNF is lossless but loses a rule, and why 3NF keeps it at the redundancy price. Say which failure hurts more."
                 ],
                 "prerequisites": [
                   "db-functional-dependencies-closure"
@@ -43245,8 +43245,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7269,
-                "readMins": 36,
+                "words": 7513,
+                "readMins": 38,
                 "concepts": [
                   "multivalued dependency",
                   "fourth normal form",
@@ -43257,9 +43257,9 @@
                   "the door-desk view"
                 ],
                 "objectives": [
-                  "Define the multivalued dependency X →→ Y and test it by the swap procedure on a real instance.",
+                  "Define the multivalued dependency X →→ Y — then test it like a toy: swap the rows, by hand, on a real instance.",
                   "Read the cartesian signature on Ana’s sheet — 4 rows, 8 fact cells, 4 unearned pairing claims, 2 + 2 = 4 true facts.",
-                  "Apply the 4NF law and perform the split that recovers the shipped ch.4 tables losslessly.",
+                  "Apply the 4NF law and make the split that hands back the shipped ch.4 tables, lossless.",
                   "Name 5NF and 6NF honestly — the join dependency priced on the sponsor sketch, the per-attribute split named.",
                   "State the stopping rule’s three branches and argue the door-desk VIEW as denormalization done right."
                 ],
@@ -43302,13 +43302,13 @@
                 "termsDefined": 8
               }
             ],
-            "words": 32718
+            "words": 33906
           },
           {
             "number": 6,
             "slug": "storage-and-indexing",
             "title": "Storage and Indexing",
-            "summary": "The disk-scale structures: the page discipline that prices every layout - 4096-byte pages, the 32-byte fee record, 127 rows per page with 8 bytes of slack, the 86-page archive at 344.0 KiB, the arm law 11.24 ms sequential against 632 ms random (56.2x), the binary-search bound of 7 reads and the buffer pool’s 316-read law; the B+ tree PROVED as the structure disk wants - fanout 509 from the byte law 8k + 4 <= 4072, the height ladder 64,643 / 32,903,287 / 16,747,773,083 rows, the federation archive at height 3 and 525x, the teaching-tree insert walk (four leaf splits and the interior split whose middle key moves up) and the delete walk (borrow, merge, interior merge, root contraction), and the fill-factor economics 79 vs 120 leaves; and the ordered-versus-hashed verdict - the 12-byte entry and 339 per page, 64 buckets with zero overflow against the 16-bucket tax, the extendible directory doubling at slips 7 and 13 to g = 3, the range census 3,330 slips in [40,120] priced four ways (the unclustered trap 2370x worse than the scan, the clustered winner 1.23x better, the hash blind to order), the one-clustered-index-per-table law, and the LSM echo named with its m + n - 1 merge bound - every number recomputed by the engines, never transcribed.",
+            "summary": "The disk-scale structures, told small: this chapter is the sticker album made giant — you read it one page at a time, never tear a page, and count every walk to the shelf. The page discipline prices every layout — 4096-byte pages, the 32-byte fee record, 127 rows per page with 8 bytes of slack, the 86-page archive at 344.0 KiB, and the buffer pool as the librarian who keeps the shelf-box you used last time close to hand (the 11.24 millisecond secret to the 56.2x win). Then B+ trees: the building that answers a question floor by floor — order, fanout, the height arithmetic, insert splits with copy-up and move-up, borrow-before-merge deletes, the two-thirds fill factor — every number engine-pinned. Then the two index families: the dictionary (ordered: ranges live on the rack) versus the coat-check wall (hashed: one magic number, one hook — with the overflow tax honestly priced and extendible hashing’s lobby board splitting buckets), the four-question audit that prices both on range queries, and the LSM echo where the waiter’s notepad meets two sorted hands of cards. Every number recomputed by the engines, never transcribed.",
             "status": "complete",
             "lessonsWritten": 3,
             "plannedLessons": [],
@@ -43320,8 +43320,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6320,
-                "readMins": 32,
+                "words": 6652,
+                "readMins": 33,
                 "concepts": [
                   "the page discipline",
                   "fixed-width record layout",
@@ -43332,12 +43332,12 @@
                   "the normalization dividend in I/Os"
                 ],
                 "objectives": [
-                  "explain why a DBMS moves data in fixed-size pages and account for every byte of one page",
-                  "lay out a fixed-width record and compute records per page, slack, and the page cost of a table",
-                  "price a scan versus random reads, and state where the 8 milliseconds of one random read goes",
-                  "find a row by binary search over a sorted file and derive the ceil(log2(n + 1)) read bound",
-                  "predict buffer-pool read counts for a repeated workload from the pool size and the working set",
-                  "price an update on the normalized archive in page I/Os and connect it to chapter 5’s redundancy verdict"
+                  "explain why a DBMS moves data in fixed-size pages, and account for every byte of one page",
+                  "lay out a fixed-width record, then compute records per page, slack, and the page cost of a table",
+                  "price a scan against random reads, and state where the 8 milliseconds of one random read goes",
+                  "find a row by binary search over a sorted file, and derive the ceil(log2(n + 1)) read bound",
+                  "predict buffer-pool read counts for a repeated workload, from the pool size and the working set",
+                  "price an update on the normalized archive in page I/Os, and tie it to chapter 5’s redundancy verdict"
                 ],
                 "prerequisites": [
                   "db-when-to-stop-normalizing",
@@ -43387,8 +43387,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6396,
-                "readMins": 32,
+                "words": 6715,
+                "readMins": 34,
                 "concepts": [
                   "B+ tree",
                   "fanout arithmetic",
@@ -43454,8 +43454,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6378,
-                "readMins": 32,
+                "words": 6699,
+                "readMins": 33,
                 "concepts": [
                   "static hashing",
                   "bucket arithmetic",
@@ -43467,8 +43467,8 @@
                   "the LSM echo"
                 ],
                 "objectives": [
-                  "price a static hash index from entry width and bucket count, and name the overflow tax of choosing too few buckets",
-                  "walk the extendible hashing directory through its doublings and state the local-versus-global depth law",
+                  "price a static hash index from entry width and bucket count, and name the overflow tax that too few buckets charge",
+                  "walk the extendible hashing directory through its doublings, and state the local-versus-global depth law",
                   "price a range query four ways — scan, unclustered tree, clustered tree, hash — and explain the 2370x trap",
                   "state the one-clustered-index-per-table law and what it costs",
                   "read the verdict matrix and choose the right index for each predicate family",
@@ -43515,13 +43515,13 @@
                 "termsDefined": 8
               }
             ],
-            "words": 19094
+            "words": 20066
           },
           {
             "number": 7,
             "slug": "query-processing-and-optimization",
             "title": "Query Processing and Optimization",
-            "summary": "The operator census priced in page reads (scans, access paths, external merge sort at 316 I/Os, the aggregation census, the materialization tax), the join algorithms compared on the archive join (nested loops, the pool law 87 and 83, indexed, sort-merge 399, hash 249), and the optimizer’s transformation rules with the four priced plans (245/207/8,959/2,229) and the estimate law.",
+            "summary": "The query engine’s shopping trip, priced page by page: every operator gets a cost tag — scans, access paths (the phone-book halving), external merge sort at 316 I/Os (the kitchen-table exam-paper stacks), the aggregation census (the jar-of-coins tallies) and the materialization tax (the warehouse versus the conveyor belt). Then the join algorithms race on the archive join: nested loops (matching socks one by one), the pool law 87 and 83 (the crayon box in your lap), indexed joins (the lookup book), sort-merge at 399 (two sorted sticker books side by side), hash at 249 (the name-tag game). And the optimizer’s transformation rules rearrange the errands — cheap ones first — with the four priced plans (245/207/8,959/2,229) showing why order matters and the estimate law keeping the guesses honest.",
             "status": "complete",
             "lessonsWritten": 3,
             "plannedLessons": [],
@@ -43533,8 +43533,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6382,
-                "readMins": 32,
+                "words": 6532,
+                "readMins": 33,
                 "concepts": [
                   "query cost",
                   "page reads",
@@ -43600,8 +43600,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6333,
-                "readMins": 32,
+                "words": 6784,
+                "readMins": 34,
                 "concepts": [
                   "nested-loop join",
                   "block nested loop",
@@ -43611,10 +43611,10 @@
                   "join cost"
                 ],
                 "objectives": [
-                  "by the end you can price tuple-wise, page-wise and pool-aware nested-loop joins from the buffer size",
-                  "by the end you can derive the pool formula b outer + ceil(b outer / (M − 2)) × b inner and know why the smaller relation leads",
+                  "by the end you can price tuple-wise, page-wise and pool-aware nested-loop joins straight from the buffer size",
+                  "by the end you can derive the pool formula b outer + ceil(b outer / (M − 2)) × b inner and say, in one breath, why the smaller relation leads",
                   "by the end you can price indexed, sort-merge and hash joins, and state the scale where each one wins",
-                  "by the end you can read a verdict table and pick the cheapest algorithm for a given join world",
+                  "by the end you can read a verdict table and pick the cheapest algorithm for any join world you meet",
                   "by the end you can explain what recursive partitioning is and prove the archive never needs it"
                 ],
                 "prerequisites": [
@@ -43667,8 +43667,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8105,
-                "readMins": 41,
+                "words": 8385,
+                "readMins": 42,
                 "concepts": [
                   "query plan",
                   "equivalence rules",
@@ -43728,7 +43728,7 @@
                 "termsDefined": 7
               }
             ],
-            "words": 20820
+            "words": 21701
           },
           {
             "number": 8,
@@ -119791,14 +119791,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 768,
-      "totalLines": 984746,
+      "srcFilesTracked": 769,
+      "totalLines": 986340,
       "byArea": {
         "src/app (routes, pages)": 4280,
         "other": 16764,
         "src/components/library (reader platform)": 9826,
         "src/components/ui (shadcn primitives)": 5450,
-        "src/data/library (content model + books)": 937543,
+        "src/data/library (content model + books)": 939137,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -120046,374 +120046,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -240329,6 +239967,743 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "93c44b1039301b53662f0374b06a261c4415eb0f",
+      "short": "93c44b10",
+      "date": "2027-01-02 02:46",
+      "message": "eli5 retrofit lane: RUN 14 database-management-systems ch.2 'The Relational Model' closed COMPLETE 6 of 6 — the wave 2-for-6 first-try green (dms21 +306, dms2R +236 with 8 term-def glosses), dms23 landed whole then died at the context deadline (+175 accepted, voice complete in the part), dms22/24/25 empty twice across two launch rounds -> the smaller-spec retry law landed all three whole (dms22 +459, dms24 +426, dms25 +345); chapter summary re-voiced in the tail; +2,217 words across the chapter (9514/10199/10088/9900/9370/10079 over floors 9208/9740/9913/9474/9025/9843); gates: per-seat stitched census 6/6 PASS, assembled ch-02.ts 542 KB, chapter census ZERO-DRIFT, chapter verifier 231/234 (the 3 Z5-wiring fails PROVEN pre-existing — identical on the stashed pre-retrofit tree; all 231 never-touch pins green incl. the palette census 862 hex tokens / 11 distinct / zero non-DLD), scoped tsc 0, eslint 0, lib:pack + lib:check PASS (pack v6, +2,217 EXACT), battery 12/12 FIRST-TRY (quiz 5/5 on seated keys x6, mobile 390 overflow 0 x6, console 0 x6, eli5-markers 2-16). No token in any file.",
+      "filesChanged": 24,
+      "insertions": 6449,
+      "deletions": 661,
+      "files": [
+        {
+          "path": "docs/research/eli5-dms-ch02-wip/SPEC-CORE.md",
+          "add": 161,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch02-wip/census-before.json",
+          "add": 578,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch02-wip/header.txt",
+          "add": 178,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch02-wip/manifest.txt",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch02-wip/part-eli5-dms21.ts",
+          "add": 524,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch02-wip/part-eli5-dms22.ts",
+          "add": 843,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch02-wip/part-eli5-dms23.ts",
+          "add": 655,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch02-wip/part-eli5-dms24.ts",
+          "add": 659,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch02-wip/part-eli5-dms25.ts",
+          "add": 561,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch02-wip/part-eli5-dms2R.ts",
+          "add": 850,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch02-wip/pins-dms21.txt",
+          "add": 91,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch02-wip/pins-dms22.txt",
+          "add": 128,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch02-wip/pins-dms23.txt",
+          "add": 91,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch02-wip/pins-dms24.txt",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch02-wip/pins-dms25.txt",
+          "add": 90,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch02-wip/pins-dms2R.txt",
+          "add": 81,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch02-wip/spec-seat-dms21.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch02-wip/spec-seat-dms22.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch02-wip/spec-seat-dms23.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch02-wip/spec-seat-dms24.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch02-wip/spec-seat-dms25.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch02-wip/spec-seat-dms2R.md",
+          "add": 29,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch02-wip/tail.txt",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/database-management-systems/ch-02.ts",
+          "add": 661,
+          "del": 661
+        }
+      ]
+    },
+    {
+      "sha": "9e1ed6b3899a331b6b88ae2c2461daeb4bf199af",
+      "short": "9e1ed6b3",
+      "date": "2027-01-02 03:15",
+      "message": "eng lane RUN 60 ship: machine-design ch.6 'Bearings' CLOSED COMPLETE 3 of 3 — the swarm wave died empty three-for-three (the thirteenth degraded-gateway cycle) and ALL THREE seats went ORCHESTRATOR DIRECT-WRITE on the banked specs (spec-md601..603.md, the RUN 50-59 precedent): 6.1 'Journal Bearings: Petroff and Beyond' (md601, M24: P 0.8 MPa EXACT, BCN 8.4e-7 EXACT, S 0.21 EXACT, Petroff f 0.008290467696915061 shipped 0.008290, T_f 0.6217850772686296 by BOTH Petroff forms EXACT two-forms-one-physics, Q_gen 93.762981 W two-roads EXACT, oil 1.644965 g/s = 5.921872 kg/h; 6,086 words, 6 body + 2 solution figures), 6.2 'Rolling Bearings: the L10 Arithmetic' (md602, M25: spine L10 = 2.7^3 = 19.683 EXACT million, L_h 455.625 EXACT, days 56.953125 EXACT, a1 ladder L96 10.431990 / L99 4.133430, combined P_eq 8680 EXACT -> 66.124465 -> 1530.658921, roller 27.408118 ratio 1.392477, cube mean P_m 8796.029545 (numerator 6.8055e11 EXACT) -> 63.542063 -> 1470.881089, static P0 8000 EXACT s0 2.9125 EXACT; 6,049 words, 7+3 figures), 6.3 'Selection, Mounting, Preload' (md603, M26: L 691.2 EXACT million, C_req 76,745.744180 = 1.784785x the 6211 THE SHELF OVERRUN, roller route 61,716.436787, 96-percent 94,833.623563 growth 1.235686, thermal growth 0.288 mm EXACT, duplex F_p 400 -> F_loaded 650 / F_unloaded 150 EXACT inside the 800 EXACT lift-off boundary, collapse at 900 = -50, Hertz k ratio 1.175667, k6/H7 declared, DN 36,000 EXACT; 6,062 words, 6+3 figures); all BORN ELI5 (amendment 17); assemble_md6.py built ch-06.ts 180,118 bytes with the chapter6 export complete + plannedLessons folded and book.ts seated (import + chapters array + STATUS -> RUN 60); gates ALL GREEN — pin_check_md6.py 77/77 twice (pre-prose AND post-assembly), verify-md-ch06.ts 56/56 (word floors, keys EXACT vs the FRESH 1,277-lesson census, exercise census 3/3/3/3/2/1 x3, prereq chain 5.3 -> 6.1 -> 6.2 -> 6.3, caret/raw-$ laws, witness numbers, ELI5 markers, staircases), scoped tsc 0 (tsconfig.md-ch06.json), eslint 0, lib:pack v91 1,280 written (+3 EXACT) + lib:check PASS, BUILD 0 (two 137s ridden by the kill-fleet law), e2e-md6.sh 3/3 LESSON OK (quiz 5/5 x3 modes x3 seats, overflow 0, console 0, katex 0, caret 0, raw-$ 0), the amendment-16 audit 72 -> 5 -> 0 at source in TWO cycles (SMUDGE/SELF-HALO de-haloed, the mdUF3/mdVF1 scale bugs fixed with the demand line honestly annotated not-to-scale, the mdVF5/mdVS2 force-scale redesigns, TINY badges >= 10.5), VLM sample PASS light+dark; lib:pack BEFORE build (the RUN 59 chain law); ledgers both twins + WORK_INVENTORY regenerated + pointer -> RUN 61 (md ch.7 'Gears in Design', 4 planned lessons, the Lewis form factor opens); bun install --frozen-lockfile recorded (the sandbox trims node_modules/.bin). No token in any file.",
+      "filesChanged": 14,
+      "insertions": 4413,
+      "deletions": 85,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 858,
+          "del": 61
+        },
+        {
+          "path": "docs/research/md-ch06-wip/part-md601.ts",
+          "add": 506,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch06-wip/part-md602.ts",
+          "add": 539,
+          "del": 0
+        },
+        {
+          "path": "docs/research/md-ch06-wip/part-md603.ts",
+          "add": 490,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_md6.py",
+          "add": 148,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-md6.sh",
+          "add": 126,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-md-ch06.ts",
+          "add": 99,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/machine-design/book.ts",
+          "add": 8,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/engineering/machine-design/ch-06.ts",
+          "add": 1594,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.md-ch06.json",
+          "add": 15,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "63e213872fda58cdef1c651826e22fad13c91514",
+      "short": "63e21387",
+      "date": "2027-01-02 03:51",
+      "message": "eli5 retrofit lane: RUN 14 database-management-systems ch.3 'SQL: the Standard Voice' closed COMPLETE 8 of 8 — the wave 6-for-8 first-try (dms33 +513, dms34 +273, dms35 +211 with 33 pre-existing reader-backticks fixed, dms36 +203 with 17 fixed, dms37 +222, dms3R +757 with 13 glosses), dms31 empty twice then whole on the final retry (+276), dms32 untouched-once then whole with the 35-string backtick fix (+182); chapter summary re-voiced in the tail; +2,637 words across the chapter (10980/7562/10792/10562/7305/7329/10919/13581 over floors 10704/7380/10279/10289/7094/7126/10697/12824); gates: per-seat stitched census 8/8 PASS, assembled ch-03.ts 658 KB, chapter census ZERO-DRIFT, chapter verifier 5271/1 (the 1 Z6 stale-wiring fail PROVEN pre-existing on the stashed original tree — '3 of 10 complete' vs the book's real 7 of 10; Z5-pins 12/12 GREEN: every fact-token needle survived the re-voice), scoped tsc 0 NEW (2 pre-existing 4-vs-5-tuple SVG-helper rows proven identical on the original), eslint 0, lib:pack + lib:check PASS, battery 16/16 effective (every seat desktop+mobile green; two cold-compile 'quiz none' hydration artifacts re-ran green per the RUN-13 precedent; eli5-markers 2-26). No token in any file.",
+      "filesChanged": 30,
+      "insertions": 7991,
+      "deletions": 811,
+      "files": [
+        {
+          "path": "docs/research/eli5-dms-ch03-wip/SPEC-CORE.md",
+          "add": 161,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch03-wip/census-before.json",
+          "add": 785,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch03-wip/header.txt",
+          "add": 102,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch03-wip/manifest.txt",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch03-wip/part-eli5-dms31.ts",
+          "add": 616,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch03-wip/part-eli5-dms32.ts",
+          "add": 632,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch03-wip/part-eli5-dms33.ts",
+          "add": 639,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch03-wip/part-eli5-dms34.ts",
+          "add": 651,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch03-wip/part-eli5-dms35.ts",
+          "add": 531,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch03-wip/part-eli5-dms36.ts",
+          "add": 597,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch03-wip/part-eli5-dms37.ts",
+          "add": 659,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch03-wip/part-eli5-dms3R.ts",
+          "add": 802,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch03-wip/pins-dms31.txt",
+          "add": 124,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch03-wip/pins-dms32.txt",
+          "add": 73,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch03-wip/pins-dms33.txt",
+          "add": 98,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch03-wip/pins-dms34.txt",
+          "add": 119,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch03-wip/pins-dms35.txt",
+          "add": 65,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch03-wip/pins-dms36.txt",
+          "add": 66,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch03-wip/pins-dms37.txt",
+          "add": 127,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch03-wip/pins-dms3R.txt",
+          "add": 110,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch03-wip/spec-seat-dms31.md",
+          "add": 26,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch03-wip/spec-seat-dms32.md",
+          "add": 25,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch03-wip/spec-seat-dms33.md",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch03-wip/spec-seat-dms34.md",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch03-wip/spec-seat-dms35.md",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch03-wip/spec-seat-dms36.md",
+          "add": 25,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch03-wip/spec-seat-dms37.md",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch03-wip/spec-seat-dms3R.md",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch03-wip/tail.txt",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/database-management-systems/ch-03.ts",
+          "add": 811,
+          "del": 811
+        }
+      ]
+    },
+    {
+      "sha": "8b100073c5d4158ff79654ed66c5b9ebef15a6c4",
+      "short": "8b100073",
+      "date": "2027-01-02 04:13",
+      "message": "eli5 retrofit lane: RUN 14 database-management-systems ch.4 'Database Design and E-R Modeling' closed COMPLETE 3 of 3 — the wave 3-for-3 FIRST-TRY (dms4A +305, dms4B +284, dms4C +249), chapter summary re-voiced in the tail; +838 words across the chapter (6644/6696/6567 over floors 6339/6412/6318); gates: per-seat stitched census 3/3 PASS, assembled ch-04.ts 213 KB, chapter census ZERO-DRIFT, chapter verifier 36/2 (both fails PROVEN pre-existing on the stashed original tree: B18 the stale ch.1-4-complete wiring expectation vs the book's real 7 of 10; B21 the naive global-id-uniqueness false positive on ch.5's legitimate prerequisite-chain reference of db-reducing-er-to-relations), repo-wide tsc 0, eslint 0, lib:pack + lib:check PASS, battery 6/6 FIRST-TRY (quiz 5/5 on seated keys x3, mobile 390 overflow 0 x3, console 0 x3, eli5-markers 3); the census gate made defensive for exam-gap chapters without plannedLessons. No token in any file.",
+      "filesChanged": 16,
+      "insertions": 3570,
+      "deletions": 210,
+      "files": [
+        {
+          "path": "docs/research/eli5-dms-ch04-wip/SPEC-CORE.md",
+          "add": 161,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch04-wip/census-before.json",
+          "add": 278,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch04-wip/header.txt",
+          "add": 364,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch04-wip/manifest.txt",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch04-wip/part-eli5-dms4A.ts",
+          "add": 523,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch04-wip/part-eli5-dms4B.ts",
+          "add": 859,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch04-wip/part-eli5-dms4C.ts",
+          "add": 781,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch04-wip/pins-dms4A.txt",
+          "add": 94,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch04-wip/pins-dms4B.txt",
+          "add": 91,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch04-wip/pins-dms4C.txt",
+          "add": 85,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch04-wip/spec-seat-dms4A.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch04-wip/spec-seat-dms4B.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch04-wip/spec-seat-dms4C.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch04-wip/tail.txt",
+          "add": 58,
+          "del": 0
+        },
+        {
+          "path": "scripts/eli5_census_gate.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/database-management-systems/ch-04.ts",
+          "add": 209,
+          "del": 209
+        }
+      ]
+    },
+    {
+      "sha": "0d860f34ac8b06b2f45562fba1dfb2de8c190e10",
+      "short": "0d860f34",
+      "date": "2027-01-02 04:58",
+      "message": "eli5 retrofit lane: RUN 14 database-management-systems ch.5 'Normalization' closed COMPLETE 4 of 4 — the wave 1-for-4 first-try (dms5C +296), dms5A/5D empty once then whole on the smaller-spec retry (+414/+244), dms5B empty THREE times across three launches -> ORCHESTRATOR DIRECT-WRITE on the banked spec (+234: the two definition callouts glossed, ten dense paras re-voiced with home-first scenes — the run-56..64 ladder); chapter summary re-voiced in the tail; +1,188 words across the chapter (9156/9086/8151/7513 over floors 8742/8852/7855/7269); gates: per-seat stitched census 4/4 PASS, assembled ch-05.ts 314 KB, chapter census ZERO-DRIFT, chapter verifier 40/2 (both the proven-pre-existing B18 stale-wiring + B21 uniqueness false-positive classes, identical on the stashed original tree), repo-wide tsc 0, eslint 0, lib:pack + lib:check PASS, battery 8/8 effective (5.2's cold-compile 'quiz none' artifact re-ran green per the RUN-13 precedent; eli5-markers 5-11). No token in any file.",
+      "filesChanged": 18,
+      "insertions": 4949,
+      "deletions": 228,
+      "files": [
+        {
+          "path": "docs/research/eli5-dms-ch05-wip/SPEC-CORE.md",
+          "add": 161,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch05-wip/census-before.json",
+          "add": 385,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch05-wip/header.txt",
+          "add": 366,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch05-wip/manifest.txt",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch05-wip/part-eli5-dms5A.ts",
+          "add": 611,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch05-wip/part-eli5-dms5B.ts",
+          "add": 867,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch05-wip/part-eli5-dms5C.ts",
+          "add": 928,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch05-wip/part-eli5-dms5D.ts",
+          "add": 916,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch05-wip/pins-dms5A.txt",
+          "add": 96,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch05-wip/pins-dms5B.txt",
+          "add": 93,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch05-wip/pins-dms5C.txt",
+          "add": 95,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch05-wip/pins-dms5D.txt",
+          "add": 94,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch05-wip/spec-seat-dms5A.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch05-wip/spec-seat-dms5B.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch05-wip/spec-seat-dms5C.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch05-wip/spec-seat-dms5D.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch05-wip/tail.txt",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/database-management-systems/ch-05.ts",
+          "add": 228,
+          "del": 228
+        }
+      ]
+    },
+    {
+      "sha": "8b8b3ed14186a09ad9f034fc3d313240326b7d0a",
+      "short": "8b8b3ed1",
+      "date": "2027-01-02 05:48",
+      "message": "eli5 retrofit lane: RUN 14 database-management-systems ch.6 'Storage and Indexing' closed COMPLETE 3 of 3 — the wave 3-for-3 FIRST-TRY (dms6A +332, dms6B +319, dms6C +321), chapter summary re-voiced in the tail; +972 words across the chapter (6652/6715/6699 over floors 6320/6396/6378); gates: per-seat stitched census 3/3 PASS, assembled ch-06.ts 192 KB, chapter census ZERO-DRIFT, chapter verifier 38/2 (the proven-pre-existing B18 stale-wiring + B21 uniqueness false-positive classes — B21's hits are ch.7's legitimate prerequisite references of db-page-discipline/db-ordered-vs-hashed), repo-wide tsc 0, eslint 0, lib:pack + lib:check PASS, battery 6/6 effective (all three seats desktop+mobile green; 6.2's three 'quiz none' desktop artifacts were the dev-cache fragmentation + 4GB OOM wall on the route compile — dmesg next-server kill at 2.9GB confirmed — and the .next/dev clean-cache wipe + fresh boot landed the seat green: quiz 5/5, eli5-markers 3). No token in any file.",
+      "filesChanged": 15,
+      "insertions": 3166,
+      "deletions": 220,
+      "files": [
+        {
+          "path": "docs/research/eli5-dms-ch06-wip/SPEC-CORE.md",
+          "add": 161,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch06-wip/census-before.json",
+          "add": 267,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch06-wip/header.txt",
+          "add": 343,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch06-wip/manifest.txt",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch06-wip/part-eli5-dms6A.ts",
+          "add": 411,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch06-wip/part-eli5-dms6B.ts",
+          "add": 721,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch06-wip/part-eli5-dms6C.ts",
+          "add": 698,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch06-wip/pins-dms6A.txt",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch06-wip/pins-dms6B.txt",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch06-wip/pins-dms6C.txt",
+          "add": 83,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch06-wip/spec-seat-dms6A.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch06-wip/spec-seat-dms6B.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch06-wip/spec-seat-dms6C.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch06-wip/tail.txt",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/database-management-systems/ch-06.ts",
+          "add": 220,
+          "del": 220
+        }
+      ]
+    },
+    {
+      "sha": "849d83878adef787a9df3791c74724a0d85c111a",
+      "short": "849d8387",
+      "date": "2027-01-02 06:19",
+      "message": "eli5 retrofit lane: RUN 14 database-management-systems ch.7 'Query Processing' closed COMPLETE 3 of 3 — the wave 2-for-3 first-try (dms7B +451 with the baseline backtick fixed, dms7C +280), dms7A empty-once then whole on the smaller-spec retry (+150, the 3 baseline backticks fixed); chapter summary re-voiced in the tail; +881 words across the chapter (6532/6784/8385 over floors 6382/6333/8105); gates: per-seat stitched census 3/3 PASS, assembled ch-07.ts 185 KB, chapter census ZERO-DRIFT, chapter verifier 137/0 ALL GREEN (no pre-existing fails on this chapter), repo-wide tsc 0, eslint 0, lib:pack + lib:check PASS, battery 6/6 effective (7.1/7.2 desktop first-runs were the cold-compile hydration artifact on the wiped cache, re-ran warm green: quiz 5/5 x3, eli5-markers 3-9). No token in any file.",
+      "filesChanged": 15,
+      "insertions": 2679,
+      "deletions": 261,
+      "files": [
+        {
+          "path": "docs/research/eli5-dms-ch07-wip/SPEC-CORE.md",
+          "add": 161,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch07-wip/census-before.json",
+          "add": 267,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch07-wip/header.txt",
+          "add": 237,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch07-wip/manifest.txt",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch07-wip/part-eli5-dms7A.ts",
+          "add": 236,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch07-wip/part-eli5-dms7B.ts",
+          "add": 445,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch07-wip/part-eli5-dms7C.ts",
+          "add": 735,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch07-wip/pins-dms7A.txt",
+          "add": 87,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch07-wip/pins-dms7B.txt",
+          "add": 86,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch07-wip/pins-dms7C.txt",
+          "add": 86,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch07-wip/spec-seat-dms7A.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch07-wip/spec-seat-dms7B.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch07-wip/spec-seat-dms7C.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-dms-ch07-wip/tail.txt",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/database-management-systems/ch-07.ts",
+          "add": 261,
+          "del": 261
+        }
+      ]
     }
   ],
   "totals": {
@@ -240338,7 +240713,7 @@
     "chaptersWritten": 286,
     "chaptersInProgress": 1,
     "lessonsWritten": 1280,
-    "wordsAuthored": 9763471,
+    "wordsAuthored": 9771934,
     "termsDefined": 11277,
     "quizItems": 6400,
     "exerciseQuestions": 14956,
