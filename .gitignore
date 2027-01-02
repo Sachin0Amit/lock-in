@@ -2931,3 +2931,26 @@ tsconfig.fphys-ch09.json
 !/scripts/e2e-mod6-3.page.js
 !/scripts/e2e-mod6-4.page.js
 !/scripts/e2e-mod6-5.page.js
+
+# exception: chemistry RUN 29 ch.10 live-battery rider + ch.11 ground (the eng-RUN-59 whitelist pattern)
+!/scripts/gen_fphys10_e2e.py
+!/scripts/e2e-fphys10.sh
+!/scripts/e2e-fphys-101.page.js
+!/scripts/e2e-fphys-102.page.js
+!/scripts/e2e-fphys-103.page.js
+!/scripts/e2e-fphys-104.page.js
+!/scripts/e2e-fphys-105.page.js
+!/scripts/e2e-fphys-106.page.js
+!/scripts/audit-fphys10-svg.sh
+!/scripts/vlm-sweep-fphys10.sh
+!/scripts/vlm-judge-fphys10.py
+!/scripts/fphys11_key_census.ts
+!/tsconfig.fphys-ch11.json
+!/docs/research/fphys-ch11-wip/
+!/docs/research/fphys-ch11-wip/SPEC_CORE.md
+!/docs/research/fphys-ch11-wip/pin_check_fphys11.py
+!/docs/research/fphys-ch11-wip/part-fphys1101.ts
+!/docs/research/fphys-ch11-wip/part-fphys1102.ts
+!/docs/research/fphys-ch11-wip/part-fphys1103.ts
+!/docs/research/fphys-ch11-wip/part-fphys1104.ts
+!/docs/research/fphys-ch11-wip/part-fphys1105.ts
