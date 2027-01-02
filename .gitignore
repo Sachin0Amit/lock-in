@@ -2845,6 +2845,18 @@ docs/research/tm-ch05-wip/*.expanded.json
 !/scripts/gen_dld_seat_specs.py
 !/scripts/e2e-eli5-dld-perlesson.sh
 !/scripts/e2e-eli5-dld-dev.sh
+!/docs/research/eli5-dms-ch01-wip/
+!/docs/research/eli5-dms-ch02-wip/
+!/docs/research/eli5-dms-ch03-wip/
+!/docs/research/eli5-dms-ch04-wip/
+!/docs/research/eli5-dms-ch05-wip/
+!/docs/research/eli5-dms-ch06-wip/
+!/docs/research/eli5-dms-ch07-wip/
+!/scripts/eli5_dms.py
+!/scripts/bank_dms_grounds.py
+!/scripts/eli5_dms_check_seat.py
+!/scripts/gen_dms_seat_specs.py
+!/scripts/e2e-eli5-dms-dev.sh
 # chemistry lane instruments (RUN 26)
 tsconfig.fphys-ch09.json
 !/scripts/assemble_thermo7.py

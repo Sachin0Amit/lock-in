@@ -1,0 +1,121 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Database Management Systems - chapter 1 "The Database Idea"
+ * (whole-chapter 6-of-6: CS RUN 43, 2026-12-09 — the OPENING chapter of
+ * the CS shelf's book #10. The pins engine ALL GREEN 35/35 before any
+ * prose: OUR OWN two-file roster (6 employees x 2 files = 12 rows, the 6
+ * duplicated addresses, the 2-copy update anomaly, the d-census at d = 2
+ * and d = 3), the schema-vs-instance contract on the 4-column instructor
+ * relation (4 tuples at t1, 5 at t2, the schema held), the three-schema
+ * ladder with its two independences (logical: conceptual->external;
+ * physical: internal->conceptual), the 5-family enhanced census
+ * (temporal, multimedia, deductive, mobile, spatial) with the
+ * cross-references declared, and the engine census (3 components, the
+ * 4/3/3 sub-censuses, the 3-architecture census). The first swarm's 18
+ * part files were eaten by the sixth recycle — the bank survived
+ * committed (929b72dd) and the swarm RELAUNCHED clean from the specs
+ * after the library-wide palette migration (2284c81f), authoring the DLD
+ * slate scheme from the start; three collision families repaired at the
+ * WIP source per the RUN 37 precedent.)
+ *
+ * PROVENANCE: ground = cs-db-sks7e-ch1 (Silberschatz, Korth, Sudarshan,
+ * Database System Concepts 7e ch.1 'Introduction', the banked extract)
+ * + cs-db-gate-s9 (the GATE CSE Section 9 exam line). STUDY-NEVER-
+ * REPRODUCE absolute: every roster, walk, table, figure, quiz item and
+ * exercise below is OUR OWN, engine-pinned in scripts/pins_db1.py and
+ * closed per-lesson by the Z census (verify-cs-db-ch01.ts).
+ */
+// ---------------------------------------------------------------------------
+// seat 11 part part-db11-a.ts
+// ---------------------------------------------------------------------------
+
+// part-db11-a.ts — seat 11, lesson 1.1 'Why Files Stop Being Enough', first third:
+// the opening (the spreadsheet that grew), OUR OWN two-file roster priced, and the
+// builder for the two-files figure (registry: db11TwoFilesSvg).
+
+function db11TwoFilesSvg(): string {
+  const people: [string, string, string, string][] = [
+    ['Priya Nair', '14 Lake Road', '62,000', 'A'],
+    ['Tomas Reyes', '82 Elm Street', '58,000', 'B'],
+    ['Aisha Khan', '7 Birch Lane', '71,000', 'A'],
+    ['Daniel Osei', '50 Hill Crest', '54,000', 'C'],
+    ['Meera Shah', '23 Mill Path', '66,000', 'B'],
+    ['Jonas Weber', '9 Harbour View', '49,000', 'A'],
+  ]
+  const font = 'ui-sans-serif, system-ui, sans-serif'
+  const W = 720
+  const top = 44
+  const titleH = 30
+  const headH = 24
+  const rowH = 38
+  const panelW = 292
+  const nameW = 84
+  const addrW = 132
+  const leftX = 16
+  const rightX = 412
+  const panelH = titleH + headH + people.length * rowH + 8
+  const bodyY = top + titleH + headH
+
+  const panel = (x: number, title: string, office: string, thirdKind: 'salary' | 'plan'): string => {
+    const addrX = x + nameW
+    const thirdX = addrX + addrW
+    const thirdCx = thirdX + (panelW - nameW - addrW) / 2
+    const headY = top + titleH + 16
+    const bar =
+      `<path d="M ${x} ${top + titleH} L ${x} ${top + 8} Q ${x} ${top} ${x + 8} ${top} L ${x + panelW - 8} ${top} Q ${x + panelW} ${top} ${x + panelW} ${top + 8} L ${x + panelW} ${top + titleH} Z" fill="#2563eb"/>` +
+      `<text x="${x + panelW / 2}" y="${top + 20}" text-anchor="middle" font-family="${font}" font-size="13" fill="#ffffff">${title}</text>`
+    const frame = `<rect x="${x}" y="${top}" width="${panelW}" height="${panelH}" rx="8" fill="#e2e8f0" fill-opacity="0.5" stroke="#94a3b8" stroke-width="1.2"/>`
+    const officeTag = `<text x="${x + panelW / 2}" y="${top - 10}" text-anchor="middle" font-family="${font}" font-size="12" fill="#64748b">${office}</text>`
+    const heads =
+      `<text x="${x + 10}" y="${headY}" font-family="${font}" font-size="12" fill="#64748b">name</text>` +
+      `<text x="${addrX + 8}" y="${headY}" font-family="${font}" font-size="12" fill="#64748b">address</text>` +
+      (thirdKind === 'salary'
+        ? `<text x="${x + panelW - 10}" y="${headY}" text-anchor="end" font-family="${font}" font-size="12" fill="#64748b">salary</text>`
+        : `<text x="${thirdCx}" y="${headY}" text-anchor="middle" font-family="${font}" font-size="12" fill="#64748b">plan</text>`)
+    const highlight =
+      `<rect x="${addrX + 1}" y="${bodyY}" width="${addrW - 2}" height="${people.length * rowH + 2}" rx="3" fill="#7c3aed" fill-opacity="0.10" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="4 3"/>`
+    const rows = people
+      .map((p, i) => {
+        const y = bodyY + i * rowH
+        const cy = y + rowH / 2 + 4
+        const sep = i === 0 ? '' : `<line x1="${x + 8}" y1="${y}" x2="${x + panelW - 8}" y2="${y}" stroke="#94a3b8" stroke-width="0.8" stroke-opacity="0.6"/>`
+        const name = `<text x="${x + 10}" y="${cy}" font-family="${font}" font-size="12" fill="#1e293b">${p[0]}</text>`
+        const addr = `<text x="${addrX + 8}" y="${cy}" font-family="${font}" font-size="12" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${p[1]}</text>`
+        const third =
+          thirdKind === 'salary'
+            ? `<text x="${x + panelW - 10}" y="${cy}" text-anchor="end" font-family="${font}" font-size="12" fill="#334155">${p[2]}</text>`
+            : `<text x="${thirdCx}" y="${cy}" text-anchor="middle" font-family="${font}" font-size="12" fill="#334155">${p[3]}</text>`
+        return sep + name + addr + third
+      })
+      .join('')
+    return officeTag + frame + bar + highlight + heads + rows
+  }
+
+  const connectors = people
+    .map((_, i) => {
+      const cy = bodyY + i * rowH + rowH / 2 + 4
+      const x1 = leftX + nameW + addrW + 2
+      const x2 = rightX + nameW - 2
+      return (
+        `<path d="M ${x1} ${cy} C ${x1 + 60} ${cy - 9}, ${x2 - 60} ${cy - 9}, ${x2} ${cy}" fill="none" stroke="#d97706" stroke-width="1.2" stroke-dasharray="5 4"/>` +
+        `<circle cx="${x1}" cy="${cy}" r="2.4" fill="#d97706"/>` +
+        `<circle cx="${x2}" cy="${cy}" r="2.4" fill="#d97706"/>`
+      )
+    })
+    .join('')
+
+  const foot =
+    `<text x="360" y="356" text-anchor="middle" font-family="${font}" font-size="12.5" fill="#1e293b">the dashed connectors pair one employee’s two stored addresses</text>` +
+    `<text x="360" y="374" text-anchor="middle" font-family="${font}" font-size="12" fill="#64748b">6 facts · 12 stored values · 6 duplicated — the redundancy priced</text>`
+
+  return (
+    `<svg viewBox="0 0 ${W} 384" role="img" aria-label="Two text files side by side: payroll.txt with columns name, address and salary for six employees, and benefits.txt with columns name, address and plan for the same six employees. The address column is highlighted in both files, and dashed connectors join each employee’s two stored addresses: six facts, twelve stored values, six duplicated.">` +
+    panel(leftX, 'payroll.txt', 'the payroll office’s file', 'salary') +
+    panel(rightX, 'benefits.txt', 'the benefits office’s file', 'plan') +
+    connectors +
+    foot +
+    `</svg>`
+  )
+}
+

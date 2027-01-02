@@ -1,0 +1,491 @@
+{
+ "chapter": {
+  "number": 1,
+  "slug": "the-database-idea",
+  "title": "The Database Idea",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_1.1": {
+  "number": "1.1",
+  "title": "Why Files Stop Being Enough",
+  "id": "db-why-files-stop-being-enough",
+  "prereq": [],
+  "sources": [
+   "cs-db-sks7e-ch1",
+   "cs-db-gate-s9"
+  ],
+  "concepts": [
+   "the two-file roster: payroll.txt and benefits.txt, 12 rows, 6 duplicated addresses",
+   "the update anomaly walked: one move, two copies, one missed \u2014 the disagreement witness",
+   "the duplication census: d copies priced \u2014 every update touches d, one miss disagrees",
+   "the file-problem census: redundancy, inconsistency, isolation",
+   "the echo census: atomicity, security, integrity named honestly",
+   "the database contract: one fact stored once"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>para>table>table>para>figure>para>callout>para>example>para>para>para>callout>terms>callout>para>heading>para>para>algorithm>para>figure>terms>para>example>para>callout>heading>para>para>derivation>formula>para>para>para>para>para>heading>para>para>para>para>table>callout>terms>heading>para>figure>para>para>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 31,
+   "table": 3,
+   "figure": 3,
+   "callout": 5,
+   "example": 2,
+   "terms": 3,
+   "algorithm": 1,
+   "derivation": 1,
+   "formula": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "dbc2a4ea0d825424",
+   "174c0edf11b34431",
+   "c818052a21fbe984"
+  ],
+  "quizKeys": [
+   1,
+   2,
+   3,
+   0,
+   4
+  ],
+  "exerciseAnswers": [
+   "12 rows, 12 stored address values, of which 6 are redundant copies.",
+   "Two edits keep agreement; one miss leaves the copies disagreeing \u2014 redundancy become inconsistency, through the update anomaly.",
+   "18 rows, 18 stored address values, 12 redundant copies, 3 edits per move; one miss leaves the homes disagreeing.",
+   "(a) inconsistency; (b) redundancy; (c) isolation \u2014 these three are the headline census; (d) atomicity, an echo.",
+   "6 stored address values, 1 edit per move; redundancy and the walked inconsistency go \u2014 atomicity, security and concurrency need more than the redesign.",
+   "Files at $d = 2$: 12 values, 2 edits, silent disagreement on any miss. Database: 6 values, 1 edit, no second home \u2014 plus the six contract clauses."
+  ],
+  "termNames": [
+   "file-processing system",
+   "flat file",
+   "data redundancy",
+   "database-management system (DBMS)",
+   "update anomaly",
+   "data inconsistency",
+   "data isolation",
+   "atomicity",
+   "integrity constraint",
+   "security policy"
+  ],
+  "tableShapes": [
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    6
+   ]
+  ]
+ },
+ "lesson_1.2": {
+  "number": "1.2",
+  "title": "Schemas, Instances and Data Models",
+  "id": "db-schemas-instances-data-models",
+  "prereq": [
+   "db-why-files-stop-being-enough"
+  ],
+  "sources": [
+   "cs-db-sks7e-ch1",
+   "cs-db-gate-s9"
+  ],
+  "concepts": [
+   "the type-vs-value contract: schema the type, instance the values at a moment",
+   "the instructor relation: ID, name, dept_name, salary \u2014 4 columns",
+   "the instance walk: 4 tuples at t1, 5 at t2, the schema held",
+   "the model census: relational the spine, network and hierarchical the ancestors, object-based the fourth",
+   "the relational dictionary: relations the tables, attributes the columns, tuples the rows",
+   "the keys preview: the candidate key as a schema promise"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>callout>para>para>para>callout>callout>heading>para>equation>para>table>para>figure>para>para>example>terms>table>para>heading>para>callout>para>figure>para>para>callout>para>para>list>para>callout>heading>para>para>table>para>terms>para>heading>para>para>formula>para>para>heading>para>para>callout>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 28,
+   "callout": 7,
+   "equation": 1,
+   "table": 3,
+   "figure": 2,
+   "example": 1,
+   "terms": 2,
+   "list": 1,
+   "formula": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "ca722758011243d4",
+   "bd5a469ac9f139e9"
+  ],
+  "quizKeys": [
+   1,
+   4,
+   2,
+   3,
+   0
+  ],
+  "exerciseAnswers": [
+   "Schema: (a), (e). Instance: (b), (c), (d).",
+   "payroll.txt(name, address, salary); benefits.txt(name, address, plan); the row sets are the instances; no declaration, so no enforcement \u2014 the schema lived implicitly inside each reader.",
+   "Cardinality 4 \u2192 5 \u2192 4 \u2192 4 across $t_1$ to $t_4$; degree 4 throughout; three instance events, zero schema events.",
+   "Hierarchical, network, relational, object-based; spine = relational; ancestors = hierarchical and network; Codd\u2019s 1970 paper, with dominance by the early 1980s.",
+   "ID names at most one tuple (5 distinct IDs at $t_2$); the declaration is a schema-side promise, compliance an instance fact; a duplicate 2205 would break uniqueness and with it addressability.",
+   "The instance changed (4 \u2192 5 tuples); a relation of 4 attributes and 5 tuples; degree 4 (schema fact), cardinality 5 at $t_2$ (instance fact); only a design decision \u2014 e.g. adding an attribute \u2014 changes the schema."
+  ],
+  "termNames": [
+   "database schema",
+   "database instance",
+   "relation schema",
+   "instance event",
+   "schema event",
+   "data model",
+   "relation",
+   "attribute",
+   "tuple",
+   "degree",
+   "cardinality"
+  ],
+  "tableShapes": [
+   [
+    4,
+    4
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    5
+   ]
+  ]
+ },
+ "lesson_1.3": {
+  "number": "1.3",
+  "title": "The Three-Schema Architecture and Data Independence",
+  "id": "db-three-schema-data-independence",
+  "prereq": [
+   "db-schemas-instances-data-models"
+  ],
+  "sources": [
+   "cs-db-sks7e-ch1",
+   "cs-db-gate-s9"
+  ],
+  "concepts": [
+   "the levels census: external views, conceptual whole, internal files",
+   "logical data independence: the conceptual changes without breaking the external views",
+   "physical data independence: the internal changes without breaking the conceptual",
+   "the direction census: physical the everyday one, logical the rarer one",
+   "the language census: DDL defines, DML manipulates",
+   "the SQL preview named as chapter 3\u2019s subject"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>callout>para>heading>para>para>para>figure>para>terms>para>example>algorithm>para>para>callout>heading>para>callout>para>figure>para>para>example>table>para>para>derivation>callout>para>heading>para>para>list>para>callout>heading>para>para>figure>para>table>para>heading>para>para>callout>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 27,
+   "callout": 6,
+   "figure": 3,
+   "terms": 1,
+   "example": 2,
+   "algorithm": 1,
+   "table": 2,
+   "derivation": 1,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "e59b0d97caaf9def",
+   "877db58668dd5e55",
+   "7f32f99302b0ed4c"
+  ],
+  "quizKeys": [
+   2,
+   0,
+   3,
+   4,
+   1
+  ],
+  "exerciseAnswers": [
+   "The screen binds to a view (external); the view resolves onto the 4-column relation (conceptual); the relation resolves onto records and an index (internal); the engine performs both mappings and owns the path choice alone.",
+   "One database; the three items are descriptions at the external, conceptual and internal levels; the levels are joined by 2 mappings.",
+   "Physical: (a), (b), (d) \u2014 internal changes, conceptual protected. Logical: (c) \u2014 a conceptual change, external protected, absorbed by the view layer through (e).",
+   "0 conceptual definitions changed, 0 external definitions changed, 1 mapping regenerated \u2014 the screen never notices.",
+   "Redefined: the 2 views. Regenerated: the internal storage and its mapping. Untouched: the screens \u2014 2 redefinitions, 0 rewrites.",
+   "DDL: (a) \u2014 metadata into the data dictionary. DML: (b), (c), (d), (e) \u2014 retrieve, insert, modify and delete against the instance."
+  ],
+  "termNames": [
+   "three-schema architecture",
+   "external schema",
+   "view",
+   "conceptual schema",
+   "internal schema",
+   "mapping"
+  ],
+  "tableShapes": [
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    5
+   ]
+  ]
+ },
+ "lesson_1.4": {
+  "number": "1.4",
+  "title": "The Enhanced-Model Census: Temporal, Deductive, Spatial",
+  "id": "db-enhanced-model-census",
+  "prereq": [
+   "db-three-schema-data-independence"
+  ],
+  "sources": [
+   "cs-db-sks7e-ch1",
+   "cs-db-gate-s9"
+  ],
+  "concepts": [
+   "the enhanced census: temporal, multimedia, deductive, mobile, spatial \u2014 5 families",
+   "valid time against transaction time: the temporal honesty",
+   "the blob ground: the multimedia family",
+   "rules plus facts: the deductive family walked on a 3-fact advising chain",
+   "the cross-references declared: Distributed Systems, Big Data Engineering, Big Data",
+   "the history echo: the ancestors, the relational turn, the NoSQL eventual-consistency trade"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>heading>para>figure>example>para>para>callout>para>example>para>para>para>para>callout>para>equation>para>para>para>para>para>para>para>para>list>para>table>para>heading>para>para>figure>para>para>callout>heading>para>para>callout>para>para>heading>para>para>callout>para>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 33,
+   "figure": 2,
+   "example": 2,
+   "callout": 5,
+   "equation": 1,
+   "list": 1,
+   "table": 1,
+   "terms": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "bad981455bcb0a3a",
+   "db760de4a948eb4e"
+  ],
+  "quizKeys": [
+   2,
+   1,
+   3,
+   0,
+   4
+  ],
+  "exerciseAnswers": [
+   "1 trunk (relational), 2 ancestors (hierarchical, network), 5 enhanced families: temporal, multimedia, deductive, mobile, spatial / GIS.",
+   "",
+   "On 5 March the plain table says 12 Rose Lane; on 12 March it says 47 Canal Street and has forgotten the past; the bitemporal model answers both cuts, with an 8-day blind week between the move and the recording.",
+   "2 derived facts at first \u2014 line(Meera, Beena) and line(Arjun, Cyrus); 3 after the fourth base fact arrives, adding line(Beena, Devi); line(Meera, Cyrus) needs recursion, which the one-step rule does not provide.",
+   "(i) temporal; (ii) multimedia; (iii) spatial / GIS; (iv) mobile; (v) deductive.",
+   "Distributed echo \u2192 Distributed Systems; XML/internet arc \u2192 Big Data Engineering; post-relational scale-out \u2192 Big Data; logic ground \u2192 the Mathematics shelf; this book keeps the full relational spine of the Section 9 ledger.",
+   "Ancestors (late 1960s, with the disk) \u2192 Codd\u2019s 1970 paper \u2192 1980s relational dominance \u2192 2000s XML/JSON/spatial/graph wave \u2192 the NoSQL eventual-consistency line, declared to Big Data."
+  ],
+  "termNames": [
+   "Enhanced data model",
+   "Temporal model",
+   "Valid time",
+   "Transaction time",
+   "Bitemporal model",
+   "AS OF query",
+   "Blob",
+   "Deductive model",
+   "Base fact",
+   "Mobile database",
+   "Spatial data",
+   "GIS",
+   "Semi-structured data",
+   "NoSQL",
+   "Eventual consistency",
+   "No-duplication contract"
+  ],
+  "tableShapes": [
+   [
+    4,
+    5
+   ]
+  ]
+ },
+ "lesson_1.5": {
+  "number": "1.5",
+  "title": "The Engine Census",
+  "id": "db-engine-census",
+  "prereq": [
+   "db-three-schema-data-independence",
+   "db-enhanced-model-census"
+  ],
+  "sources": [
+   "cs-db-sks7e-ch1",
+   "cs-db-gate-s9"
+  ],
+  "concepts": [
+   "the engine census: the storage manager, the query processor, the transaction manager",
+   "the storage sub-census: file manager, buffer manager, authorization and integrity manager, DDL interpreter",
+   "the query sub-census: DML compiler, query interpreter, query optimizer",
+   "the transaction sub-census: concurrency control, recovery, the deadlock echo",
+   "the architecture census: centralized, client/server two-tier, three-tier",
+   "the history echo: the tape and disk ancestors to the relational turn"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>callout>para>para>list>para>heading>para>para>para>para>callout>para>figure>example>para>terms>heading>para>para>para>para>para>callout>para>para>para>para>para>algorithm>para>para>para>equation>table>callout>heading>para>para>para>para>list>para>figure>example>para>terms>heading>para>para>para>callout>para>list>para>para>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 37,
+   "callout": 5,
+   "list": 3,
+   "figure": 2,
+   "example": 2,
+   "terms": 3,
+   "algorithm": 1,
+   "equation": 1,
+   "table": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "6be619cedc142bd0",
+   "6a2e4393fed09c6a"
+  ],
+  "quizKeys": [
+   2,
+   1,
+   3,
+   4,
+   0
+  ],
+  "exerciseAnswers": [
+   "file manager \u00b7 buffer manager \u00b7 authorization and integrity manager \u00b7 DDL interpreter \u00b7 query optimizer",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "termNames": [
+   "database engine",
+   "storage manager",
+   "query processor",
+   "transaction manager",
+   "the declarative bargain",
+   "data dictionary",
+   "index",
+   "evaluation plan",
+   "transaction",
+   "isolation",
+   "business logic",
+   "atomicity",
+   "consistency",
+   "durability",
+   "three-tier architecture",
+   "eventual consistency"
+  ],
+  "tableShapes": [
+   [
+    3,
+    3
+   ]
+  ]
+ },
+ "lesson_1.R": {
+  "number": "1.R",
+  "title": "Unit 1 Completion Review",
+  "id": "db-unit-1-completion-review",
+  "prereq": [
+   "db-why-files-stop-being-enough",
+   "db-schemas-instances-data-models",
+   "db-three-schema-data-independence",
+   "db-enhanced-model-census",
+   "db-engine-census"
+  ],
+  "sources": [
+   "cs-db-sks7e-ch1",
+   "cs-db-gate-s9"
+  ],
+  "concepts": [
+   "the unit census: five seats, five engines",
+   "the concept map: the file problem to the contract to the levels to the families to the engine",
+   "the bloodlines: one fact stored once, type vs value, insulation",
+   "the week plan: one seat per day, the map redrawn, the doorstep",
+   "the doorstep: chapter 2, the relational model"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>para>para>example>table>callout>heading>para>figure>para>para>para>list>callout>heading>para>para>para>equation>para>example>para>terms>callout>heading>para>para>figure>para>para>heading>para>figure>para>para>callout>heading>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 22,
+   "example": 2,
+   "table": 1,
+   "callout": 4,
+   "figure": 3,
+   "list": 1,
+   "equation": 1,
+   "terms": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "ea0ae5b761199ba8",
+   "3c7c0126967aa87c",
+   "edc09fef92d7378a"
+  ],
+  "quizKeys": [
+   2,
+   3,
+   0,
+   1,
+   4
+  ],
+  "exerciseAnswers": [
+   "12 rows; 6 duplicated values; d = 2 \u2192 2 copies per move; d = 3 \u2192 3.",
+   "Schema = the type; instance = the values at a moment; 4 columns; 4 rows then 5.",
+   "",
+   "",
+   "18 rows; 18 stored addresses for 6 facts; one move \u2192 3 copies; 12 redundant.",
+   "",
+   "",
+   "",
+   "",
+   "Files: 6 \u00d7 3 = 18 updates; design: 6 updates \u2014 one stored fact per tenant.",
+   "",
+   ""
+  ],
+  "termNames": [
+   "schema",
+   "instance",
+   "data model",
+   "physical data independence",
+   "logical data independence",
+   "DBMS"
+  ],
+  "tableShapes": [
+   [
+    3,
+    5
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "1.1": 8736,
+  "1.2": 8163,
+  "1.3": 7718,
+  "1.4": 8785,
+  "1.5": 9619,
+  "1.R": 7805
+ }
+}

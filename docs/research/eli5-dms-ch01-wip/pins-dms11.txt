@@ -1,0 +1,82 @@
+lesson_1.1
+{
+ "number": "1.1",
+ "title": "Why Files Stop Being Enough",
+ "id": "db-why-files-stop-being-enough",
+ "prereq": [],
+ "sources": [
+  "cs-db-sks7e-ch1",
+  "cs-db-gate-s9"
+ ],
+ "concepts": [
+  "the two-file roster: payroll.txt and benefits.txt, 12 rows, 6 duplicated addresses",
+  "the update anomaly walked: one move, two copies, one missed \u2014 the disagreement witness",
+  "the duplication census: d copies priced \u2014 every update touches d, one miss disagrees",
+  "the file-problem census: redundancy, inconsistency, isolation",
+  "the echo census: atomicity, security, integrity named honestly",
+  "the database contract: one fact stored once"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>para>table>table>para>figure>para>callout>para>example>para>para>para>callout>terms>callout>para>heading>para>para>algorithm>para>figure>terms>para>example>para>callout>heading>para>para>derivation>formula>para>para>para>para>para>heading>para>para>para>para>table>callout>terms>heading>para>figure>para>para>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 31,
+  "table": 3,
+  "figure": 3,
+  "callout": 5,
+  "example": 2,
+  "terms": 3,
+  "algorithm": 1,
+  "derivation": 1,
+  "formula": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "dbc2a4ea0d825424",
+  "174c0edf11b34431",
+  "c818052a21fbe984"
+ ],
+ "quizKeys": [
+  1,
+  2,
+  3,
+  0,
+  4
+ ],
+ "exerciseAnswers": [
+  "12 rows, 12 stored address values, of which 6 are redundant copies.",
+  "Two edits keep agreement; one miss leaves the copies disagreeing \u2014 redundancy become inconsistency, through the update anomaly.",
+  "18 rows, 18 stored address values, 12 redundant copies, 3 edits per move; one miss leaves the homes disagreeing.",
+  "(a) inconsistency; (b) redundancy; (c) isolation \u2014 these three are the headline census; (d) atomicity, an echo.",
+  "6 stored address values, 1 edit per move; redundancy and the walked inconsistency go \u2014 atomicity, security and concurrency need more than the redesign.",
+  "Files at $d = 2$: 12 values, 2 edits, silent disagreement on any miss. Database: 6 values, 1 edit, no second home \u2014 plus the six contract clauses."
+ ],
+ "termNames": [
+  "file-processing system",
+  "flat file",
+  "data redundancy",
+  "database-management system (DBMS)",
+  "update anomaly",
+  "data inconsistency",
+  "data isolation",
+  "atomicity",
+  "integrity constraint",
+  "security policy"
+ ],
+ "tableShapes": [
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ]
+ ],
+ "words": 8736
+}

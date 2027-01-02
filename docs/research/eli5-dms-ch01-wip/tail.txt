@@ -1,0 +1,21 @@
+
+// ---------------------------------------------------------------------------
+// Chapter 1 export
+// ---------------------------------------------------------------------------
+
+export const chapter1: Chapter = {
+  number: 1,
+  slug: 'the-database-idea',
+  title: 'The Database Idea',
+  summary: 'The opening chapter prices the file problem on our own two-file payroll (12 rows, 6 duplicated addresses, the d-census and the update anomaly walked to its disagreement witness), sets the schema-vs-instance contract on the four-column instructor relation, walks the three-schema ladder with its two independences, censuses the data-model families (relational the spine; temporal, multimedia, deductive, mobile and spatial the enhanced five, their cross-references declared), and maps the engine — the storage manager, the query processor and the transaction manager with the 4/3/3 sub-censuses and the three-architecture census.',
+  status: 'complete',
+  lessons: [
+  lesson11,
+  lesson12,
+  lesson13,
+  lesson14,
+  lesson15,
+  lesson1R
+  ],
+  plannedLessons: [],
+}

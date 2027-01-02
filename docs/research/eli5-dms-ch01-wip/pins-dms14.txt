@@ -1,0 +1,81 @@
+lesson_1.4
+{
+ "number": "1.4",
+ "title": "The Enhanced-Model Census: Temporal, Deductive, Spatial",
+ "id": "db-enhanced-model-census",
+ "prereq": [
+  "db-three-schema-data-independence"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch1",
+  "cs-db-gate-s9"
+ ],
+ "concepts": [
+  "the enhanced census: temporal, multimedia, deductive, mobile, spatial \u2014 5 families",
+  "valid time against transaction time: the temporal honesty",
+  "the blob ground: the multimedia family",
+  "rules plus facts: the deductive family walked on a 3-fact advising chain",
+  "the cross-references declared: Distributed Systems, Big Data Engineering, Big Data",
+  "the history echo: the ancestors, the relational turn, the NoSQL eventual-consistency trade"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>heading>para>figure>example>para>para>callout>para>example>para>para>para>para>callout>para>equation>para>para>para>para>para>para>para>para>list>para>table>para>heading>para>para>figure>para>para>callout>heading>para>para>callout>para>para>heading>para>para>callout>para>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 33,
+  "figure": 2,
+  "example": 2,
+  "callout": 5,
+  "equation": 1,
+  "list": 1,
+  "table": 1,
+  "terms": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "bad981455bcb0a3a",
+  "db760de4a948eb4e"
+ ],
+ "quizKeys": [
+  2,
+  1,
+  3,
+  0,
+  4
+ ],
+ "exerciseAnswers": [
+  "1 trunk (relational), 2 ancestors (hierarchical, network), 5 enhanced families: temporal, multimedia, deductive, mobile, spatial / GIS.",
+  "",
+  "On 5 March the plain table says 12 Rose Lane; on 12 March it says 47 Canal Street and has forgotten the past; the bitemporal model answers both cuts, with an 8-day blind week between the move and the recording.",
+  "2 derived facts at first \u2014 line(Meera, Beena) and line(Arjun, Cyrus); 3 after the fourth base fact arrives, adding line(Beena, Devi); line(Meera, Cyrus) needs recursion, which the one-step rule does not provide.",
+  "(i) temporal; (ii) multimedia; (iii) spatial / GIS; (iv) mobile; (v) deductive.",
+  "Distributed echo \u2192 Distributed Systems; XML/internet arc \u2192 Big Data Engineering; post-relational scale-out \u2192 Big Data; logic ground \u2192 the Mathematics shelf; this book keeps the full relational spine of the Section 9 ledger.",
+  "Ancestors (late 1960s, with the disk) \u2192 Codd\u2019s 1970 paper \u2192 1980s relational dominance \u2192 2000s XML/JSON/spatial/graph wave \u2192 the NoSQL eventual-consistency line, declared to Big Data."
+ ],
+ "termNames": [
+  "Enhanced data model",
+  "Temporal model",
+  "Valid time",
+  "Transaction time",
+  "Bitemporal model",
+  "AS OF query",
+  "Blob",
+  "Deductive model",
+  "Base fact",
+  "Mobile database",
+  "Spatial data",
+  "GIS",
+  "Semi-structured data",
+  "NoSQL",
+  "Eventual consistency",
+  "No-duplication contract"
+ ],
+ "tableShapes": [
+  [
+   4,
+   5
+  ]
+ ],
+ "words": 8785
+}

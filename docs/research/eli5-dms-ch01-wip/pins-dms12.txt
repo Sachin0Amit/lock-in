@@ -1,0 +1,84 @@
+lesson_1.2
+{
+ "number": "1.2",
+ "title": "Schemas, Instances and Data Models",
+ "id": "db-schemas-instances-data-models",
+ "prereq": [
+  "db-why-files-stop-being-enough"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch1",
+  "cs-db-gate-s9"
+ ],
+ "concepts": [
+  "the type-vs-value contract: schema the type, instance the values at a moment",
+  "the instructor relation: ID, name, dept_name, salary \u2014 4 columns",
+  "the instance walk: 4 tuples at t1, 5 at t2, the schema held",
+  "the model census: relational the spine, network and hierarchical the ancestors, object-based the fourth",
+  "the relational dictionary: relations the tables, attributes the columns, tuples the rows",
+  "the keys preview: the candidate key as a schema promise"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>callout>para>para>para>callout>callout>heading>para>equation>para>table>para>figure>para>para>example>terms>table>para>heading>para>callout>para>figure>para>para>callout>para>para>list>para>callout>heading>para>para>table>para>terms>para>heading>para>para>formula>para>para>heading>para>para>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 28,
+  "callout": 7,
+  "equation": 1,
+  "table": 3,
+  "figure": 2,
+  "example": 1,
+  "terms": 2,
+  "list": 1,
+  "formula": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "ca722758011243d4",
+  "bd5a469ac9f139e9"
+ ],
+ "quizKeys": [
+  1,
+  4,
+  2,
+  3,
+  0
+ ],
+ "exerciseAnswers": [
+  "Schema: (a), (e). Instance: (b), (c), (d).",
+  "payroll.txt(name, address, salary); benefits.txt(name, address, plan); the row sets are the instances; no declaration, so no enforcement \u2014 the schema lived implicitly inside each reader.",
+  "Cardinality 4 \u2192 5 \u2192 4 \u2192 4 across $t_1$ to $t_4$; degree 4 throughout; three instance events, zero schema events.",
+  "Hierarchical, network, relational, object-based; spine = relational; ancestors = hierarchical and network; Codd\u2019s 1970 paper, with dominance by the early 1980s.",
+  "ID names at most one tuple (5 distinct IDs at $t_2$); the declaration is a schema-side promise, compliance an instance fact; a duplicate 2205 would break uniqueness and with it addressability.",
+  "The instance changed (4 \u2192 5 tuples); a relation of 4 attributes and 5 tuples; degree 4 (schema fact), cardinality 5 at $t_2$ (instance fact); only a design decision \u2014 e.g. adding an attribute \u2014 changes the schema."
+ ],
+ "termNames": [
+  "database schema",
+  "database instance",
+  "relation schema",
+  "instance event",
+  "schema event",
+  "data model",
+  "relation",
+  "attribute",
+  "tuple",
+  "degree",
+  "cardinality"
+ ],
+ "tableShapes": [
+  [
+   4,
+   4
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   3,
+   5
+  ]
+ ],
+ "words": 8163
+}

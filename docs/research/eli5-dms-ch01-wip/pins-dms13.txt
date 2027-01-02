@@ -1,0 +1,76 @@
+lesson_1.3
+{
+ "number": "1.3",
+ "title": "The Three-Schema Architecture and Data Independence",
+ "id": "db-three-schema-data-independence",
+ "prereq": [
+  "db-schemas-instances-data-models"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch1",
+  "cs-db-gate-s9"
+ ],
+ "concepts": [
+  "the levels census: external views, conceptual whole, internal files",
+  "logical data independence: the conceptual changes without breaking the external views",
+  "physical data independence: the internal changes without breaking the conceptual",
+  "the direction census: physical the everyday one, logical the rarer one",
+  "the language census: DDL defines, DML manipulates",
+  "the SQL preview named as chapter 3\u2019s subject"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>callout>para>heading>para>para>para>figure>para>terms>para>example>algorithm>para>para>callout>heading>para>callout>para>figure>para>para>example>table>para>para>derivation>callout>para>heading>para>para>list>para>callout>heading>para>para>figure>para>table>para>heading>para>para>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 27,
+  "callout": 6,
+  "figure": 3,
+  "terms": 1,
+  "example": 2,
+  "algorithm": 1,
+  "table": 2,
+  "derivation": 1,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "e59b0d97caaf9def",
+  "877db58668dd5e55",
+  "7f32f99302b0ed4c"
+ ],
+ "quizKeys": [
+  2,
+  0,
+  3,
+  4,
+  1
+ ],
+ "exerciseAnswers": [
+  "The screen binds to a view (external); the view resolves onto the 4-column relation (conceptual); the relation resolves onto records and an index (internal); the engine performs both mappings and owns the path choice alone.",
+  "One database; the three items are descriptions at the external, conceptual and internal levels; the levels are joined by 2 mappings.",
+  "Physical: (a), (b), (d) \u2014 internal changes, conceptual protected. Logical: (c) \u2014 a conceptual change, external protected, absorbed by the view layer through (e).",
+  "0 conceptual definitions changed, 0 external definitions changed, 1 mapping regenerated \u2014 the screen never notices.",
+  "Redefined: the 2 views. Regenerated: the internal storage and its mapping. Untouched: the screens \u2014 2 redefinitions, 0 rewrites.",
+  "DDL: (a) \u2014 metadata into the data dictionary. DML: (b), (c), (d), (e) \u2014 retrieve, insert, modify and delete against the instance."
+ ],
+ "termNames": [
+  "three-schema architecture",
+  "external schema",
+  "view",
+  "conceptual schema",
+  "internal schema",
+  "mapping"
+ ],
+ "tableShapes": [
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   5
+  ]
+ ],
+ "words": 7718
+}

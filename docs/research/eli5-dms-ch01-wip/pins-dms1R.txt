@@ -1,0 +1,80 @@
+lesson_1.R
+{
+ "number": "1.R",
+ "title": "Unit 1 Completion Review",
+ "id": "db-unit-1-completion-review",
+ "prereq": [
+  "db-why-files-stop-being-enough",
+  "db-schemas-instances-data-models",
+  "db-three-schema-data-independence",
+  "db-enhanced-model-census",
+  "db-engine-census"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch1",
+  "cs-db-gate-s9"
+ ],
+ "concepts": [
+  "the unit census: five seats, five engines",
+  "the concept map: the file problem to the contract to the levels to the families to the engine",
+  "the bloodlines: one fact stored once, type vs value, insulation",
+  "the week plan: one seat per day, the map redrawn, the doorstep",
+  "the doorstep: chapter 2, the relational model"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>para>para>example>table>callout>heading>para>figure>para>para>para>list>callout>heading>para>para>para>equation>para>example>para>terms>callout>heading>para>para>figure>para>para>heading>para>figure>para>para>callout>heading>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 22,
+  "example": 2,
+  "table": 1,
+  "callout": 4,
+  "figure": 3,
+  "list": 1,
+  "equation": 1,
+  "terms": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "ea0ae5b761199ba8",
+  "3c7c0126967aa87c",
+  "edc09fef92d7378a"
+ ],
+ "quizKeys": [
+  2,
+  3,
+  0,
+  1,
+  4
+ ],
+ "exerciseAnswers": [
+  "12 rows; 6 duplicated values; d = 2 \u2192 2 copies per move; d = 3 \u2192 3.",
+  "Schema = the type; instance = the values at a moment; 4 columns; 4 rows then 5.",
+  "",
+  "",
+  "18 rows; 18 stored addresses for 6 facts; one move \u2192 3 copies; 12 redundant.",
+  "",
+  "",
+  "",
+  "",
+  "Files: 6 \u00d7 3 = 18 updates; design: 6 updates \u2014 one stored fact per tenant.",
+  "",
+  ""
+ ],
+ "termNames": [
+  "schema",
+  "instance",
+  "data model",
+  "physical data independence",
+  "logical data independence",
+  "DBMS"
+ ],
+ "tableShapes": [
+  [
+   3,
+   5
+  ]
+ ],
+ "words": 7805
+}
