@@ -1,0 +1,87 @@
+lesson_7.1
+{
+ "number": "7.1",
+ "title": "The Operator Cost Census",
+ "id": "db-operator-cost-census",
+ "prereq": [
+  "db-ordered-vs-hashed",
+  "db-relations-tuples-keys"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch9-10",
+  "cs-db-gate-s9",
+  "cs-db-ch07-ground"
+ ],
+ "concepts": [
+  "query cost",
+  "page reads",
+  "linear scan",
+  "binary search",
+  "external merge sort",
+  "materialization",
+  "pipelining"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "para>para>para>figure>heading>para>callout>para>para>para>heading>para>para>para>para>example>heading>para>para>para>para>para>figure>callout>heading>para>para>para>para>derivation>figure>para>para>callout>heading>para>para>para>table>para>para>heading>para>para>figure>para>para>example>callout>heading>para>para>list>para>para>terms>equation>formula>formula>formula>formula>quiz>exercises",
+ "blockCounts": {
+  "para": 35,
+  "figure": 4,
+  "heading": 7,
+  "callout": 4,
+  "example": 2,
+  "derivation": 1,
+  "table": 1,
+  "list": 1,
+  "terms": 1,
+  "equation": 1,
+  "formula": 4,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "893227e76c5a4782",
+  "aa37de06092a1ebd",
+  "f4c188f5ab486f9a",
+  "f01acc8601dd5d9f"
+ ],
+ "quizKeys": [
+  2,
+  4,
+  0,
+  2,
+  3
+ ],
+ "exerciseAnswers": [
+  "79 reads, about 11.24 ms sequential.",
+  "2 reads \u2014 the tree\u2019s height.",
+  "7 reads against the scan\u2019s 79.",
+  "Exactly 25 slips per member.",
+  "25 more (26 total) \u2014 the rows are scattered because the file is clustered on slip.",
+  "2,220 rows, selectivity 0.222.",
+  "9 index reads (2 to descend + 7 range leaves).",
+  "2 runs, 1 merge pass, 316 I/Os (12.96 ms sequential).",
+  "6,300 I/Os; recursion starts past 4,032 pages \u2014 2.56\u00d7 of headroom remains.",
+  "Tax 158 I/Os; projected 120; the projection saves 38.",
+  "316, 237, 79 \u2014 the pool-aware census is I/O-optimal because every row must be read at least once.",
+  "The scan (11.24 ms) \u2014 the tree path costs 2,229 reads \u2248 17,832 ms, a 1,586\u00d7 loss.",
+  "Past b = 4,032 pages (M(M\u22121) with M = 64); 4,200 pages sorts for 25,200 I/Os.",
+  "79 is the information-theoretic floor and the census plan meets it; the plan must spill when the group table itself exceeds the pool.",
+  "One 79-read scan carries both answers; optimality holds because every row must be read at least once."
+ ],
+ "termNames": [
+  "query cost",
+  "linear scan",
+  "binary search",
+  "external merge sort",
+  "run",
+  "materialization",
+  "pipelining"
+ ],
+ "tableShapes": [
+  [
+   5,
+   3
+  ]
+ ],
+ "words": 6382
+}

@@ -1,0 +1,86 @@
+lesson_7.2
+{
+ "number": "7.2",
+ "title": "Join Algorithms Compared",
+ "id": "db-join-algorithms-compared",
+ "prereq": [
+  "db-operator-cost-census",
+  "db-page-discipline"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch9-10",
+  "cs-db-gate-s9",
+  "cs-db-ch07-ground"
+ ],
+ "concepts": [
+  "nested-loop join",
+  "block nested loop",
+  "indexed nested loop",
+  "sort-merge join",
+  "hash join",
+  "join cost"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "para>para>para>callout>heading>para>para>figure>para>callout>heading>para>para>derivation>figure>callout>heading>para>para>para>example>example>heading>para>para>para>figure>callout>heading>para>para>para>para>figure>para>heading>para>para>table>para>para>callout>heading>para>para>para>para>para>para>list>terms>equation>formula>formula>formula>formula>quiz>exercises",
+ "blockCounts": {
+  "para": 29,
+  "callout": 5,
+  "heading": 7,
+  "figure": 4,
+  "derivation": 1,
+  "example": 2,
+  "table": 1,
+  "list": 1,
+  "terms": 1,
+  "equation": 1,
+  "formula": 4,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "57cecaf3117d82ff",
+  "26f099db9e3e6860",
+  "6e23b26cd036896e",
+  "db6b99f18bf243af"
+ ],
+ "quizKeys": [
+  1,
+  0,
+  1,
+  4,
+  2
+ ],
+ "exerciseAnswers": [
+  "40,079 reads.",
+  "10,000 rows \u2014 the total foreign key.",
+  "320 reads \u2014 and leading with the smaller outer is cheaper here too.",
+  "2 chunks, 87 reads.",
+  "One chunk, 83 reads.",
+  "20,079 reads \u2014 10,000 probes drown the pool trick\u2019s 83.",
+  "399 unsorted, 83 pre-sorted.",
+  "249 I/Os across 63 buckets of at most 2 pages \u2014 no recursion.",
+  "3,221 member-led vs 3,421 fee-led \u2014 two fee sweeps either way.",
+  "Hash 4,938; pre-sorted merge 1,646 \u2014 the merge is the new champion.",
+  "2 leaves, c = 2; the 25-row probe costs 129 \u2014 selective outers are the tree\u2019s home turf.",
+  "83 (member-led block loop); the ladder runs 40,079 \u2192 20,079 \u2192 399 \u2192 395 \u2192 249 \u2192 87 \u2192 83.",
+  "26 sweeps, 4,175 reads \u2014 and past an inner of roughly 200 pages the hash join takes the lead.",
+  "C = b_outer + ceil(b_outer/(M\u22122)) \u00d7 b_inner; when the outer fits one chunk the floor b_outer + b_inner is achieved.",
+  "No recursion (2 \u2264 62); a 3,973-page fee file forces one recursive level, adding a full re-partition of the oversized bucket."
+ ],
+ "termNames": [
+  "nested-loop join",
+  "block nested loop",
+  "indexed nested loop",
+  "sort-merge join",
+  "hash join",
+  "recursive partitioning",
+  "build side"
+ ],
+ "tableShapes": [
+  [
+   4,
+   6
+  ]
+ ],
+ "words": 6333
+}

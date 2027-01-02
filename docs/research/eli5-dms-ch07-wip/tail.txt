@@ -1,0 +1,11 @@
+
+export { lessonDb7C }
+
+export const chapter7: Chapter = {
+  number: 7,
+  slug: 'query-processing-and-optimization',
+  title: 'Query Processing and Optimization',
+  summary: 'The operator census priced in page reads (scans, access paths, external merge sort at 316 I/Os, the aggregation census, the materialization tax), the join algorithms compared on the archive join (nested loops, the pool law 87 and 83, indexed, sort-merge 399, hash 249), and the optimizer\u2019s transformation rules with the four priced plans (245/207/8,959/2,229) and the estimate law.',
+  status: 'complete',
+  lessons: [lessonDb7A, lessonDb7B, lessonDb7C],
+}

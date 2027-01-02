@@ -1,0 +1,86 @@
+lesson_7.3
+{
+ "number": "7.3",
+ "title": "The Optimizer\u2019s Transformation Rules",
+ "id": "db-optimizer-transform-rules",
+ "prereq": [
+  "db-join-algorithms-compared",
+  "db-operator-cost-census"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch9-10",
+  "cs-db-gate-s9",
+  "cs-db-ch07-ground"
+ ],
+ "concepts": [
+  "query plan",
+  "equivalence rules",
+  "selection pushdown",
+  "projection pushdown",
+  "cost-based optimization",
+  "selectivity estimate"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "para>para>heading>para>para>callout>para>para>figure>heading>para>para>example>para>para>figure>callout>heading>para>para>list>para>equation>callout>para>heading>para>para>derivation>para>para>para>para>para>para>figure>table>para>heading>para>para>example>para>callout>heading>para>para>para>callout>heading>para>para>figure>para>derivation>para>para>heading>para>para>callout>para>formula>formula>formula>formula>formula>terms>quiz>exercises",
+ "blockCounts": {
+  "para": 37,
+  "heading": 8,
+  "callout": 6,
+  "figure": 4,
+  "example": 2,
+  "list": 1,
+  "equation": 1,
+  "derivation": 2,
+  "table": 1,
+  "formula": 5,
+  "terms": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "c855c31f796f0aa8",
+  "4fd34cff3b03fa80",
+  "29973a37d8ddca61",
+  "c1256283a1f7771b"
+ ],
+ "quizKeys": [
+  0,
+  3,
+  2,
+  4,
+  0
+ ],
+ "exerciseAnswers": [
+  "\u03c0_mname(\u03c3_amount>200(fee \u22c8 member)) \u2014 projection keeps the name, selection keeps the big fees, join pairs the tables",
+  "2 orders for 2 tables; 3! = 6 left-deep orders for 3 tables",
+  "\u03c3_amount>200(\u03c3_slip<5000(fee)) = \u03c3_slip<5000(\u03c3_amount>200(fee)) \u2014 cascade, then commute",
+  "both selections slide to their own scans (rules iii/iv); the join reads 2,220 fee rows and 120 member rows",
+  "79 pages; the tax is 158 I/Os; pipelining pays 0",
+  "Plan A 245 reads; Plan B 87 reads",
+  "8,959 reads vs 40,079 unpushed \u2014 31,120 probes saved, a 4.47\u00d7 improvement over its own baseline",
+  "tree path 123 reads vs scan 4 reads \u2014 the optimizer keeps the scan",
+  "87 < 207 < 245 < 2,229 < 8,959; cheapest materialized = P3 at 207 via projection pushdown, saving 38 I/Os (tax 158 \u2192 120)",
+  "2 + 7 = 9 index reads + 2,220 fetches = 2,229 reads (17,832 ms) \u2014 rejected; the 79-read scan wins",
+  "join estimate 10,000 \u00d7 400 / 400 = 10,000 (exact); selection estimate 6 \u00d7 370 = 2,220, selectivity 0.222",
+  "enumerate (pruned) \u2192 price (census formulas) \u2192 pick (minimum); dynamic programming over join orders keeps the search finite",
+  "fee leading 87 vs member leading 83 (the M+N outer-fits case) \u2014 the optimizer flips to member leading",
+  "n! left-deep, n! \u00d7 Catalan(n\u22121) total \u2014 verified 2, 12, 120; left-deep-only search forfeits bushy plans to stay tractable",
+  "the tuple-wise inner probes (2,220 \u00d7 4 = 8,880) sank P1; the winning plan pushes selection AND projection into a pipelined pool-aware block loop at the 87-read floor"
+ ],
+ "termNames": [
+  "query plan",
+  "equivalence rules",
+  "selection pushdown",
+  "projection pushdown",
+  "materialization tax",
+  "cost-based optimization",
+  "selectivity estimate"
+ ],
+ "tableShapes": [
+  [
+   5,
+   5
+  ]
+ ],
+ "words": 8105
+}

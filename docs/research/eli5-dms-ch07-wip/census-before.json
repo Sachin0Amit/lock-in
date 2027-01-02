@@ -1,0 +1,267 @@
+{
+ "chapter": {
+  "number": 7,
+  "slug": "query-processing-and-optimization",
+  "title": "Query Processing and Optimization",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_7.1": {
+  "number": "7.1",
+  "title": "The Operator Cost Census",
+  "id": "db-operator-cost-census",
+  "prereq": [
+   "db-ordered-vs-hashed",
+   "db-relations-tuples-keys"
+  ],
+  "sources": [
+   "cs-db-sks7e-ch9-10",
+   "cs-db-gate-s9",
+   "cs-db-ch07-ground"
+  ],
+  "concepts": [
+   "query cost",
+   "page reads",
+   "linear scan",
+   "binary search",
+   "external merge sort",
+   "materialization",
+   "pipelining"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "para>para>para>figure>heading>para>callout>para>para>para>heading>para>para>para>para>example>heading>para>para>para>para>para>figure>callout>heading>para>para>para>para>derivation>figure>para>para>callout>heading>para>para>para>table>para>para>heading>para>para>figure>para>para>example>callout>heading>para>para>list>para>para>terms>equation>formula>formula>formula>formula>quiz>exercises",
+  "blockCounts": {
+   "para": 35,
+   "figure": 4,
+   "heading": 7,
+   "callout": 4,
+   "example": 2,
+   "derivation": 1,
+   "table": 1,
+   "list": 1,
+   "terms": 1,
+   "equation": 1,
+   "formula": 4,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "893227e76c5a4782",
+   "aa37de06092a1ebd",
+   "f4c188f5ab486f9a",
+   "f01acc8601dd5d9f"
+  ],
+  "quizKeys": [
+   2,
+   4,
+   0,
+   2,
+   3
+  ],
+  "exerciseAnswers": [
+   "79 reads, about 11.24 ms sequential.",
+   "2 reads \u2014 the tree\u2019s height.",
+   "7 reads against the scan\u2019s 79.",
+   "Exactly 25 slips per member.",
+   "25 more (26 total) \u2014 the rows are scattered because the file is clustered on slip.",
+   "2,220 rows, selectivity 0.222.",
+   "9 index reads (2 to descend + 7 range leaves).",
+   "2 runs, 1 merge pass, 316 I/Os (12.96 ms sequential).",
+   "6,300 I/Os; recursion starts past 4,032 pages \u2014 2.56\u00d7 of headroom remains.",
+   "Tax 158 I/Os; projected 120; the projection saves 38.",
+   "316, 237, 79 \u2014 the pool-aware census is I/O-optimal because every row must be read at least once.",
+   "The scan (11.24 ms) \u2014 the tree path costs 2,229 reads \u2248 17,832 ms, a 1,586\u00d7 loss.",
+   "Past b = 4,032 pages (M(M\u22121) with M = 64); 4,200 pages sorts for 25,200 I/Os.",
+   "79 is the information-theoretic floor and the census plan meets it; the plan must spill when the group table itself exceeds the pool.",
+   "One 79-read scan carries both answers; optimality holds because every row must be read at least once."
+  ],
+  "termNames": [
+   "query cost",
+   "linear scan",
+   "binary search",
+   "external merge sort",
+   "run",
+   "materialization",
+   "pipelining"
+  ],
+  "tableShapes": [
+   [
+    5,
+    3
+   ]
+  ]
+ },
+ "lesson_7.2": {
+  "number": "7.2",
+  "title": "Join Algorithms Compared",
+  "id": "db-join-algorithms-compared",
+  "prereq": [
+   "db-operator-cost-census",
+   "db-page-discipline"
+  ],
+  "sources": [
+   "cs-db-sks7e-ch9-10",
+   "cs-db-gate-s9",
+   "cs-db-ch07-ground"
+  ],
+  "concepts": [
+   "nested-loop join",
+   "block nested loop",
+   "indexed nested loop",
+   "sort-merge join",
+   "hash join",
+   "join cost"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "para>para>para>callout>heading>para>para>figure>para>callout>heading>para>para>derivation>figure>callout>heading>para>para>para>example>example>heading>para>para>para>figure>callout>heading>para>para>para>para>figure>para>heading>para>para>table>para>para>callout>heading>para>para>para>para>para>para>list>terms>equation>formula>formula>formula>formula>quiz>exercises",
+  "blockCounts": {
+   "para": 29,
+   "callout": 5,
+   "heading": 7,
+   "figure": 4,
+   "derivation": 1,
+   "example": 2,
+   "table": 1,
+   "list": 1,
+   "terms": 1,
+   "equation": 1,
+   "formula": 4,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "57cecaf3117d82ff",
+   "26f099db9e3e6860",
+   "6e23b26cd036896e",
+   "db6b99f18bf243af"
+  ],
+  "quizKeys": [
+   1,
+   0,
+   1,
+   4,
+   2
+  ],
+  "exerciseAnswers": [
+   "40,079 reads.",
+   "10,000 rows \u2014 the total foreign key.",
+   "320 reads \u2014 and leading with the smaller outer is cheaper here too.",
+   "2 chunks, 87 reads.",
+   "One chunk, 83 reads.",
+   "20,079 reads \u2014 10,000 probes drown the pool trick\u2019s 83.",
+   "399 unsorted, 83 pre-sorted.",
+   "249 I/Os across 63 buckets of at most 2 pages \u2014 no recursion.",
+   "3,221 member-led vs 3,421 fee-led \u2014 two fee sweeps either way.",
+   "Hash 4,938; pre-sorted merge 1,646 \u2014 the merge is the new champion.",
+   "2 leaves, c = 2; the 25-row probe costs 129 \u2014 selective outers are the tree\u2019s home turf.",
+   "83 (member-led block loop); the ladder runs 40,079 \u2192 20,079 \u2192 399 \u2192 395 \u2192 249 \u2192 87 \u2192 83.",
+   "26 sweeps, 4,175 reads \u2014 and past an inner of roughly 200 pages the hash join takes the lead.",
+   "C = b_outer + ceil(b_outer/(M\u22122)) \u00d7 b_inner; when the outer fits one chunk the floor b_outer + b_inner is achieved.",
+   "No recursion (2 \u2264 62); a 3,973-page fee file forces one recursive level, adding a full re-partition of the oversized bucket."
+  ],
+  "termNames": [
+   "nested-loop join",
+   "block nested loop",
+   "indexed nested loop",
+   "sort-merge join",
+   "hash join",
+   "recursive partitioning",
+   "build side"
+  ],
+  "tableShapes": [
+   [
+    4,
+    6
+   ]
+  ]
+ },
+ "lesson_7.3": {
+  "number": "7.3",
+  "title": "The Optimizer\u2019s Transformation Rules",
+  "id": "db-optimizer-transform-rules",
+  "prereq": [
+   "db-join-algorithms-compared",
+   "db-operator-cost-census"
+  ],
+  "sources": [
+   "cs-db-sks7e-ch9-10",
+   "cs-db-gate-s9",
+   "cs-db-ch07-ground"
+  ],
+  "concepts": [
+   "query plan",
+   "equivalence rules",
+   "selection pushdown",
+   "projection pushdown",
+   "cost-based optimization",
+   "selectivity estimate"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "para>para>heading>para>para>callout>para>para>figure>heading>para>para>example>para>para>figure>callout>heading>para>para>list>para>equation>callout>para>heading>para>para>derivation>para>para>para>para>para>para>figure>table>para>heading>para>para>example>para>callout>heading>para>para>para>callout>heading>para>para>figure>para>derivation>para>para>heading>para>para>callout>para>formula>formula>formula>formula>formula>terms>quiz>exercises",
+  "blockCounts": {
+   "para": 37,
+   "heading": 8,
+   "callout": 6,
+   "figure": 4,
+   "example": 2,
+   "list": 1,
+   "equation": 1,
+   "derivation": 2,
+   "table": 1,
+   "formula": 5,
+   "terms": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "c855c31f796f0aa8",
+   "4fd34cff3b03fa80",
+   "29973a37d8ddca61",
+   "c1256283a1f7771b"
+  ],
+  "quizKeys": [
+   0,
+   3,
+   2,
+   4,
+   0
+  ],
+  "exerciseAnswers": [
+   "\u03c0_mname(\u03c3_amount>200(fee \u22c8 member)) \u2014 projection keeps the name, selection keeps the big fees, join pairs the tables",
+   "2 orders for 2 tables; 3! = 6 left-deep orders for 3 tables",
+   "\u03c3_amount>200(\u03c3_slip<5000(fee)) = \u03c3_slip<5000(\u03c3_amount>200(fee)) \u2014 cascade, then commute",
+   "both selections slide to their own scans (rules iii/iv); the join reads 2,220 fee rows and 120 member rows",
+   "79 pages; the tax is 158 I/Os; pipelining pays 0",
+   "Plan A 245 reads; Plan B 87 reads",
+   "8,959 reads vs 40,079 unpushed \u2014 31,120 probes saved, a 4.47\u00d7 improvement over its own baseline",
+   "tree path 123 reads vs scan 4 reads \u2014 the optimizer keeps the scan",
+   "87 < 207 < 245 < 2,229 < 8,959; cheapest materialized = P3 at 207 via projection pushdown, saving 38 I/Os (tax 158 \u2192 120)",
+   "2 + 7 = 9 index reads + 2,220 fetches = 2,229 reads (17,832 ms) \u2014 rejected; the 79-read scan wins",
+   "join estimate 10,000 \u00d7 400 / 400 = 10,000 (exact); selection estimate 6 \u00d7 370 = 2,220, selectivity 0.222",
+   "enumerate (pruned) \u2192 price (census formulas) \u2192 pick (minimum); dynamic programming over join orders keeps the search finite",
+   "fee leading 87 vs member leading 83 (the M+N outer-fits case) \u2014 the optimizer flips to member leading",
+   "n! left-deep, n! \u00d7 Catalan(n\u22121) total \u2014 verified 2, 12, 120; left-deep-only search forfeits bushy plans to stay tractable",
+   "the tuple-wise inner probes (2,220 \u00d7 4 = 8,880) sank P1; the winning plan pushes selection AND projection into a pipelined pool-aware block loop at the 87-read floor"
+  ],
+  "termNames": [
+   "query plan",
+   "equivalence rules",
+   "selection pushdown",
+   "projection pushdown",
+   "materialization tax",
+   "cost-based optimization",
+   "selectivity estimate"
+  ],
+  "tableShapes": [
+   [
+    5,
+    5
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "7.1": 6382,
+  "7.2": 6333,
+  "7.3": 8105
+ }
+}
