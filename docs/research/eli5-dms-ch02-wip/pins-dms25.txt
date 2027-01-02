@@ -1,0 +1,90 @@
+lesson_2.5
+{
+ "number": "2.5",
+ "title": "Codd\u2019s Twelve Rules, Audited",
+ "id": "db-codd-twelve-rules",
+ "prereq": [
+  "db-identification-craft",
+  "db-three-schema-data-independence"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch2",
+  "cs-db-gate-s9"
+ ],
+ "concepts": [
+  "rule zero first: a system that cannot manage itself relationally cannot satisfy 1-12",
+  "the representation block (rules 1-6): information, guaranteed access, systematic nulls, the online catalog, the comprehensive sublanguage, view updating",
+  "the manipulation + independence block (rules 7-12): set-level manipulation, physical and logical independence, integrity independence, distribution independence, nonsubversion",
+  "the audit on our own film club: the catalog as tables, the 2-promise (key + column), the m9 refusal as rule 10\u2019s witness, the join as rule 5\u2019s proof",
+  "the cross-references declared: Distributed Systems owns rule 11\u2019s arc, the OS book\u2019s ch.7 file systems own the layer rule 8 insulates",
+  "the rules as a map, not a courtroom \u2014 most real systems score partial, honestly"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>callout>para>para>table>table>para>figure>callout>heading>para>para>para>formula>para>callout>para>table>para>equation>para>example>para>terms>heading>para>para>para>para>para>callout>para>para>para>example>heading>para>table>figure>para>para>para>para>para>para>figure>para>heading>para>para>callout>callout>para>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 32,
+  "callout": 6,
+  "table": 4,
+  "figure": 3,
+  "formula": 1,
+  "equation": 1,
+  "example": 2,
+  "terms": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "77f9386e7a468744",
+  "7629c59ed5264752",
+  "d44c38c3319df217"
+ ],
+ "quizKeys": [
+  4,
+  1,
+  2,
+  3,
+  0
+ ],
+ "exerciseAnswers": [
+  "(a) 1 \u00b7 (b) 7 \u00b7 (c) 8 \u00b7 (d) 4 \u00b7 (e) 12 \u00b7 (f) 3.",
+  "member + m2 + city \u2192 Delhi \u00b7 loan + (m3, Vastra) + genre \u2192 thriller \u00b7 loan + (m4, Sahib) + due \u2192 12-02.",
+  "Duties \u2014 define, manipulate, constrain, view, authorize; cores \u2014 the algebra (seat 2.2) and the calculus (seat 2.3), tied by completeness; the 03-02 question returns Sahib (m1) and Vastra (m3) \u2014 2 loans \u2014 in both registers.",
+  "(i) Rule 8 \u2014 the physical shield, at the conceptual\u2013physical gap. (ii) Rule 9 \u2014 the logical shield, at the views\u2013conceptual gap. (iii) The pinned cross-reference: the audits share chapter 1\u2019s shields.",
+  "Gate passed; witnessed \u2014 1, 2, 4, 5, 6, 7, 10, 12; carried by chapter 1\u2019s shields \u2014 8, 9; untested \u2014 3 (no nulls on the roster) and 11 (one site).",
+  "Rule zero fails first (self-management outside the relational capacities); rule 10 fails (constraints in the applications, not the language); rule 12 fails (the bulk utility is the back door); the m9 row dangles in the colleague\u2019s system and is refused in ours \u2014 at every door."
+ ],
+ "termNames": [
+  "rule zero",
+  "compliance census",
+  "the 2-promise",
+  "online catalog",
+  "comprehensive sublanguage",
+  "view",
+  "physical data independence",
+  "logical data independence",
+  "integrity independence",
+  "distribution independence",
+  "nonsubversion",
+  "set-level manipulation"
+ ],
+ "tableShapes": [
+  [
+   3,
+   5
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   4,
+   13
+  ]
+ ],
+ "words": 9025
+}

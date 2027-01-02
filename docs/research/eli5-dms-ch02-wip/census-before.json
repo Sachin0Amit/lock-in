@@ -1,0 +1,578 @@
+{
+ "chapter": {
+  "number": 2,
+  "slug": "the-relational-model",
+  "title": "The Relational Model",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_2.1": {
+  "number": "2.1",
+  "title": "Relations, Tuples and Keys",
+  "id": "db-relations-tuples-keys",
+  "prereq": [
+   "db-schemas-instances-data-models",
+   "db-three-schema-data-independence",
+   "db-unit-1-completion-review"
+  ],
+  "sources": [
+   "cs-db-sks7e-ch2",
+   "cs-db-gate-s9"
+  ],
+  "concepts": [
+   "the film club: member(mid, name, city) 5 tuples degree 3 and loan(mid, film, genre, due) 5 tuples degree 4 \u2014 the chapter world walked row by row",
+   "the relation as a SET: no duplicates, order carries no meaning \u2014 the retype refused at the door",
+   "the domain discipline: every attribute draws from a declared set of permitted values, the atomic-value law against set-valued cells",
+   "the tuple as the ordered value list matching the schema\u2019s arity \u2014 every member tuple 3 values, one per well",
+   "the keys first pass: mid\u2019s 5 distinct values name every member row, the primary-key underline convention, loan\u2019s (mid, film) pairs",
+   "the schema-vs-instance contract repriced on the club: the schema declared once, the instance these 5 rows today"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>para>callout>heading>para>para>table>para>para>figure>table>para>para>terms>table>formula>example>callout>callout>para>heading>para>figure>para>callout>para>para>list>algorithm>example>para>callout>callout>para>formula>para>para>para>terms>heading>para>figure>para>para>callout>para>para>equation>callout>heading>para>para>para>callout>callout>heading>para>para>para>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 31,
+   "callout": 10,
+   "table": 3,
+   "figure": 3,
+   "terms": 3,
+   "formula": 2,
+   "example": 2,
+   "list": 1,
+   "algorithm": 1,
+   "equation": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "e55ed994fb94e2a0",
+   "80bab6164ce315e0",
+   "836f257a6e06a1bd"
+  ],
+  "quizKeys": [
+   2,
+   3,
+   4,
+   0,
+   1
+  ],
+  "exerciseAnswers": [
+   "member: degree 3, 5 tuples, 15 values; loan: degree 4, 5 tuples, 20 values; 35 stored values in all.",
+   "Both claims are false \u2014 the reorder denotes the same relation, and the retype is refused; member still holds exactly 5 tuples.",
+   "mid is member\u2019s key (5 rows, 5 distinct mids, each seen once); mid fails for loan (m3 twice) \u2014 the composite craft is lesson 2.4\u2019s.",
+   "member: 3 domains; loan: 4; the city domain lives on 3 values (Pune, Delhi, Nashik) for 5 tuples; a set-valued films column breaks the atomic-value law.",
+   "Ana\u2019s move: one value rewritten, cardinality 5. The enrolment: one tuple added, cardinality 6. The schema \u2014 degree 3 \u2014 holds throughout.",
+   "The rival breaks the atomic-value law with set-valued cells and misuses arity to smuggle a relation inside a column; the rebuild is member + loan, with Cara\u2019s two films as two tuples and Esha\u2019s absence as zero tuples."
+  ],
+  "termNames": [
+   "relation",
+   "tuple",
+   "attribute",
+   "degree",
+   "cardinality",
+   "set law",
+   "duplicate refusal",
+   "tuple (formal)",
+   "arity",
+   "domain",
+   "atomic domain",
+   "primary key",
+   "relation schema",
+   "relation instance"
+  ],
+  "tableShapes": [
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    4
+   ]
+  ]
+ },
+ "lesson_2.2": {
+  "number": "2.2",
+  "title": "The Relational Algebra, Proved",
+  "id": "db-relational-algebra-proved",
+  "prereq": [
+   "db-relations-tuples-keys",
+   "db-schemas-instances-data-models"
+  ],
+  "sources": [
+   "cs-db-sks7e-ch2",
+   "cs-db-gate-s9"
+  ],
+  "concepts": [
+   "the unary pair: \u03c3 selection \u2014 Pune 2 (Ana, Cara), Delhi 2 (Bala, Esha), predicates compounding with \u2227 \u2228 \u00ac",
+   "\u03c0 projection \u2014 name 5 values, city the 5-to-3 collapse (Pune, Delhi, Nashik), genre 3 \u2014 the set-dedup witness",
+   "the set operations: \u222a the union 4 (m1, m2, m3, m5) under the arity discipline; \u2212 the difference {m5}, Esha the alone witness",
+   "\u00d7 the cartesian product 25 (5 \u00d7 5) and \u22c8 the natural join 5 \u2014 Cara doubled (the duplication witness), Esha dropped (the drop-out witness)",
+   "the closure law: every output a relation again \u2014 \u03c0 over \u03c3 over \u22c8 composes like arithmetic",
+   "\u03c1 the rename and \u2190 the assignment: temporaries named honestly, the expression census proved on the club"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>list>para>table>table>para>callout>para>callout>callout>para>heading>para>callout>formula>para>table>table>para>para>algorithm>callout>para>callout>formula>para>table>para>table>table>figure>para>example>para>terms>heading>para>callout>formula>para>table>para>callout>para>table>derivation>para>callout>para>equation>para>figure>para>heading>para>callout>formula>para>table>para>para>terms>para>callout>formula>algorithm>para>table>figure>para>para>callout>example>para>heading>para>callout>para>para>callout>para>algorithm>para>para>table>para>callout>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 40,
+   "list": 1,
+   "table": 12,
+   "callout": 15,
+   "formula": 5,
+   "algorithm": 3,
+   "figure": 3,
+   "example": 2,
+   "terms": 3,
+   "derivation": 1,
+   "equation": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "08a10fcf9e15c7de",
+   "2e41f55b5e2721ac",
+   "f559a804c8301e50"
+  ],
+  "quizKeys": [
+   2,
+   3,
+   4,
+   1,
+   0
+  ],
+  "exerciseAnswers": [
+   "2 tuples \u2014 (m2, Ravan, drama, 05-02) and (m3, Ravan, drama, 12-02).",
+   "A \u222a B = {m1, m2, m3, m4, m5} \u2014 5 values; the shared m2 is counted once.",
+   "{Ana, Divya} \u2014 2 names; the pipe runs 5 tuples \u2192 2 tuples \u2192 2 values.",
+   "Both give 3 tuples \u2014 the expressions are equivalent (in general, for predicates over one side); the push-down form is the cheaper evaluation.",
+   "4 tuples survive the selection \u2014 \u03c0 a.name gives {Ana, Cara, Bala, Esha}; Divya (Nashik) matches nobody.",
+   "{Divya} \u2014 1 name; the temporaries d2 and j carry the stages, and \u03c0 name (j) is the displayed line."
+  ],
+  "termNames": [
+   "query language",
+   "relational algebra",
+   "closure (of the algebra)",
+   "selection \u03c3",
+   "projection \u03c0",
+   "predicate",
+   "union \u222a",
+   "union compatibility",
+   "set difference \u2212",
+   "intersection \u2229",
+   "cartesian product \u00d7",
+   "theta join \u22c8\u03b8",
+   "natural join \u22c8",
+   "rename \u03c1",
+   "assignment \u2190"
+  ],
+  "tableShapes": [
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    7,
+    3
+   ],
+   [
+    6,
+    5
+   ],
+   [
+    3,
+    9
+   ]
+  ]
+ },
+ "lesson_2.3": {
+  "number": "2.3",
+  "title": "Relational Calculus: the Tuple and Domain Flavors",
+  "id": "db-relational-calculus",
+  "prereq": [
+   "db-relational-algebra-proved",
+   "db-relations-tuples-keys"
+  ],
+  "sources": [
+   "cs-db-sks7e-ch2",
+   "cs-db-gate-s9"
+  ],
+  "concepts": [
+   "the procedural against the declarative: the algebra says HOW, the calculus says WHAT",
+   "the tuple flavor: { t | t \u2208 loan \u2227 t.due = 03-02 } \u2014 the walk computed, 2 loans (Sahib m1, Vastra m3)",
+   "the domain flavor: \u27e8f\u27e9 under \u2203m,g,d \u2014 the same 2 films from the shared attribute, attributes bound where tuples ranged",
+   "the free-variable discipline: what is not bound is the answer",
+   "the completeness equivalence: every algebra expression has a calculus mirror and back \u2014 the \u03c3/\u03c0/\u22c8 mirrors written out",
+   "the quantifier census: \u2208 and \u2203 so far, the \u2200 of the universal shown on the no-loan walk, the safety boundary named"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>callout>para>table>table>para>para>heading>para>callout>equation>formula>list>para>para>example>figure>para>algorithm>para>callout>terms>para>heading>para>callout>equation>formula>para>para>para>callout>example>figure>para>list>para>para>callout>terms>para>heading>para>figure>para>para>table>derivation>para>equation>para>callout>callout>para>heading>para>para>callout>para>para>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 30,
+   "callout": 9,
+   "table": 3,
+   "equation": 3,
+   "formula": 2,
+   "list": 2,
+   "example": 2,
+   "figure": 3,
+   "algorithm": 1,
+   "terms": 3,
+   "derivation": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "bdb44bb0244621a9",
+   "31b77a38e32e9840",
+   "f2ee6970de216d74"
+  ],
+  "quizKeys": [
+   3,
+   1,
+   0,
+   4,
+   2
+  ],
+  "exerciseAnswers": [
+   "2 tuples: (m2, Ravan, drama, 05-02) and (m3, Ravan, drama, 12-02); the mirror is $\\sigma_{\\text{genre} = \\text{`drama'}}(loan)$; $t$ ranged over whole loan tuples.",
+   "(a) tuple flavor \u2014 2 Delhi members, Bala and Esha; (b) domain flavor \u2014 the names Ana and Cara; (c) tuple flavor \u2014 Cara\u2019s 2 loans.",
+   "{ \u27e8Sahib\u27e9, \u27e8Vastra\u27e9 } \u2014 the films with a due-03-02 loan; f is free, and m, g, d are bound witnesses of the row, the genre and the due date.",
+   "Both quantifier forms return exactly (m5, Esha, Delhi); the algebra mirror is member \u2212 \u03c0_mid(loan).",
+   "(a) 2 tuples \u2014 Ana and Cara; (b) 3 genres \u2014 classic, drama, thriller; (c) 5 tuples \u2014 Cara doubled, Esha absent.",
+   "(a) unsafe \u2014 repaired to the no-loan query, Esha (m5) alone; (b) safe \u2014 3 tuples; (c) safe \u2014 \u27e8Sahib\u27e9 and \u27e8Vastra\u27e9."
+  ],
+  "termNames": [
+   "relational calculus",
+   "tuple relational calculus",
+   "tuple variable",
+   "membership atom",
+   "attribute access",
+   "domain relational calculus",
+   "domain variable",
+   "target list",
+   "existential quantifier (\u2203)",
+   "witness",
+   "safe expression",
+   "unsafe expression",
+   "range restriction",
+   "relational completeness"
+  ],
+  "tableShapes": [
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    3,
+    4
+   ]
+  ]
+ },
+ "lesson_2.4": {
+  "number": "2.4",
+  "title": "The Identification Craft: Superkeys to Foreign Keys",
+  "id": "db-identification-craft",
+  "prereq": [
+   "db-relations-tuples-keys",
+   "db-unit-1-completion-review"
+  ],
+  "sources": [
+   "cs-db-sks7e-ch2",
+   "cs-db-gate-s9"
+  ],
+  "concepts": [
+   "identification as a schema promise: a property of the whole relation, not of any single tuple",
+   "the patron roster: 5 tuples, 4 attributes, Ravi twice \u2014 the name column killed as a key (4 distinct of 5)",
+   "pid and email the two candidate keys; {pid, name} a superkey only \u2014 minimality is the craft",
+   "the key ladder: superkey \u2192 candidate key (minimal) \u2192 primary key (chosen) \u2192 alternate keys",
+   "the composite key: screening(hall, hour, film) \u2014 4 tuples over 2 halls \u00d7 2 hours, only {hall, hour} identifies a screening",
+   "the foreign key: loan.mid \u2192 member.mid, every borrower \u2208 member, the m9 dangling refusal, the schema-diagram arrow and underline conventions"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>para>callout>heading>para>table>para>para>figure>para>callout>equation>callout>para>callout>para>callout>para>example>para>callout>callout>terms>para>heading>para>table>para>figure>para>callout>para>derivation>example>para>callout>para>algorithm>callout>para>heading>para>table>table>para>callout>para>para>callout>para>para>para>heading>para>figure>para>para>para>heading>para>para>callout>para>callout>formula>list>terms>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 35,
+   "callout": 14,
+   "table": 4,
+   "figure": 3,
+   "equation": 1,
+   "example": 2,
+   "terms": 2,
+   "derivation": 1,
+   "algorithm": 1,
+   "formula": 1,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "9cbc2a9fa346a865",
+   "79dafb6169dfd712",
+   "3ff0352784c2214b"
+  ],
+  "quizKeys": [
+   3,
+   1,
+   2,
+   0,
+   4
+  ],
+  "exerciseAnswers": [
+   "{phone}: 4 distinct of 5 \u2014 not a superkey; {name, phone}: 4 distinct of 5 \u2014 not a superkey either.",
+   "{hour, film}: 3 distinct of 4 \u2014 not a superkey. {hall, hour}: 4 distinct of 4 and minimal \u2014 the composite candidate key.",
+   "Candidates {pid} and {email}; superkeys only {pid, name} and {pid, name, email, phone}; {name} not a superkey; primary {pid}, alternate {email}.",
+   "Refused \u2014 m9 dangles; admissible only after member holds an m9 tuple.",
+   "(C) \u2014 every loan.mid value must appear as a member.mid value.",
+   "Zone 1: {name}, {phone}, {name, phone}. Zone 2: {pid, name}. Zone 3: {pid} and {email} \u2014 primary {pid}, alternate {email}."
+  ],
+  "termNames": [
+   "superkey",
+   "candidate key",
+   "primary key",
+   "alternate key",
+   "extraneous attribute",
+   "composite key",
+   "foreign key",
+   "referencing relation",
+   "referenced relation",
+   "referential integrity",
+   "schema diagram"
+  ],
+  "tableShapes": [
+   [
+    4,
+    5
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    5
+   ]
+  ]
+ },
+ "lesson_2.5": {
+  "number": "2.5",
+  "title": "Codd\u2019s Twelve Rules, Audited",
+  "id": "db-codd-twelve-rules",
+  "prereq": [
+   "db-identification-craft",
+   "db-three-schema-data-independence"
+  ],
+  "sources": [
+   "cs-db-sks7e-ch2",
+   "cs-db-gate-s9"
+  ],
+  "concepts": [
+   "rule zero first: a system that cannot manage itself relationally cannot satisfy 1-12",
+   "the representation block (rules 1-6): information, guaranteed access, systematic nulls, the online catalog, the comprehensive sublanguage, view updating",
+   "the manipulation + independence block (rules 7-12): set-level manipulation, physical and logical independence, integrity independence, distribution independence, nonsubversion",
+   "the audit on our own film club: the catalog as tables, the 2-promise (key + column), the m9 refusal as rule 10\u2019s witness, the join as rule 5\u2019s proof",
+   "the cross-references declared: Distributed Systems owns rule 11\u2019s arc, the OS book\u2019s ch.7 file systems own the layer rule 8 insulates",
+   "the rules as a map, not a courtroom \u2014 most real systems score partial, honestly"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>callout>para>para>table>table>para>figure>callout>heading>para>para>para>formula>para>callout>para>table>para>equation>para>example>para>terms>heading>para>para>para>para>para>callout>para>para>para>example>heading>para>table>figure>para>para>para>para>para>para>figure>para>heading>para>para>callout>callout>para>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 32,
+   "callout": 6,
+   "table": 4,
+   "figure": 3,
+   "formula": 1,
+   "equation": 1,
+   "example": 2,
+   "terms": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "77f9386e7a468744",
+   "7629c59ed5264752",
+   "d44c38c3319df217"
+  ],
+  "quizKeys": [
+   4,
+   1,
+   2,
+   3,
+   0
+  ],
+  "exerciseAnswers": [
+   "(a) 1 \u00b7 (b) 7 \u00b7 (c) 8 \u00b7 (d) 4 \u00b7 (e) 12 \u00b7 (f) 3.",
+   "member + m2 + city \u2192 Delhi \u00b7 loan + (m3, Vastra) + genre \u2192 thriller \u00b7 loan + (m4, Sahib) + due \u2192 12-02.",
+   "Duties \u2014 define, manipulate, constrain, view, authorize; cores \u2014 the algebra (seat 2.2) and the calculus (seat 2.3), tied by completeness; the 03-02 question returns Sahib (m1) and Vastra (m3) \u2014 2 loans \u2014 in both registers.",
+   "(i) Rule 8 \u2014 the physical shield, at the conceptual\u2013physical gap. (ii) Rule 9 \u2014 the logical shield, at the views\u2013conceptual gap. (iii) The pinned cross-reference: the audits share chapter 1\u2019s shields.",
+   "Gate passed; witnessed \u2014 1, 2, 4, 5, 6, 7, 10, 12; carried by chapter 1\u2019s shields \u2014 8, 9; untested \u2014 3 (no nulls on the roster) and 11 (one site).",
+   "Rule zero fails first (self-management outside the relational capacities); rule 10 fails (constraints in the applications, not the language); rule 12 fails (the bulk utility is the back door); the m9 row dangles in the colleague\u2019s system and is refused in ours \u2014 at every door."
+  ],
+  "termNames": [
+   "rule zero",
+   "compliance census",
+   "the 2-promise",
+   "online catalog",
+   "comprehensive sublanguage",
+   "view",
+   "physical data independence",
+   "logical data independence",
+   "integrity independence",
+   "distribution independence",
+   "nonsubversion",
+   "set-level manipulation"
+  ],
+  "tableShapes": [
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    3,
+    7
+   ],
+   [
+    4,
+    13
+   ]
+  ]
+ },
+ "lesson_2.R": {
+  "number": "2.R",
+  "title": "Unit 2 Completion Review",
+  "id": "db-unit-2-completion-review",
+  "prereq": [
+   "db-relations-tuples-keys",
+   "db-relational-algebra-proved",
+   "db-relational-calculus",
+   "db-identification-craft",
+   "db-codd-twelve-rules"
+  ],
+  "sources": [
+   "cs-db-sks7e-ch2",
+   "cs-db-gate-s9"
+  ],
+  "concepts": [
+   "the unit census: five seats, five engines \u2014 the film club, the algebra proved, the calculus mirror, the identification craft, the Codd audit",
+   "the concept map walked edge by edge: the tables \u2192 the set law \u2192 the operations \u2192 the declarative mirror \u2192 the identification promise \u2192 the audit",
+   "the bloodlines: the set law (the dedup witness at \u03c0), closure (every output a relation), the declarative mirror (completeness)",
+   "the week plan: one seat per day in census order, the map redrawn from memory on day 6, the doorstep on day 7",
+   "the doorstep: chapter 3 SQL, the algebra\u2019s industrial voice \u2014 rule 5\u2019s sublanguage arriving, the where-clause a calculus predicate"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>para>para>para>para>callout>example>table>callout>heading>para>figure>para>para>para>example>list>callout>heading>para>para>equation>para>para>para>para>equation>para>terms>callout>heading>para>para>figure>para>para>heading>para>figure>para>para>callout>heading>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 26,
+   "callout": 5,
+   "example": 2,
+   "table": 1,
+   "figure": 3,
+   "list": 1,
+   "equation": 2,
+   "terms": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "5ec42b01ccb17f1d",
+   "e2b9db7a1583fcf3",
+   "0ffb218fd8181b7e"
+  ],
+  "quizKeys": [
+   3,
+   1,
+   2,
+   4,
+   0
+  ],
+  "exerciseAnswers": [
+   "member 5\u00d73; loan 5\u00d74; the set law and the domain discipline; mid glimpsed as the identifier.",
+   "\u03c3 2 and 2; \u03c0 5, 5\u21923, 5\u21923; the union 4 under the arity law; the difference {m5}; \u00d7 25; \u22c8 5 with Cara doubled and Esha dropped.",
+   "2 loans \u2014 Sahib (m1) and Vastra (m3); the domain walk names the same 2 films; completeness both ways; tuples bound whole, attributes bound by \u2203 and \u2200.",
+   "Ravi twice kills the name; pid and email the candidates; {pid, name} a superkey only; {hall, hour} the composite; the m9 loan refused.",
+   "\u03c0 city \u2192 2; \u03c3 Pune \u2192 3; \u03c3 Delhi \u2192 2; the union \u2192 5 over disjoint sides; the cross-arity union refused before it runs.",
+   "Every single fails; {hall, slot} the one candidate key; {hall, film} and {slot, film} fail on their repeat witnesses; the triple a superkey only.",
+   "\u03c0 film(\u03c3 city=Pune(member) \u22c8 loan) \u2192 Sahib, Vastra, Ravan \u2014 3 films off a 3-tuple join.",
+   "(c) rule 1; (b) rule 2; (a) rule 10; (d) rule 5; (e) rules 8 and 9.",
+   "Restudy 2.1 \u2192 2.2 \u2192 2.4 in dependency order; skip 2.3 and 2.5 this pass.",
+   "\u03c0 name((\u03c0 mid(member) \u2212 \u03c0 mid(loan)) \u22c8 member) \u2192 {Esha}; the calculus mirror agrees on m5; the mids-unique discipline underneath.",
+   "Algebra proved here; SQL one door ahead; ER upstream; normalization seeded in the keys; transactions and concurrency waiting in the engine chapters."
+  ],
+  "termNames": [
+   "relation",
+   "tuple",
+   "domain",
+   "superkey",
+   "candidate key",
+   "foreign-key constraint",
+   "closure",
+   "completeness"
+  ],
+  "tableShapes": [
+   [
+    3,
+    5
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "2.1": 9208,
+  "2.2": 9740,
+  "2.3": 9913,
+  "2.4": 9474,
+  "2.5": 9025,
+  "2.R": 9843
+ }
+}

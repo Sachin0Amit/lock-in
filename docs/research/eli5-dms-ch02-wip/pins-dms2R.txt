@@ -1,0 +1,81 @@
+lesson_2.R
+{
+ "number": "2.R",
+ "title": "Unit 2 Completion Review",
+ "id": "db-unit-2-completion-review",
+ "prereq": [
+  "db-relations-tuples-keys",
+  "db-relational-algebra-proved",
+  "db-relational-calculus",
+  "db-identification-craft",
+  "db-codd-twelve-rules"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch2",
+  "cs-db-gate-s9"
+ ],
+ "concepts": [
+  "the unit census: five seats, five engines \u2014 the film club, the algebra proved, the calculus mirror, the identification craft, the Codd audit",
+  "the concept map walked edge by edge: the tables \u2192 the set law \u2192 the operations \u2192 the declarative mirror \u2192 the identification promise \u2192 the audit",
+  "the bloodlines: the set law (the dedup witness at \u03c0), closure (every output a relation), the declarative mirror (completeness)",
+  "the week plan: one seat per day in census order, the map redrawn from memory on day 6, the doorstep on day 7",
+  "the doorstep: chapter 3 SQL, the algebra\u2019s industrial voice \u2014 rule 5\u2019s sublanguage arriving, the where-clause a calculus predicate"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>para>para>para>para>callout>example>table>callout>heading>para>figure>para>para>para>example>list>callout>heading>para>para>equation>para>para>para>para>equation>para>terms>callout>heading>para>para>figure>para>para>heading>para>figure>para>para>callout>heading>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 26,
+  "callout": 5,
+  "example": 2,
+  "table": 1,
+  "figure": 3,
+  "list": 1,
+  "equation": 2,
+  "terms": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "5ec42b01ccb17f1d",
+  "e2b9db7a1583fcf3",
+  "0ffb218fd8181b7e"
+ ],
+ "quizKeys": [
+  3,
+  1,
+  2,
+  4,
+  0
+ ],
+ "exerciseAnswers": [
+  "member 5\u00d73; loan 5\u00d74; the set law and the domain discipline; mid glimpsed as the identifier.",
+  "\u03c3 2 and 2; \u03c0 5, 5\u21923, 5\u21923; the union 4 under the arity law; the difference {m5}; \u00d7 25; \u22c8 5 with Cara doubled and Esha dropped.",
+  "2 loans \u2014 Sahib (m1) and Vastra (m3); the domain walk names the same 2 films; completeness both ways; tuples bound whole, attributes bound by \u2203 and \u2200.",
+  "Ravi twice kills the name; pid and email the candidates; {pid, name} a superkey only; {hall, hour} the composite; the m9 loan refused.",
+  "\u03c0 city \u2192 2; \u03c3 Pune \u2192 3; \u03c3 Delhi \u2192 2; the union \u2192 5 over disjoint sides; the cross-arity union refused before it runs.",
+  "Every single fails; {hall, slot} the one candidate key; {hall, film} and {slot, film} fail on their repeat witnesses; the triple a superkey only.",
+  "\u03c0 film(\u03c3 city=Pune(member) \u22c8 loan) \u2192 Sahib, Vastra, Ravan \u2014 3 films off a 3-tuple join.",
+  "(c) rule 1; (b) rule 2; (a) rule 10; (d) rule 5; (e) rules 8 and 9.",
+  "Restudy 2.1 \u2192 2.2 \u2192 2.4 in dependency order; skip 2.3 and 2.5 this pass.",
+  "\u03c0 name((\u03c0 mid(member) \u2212 \u03c0 mid(loan)) \u22c8 member) \u2192 {Esha}; the calculus mirror agrees on m5; the mids-unique discipline underneath.",
+  "Algebra proved here; SQL one door ahead; ER upstream; normalization seeded in the keys; transactions and concurrency waiting in the engine chapters."
+ ],
+ "termNames": [
+  "relation",
+  "tuple",
+  "domain",
+  "superkey",
+  "candidate key",
+  "foreign-key constraint",
+  "closure",
+  "completeness"
+ ],
+ "tableShapes": [
+  [
+   3,
+   5
+  ]
+ ],
+ "words": 9843
+}

@@ -1,0 +1,128 @@
+lesson_2.2
+{
+ "number": "2.2",
+ "title": "The Relational Algebra, Proved",
+ "id": "db-relational-algebra-proved",
+ "prereq": [
+  "db-relations-tuples-keys",
+  "db-schemas-instances-data-models"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch2",
+  "cs-db-gate-s9"
+ ],
+ "concepts": [
+  "the unary pair: \u03c3 selection \u2014 Pune 2 (Ana, Cara), Delhi 2 (Bala, Esha), predicates compounding with \u2227 \u2228 \u00ac",
+  "\u03c0 projection \u2014 name 5 values, city the 5-to-3 collapse (Pune, Delhi, Nashik), genre 3 \u2014 the set-dedup witness",
+  "the set operations: \u222a the union 4 (m1, m2, m3, m5) under the arity discipline; \u2212 the difference {m5}, Esha the alone witness",
+  "\u00d7 the cartesian product 25 (5 \u00d7 5) and \u22c8 the natural join 5 \u2014 Cara doubled (the duplication witness), Esha dropped (the drop-out witness)",
+  "the closure law: every output a relation again \u2014 \u03c0 over \u03c3 over \u22c8 composes like arithmetic",
+  "\u03c1 the rename and \u2190 the assignment: temporaries named honestly, the expression census proved on the club"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>list>para>table>table>para>callout>para>callout>callout>para>heading>para>callout>formula>para>table>table>para>para>algorithm>callout>para>callout>formula>para>table>para>table>table>figure>para>example>para>terms>heading>para>callout>formula>para>table>para>callout>para>table>derivation>para>callout>para>equation>para>figure>para>heading>para>callout>formula>para>table>para>para>terms>para>callout>formula>algorithm>para>table>figure>para>para>callout>example>para>heading>para>callout>para>para>callout>para>algorithm>para>para>table>para>callout>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 40,
+  "list": 1,
+  "table": 12,
+  "callout": 15,
+  "formula": 5,
+  "algorithm": 3,
+  "figure": 3,
+  "example": 2,
+  "terms": 3,
+  "derivation": 1,
+  "equation": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "08a10fcf9e15c7de",
+  "2e41f55b5e2721ac",
+  "f559a804c8301e50"
+ ],
+ "quizKeys": [
+  2,
+  3,
+  4,
+  1,
+  0
+ ],
+ "exerciseAnswers": [
+  "2 tuples \u2014 (m2, Ravan, drama, 05-02) and (m3, Ravan, drama, 12-02).",
+  "A \u222a B = {m1, m2, m3, m4, m5} \u2014 5 values; the shared m2 is counted once.",
+  "{Ana, Divya} \u2014 2 names; the pipe runs 5 tuples \u2192 2 tuples \u2192 2 values.",
+  "Both give 3 tuples \u2014 the expressions are equivalent (in general, for predicates over one side); the push-down form is the cheaper evaluation.",
+  "4 tuples survive the selection \u2014 \u03c0 a.name gives {Ana, Cara, Bala, Esha}; Divya (Nashik) matches nobody.",
+  "{Divya} \u2014 1 name; the temporaries d2 and j carry the stages, and \u03c0 name (j) is the displayed line."
+ ],
+ "termNames": [
+  "query language",
+  "relational algebra",
+  "closure (of the algebra)",
+  "selection \u03c3",
+  "projection \u03c0",
+  "predicate",
+  "union \u222a",
+  "union compatibility",
+  "set difference \u2212",
+  "intersection \u2229",
+  "cartesian product \u00d7",
+  "theta join \u22c8\u03b8",
+  "natural join \u22c8",
+  "rename \u03c1",
+  "assignment \u2190"
+ ],
+ "tableShapes": [
+  [
+   3,
+   5
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   1,
+   3
+  ],
+  [
+   1,
+   3
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   7,
+   3
+  ],
+  [
+   6,
+   5
+  ],
+  [
+   3,
+   9
+  ]
+ ],
+ "words": 9740
+}

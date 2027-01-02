@@ -1,0 +1,91 @@
+lesson_2.1
+{
+ "number": "2.1",
+ "title": "Relations, Tuples and Keys",
+ "id": "db-relations-tuples-keys",
+ "prereq": [
+  "db-schemas-instances-data-models",
+  "db-three-schema-data-independence",
+  "db-unit-1-completion-review"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch2",
+  "cs-db-gate-s9"
+ ],
+ "concepts": [
+  "the film club: member(mid, name, city) 5 tuples degree 3 and loan(mid, film, genre, due) 5 tuples degree 4 \u2014 the chapter world walked row by row",
+  "the relation as a SET: no duplicates, order carries no meaning \u2014 the retype refused at the door",
+  "the domain discipline: every attribute draws from a declared set of permitted values, the atomic-value law against set-valued cells",
+  "the tuple as the ordered value list matching the schema\u2019s arity \u2014 every member tuple 3 values, one per well",
+  "the keys first pass: mid\u2019s 5 distinct values name every member row, the primary-key underline convention, loan\u2019s (mid, film) pairs",
+  "the schema-vs-instance contract repriced on the club: the schema declared once, the instance these 5 rows today"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>para>callout>heading>para>para>table>para>para>figure>table>para>para>terms>table>formula>example>callout>callout>para>heading>para>figure>para>callout>para>para>list>algorithm>example>para>callout>callout>para>formula>para>para>para>terms>heading>para>figure>para>para>callout>para>para>equation>callout>heading>para>para>para>callout>callout>heading>para>para>para>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 31,
+  "callout": 10,
+  "table": 3,
+  "figure": 3,
+  "terms": 3,
+  "formula": 2,
+  "example": 2,
+  "list": 1,
+  "algorithm": 1,
+  "equation": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "e55ed994fb94e2a0",
+  "80bab6164ce315e0",
+  "836f257a6e06a1bd"
+ ],
+ "quizKeys": [
+  2,
+  3,
+  4,
+  0,
+  1
+ ],
+ "exerciseAnswers": [
+  "member: degree 3, 5 tuples, 15 values; loan: degree 4, 5 tuples, 20 values; 35 stored values in all.",
+  "Both claims are false \u2014 the reorder denotes the same relation, and the retype is refused; member still holds exactly 5 tuples.",
+  "mid is member\u2019s key (5 rows, 5 distinct mids, each seen once); mid fails for loan (m3 twice) \u2014 the composite craft is lesson 2.4\u2019s.",
+  "member: 3 domains; loan: 4; the city domain lives on 3 values (Pune, Delhi, Nashik) for 5 tuples; a set-valued films column breaks the atomic-value law.",
+  "Ana\u2019s move: one value rewritten, cardinality 5. The enrolment: one tuple added, cardinality 6. The schema \u2014 degree 3 \u2014 holds throughout.",
+  "The rival breaks the atomic-value law with set-valued cells and misuses arity to smuggle a relation inside a column; the rebuild is member + loan, with Cara\u2019s two films as two tuples and Esha\u2019s absence as zero tuples."
+ ],
+ "termNames": [
+  "relation",
+  "tuple",
+  "attribute",
+  "degree",
+  "cardinality",
+  "set law",
+  "duplicate refusal",
+  "tuple (formal)",
+  "arity",
+  "domain",
+  "atomic domain",
+  "primary key",
+  "relation schema",
+  "relation instance"
+ ],
+ "tableShapes": [
+  [
+   3,
+   5
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   4,
+   4
+  ]
+ ],
+ "words": 9208
+}

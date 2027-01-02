@@ -1,0 +1,91 @@
+lesson_2.3
+{
+ "number": "2.3",
+ "title": "Relational Calculus: the Tuple and Domain Flavors",
+ "id": "db-relational-calculus",
+ "prereq": [
+  "db-relational-algebra-proved",
+  "db-relations-tuples-keys"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch2",
+  "cs-db-gate-s9"
+ ],
+ "concepts": [
+  "the procedural against the declarative: the algebra says HOW, the calculus says WHAT",
+  "the tuple flavor: { t | t \u2208 loan \u2227 t.due = 03-02 } \u2014 the walk computed, 2 loans (Sahib m1, Vastra m3)",
+  "the domain flavor: \u27e8f\u27e9 under \u2203m,g,d \u2014 the same 2 films from the shared attribute, attributes bound where tuples ranged",
+  "the free-variable discipline: what is not bound is the answer",
+  "the completeness equivalence: every algebra expression has a calculus mirror and back \u2014 the \u03c3/\u03c0/\u22c8 mirrors written out",
+  "the quantifier census: \u2208 and \u2203 so far, the \u2200 of the universal shown on the no-loan walk, the safety boundary named"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>callout>para>table>table>para>para>heading>para>callout>equation>formula>list>para>para>example>figure>para>algorithm>para>callout>terms>para>heading>para>callout>equation>formula>para>para>para>callout>example>figure>para>list>para>para>callout>terms>para>heading>para>figure>para>para>table>derivation>para>equation>para>callout>callout>para>heading>para>para>callout>para>para>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 30,
+  "callout": 9,
+  "table": 3,
+  "equation": 3,
+  "formula": 2,
+  "list": 2,
+  "example": 2,
+  "figure": 3,
+  "algorithm": 1,
+  "terms": 3,
+  "derivation": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "bdb44bb0244621a9",
+  "31b77a38e32e9840",
+  "f2ee6970de216d74"
+ ],
+ "quizKeys": [
+  3,
+  1,
+  0,
+  4,
+  2
+ ],
+ "exerciseAnswers": [
+  "2 tuples: (m2, Ravan, drama, 05-02) and (m3, Ravan, drama, 12-02); the mirror is $\\sigma_{\\text{genre} = \\text{`drama'}}(loan)$; $t$ ranged over whole loan tuples.",
+  "(a) tuple flavor \u2014 2 Delhi members, Bala and Esha; (b) domain flavor \u2014 the names Ana and Cara; (c) tuple flavor \u2014 Cara\u2019s 2 loans.",
+  "{ \u27e8Sahib\u27e9, \u27e8Vastra\u27e9 } \u2014 the films with a due-03-02 loan; f is free, and m, g, d are bound witnesses of the row, the genre and the due date.",
+  "Both quantifier forms return exactly (m5, Esha, Delhi); the algebra mirror is member \u2212 \u03c0_mid(loan).",
+  "(a) 2 tuples \u2014 Ana and Cara; (b) 3 genres \u2014 classic, drama, thriller; (c) 5 tuples \u2014 Cara doubled, Esha absent.",
+  "(a) unsafe \u2014 repaired to the no-loan query, Esha (m5) alone; (b) safe \u2014 3 tuples; (c) safe \u2014 \u27e8Sahib\u27e9 and \u27e8Vastra\u27e9."
+ ],
+ "termNames": [
+  "relational calculus",
+  "tuple relational calculus",
+  "tuple variable",
+  "membership atom",
+  "attribute access",
+  "domain relational calculus",
+  "domain variable",
+  "target list",
+  "existential quantifier (\u2203)",
+  "witness",
+  "safe expression",
+  "unsafe expression",
+  "range restriction",
+  "relational completeness"
+ ],
+ "tableShapes": [
+  [
+   3,
+   5
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   3,
+   4
+  ]
+ ],
+ "words": 9913
+}

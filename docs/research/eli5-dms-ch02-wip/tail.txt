@@ -1,0 +1,21 @@
+
+// ---------------------------------------------------------------------------
+// Chapter 2 export
+// ---------------------------------------------------------------------------
+
+export const chapter2: Chapter = {
+  number: 2,
+  slug: 'the-relational-model',
+  title: 'The Relational Model',
+  summary: 'The spine chapter makes the tables mathematics: relations as sets of tuples over domains with the atomic-value law, the relational algebra proved operation by operation on our own film-club world (selection and projection, the set operations under the arity discipline, the cartesian product against the natural join with its duplication and drop-out witnesses, the closure that composes them), the relational calculus as the declarative mirror (tuple and domain flavors, the completeness equivalence), the identification craft from superkeys through candidate and composite keys to the foreign key\'s referential promise, and Codd\'s twelve rules audited with rule zero.',
+  status: 'complete',
+  lessons: [
+  lesson21,
+  lesson22,
+  lesson23,
+  lesson24,
+  lesson25,
+  lesson2R
+  ],
+  plannedLessons: [],
+}

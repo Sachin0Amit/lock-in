@@ -1,0 +1,92 @@
+lesson_2.4
+{
+ "number": "2.4",
+ "title": "The Identification Craft: Superkeys to Foreign Keys",
+ "id": "db-identification-craft",
+ "prereq": [
+  "db-relations-tuples-keys",
+  "db-unit-1-completion-review"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch2",
+  "cs-db-gate-s9"
+ ],
+ "concepts": [
+  "identification as a schema promise: a property of the whole relation, not of any single tuple",
+  "the patron roster: 5 tuples, 4 attributes, Ravi twice \u2014 the name column killed as a key (4 distinct of 5)",
+  "pid and email the two candidate keys; {pid, name} a superkey only \u2014 minimality is the craft",
+  "the key ladder: superkey \u2192 candidate key (minimal) \u2192 primary key (chosen) \u2192 alternate keys",
+  "the composite key: screening(hall, hour, film) \u2014 4 tuples over 2 halls \u00d7 2 hours, only {hall, hour} identifies a screening",
+  "the foreign key: loan.mid \u2192 member.mid, every borrower \u2208 member, the m9 dangling refusal, the schema-diagram arrow and underline conventions"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>para>callout>heading>para>table>para>para>figure>para>callout>equation>callout>para>callout>para>callout>para>example>para>callout>callout>terms>para>heading>para>table>para>figure>para>callout>para>derivation>example>para>callout>para>algorithm>callout>para>heading>para>table>table>para>callout>para>para>callout>para>para>para>heading>para>figure>para>para>para>heading>para>para>callout>para>callout>formula>list>terms>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 35,
+  "callout": 14,
+  "table": 4,
+  "figure": 3,
+  "equation": 1,
+  "example": 2,
+  "terms": 2,
+  "derivation": 1,
+  "algorithm": 1,
+  "formula": 1,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "9cbc2a9fa346a865",
+  "79dafb6169dfd712",
+  "3ff0352784c2214b"
+ ],
+ "quizKeys": [
+  3,
+  1,
+  2,
+  0,
+  4
+ ],
+ "exerciseAnswers": [
+  "{phone}: 4 distinct of 5 \u2014 not a superkey; {name, phone}: 4 distinct of 5 \u2014 not a superkey either.",
+  "{hour, film}: 3 distinct of 4 \u2014 not a superkey. {hall, hour}: 4 distinct of 4 and minimal \u2014 the composite candidate key.",
+  "Candidates {pid} and {email}; superkeys only {pid, name} and {pid, name, email, phone}; {name} not a superkey; primary {pid}, alternate {email}.",
+  "Refused \u2014 m9 dangles; admissible only after member holds an m9 tuple.",
+  "(C) \u2014 every loan.mid value must appear as a member.mid value.",
+  "Zone 1: {name}, {phone}, {name, phone}. Zone 2: {pid, name}. Zone 3: {pid} and {email} \u2014 primary {pid}, alternate {email}."
+ ],
+ "termNames": [
+  "superkey",
+  "candidate key",
+  "primary key",
+  "alternate key",
+  "extraneous attribute",
+  "composite key",
+  "foreign key",
+  "referencing relation",
+  "referenced relation",
+  "referential integrity",
+  "schema diagram"
+ ],
+ "tableShapes": [
+  [
+   4,
+   5
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   4,
+   5
+  ]
+ ],
+ "words": 9474
+}
