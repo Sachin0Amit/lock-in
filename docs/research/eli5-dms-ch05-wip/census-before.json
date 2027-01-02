@@ -1,0 +1,385 @@
+{
+ "chapter": {
+  "number": 5,
+  "slug": "normalization",
+  "title": "Normalization",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_5.1": {
+  "number": "5.1",
+  "title": "The Anomaly Census",
+  "id": "db-anomaly-census",
+  "prereq": [
+   "db-relations-tuples-keys",
+   "db-reducing-er-to-relations"
+  ],
+  "sources": [
+   "cs-db-sks7e-ch7",
+   "cs-db-gate-s9",
+   "cs-db-ugcnet-u4"
+  ],
+  "concepts": [
+   "the season ledger",
+   "update anomaly",
+   "insert anomaly",
+   "delete anomaly",
+   "redundancy census",
+   "fact-copy",
+   "storage scaling",
+   "the redesign preview"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "para>para>heading>para>table>para>callout>para>figure>para>example>heading>para>derivation>table>para>para>callout>para>example>heading>para>para>figure>para>callout>para>example>heading>para>para>figure>para>callout>para>example>heading>para>para>para>callout>example>para>heading>para>derivation>figure>table>para>para>callout>formula>formula>heading>para>para>list>callout>para>terms>quiz>exercises",
+  "blockCounts": {
+   "para": 28,
+   "heading": 7,
+   "table": 3,
+   "callout": 7,
+   "figure": 4,
+   "example": 5,
+   "derivation": 2,
+   "formula": 2,
+   "list": 1,
+   "terms": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "6d080cd8f66c929f",
+   "65ff33f5a177146d",
+   "b4f3cbe542771bdb",
+   "fedd53f07a476fbd"
+  ],
+  "quizKeys": [
+   2,
+   0,
+   3,
+   1,
+   1
+  ],
+  "exerciseAnswers": [
+   "the sheet holds 65 cells (5 slips \u00d7 13 columns)",
+   "update (multi-row edits and quiet lies), insert (forced-null ghost rows), delete (facts stolen with the row)",
+   "fgenre: 5 cells, 2 distinct values, 3 redundant fact-copies",
+   "slips 3 and 4; 2 touches; the slip-3-only walk leaves Mumbai vs Pune \u2014 the quiet lie",
+   "Ana 1 touch, Cara 2 \u2014 update cost = the member\u2019s copy count, not the member count",
+   "17 redundant fact-copies: city 2, genre 3, minutes 2, hall 2, hour 3, seats 2, caretaker 2, name 1",
+   "unscheduled 3 filled / 10 null; scheduled 7 / 6; the BCNF film row: 5 full cells, zero nulls, and no fee row at all",
+   "Nashik gone (slip 5 was its only row), Divya gone (her only row); Sahib survives via slip 1",
+   "156 vs 96 at S = 12 \u2014 the rebuild leads by 60 cells; crossover S = 4.5",
+   "12 + 15 + 9 + 25 = 61 vs 65 \u2014 delta 4 cells; the anomaly exposure and the 8-per-slip gap are the real price",
+   "each row is individually valid; the law is violated only across rows \u2014 no single-row check can fire",
+   "8S = 36 gives S = 4.5; the integer check runs 52/56 then 65/61 \u2014 the split wins from 5 slips on",
+   "the trigger cannot see across rows cheaply and cannot touch insert or delete \u2014 the split removes the copies instead",
+   "13 cells per slip vs 5 per slip \u2014 ratio 2.6, invariant in S; the insert anomaly IS the scaling law at work",
+   "S* = F/(L \u2212 B); club 36/8 = 4.5, rival 60/12 = 5 \u2014 round up and compare with the season\u2019s slip count"
+  ],
+  "termNames": [
+   "Redundancy",
+   "Update anomaly",
+   "Insert anomaly",
+   "Delete anomaly",
+   "Fact-copy",
+   "Storage scaling",
+   "Atomic cell (1NF)",
+   "Decomposition"
+  ],
+  "tableShapes": [
+   [
+    13,
+    5
+   ],
+   [
+    4,
+    9
+   ],
+   [
+    4,
+    6
+   ]
+  ]
+ },
+ "lesson_5.2": {
+  "number": "5.2",
+  "title": "Functional Dependencies and Closure",
+  "id": "db-functional-dependencies-closure",
+  "prereq": [
+   "db-anomaly-census",
+   "db-relational-algebra-proved"
+  ],
+  "sources": [
+   "cs-db-sks7e-ch7",
+   "cs-db-gate-s9",
+   "cs-db-ugcnet-u4"
+  ],
+  "concepts": [
+   "functional dependency",
+   "Armstrong\u2019s axioms",
+   "attribute closure",
+   "candidate key",
+   "prime attribute",
+   "minimal cover",
+   "the seasonal rule",
+   "key census"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>para>heading>para>callout>para>list>para>para>heading>para>figure>table>para>callout>para>heading>para>derivation>callout>para>para>heading>para>callout>algorithm>para>para>figure>para>para>table>example>para>para>heading>para>callout>figure>para>para>para>para>para>heading>para>para>figure>para>para>callout>heading>para>para>para>figure>para>example>para>terms>quiz>exercises",
+  "blockCounts": {
+   "para": 34,
+   "heading": 7,
+   "callout": 6,
+   "list": 1,
+   "figure": 5,
+   "table": 2,
+   "derivation": 1,
+   "algorithm": 1,
+   "example": 2,
+   "terms": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "7558408f5fb2bcc6",
+   "e7473fe4c295afba",
+   "ad9a7f4d47229966",
+   "24a8fba3ebfd30ea",
+   "f3f3c245802d0d58"
+  ],
+  "quizKeys": [
+   4,
+   1,
+   3,
+   2,
+   2
+  ],
+  "exerciseAnswers": [
+   "holds on the instance: the m3 pair agrees on Cara",
+   "mcity+ = {mcity} \u2014 a leaf: it determines nothing",
+   "hall+ = {hall, seats, cname} (3) \u2014 the hall card",
+   "(mid, ftitle) \u2192 amount alone holds; the split is lossless",
+   "F5 then F1: slip \u2192 mname (mname \u2208 slip+)",
+   "ftitle+ = 7 \u2014 the F6 \u2192 F3 chain costs one extra pass",
+   "slip+: 1 \u2192 3 \u2192 11 \u2192 13 \u2014 slip is a one-attribute key",
+   "superkey (13) + both removals fail (3, 7) \u2192 candidate key",
+   "neither \u2014 (ftitle)+ = 7 and (mid)+ = 3 both lack the fee facts",
+   "slip+ = 13 is the lone singleton key; every other closure falls short",
+   "augmentation, then reflexivity \u2218 F6 \u2014 both land in (mid, ftitle)+",
+   "ftitle+ 7 \u2192 3; slip+ 1 \u2192 5 \u2192 13; keys hold at two",
+   "probe cover: 6 FDs, 13 RHS slots, nothing extraneous \u2014 same shape as the ledger\u2019s",
+   "pass shapes vary (ten for slip+), final closures never do",
+   "5120 = 4096 + 2048 \u2212 1024; tiers 1 + 13 + 76; exactly two keys"
+  ],
+  "termNames": [
+   "functional dependency",
+   "attribute closure",
+   "superkey",
+   "candidate key",
+   "prime attribute",
+   "minimal cover",
+   "Armstrong\u2019s axioms",
+   "the seasonal rule"
+  ],
+  "tableShapes": [
+   [
+    4,
+    6
+   ],
+   [
+    5,
+    5
+   ]
+  ]
+ },
+ "lesson_5.3": {
+  "number": "5.3",
+  "title": "The Normal-Form Ladder",
+  "id": "db-normal-form-ladder",
+  "prereq": [
+   "db-functional-dependencies-closure"
+  ],
+  "sources": [
+   "cs-db-sks7e-ch7",
+   "cs-db-gate-s9",
+   "cs-db-ugcnet-u4"
+  ],
+  "concepts": [
+   "first normal form",
+   "second normal form",
+   "partial dependency",
+   "third normal form",
+   "BCNF",
+   "lossless join",
+   "dependency preservation",
+   "the circle witness"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "para>para>figure>heading>para>callout>para>para>para>example>heading>para>callout>para>figure>para>derivation>figure>para>example>heading>para>callout>para>para>example>para>heading>para>callout>para>para>derivation>table>para>example>heading>para>table>para>figure>para>para>callout>example>heading>para>table>para>list>callout>para>terms>formula>formula>formula>quiz>exercises",
+  "blockCounts": {
+   "para": 25,
+   "figure": 4,
+   "heading": 6,
+   "callout": 6,
+   "example": 5,
+   "derivation": 2,
+   "table": 3,
+   "list": 1,
+   "terms": 1,
+   "formula": 3,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "f7b304f099fc9152",
+   "dbaefd5ca7fb98b0",
+   "b5db0936ffe601b7",
+   "dd2a9564718261d1"
+  ],
+  "quizKeys": [
+   1,
+   3,
+   4,
+   0,
+   0
+  ],
+  "exerciseAnswers": [
+   "the ledger is 1NF \u2014 65 atomic cells; the disease is redundancy, not atomicity",
+   "1NF atomic cells; 2NF no partials; 3NF superkey-or-prime-or-key-subset; BCNF every LHS a superkey",
+   "a single-attribute key has no proper subsets \u2014 {slip} contributes zero partials",
+   "F1, F2, F6 \u2014 three partial rules carrying six non-prime columns",
+   "R1 \u2229 R2 \u2192 R1 or R2; mid+ covers member2 \u2014 lossless: TRUE",
+   "one violation: F3 (hall \u2192 seats, cname) \u2014 hall not a superkey, RHS non-prime, LHS in no key",
+   "film3(5) + hallinfo(3), lossless via hall \u2014 four tables now",
+   "the direct test fails on the empty intersection \u2014 fee2, keyed by (mid, ftitle), is the certified bridge",
+   "keys {slip} and {mid, ftitle}; F4 and F5 both pass \u2014 fee2 is BCNF-clean from either door",
+   "6 of 6 \u2014 F1 member2, F2 film3, F3 hallinfo, F4 fee2, F5 fee2, F6 film3",
+   "16 slots vs 13 columns \u2014 +3 glue slots buy losslessness and preservation; 36 + 5S beats 13S from 5 slips on",
+   "keys {mid, genre} and {mid, cid}; cid+ = 2 attrs; all three attributes prime",
+   "split lossless via cid; preservation 1 of 2 \u2014 (mid, genre) \u2192 cid is lost",
+   "all-prime guarantees 3NF (clause 2 fires for every rule); BCNF still refuses cid \u2192 genre \u2014 the circle shows both facts",
+   "ship 3NF (preserve both rules, pay in copies); the rungs disagree iff a non-superkey LHS determines only prime attrs"
+  ],
+  "termNames": [
+   "First normal form",
+   "Second normal form",
+   "Partial dependency",
+   "Third normal form",
+   "Boyce-Codd normal form",
+   "Lossless join",
+   "Dependency preservation",
+   "Non-prime attribute"
+  ],
+  "tableShapes": [
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    4
+   ]
+  ]
+ },
+ "lesson_5.4": {
+  "number": "5.4",
+  "title": "When to Stop Normalizing",
+  "id": "db-when-to-stop-normalizing",
+  "prereq": [
+   "db-normal-form-ladder",
+   "db-identification-craft"
+  ],
+  "sources": [
+   "cs-db-sks7e-ch7",
+   "cs-db-gate-s9",
+   "cs-db-ugcnet-u4"
+  ],
+  "concepts": [
+   "multivalued dependency",
+   "fourth normal form",
+   "join dependency",
+   "fifth normal form",
+   "denormalization",
+   "the stopping rule",
+   "the door-desk view"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "para>para>heading>para>para>callout>example>heading>para>table>figure>para>derivation>para>heading>para>callout>para>para>para>figure>example>para>heading>para>para>table>para>para>para>heading>para>para>para>para>figure>callout>example>para>heading>para>figure>table>para>para>terms>formula>formula>formula>quiz>exercises",
+  "blockCounts": {
+   "para": 25,
+   "heading": 6,
+   "callout": 3,
+   "example": 3,
+   "table": 3,
+   "figure": 4,
+   "derivation": 1,
+   "terms": 1,
+   "formula": 3,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "27d49f8231aa564c",
+   "f57ba426ce963b9a",
+   "c3fdb0c5da2eab5b",
+   "66db48c1727216e6"
+  ],
+  "quizKeys": [
+   3,
+   2,
+   0,
+   4,
+   4
+  ],
+  "exerciseAnswers": [
+   "X \u2192\u2192 Y: the Y-set pairs with every remaining value \u2014 Ana\u2019s phones and companions are the club\u2019s two examples",
+   "4 rows, 8 fact cells, 4 unearned pairing claims, 2 + 2 = 4 true facts",
+   "both swaps stay in the sheet \u2014 mid \u2192\u2192 phone holds, tested on rows like a closure",
+   "mid+ = 2 of 4 attributes \u2014 not a superkey; the sheet violates 4NF on both non-trivial MVDs",
+   "same companions can ride different phones and vice versa \u2014 the sets are independent, neither derives the other",
+   "sheet: 8 fact cells + 4 invented claims; split: 4 fact cells + 0 claims \u2014 same 4 rows",
+   "the mid-join returns exactly the 4-row sheet \u2014 lossless, by the MVD\u2019s own licence",
+   "rows k \u00d7 m vs facts k + m: 4/4, 6/5, 9/6, 16/8 \u2014 the product outruns the sum",
+   "9 pair facts \u2192 4 witnessed triples; each pairwise join 5 rows with one phantom \u2014 three projections or none",
+   "all six single-attribute FDs fail and every pair collides \u2014 the triple is the only key; the JD is genuine",
+   "5NF: every JD key-implied (PJNF); 6NF: the per-attribute split for temporal systems \u2014 named, not labored",
+   "ledger \u2192 stop at BCNF; circle \u2192 stop at 3NF; Ana\u2019s sheet \u2192 the 4NF check \u2014 three branches, three verdicts",
+   "the sheet returns as a VIEW: zero drift, zero stored copies \u2014 denormalize on demand, never in the system of record",
+   "ftitle+ = 3, slip+ = 13, keys hold at two, partials drop to 2 \u2014 the design moves with the assumption",
+   "BCNF as the system of record + the VIEW as the print artifact \u2014 the honest middle dominates both extremes"
+  ],
+  "termNames": [
+   "Multivalued dependency",
+   "Fourth normal form",
+   "Join dependency",
+   "Fifth normal form",
+   "Denormalization",
+   "System of record",
+   "Materialized view",
+   "The stopping rule"
+  ],
+  "tableShapes": [
+   [
+    4,
+    4
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    6
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "5.1": 8742,
+  "5.2": 8852,
+  "5.3": 7855,
+  "5.4": 7269
+ }
+}

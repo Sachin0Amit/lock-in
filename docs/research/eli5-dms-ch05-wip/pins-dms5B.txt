@@ -1,0 +1,93 @@
+lesson_5.2
+{
+ "number": "5.2",
+ "title": "Functional Dependencies and Closure",
+ "id": "db-functional-dependencies-closure",
+ "prereq": [
+  "db-anomaly-census",
+  "db-relational-algebra-proved"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch7",
+  "cs-db-gate-s9",
+  "cs-db-ugcnet-u4"
+ ],
+ "concepts": [
+  "functional dependency",
+  "Armstrong\u2019s axioms",
+  "attribute closure",
+  "candidate key",
+  "prime attribute",
+  "minimal cover",
+  "the seasonal rule",
+  "key census"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>para>heading>para>callout>para>list>para>para>heading>para>figure>table>para>callout>para>heading>para>derivation>callout>para>para>heading>para>callout>algorithm>para>para>figure>para>para>table>example>para>para>heading>para>callout>figure>para>para>para>para>para>heading>para>para>figure>para>para>callout>heading>para>para>para>figure>para>example>para>terms>quiz>exercises",
+ "blockCounts": {
+  "para": 34,
+  "heading": 7,
+  "callout": 6,
+  "list": 1,
+  "figure": 5,
+  "table": 2,
+  "derivation": 1,
+  "algorithm": 1,
+  "example": 2,
+  "terms": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "7558408f5fb2bcc6",
+  "e7473fe4c295afba",
+  "ad9a7f4d47229966",
+  "24a8fba3ebfd30ea",
+  "f3f3c245802d0d58"
+ ],
+ "quizKeys": [
+  4,
+  1,
+  3,
+  2,
+  2
+ ],
+ "exerciseAnswers": [
+  "holds on the instance: the m3 pair agrees on Cara",
+  "mcity+ = {mcity} \u2014 a leaf: it determines nothing",
+  "hall+ = {hall, seats, cname} (3) \u2014 the hall card",
+  "(mid, ftitle) \u2192 amount alone holds; the split is lossless",
+  "F5 then F1: slip \u2192 mname (mname \u2208 slip+)",
+  "ftitle+ = 7 \u2014 the F6 \u2192 F3 chain costs one extra pass",
+  "slip+: 1 \u2192 3 \u2192 11 \u2192 13 \u2014 slip is a one-attribute key",
+  "superkey (13) + both removals fail (3, 7) \u2192 candidate key",
+  "neither \u2014 (ftitle)+ = 7 and (mid)+ = 3 both lack the fee facts",
+  "slip+ = 13 is the lone singleton key; every other closure falls short",
+  "augmentation, then reflexivity \u2218 F6 \u2014 both land in (mid, ftitle)+",
+  "ftitle+ 7 \u2192 3; slip+ 1 \u2192 5 \u2192 13; keys hold at two",
+  "probe cover: 6 FDs, 13 RHS slots, nothing extraneous \u2014 same shape as the ledger\u2019s",
+  "pass shapes vary (ten for slip+), final closures never do",
+  "5120 = 4096 + 2048 \u2212 1024; tiers 1 + 13 + 76; exactly two keys"
+ ],
+ "termNames": [
+  "functional dependency",
+  "attribute closure",
+  "superkey",
+  "candidate key",
+  "prime attribute",
+  "minimal cover",
+  "Armstrong\u2019s axioms",
+  "the seasonal rule"
+ ],
+ "tableShapes": [
+  [
+   4,
+   6
+  ],
+  [
+   5,
+   5
+  ]
+ ],
+ "words": 8852
+}

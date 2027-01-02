@@ -1,0 +1,96 @@
+lesson_5.1
+{
+ "number": "5.1",
+ "title": "The Anomaly Census",
+ "id": "db-anomaly-census",
+ "prereq": [
+  "db-relations-tuples-keys",
+  "db-reducing-er-to-relations"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch7",
+  "cs-db-gate-s9",
+  "cs-db-ugcnet-u4"
+ ],
+ "concepts": [
+  "the season ledger",
+  "update anomaly",
+  "insert anomaly",
+  "delete anomaly",
+  "redundancy census",
+  "fact-copy",
+  "storage scaling",
+  "the redesign preview"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "para>para>heading>para>table>para>callout>para>figure>para>example>heading>para>derivation>table>para>para>callout>para>example>heading>para>para>figure>para>callout>para>example>heading>para>para>figure>para>callout>para>example>heading>para>para>para>callout>example>para>heading>para>derivation>figure>table>para>para>callout>formula>formula>heading>para>para>list>callout>para>terms>quiz>exercises",
+ "blockCounts": {
+  "para": 28,
+  "heading": 7,
+  "table": 3,
+  "callout": 7,
+  "figure": 4,
+  "example": 5,
+  "derivation": 2,
+  "formula": 2,
+  "list": 1,
+  "terms": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "6d080cd8f66c929f",
+  "65ff33f5a177146d",
+  "b4f3cbe542771bdb",
+  "fedd53f07a476fbd"
+ ],
+ "quizKeys": [
+  2,
+  0,
+  3,
+  1,
+  1
+ ],
+ "exerciseAnswers": [
+  "the sheet holds 65 cells (5 slips \u00d7 13 columns)",
+  "update (multi-row edits and quiet lies), insert (forced-null ghost rows), delete (facts stolen with the row)",
+  "fgenre: 5 cells, 2 distinct values, 3 redundant fact-copies",
+  "slips 3 and 4; 2 touches; the slip-3-only walk leaves Mumbai vs Pune \u2014 the quiet lie",
+  "Ana 1 touch, Cara 2 \u2014 update cost = the member\u2019s copy count, not the member count",
+  "17 redundant fact-copies: city 2, genre 3, minutes 2, hall 2, hour 3, seats 2, caretaker 2, name 1",
+  "unscheduled 3 filled / 10 null; scheduled 7 / 6; the BCNF film row: 5 full cells, zero nulls, and no fee row at all",
+  "Nashik gone (slip 5 was its only row), Divya gone (her only row); Sahib survives via slip 1",
+  "156 vs 96 at S = 12 \u2014 the rebuild leads by 60 cells; crossover S = 4.5",
+  "12 + 15 + 9 + 25 = 61 vs 65 \u2014 delta 4 cells; the anomaly exposure and the 8-per-slip gap are the real price",
+  "each row is individually valid; the law is violated only across rows \u2014 no single-row check can fire",
+  "8S = 36 gives S = 4.5; the integer check runs 52/56 then 65/61 \u2014 the split wins from 5 slips on",
+  "the trigger cannot see across rows cheaply and cannot touch insert or delete \u2014 the split removes the copies instead",
+  "13 cells per slip vs 5 per slip \u2014 ratio 2.6, invariant in S; the insert anomaly IS the scaling law at work",
+  "S* = F/(L \u2212 B); club 36/8 = 4.5, rival 60/12 = 5 \u2014 round up and compare with the season\u2019s slip count"
+ ],
+ "termNames": [
+  "Redundancy",
+  "Update anomaly",
+  "Insert anomaly",
+  "Delete anomaly",
+  "Fact-copy",
+  "Storage scaling",
+  "Atomic cell (1NF)",
+  "Decomposition"
+ ],
+ "tableShapes": [
+  [
+   13,
+   5
+  ],
+  [
+   4,
+   9
+  ],
+  [
+   4,
+   6
+  ]
+ ],
+ "words": 8742
+}

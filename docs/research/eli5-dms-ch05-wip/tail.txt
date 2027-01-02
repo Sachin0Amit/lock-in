@@ -1,0 +1,14 @@
+
+export const chapter5: Chapter = {
+  number: 5,
+  slug: 'normalization',
+  title: 'Normalization',
+  summary: 'Why some tables lie: the season ledger priced - the door desk’s 5-row by 13-column sheet, the 17 redundant fact-copies, the update/insert/delete anomalies walked with witnesses (Cara’s two-row move and the missed-row lie, Ranbhoomi’s null ghosts, the delete that takes Nashik and Divya with slip 5), the storage scaling law 13S vs 36+5S crossing at S = 4.5; the dependency machinery that explains it - six business rules as a minimal cover, Armstrong’s axioms priced on the club, the closure walks (mid+ 3, ftitle+ 7, (mid,ftitle)+ 13, slip+ 13) and the candidate-key lattice finding exactly two keys, the seasonal probe that moves hall/hour off the film card; the normal-form ladder run on the ledger - the 2NF partial census and the 3+7+5 split with lossless joins proved at every edge, the 3NF sweep finding film2’s one transitive violation and the 5+3 split, the BCNF audit landing 4 tables in 16 slots with all 6 FDs preserved, and the circle witness where BCNF honestly costs preservation; and the honest stop - Ana’s cartesian sheet lifting the ladder to 4NF and recovering ch.4’s own member_phone and companion tables, 5NF named with a computed sponsor witness, the stopping rule stated, and the door desk rebuilt as a VIEW over normalized storage - every number recomputed by the engines, never transcribed.',
+  status: 'complete',
+  lessons: [
+    lessonDb5A,
+    lessonDb5B,
+    lessonDb5C,
+    lessonDb5D,
+  ],
+}

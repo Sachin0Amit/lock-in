@@ -1,0 +1,95 @@
+lesson_5.3
+{
+ "number": "5.3",
+ "title": "The Normal-Form Ladder",
+ "id": "db-normal-form-ladder",
+ "prereq": [
+  "db-functional-dependencies-closure"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch7",
+  "cs-db-gate-s9",
+  "cs-db-ugcnet-u4"
+ ],
+ "concepts": [
+  "first normal form",
+  "second normal form",
+  "partial dependency",
+  "third normal form",
+  "BCNF",
+  "lossless join",
+  "dependency preservation",
+  "the circle witness"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "para>para>figure>heading>para>callout>para>para>para>example>heading>para>callout>para>figure>para>derivation>figure>para>example>heading>para>callout>para>para>example>para>heading>para>callout>para>para>derivation>table>para>example>heading>para>table>para>figure>para>para>callout>example>heading>para>table>para>list>callout>para>terms>formula>formula>formula>quiz>exercises",
+ "blockCounts": {
+  "para": 25,
+  "figure": 4,
+  "heading": 6,
+  "callout": 6,
+  "example": 5,
+  "derivation": 2,
+  "table": 3,
+  "list": 1,
+  "terms": 1,
+  "formula": 3,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "f7b304f099fc9152",
+  "dbaefd5ca7fb98b0",
+  "b5db0936ffe601b7",
+  "dd2a9564718261d1"
+ ],
+ "quizKeys": [
+  1,
+  3,
+  4,
+  0,
+  0
+ ],
+ "exerciseAnswers": [
+  "the ledger is 1NF \u2014 65 atomic cells; the disease is redundancy, not atomicity",
+  "1NF atomic cells; 2NF no partials; 3NF superkey-or-prime-or-key-subset; BCNF every LHS a superkey",
+  "a single-attribute key has no proper subsets \u2014 {slip} contributes zero partials",
+  "F1, F2, F6 \u2014 three partial rules carrying six non-prime columns",
+  "R1 \u2229 R2 \u2192 R1 or R2; mid+ covers member2 \u2014 lossless: TRUE",
+  "one violation: F3 (hall \u2192 seats, cname) \u2014 hall not a superkey, RHS non-prime, LHS in no key",
+  "film3(5) + hallinfo(3), lossless via hall \u2014 four tables now",
+  "the direct test fails on the empty intersection \u2014 fee2, keyed by (mid, ftitle), is the certified bridge",
+  "keys {slip} and {mid, ftitle}; F4 and F5 both pass \u2014 fee2 is BCNF-clean from either door",
+  "6 of 6 \u2014 F1 member2, F2 film3, F3 hallinfo, F4 fee2, F5 fee2, F6 film3",
+  "16 slots vs 13 columns \u2014 +3 glue slots buy losslessness and preservation; 36 + 5S beats 13S from 5 slips on",
+  "keys {mid, genre} and {mid, cid}; cid+ = 2 attrs; all three attributes prime",
+  "split lossless via cid; preservation 1 of 2 \u2014 (mid, genre) \u2192 cid is lost",
+  "all-prime guarantees 3NF (clause 2 fires for every rule); BCNF still refuses cid \u2192 genre \u2014 the circle shows both facts",
+  "ship 3NF (preserve both rules, pay in copies); the rungs disagree iff a non-superkey LHS determines only prime attrs"
+ ],
+ "termNames": [
+  "First normal form",
+  "Second normal form",
+  "Partial dependency",
+  "Third normal form",
+  "Boyce-Codd normal form",
+  "Lossless join",
+  "Dependency preservation",
+  "Non-prime attribute"
+ ],
+ "tableShapes": [
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   4,
+   4
+  ]
+ ],
+ "words": 7855
+}

@@ -1,0 +1,94 @@
+lesson_5.4
+{
+ "number": "5.4",
+ "title": "When to Stop Normalizing",
+ "id": "db-when-to-stop-normalizing",
+ "prereq": [
+  "db-normal-form-ladder",
+  "db-identification-craft"
+ ],
+ "sources": [
+  "cs-db-sks7e-ch7",
+  "cs-db-gate-s9",
+  "cs-db-ugcnet-u4"
+ ],
+ "concepts": [
+  "multivalued dependency",
+  "fourth normal form",
+  "join dependency",
+  "fifth normal form",
+  "denormalization",
+  "the stopping rule",
+  "the door-desk view"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "para>para>heading>para>para>callout>example>heading>para>table>figure>para>derivation>para>heading>para>callout>para>para>para>figure>example>para>heading>para>para>table>para>para>para>heading>para>para>para>para>figure>callout>example>para>heading>para>figure>table>para>para>terms>formula>formula>formula>quiz>exercises",
+ "blockCounts": {
+  "para": 25,
+  "heading": 6,
+  "callout": 3,
+  "example": 3,
+  "table": 3,
+  "figure": 4,
+  "derivation": 1,
+  "terms": 1,
+  "formula": 3,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "27d49f8231aa564c",
+  "f57ba426ce963b9a",
+  "c3fdb0c5da2eab5b",
+  "66db48c1727216e6"
+ ],
+ "quizKeys": [
+  3,
+  2,
+  0,
+  4,
+  4
+ ],
+ "exerciseAnswers": [
+  "X \u2192\u2192 Y: the Y-set pairs with every remaining value \u2014 Ana\u2019s phones and companions are the club\u2019s two examples",
+  "4 rows, 8 fact cells, 4 unearned pairing claims, 2 + 2 = 4 true facts",
+  "both swaps stay in the sheet \u2014 mid \u2192\u2192 phone holds, tested on rows like a closure",
+  "mid+ = 2 of 4 attributes \u2014 not a superkey; the sheet violates 4NF on both non-trivial MVDs",
+  "same companions can ride different phones and vice versa \u2014 the sets are independent, neither derives the other",
+  "sheet: 8 fact cells + 4 invented claims; split: 4 fact cells + 0 claims \u2014 same 4 rows",
+  "the mid-join returns exactly the 4-row sheet \u2014 lossless, by the MVD\u2019s own licence",
+  "rows k \u00d7 m vs facts k + m: 4/4, 6/5, 9/6, 16/8 \u2014 the product outruns the sum",
+  "9 pair facts \u2192 4 witnessed triples; each pairwise join 5 rows with one phantom \u2014 three projections or none",
+  "all six single-attribute FDs fail and every pair collides \u2014 the triple is the only key; the JD is genuine",
+  "5NF: every JD key-implied (PJNF); 6NF: the per-attribute split for temporal systems \u2014 named, not labored",
+  "ledger \u2192 stop at BCNF; circle \u2192 stop at 3NF; Ana\u2019s sheet \u2192 the 4NF check \u2014 three branches, three verdicts",
+  "the sheet returns as a VIEW: zero drift, zero stored copies \u2014 denormalize on demand, never in the system of record",
+  "ftitle+ = 3, slip+ = 13, keys hold at two, partials drop to 2 \u2014 the design moves with the assumption",
+  "BCNF as the system of record + the VIEW as the print artifact \u2014 the honest middle dominates both extremes"
+ ],
+ "termNames": [
+  "Multivalued dependency",
+  "Fourth normal form",
+  "Join dependency",
+  "Fifth normal form",
+  "Denormalization",
+  "System of record",
+  "Materialized view",
+  "The stopping rule"
+ ],
+ "tableShapes": [
+  [
+   4,
+   4
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   6
+  ]
+ ],
+ "words": 7269
+}

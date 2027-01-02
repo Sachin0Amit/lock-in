@@ -1,0 +1,366 @@
+import type { Chapter, Lesson } from '../../../types'
+
+/**
+ * Database Management Systems - chapter 5 "Normalization"
+ * (whole-chapter 4-of-4: EXAM-GAP LANE RUN 38, 2026-12-20 - the ALL-SUBJECTS
+ * rotation slot 8's second DBMS visit. The one-message four-seat launch died
+ * on the gateway wall (two empty, two deadline - the run-26/36/37 class);
+ * seat B staged whole, seats A and D landed on the single-seat relaunch and
+ * the proven-agent resume per the amendment-5 ladder, seat C authored whole
+ * by the proven agent after two empty deaths. The season ledger continues
+ * the film-club world from ch.1-4; every number pinned by pin_check_db5.py
+ * 191/191 pre-prose and recomputed in the four engines (db5A 46/46, db5B
+ * 52/52, db5C 48/48, db5D 45/45): 5.1 'The Anomaly Census' (the door desk's
+ * 5-row x 13-column season ledger priced - 65 cells, the 17 redundant
+ * fact-copies city 2 / genre 3 / minutes 2 / hall 2 / hour 3 / seats 2 /
+ * caretaker 2 / name 1, Cara's 2-row update cost vs Ana's 1 with the
+ * missed-row lie, the insert nulls 10 and 6, the delete that takes Nashik
+ * and Divya with slip 5, the scaling law 13S vs 36+5S crossing at S = 4.5,
+ * the 2.6x per-new-slip ratio); 5.2 'Functional Dependencies and Closure'
+ * (the six-rule business cover, Armstrong's axioms priced on the club, the
+ * closure walks mid+ 3 / ftitle+ 7 / (mid,ftitle)+ 13 / slip+ 13, the
+ * candidate-key lattice finding EXACTLY TWO keys {slip} and {mid, ftitle},
+ * prime 3 / non-prime 10, the seasonal probe holding the key census while
+ * the film card drops hall/hour, the minimal cover's extraneous checks);
+ * 5.3 'The Normal-Form Ladder' (1NF pass, the 2NF partial census 3 FDs / 6
+ * columns and the 3+7+5 split, the lossless-join pairwise tests member/fee
+ * via mid and film/fee via ftitle with the direct pair honestly FALSE, the
+ * 3NF census film2's one violation hall -> seats, cname and the 5+3 split,
+ * the BCNF audit 4 tables / 16 slots with preservation 6 of 6, and the
+ * circle witness where BCNF costs preservation 1 of 2); 5.4 'When to Stop
+ * Normalizing' (Ana's 2x2 cartesian sheet = 4 rows, the independent MVDs,
+ * the 4NF split recovering the SHIPPED member_phone + companion, 5NF named
+ * with the computed sponsor witness, the stopping rule BCNF-with-
+ * preservation / 3NF-with-excuse / 4NF-check, and the door desk rebuilt as
+ * a VIEW - the zero-drift reversal). Quiz keys [2,0,3,1,1] / [4,1,3,2,2] /
+ * [1,3,4,0,0] / [3,2,0,4,4] - one-repeat class, pairwise distinct, pairwise
+ * Hamming spread >= 4, probed FREE against the LIVE shipped census. The
+ * palette is the DLD slate scheme - the library-wide standard.
+ *
+ * PROVENANCE: ground = cs-db-sks7e-ch7 (Silberschatz, Korth, Sudarshan,
+ * Database System Concepts 7e, the normalization chapters, absorbed, never
+ * reproduced) + cs-db-gate-s9 (the GATE CSE Section 9 line 'Integrity
+ * constraints, normal forms') + cs-db-ugcnet-u4 (the UGC-NET unit 4 line
+ * 'Normalization: functional dependencies, normal forms'). OUR OWN
+ * film-club world replaces the book's examples throughout. STUDY-NEVER-
+ * REPRODUCE: every figure, Illustration, quiz item and exercise is OUR OWN.
+ */
+// ---------------------------------------------------------------------------
+// seat A part part-db5A.ts (the lesson object: lessonDb5A)
+// seat B part part-db5B.ts (the lesson object: lessonDb5B)
+// seat C part part-db5C.ts (the lesson object: lessonDb5C)
+// seat D part part-db5D.ts (the lesson object: lessonDb5D)
+// ---------------------------------------------------------------------------
+
+
+
+// ===================== SEAT A — lesson 5.1 =====================
+
+/* ==================================================================
+ * seat A — lesson 5.1 'The Anomaly Census'
+ * Database Management Systems ch.5 'Normalization'
+ * (the EXAM-GAP LANE RUN 38 whole-chapter swarm, job 3-a retry —
+ * relaunched on empty death; this file is the seat-A deliverable).
+ *
+ * Every number below is recomputed by the seat-A engine
+ * docs/research/dbms-ch05-wip/v-db5A.ts (46 checks) from the pinned
+ * SEASON LEDGER of COMMON_SPEC.md: 5 slips x 13 columns = 65 cells,
+ * 17 redundant fact-copies, Cara's 2-row update vs Ana's 1, the
+ * missed-row lie (Mumbai on slip 3 vs Pune on slip 4), insert ghosts
+ * at 3/10 and 7/6 nulls, the delete theft of Nashik and Divya with
+ * Sahib surviving via slip 1, the scaling law 13S vs 36+5S with
+ * crossover S = 4.5 and per-slip ratio 13/5 = 2.6.
+ *
+ * STUDY-NEVER-REPRODUCE: every paragraph, figure, quiz item and
+ * exercise below is OUR OWN; the SKS 7e ch.7 ground is absorbed, not
+ * copied (provenance: cs-db-sks7e-ch7, cs-db-gate-s9, cs-db-ugcnet-u4).
+ * ================================================================== */
+
+/* ------------------------------------------------------------------ */
+/* seat A palette + font (the DLD slate census — 11 library-wide hexes) */
+/* ------------------------------------------------------------------ */
+const c5A = {
+  ink: '#1e293b',
+  mid: '#64748b',
+  slate: '#334155',
+  sep: '#94a3b8',
+  panel: '#e2e8f0',
+  teal: '#059669',
+  blue: '#2563eb',
+  violet: '#7c3aed',
+  amber: '#d97706',
+  red: '#dc2626',
+  white: '#ffffff',
+}
+const f5A = 'ui-sans-serif, system-ui, sans-serif'
+const r5A = (v: number): number => Math.round(v * 10) / 10
+
+/* ------------------------------------------------------------------ */
+/* db5A SVG helpers (plain text only — no $, minus is U+2212)          */
+/* ------------------------------------------------------------------ */
+const db5ATxt = (
+  x: number, y: number, s: string,
+  size = 12.5, color = c5A.ink, anchor = 'middle', weight = '600',
+): string =>
+  `<text stroke="${c5A.white}" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r5A(x)}" y="${r5A(y)}" font-family="${f5A}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+
+const db5ALine = (
+  x1: number, y1: number, x2: number, y2: number,
+  color = c5A.ink, w = 2, dash = '',
+): string =>
+  `<line x1="${r5A(x1)}" y1="${r5A(y1)}" x2="${r5A(x2)}" y2="${r5A(y2)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
+
+const db5ARect = (
+  x: number, y: number, w: number, h: number,
+  fill: string, stroke: string, sw = 2, dash = '',
+): string =>
+  `<rect x="${r5A(x)}" y="${r5A(y)}" width="${r5A(w)}" height="${r5A(h)}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
+
+const db5ASvg = (w: number, h: number, label: string, body: string | string[]): string =>
+  `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">${Array.isArray(body) ? body.join('') : body}</svg>`
+
+/* ================================================================== */
+/* body figures                                                        */
+/* ================================================================== */
+
+/* Fig 1 — the full season ledger, 5 slips x 4 column groups,
+   fact-copies amber, first stored copies teal */
+const db5AFig1 = (): string => {
+  const p: string[] = []
+  p.push(db5ATxt(440, 24, 'THE SEASON LEDGER: 5 SLIPS × 13 COLUMNS = 65 CELLS', 13, c5A.slate, 'middle', '700'))
+  const GX = [24, 235, 446, 657]
+  const GW = 199
+  const gc = (g: number) => GX[g] + GW / 2
+  p.push(db5ATxt(gc(0), 52, 'slip + member (4 cols)', 12, c5A.mid, 'middle', '700'))
+  p.push(db5ATxt(gc(1), 52, 'film (3 cols)', 12, c5A.mid, 'middle', '700'))
+  p.push(db5ATxt(gc(2), 52, 'screening (4 cols)', 12, c5A.mid, 'middle', '700'))
+  p.push(db5ATxt(gc(3), 52, 'fee (2 cols)', 12, c5A.mid, 'middle', '700'))
+  const tops = [66, 132, 198, 264, 330]
+  /* per cell: [line1, color1, line2, color2, line3, color3] — teal = first
+     stored copy, amber = redundant fact-copy, ink = fee-owned */
+  const T = c5A.teal, A = c5A.amber, K = c5A.ink
+  const rows: string[][][] = [
+    [['slip 1 · Ana', T, 'Pune', T],
+     ['Sahib', T, 'classic', T, '141 min', T],
+     ['Alpha', T, '6 pm', T, '120 seats · Meera', T],
+     ['60', K, '2026-03-03', K]],
+    [['slip 2 · Bala', T, 'Delhi', T],
+     ['Ravan', T, 'drama', T, '128 min', T],
+     ['Beta', T, '8 pm', T, '80 seats · Joseph', T],
+     ['260', K, '2026-03-06', K]],
+    [['slip 3 · Cara', T, 'Pune', A],
+     ['Vastra', T, 'drama', A, '155 min', T],
+     ['Gamma', T, '6 pm', A, '150 seats · Leela', T],
+     ['70', K, '2026-03-13', K]],
+    [['slip 4 · Cara', A, 'Pune', A],
+     ['Ravan', A, 'drama', A, '128 min', A],
+     ['Beta', A, '8 pm', A, '80 seats · Joseph', A],
+     ['120', K, '2026-03-13', K]],
+    [['slip 5 · Divya', T, 'Nashik', T],
+     ['Sahib', A, 'classic', A, '141 min', A],
+     ['Alpha', A, '6 pm', A, '120 seats · Meera', A],
+     ['0', K, '2026-03-12', K]],
+  ]
+  for (let i = 0; i < 5; i++) {
+    const top = tops[i]
+    for (let g = 0; g < 4; g++) {
+      p.push(db5ARect(GX[g], top, GW, 56, c5A.white, c5A.slate, 1.6))
+      const cell = rows[i][g]
+      if (cell.length === 6) {
+        p.push(db5ATxt(gc(g), top + 16, cell[0], 11, cell[1]))
+        p.push(db5ATxt(gc(g), top + 30, cell[2], 11, cell[3]))
+        p.push(db5ATxt(gc(g), top + 44, cell[4], 11, cell[5]))
+      } else {
+        p.push(db5ATxt(gc(g), top + 22, cell[0], 11, cell[1]))
+        p.push(db5ATxt(gc(g), top + 38, cell[2], 11, cell[3]))
+      }
+    }
+  }
+  p.push(db5ARect(24, 404, 16, 16, c5A.teal, c5A.teal, 1.5))
+  p.push(db5ATxt(46, 417, 'first stored copy — the fact the club keeps once', 11.5, c5A.teal, 'start'))
+  p.push(db5ARect(390, 404, 16, 16, c5A.amber, c5A.amber, 1.5))
+  p.push(db5ATxt(412, 417, 'redundant fact-copy — paid for again', 11.5, c5A.amber, 'start'))
+  p.push(db5ATxt(764, 417, '17 of 65', 11.5, c5A.amber, 'middle', '700'))
+  return db5ASvg(880, 448, 'The season ledger as a 5 by 4 group grid totalling 65 cells: each row is one fee slip with its member, film, screening and fee facts; teal marks a fact first stored copy and amber marks the 17 redundant fact-copies', p)
+}
+
+/* Fig 2 — the update-anomaly walk: the missed row keeps the old city */
+const db5AFig2 = (): string => {
+  const p: string[] = []
+  p.push(db5ATxt(430, 24, 'THE UPDATE ANOMALY: ONE MISSED ROW, ONE QUIET LIE', 13, c5A.slate, 'middle', '700'))
+  p.push(db5ATxt(222, 52, 'BEFORE — one member, two slips, one city', 12, c5A.slate, 'middle', '700'))
+  p.push(db5ATxt(638, 52, 'AFTER — the missed row keeps the old city', 12, c5A.slate, 'middle', '700'))
+  p.push(db5ARect(24, 64, 396, 34, c5A.white, c5A.slate, 1.8))
+  p.push(db5ATxt(222, 85, 'slip 3 · Cara · Pune', 12, c5A.ink))
+  p.push(db5ARect(24, 104, 396, 34, c5A.white, c5A.slate, 1.8))
+  p.push(db5ATxt(222, 125, 'slip 4 · Cara · Pune', 12, c5A.ink))
+  p.push(db5ARect(440, 64, 396, 34, c5A.white, c5A.blue, 2.2))
+  p.push(db5ATxt(638, 85, 'slip 3 · Cara · Mumbai', 12, c5A.blue, 'middle', '700'))
+  p.push(db5ARect(440, 104, 396, 34, c5A.white, c5A.red, 2.4))
+  p.push(db5ATxt(638, 125, 'slip 4 · Cara · Pune', 12, c5A.red, 'middle', '700'))
+  p.push(db5ALine(424, 81, 434, 81, c5A.ink, 2.5))
+  p.push(`<polygon points="434,77.5 442,81 434,84.5" fill="${c5A.ink}"/>`)
+  p.push(db5ATxt(222, 158, 'both rows agree — the sheet is true', 11.5, c5A.mid))
+  p.push(db5ATxt(430, 158, 'one UPDATE fires', 11.5, c5A.ink, 'middle', '700'))
+  p.push(db5ATxt(638, 158, 'the sheet now asserts two cities for m3', 11.5, c5A.red, 'middle', '700'))
+  p.push(db5ATxt(430, 196, 'F1 (mid → mcity) says one member carries one city — the sheet now breaks its own rule', 12.5, c5A.slate))
+  p.push(db5ATxt(430, 220, 'no error message: each row alone is well-formed — the lie lives BETWEEN rows', 12.5, c5A.mid))
+  p.push(db5ATxt(430, 244, 'Ana’s move touches 1 row; Cara’s touches 2 — cost scales with copies, not members', 12.5, c5A.slate))
+  return db5ASvg(860, 280, 'The update anomaly walked on Cara: before, slips 3 and 4 both say Pune; after the clerk updates slip 3 only, slip 3 says Mumbai while slip 4 still says Pune, a self-contradiction no error message catches', p)
+}
+
+/* Fig 3 — the insert anomaly: the ghost row vs the BCNF film row */
+const db5AFig3 = (): string => {
+  const p: string[] = []
+  p.push(db5ATxt(495, 24, 'THE INSERT ANOMALY: RANBHOOMI (DRAMA, 133) MEETS THE WIDE SHEET', 13, c5A.slate, 'middle', '700'))
+  const cell = (i: number, top: number, label: string, val: string, filled: boolean) => {
+    const x = 28 + i * 74
+    p.push(filled
+      ? db5ARect(x, top, 72, 38, c5A.panel, c5A.teal, 2)
+      : db5ARect(x, top, 72, 38, c5A.white, c5A.red, 1.6, '4 3'))
+    p.push(db5ATxt(x + 36, top + 13, label, 11, c5A.mid))
+    p.push(db5ATxt(x + 36, top + 27, val, 11, filled ? c5A.teal : c5A.red, 'middle', '700'))
+  }
+  /* strip A — unscheduled: 3 filled, 10 null */
+  p.push(db5ATxt(24, 56, 'booking NOT signed — the film card alone', 11.5, c5A.slate, 'start', '700'))
+  const valsA: [string, string, boolean][] = [
+    ['slip', 'null', false], ['mid', 'null', false], ['name', 'null', false], ['city', 'null', false],
+    ['title', 'Ranbhoomi', true], ['genre', 'drama', true], ['fmin', '133m', true],
+    ['hall', 'null', false], ['hour', 'null', false], ['seats', 'null', false],
+    ['carer', 'null', false], ['amount', 'null', false], ['paid', 'null', false],
+  ]
+  for (const [i, [lab, val, ok]] of valsA.entries()) cell(i, 66, lab, val, ok)
+  p.push(db5ATxt(430, 126, '3 filled · 10 null — the ghost row', 12, c5A.red, 'middle', '700'))
+  /* strip B — scheduled, no fee yet: 7 filled, 6 null */
+  p.push(db5ATxt(24, 158, 'booking signed, no fee yet — the screening card fills too', 11.5, c5A.slate, 'start', '700'))
+  const valsB: [string, string, boolean][] = [
+    ['slip', 'null', false], ['mid', 'null', false], ['name', 'null', false], ['city', 'null', false],
+    ['title', 'Ranbhoomi', true], ['genre', 'drama', true], ['fmin', '133m', true],
+    ['hall', 'Beta', true], ['hour', '8 pm', true], ['seats', '80', true],
+    ['carer', 'Joseph', true], ['amount', 'null', false], ['paid', 'null', false],
+  ]
+  for (const [i, [lab, val, ok]] of valsB.entries()) cell(i, 168, lab, val, ok)
+  p.push(db5ATxt(430, 228, '7 filled · 6 null — the member and fee side must wait', 12, c5A.ink, 'middle', '700'))
+  /* strip C — the BCNF film row: 5 cells, zero nulls */
+  p.push(db5ATxt(24, 262, 'the BCNF film table, booking signed — 5 cells, ZERO nulls', 11.5, c5A.teal, 'start', '700'))
+  const film: [string, string][] = [
+    ['ftitle', 'Ranbhoomi'], ['fgenre', 'drama'], ['fminutes', '133m'], ['hall', 'Beta'], ['hour', '8 pm'],
+  ]
+  for (const [i, [lab, val]] of film.entries()) {
+    const x = 30 + i * 158
+    p.push(db5ARect(x, 272, 150, 40, c5A.panel, c5A.teal, 2))
+    p.push(db5ATxt(x + 75, 286, lab, 11, c5A.mid))
+    p.push(db5ATxt(x + 75, 300, val, 11, c5A.teal, 'middle', '700'))
+  }
+  p.push(db5ATxt(430, 336, 'the sheet demands a 10-null ghost row; the split writes a full film row and NO fee row at all', 12, c5A.slate))
+  p.push(db5ATxt(430, 360, 'nulls that mean “not yet” poison every count the club runs on them', 11.5, c5A.mid))
+  return db5ASvg(1000, 388, 'The insert anomaly priced: Ranbhoomi unscheduled fills 3 of 13 cells with 10 red null voids; scheduled with no fee it fills 7 of 13 with 6 nulls; the BCNF film table stores the same film as a full 5-cell row with zero nulls', p)
+}
+
+/* Fig 4 — the scaling law: two lines crossing at S = 4.5 */
+const db5AFig4 = (): string => {
+  const p: string[] = []
+  p.push(db5ATxt(430, 24, 'THE SCALING LAW: 13 × S CELLS VS 36 + 5 × S CELLS', 13, c5A.slate, 'middle', '700'))
+  const X = (S: number) => 70 + S * (730 / 12)
+  const Y = (c: number) => 340 - c * 1.75
+  for (const g of [60, 130, 200, 270]) p.push(db5ALine(70, g, 800, g, c5A.panel, 1.2))
+  for (const [lab, gy] of [['160', 60], ['120', 130], ['80', 200], ['40', 270], ['0', 340]] as [string, number][])
+    p.push(db5ATxt(58, gy + 4, lab, 11.5, c5A.mid, 'end'))
+  for (const S of [0, 2, 4, 6, 8, 10, 12]) p.push(db5ATxt(X(S), 360, String(S), 11.5, c5A.mid))
+  p.push(db5ALine(70, 60, 70, 340, c5A.ink, 2))
+  p.push(db5ALine(70, 340, 800, 340, c5A.ink, 2))
+  p.push(db5ALine(70, Y(0), 800, Y(156), c5A.amber, 2.5))
+  p.push(db5ALine(70, Y(36), 800, Y(96), c5A.teal, 2.5))
+  p.push(`<circle cx="${r5A(X(4.5))}" cy="${r5A(Y(58.5))}" r="5" fill="${c5A.violet}"/>`)
+  p.push(db5ATxt(X(4.5), 214, 'crossover S = 4.5', 12, c5A.violet, 'middle', '700'))
+  p.push(db5ATxt(600, 84, 'the ledger: 13 × S', 12, c5A.amber, 'middle', '700'))
+  p.push(db5ATxt(640, 240, 'the rebuild: 36 + 5 × S', 12, c5A.teal, 'middle', '700'))
+  p.push(db5ATxt(808, 71, '156', 11.5, c5A.amber, 'start', '700'))
+  p.push(db5ATxt(808, 176, '96', 11.5, c5A.teal, 'start', '700'))
+  p.push(db5ATxt(40, 44, 'cells', 11.5, c5A.mid, 'middle', '700'))
+  p.push(db5ATxt(800, 380, 'slips in the season', 11.5, c5A.mid, 'end'))
+  return db5ASvg(860, 390, 'The scaling law chart: the ledger line 13 cells per slip rises from 0 to 156 at 12 slips, the BCNF rebuild line 36 plus 5 cells per slip rises from 36 to 96, and the two lines cross at S equals 4.5 where both cost 58.5 cells', p)
+}
+
+/* ================================================================== */
+/* solution figures                                                    */
+/* ================================================================== */
+
+/* Sol Fig 1 — the fact-copy column bars (total 17) */
+const db5ASol1 = (): string => {
+  const p: string[] = []
+  p.push(db5ATxt(380, 24, 'THE FACT-COPY CENSUS: 17 REDUNDANT COPIES IN 8 COLUMNS', 13, c5A.slate, 'middle', '700'))
+  p.push(db5ALine(28, 66, 28, 290, c5A.ink, 2))
+  p.push(db5ALine(28, 290, 700, 290, c5A.ink, 2))
+  for (const [lab, gy] of [['3', 98], ['2', 162], ['1', 226]] as [string, number][]) {
+    p.push(db5ALine(24, gy, 30, gy, c5A.ink, 1.5))
+    p.push(db5ATxt(20, gy + 4, lab, 11.5, c5A.mid, 'end'))
+  }
+  p.push(db5ATxt(34, 54, 'copies', 11.5, c5A.mid, 'middle', '700'))
+  const bars: [string, number, string][] = [
+    ['genre', 3, '5→2'], ['hour', 3, '5→2'], ['city', 2, '5→3'], ['minutes', 2, '5→3'],
+    ['hall', 2, '5→3'], ['seats', 2, '5→3'], ['caretaker', 2, '5→3'], ['name', 1, '5→4'],
+  ]
+  for (const [i, [lab, v, sub]] of bars.entries()) {
+    const cx = 72 + i * 84
+    const h = v * 64
+    p.push(db5ARect(cx - 28, 290 - h, 56, h, c5A.amber, c5A.slate, 1.5))
+    p.push(db5ATxt(cx, 290 - h - 8, String(v), 12, c5A.amber, 'middle', '700'))
+    p.push(db5ATxt(cx, 310, lab, 11.5, c5A.ink, 'middle', '700'))
+    p.push(db5ATxt(cx, 326, sub, 11, c5A.mid))
+  }
+  p.push(db5ATxt(380, 354, 'total: 17 copies of facts the club already stores once', 12, c5A.slate, 'middle', '700'))
+  return db5ASvg(760, 368, 'The fact-copy census as amber bars: genre 3 and hour 3 lead, city, minutes, hall, seats and caretaker carry 2 each and name 1, totalling 17 redundant copies; each bar is labelled with cells stored and distinct values', p)
+}
+
+/* Sol Fig 2 — the delete anomaly before/after strips */
+const db5ASol2 = (): string => {
+  const p: string[] = []
+  p.push(db5ATxt(410, 24, 'THE DELETE ANOMALY: SLIP 5 LEAVES, AND TAKES FACTS WITH IT', 13, c5A.slate, 'middle', '700'))
+  p.push(db5ATxt(208, 54, 'BEFORE — the sheet carries 5 slips', 12, c5A.slate, 'middle', '700'))
+  p.push(db5ATxt(632, 54, 'AFTER — 4 slips remain', 12, c5A.slate, 'middle', '700'))
+  const rows = [
+    'slip 1 · Ana · Pune · 60', 'slip 2 · Bala · Delhi · 260', 'slip 3 · Cara · Pune · 70',
+    'slip 4 · Cara · Pune · 120', 'slip 5 · Divya · Nashik · 0',
+  ]
+  const ys = [66, 110, 154, 198, 242]
+  for (const [i, txt] of rows.entries()) {
+    const last = i === 4
+    p.push(db5ARect(24, ys[i], 368, 38, c5A.white, last ? c5A.amber : c5A.slate, last ? 2.4 : 1.8))
+    p.push(db5ATxt(208, ys[i] + 24, txt, 12, last ? c5A.amber : c5A.ink, 'middle', last ? '700' : '600'))
+    if (i < 4) {
+      p.push(db5ARect(448, ys[i], 368, 38, c5A.white, c5A.slate, 1.8))
+      p.push(db5ATxt(632, ys[i] + 24, txt, 12, c5A.ink))
+    }
+  }
+  p.push(db5ARect(448, 242, 368, 38, c5A.white, c5A.red, 2.2, '5 4'))
+  p.push(db5ATxt(632, 266, 'slip 5 · gone — Nashik went with it', 12, c5A.red, 'middle', '700'))
+  p.push(db5ALine(396, 180, 436, 180, c5A.ink, 2.5))
+  p.push(`<polygon points="436,175.5 444,180 436,184.5" fill="${c5A.ink}"/>`)
+  p.push(db5ATxt(416, 300, 'DELETE slip 5 — Divya’s waived 0 fee', 11.5, c5A.ink, 'middle', '700'))
+  p.push(db5ATxt(208, 330, 'Nashik vanishes — slip 5 was its only row', 12, c5A.red, 'middle', '700'))
+  p.push(db5ATxt(632, 330, 'Divya’s name vanishes with the row', 12, c5A.red, 'middle', '700'))
+  p.push(db5ATxt(410, 356, 'Sahib survives via slip 1 — the film keeps its fee witness', 12, c5A.teal, 'middle', '700'))
+  return db5ASvg(830, 392, 'The delete anomaly before and after: the five-slip sheet with slip 5 boxed in amber loses that row, leaving a red dashed void; Nashik and Divya vanish with it while Sahib survives through slip 1', p)
+}
+
+/* Sol Fig 3 — the 2.6x per-new-slip ratio bar */
+const db5ASol3 = (): string => {
+  const p: string[] = []
+  p.push(db5ATxt(360, 24, 'THE PER-NEW-SLIP RATIO: 13 CELLS VS 5', 13, c5A.slate, 'middle', '700'))
+  p.push(db5ATxt(48, 62, 'one new slip enters the ledger', 12, c5A.ink, 'start', '700'))
+  p.push(db5ARect(48, 70, 572, 40, c5A.amber, c5A.slate, 1.5))
+  for (let k = 1; k < 13; k++) p.push(db5ALine(48 + k * 44, 70, 48 + k * 44, 110, c5A.white, 1.2))
+  p.push(db5ATxt(604, 95, '13 cells', 12, c5A.white, 'end', '700'))
+  p.push(db5ATxt(48, 148, 'one new slip enters the BCNF rebuild', 12, c5A.ink, 'start', '700'))
+  p.push(db5ARect(48, 156, 220, 40, c5A.teal, c5A.slate, 1.5))
+  for (let k = 1; k < 5; k++) p.push(db5ALine(48 + k * 44, 156, 48 + k * 44, 196, c5A.white, 1.2))
+  p.push(db5ATxt(158, 181, '5 cells', 12, c5A.white, 'middle', '700'))
+  p.push(db5ATxt(48, 236, '13 ÷ 5 = 2.6 — the sheet pays 2.6 cells for every cell the rebuild pays', 12.5, c5A.ink, 'start', '700'))
+  p.push(db5ATxt(48, 262, 'the ratio never moves with S — slip 6 and slip 600 pay it alike', 11.5, c5A.mid, 'start'))
+  return db5ASvg(720, 310, 'The per-new-slip storage ratio as two bars: the ledger bar of 13 cells against the BCNF rebuild bar of 5 cells, 13 divided by 5 equals 2.6 at every slip count', p)
+}
+
+/* ================================================================== */
+/* the lesson                                                          */
+/* ================================================================== */
